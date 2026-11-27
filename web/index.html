@@ -98,8 +98,8 @@
   </main>
 
   <script>
-    // Load saved API endpoint from localStorage or default to localhost
-    let API_ENDPOINT = localStorage.getItem("tinybrain_api_url") || "http://localhost:8000";
+    // Default to 24/7 live Render cloud backend
+    let API_ENDPOINT = localStorage.getItem("tinybrain_api_url") || "https://tiny-brain-fwy3.onrender.com";
     const apiUrlInput = document.getElementById("api-url-input");
     const saveApiBtn = document.getElementById("save-api-btn");
     const connBadge = document.getElementById("conn-badge");
