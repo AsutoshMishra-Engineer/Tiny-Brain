@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiny Brain — Autonomous AI Model</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+  <!-- Top Navigation -->
+  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/30">🧠</div>
+      <div>
+        <h1 class="text-base font-semibold leading-tight text-white">Tiny Brain</h1>
+        <p class="text-xs text-slate-400">Custom Decoder-Only Transformer (Zero APIs)</p>
+      </div>
+    </div>
+    <div class="flex items-center space-x-2">
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-950 text-emerald-400 border border-emerald-800">
+        <span class="w-1.5 h-1.5 mr-1.5 bg-emerald-400 rounded-full animate-pulse"></span> Self-Hosted Weights
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Chat Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto p-4 flex flex-col">
+    <!-- Messages Scroll Area -->
+    <div id="chat-box" class="flex-1 overflow-y-auto space-y-4 pb-4">
+      <!-- Welcome message -->
+      <div class="flex items-start space-x-3">
+        <div class="w-8 h-8 rounded-full bg-indigo-900 border border-indigo-700 flex items-center justify-center text-xs">🧠</div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-4 max-w-2xl text-sm leading-relaxed">
+          <p class="font-medium text-indigo-400 mb-1">Tiny Brain</p>
+          <p>Hello! I am <strong>Tiny Brain</strong>, a Transformer language model designed and trained from scratch with zero third-party APIs. Every weight and attention head was built by an engineer. Ask me how I think, or give me a prompt to complete!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Form -->
+    <div class="mt-4 pt-2 border-t border-slate-800">
+      <form id="chat-form" class="flex space-x-3">
+        <input 
+          id="prompt-input" 
+          type="text" 
+          placeholder="Ask Tiny Brain something (e.g., Human: How do you think?)..."
+          class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 transition text-white placeholder-slate-500"
+          required
+        />
+        <button 
+          type="submit" 
+          id="send-btn"
+          class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-3 rounded-xl text-sm transition flex items-center space-x-2 shadow-lg shadow-indigo-600/30 disabled:opacity-50"
+        >
+          <span>Generate</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </form>
+      <div class="flex justify-between items-center mt-2 px-1 text-xs text-slate-500">
+        <span>Runs on CPU (~40MB RAM)</span>
+        <span>Connected to Cloudflare Pages & Supabase</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Configuration: Update API endpoint when deploying live
+    const API_ENDPOINT = window.location.hostname === "localhost" 
+      ? "http://localhost:8000" 
+      : "https://your-huggingface-space.hf.space";
+
+    const chatBox = document.getElementById("chat-box");
+    const chatForm = document.getElementById("chat-form");
+    const promptInput = document.getElementById("prompt-input");
+    const sendBtn = document.getElementById("send-btn");
+
+    function appendMessage(role, text) {
+      const msgDiv = document.createElement("div");
+      msgDiv.className = `flex items-start space-x-3 ${role === 'user' ? 'justify-end' : ''}`;
+      
+      const isUser = role === "user";
+      msgDiv.innerHTML = `
+        ${!isUser ? '<div class="w-8 h-8 rounded-full bg-indigo-900 border border-indigo-700 flex items-center justify-center text-xs">🧠</div>' : ''}
+        <div class="${isUser ? 'bg-indigo-600 text-white rounded-tr-none' : 'bg-slate-900 border border-slate-800 rounded-tl-none'} rounded-2xl p-4 max-w-2xl text-sm leading-relaxed">
+          <p class="font-medium ${isUser ? 'text-indigo-200' : 'text-indigo-400'} mb-1">${isUser ? 'You' : 'Tiny Brain'}</p>
+          <p class="whitespace-pre-wrap">${text}</p>
+        </div>
+        ${isUser ? '<div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs">👤</div>' : ''}
+      `;
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return msgDiv;
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const prompt = promptInput.value.trim();
+      if (!prompt) return;
+
+      appendMessage("user", prompt);
+      promptInput.value = "";
+      sendBtn.disabled = true;
+
+      const aiMsgDiv = appendMessage("assistant", "Thinking...");
+      const textContainer = aiMsgDiv.querySelector("p.whitespace-pre-wrap");
+
+      try {
+        const response = await fetch(`${API_ENDPOINT}/generate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: prompt, max_tokens: 150, temperature: 0.7 })
+        });
+
+        if (!response.ok) throw new Error("API Offline or Model loading");
+        const data = await response.json();
+        textContainer.textContent = data.completion;
+      } catch (err) {
+        textContainer.textContent = "Error: " + err.message + " (Ensure backend server is running on " + API_ENDPOINT + ")";
+      } finally {
+        sendBtn.disabled = false;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    });
+  </script>
+</body>
+</html>
