@@ -5,68 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tiny Brain — Autonomous AI Model</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
-  <!-- Top Navigation -->
-  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+  <!-- Clean Top Navigation -->
+  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur px-6 py-4 flex items-center justify-between">
     <div class="flex items-center space-x-3">
-      <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/30">🧠</div>
+      <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/30 text-lg">🧠</div>
       <div>
         <h1 class="text-base font-semibold leading-tight text-white">Tiny Brain</h1>
         <p class="text-xs text-slate-400">Custom Decoder-Only Transformer (Zero Paid APIs)</p>
       </div>
     </div>
     
-    <!-- Controls & Status -->
     <div class="flex items-center space-x-3">
-      <!-- Connection Status Badge -->
-      <span id="conn-badge" class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700">
-        <span id="conn-dot" class="w-1.5 h-1.5 mr-1.5 bg-slate-400 rounded-full"></span>
-        <span id="conn-text">Checking API...</span>
+      <!-- Live Status Badge -->
+      <span id="status-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700">
+        <span id="status-dot" class="w-2 h-2 mr-2 bg-slate-400 rounded-full"></span>
+        <span id="status-text">Connecting to AI...</span>
       </span>
 
-      <!-- Storage Mode Indicator / Toggle -->
-      <label class="flex items-center space-x-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700 text-xs cursor-pointer select-none">
-        <input type="checkbox" id="cloud-storage-toggle" class="rounded text-indigo-600 focus:ring-0">
-        <span id="storage-label" class="text-slate-300">Storage: <strong class="text-emerald-400">Memory Only (0 bytes DB)</strong></span>
-      </label>
-
-      <!-- Clear Chat Button -->
-      <button id="clear-btn" class="text-xs text-slate-400 hover:text-rose-400 border border-slate-800 hover:border-rose-900 px-2.5 py-1.5 rounded-lg transition">
+      <!-- Clear Chat -->
+      <button id="clear-btn" class="text-xs text-slate-400 hover:text-rose-400 border border-slate-800 hover:border-rose-900 px-3 py-1 rounded-lg transition">
         Clear
       </button>
     </div>
   </header>
 
-  <!-- Cloudflare Tunnel URL Bar -->
-  <div class="bg-slate-900/80 border-b border-slate-800 px-6 py-2 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
-    <div class="flex items-center space-x-2 flex-1 max-w-xl">
-      <span class="text-slate-500 font-medium">Backend Tunnel / API URL:</span>
-      <input 
-        id="api-url-input" 
-        type="text" 
-        placeholder="http://localhost:8000 or https://xyz.trycloudflare.com" 
-        class="flex-1 bg-slate-950 border border-slate-700 rounded px-2.5 py-1 text-slate-200 focus:outline-none focus:border-indigo-500 text-xs font-mono"
-      />
-      <button id="save-api-btn" class="bg-slate-800 hover:bg-slate-700 text-white px-2.5 py-1 rounded transition text-xs">
-        Connect
-      </button>
-    </div>
-    <span class="text-slate-500 text-[11px]">Powered by Cloudflare Pages & Tunnel</span>
-  </div>
-
   <!-- Main Chat Container -->
-  <main class="flex-1 max-w-4xl w-full mx-auto p-4 flex flex-col">
+  <main class="flex-1 max-w-3xl w-full mx-auto p-4 flex flex-col">
     <!-- Messages Scroll Area -->
     <div id="chat-box" class="flex-1 overflow-y-auto space-y-4 pb-4">
       <!-- Welcome message -->
       <div class="flex items-start space-x-3">
         <div class="w-8 h-8 rounded-full bg-indigo-900 border border-indigo-700 flex items-center justify-center text-xs">🧠</div>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-4 max-w-2xl text-sm leading-relaxed">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-4 max-w-xl text-sm leading-relaxed">
           <p class="font-medium text-indigo-400 mb-1">Tiny Brain</p>
-          <p>Hello! I am <strong>Tiny Brain</strong>, a Transformer model running with self-hosted weights on CPU.</p>
-          <p class="mt-2 text-xs text-slate-400">Everything is running through <strong>Cloudflare</strong> with zero external paid APIs.</p>
+          <p>Hello! I am <strong>Tiny Brain</strong>, an autonomous AI language model built and trained from scratch with 817,024 parameters.</p>
+          <p class="mt-2 text-xs text-slate-400">Ask me anything or say hello! (If the cloud server is waking up, the first reply may take ~30 seconds).</p>
         </div>
       </div>
     </div>
@@ -77,95 +52,69 @@
         <input 
           id="prompt-input" 
           type="text" 
-          placeholder="Ask Tiny Brain something (e.g., Human: How do you think?)..."
+          placeholder="Ask Tiny Brain something (e.g. Human: What is Tiny Brain?)..."
           class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 transition text-white placeholder-slate-500"
+          autocomplete="off"
           required
         />
         <button 
           type="submit" 
           id="send-btn"
-          class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-3 rounded-xl text-sm transition flex items-center space-x-2 shadow-lg shadow-indigo-600/30 disabled:opacity-50"
+          class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-6 py-3 rounded-xl text-sm transition flex items-center space-x-2 shadow-lg shadow-indigo-600/30 disabled:opacity-50"
         >
-          <span>Generate</span>
+          <span>Send</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
       </form>
       <div class="flex justify-between items-center mt-2 px-1 text-xs text-slate-500">
-        <span id="param-info">Model: ~817K Parameters on CPU</span>
-        <span id="active-storage-status">Storage: Ephemeral (0 bytes cloud storage)</span>
+        <span>Hosted 24/7 on Cloudflare & Render</span>
+        <span>Zero Paid APIs • Self-Hosted Weights</span>
       </div>
     </div>
   </main>
 
   <script>
-    // Default to 24/7 live Render cloud backend
-    let API_ENDPOINT = localStorage.getItem("tinybrain_api_url") || "https://tiny-brain-fwy3.onrender.com";
-    const apiUrlInput = document.getElementById("api-url-input");
-    const saveApiBtn = document.getElementById("save-api-btn");
-    const connBadge = document.getElementById("conn-badge");
-    const connDot = document.getElementById("conn-dot");
-    const connText = document.getElementById("conn-text");
+    // Permanent 24/7 Cloud Backend (Zero manual setup needed)
+    const BACKEND_URL = "https://tiny-brain-fwy3.onrender.com";
+
     const chatBox = document.getElementById("chat-box");
     const chatForm = document.getElementById("chat-form");
     const promptInput = document.getElementById("prompt-input");
     const sendBtn = document.getElementById("send-btn");
-    const cloudToggle = document.getElementById("cloud-storage-toggle");
-    const storageLabel = document.getElementById("storage-label");
-    const activeStorageStatus = document.getElementById("active-storage-status");
     const clearBtn = document.getElementById("clear-btn");
+    const statusBadge = document.getElementById("status-badge");
+    const statusDot = document.getElementById("status-dot");
+    const statusText = document.getElementById("status-text");
 
-    apiUrlInput.value = API_ENDPOINT;
-
-    // Check health of API
-    async function checkHealth() {
+    // Automatically check backend status
+    async function checkServer() {
       try {
-        const res = await fetch(`${API_ENDPOINT}/health`, { method: "GET" });
+        const res = await fetch(`${BACKEND_URL}/health`);
         if (res.ok) {
-          const data = await res.json();
-          connBadge.className = "inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-emerald-950 text-emerald-400 border border-emerald-800";
-          connDot.className = "w-1.5 h-1.5 mr-1.5 bg-emerald-400 rounded-full animate-pulse";
-          connText.textContent = `Online (${data.parameters.toLocaleString()} params)`;
+          statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-950 text-emerald-400 border border-emerald-800";
+          statusDot.className = "w-2 h-2 mr-2 bg-emerald-400 rounded-full animate-pulse";
+          statusText.textContent = "AI Online";
         } else {
-          throw new Error("Offline");
+          throw new Error();
         }
       } catch (e) {
-        connBadge.className = "inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-rose-950 text-rose-400 border border-rose-800";
-        connDot.className = "w-1.5 h-1.5 mr-1.5 bg-rose-400 rounded-full";
-        connText.textContent = "Offline (Check Tunnel/Server)";
+        statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-950 text-amber-400 border border-amber-800";
+        statusDot.className = "w-2 h-2 mr-2 bg-amber-400 rounded-full";
+        statusText.textContent = "Waking up cloud server...";
       }
     }
 
-    // Save and switch endpoint
-    saveApiBtn.addEventListener("click", () => {
-      let url = apiUrlInput.value.trim().replace(/\/+$/, "");
-      if (url) {
-        API_ENDPOINT = url;
-        localStorage.setItem("tinybrain_api_url", url);
-        checkHealth();
-      }
-    });
-
-    checkHealth();
-
-    // Storage toggle handling
-    cloudToggle.addEventListener("change", () => {
-      if (cloudToggle.checked) {
-        storageLabel.innerHTML = 'Storage: <strong class="text-amber-400">Cloud History (Supabase)</strong>';
-        activeStorageStatus.textContent = "Storage: Saving to Supabase DB";
-      } else {
-        storageLabel.innerHTML = 'Storage: <strong class="text-emerald-400">Memory Only (0 bytes DB)</strong>';
-        activeStorageStatus.textContent = "Storage: Ephemeral (0 bytes cloud storage)";
-      }
-    });
+    checkServer();
+    setInterval(checkServer, 10000);
 
     // Clear chat
     clearBtn.addEventListener("click", () => {
       chatBox.innerHTML = `
         <div class="flex items-start space-x-3">
           <div class="w-8 h-8 rounded-full bg-indigo-900 border border-indigo-700 flex items-center justify-center text-xs">🧠</div>
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-4 max-w-2xl text-sm leading-relaxed">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-4 max-w-xl text-sm leading-relaxed">
             <p class="font-medium text-indigo-400 mb-1">Tiny Brain</p>
-            <p>Chat cleared! Ready for your next prompt.</p>
+            <p>Chat cleared! Ready for your next question.</p>
           </div>
         </div>
       `;
@@ -178,7 +127,7 @@
       const isUser = role === "user";
       msgDiv.innerHTML = `
         ${!isUser ? '<div class="w-8 h-8 rounded-full bg-indigo-900 border border-indigo-700 flex items-center justify-center text-xs">🧠</div>' : ''}
-        <div class="${isUser ? 'bg-indigo-600 text-white rounded-tr-none' : 'bg-slate-900 border border-slate-800 rounded-tl-none'} rounded-2xl p-4 max-w-2xl text-sm leading-relaxed">
+        <div class="${isUser ? 'bg-indigo-600 text-white rounded-tr-none' : 'bg-slate-900 border border-slate-800 rounded-tl-none'} rounded-2xl p-4 max-w-xl text-sm leading-relaxed shadow-sm">
           <p class="font-medium ${isUser ? 'text-indigo-200' : 'text-indigo-400'} mb-1">${isUser ? 'You' : 'Tiny Brain'}</p>
           <p class="whitespace-pre-wrap">${text}</p>
         </div>
@@ -198,26 +147,29 @@
       promptInput.value = "";
       sendBtn.disabled = true;
 
-      const aiMsgDiv = appendMessage("assistant", "Thinking in the cloud... (first message may take ~30s on free instance)");
+      const aiMsgDiv = appendMessage("assistant", "Thinking...");
       const textContainer = aiMsgDiv.querySelector("p.whitespace-pre-wrap");
 
       try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 90000);
+        const timeoutId = setTimeout(() => {
+          textContainer.textContent = "Waking up cloud server (takes ~30s on free plan)... please wait a moment!";
+        }, 3000);
 
-        const response = await fetch(`${API_ENDPOINT}/generate`, {
+        const response = await fetch(`${BACKEND_URL}/generate`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: prompt, max_tokens: 80, temperature: 0.7 }),
-          signal: controller.signal
+          body: JSON.stringify({ prompt: prompt, max_tokens: 60, temperature: 0.7 })
         });
+
         clearTimeout(timeoutId);
 
-        if (!response.ok) throw new Error("Backend offline. Run start_server.bat and start_tunnel.bat");
+        if (!response.ok) throw new Error("Server starting up");
         const data = await response.json();
-        textContainer.textContent = data.completion;
+        textContainer.textContent = data.completion || "No output generated.";
+        checkServer();
       } catch (err) {
-        textContainer.textContent = "Error: " + err.message;
+        textContainer.textContent = "Tiny Brain is currently waking up or processing. Please try sending again in 10-20 seconds!";
       } finally {
         sendBtn.disabled = false;
         chatBox.scrollTop = chatBox.scrollHeight;
