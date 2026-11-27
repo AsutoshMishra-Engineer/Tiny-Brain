@@ -9,7 +9,7 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
   <!-- Top Navigation -->
-  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur px-6 py-4 flex items-center justify-between">
+  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center space-x-3">
       <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/30">🧠</div>
       <div>
@@ -17,15 +17,35 @@
         <p class="text-xs text-slate-400">Custom Decoder-Only Transformer (Zero APIs)</p>
       </div>
     </div>
-    <div class="flex items-center space-x-2">
-      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-950 text-emerald-400 border border-emerald-800">
-        <span class="w-1.5 h-1.5 mr-1.5 bg-emerald-400 rounded-full animate-pulse"></span> Self-Hosted Weights
+    
+    <!-- Storage & Session Controls -->
+    <div class="flex items-center space-x-3">
+      <!-- Storage Mode Indicator / Toggle -->
+      <label class="flex items-center space-x-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700 text-xs cursor-pointer select-none">
+        <input type="checkbox" id="cloud-storage-toggle" class="rounded text-indigo-600 focus:ring-0">
+        <span id="storage-label" class="text-slate-300">Storage: <strong class="text-emerald-400">Memory Only (0 bytes DB)</strong></span>
+      </label>
+
+      <!-- Clear Chat Button -->
+      <button id="clear-btn" class="text-xs text-slate-400 hover:text-rose-400 border border-slate-800 hover:border-rose-900 px-2.5 py-1.5 rounded-lg transition">
+        Clear
+      </button>
+
+      <!-- Status badge -->
+      <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-emerald-950 text-emerald-400 border border-emerald-800">
+        <span class="w-1.5 h-1.5 mr-1.5 bg-emerald-400 rounded-full animate-pulse"></span> Self-Hosted
       </span>
     </div>
   </header>
 
   <!-- Main Chat Container -->
   <main class="flex-1 max-w-4xl w-full mx-auto p-4 flex flex-col">
+    <!-- Storage Notice Banner -->
+    <div id="storage-banner" class="mb-3 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+      <span>🛡️ <strong>Zero Cloud Storage Mode:</strong> Chats exist only in your current session. No database rows consumed.</span>
+      <span class="text-slate-500">Free Tier Friendly</span>
+    </div>
+
     <!-- Messages Scroll Area -->
     <div id="chat-box" class="flex-1 overflow-y-auto space-y-4 pb-4">
       <!-- Welcome message -->
@@ -33,7 +53,8 @@
         <div class="w-8 h-8 rounded-full bg-indigo-900 border border-indigo-700 flex items-center justify-center text-xs">🧠</div>
         <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-4 max-w-2xl text-sm leading-relaxed">
           <p class="font-medium text-indigo-400 mb-1">Tiny Brain</p>
-          <p>Hello! I am <strong>Tiny Brain</strong>, a Transformer language model designed and trained from scratch with zero third-party APIs. Every weight and attention head was built by an engineer. Ask me how I think, or give me a prompt to complete!</p>
+          <p>Hello! I am <strong>Tiny Brain</strong>, an autonomous language model trained from scratch with zero third-party APIs.</p>
+          <p class="mt-2 text-xs text-slate-400">By default, conversations are <strong>stateless (0 database storage used)</strong>. You can chat freely without filling up any database storage!</p>
         </div>
       </div>
     </div>
@@ -58,22 +79,61 @@
         </button>
       </form>
       <div class="flex justify-between items-center mt-2 px-1 text-xs text-slate-500">
-        <span>Runs on CPU (~40MB RAM)</span>
-        <span>Connected to Cloudflare Pages & Supabase</span>
+        <span>Inference on CPU (~3.1 MB Weights)</span>
+        <span id="active-storage-status">Active Mode: Ephemeral Memory (No DB Storage)</span>
       </div>
     </div>
   </main>
 
   <script>
-    // Configuration: Update API endpoint when deploying live
+    // Configuration: Update API endpoint for live model
     const API_ENDPOINT = window.location.hostname === "localhost" 
       ? "http://localhost:8000" 
       : "https://your-huggingface-space.hf.space";
+
+    // Optional Supabase setup: ONLY used if toggle is turned ON
+    const SUPABASE_URL = "";  // Paste your Supabase URL here if you want history
+    const SUPABASE_ANON_KEY = ""; // Paste Anon Key here if you want history
+    let supabaseClient = null;
+    if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof supabase !== 'undefined') {
+      supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
 
     const chatBox = document.getElementById("chat-box");
     const chatForm = document.getElementById("chat-form");
     const promptInput = document.getElementById("prompt-input");
     const sendBtn = document.getElementById("send-btn");
+    const cloudToggle = document.getElementById("cloud-storage-toggle");
+    const storageLabel = document.getElementById("storage-label");
+    const activeStorageStatus = document.getElementById("active-storage-status");
+    const clearBtn = document.getElementById("clear-btn");
+    const storageBanner = document.getElementById("storage-banner");
+
+    // Dynamic storage toggle handling
+    cloudToggle.addEventListener("change", () => {
+      if (cloudToggle.checked) {
+        storageLabel.innerHTML = 'Storage: <strong class="text-amber-400">Cloud History (Supabase)</strong>';
+        activeStorageStatus.textContent = "Active Mode: Saving to Supabase DB";
+        storageBanner.innerHTML = '<span>⚡ <strong>Cloud History Active:</strong> Chats are being stored in your Supabase PostgreSQL tables.</span><span class="text-amber-400">Storage Used</span>';
+      } else {
+        storageLabel.innerHTML = 'Storage: <strong class="text-emerald-400">Memory Only (0 bytes DB)</strong>';
+        activeStorageStatus.textContent = "Active Mode: Ephemeral Memory (No DB Storage)";
+        storageBanner.innerHTML = '<span>🛡️ <strong>Zero Cloud Storage Mode:</strong> Chats exist only in current session. No database rows consumed.</span><span class="text-slate-500">Free Tier Friendly</span>';
+      }
+    });
+
+    // Clear chat display
+    clearBtn.addEventListener("click", () => {
+      chatBox.innerHTML = `
+        <div class="flex items-start space-x-3">
+          <div class="w-8 h-8 rounded-full bg-indigo-900 border border-indigo-700 flex items-center justify-center text-xs">🧠</div>
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-4 max-w-2xl text-sm leading-relaxed">
+            <p class="font-medium text-indigo-400 mb-1">Tiny Brain</p>
+            <p>Chat cleared! Ready for your next prompt.</p>
+          </div>
+        </div>
+      `;
+    });
 
     function appendMessage(role, text) {
       const msgDiv = document.createElement("div");
@@ -112,9 +172,21 @@
           body: JSON.stringify({ prompt: prompt, max_tokens: 150, temperature: 0.7 })
         });
 
-        if (!response.ok) throw new Error("API Offline or Model loading");
+        if (!response.ok) throw new Error("Backend offline. Please start local server or Hugging Face Space.");
         const data = await response.json();
         textContainer.textContent = data.completion;
+
+        // ONLY save to Supabase if the user explicitly enabled Cloud Storage toggle!
+        if (cloudToggle.checked && supabaseClient) {
+          try {
+            await supabaseClient.from("messages").insert([
+              { role: "user", content: prompt },
+              { role: "assistant", content: data.completion }
+            ]);
+          } catch (dbErr) {
+            console.warn("Supabase log skipped:", dbErr);
+          }
+        }
       } catch (err) {
         textContainer.textContent = "Error: " + err.message + " (Ensure backend server is running on " + API_ENDPOINT + ")";
       } finally {
