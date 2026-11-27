@@ -1,7 +1,7 @@
 # Tiny Brain: Production-Ready FastAPI Inference Service
 # Exposes /generate and /stream endpoints for web and Cloudflare integration.
 
-import asyncio
+import threading
 import os
 import torch
 from fastapi import FastAPI, HTTPException
@@ -13,13 +13,16 @@ from typing import Optional
 from src.tokenizer import Tokenizer
 from src.model import TinyBrain
 
+# Optimize for cloud container environments
+torch.set_num_threads(min(2, os.cpu_count() or 1))
+
 app = FastAPI(
     title="Tiny Brain AI Engine",
     description="Autonomous Neural Network Language Model API built from scratch.",
     version="1.0.0"
 )
 
-# CORS setup: allows Cloudflare Pages and local web clients to connect
+# CORS setup: allows Cloudflare Pages and all web clients to connect
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -32,13 +35,13 @@ app.add_middleware(
 model = None
 tokenizer = None
 device = torch.device("cpu")
-model_lock = asyncio.Lock()
+sync_lock = threading.Lock()
 
 class GenerateRequest(BaseModel):
     prompt: str = Field(..., max_length=1000, description="Input prompt text")
-    max_tokens: int = Field(default=150, ge=1, le=500, description="Tokens to generate")
+    max_tokens: int = Field(default=80, ge=1, le=300, description="Tokens to generate")
     temperature: float = Field(default=0.7, ge=0.0, le=2.0, description="Creativity scale")
-    top_k: Optional[int] = Field(default=40, ge=1, le=100, description="Top-k filtering")
+    top_k: Optional[int] = Field(default=30, ge=1, le=100, description="Top-k filtering")
 
 class GenerateResponse(BaseModel):
     prompt: str
@@ -82,11 +85,12 @@ def health_check():
     }
 
 @app.post("/generate", response_model=GenerateResponse)
-async def generate_text(req: GenerateRequest):
+def generate_text(req: GenerateRequest):
+    """Synchronous route: FastAPI runs this in threadpool without blocking event loop."""
     if model is None or tokenizer is None:
         raise HTTPException(status_code=503, detail="Model weights are not loaded.")
 
-    async with model_lock:
+    with sync_lock:
         input_ids = torch.tensor([tokenizer.encode(req.prompt)], dtype=torch.long, device=device)
         output_ids = model.generate(
             input_ids,

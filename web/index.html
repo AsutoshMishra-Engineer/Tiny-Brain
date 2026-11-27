@@ -198,15 +198,20 @@
       promptInput.value = "";
       sendBtn.disabled = true;
 
-      const aiMsgDiv = appendMessage("assistant", "Thinking...");
+      const aiMsgDiv = appendMessage("assistant", "Thinking in the cloud... (first message may take ~30s on free instance)");
       const textContainer = aiMsgDiv.querySelector("p.whitespace-pre-wrap");
 
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 90000);
+
         const response = await fetch(`${API_ENDPOINT}/generate`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: prompt, max_tokens: 150, temperature: 0.7 })
+          body: JSON.stringify({ prompt: prompt, max_tokens: 80, temperature: 0.7 }),
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
 
         if (!response.ok) throw new Error("Backend offline. Run start_server.bat and start_tunnel.bat");
         const data = await response.json();
