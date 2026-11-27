@@ -90,23 +90,27 @@ def generate_text(req: GenerateRequest):
     if model is None or tokenizer is None:
         raise HTTPException(status_code=503, detail="Model weights are not loaded.")
 
-    with sync_lock:
-        input_ids = torch.tensor([tokenizer.encode(req.prompt)], dtype=torch.long, device=device)
-        output_ids = model.generate(
-            input_ids,
-            max_new_tokens=req.max_tokens,
-            temperature=req.temperature,
-            top_k=req.top_k
-        )
-        full_text = tokenizer.decode(output_ids[0].tolist())
-        completion = full_text[len(req.prompt):]
-        
-        return GenerateResponse(
-            prompt=req.prompt,
-            completion=completion,
-            tokens_generated=len(output_ids[0]) - len(input_ids[0]),
-            parameters=model.get_num_params()
-        )
+    try:
+        with sync_lock:
+            input_ids = torch.tensor([tokenizer.encode(req.prompt)], dtype=torch.long, device=device)
+            output_ids = model.generate(
+                input_ids,
+                max_new_tokens=min(req.max_tokens, 60),
+                temperature=req.temperature,
+                top_k=req.top_k
+            )
+            full_text = tokenizer.decode(output_ids[0].tolist())
+            completion = full_text[len(req.prompt):]
+            
+            return GenerateResponse(
+                prompt=req.prompt,
+                completion=completion,
+                tokens_generated=len(output_ids[0]) - len(input_ids[0]),
+                parameters=model.get_num_params()
+            )
+    except Exception as e:
+        print(f"Error in generate: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/stream")
 async def stream_text(req: GenerateRequest):
