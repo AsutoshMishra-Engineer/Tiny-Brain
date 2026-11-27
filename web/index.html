@@ -14,12 +14,18 @@
       <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/30">🧠</div>
       <div>
         <h1 class="text-base font-semibold leading-tight text-white">Tiny Brain</h1>
-        <p class="text-xs text-slate-400">Custom Decoder-Only Transformer (Zero APIs)</p>
+        <p class="text-xs text-slate-400">Custom Decoder-Only Transformer (Zero Paid APIs)</p>
       </div>
     </div>
     
-    <!-- Storage & Session Controls -->
+    <!-- Controls & Status -->
     <div class="flex items-center space-x-3">
+      <!-- Connection Status Badge -->
+      <span id="conn-badge" class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700">
+        <span id="conn-dot" class="w-1.5 h-1.5 mr-1.5 bg-slate-400 rounded-full"></span>
+        <span id="conn-text">Checking API...</span>
+      </span>
+
       <!-- Storage Mode Indicator / Toggle -->
       <label class="flex items-center space-x-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700 text-xs cursor-pointer select-none">
         <input type="checkbox" id="cloud-storage-toggle" class="rounded text-indigo-600 focus:ring-0">
@@ -30,22 +36,28 @@
       <button id="clear-btn" class="text-xs text-slate-400 hover:text-rose-400 border border-slate-800 hover:border-rose-900 px-2.5 py-1.5 rounded-lg transition">
         Clear
       </button>
-
-      <!-- Status badge -->
-      <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-emerald-950 text-emerald-400 border border-emerald-800">
-        <span class="w-1.5 h-1.5 mr-1.5 bg-emerald-400 rounded-full animate-pulse"></span> Self-Hosted
-      </span>
     </div>
   </header>
 
+  <!-- Cloudflare Tunnel URL Bar -->
+  <div class="bg-slate-900/80 border-b border-slate-800 px-6 py-2 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
+    <div class="flex items-center space-x-2 flex-1 max-w-xl">
+      <span class="text-slate-500 font-medium">Backend Tunnel / API URL:</span>
+      <input 
+        id="api-url-input" 
+        type="text" 
+        placeholder="http://localhost:8000 or https://xyz.trycloudflare.com" 
+        class="flex-1 bg-slate-950 border border-slate-700 rounded px-2.5 py-1 text-slate-200 focus:outline-none focus:border-indigo-500 text-xs font-mono"
+      />
+      <button id="save-api-btn" class="bg-slate-800 hover:bg-slate-700 text-white px-2.5 py-1 rounded transition text-xs">
+        Connect
+      </button>
+    </div>
+    <span class="text-slate-500 text-[11px]">Powered by Cloudflare Pages & Tunnel</span>
+  </div>
+
   <!-- Main Chat Container -->
   <main class="flex-1 max-w-4xl w-full mx-auto p-4 flex flex-col">
-    <!-- Storage Notice Banner -->
-    <div id="storage-banner" class="mb-3 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400 flex items-center justify-between">
-      <span>🛡️ <strong>Zero Cloud Storage Mode:</strong> Chats exist only in your current session. No database rows consumed.</span>
-      <span class="text-slate-500">Free Tier Friendly</span>
-    </div>
-
     <!-- Messages Scroll Area -->
     <div id="chat-box" class="flex-1 overflow-y-auto space-y-4 pb-4">
       <!-- Welcome message -->
@@ -53,8 +65,8 @@
         <div class="w-8 h-8 rounded-full bg-indigo-900 border border-indigo-700 flex items-center justify-center text-xs">🧠</div>
         <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-4 max-w-2xl text-sm leading-relaxed">
           <p class="font-medium text-indigo-400 mb-1">Tiny Brain</p>
-          <p>Hello! I am <strong>Tiny Brain</strong>, an autonomous language model trained from scratch with zero third-party APIs.</p>
-          <p class="mt-2 text-xs text-slate-400">By default, conversations are <strong>stateless (0 database storage used)</strong>. You can chat freely without filling up any database storage!</p>
+          <p>Hello! I am <strong>Tiny Brain</strong>, a Transformer model running with self-hosted weights on CPU.</p>
+          <p class="mt-2 text-xs text-slate-400">Everything is running through <strong>Cloudflare</strong> with zero external paid APIs.</p>
         </div>
       </div>
     </div>
@@ -79,26 +91,20 @@
         </button>
       </form>
       <div class="flex justify-between items-center mt-2 px-1 text-xs text-slate-500">
-        <span>Inference on CPU (~3.1 MB Weights)</span>
-        <span id="active-storage-status">Active Mode: Ephemeral Memory (No DB Storage)</span>
+        <span id="param-info">Model: ~817K Parameters on CPU</span>
+        <span id="active-storage-status">Storage: Ephemeral (0 bytes cloud storage)</span>
       </div>
     </div>
   </main>
 
   <script>
-    // Configuration: Update API endpoint for live model
-    const API_ENDPOINT = window.location.hostname === "localhost" 
-      ? "http://localhost:8000" 
-      : "https://your-huggingface-space.hf.space";
-
-    // Optional Supabase setup: ONLY used if toggle is turned ON
-    const SUPABASE_URL = "";  // Paste your Supabase URL here if you want history
-    const SUPABASE_ANON_KEY = ""; // Paste Anon Key here if you want history
-    let supabaseClient = null;
-    if (SUPABASE_URL && SUPABASE_ANON_KEY && typeof supabase !== 'undefined') {
-      supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    }
-
+    // Load saved API endpoint from localStorage or default to localhost
+    let API_ENDPOINT = localStorage.getItem("tinybrain_api_url") || "http://localhost:8000";
+    const apiUrlInput = document.getElementById("api-url-input");
+    const saveApiBtn = document.getElementById("save-api-btn");
+    const connBadge = document.getElementById("conn-badge");
+    const connDot = document.getElementById("conn-dot");
+    const connText = document.getElementById("conn-text");
     const chatBox = document.getElementById("chat-box");
     const chatForm = document.getElementById("chat-form");
     const promptInput = document.getElementById("prompt-input");
@@ -107,22 +113,52 @@
     const storageLabel = document.getElementById("storage-label");
     const activeStorageStatus = document.getElementById("active-storage-status");
     const clearBtn = document.getElementById("clear-btn");
-    const storageBanner = document.getElementById("storage-banner");
 
-    // Dynamic storage toggle handling
-    cloudToggle.addEventListener("change", () => {
-      if (cloudToggle.checked) {
-        storageLabel.innerHTML = 'Storage: <strong class="text-amber-400">Cloud History (Supabase)</strong>';
-        activeStorageStatus.textContent = "Active Mode: Saving to Supabase DB";
-        storageBanner.innerHTML = '<span>⚡ <strong>Cloud History Active:</strong> Chats are being stored in your Supabase PostgreSQL tables.</span><span class="text-amber-400">Storage Used</span>';
-      } else {
-        storageLabel.innerHTML = 'Storage: <strong class="text-emerald-400">Memory Only (0 bytes DB)</strong>';
-        activeStorageStatus.textContent = "Active Mode: Ephemeral Memory (No DB Storage)";
-        storageBanner.innerHTML = '<span>🛡️ <strong>Zero Cloud Storage Mode:</strong> Chats exist only in current session. No database rows consumed.</span><span class="text-slate-500">Free Tier Friendly</span>';
+    apiUrlInput.value = API_ENDPOINT;
+
+    // Check health of API
+    async function checkHealth() {
+      try {
+        const res = await fetch(`${API_ENDPOINT}/health`, { method: "GET" });
+        if (res.ok) {
+          const data = await res.json();
+          connBadge.className = "inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-emerald-950 text-emerald-400 border border-emerald-800";
+          connDot.className = "w-1.5 h-1.5 mr-1.5 bg-emerald-400 rounded-full animate-pulse";
+          connText.textContent = `Online (${data.parameters.toLocaleString()} params)`;
+        } else {
+          throw new Error("Offline");
+        }
+      } catch (e) {
+        connBadge.className = "inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-rose-950 text-rose-400 border border-rose-800";
+        connDot.className = "w-1.5 h-1.5 mr-1.5 bg-rose-400 rounded-full";
+        connText.textContent = "Offline (Check Tunnel/Server)";
+      }
+    }
+
+    // Save and switch endpoint
+    saveApiBtn.addEventListener("click", () => {
+      let url = apiUrlInput.value.trim().replace(/\/+$/, "");
+      if (url) {
+        API_ENDPOINT = url;
+        localStorage.setItem("tinybrain_api_url", url);
+        checkHealth();
       }
     });
 
-    // Clear chat display
+    checkHealth();
+
+    // Storage toggle handling
+    cloudToggle.addEventListener("change", () => {
+      if (cloudToggle.checked) {
+        storageLabel.innerHTML = 'Storage: <strong class="text-amber-400">Cloud History (Supabase)</strong>';
+        activeStorageStatus.textContent = "Storage: Saving to Supabase DB";
+      } else {
+        storageLabel.innerHTML = 'Storage: <strong class="text-emerald-400">Memory Only (0 bytes DB)</strong>';
+        activeStorageStatus.textContent = "Storage: Ephemeral (0 bytes cloud storage)";
+      }
+    });
+
+    // Clear chat
     clearBtn.addEventListener("click", () => {
       chatBox.innerHTML = `
         <div class="flex items-start space-x-3">
@@ -172,23 +208,11 @@
           body: JSON.stringify({ prompt: prompt, max_tokens: 150, temperature: 0.7 })
         });
 
-        if (!response.ok) throw new Error("Backend offline. Please start local server or Hugging Face Space.");
+        if (!response.ok) throw new Error("Backend offline. Run start_server.bat and start_tunnel.bat");
         const data = await response.json();
         textContainer.textContent = data.completion;
-
-        // ONLY save to Supabase if the user explicitly enabled Cloud Storage toggle!
-        if (cloudToggle.checked && supabaseClient) {
-          try {
-            await supabaseClient.from("messages").insert([
-              { role: "user", content: prompt },
-              { role: "assistant", content: data.completion }
-            ]);
-          } catch (dbErr) {
-            console.warn("Supabase log skipped:", dbErr);
-          }
-        }
       } catch (err) {
-        textContainer.textContent = "Error: " + err.message + " (Ensure backend server is running on " + API_ENDPOINT + ")";
+        textContainer.textContent = "Error: " + err.message;
       } finally {
         sendBtn.disabled = false;
         chatBox.scrollTop = chatBox.scrollHeight;

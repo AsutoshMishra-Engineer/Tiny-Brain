@@ -19,6 +19,10 @@ checkpoints/*.tmp
 .env.local
 *.log
 
+# Cloudflare Tunnel Binary
+cloudflared.exe
+*.exe
+
 # OS generated files
 .DS_Store
 Thumbs.db
