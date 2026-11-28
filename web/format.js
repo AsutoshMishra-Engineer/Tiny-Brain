@@ -234,14 +234,20 @@
     }
   }
 
+  // Corpus answers are one line each, so multi-line code is written inside a fence with the
+  // two characters \n marking each line break: ```python\ndef f(x):\n    return x```
+  function unescapeBlock(code) {
+    return code.replace(/\\n/g, "\n").replace(/^\n+/, "").replace(/\n+$/, "");
+  }
+
   function segment(text) {
     const out = [];
     if (!text) return out;
-    const fence = /```([\w+-]*)[ \t]*\n?([\s\S]*?)```/g;
+    const fence = /```([\w+#-]*)[ \t]*(?:\n|(?=\\n))?([\s\S]*?)```/g;
     let pos = 0, m;
     while ((m = fence.exec(text))) {
       if (m.index > pos) segmentProse(text.slice(pos, m.index), out);
-      out.push({ type: "block", value: m[2].replace(/\n$/, ""), lang: m[1] || "", raw: m[0] });
+      out.push({ type: "block", value: unescapeBlock(m[2]), lang: m[1] || "", raw: m[0] });
       pos = m.index + m[0].length;
     }
     if (pos < text.length) segmentProse(text.slice(pos), out);
