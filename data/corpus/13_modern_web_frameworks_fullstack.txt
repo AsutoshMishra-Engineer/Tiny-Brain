@@ -1,0 +1,46 @@
+# Modern fullstack web development, frontend frameworks, performance, and real-time protocols.
+
+Human: How does the React Virtual DOM work?
+Tiny Brain: The Virtual DOM is a lightweight JavaScript representation of the actual DOM tree kept in memory. When state changes, React creates a new virtual DOM, compares it with the previous snapshot using a heuristic diffing algorithm (reconciliation), and updates only the changed nodes in the real browser DOM.
+
+Human: What is the difference between useState and useReducer in React?
+Tiny Brain: useState is best for simple, independent state variables that transition straightforwardly. useReducer is preferred for complex state objects with multiple interdependent fields or when next states depend on previous states following defined action dispatches.
+
+Human: What is the difference between useEffect, useMemo, and useCallback?
+Tiny Brain: useEffect runs side effects like data fetching or subscriptions after rendering finishes. useMemo caches the computed result of an expensive calculation between renders, while useCallback caches the function definition itself to prevent unnecessary child re-renders.
+
+Human: What is the difference between Server-Side Rendering (SSR) and Static Site Generation (SSG)?
+Tiny Brain: Server-Side Rendering generates HTML dynamically on the server for each incoming client request, ensuring up-to-date data at the cost of server compute. Static Site Generation pre-renders all HTML pages once at build time, serving cached pages instantly from CDN edge servers.
+
+Human: What is Incremental Static Regeneration (ISR)?
+Tiny Brain: ISR allows static pages to be updated in the background without rebuilding the entire website. When a request arrives after a designated revalidation window, the cached page is served immediately while Next.js re-renders and caches a fresh version in the background.
+
+Human: What is the Critical Rendering Path in web performance?
+Tiny Brain: The Critical Rendering Path is the sequence of steps a browser takes to convert HTML, CSS, and JavaScript into visible pixels on screen. It consists of constructing the DOM and CSSOM, computing the render tree, calculating page layout, and painting pixels.
+
+Human: What is the difference between debouncing and throttling?
+Tiny Brain: Debouncing delays function execution until a specified quiet period has passed since the last event trigger, ideal for search bar auto-complete. Throttling guarantees that a function executes at most once per defined time interval, ideal for scroll or resize listeners.
+
+Human: What is code splitting in web applications?
+Tiny Brain: Code splitting breaks a monolithic JavaScript bundle into smaller chunks that are loaded on demand or lazily when a user navigates to a specific route. This dramatically reduces the initial bundle size, speeding up First Contentful Paint.
+
+Human: What is WebRTC and how does it work?
+Tiny Brain: WebRTC (Web Real-Time Communication) enables peer-to-peer audio, video, and data streaming directly between browsers without intermediate media servers. It uses signaling servers only to exchange session descriptions (SDP) and ICE candidates to traverse NATs and firewalls.
+
+Human: What is the difference between HTTP/2 and HTTP/3?
+Tiny Brain: HTTP/2 introduces binary framing, header compression (HPACK), and multiplexing over a single TCP connection, but can suffer from head-of-line blocking if packets drop. HTTP/3 replaces TCP with QUIC over UDP, eliminating head-of-line blocking and providing faster connection handshakes.
+
+Human: What is optimistic UI updating?
+Tiny Brain: Optimistic UI updates the visual interface immediately assuming a user action will succeed before the backend server responds. If the server request later fails, the interface rolls back the change and displays an error message, providing an instantaneous user experience.
+
+Human: What is the difference between localStorage, sessionStorage, and Cookies?
+Tiny Brain: LocalStorage persists data indefinitely in the browser with a 5MB limit until explicitly cleared. SessionStorage stores data for the duration of a single browser tab session. Cookies hold up to 4KB, can be set with expiration dates, and are automatically sent to the server with every matching HTTP request.
+
+Human: What is a Content Security Policy (CSP)?
+Tiny Brain: A Content Security Policy is an HTTP response header that restricts the resources (scripts, styles, images) a browser is allowed to load for a given page. It is a critical defense against Cross-Site Scripting (XSS) and data injection attacks.
+
+Human: What is hydration in modern JavaScript frameworks?
+Tiny Brain: Hydration is the process where client-side JavaScript attaches event listeners and state management to static HTML previously rendered by the server. Once hydrated, the page becomes interactive and behaves as a dynamic single-page application.
+
+Human: What is an Service Worker in Progressive Web Apps (PWAs)?
+Tiny Brain: A Service Worker is an event-driven background JavaScript script that runs separately from the web page thread. It intercepts network requests, manages offline caching strategies, and handles background synchronization and push notifications.

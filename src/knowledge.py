@@ -44,7 +44,12 @@ ALIASES = {
     "jwt": "json web token", "grpc": "remote procedure call",
     "sse": "server sent event", "ws": "websocket",
     "gil": "global interpreter lock", "etl": "extract transform load",
-    "elt": "extract load transform",
+    "elt": "extract load transform", "ssr": "server side rendering",
+    "ssg": "static site generation", "isr": "incremental static regeneration",
+    "dom": "document object model", "vdom": "virtual document object model",
+    "webrtc": "web real time communication", "csp": "content security policy",
+    "pwa": "progressive web app", "tdd": "test driven development",
+    "di": "dependency injection", "e2e": "end to end",
     # Cloud & DevOps
     "k8s": "kubernetes", "iac": "infrastructure as code",
     "cicd": "continuous integration continuous deployment",
