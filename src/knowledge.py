@@ -43,6 +43,15 @@ ALIASES = {
     "crud": "create read update delete", "cors": "cross origin resource sharing",
     "jwt": "json web token", "grpc": "remote procedure call",
     "sse": "server sent event", "ws": "websocket",
+    "gil": "global interpreter lock", "etl": "extract transform load",
+    "elt": "extract load transform",
+    # Cloud & DevOps
+    "k8s": "kubernetes", "iac": "infrastructure as code",
+    "cicd": "continuous integration continuous deployment",
+    "ci": "continuous integration", "cd": "continuous deployment",
+    "aws": "amazon web services", "s3": "simple storage service",
+    "ec2": "elastic compute cloud", "iam": "identity and access management",
+    "vpc": "virtual private cloud",
     # Data Structures & Algorithms
     "dsa": "data structure algorithm", "dp": "dynamic programming",
     "dfs": "depth first search", "bfs": "breadth first search",

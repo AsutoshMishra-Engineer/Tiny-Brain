@@ -1,0 +1,61 @@
+# Advanced Python internals, numerical computing (NumPy/Pandas), concurrency, and data engineering.
+
+Human: How does NumPy broadcasting work?
+Tiny Brain: Broadcasting allows NumPy to perform arithmetic operations on arrays of different shapes without making unneeded copies in memory. Two dimensions are compatible when they are equal or when one of them is 1, trailing dimensions are matched first, and missing leading dimensions are automatically padded with 1.
+
+Human: What is the difference between a view and a copy in NumPy?
+Tiny Brain: A view is a new array object that looks at the exact same underlying memory buffer as the original array, so modifying the view modifies the original. A copy allocates completely new memory and duplicates the data, isolating modifications from the original.
+
+Human: What does the term contiguous memory mean in NumPy?
+Tiny Brain: Contiguous memory means array elements are stored in adjacent, unbroken bytes in RAM. In C-contiguous (row-major) order, elements of each row are stored side by side, which optimizes CPU cache utilization when iterating across rows.
+
+Human: What is vectorization in NumPy and why is it faster than Python loops?
+Tiny Brain: Vectorization executes operations on entire arrays at once using compiled, pre-optimized C and SIMD CPU instructions. It eliminates the overhead of dynamic Python type checks, reference counting, and bytecode interpretation inside the loop.
+
+Human: What is the difference between loc and iloc in Pandas?
+Tiny Brain: The loc indexer is label-based, selecting rows and columns using their index names or boolean arrays, and its end boundary is inclusive. The iloc indexer is integer position-based, selecting elements by numerical zero-indexed positions from 0 to n-1, and its end boundary is exclusive.
+
+Human: Why is pandas apply() slower than vectorized operations?
+Tiny Brain: The apply() method passes data row by row or column by column through a standard Python function, falling back to Python bytecode execution. Vectorized operations run directly in low-level compiled C, executing in a fraction of the time.
+
+Human: What is the difference between merge, join, and concat in Pandas?
+Tiny Brain: Concat stacks two or more DataFrames along a specified axis (rows or columns). Merge combines DataFrames based on matching values in common columns, similar to SQL joins. Join combines DataFrames primarily based on their index labels.
+
+Human: What is the Python Global Interpreter Lock (GIL)?
+Tiny Brain: The GIL is a mutex in CPython that protects access to Python objects, preventing multiple native threads from executing Python bytecode simultaneously on separate CPU cores. It simplifies memory management and C extension integration, but means CPU-bound tasks must use multiprocessing rather than multithreading to achieve true parallelism.
+
+Human: When should you use multiprocessing versus multithreading in Python?
+Tiny Brain: Use multiprocessing for CPU-bound tasks, such as numerical computations or image processing, because separate process memory spaces bypass the GIL and utilize multiple CPU cores. Use multithreading for I/O-bound tasks, like network requests or file reads, where threads release the GIL while waiting for external responses.
+
+Human: How does the asyncio event loop work in Python?
+Tiny Brain: The asyncio event loop runs on a single thread and manages a queue of asynchronous tasks and coroutines. When a coroutine hits an await statement for an I/O operation, it yields execution back to the event loop, allowing the loop to run other ready tasks until the I/O completes.
+
+Human: What is the difference between asyncio.gather and asyncio.wait?
+Tiny Brain: asyncio.gather runs multiple awaitable tasks concurrently and returns their results in the exact order the tasks were submitted once all complete. asyncio.wait accepts a collection of tasks and returns sets of completed and pending tasks based on conditions like FIRST_COMPLETED or ALL_COMPLETED.
+
+Human: What is a context manager in Python and how do __enter__ and __exit__ work?
+Tiny Brain: A context manager manages resources cleanly using the with statement. The __enter__ method sets up the resource and optionally returns it, while the __exit__ method is guaranteed to run upon leaving the block, handling cleanup and error handling even if exceptions occur.
+
+Human: What is a Python generator and how does yield work?
+Tiny Brain: A generator is a function that produces a sequence of values lazily on demand using the yield keyword. Unlike standard functions that return once and terminate, a generator pauses its execution and preserves its local state, resuming from that exact spot on the next call to next().
+
+Human: What is the difference between deepcopy and shallow copy in Python?
+Tiny Brain: A shallow copy constructs a new collection object but inserts references to the original child objects, so mutating a nested list affects both copies. A deep copy recursively duplicates the collection and all nested objects, creating completely independent copies.
+
+Human: What are Python dataclasses and what advantages do they provide?
+Tiny Brain: The dataclass decorator automatically generates boilerplate methods like __init__, __repr__, and __eq__ based on class-level type annotations. This reduces repetitive code, enforces structured data modeling, and optionally supports immutability with frozen=True.
+
+Human: What is the difference between ETL and ELT in data engineering?
+Tiny Brain: In ETL (Extract, Transform, Load), raw data is extracted from sources, transformed on a dedicated processing server, and loaded into the database. In ELT (Extract, Load, Transform), raw data is loaded directly into a scalable cloud data warehouse and transformed in place using the warehouse's distributed SQL engine.
+
+Human: What is Apache Parquet and why is it preferred over CSV in big data?
+Tiny Brain: Apache Parquet is a columnar, compressed, and binary file format designed for efficient analytical queries. Unlike row-based CSV files that require scanning every column, Parquet allows queries to read only the specific columns needed, reducing disk I/O and boosting query speeds by up to ten times.
+
+Human: What is the difference between a Data Lake and a Data Warehouse?
+Tiny Brain: A Data Warehouse stores structured, filtered, and cleaned data optimized for fast business intelligence and SQL reporting. A Data Lake stores massive volumes of raw, unprocessed data in any format (structured, semi-structured, or unstructured) for future processing, data science, and machine learning.
+
+Human: What is data normalization versus denormalization?
+Tiny Brain: Normalization organizes database tables to minimize redundancy and prevent update anomalies by separating data across related tables using foreign keys. Denormalization intentionally introduces controlled redundancy into tables to eliminate costly SQL joins and accelerate read queries in analytical workloads.
+
+Human: What is an index in a database and how does it speed up queries?
+Tiny Brain: A database index is an auxiliary data structure, typically a B-Tree or B+ Tree, that maps column values to their physical disk row locations. It allows the database engine to search in O(log n) time instead of performing an expensive O(n) full table scan.
