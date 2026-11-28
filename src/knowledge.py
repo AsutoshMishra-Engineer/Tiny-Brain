@@ -23,7 +23,7 @@ STOP_WORDS = {
     "for", "from", "by", "with", "about", "as", "and", "or", "but", "if", "so", "than", "then",
     "there", "here", "please", "tell", "explain", "describe", "define", "give", "know", "mean",
     "meant", "meaning", "some", "any", "much", "many", "very", "really", "just", "also", "like",
-    "s", "t", "u", "ur", "pls", "plz", "kindly", "want", "need", "help", "let", "us",
+    "s", "t", "u", "ur", "pls", "plz", "kindly", "want", "need", "needed", "use", "used", "help", "let", "us",
 }
 
 # Common abbreviations and spellings mapped to one form, so "ml" matches "machine learning".
@@ -40,7 +40,9 @@ ALIASES = {
     # Programming & Web
     "js": "javascript", "py": "python", "maths": "math", "mathematics": "math",
     "api": "application programming interface", "rest": "representational state transfer",
-    "crud": "create read update delete",
+    "crud": "create read update delete", "cors": "cross origin resource sharing",
+    "jwt": "json web token", "grpc": "remote procedure call",
+    "sse": "server sent event", "ws": "websocket",
     # Data Structures & Algorithms
     "dsa": "data structure algorithm", "dp": "dynamic programming",
     "dfs": "depth first search", "bfs": "breadth first search",

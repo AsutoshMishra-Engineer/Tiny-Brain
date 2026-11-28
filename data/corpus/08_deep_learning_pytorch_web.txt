@@ -1,0 +1,130 @@
+# Deep learning mathematics, optimization, PyTorch internals, and modern web systems.
+
+Human: Why do we use AdamW instead of standard Adam in Transformers?
+Tiny Brain: Standard Adam adds L2 regularization to the loss, which couples weight decay with gradient moments and causes weights with frequent updates to decay less. AdamW decouples weight decay so it directly subtracts a fraction of the weight at each step, ensuring consistent regularization across all parameters.
+
+Human: What is learning rate warmup and why is it needed?
+Tiny Brain: Learning rate warmup starts optimization with a small learning rate and gradually increases it to the target value over the first few hundred or thousand steps. This prevents large, destabilizing gradient updates early in training when attention weights and Adam's moving averages are still poorly estimated.
+
+Human: When should you use Cross-Entropy Loss versus Mean Squared Error?
+Tiny Brain: Cross-Entropy Loss is used for classification tasks where output probabilities are compared against discrete categorical labels, producing strong gradients when predictions are wrong. Mean Squared Error is used for regression tasks where the goal is to predict continuous numerical values.
+
+Human: What is gradient clipping and how does it prevent exploding gradients?
+Tiny Brain: Gradient clipping rescales the gradient vector if its L2 norm exceeds a specified maximum threshold. This bounds the update step size and prevents optimization from diverging when deep Transformer layers produce extremely large gradients.
+
+Human: What is the difference between L1 and L2 regularization?
+Tiny Brain: L1 regularization adds the sum of absolute weight values to the loss, driving non-essential weights to exactly zero to produce sparse models. L2 regularization adds the sum of squared weights, penalizing large weights smoothly without forcing them to zero.
+
+Human: Why do Transformers use Layer Normalization instead of Batch Normalization?
+Tiny Brain: Batch Normalization calculates statistics across the batch dimension, which fails when batch sizes are small or sentence lengths vary. Layer Normalization normalizes across all features for a single token independently of batch size, making it stable for autoregressive sequence modeling.
+
+Human: What is Dropout and how does it prevent overfitting?
+Tiny Brain: Dropout randomly zeroes out a fraction of activations during each training step with probability p and scales the remaining values by 1 / (1 - p). This prevents individual neurons from co-adapting and forces the network to learn redundant, robust feature representations.
+
+Human: What are residual connections and why are they necessary in deep networks?
+Tiny Brain: Residual connections add the input of a layer directly to its output, computing output = F(x) + x. This creates an uninterrupted gradient highway during backpropagation, solving the vanishing gradient problem and allowing networks with dozens of layers to train smoothly.
+
+Human: What causes the vanishing gradient problem?
+Tiny Brain: The vanishing gradient problem occurs when backpropagated gradients are multiplied across many layers with derivative magnitudes less than one, such as sigmoid or tanh activations. By the time the gradient reaches early layers, it shrinks exponentially toward zero, preventing those layers from learning.
+
+Human: How does the Scaled Dot-Product Attention formula work?
+Tiny Brain: Scaled dot-product attention computes Attention(Q, K, V) = softmax(Q * K^T / sqrt(d_k)) * V. Multiplying Q and K measures similarity between tokens, dividing by sqrt(d_k) prevents logits from growing too large and saturating the softmax, and multiplying by V computes the weighted representation.
+
+Human: What are query, key, and value in self-attention?
+Tiny Brain: In self-attention, each input token is linearly projected into three vectors: a Query representing what the token is looking for, a Key representing what the token contains, and a Value representing the content to extract if a match occurs.
+
+Human: Why is positional encoding necessary in Transformers?
+Tiny Brain: Self-attention processes all tokens in parallel and contains no inherent awareness of sequence order. Positional encodings add order-dependent mathematical vectors to token embeddings so the model can distinguish between words based on their positions in the sentence.
+
+Human: What is the computational complexity of standard self-attention?
+Tiny Brain: Standard self-attention has a time and memory complexity of O(N^2 * d), where N is the sequence length and d is the embedding dimension. The quadratic dependence on N arises because every token computes an attention score against every other token in the sequence.
+
+Human: What is FlashAttention?
+Tiny Brain: FlashAttention is an exact, IO-aware attention algorithm that tiles the computation of attention into blocks loaded into fast GPU SRAM. It computes softmax incrementally without materializing the large N-by-N attention matrix in slow GPU HBM, speeding up training and reducing memory usage.
+
+Human: What is a KV cache in language model inference?
+Tiny Brain: During autoregressive generation, previous tokens do not change, so their Key and Value vectors remain identical. A KV cache stores these past vectors in memory so each new token only needs to compute one new query against the cached keys and values, reducing per-token generation complexity from O(N^2) to O(N).
+
+Human: What is LoRA (Low-Rank Adaptation)?
+Tiny Brain: LoRA is a parameter-efficient fine-tuning technique that freezes the pre-trained model weights and injects trainable low-rank decomposition matrices into each Transformer layer. This allows adaptation with less than one percent of the original parameter count, drastically reducing memory and storage costs.
+
+Human: What is model quantization?
+Tiny Brain: Quantization reduces the numerical precision of weights and activations from 32-bit floating point (FP32) to 16-bit, 8-bit, or 4-bit representations. This cuts memory usage by two to eight times and speeds up inference on modern hardware with minimal accuracy loss.
+
+Human: What is Perplexity in language modeling?
+Tiny Brain: Perplexity is the exponential of the cross-entropy loss over a text sequence. It represents the effective branching factor of the model, where a lower perplexity means the model is less surprised by the test text and predicts next tokens with greater confidence.
+
+Human: What is temperature sampling in text generation?
+Tiny Brain: Temperature divides logits by a constant T before applying the softmax function. Setting T near zero makes generation greedy and deterministic, while setting T higher flattens the probability distribution, encouraging more diverse and creative token choices.
+
+Human: What is Top-k sampling?
+Tiny Brain: Top-k sampling restricts the next-token candidate pool to the k tokens with the highest probabilities, redistributing the softmax probability mass among only those top choices. This prevents the model from selecting low-probability nonsense words from the long tail.
+
+Human: What is Top-p (nucleus) sampling?
+Tiny Brain: Top-p sampling dynamically selects the smallest set of tokens whose cumulative probability exceeds threshold p, such as 0.9. This adapts the candidate pool size based on model confidence, considering many words when uncertainty is high and few words when confidence is strong.
+
+Human: What does optimizer.zero_grad() do in PyTorch?
+Tiny Brain: PyTorch accumulates gradients in tensor .grad buffers by default on every backward() call. Calling optimizer.zero_grad() clears these accumulated values before the current step so gradients from previous batches do not corrupt the current update.
+
+Human: What is the difference between model.eval() and torch.no_grad() in PyTorch?
+Tiny Brain: model.eval() changes the behavior of specific layers such as Dropout and BatchNorm for evaluation, but still allows gradient tracking. torch.no_grad() is a context manager that deactivates the autograd engine entirely, saving memory and compute during inference.
+
+Human: What does tensor.detach() do in PyTorch?
+Tiny Brain: tensor.detach() creates a new tensor that shares the underlying storage with the original tensor but is disconnected from the computational graph. In-place operations on the detached tensor will not track gradients back to earlier layers.
+
+Human: What is the difference between a PyTorch Dataset and a DataLoader?
+Tiny Brain: A PyTorch Dataset defines how to load individual samples and labels via __len__ and __getitem__. A DataLoader wraps the Dataset to handle automatic batching, shuffling, multi-process data loading, and memory pinning.
+
+Human: How does backpropagation compute gradients through a computational graph?
+Tiny Brain: PyTorch records operations performed on tensors with requires_grad=True as a directed acyclic graph. When loss.backward() is called, the autograd engine traverses this graph from output to inputs using the chain rule of calculus, calculating partial derivatives for every trainable parameter.
+
+Human: What is gradient accumulation in PyTorch?
+Tiny Brain: Gradient accumulation runs several forward and backward passes while delaying optimizer.step() and optimizer.zero_grad() until N mini-batches have run. This simulates a larger effective batch size that would otherwise exceed GPU memory limits.
+
+Human: What is mixed precision training in PyTorch?
+Tiny Brain: Mixed precision training uses torch.cuda.amp.autocast to execute math-heavy operations like linear layers in fast 16-bit precision while maintaining 32-bit master weights for optimizer updates. This cuts memory usage in half and accelerates training on modern GPUs.
+
+Human: What is the difference between model.parameters() and model.state_dict()?
+Tiny Brain: model.parameters() returns a Python generator yielding the actual trainable torch.nn.Parameter tensors. model.state_dict() returns an ordered dictionary mapping layer names to copies of parameter and buffer tensors, commonly used for saving and loading checkpoints.
+
+Human: What is a REST API?
+Tiny Brain: A REST API is an architectural style that exposes resources through standard HTTP methods like GET, POST, PUT, and DELETE over stateless URLs. It typically exchanges data in JSON format and relies on standard HTTP status codes for responses.
+
+Human: What is the difference between REST and GraphQL?
+Tiny Brain: REST exposes fixed endpoints that return predetermined data structures, which can lead to over-fetching or under-fetching. GraphQL provides a single endpoint where clients submit precise queries specifying exactly the fields they need, reducing payload size.
+
+Human: What is gRPC and when should you use it?
+Tiny Brain: gRPC is a high-performance remote procedure call framework built on HTTP/2 and Protocol Buffers binary serialization. It is ideal for internal microservice communication because it offers lower latency, bidirectional streaming, and strictly typed contracts compared to JSON REST APIs.
+
+Human: What is the difference between Server-Sent Events (SSE) and WebSockets?
+Tiny Brain: Server-Sent Events are lightweight, unidirectional connections over standard HTTP where the server streams text chunks to the client, making SSE ideal for LLM token streaming. WebSockets establish a full-duplex, bidirectional TCP connection suitable for interactive chat and real-time multiplayer applications.
+
+Human: What is CORS (Cross-Origin Resource Sharing)?
+Tiny Brain: CORS is a browser security mechanism that restricts web pages from making API requests to a domain different from the one that served the page. Servers must send Access-Control-Allow-Origin headers to explicitly authorize the requesting frontend domain.
+
+Human: What is a CORS preflight request?
+Tiny Brain: A CORS preflight is an automatic HTTP OPTIONS request sent by the browser before a cross-origin request that uses non-simple headers or methods like PUT or DELETE. The server must respond with allowed methods and headers before the browser sends the actual request.
+
+Human: What is a JSON Web Token (JWT)?
+Tiny Brain: A JWT is a compact, URL-safe string containing three base64-encoded segments: a header, a payload, and a cryptographic signature. It enables stateless authentication because the server verifies token authenticity via the signature without querying a database on every request.
+
+Human: What is a Reverse Proxy and why is it used?
+Tiny Brain: A reverse proxy sits in front of backend servers and intercepts client requests, handling SSL termination, load balancing, caching, and rate limiting. Examples include Nginx and Cloudflare, which protect origin servers from direct exposure and traffic spikes.
+
+Human: What is the Token Bucket algorithm in rate limiting?
+Tiny Brain: The token bucket algorithm adds tokens to a bucket at a constant rate up to a maximum capacity. Each incoming request consumes one token; if tokens are available, the request proceeds, and if the bucket is empty, the request is rejected with HTTP 429.
+
+Human: What is the difference between a monolithic and a microservices architecture?
+Tiny Brain: A monolith compiles all business logic, database models, and endpoints into a single unified application, making development and deployment straightforward. Microservices break the application into independent, loosely coupled services communicating over APIs, facilitating scaling for large distributed teams.
+
+Human: What is Docker containerization?
+Tiny Brain: Docker packages an application together with its code, runtime, system libraries, and configuration into an isolated container image. This guarantees that software runs identically across local development machines, continuous integration runners, and production cloud servers.
+
+Human: What is CI/CD?
+Tiny Brain: CI/CD stands for Continuous Integration and Continuous Deployment. Continuous Integration automatically builds and tests code whenever changes are pushed to Git, while Continuous Deployment automatically deploys verified code to production environments without manual intervention.
+
+Human: What is the difference between horizontal and vertical scaling?
+Tiny Brain: Vertical scaling adds more CPU, RAM, or storage to a single server, which is simple but has a physical hardware ceiling. Horizontal scaling adds more independent server instances behind a load balancer, providing nearly limitless capacity and fault tolerance.
+
+Human: What is a Content Delivery Network (CDN)?
+Tiny Brain: A CDN is a globally distributed network of edge servers that cache static files, images, and API responses physically close to users. This reduces latency, saves origin server bandwidth, and protects against distributed denial of service attacks.
