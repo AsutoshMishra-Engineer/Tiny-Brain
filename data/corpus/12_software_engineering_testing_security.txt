@@ -1,0 +1,173 @@
+# Software engineering: design patterns, design principles, testing, and secure development.
+# Related entries elsewhere: OOP basics and unit testing in 03, SQL injection, XSS, CSRF and password salting in 09.
+
+Human: What is a design pattern?
+Tiny Brain: A design pattern is a proven, reusable solution to a problem that comes up again and again in software design. The best-known collection is the 1994 book Design Patterns by Gamma, Helm, Johnson, and Vlissides, known as the Gang of Four, which describes 23 patterns.
+
+Human: What are creational, structural, and behavioral design patterns?
+Tiny Brain: Creational patterns deal with how objects are created, such as Factory Method and Builder. Structural patterns deal with how classes and objects are combined into larger structures, such as Adapter and Facade. Behavioral patterns deal with how objects communicate and share responsibilities, such as Observer and Strategy.
+
+Human: What is the Factory Method pattern?
+Tiny Brain: The Factory Method pattern defines a method for creating an object and lets subclasses decide which concrete class to create. Client code works only with the common interface, so new product types can be added without changing it. For example, a Dialog class can have a create_button method that a WindowsDialog subclass overrides to return a Windows-style button.
+
+Human: What is the Abstract Factory pattern?
+Tiny Brain: The Abstract Factory pattern provides an interface for creating whole families of related objects without naming their concrete classes. For example, a DarkThemeFactory and a LightThemeFactory can each create a matching button, checkbox, and menu, so the parts of a user interface always fit together.
+
+Human: What is the difference between Factory Method and Abstract Factory?
+Tiny Brain: Factory Method creates one kind of product, and subclasses choose the concrete class by overriding a method. Abstract Factory creates a family of related products through a separate factory object that is passed to the client. An Abstract Factory is often built from several factory methods.
+
+Human: What is the Singleton pattern?
+Tiny Brain: The Singleton pattern ensures that a class has only one instance and provides a global point of access to it, for example a single configuration or logging object. Its drawbacks are hidden global state, harder unit testing, and extra care needed with multiple threads. Many developers prefer creating one instance and passing it where needed through dependency injection.
+
+Human: What is the Builder pattern?
+Tiny Brain: The Builder pattern constructs a complex object step by step instead of through one constructor with many parameters. Each method sets one part and the final build call returns the finished object, as in QueryBuilder().select("name").where("age > 18").build(). It makes code that creates objects with many optional settings easier to read.
+
+Human: What is the Adapter pattern?
+Tiny Brain: The Adapter pattern converts the interface of an existing class into the interface that client code expects, so classes that could not work together now can. It works like a travel plug adapter: for example, an adapter can wrap an old payment library so it matches the payment interface the rest of the application uses.
+
+Human: What is the Decorator pattern?
+Tiny Brain: The Decorator pattern adds behavior to an object by wrapping it in another object that has the same interface. Wrappers can be stacked, for example adding compression and then encryption around a file stream, without changing the original class. Python's @decorator syntax applies the same idea to functions.
+
+Human: What is the Facade pattern?
+Tiny Brain: The Facade pattern provides one simple interface in front of a complicated subsystem. For example, a VideoConverter class with a single convert method can hide the many codec, buffer, and file classes it uses internally. Clients become simpler and are not affected when the subsystem changes.
+
+Human: What is the Proxy pattern?
+Tiny Brain: A proxy is a stand-in object with the same interface as a real object that controls access to it. Proxies are used for lazy loading of expensive objects, access control, caching, logging, and representing objects on a remote server.
+
+Human: What is the difference between the Adapter, Decorator, and Proxy patterns?
+Tiny Brain: All three wrap another object, but for different reasons. An Adapter changes the interface so an object fits where it otherwise could not. A Decorator keeps the same interface and adds new behavior, while a Proxy keeps the same interface and controls access to the original object.
+
+Human: What is the Observer pattern?
+Tiny Brain: In the Observer pattern, an object called the subject keeps a list of observers and notifies all of them automatically when its state changes. It is the basis of event listeners, publish-subscribe systems, and user interfaces that update when data changes.
+
+Human: What is the Strategy pattern?
+Tiny Brain: The Strategy pattern puts each version of an algorithm in its own class behind a common interface, so the algorithm can be chosen or swapped at run time. For example, a checkout can accept a CardPayment or a UpiPayment strategy instead of using a long chain of if and else statements.
+
+Human: What is the Command pattern?
+Tiny Brain: The Command pattern turns a request into an object with an execute method, so requests can be stored, queued, logged, and undone. A text editor can keep a history of command objects and call an undo method on each one to support undo and redo.
+
+Human: What is the Iterator pattern?
+Tiny Brain: The Iterator pattern gives a way to visit the elements of a collection one at a time without exposing how the collection is stored. In Python, any object with __iter__ and __next__ methods is an iterator, which is what makes for loops work on lists, files, and generators.
+
+Human: What is dependency injection?
+Tiny Brain: Dependency injection means an object receives the objects it depends on from outside, usually through its constructor, instead of creating them itself. This makes it easy to swap in a fake database or service during tests, and it is a common way to apply the Dependency Inversion Principle.
+
+Human: What are the SOLID principles?
+Tiny Brain: SOLID is a set of five object-oriented design principles promoted by Robert C. Martin: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion. Together they aim to make code easier to understand, change, and test.
+
+Human: What is the Single Responsibility Principle?
+Tiny Brain: The Single Responsibility Principle says a class should have only one reason to change, meaning it should do one job. For example, a class that builds a report should not also save it to disk and email it, because changes to any of those jobs would all touch the same class.
+
+Human: What is the Open/Closed Principle?
+Tiny Brain: The Open/Closed Principle says software should be open for extension but closed for modification. You add new behavior by writing new code, such as a new subclass or strategy, instead of editing code that already works and is tested.
+
+Human: What is the Liskov Substitution Principle?
+Tiny Brain: The Liskov Substitution Principle, introduced by Barbara Liskov, says that objects of a subclass must work correctly anywhere an object of the parent class is expected. A classic violation is a Square subclass of Rectangle, where setting the width also changes the height and breaks code that expects a normal rectangle.
+
+Human: What is the Interface Segregation Principle?
+Tiny Brain: The Interface Segregation Principle says clients should not be forced to depend on methods they do not use. Instead of one large interface with print, scan, and fax methods, define small separate interfaces so a simple printer class only implements printing.
+
+Human: What is the Dependency Inversion Principle?
+Tiny Brain: The Dependency Inversion Principle says high-level code should not depend on low-level details; both should depend on abstractions. For example, an OrderService should depend on a PaymentGateway interface rather than on one specific payment library, so the library can be replaced without changing the service.
+
+Human: What is the difference between DRY and WET code?
+Tiny Brain: DRY, which stands for Don't Repeat Yourself, means every piece of knowledge should have a single, authoritative place in the code. WET code, jokingly "Write Everything Twice", repeats the same logic in several places, so a fix in one copy is easily missed in another. However, code that only looks similar but changes for different reasons should not be forced together.
+
+Human: What is YAGNI?
+Tiny Brain: YAGNI stands for You Aren't Gonna Need It, a principle from Extreme Programming. It means you should not build features or flexibility until they are actually needed, because guesses about the future are often wrong and unused code still has to be maintained.
+
+Human: What is the KISS principle?
+Tiny Brain: KISS stands for Keep It Simple, Stupid, and it means choosing the simplest design that solves the problem. Simple code is easier to read, test, and debug, while unnecessary complexity is a common source of bugs.
+
+Human: What is the difference between coupling and cohesion?
+Tiny Brain: Coupling measures how much one module depends on the internal details of other modules. Cohesion measures how closely the parts inside a single module belong together and work toward one purpose. Good design aims for loose coupling and high cohesion.
+
+Human: Why do high cohesion and loose coupling matter?
+Tiny Brain: With loose coupling, a change in one module rarely forces changes in others, so bugs and edits stay local. With high cohesion, each module has a clear purpose, which makes it easier to understand, reuse, and test on its own.
+
+Human: What is refactoring?
+Tiny Brain: Refactoring is improving the structure of existing code without changing what it does, for example by renaming variables, splitting long functions, or removing duplication. It is done in small steps with tests run after each step to confirm the behavior is unchanged.
+
+Human: What is technical debt?
+Tiny Brain: Technical debt is the future cost created by taking shortcuts in code to deliver faster now. Like financial debt, it charges interest: every later change takes longer until the code is cleaned up through refactoring.
+
+Human: What is a code smell?
+Tiny Brain: A code smell is a sign in the code that often points to a deeper design problem, even though the code still works. Common examples are very long functions, duplicated code, large classes that do too much, and long lists of parameters.
+
+Human: What is the difference between unit, integration, and end-to-end testing?
+Tiny Brain: A unit test checks one small piece of code, such as a single function, in isolation and runs in milliseconds. An integration test checks that several parts work together, such as your code with a real database. An end-to-end test checks a complete user journey through the whole running application, such as signing up and logging in through the browser.
+
+Human: What is the testing pyramid?
+Tiny Brain: The testing pyramid recommends many fast unit tests at the bottom, fewer integration tests in the middle, and only a few end-to-end tests at the top. End-to-end tests are valuable but slow and more likely to break for unrelated reasons, so most checks should be done at lower levels.
+
+Human: What is integration testing?
+Tiny Brain: Integration testing checks that separate modules or services work correctly together, for example that an API endpoint really saves data to the database and returns it. It catches problems such as wrong data formats or configuration that unit tests with fake dependencies cannot see.
+
+Human: What is end-to-end testing?
+Tiny Brain: End-to-end testing runs the whole application the way a real user would, usually by driving a web browser automatically with tools such as Playwright, Selenium, or Cypress. It confirms that complete workflows, from the user interface to the database, work together.
+
+Human: What is regression testing?
+Tiny Brain: Regression testing re-runs existing tests after a change to confirm that features which worked before still work. Automated test suites running in a CI pipeline on every commit are the usual way to do it.
+
+Human: What is test-driven development?
+Tiny Brain: Test-driven development (TDD) is a way of working where you write a failing test for a small piece of behavior before writing the code that makes it pass. Repeating this in short cycles produces code that is tested from the start and designed to be easy to test.
+
+Human: What is the Red-Green-Refactor cycle?
+Tiny Brain: Red-Green-Refactor is the three-step loop of TDD. Red: write a small test and watch it fail. Green: write the simplest code that makes it pass, then Refactor: clean up the code while keeping all tests passing.
+
+Human: What are the benefits and drawbacks of TDD?
+Tiny Brain: TDD gives a thorough test suite, catches bugs early, and encourages small, loosely coupled designs. Its drawbacks are slower progress at the start and the extra effort of maintaining many tests, and it is harder to apply when requirements are still very unclear.
+
+Human: What is a test double?
+Tiny Brain: A test double is any object that stands in for a real dependency during a test, such as a database, network service, or clock. The main kinds are dummies, stubs, spies, mocks, and fakes, which differ in how much behavior they have and what the test checks.
+
+Human: What is the difference between a mock and a stub?
+Tiny Brain: A stub returns fixed, prepared answers so the code under test receives the input it needs, and the test then checks the result. A mock records how it was called, and the test checks that the expected calls happened, such as send_email being called once with the right address. In Python, unittest.mock.Mock can act as either one.
+
+Human: What is code coverage?
+Tiny Brain: Code coverage is the percentage of your code that runs while the test suite executes. In Python it is measured with tools such as coverage.py or pytest-cov, and it shows which parts of the code have no tests at all.
+
+Human: What is the difference between line coverage and branch coverage?
+Tiny Brain: Line coverage, also called statement coverage, counts which lines were executed. Branch coverage requires every decision to be tested both ways, for example both the true and false outcome of an if statement. A test that only uses x = 5 for the code "if x > 0: y = 1" gives 100 percent line coverage but only 50 percent branch coverage.
+
+Human: Does 100 percent code coverage mean the code has no bugs?
+Tiny Brain: No. Coverage only shows that code was executed during tests, not that the tests checked the results correctly, so a test with no assertions can still reach 100 percent. Coverage is useful for finding untested code, but test quality matters more than the number.
+
+Human: What is mutation testing?
+Tiny Brain: Mutation testing measures how good your tests are by making small deliberate changes to the code, such as turning > into >=, and running the tests again. If the tests still pass, the change survived and the tests are too weak. Tools such as mutmut do this for Python.
+
+Human: What is a flaky test?
+Tiny Brain: A flaky test sometimes passes and sometimes fails without any change to the code. Common causes are timing assumptions, shared state between tests, real network calls, and randomness, and the fix is to remove the cause rather than simply re-run the test.
+
+Human: What is the Arrange-Act-Assert pattern?
+Tiny Brain: Arrange-Act-Assert is a simple structure for writing tests. Arrange sets up the data and objects, Act calls the code being tested, and Assert checks the result, which keeps each test short and easy to read.
+
+Human: What is the difference between black-box and white-box testing?
+Tiny Brain: Black-box testing checks a program's behavior from its inputs and outputs without looking at the code inside. White-box testing uses knowledge of the internal code to design tests, for example to make sure every branch is executed.
+
+Human: Why are bcrypt and Argon2 preferred over SHA-256 for hashing passwords?
+Tiny Brain: SHA-256 is designed to be fast, so an attacker with a GPU can try billions of password guesses per second against a stolen hash. bcrypt and Argon2 are deliberately slow, with an adjustable cost, and they include a random salt automatically. Argon2 also requires a large amount of memory for each guess, which makes attacks with GPUs and custom hardware much more expensive.
+
+Human: What is the work factor in bcrypt?
+Tiny Brain: The work factor, or cost, sets how many rounds bcrypt performs: the number of rounds is 2 raised to the cost. Each increase of one doubles the time needed per hash, so the cost can be raised over the years as computers get faster.
+
+Human: What is Argon2id?
+Tiny Brain: Argon2id is the recommended variant of Argon2, the algorithm that won the Password Hashing Competition in 2015. It combines protection against GPU cracking with protection against side-channel attacks, and you tune it with three settings: memory size, number of iterations, and degree of parallelism.
+
+Human: What is a pepper in password hashing?
+Tiny Brain: A pepper is a secret value added to every password before hashing, stored separately from the database, for example in server configuration or a hardware security module. Unlike a salt, it is the same for all users and kept secret, so an attacker who steals only the database cannot test guesses.
+
+Human: What is a timing attack?
+Tiny Brain: A timing attack learns secret information by measuring how long an operation takes. A normal string comparison stops at the first character that differs, so a comparison with a correct prefix takes slightly longer. By measuring many requests, an attacker can guess a secret token one character at a time.
+
+Human: How does constant-time comparison prevent timing attacks?
+Tiny Brain: A constant-time comparison checks every byte of both values, whether or not a difference has already been found, so the time taken does not reveal where the values differ. In Python use hmac.compare_digest, and in Node.js use crypto.timingSafeEqual, when comparing passwords, tokens, or signatures.
+
+Human: What is the difference between input sanitization and output encoding?
+Tiny Brain: Input validation and sanitization happen when data arrives: you check its type, length, and format and reject or clean anything unexpected. Output encoding happens when data is displayed: special characters are converted for that context, such as turning < into &lt; in HTML, so the browser shows the data as text instead of running it. Output encoding is the main defense against XSS, because the same input may be shown in many different contexts.
+
+Human: Why is allow-list input validation better than a block-list?
+Tiny Brain: An allow-list accepts only inputs that match what is expected, such as digits only for a phone number, and rejects everything else. A block-list tries to reject known bad inputs, but attackers can usually find a variation that is not on the list.
+
+Human: What is the OWASP Top 10?
+Tiny Brain: The OWASP Top 10 is a regularly updated list of the most critical security risks for web applications, published by the OWASP Foundation. It includes risks such as broken access control, injection, and cryptographic failures, and it is widely used as a starting checklist for secure development.
