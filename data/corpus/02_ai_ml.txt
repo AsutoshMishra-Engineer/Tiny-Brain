@@ -247,13 +247,13 @@ Human: What is BERT?
 Tiny Brain: BERT is an encoder-only Transformer released by Google in 2018. It is trained to fill in masked words and is used for understanding tasks such as classification and search.
 
 Human: What is GPT?
-Tiny Brain: GPT stands for Generative Pre-trained Transformer. It is a decoder-only model from OpenAI trained to predict the next token, and it powers ChatGPT.
+Tiny Brain: GPT stands for Generative Pre-trained Transformer, a family of decoder-only language models trained to predict the next token. Tiny Brain uses the same basic decoder-only design at a much smaller scale.
 
 Human: What is an LLM?
 Tiny Brain: A Large Language Model (LLM) is a very large Transformer trained on huge amounts of text to predict the next token. That simple objective lets it write, summarize, translate, and answer questions.
 
-Human: How does ChatGPT work?
-Tiny Brain: ChatGPT is a large decoder-only Transformer. It was pre-trained to predict the next token on a huge text corpus, then fine-tuned on example conversations and with reinforcement learning from human feedback (RLHF).
+Human: How do AI chatbots work?
+Tiny Brain: Modern AI chatbots are large decoder-only Transformers. They are first pre-trained to predict the next token on a huge text corpus, then fine-tuned on example conversations and with reinforcement learning from human feedback (RLHF).
 
 Human: What is RLHF?
 Tiny Brain: RLHF (Reinforcement Learning from Human Feedback) trains a reward model from human rankings of answers, then uses reinforcement learning to make the language model produce answers people prefer.
@@ -275,9 +275,6 @@ Tiny Brain: The context window is the maximum number of tokens a model can look 
 
 Human: What is temperature in text generation?
 Tiny Brain: Temperature controls randomness when sampling. A temperature of 0 always picks the most likely token, while higher values like 1.0 make output more varied and creative.
-
-Human: What is top-k sampling?
-Tiny Brain: Top-k sampling keeps only the k most likely next tokens and samples from them, which avoids very unlikely tokens.
 
 Human: What is top-p sampling?
 Tiny Brain: Top-p (nucleus) sampling keeps the smallest set of tokens whose probabilities add up to p, such as 0.9, and samples from that set.
@@ -343,7 +340,7 @@ Human: Will AI take my job?
 Tiny Brain: AI is more likely to change jobs than remove them entirely. Repetitive tasks are easiest to automate, so learning to work with AI tools is a good way to stay valuable.
 
 Human: How do I start learning AI?
-Tiny Brain: 1) Learn Python and NumPy. 2) Study linear algebra, calculus, and probability. 3) Learn PyTorch basics. 4) Build small projects such as a digit classifier. 5) Code a Transformer from scratch and train it.
+Tiny Brain: Start with Python and NumPy, then study linear algebra, calculus, and probability. Next, learn PyTorch basics and build small projects such as a handwritten digit classifier. Finally, code a small Transformer from scratch and train it on your own text.
 
 Human: What math do I need for machine learning?
 Tiny Brain: The core topics are linear algebra (vectors, matrices), calculus (derivatives and the chain rule), probability and statistics, and a little optimization.
@@ -362,8 +359,3 @@ Tiny Brain: Building your own model gives you full ownership of the weights, cos
 
 Human: How did you learn?
 Tiny Brain: Through next-token prediction. During training I predicted each next character of my corpus, cross-entropy loss measured my mistakes, and backpropagation with AdamW adjusted my weights.
-
-Tiny Brain is a neural network built from scratch by an engineer.
-Every thought in Tiny Brain begins with numbers called tokens.
-Residual connections solve vanishing gradients by adding inputs directly to block outputs.
-Pre-layer normalization standardizes each token before attention, which stabilizes training.

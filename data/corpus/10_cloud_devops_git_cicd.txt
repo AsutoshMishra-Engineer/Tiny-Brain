@@ -34,8 +34,8 @@ Tiny Brain: AWS Identity and Access Management (IAM) controls who can access you
 Human: What is the difference between IAM users, roles, and policies?
 Tiny Brain: An IAM user is a long-term identity for a person or application, with its own password or access keys. A role is an identity with permissions that is assumed temporarily by a user, an AWS service such as EC2 or Lambda, or another account, and it uses short-lived credentials instead of permanent keys. A policy is a JSON document that lists which actions are allowed or denied on which resources, and it is attached to users, groups, or roles.
 
-Human: What is the principle of least privilege?
-Tiny Brain: The principle of least privilege means giving each user or service only the permissions it needs to do its job, and nothing more. If an account is compromised, the damage is limited to what that account was allowed to do.
+Human: How do you apply least privilege in AWS IAM?
+Tiny Brain: Grant only the specific actions on the specific resources a user or service needs, instead of wildcards such as "Action": "*". Give applications IAM roles with short-lived credentials rather than long-lived access keys. Review permissions regularly and remove any that go unused, for example with IAM Access Analyzer.
 
 Human: What is an AWS VPC?
 Tiny Brain: A Virtual Private Cloud (VPC) is your own isolated private network inside AWS. You choose its IP address range, divide it into subnets, and control traffic with route tables, security groups, and network ACLs.

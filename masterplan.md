@@ -1,4 +1,16 @@
 # CUSTOM MINI-GPT: FULL ARCHITECTURE & EXECUTION MASTERPLAN
+
+> **Status note (November 2026).** This is the original plan. The system that was actually built differs from it in these ways. See `README.md` for how it works today.
+>
+> | Plan (below) | What was built |
+> |---|---|
+> | ~10.6M parameters: 6 layers, 6 heads, d_model 384, 256-token context | 1.8M parameters: 4 layers, 6 heads, d_model 192, 128-character context |
+> | Character or BPE tokenizer built from the data | Fixed character vocabulary of printable ASCII (100 tokens), stored inside the checkpoint |
+> | Model generates every answer | Answers come from a searchable knowledge base of Q&A pairs in `data/corpus/`. The model's own text is off by default because a model this small is not accurate enough. |
+> | Backend on Hugging Face Spaces | Backend on Render, plus a local server started by `start_tinybrain.bat` |
+> | `/generate` and `/stream` | Both exist, plus `/health`, with input validation and a per-IP rate limit |
+> | Supabase stores conversations | Not connected. The web page does not use Supabase, and `web/supabase_setup.sql` is optional. |
+
 **Specification Version:** 1.0.0  
 **Target Platform:** Local Bare-Metal (Intel 12th Gen Core i5-H / 16GB RAM) + Cloudflare Pages + Supabase Cloud  
 **Target Language/Runtime:** Python 3.10+ / PyTorch / FastAPI / Vanilla JS or React  

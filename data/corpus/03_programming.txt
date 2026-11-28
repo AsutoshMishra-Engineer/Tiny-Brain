@@ -165,9 +165,6 @@ Tiny Brain: JavaScript is the programming language of web browsers. It makes pag
 Human: What is an API?
 Tiny Brain: An API (Application Programming Interface) is a defined way for programs to talk to each other. A web API usually accepts HTTP requests and returns JSON.
 
-Human: What is a REST API?
-Tiny Brain: A REST API exposes resources at URLs and uses HTTP methods such as GET to read, POST to create, PUT to update, and DELETE to remove.
-
 Human: What is JSON?
 Tiny Brain: JSON (JavaScript Object Notation) is a text format for data made of key and value pairs and lists, for example {"name": "Tiny Brain", "layers": 4}.
 

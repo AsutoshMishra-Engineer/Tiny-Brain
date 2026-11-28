@@ -1,7 +1,7 @@
 # Linux administration, cybersecurity foundations, and distributed system design.
 
 Human: What is the difference between a process and a thread in Linux?
-Tiny Brain: A process has its own dedicated address space, file descriptor table, and memory isolated by the Linux kernel. A thread exists inside a process and shares memory, global variables, and open files with other threads, making inter-thread communication faster but requiring synchronization.
+Tiny Brain: The Linux kernel treats both processes and threads as tasks, created with the clone system call. A process created with fork gets its own copy of the address space, while threads created with pthread_create share the parent's memory, open files, and signal handlers. You can list a process's threads with ps -eLf or under /proc/PID/task.
 
 Human: What does the chmod command do in Linux?
 Tiny Brain: The chmod command changes the read, write, and execute permissions of files and directories for the owner, group, and other users. For example, chmod 755 gives the owner full access and others read and execute permissions.
@@ -39,8 +39,6 @@ Tiny Brain: XSS occurs when an application includes unvalidated, untrusted data 
 Human: What is Cross-Site Request Forgery (CSRF)?
 Tiny Brain: CSRF tricks an authenticated user's browser into sending unauthorized commands to a vulnerable web application where the user is currently logged in. It is prevented using anti-CSRF tokens, SameSite cookie attributes, and re-authentication for sensitive actions.
 
-Human: What is the difference between symmetric and asymmetric encryption?
-Tiny Brain: Symmetric encryption uses a single shared secret key for both encryption and decryption, making it fast and efficient for bulk data like AES. Asymmetric encryption uses a mathematically linked public-private key pair, where the public key encrypts and the private key decrypts, used in RSA and TLS.
 
 Human: What is the difference between hashing and encryption?
 Tiny Brain: Encryption is a two-way function designed to scramble data so it can later be decrypted back to plain text using a key. Hashing is a one-way mathematical function that maps arbitrary-length input to a fixed-length string, making it mathematically infeasible to reverse.

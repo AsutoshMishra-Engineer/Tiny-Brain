@@ -5,7 +5,7 @@ A small Transformer language model built from scratch in PyTorch. It runs on a l
 Tiny Brain answers in two ways:
 
 1. **Knowledge base.** Every `Human:` / `Tiny Brain:` pair in `data/corpus/*.txt` is searchable. When your question is close to one of them, you get that curated answer in about 20 ms. When nothing is close enough, it replies "I am not sure about that yet" and shows clickable related questions.
-2. **Neural model.** The Transformer, trained on the same corpus, writes text one character at a time. A model this small (1.8M parameters, about 70 KB of training text) produces fluent-looking but usually wrong sentences, so its output is **off by default**. Set `"allow_generated": true` in the API or use `--allow-generated` in the CLI to see it. Generated answers are labelled in the UI.
+2. **Neural model.** The Transformer, trained on the corpus, writes text one character at a time. A model this small (1.8M parameters) produces fluent-looking but usually wrong sentences, so its output is **off by default**. Set `"allow_generated": true` in the API or use `--allow-generated` in the CLI to see it. Generated answers are labelled in the UI.
 
 The easiest way to make Tiny Brain answer more questions is to add more Q&A pairs. Retraining matters much less.
 
@@ -28,7 +28,7 @@ venv\Scripts\python.exe -m src.generate --prompt "What is overfitting?"
 
 ## Teach it new things
 
-1. Add a `.txt` file to `data/corpus/` (or edit an existing one):
+1. Add a `.txt` file to `data/corpus/` (or edit an existing one). Files are named `NN_topic.txt` and loaded in name order:
 
    ```text
    # Lines starting with # are comments.
@@ -36,7 +36,6 @@ venv\Scripts\python.exe -m src.generate --prompt "What is overfitting?"
    Tiny Brain: Brasilia is the capital of Brazil.
    ```
 
-   Keep each question and answer on one line each. Plain paragraphs without `Human:` are used for training only.
    You can write `{params}`, `{layers}`, `{heads}`, `{d_model}` or `{block_size}`, and they are replaced with the real model's numbers.
 2. **Restart the server.** The knowledge base reloads at start-up, so new answers work right away with no retraining.
 3. **Optionally retrain** so the neural model also learns the new text:
@@ -46,6 +45,15 @@ venv\Scripts\python.exe -m src.generate --prompt "What is overfitting?"
    ```
 
    By default training stops after 2,500 steps, 45 minutes, or when validation loss stops improving, whichever comes first. The best weights go to `checkpoints/best_model.pt`, and the vocabulary is stored inside the checkpoint. Run `python -m src.train --help` for all options, for example `--max_minutes 10`.
+
+### Corpus writing rules
+
+- **Format:** one `Human:` line followed directly by one `Tiny Brain:` line, then a blank line. Every other line must be a `#` comment.
+- **Questions:** write them the way a student would naturally ask. Put common abbreviations in the question, for example `What is third normal form (3NF)?`, so short searches find it.
+- **Answers:** 1 to 3 clear, factual sentences in calm, plain English. Use plain ASCII only, with no emojis.
+- **No vendors:** answers must not mention OpenAI, Anthropic, or other AI companies and their products, or external AI APIs.
+- **One question, one place:** before adding a question, search `data/corpus/` for it. If two files contain the same question, only the later file's answer is ever shown. Go deeper in a new file instead of repeating a basic definition from an earlier one.
+- **Check:** after editing, run `venv\Scripts\python.exe -m pytest -q`.
 
 ## API
 
@@ -103,3 +111,14 @@ deploy/app.py    FastAPI server, also serves web/
 web/             chat UI and Supabase schema
 tests/           pytest suite
 ```
+
+## Who works on what
+
+Two AI agents develop this project in the same folder, so each area has one owner to avoid conflicting edits.
+
+| Area | Owner |
+|---|---|
+| `data/corpus/`, `web/index.html` styling, `README.md`, `masterplan.md` | Claude (Kiro) |
+| `src/` (model, search engine, training), `tests/`, `deploy/`, Git commits and pushes, Render and Cloudflare deployments | Antigravity |
+
+When one agent finishes, it reports which files it changed. The other agent does not edit those files until that work is committed.
