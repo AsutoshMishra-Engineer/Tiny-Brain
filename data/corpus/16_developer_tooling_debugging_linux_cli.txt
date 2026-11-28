@@ -25,7 +25,7 @@ Tiny Brain: grep searches text using basic regular expressions, where characters
 Human: What are the most useful grep options?
 Tiny Brain: -r searches folders recursively, -i ignores case, -n shows line numbers, and -w matches whole words only. -v prints lines that do not match, -l prints only the names of matching files, and -c counts matching lines.
 
-Human: How does xargs convert standard input into command arguments?
+Human: How does xargs work to convert standard input into command arguments?
 Tiny Brain: xargs reads items from standard input, separated by spaces or newlines, and runs a command with those items added as arguments. For example, cat dirs.txt | xargs mkdir creates every directory listed in the file. It splits long lists into several runs so the command line never exceeds the system's argument length limit.
 
 Human: Why should you use find -print0 with xargs -0?
@@ -49,7 +49,7 @@ Tiny Brain: df -h shows how full each file system is, in human-readable sizes. d
 Human: What is tmux?
 Tiny Brain: tmux is a terminal multiplexer that lets you run several terminal sessions inside one window and split it into panes. Sessions keep running on the server after you disconnect, so a long job started over SSH survives a dropped connection, and you can reattach later with tmux attach.
 
-Human: What causes a segmentation fault in C or C++?
+Human: What causes a segmentation fault (segfault) in C or C++?
 Tiny Brain: A segmentation fault happens when a program accesses memory it is not allowed to use, so the kernel stops it with the SIGSEGV signal. Common causes are dereferencing a null or dangling pointer, reading or writing past the end of an array, writing to read-only memory such as a string literal, and stack overflow from very deep recursion.
 
 Human: How do you debug a segmentation fault?
@@ -73,7 +73,7 @@ Tiny Brain: Definitely lost means no pointer to the memory remains, so it is a r
 Human: What is the difference between Valgrind and AddressSanitizer?
 Tiny Brain: Valgrind runs an unmodified program on a simulated CPU, so it needs no recompiling but makes the program much slower. AddressSanitizer is built into the program by compiling with -fsanitize=address, slows it down only about two times, and catches out-of-bounds access and use-after-free errors, with leak detection included on Linux. Many teams run their tests with AddressSanitizer in CI and use Valgrind when recompiling is not possible.
 
-Human: How do you inspect open ports and network sockets with ss?
+Human: How do you check open ports and network sockets with ss?
 Tiny Brain: ss -tulpn lists listening sockets: -t shows TCP, -u shows UDP, -l shows only listening sockets, -p shows the process that owns each one, and -n shows port numbers instead of service names. Run it with sudo to see processes owned by other users. ss replaces the older netstat command.
 
 Human: How do you find which process is using a port with lsof?
@@ -108,6 +108,9 @@ Tiny Brain: When the system runs out of memory, the Linux kernel's out-of-memory
 
 Human: What is the difference between SIGTERM and SIGKILL?
 Tiny Brain: SIGTERM, signal 15, politely asks a process to stop, and the process can catch it to save work and clean up before exiting; it is what kill PID sends by default. SIGKILL, signal 9, cannot be caught or ignored and stops the process immediately, so use kill -9 only when SIGTERM does not work. Pressing Ctrl-C sends a third signal, SIGINT.
+
+Human: What is Bash?
+Tiny Brain: Bash, the Bourne Again Shell, is the command-line shell and scripting language that is the default on most Linux systems. It runs commands typed at the terminal and executes shell scripts, adding features such as arrays, double-bracket tests, and process substitution on top of the standard POSIX shell.
 
 Human: What does $? represent in Bash?
 Tiny Brain: In Bash, the special variable $? holds the exit status of the most recently finished command, where 0 means success and any value from 1 to 255 means failure, so you must read it immediately before another command replaces it.
