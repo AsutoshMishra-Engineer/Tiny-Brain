@@ -1,0 +1,167 @@
+# Cloud computing, AWS, Docker, Kubernetes, CI/CD, and advanced Git.
+# Basic definitions (cloud computing, Docker, Git, GitHub, git branch, CI/CD, CDN, load balancer) live in files 03, 08, and 09.
+
+Human: What is Infrastructure as Code?
+Tiny Brain: Infrastructure as Code (IaC) means defining servers, networks, and databases in configuration files instead of setting them up by hand in a web console. The files are kept in version control, so infrastructure can be reviewed, repeated exactly, and rebuilt automatically.
+
+Human: How does Terraform work?
+Tiny Brain: You describe the infrastructure you want in Terraform configuration files written in HCL. terraform init downloads the provider plugins, terraform plan compares your files with the current state and shows what will change, and terraform apply calls the cloud provider's APIs to make those changes. Terraform records what it created in a state file.
+
+Human: What is Terraform state and why should it be stored remotely?
+Tiny Brain: The state file maps each resource in your configuration to the real resource in the cloud, so Terraform knows what already exists. Teams store it in a shared remote backend, such as an S3 bucket with state locking, so two people cannot apply changes at the same time and overwrite each other. The state can contain secrets, so access to it must be restricted.
+
+Human: What is the difference between Terraform and Ansible?
+Tiny Brain: Terraform is mainly used to create and manage infrastructure, such as servers, networks, and databases, by declaring the desired end state. Ansible is mainly used for configuration management, connecting to existing servers over SSH to install software and change settings with step-by-step playbooks. Many teams use Terraform to build the servers and Ansible to configure them.
+
+Human: What are IaaS, PaaS, and SaaS?
+Tiny Brain: Infrastructure as a Service rents you virtual machines, storage, and networks that you manage yourself, such as AWS EC2. Platform as a Service runs your code for you without you managing servers, such as Render or Heroku. Software as a Service is a finished application you use over the internet, such as Gmail.
+
+Human: What is the difference between AWS EC2, S3, and Lambda?
+Tiny Brain: EC2 provides virtual servers that you configure and that run until you stop them. S3 stores files as objects in buckets and does not run code at all. Lambda runs your functions only when an event triggers them, with no servers for you to manage, and you pay only for the time they run.
+
+Human: What is AWS EC2?
+Tiny Brain: Amazon EC2 (Elastic Compute Cloud) provides virtual servers called instances. You choose the instance type, which sets the CPU and memory, and the operating system, and you are billed for the time the instance runs. You are responsible for updating and securing the operating system.
+
+Human: What is Amazon S3?
+Tiny Brain: Amazon S3 (Simple Storage Service) is object storage that keeps files, called objects, inside containers called buckets. It is designed for 99.999999999 percent durability and is commonly used for backups, images, logs, and hosting static websites.
+
+Human: What is AWS Lambda and serverless computing?
+Tiny Brain: Serverless computing lets you run code without provisioning or managing servers, and AWS Lambda is Amazon's serverless service. A Lambda function runs in response to events, such as an HTTP request or a file upload, scales automatically, and is billed per request and per millisecond of run time. A single invocation can run for at most 15 minutes.
+
+Human: What is AWS IAM?
+Tiny Brain: AWS Identity and Access Management (IAM) controls who can access your AWS account and what they are allowed to do. Every request to AWS is checked against IAM permissions before it is allowed.
+
+Human: What is the difference between IAM users, roles, and policies?
+Tiny Brain: An IAM user is a long-term identity for a person or application, with its own password or access keys. A role is an identity with permissions that is assumed temporarily by a user, an AWS service such as EC2 or Lambda, or another account, and it uses short-lived credentials instead of permanent keys. A policy is a JSON document that lists which actions are allowed or denied on which resources, and it is attached to users, groups, or roles.
+
+Human: What is the principle of least privilege?
+Tiny Brain: The principle of least privilege means giving each user or service only the permissions it needs to do its job, and nothing more. If an account is compromised, the damage is limited to what that account was allowed to do.
+
+Human: What is an AWS VPC?
+Tiny Brain: A Virtual Private Cloud (VPC) is your own isolated private network inside AWS. You choose its IP address range, divide it into subnets, and control traffic with route tables, security groups, and network ACLs.
+
+Human: What is the difference between a public and a private subnet?
+Tiny Brain: A public subnet has a route to an internet gateway, so resources in it can be reached from the internet if they have a public IP address. A private subnet has no such route, so its resources cannot be reached from outside, and they reach the internet only through a NAT gateway. Web servers usually go in public subnets and databases in private subnets.
+
+Human: What is a security group in AWS?
+Tiny Brain: A security group is a virtual firewall attached to an instance that controls which inbound and outbound traffic is allowed. It is stateful, so replies to allowed requests are automatically permitted, and it supports only allow rules. Network ACLs, by contrast, work at the subnet level, are stateless, and can also deny traffic.
+
+Human: What is AWS CloudFront?
+Tiny Brain: Amazon CloudFront is AWS's content delivery network. It caches content at edge locations around the world, so users download it from a server near them instead of from your origin, such as an S3 bucket or a web server.
+
+Human: How does edge caching work?
+Tiny Brain: The first request for a file at an edge location is a cache miss, so the edge fetches it from the origin server and stores a copy. Later requests from nearby users are served directly from the edge until the copy expires, based on the time-to-live set by headers such as Cache-Control. You can also invalidate cached files early when you publish a new version.
+
+Human: What are AWS regions and availability zones?
+Tiny Brain: A region is a geographic area, such as Mumbai or Northern Virginia, that contains several availability zones. Each availability zone is one or more separate data centers with independent power and networking. Running an application across multiple availability zones keeps it available if one zone fails.
+
+Human: What is the difference between a Docker image and a Docker container?
+Tiny Brain: A Docker image is a read-only template that contains an application and everything it needs to run, built in layers from a Dockerfile. A container is a running instance of an image with its own thin writable layer on top. You can start many containers from the same image, just as you can create many objects from one class.
+
+Human: What are Docker image layers?
+Tiny Brain: Each instruction in a Dockerfile, such as RUN or COPY, creates a layer, and Docker caches layers that have not changed. Ordering instructions from least to most frequently changing speeds up builds. For example, copy requirements.txt and install dependencies before copying your source code, so a code change does not reinstall every package.
+
+Human: What is a multi-stage Docker build?
+Tiny Brain: A multi-stage build uses several FROM instructions in one Dockerfile. An early stage contains the compilers and build tools needed to build the application, and the final stage starts from a small base image and copies in only the finished output with COPY --from. The final image is much smaller and has fewer packages that could contain security vulnerabilities.
+
+Human: What is the difference between Docker volumes and bind mounts?
+Tiny Brain: A volume is storage created and managed by Docker, independent of the host's folder layout, and it is the best choice for persistent data such as a database. A bind mount maps a specific folder on the host into the container, which is useful during development so code edits on your machine appear inside the container immediately. Data written only to a container's own writable layer is lost when the container is removed.
+
+Human: What is Docker Compose?
+Tiny Brain: Docker Compose defines a multi-container application in one YAML file, listing its services, networks, and volumes. A single command, docker compose up, starts everything together, such as a web app, a database, and a cache. It is mainly used for local development, testing, and simple single-server deployments.
+
+Human: What is the difference between ENTRYPOINT and CMD in a Dockerfile?
+Tiny Brain: ENTRYPOINT sets the executable that always runs when the container starts, while CMD provides default arguments or a default command. Arguments given to docker run replace CMD but are passed to ENTRYPOINT, which can only be replaced with the --entrypoint flag. A common pattern is ENTRYPOINT ["python", "app.py"] with CMD ["--port", "8000"] as overridable defaults.
+
+Human: What is the difference between a container and a virtual machine?
+Tiny Brain: A container shares the host's operating system kernel and is isolated using kernel features called namespaces and cgroups, so it starts in seconds and is often only megabytes in size. A virtual machine runs a full guest operating system on a hypervisor, which gives stronger isolation but uses more memory and takes longer to start.
+
+Human: How do you reduce the size of a Docker image?
+Tiny Brain: Start from a small base image such as a slim or Alpine variant, and use a multi-stage build so build tools stay out of the final image. Combine related RUN commands and remove package caches in the same step, for example with pip install --no-cache-dir. Add a .dockerignore file so files like .git and local virtual environments are not copied in.
+
+Human: What is Kubernetes?
+Tiny Brain: Kubernetes, often written K8s, is an open-source system that runs and manages containers across a cluster of machines. It schedules containers onto machines, restarts failed ones, scales them up and down, and rolls out new versions. Google released it as open source in 2014.
+
+Human: What is the architecture of Kubernetes?
+Tiny Brain: The control plane manages the cluster: the API server receives all requests, etcd stores the cluster state, the scheduler places Pods on nodes, and the controller manager keeps the actual state matching the desired state. Each worker node runs the kubelet, which starts and monitors Pods, kube-proxy, which handles service networking, and a container runtime such as containerd.
+
+Human: What is a Kubernetes Pod?
+Tiny Brain: A Pod is the smallest deployable unit in Kubernetes, made of one or more containers that share the same network address and storage volumes and always run together on the same node. Kubernetes schedules, scales, and restarts whole Pods, never individual containers, which is why the Pod is the smallest unit. Most Pods contain a single application container, sometimes with a small helper container called a sidecar.
+
+Human: Why are Kubernetes Pods considered ephemeral?
+Tiny Brain: Pods can be deleted and replaced at any time, for example when a node fails or a new version is rolled out, and each replacement gets a new IP address. Because of this you should not depend on a Pod's IP address, but reach Pods through a Service. You should also create Pods through controllers such as Deployments rather than by themselves.
+
+Human: What is a Kubernetes Deployment?
+Tiny Brain: A Deployment keeps a chosen number of identical Pods running and replaces any that fail. When you change the container image, it performs a rolling update, and it can roll back to the previous version if something goes wrong. Deployments are used for stateless applications such as web servers and APIs.
+
+Human: What is the difference between a Deployment and a StatefulSet?
+Tiny Brain: Pods in a Deployment are interchangeable, get random names, and usually do not keep their own data. Pods in a StatefulSet get stable names such as db-0 and db-1, a stable network identity, and their own persistent storage that follows them when they are rescheduled, and they start and stop in order. StatefulSets are used for databases and other systems where each instance has its own identity and data.
+
+Human: What is a Kubernetes Service?
+Tiny Brain: A Service gives a group of Pods a single stable IP address and DNS name, and it load balances traffic across them. It finds its Pods using labels, so traffic keeps working as Pods are replaced.
+
+Human: What is the difference between ClusterIP, NodePort, and LoadBalancer services?
+Tiny Brain: ClusterIP, the default, gives a Service an internal IP address that is reachable only from inside the cluster. NodePort also opens the same port, from the range 30000 to 32767, on every node so the Service can be reached from outside. LoadBalancer goes further and asks the cloud provider to create an external load balancer with a public IP address that forwards traffic to the Service.
+
+Human: What is a Kubernetes Ingress controller?
+Tiny Brain: An Ingress is a set of rules that routes outside HTTP and HTTPS traffic to different Services based on the host name or URL path, and it can also terminate TLS. An Ingress controller, such as NGINX Ingress or Traefik, is the program that actually reads these rules and routes the traffic. It lets many Services share one entry point instead of each needing its own load balancer.
+
+Human: How does the Horizontal Pod Autoscaler (HPA) work?
+Tiny Brain: The Horizontal Pod Autoscaler checks metrics such as CPU usage every 15 seconds by default and changes the number of Pod replicas to meet a target. It calculates desired replicas as the current replicas times the current metric divided by the target metric, rounded up, staying within the minimum and maximum you set. For CPU-based scaling, each container must declare a CPU request.
+
+Human: What are resource requests and limits in Kubernetes?
+Tiny Brain: A request is the amount of CPU and memory a container is guaranteed, and the scheduler uses it to decide which node has room for the Pod. A limit is the maximum the container may use: a container that exceeds its CPU limit is slowed down, and one that exceeds its memory limit is killed and restarted.
+
+Human: What are ConfigMaps and Secrets in Kubernetes?
+Tiny Brain: ConfigMaps hold non-sensitive configuration, such as settings and file contents, and Secrets hold sensitive values such as passwords and API keys. Both can be given to Pods as environment variables or files, so configuration stays separate from the container image. Secrets are only base64-encoded by default, not encrypted, so clusters should enable encryption at rest and restrict who can read them.
+
+Human: What are liveness and readiness probes?
+Tiny Brain: A liveness probe checks whether a container is still working, and Kubernetes restarts the container if the check keeps failing. A readiness probe checks whether a container is ready to receive traffic, and Kubernetes stops sending it requests until the check passes.
+
+Human: What is a rolling update?
+Tiny Brain: A rolling update replaces old instances with new ones a few at a time, so the application stays available throughout the release. It needs little extra capacity, but old and new versions run side by side for a while, so they must be compatible. It is the default strategy for Kubernetes Deployments.
+
+Human: What is blue-green deployment?
+Tiny Brain: Blue-green deployment runs two identical production environments: blue runs the current version and green runs the new one. After green is tested, all traffic is switched to it at once, and rolling back means switching traffic back to blue. The cost is running two full environments during the release.
+
+Human: What is canary deployment?
+Tiny Brain: A canary deployment sends a small share of real traffic, such as 5 percent, to the new version while the rest stays on the old one. The team watches error rates and response times and gradually increases the share if everything looks healthy. If problems appear, only a few users are affected and the canary is removed.
+
+Human: What is the difference between blue-green, canary, and rolling deployments?
+Tiny Brain: Blue-green switches all traffic from the old environment to a complete new one at once, which allows instant rollback but needs double the resources. Canary sends a small, growing share of traffic to the new version to test it on real users first. A rolling update replaces instances a few at a time, which is cheap but makes rollback slower and mixes versions during the release.
+
+Human: What is the difference between continuous delivery and continuous deployment?
+Tiny Brain: With continuous delivery, every change that passes the automated pipeline is ready to release, but a person approves the release to production. With continuous deployment, every change that passes the pipeline is released to production automatically, with no manual step.
+
+Human: What is a GitHub Actions workflow?
+Tiny Brain: A GitHub Actions workflow is a YAML file in the .github/workflows folder of a repository that automates tasks such as testing and deploying. Triggers, such as a push, a pull request, a schedule, or a manual run, start the workflow. A workflow contains jobs, each job runs on a runner, and each job is a list of steps that run shell commands or reusable actions.
+
+Human: What is a runner in GitHub Actions?
+Tiny Brain: A runner is the machine that executes a workflow job. GitHub-hosted runners are fresh virtual machines, such as ubuntu-latest, created for each job and discarded afterward. Self-hosted runners are machines you manage yourself, useful when you need special hardware or access to a private network.
+
+Human: How are secrets safely injected into CI/CD pipelines?
+Tiny Brain: Secrets are stored in the CI platform's encrypted secret store, such as GitHub Actions secrets, or in a secrets manager, and the pipeline reads them by name at run time, so they never appear in the code. The platform masks them in logs, and they should be given only to the jobs that need them. Short-lived credentials obtained through OpenID Connect are safer still than long-lived cloud access keys.
+
+Human: What is the difference between git merge and git rebase?
+Tiny Brain: git merge joins two branches by creating a merge commit, keeping the full history exactly as it happened. git rebase moves your commits so they sit on top of the other branch, producing a straight, linear history, but it rewrites those commits with new hashes. Never rebase commits that other people have already pulled, because their history will no longer match yours.
+
+Human: What is a fast-forward merge?
+Tiny Brain: A fast-forward merge happens when the branch you are merging into has no new commits of its own since your branch started. Git simply moves the branch pointer forward to your latest commit without creating a merge commit.
+
+Human: What does git cherry-pick do?
+Tiny Brain: git cherry-pick takes the changes from one specific commit and applies them to your current branch as a new commit with a different hash. It is often used to copy a bug fix from the main branch to a release branch without merging everything else.
+
+Human: What is git reflog and how does it recover lost commits?
+Tiny Brain: The reflog is a local record of every position HEAD and your branches have pointed to, including commits that no branch points to anymore. After a mistaken git reset --hard or a deleted branch, run git reflog to find the lost commit's hash, then run git branch recovered followed by that hash to bring it back. Reflog entries are kept on your machine only and expire after about 30 to 90 days by default.
+
+Human: What is a detached HEAD in Git and how do you fix it?
+Tiny Brain: A detached HEAD means HEAD points directly to a commit instead of to a branch, which happens when you check out a commit hash or a tag. New commits made in this state belong to no branch and can be lost when you switch away. To keep your work, create a branch with git switch -c new-branch-name, or run git switch main to return without keeping it.
+
+Human: What is the difference between git reset and git revert?
+Tiny Brain: git revert creates a new commit that undoes an earlier commit, so history is preserved and it is safe on shared branches. git reset moves the branch pointer back to an earlier commit, rewriting history: --soft keeps the changes staged, --mixed keeps them unstaged, and --hard discards them.
+
+Human: What is the difference between git fetch and git pull?
+Tiny Brain: git fetch downloads new commits from the remote repository but does not change your current branch, so you can inspect them first. git pull runs a fetch and then merges, or rebases, the downloaded commits into your current branch.
+
+Human: How do you resolve a merge conflict in Git?
+Tiny Brain: Open each conflicted file, find the sections between the <<<<<<<, =======, and >>>>>>> markers, and edit them into the correct final version. Then remove the markers, stage the files with git add, and finish with git commit, or git rebase --continue during a rebase.
