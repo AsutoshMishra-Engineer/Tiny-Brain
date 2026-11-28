@@ -10,6 +10,7 @@
 import json
 import logging
 import os
+import re
 import threading
 import time
 from collections import defaultdict, deque
@@ -60,10 +61,12 @@ RATE_LIMIT = int(os.getenv("RATE_LIMIT_PER_MINUTE", "60"))
 TRUST_PROXY = os.getenv("TRUST_PROXY", "1") == "1"  # default 1 behind Render/Cloudflare
 _hits: dict = defaultdict(deque)
 _hits_lock = threading.Lock()
+_sessions: dict[str, list[dict]] = defaultdict(list)
+_sessions_lock = threading.Lock()
 
 
-def check_rate_limit(request: Request) -> None:
-    if RATE_LIMIT <= 0:
+def check_rate_limit(request: Optional[Request]) -> None:
+    if RATE_LIMIT <= 0 or request is None:
         return
     ip = request.client.host if request.client else "unknown"
     if TRUST_PROXY:
@@ -91,6 +94,8 @@ class GenerateRequest(BaseModel):
     use_knowledge: bool = Field(default=True, description="Check the knowledge base before using the neural model")
     allow_generated: bool = Field(default=False, description="If no curated answer matches, return the neural model's "
                                                              "generated text instead of a fallback message")
+    history: list[dict] = Field(default_factory=list, description="Prior conversation turns for context")
+    session_id: Optional[str] = Field(default=None, description="Client session ID for conversational memory")
 
     @field_validator("prompt")
     @classmethod
@@ -99,21 +104,34 @@ class GenerateRequest(BaseModel):
             raise ValueError("prompt must not be empty")
         return v
 
+    @field_validator("session_id")
+    @classmethod
+    def validate_session_id(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return None
+        if not (1 <= len(v) <= 64) or not re.match(r"^[A-Za-z0-9_-]+$", v):
+            raise ValueError("session_id must be 1 to 64 characters from [A-Za-z0-9_-]")
+        return v
+
 
 class GenerateResponse(BaseModel):
     prompt: str
     completion: str
-    source: str = Field(description="'knowledge' (curated answer), 'model' (generated), or 'fallback'")
+    source: str = Field(description="'knowledge' (curated answer), 'model' (generated), 'tool' (agent tool), or 'fallback'")
     tokens_generated: int
     matched_question: Optional[str] = None
     suggestions: list[str] = []
     parameters: int
+    tool_used: Optional[str] = None
+    latency_ms: float = 0.0
+    resolved_prompt: Optional[str] = None
 
 
 def _response(req: GenerateRequest, a: Answer) -> GenerateResponse:
     return GenerateResponse(prompt=req.prompt, completion=a.completion, source=a.source,
                             tokens_generated=a.tokens_generated, matched_question=a.matched_question,
-                            suggestions=a.suggestions, parameters=engine.info.get("parameters", 0))
+                            suggestions=a.suggestions, parameters=engine.info.get("parameters", 0),
+                            tool_used=a.tool_used, latency_ms=a.latency_ms, resolved_prompt=a.resolved_prompt)
 
 
 # ---------- routes ----------
@@ -133,12 +151,22 @@ def health_check():
 @app.post("/generate", response_model=GenerateResponse)
 def generate_text(req: GenerateRequest, request: Request):
     check_rate_limit(request)
+    hist = req.history
+    if req.session_id:
+        with _sessions_lock:
+            hist = list(_sessions[req.session_id])
     try:
         a = engine.answer(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
-                          req.allow_generated)
+                          req.allow_generated, history=hist)
     except Exception:
         log.exception("generation failed")
         raise HTTPException(status_code=500, detail="Generation failed. Check the server log.")
+    if req.session_id:
+        with _sessions_lock:
+            _sessions[req.session_id].append({"role": "user", "content": req.prompt})
+            _sessions[req.session_id].append({"role": "assistant", "content": a.completion})
+            if len(_sessions[req.session_id]) > 6:
+                _sessions[req.session_id] = _sessions[req.session_id][-6:]
     return _response(req, a)
 
 
@@ -146,16 +174,28 @@ def generate_text(req: GenerateRequest, request: Request):
 def stream_text(req: GenerateRequest, request: Request):
     """Server-sent events: 'data: {"text": ...}' chunks, then 'data: {"done": true, ...metadata}'."""
     check_rate_limit(request)
+    hist = req.history
+    if req.session_id:
+        with _sessions_lock:
+            hist = list(_sessions[req.session_id])
 
     def events():
         try:
+            last_ans = None
             for item in engine.stream(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
-                                      req.allow_generated):
+                                      req.allow_generated, history=hist):
                 if isinstance(item, Answer):
+                    last_ans = item
                     final = _response(req, item).model_dump()
                     yield f"data: {json.dumps({'done': True, **final})}\n\n"
                 else:
                     yield f"data: {json.dumps({'text': item})}\n\n"
+            if req.session_id and last_ans:
+                with _sessions_lock:
+                    _sessions[req.session_id].append({"role": "user", "content": req.prompt})
+                    _sessions[req.session_id].append({"role": "assistant", "content": last_ans.completion})
+                    if len(_sessions[req.session_id]) > 6:
+                        _sessions[req.session_id] = _sessions[req.session_id][-6:]
         except Exception:
             log.exception("streaming failed")
             yield f"data: {json.dumps({'error': 'Generation failed. Check the server log.'})}\n\n"
