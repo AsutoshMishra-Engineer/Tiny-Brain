@@ -1,7 +1,7 @@
 # Minimal Dockerfile for Hugging Face Spaces / Render free CPU tier
 FROM python:3.11-slim
 WORKDIR /app
-ENV PYTHONUNBUFFERED=1 TRUST_PROXY=1
+ENV PYTHONUNBUFFERED=1 TRUST_PROXY=1 ALLOWED_ORIGINS="https://tiny-brain.working-ai.workers.dev,http://localhost:8000,http://127.0.0.1:8000"
 # Install dependencies
 COPY deploy/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt

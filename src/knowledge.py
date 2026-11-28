@@ -24,6 +24,7 @@ STOP_WORDS = {
     "there", "here", "please", "tell", "explain", "describe", "define", "give", "know", "mean",
     "meant", "meaning", "some", "any", "much", "many", "very", "really", "just", "also", "like",
     "s", "t", "u", "ur", "pls", "plz", "kindly", "want", "need", "needed", "use", "used", "help", "let", "us",
+    "vs", "versus", "difference", "between", "compare", "comparison", "work", "works",
 }
 
 # Common abbreviations and spellings mapped to one form, so "ml" matches "machine learning".
@@ -78,6 +79,8 @@ ALIASES = {
     "https": "hypertext transfer protocol secure", "ssl": "secure sockets layer",
     "tls": "transport layer security", "lan": "local area network",
     "wan": "wide area network", "osi": "open systems interconnection",
+    "vm": "virtual machine", "vms": "virtual machine",
+    "hpa": "horizontal pod autoscaler", "3nf": "third normal form 3nf",
     # General & Queries
     "usa": "united states", "uk": "united kingdom", "pm": "prime minister",
     "avoid": "prevent", "stop": "prevent", "made": "built", "created": "built",
@@ -106,11 +109,27 @@ class Match:
     score: float
 
 
+PHRASE_ALIASES = {
+    "docker vs vm": "container virtual machine",
+    "docker vs virtual machine": "container virtual machine",
+    "linux file permissions": "chmod in linux",
+    "file permissions in linux": "chmod in linux",
+    "file permissions": "chmod",
+    "file permission": "chmod",
+    "how to study for exams": "prepare for exams",
+    "study for exams": "prepare for exams",
+    "transformer model": "transformer",
+}
+
+
 def normalize_query(text: str) -> str:
     """Lowercase, ASCII-fold, collapse repeated letters ('hiiii' -> 'hi'), strip punctuation."""
     t = _to_ascii(text).lower()
     t = re.sub(r"(.)\1{2,}", r"\1", t)
     t = re.sub(r"[^a-z0-9\s]", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    for phrase, repl in PHRASE_ALIASES.items():
+        t = re.sub(r"\b" + re.escape(phrase) + r"\b", repl, t)
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -278,9 +297,19 @@ class KnowledgeBase:
         if rest != norm and rest in self.exact:
             return self._match(self.exact[rest], 1.0)
 
-        for score, idx in self.rank(rest, k=5):
+        ranked = self.rank(rest, k=5)
+        for score, idx in ranked:
             if score >= self.threshold and self._coverage(rest, idx) >= self.min_coverage:
                 return self._match(idx, score)
+
+        # For short queries (1-3 tokens), accept if top result has 1.0 coverage and is clearly ahead
+        tokens = tokenize(rest)
+        if 1 <= len(tokens) <= 3 and ranked:
+            top_score, top_idx = ranked[0]
+            top_cov = self._coverage(rest, top_idx)
+            second_score = ranked[1][0] if len(ranked) > 1 else 0.0
+            if top_cov >= 1.0 and top_score >= 0.35 and (top_score - second_score >= 0.10 or top_score >= 1.5 * second_score):
+                return self._match(top_idx, top_score)
 
         words = set(rest.split())
         if words & THANKS_WORDS and words <= THANKS_WORDS | {"you", "so", "much", "a", "lot", "very"}:

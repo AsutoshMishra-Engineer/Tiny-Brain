@@ -181,6 +181,16 @@ def test_parser_ignores_unpaired_lines():
     ("why sky is blue", "Why is the sky blue?"),
     ("what is overfitting and how to avoid it", "How do I prevent overfitting?"),
     ("Human: hi\nTiny Brain: hello\nHuman: what is a cnn", "What is a CNN?"),
+    ("process vs thread", "What is the difference between a process and a thread?"),
+    ("list vs tuple", "What is the difference between a list and a tuple?"),
+    ("docker vs vm", "What is the difference between a container and a virtual machine?"),
+    ("clusterip vs nodeport", "What is the difference between ClusterIP, NodePort, and LoadBalancer services?"),
+    ("how does https work", "What is the difference between HTTP and HTTPS?"),
+    ("what is a transformer model", "What is a transformer?"),
+    ("what is 3nf", "What is third normal form (3NF)?"),
+    ("what is hpa", "How does the Horizontal Pod Autoscaler (HPA) work?"),
+    ("linux file permissions", "What does the chmod command do in Linux?"),
+    ("how to study for exams", "How do I prepare for exams?"),
 ])
 def test_knowledge_matches(kb, prompt, expected_question):
     m = kb.find(prompt)
@@ -193,9 +203,61 @@ def test_knowledge_matches(kb, prompt, expected_question):
     "what is a value in python",          # must not match "What is Python?"
     "how do I cook pasta",
     "I am not happy, thanks for nothing",
+    "what is quantum gravity",
 ])
 def test_knowledge_rejects_weak_matches(kb, prompt):
     assert kb.find(prompt) is None
+
+
+def test_corpus_quality():
+    import re
+    import string
+    from src.knowledge import normalize_query
+    printable_ascii = set(string.printable)
+    seen = {}
+
+    def count_sentences(text: str) -> int:
+        t = text
+        t = re.sub(r"\b([A-Z]\.\s*)+", "INITIAL ", t)
+        t = re.sub(r"\d+\.\d+", "NUM", t)
+        t = re.sub(r"([a-zA-Z0-9])!", r"\1_fact", t)
+        t = re.sub(r"\b(e\.g\.|i\.e\.|vs\.|etc\.)", "ABBR", t, flags=re.I)
+        t = re.sub(r"\.[a-zA-Z0-9]+", "EXT", t)
+        sentences = [s.strip() for s in re.split(r"[.!?]+", t) if s.strip()]
+        return len(sentences)
+
+    for p in sorted(CORPUS.glob("*.txt")):
+        lines = p.read_text(encoding="utf-8").splitlines()
+        for ln, line in enumerate(lines, 1):
+            for ch in line:
+                assert ch in printable_ascii, f"{p.name}:{ln} non-printable char {ch!r}"
+            stripped = line.strip()
+            if stripped and not stripped.startswith("#"):
+                assert stripped.startswith("Human: ") or stripped.startswith("Tiny Brain: "), (
+                    f"{p.name}:{ln} invalid line format: {stripped[:30]}"
+                )
+
+        pairs = []
+        for i in range(len(lines)):
+            s = lines[i].strip()
+            if s.startswith("Human: "):
+                assert i + 1 < len(lines) and lines[i + 1].strip().startswith("Tiny Brain: "), (
+                    f"{p.name}:{i + 1} Human line without following Tiny Brain line"
+                )
+                q = s[len("Human: "):].strip()
+                a = lines[i + 1].strip()[len("Tiny Brain: "):].strip()
+                pairs.append((q, a, i + 1))
+
+        for q, a, ln in pairs:
+            norm_q = normalize_query(q)
+            assert norm_q not in seen, f"{p.name}:{ln} duplicate question: {q!r} (first in {seen[norm_q]})"
+            seen[norm_q] = p.name
+
+            for vendor in ["openai", "anthropic", "chatgpt", "gemini", "claude"]:
+                assert vendor not in a.lower(), f"{p.name}:{ln} mentions vendor {vendor}: {a[:40]}"
+
+            sc = count_sentences(a)
+            assert 1 <= sc <= 3, f"{p.name}:{ln} sentence count {sc} not in [1, 3]: {a[:60]}"
 
 
 def test_placeholders_are_filled(kb):

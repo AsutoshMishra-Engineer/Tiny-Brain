@@ -49,14 +49,15 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="Tiny Brain AI Engine", version="2.0.0", lifespan=lifespan,
               description="Self-hosted Transformer language model built from scratch.")
 
-origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
+DEFAULT_ORIGINS = "https://tiny-brain.working-ai.workers.dev,http://localhost:8000,http://127.0.0.1:8000"
+origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", DEFAULT_ORIGINS).split(",") if o.strip()]
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=False,
                    allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["*"])
 
 
 # ---------- simple per-IP rate limit ----------
 RATE_LIMIT = int(os.getenv("RATE_LIMIT_PER_MINUTE", "60"))
-TRUST_PROXY = os.getenv("TRUST_PROXY", "0") == "1"  # set to 1 behind Render/Cloudflare
+TRUST_PROXY = os.getenv("TRUST_PROXY", "1") == "1"  # default 1 behind Render/Cloudflare
 _hits: dict = defaultdict(deque)
 _hits_lock = threading.Lock()
 
