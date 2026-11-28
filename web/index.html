@@ -25,10 +25,10 @@
   <!-- Top Navigation Header -->
   <header class="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-8 py-3 flex items-center justify-between">
     <div class="flex items-center space-x-3">
-      <img src="/logo.png" alt="Tiny Brain Logo" class="w-9 h-9 rounded-xl shadow-md shrink-0 object-cover border border-slate-700/60">
+      <img src="/logo.png" alt="Tiny Brains Logo" class="w-10 h-10 rounded-xl shadow-sm shrink-0 object-contain bg-[#FAF7F2] p-1 border border-slate-700/60">
       <div>
-        <h1 class="text-sm sm:text-base font-semibold leading-tight text-white tracking-tight">Tiny Brain</h1>
-        <p class="text-xs text-slate-400">AI Assistant</p>
+        <h1 class="text-sm sm:text-base font-semibold leading-tight text-white tracking-tight">Tiny Brains</h1>
+        <p class="text-xs text-slate-400">Daily A.I.</p>
       </div>
     </div>
     
@@ -55,11 +55,11 @@
       
       <!-- Welcome Message -->
       <div class="flex items-start space-x-3.5">
-        <img src="/logo.png" alt="Tiny Brain" class="w-8 h-8 rounded-lg shrink-0 object-cover shadow-sm border border-slate-700/60">
+        <img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-lg shrink-0 object-contain bg-[#FAF7F2] p-0.5 shadow-sm border border-slate-700/60">
         <div class="bg-slate-900/90 border border-slate-800/90 rounded-2xl rounded-tl-sm p-4 sm:p-5 max-w-xl text-sm leading-relaxed shadow-sm">
-          <p class="font-semibold text-slate-200 mb-1">Tiny Brain</p>
+          <p class="font-semibold text-slate-200 mb-1">Tiny Brains</p>
           <p class="text-slate-300">
-            Hello! I am Tiny Brain. How can I help you today?
+            Hello! I am Tiny Brains. How can I help you today?
           </p>
         </div>
       </div>
@@ -142,9 +142,9 @@
     clearBtn.addEventListener("click", () => {
       chatBox.innerHTML = `
         <div class="flex items-start space-x-3.5">
-          <img src="/logo.png" alt="Tiny Brain" class="w-8 h-8 rounded-lg shrink-0 object-cover shadow-sm border border-slate-700/60">
+          <img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-lg shrink-0 object-contain bg-[#FAF7F2] p-0.5 shadow-sm border border-slate-700/60">
           <div class="bg-slate-900/90 border border-slate-800/90 rounded-2xl rounded-tl-sm p-4 sm:p-5 max-w-xl text-sm leading-relaxed shadow-sm">
-            <p class="font-semibold text-slate-200 mb-1">Tiny Brain</p>
+            <p class="font-semibold text-slate-200 mb-1">Tiny Brains</p>
             <p class="text-slate-300">Conversation cleared. How can I help you today?</p>
           </div>
         </div>
@@ -157,9 +157,9 @@
       
       const isUser = role === "user";
       msgDiv.innerHTML = `
-        ${!isUser ? '<img src="/logo.png" alt="Tiny Brain" class="w-8 h-8 rounded-lg shrink-0 object-cover shadow-sm border border-slate-700/60">' : ''}
+        ${!isUser ? '<img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-lg shrink-0 object-contain bg-[#FAF7F2] p-0.5 shadow-sm border border-slate-700/60">' : ''}
         <div class="${isUser ? 'bg-indigo-600 text-white rounded-tr-sm' : 'bg-slate-900 border border-slate-800/90 rounded-tl-sm text-slate-200'} rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 max-w-xl text-sm leading-relaxed shadow-sm">
-          <p class="text-[11px] font-semibold ${isUser ? 'text-indigo-200' : 'text-slate-400'} mb-1">${isUser ? 'You' : 'Tiny Brain'}</p>
+          <p class="text-[11px] font-semibold ${isUser ? 'text-indigo-200' : 'text-slate-400'} mb-1">${isUser ? 'You' : 'Tiny Brains'}</p>
           <p class="whitespace-pre-wrap">${text}</p>
         </div>
         ${isUser ? '<div class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-medium text-slate-300 shrink-0">You</div>' : ''}
