@@ -1,170 +1,190 @@
 # Tiny Brain Training Engine
-# Trains the Transformer from scratch using PyTorch and AdamW optimizer.
+# Trains the Transformer from scratch on every .txt file in data/corpus.
+#
+#   venv\Scripts\python.exe -m src.train                 # defaults
+#   venv\Scripts\python.exe -m src.train --max_minutes 10
 
 import argparse
-import json
 import math
 import os
 import time
+from pathlib import Path
+
 import torch
 from torch.optim import AdamW
-from torch.optim.lr_scheduler import CosineAnnealingLR
 
-from src.tokenizer import Tokenizer
-from src.dataset import create_dataloaders
+from src.dataset import get_batch, load_training_text, split_train_val
 from src.model import TinyBrain
+from src.tokenizer import Tokenizer
 
-def get_args():
-    parser = argparse.ArgumentParser(description="Train Tiny Brain Language Model")
-    parser.add_argument("--data_path", type=str, default="data/raw_dataset.txt", help="Path to raw training text")
-    parser.add_argument("--vocab_path", type=str, default="data/vocab.json", help="Path to save/load tokenizer vocab")
-    parser.add_argument("--checkpoint_dir", type=str, default="checkpoints", help="Directory to save weights")
-    parser.add_argument("--epochs", type=int, default=15, help="Number of training epochs")
-    parser.add_argument("--batch_size", type=int, default=16, help="Training batch size")
-    parser.add_argument("--block_size", type=int, default=128, help="Context window length (tokens)")
-    parser.add_argument("--d_model", type=int, default=128, help="Embedding dimension")
-    parser.add_argument("--n_head", type=int, default=4, help="Number of attention heads")
-    parser.add_argument("--n_layer", type=int, default=4, help="Number of transformer layers")
-    parser.add_argument("--lr", type=float, default=1e-3, help="Learning rate")
-    parser.add_argument("--weight_decay", type=float, default=1e-2, help="AdamW weight decay")
-    parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducibility")
-    return parser.parse_args()
+ROOT = Path(__file__).resolve().parent.parent
 
-def train():
-    args = get_args()
-    torch.manual_seed(args.seed)
-    device = torch.device("cpu")
-    
-    # 1. Limit CPU threads to avoid freezing other applications
-    torch.set_num_threads(min(8, os.cpu_count() or 4))
-    
-    print("=" * 60)
-    print("🧠 TINY BRAIN: PRE-TRAINING ENGINE INITIALIZED")
-    print("=" * 60)
-    print(f"Device: {device} (Intel MKL/AVX2 accelerated)")
-    print(f"Dataset: {args.data_path}")
-    print(f"Batch Size: {args.batch_size} | Block Size: {args.block_size} | Epochs: {args.epochs}")
-    
-    # 2. Build or load vocabulary & Tokenizer
-    tokenizer = Tokenizer()
-    with open(args.data_path, "r", encoding="utf-8") as f:
-        raw_text = f.read()
-        
-    tokenizer.fit_on_text(raw_text)
-    tokenizer.save(args.vocab_path)
-    print(f"✓ Tokenizer built: Vocabulary Size = {tokenizer.vocab_size} unique tokens")
-    
-    # 3. Create DataLoaders
-    train_loader, val_loader = create_dataloaders(
-        text_path=args.data_path,
-        tokenizer=tokenizer,
-        block_size=args.block_size,
-        batch_size=args.batch_size,
-        train_split=0.9
-    )
-    print(f"✓ DataLoaders ready: {len(train_loader)} train batches, {len(val_loader)} val batches per epoch")
-    
-    # 4. Initialize Tiny Brain Architecture
-    model = TinyBrain(
-        vocab_size=tokenizer.vocab_size,
-        block_size=args.block_size,
-        d_model=args.d_model,
-        n_head=args.n_head,
-        n_layer=args.n_layer,
-        dropout=0.1
-    ).to(device)
-    
-    total_params = model.get_num_params()
-    param_mb = (total_params * 4) / (1024 * 1024)
-    print(f"✓ Tiny Brain instantiated: {total_params:,} parameters (~{param_mb:.2f} MB in RAM)")
-    
-    # 5. Optimizer & Scheduler
-    optimizer = AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay, betas=(0.9, 0.95))
-    scheduler = CosineAnnealingLR(optimizer, T_max=args.epochs * len(train_loader), eta_min=1e-5)
-    
-    os.makedirs(args.checkpoint_dir, exist_ok=True)
-    best_val_loss = float("inf")
-    start_time = time.time()
-    
-    # 6. Training Loop
-    print("\nStarting optimization...")
-    for epoch in range(1, args.epochs + 1):
-        model.train()
-        total_train_loss = 0.0
-        
-        for step, (x, y) in enumerate(train_loader):
-            x, y = x.to(device), y.to(device)
-            optimizer.zero_grad(set_to_none=True)
-            
-            # Forward pass
-            _, loss = model(x, targets=y)
-            
-            # Backward pass & Gradient clipping (prevents exploding gradients)
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-            
-            # Weight update
-            optimizer.step()
-            scheduler.step()
-            total_train_loss += loss.item()
-            
-        avg_train_loss = total_train_loss / len(train_loader)
-        
-        # Validation evaluation
-        model.eval()
-        total_val_loss = 0.0
-        with torch.no_grad():
-            for x_val, y_val in val_loader:
-                x_val, y_val = x_val.to(device), y_val.to(device)
-                _, val_loss = model(x_val, targets=y_val)
-                total_val_loss += val_loss.item()
-                
-        avg_val_loss = total_val_loss / max(1, len(val_loader))
-        
-        # Checkpoint saving
-        checkpoint_data = {
-            "epoch": epoch,
-            "model_state_dict": model.state_dict(),
-            "optimizer_state_dict": optimizer.state_dict(),
-            "train_loss": avg_train_loss,
-            "val_loss": avg_val_loss,
-            "config": {
-                "vocab_size": tokenizer.vocab_size,
-                "block_size": args.block_size,
-                "d_model": args.d_model,
-                "n_head": args.n_head,
-                "n_layer": args.n_layer
-            }
-        }
-        # Always save latest
-        torch.save(checkpoint_data, os.path.join(args.checkpoint_dir, "latest_model.pt"))
-        
-        # Save best if lower val loss or if loss is well converged
-        if avg_val_loss < best_val_loss or avg_train_loss < 0.2:
-            best_val_loss = min(best_val_loss, avg_val_loss)
-            torch.save(checkpoint_data, os.path.join(args.checkpoint_dir, "best_model.pt"))
-            
-        print(f"Epoch [{epoch:02d}/{args.epochs:02d}] | Train Loss: {avg_train_loss:.4f} | Val Loss: {avg_val_loss:.4f}")
 
-    elapsed = time.time() - start_time
-    torch.save(checkpoint_data, os.path.join(args.checkpoint_dir, "best_model.pt"))
-    print("\n" + "=" * 60)
-    print(f"🎉 TRAINING COMPLETE in {elapsed:.1f} seconds! Final Train Loss: {avg_train_loss:.4f}")
-    print(f"✓ Weights saved to: {os.path.join(args.checkpoint_dir, 'best_model.pt')}")
-    print("=" * 60)
+def get_args(argv=None):
+    p = argparse.ArgumentParser(description="Train Tiny Brain Language Model")
+    p.add_argument("--data", type=str, default=str(ROOT / "data" / "corpus"), help="Corpus folder (or a single .txt file)")
+    p.add_argument("--vocab_path", type=str, default=str(ROOT / "data" / "vocab.json"), help="Where to save the vocabulary")
+    p.add_argument("--checkpoint_dir", type=str, default=str(ROOT / "checkpoints"), help="Where to save weights")
+    p.add_argument("--max_steps", type=int, default=2500, help="Maximum optimizer steps")
+    p.add_argument("--max_minutes", type=float, default=45, help="Stop after this many minutes (0 = no limit)")
+    p.add_argument("--eval_interval", type=int, default=200, help="Evaluate and checkpoint every N steps")
+    p.add_argument("--eval_batches", type=int, default=20, help="Validation batches per evaluation")
+    p.add_argument("--patience", type=int, default=5, help="Stop after N evaluations without val improvement (0 = off)")
+    p.add_argument("--batch_size", type=int, default=32)
+    p.add_argument("--block_size", type=int, default=128, help="Context window length (characters)")
+    p.add_argument("--d_model", type=int, default=192, help="Embedding dimension")
+    p.add_argument("--n_head", type=int, default=6, help="Number of attention heads")
+    p.add_argument("--n_layer", type=int, default=4, help="Number of transformer layers")
+    p.add_argument("--dropout", type=float, default=0.15)
+    p.add_argument("--lr", type=float, default=2e-3, help="Peak learning rate")
+    p.add_argument("--warmup_steps", type=int, default=100)
+    p.add_argument("--weight_decay", type=float, default=0.1)
+    p.add_argument("--val_fraction", type=float, default=0.1)
+    p.add_argument("--seed", type=int, default=42)
+    args = p.parse_args(argv)
 
-    # 7. Verification Generation Test
-    print("\nTesting text generation with trained weights...")
+    # Fail fast with clear messages instead of a traceback halfway through.
+    for name in ("max_steps", "eval_interval", "eval_batches", "batch_size", "block_size", "d_model", "n_head", "n_layer"):
+        if getattr(args, name) < 1:
+            p.error(f"--{name} must be at least 1")
+    if args.d_model % args.n_head != 0:
+        p.error(f"--d_model ({args.d_model}) must be divisible by --n_head ({args.n_head})")
+    if not 0 <= args.dropout < 1:
+        p.error("--dropout must be in [0, 1)")
+    if not 0 < args.val_fraction < 0.5:
+        p.error("--val_fraction must be between 0 and 0.5")
+    if not Path(args.data).exists():
+        p.error(f"--data path not found: {args.data}")
+    return args
+
+
+def lr_at(step: int, args) -> float:
+    """Linear warmup, then cosine decay to 10% of the peak learning rate."""
+    if step < args.warmup_steps:
+        return args.lr * (step + 1) / args.warmup_steps
+    progress = (step - args.warmup_steps) / max(1, args.max_steps - args.warmup_steps)
+    return args.lr * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * min(1.0, progress))))
+
+
+@torch.no_grad()
+def estimate_loss(model, data, args, generator) -> float:
     model.eval()
-    prompt = "Human: How do you think"
-    input_ids = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long, device=device)
-    
-    output_ids = model.generate(input_ids, max_new_tokens=150, temperature=0.7, top_k=30)
-    generated_text = tokenizer.decode(output_ids[0].tolist())
-    print("\nGenerated Output:")
-    print("-" * 50)
-    print(generated_text)
-    print("-" * 50)
+    losses = []
+    for _ in range(args.eval_batches):
+        x, y = get_batch(data, args.batch_size, args.block_size, generator)
+        losses.append(model(x, targets=y)[1].item())
+    model.train()
+    return sum(losses) / len(losses)
+
+
+def train(argv=None):
+    args = get_args(argv)
+    torch.manual_seed(args.seed)
+    torch.set_num_threads(min(4, os.cpu_count() or 4))  # fastest on a 12-thread laptop CPU in benchmarks
+
+    # 1. Tokenizer: fixed printable-ASCII vocabulary, so data edits never change it.
+    tokenizer = Tokenizer()
+    tokenizer.fit_printable()
+    tokenizer.save(args.vocab_path)
+
+    # 2. Model (built first so the corpus placeholders can be filled with its real size).
+    config = {
+        "vocab_size": tokenizer.vocab_size, "block_size": args.block_size,
+        "d_model": args.d_model, "n_head": args.n_head, "n_layer": args.n_layer,
+    }
+    model = TinyBrain(**config, dropout=args.dropout)
+    n_params = model.get_num_params()
+    facts = {"params": f"{n_params:,}", "layers": args.n_layer, "heads": args.n_head,
+             "d_model": args.d_model, "block_size": args.block_size, "vocab_size": tokenizer.vocab_size}
+
+    # 3. Data
+    text = load_training_text(args.data, facts)
+    data = torch.tensor(tokenizer.encode(text), dtype=torch.long)
+    train_data, val_data = split_train_val(data, args.val_fraction)
+    if len(val_data) <= args.block_size or len(train_data) <= args.block_size:
+        raise SystemExit(
+            f"Corpus too small for --block_size {args.block_size}: train has {len(train_data)} and "
+            f"validation has {len(val_data)} characters. Add more text or lower --block_size."
+        )
+    unk = int((data == tokenizer.unk_id).sum())
+
+    print("=" * 64)
+    print("TINY BRAIN TRAINING")
+    print("=" * 64)
+    print(f"Corpus      : {args.data}  ({len(text):,} characters, {unk} unknown)")
+    print(f"Split       : {len(train_data):,} train / {len(val_data):,} validation characters")
+    print(f"Model       : {n_params:,} parameters  (layers={args.n_layer}, heads={args.n_head}, d_model={args.d_model}, block={args.block_size})")
+    print(f"Training    : up to {args.max_steps} steps, batch {args.batch_size}, lr {args.lr}"
+          + (f", time limit {args.max_minutes} min" if args.max_minutes else ""))
+
+    optimizer = AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay, betas=(0.9, 0.95))
+    ckpt_dir = Path(args.checkpoint_dir)
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    gen = torch.Generator().manual_seed(args.seed)
+    eval_gen_seed = args.seed + 1
+
+    best_val, best_step, bad_evals = float("inf"), 0, 0
+    running, start = 0.0, time.time()
+    model.train()
+    step = 0
+    stop_reason = "max_steps reached"
+
+    for step in range(1, args.max_steps + 1):
+        for group in optimizer.param_groups:
+            group["lr"] = lr_at(step - 1, args)
+        x, y = get_batch(train_data, args.batch_size, args.block_size, gen)
+        _, loss = model(x, targets=y)
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+        optimizer.step()
+        running += loss.item()
+
+        last = step == args.max_steps
+        out_of_time = args.max_minutes and (time.time() - start) / 60 >= args.max_minutes
+        if step % args.eval_interval == 0 or last or out_of_time:
+            n = step % args.eval_interval or args.eval_interval
+            train_loss = running / n
+            running = 0.0
+            # Same validation windows every time, so evaluations are comparable.
+            val_loss = estimate_loss(model, val_data, args, torch.Generator().manual_seed(eval_gen_seed))
+            elapsed = time.time() - start
+            improved = val_loss < best_val
+            print(f"step {step:5d} | train {train_loss:.4f} | val {val_loss:.4f} | "
+                  f"lr {optimizer.param_groups[0]['lr']:.2e} | {elapsed / 60:5.1f} min" + ("  * best" if improved else ""))
+
+            meta = {"step": step, "train_loss": train_loss, "val_loss": val_loss, "config": config,
+                    "vocab": tokenizer.char_to_id, "corpus_chars": len(text),
+                    "trained_at": time.strftime("%Y-%m-%d %H:%M:%S")}
+            # latest_model.pt keeps optimizer state (for inspection/resume); best_model.pt is weights only.
+            torch.save({**meta, "model_state_dict": model.state_dict(),
+                        "optimizer_state_dict": optimizer.state_dict()}, ckpt_dir / "latest_model.pt")
+            if improved:
+                best_val, best_step, bad_evals = val_loss, step, 0
+                torch.save({**meta, "model_state_dict": model.state_dict()}, ckpt_dir / "best_model.pt")
+            else:
+                bad_evals += 1
+            if args.patience and bad_evals >= args.patience:
+                stop_reason = f"early stop: no validation improvement for {args.patience} evaluations"
+                break
+            if out_of_time:
+                stop_reason = f"time limit of {args.max_minutes} min reached"
+                break
+
+    elapsed = time.time() - start
+    print("=" * 64)
+    print(f"Finished in {elapsed / 60:.1f} min after {step} steps ({stop_reason}).")
+    print(f"Best validation loss {best_val:.4f} at step {best_step} -> {ckpt_dir / 'best_model.pt'}")
+    print("=" * 64)
+
+    # Quick sample from the best weights.
+    best = TinyBrain.from_checkpoint(torch.load(ckpt_dir / "best_model.pt", map_location="cpu"))
+    for q in ("What is machine learning?", "Why is the sky blue?"):
+        prompt = f"Human: {q}\nTiny Brain:"
+        ids = torch.tensor([tokenizer.encode(prompt)])
+        out = best.generate(ids, max_new_tokens=200, temperature=0.0, stop_ids=[tokenizer.char_to_id["\n"]])
+        print(f"Q: {q}\nA:{tokenizer.decode(out[0, ids.size(1):].tolist()).rstrip()}\n")
+
 
 if __name__ == "__main__":
     train()

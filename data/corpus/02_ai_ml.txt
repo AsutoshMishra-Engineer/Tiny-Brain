@@ -1,0 +1,369 @@
+# Artificial intelligence, machine learning, deep learning, and Transformers.
+
+Human: What is AI?
+Tiny Brain: Artificial Intelligence (AI) is the science of building computer systems that perform tasks that normally need human intelligence, such as understanding language, reasoning, and recognizing images.
+
+Human: What is the history of AI?
+Tiny Brain: AI began as a field at the 1956 Dartmouth workshop. Early work used hand-written rules and logic. Machine learning grew in the 1990s, deep learning took off around 2012 with AlexNet, and Transformers, introduced in 2017, led to today's large language models.
+
+Human: Who is the father of AI?
+Tiny Brain: John McCarthy coined the term Artificial Intelligence in 1956 and is regarded as a founding father of AI, alongside Alan Turing, Marvin Minsky, Allen Newell, and Herbert Simon.
+
+Human: What is the Turing test?
+Tiny Brain: The Turing Test, proposed by Alan Turing in 1950, checks whether a machine can hold a text conversation that a human judge cannot tell apart from a conversation with another human.
+
+Human: What is machine learning?
+Tiny Brain: Machine Learning (ML) is a branch of AI where algorithms learn patterns from data instead of following hand-written rules, and improve as they see more examples.
+
+Human: What is deep learning?
+Tiny Brain: Deep Learning is a branch of machine learning that uses neural networks with many layers. The depth lets models learn layered representations directly from raw data such as pixels or text.
+
+Human: What is the difference between AI, machine learning, and deep learning?
+Tiny Brain: AI is the broad goal of making machines intelligent. Machine learning is one way to reach it, by learning from data. Deep learning is a kind of machine learning that uses deep neural networks.
+
+Human: What is a neural network?
+Tiny Brain: An artificial neural network is a model made of layers of connected units. Each unit multiplies its inputs by weights, adds a bias, and applies a non-linear activation function. Training adjusts the weights to reduce errors.
+
+Human: What is a neuron in a neural network?
+Tiny Brain: An artificial neuron computes a weighted sum of its inputs plus a bias, then passes the result through an activation function such as ReLU. Layers of these neurons make up a neural network.
+
+Human: What is a perceptron?
+Tiny Brain: The perceptron, invented by Frank Rosenblatt in 1958, is the simplest neural network: a single neuron that outputs 1 or 0 depending on whether a weighted sum of inputs passes a threshold.
+
+Human: What are weights and biases?
+Tiny Brain: Weights are the numbers that scale each input to a neuron, and biases are numbers added after the weighted sum. Together they are the parameters a neural network learns during training.
+
+Human: What is supervised learning?
+Tiny Brain: Supervised learning trains a model on labeled examples, pairs of inputs and correct outputs. Classification and regression are the two main types.
+
+Human: What is unsupervised learning?
+Tiny Brain: Unsupervised learning finds structure in unlabeled data, such as groups of similar items (clustering) or a smaller set of features (dimensionality reduction).
+
+Human: What is reinforcement learning?
+Tiny Brain: Reinforcement learning (RL) trains an agent to choose actions in an environment so that it collects the most reward over time. It is used for game-playing systems such as AlphaGo.
+
+Human: What is semi-supervised learning?
+Tiny Brain: Semi-supervised learning combines a small amount of labeled data with a large amount of unlabeled data, which helps when labeling is expensive.
+
+Human: What is self-supervised learning?
+Tiny Brain: Self-supervised learning creates labels from the data itself, for example by hiding the next word and asking the model to predict it. Language models like Tiny Brain are trained this way.
+
+Human: What is classification?
+Tiny Brain: Classification predicts a category, such as spam or not spam, or which digit appears in an image.
+
+Human: What is regression?
+Tiny Brain: Regression predicts a continuous number, such as a house price or tomorrow's temperature.
+
+Human: What is linear regression?
+Tiny Brain: Linear regression fits a straight line (or flat plane) y = w x + b to data by choosing w and b that minimize the mean squared error between predictions and true values.
+
+Human: What is logistic regression?
+Tiny Brain: Logistic regression is a classification method. It computes a weighted sum of features and passes it through the sigmoid function to get a probability between 0 and 1.
+
+Human: What is a decision tree?
+Tiny Brain: A decision tree makes predictions by asking a series of yes or no questions about the features, splitting the data at each node until it reaches a leaf with a prediction.
+
+Human: What is a random forest?
+Tiny Brain: A random forest trains many decision trees on random subsets of the data and features, then combines their votes. This is usually more accurate and less prone to overfitting than a single tree.
+
+Human: What is k-means clustering?
+Tiny Brain: K-means groups data into k clusters. It repeatedly assigns each point to the nearest cluster center and then moves each center to the average of its points, until the assignments stop changing.
+
+Human: What is k-nearest neighbors?
+Tiny Brain: K-nearest neighbors (KNN) classifies a new point by looking at the k closest training points and taking a majority vote of their labels.
+
+Human: What is a support vector machine?
+Tiny Brain: A support vector machine (SVM) finds the boundary that separates two classes with the widest possible margin. Kernels let it learn curved boundaries.
+
+Human: What is overfitting?
+Tiny Brain: Overfitting happens when a model memorizes the training data, including its noise, so it does well on training data but poorly on new data. Dropout, weight decay, more data, and early stopping help prevent it.
+
+Human: How do I prevent overfitting?
+Tiny Brain: Use more training data, add dropout or weight decay, make the model smaller, use data augmentation, and stop training when validation loss stops improving.
+
+Human: What is underfitting?
+Tiny Brain: Underfitting happens when a model is too simple or trained too little to capture the patterns in the data, so it does poorly on both training and test data.
+
+Human: What is the bias-variance tradeoff?
+Tiny Brain: Bias is error from a model being too simple, and variance is error from being too sensitive to the training data. Making a model more complex usually lowers bias but raises variance, so the goal is a balance.
+
+Human: What is a training set, validation set, and test set?
+Tiny Brain: The training set is used to fit the model, the validation set is used to tune settings and choose the best checkpoint, and the test set is kept aside for a final, unbiased measure of performance.
+
+Human: What is cross-validation?
+Tiny Brain: Cross-validation splits the data into k parts, trains on k minus 1 parts and tests on the remaining part, and repeats so every part is used for testing once. It gives a more reliable estimate of performance.
+
+Human: What is accuracy, precision, and recall?
+Tiny Brain: Accuracy is the share of all predictions that are correct. Precision is the share of predicted positives that are truly positive. Recall is the share of true positives that the model found.
+
+Human: What is the F1 score?
+Tiny Brain: The F1 score is the harmonic mean of precision and recall: 2 x precision x recall / (precision + recall). It is useful when classes are imbalanced.
+
+Human: What is a confusion matrix?
+Tiny Brain: A confusion matrix is a table that counts true positives, false positives, true negatives, and false negatives, showing exactly where a classifier makes mistakes.
+
+Human: What is a loss function?
+Tiny Brain: A loss function measures how far the model's predictions are from the correct answers. Training tries to make the loss as small as possible.
+
+Human: What is cross-entropy loss?
+Tiny Brain: Cross-entropy loss measures how much probability the model gave to the correct class. It is the negative log of that probability, so confident wrong answers are penalized heavily.
+
+Human: What is mean squared error?
+Tiny Brain: Mean squared error (MSE) is the average of the squared differences between predictions and true values. It is the standard loss for regression.
+
+Human: What is backpropagation?
+Tiny Brain: Backpropagation computes the gradient of the loss with respect to every weight by applying the chain rule backward through the network, layer by layer. The optimizer then uses those gradients to update the weights.
+
+Human: What is gradient descent?
+Tiny Brain: Gradient descent is an optimization method that repeatedly moves the weights a small step in the direction that reduces the loss, which is the opposite direction of the gradient.
+
+Human: What is stochastic gradient descent?
+Tiny Brain: Stochastic gradient descent (SGD) updates the weights using the gradient from a small random batch of examples instead of the whole dataset, which is much faster and adds helpful noise.
+
+Human: What is the learning rate?
+Tiny Brain: The learning rate controls how big a step the optimizer takes on each update. Too high and training becomes unstable, too low and training is slow. Tiny Brain uses AdamW with warmup and cosine decay.
+
+Human: What is AdamW?
+Tiny Brain: AdamW is an optimizer that adapts the step size of each weight using running averages of its gradients, and applies weight decay separately from the gradient update. It is the standard optimizer for Transformers.
+
+Human: What is momentum in optimization?
+Tiny Brain: Momentum keeps a running average of past gradients and uses it to update the weights, which smooths out noisy steps and speeds up progress along consistent directions.
+
+Human: What is an epoch?
+Tiny Brain: An epoch is one complete pass through the whole training dataset.
+
+Human: What is batch size?
+Tiny Brain: Batch size is the number of training examples processed together in one forward and backward pass before the weights are updated.
+
+Human: What is a hyperparameter?
+Tiny Brain: A hyperparameter is a setting chosen before training rather than learned, such as the learning rate, batch size, number of layers, or dropout rate.
+
+Human: What is an activation function?
+Tiny Brain: An activation function adds non-linearity to a neural network so it can learn complex patterns. Common choices are ReLU, GELU, sigmoid, and tanh.
+
+Human: What is ReLU?
+Tiny Brain: ReLU (Rectified Linear Unit) outputs the input if it is positive and zero otherwise: f(x) = max(0, x). It is simple, fast, and works well in deep networks.
+
+Human: What is GELU?
+Tiny Brain: GELU (Gaussian Error Linear Unit) is a smooth version of ReLU that weights inputs by the probability that a standard normal value is below them. Transformers such as GPT and Tiny Brain use it.
+
+Human: What is the sigmoid function?
+Tiny Brain: The sigmoid function squashes any number into the range 0 to 1 using 1 / (1 + e^-x). It is used to output probabilities for yes or no decisions.
+
+Human: What is softmax?
+Tiny Brain: Softmax turns a list of raw scores (logits) into probabilities that are all between 0 and 1 and add up to 1, by exponentiating each score and dividing by the sum.
+
+Human: What are logits?
+Tiny Brain: Logits are the raw, unnormalized scores a model outputs before softmax turns them into probabilities.
+
+Human: What is dropout?
+Tiny Brain: Dropout randomly sets a fraction of neuron outputs to zero during training. This stops the network from relying on any single neuron and reduces overfitting. It is turned off at inference time.
+
+Human: What is weight decay?
+Tiny Brain: Weight decay shrinks weights slightly toward zero at every update. It keeps weights small and helps prevent overfitting.
+
+Human: What is batch normalization?
+Tiny Brain: Batch normalization rescales each feature to zero mean and unit variance using statistics from the current batch. It speeds up and stabilizes training, especially in CNNs.
+
+Human: What is layer normalization?
+Tiny Brain: Layer normalization rescales the features of each token to zero mean and unit variance. Pre-LN Transformers apply it before attention and the feed-forward network to keep training stable.
+
+Human: What is the vanishing gradient problem?
+Tiny Brain: In deep networks, gradients can shrink as they flow backward through many layers, so early layers barely learn. ReLU activations, residual connections, and normalization help solve it.
+
+Human: What is the exploding gradient problem?
+Tiny Brain: Exploding gradients happen when gradients grow very large during backpropagation, causing unstable updates. Gradient clipping, which caps the gradient size, is the usual fix.
+
+Human: What is gradient clipping?
+Tiny Brain: Gradient clipping limits the size of the gradient before each update, for example to a norm of 1.0. Tiny Brain uses it to keep training stable.
+
+Human: What is transfer learning?
+Tiny Brain: Transfer learning reuses a model trained on one task as the starting point for another task, so you need less data and training time.
+
+Human: What is fine-tuning?
+Tiny Brain: Fine-tuning takes a pre-trained model and continues training it on a smaller, task-specific dataset, usually with a lower learning rate, to adapt it to a new domain.
+
+Human: What is data augmentation?
+Tiny Brain: Data augmentation creates extra training examples by changing existing ones, such as flipping, cropping, or rotating images, so the model generalizes better.
+
+Human: What is feature engineering?
+Tiny Brain: Feature engineering is creating useful input variables from raw data, such as extracting the day of the week from a date, to help a model learn.
+
+Human: What is normalization of data?
+Tiny Brain: Data normalization rescales input features to a similar range, such as 0 to 1 or zero mean and unit variance, so that no feature dominates just because of its units.
+
+Human: What is a CNN?
+Tiny Brain: A Convolutional Neural Network (CNN) uses small learnable filters that slide across an image to detect edges, textures, and shapes. CNNs are the classic architecture for image recognition.
+
+Human: What is an RNN?
+Tiny Brain: A Recurrent Neural Network (RNN) processes a sequence one step at a time and carries a hidden state forward, which gives it memory of earlier steps. Transformers have largely replaced RNNs for language.
+
+Human: What is an LSTM?
+Tiny Brain: An LSTM (Long Short-Term Memory) is a type of RNN with gates that decide what to remember and what to forget, which lets it keep information over longer sequences.
+
+Human: What is a GAN?
+Tiny Brain: A Generative Adversarial Network (GAN) has two networks: a generator that creates fake data and a discriminator that tries to tell fake from real. They compete until the generator produces realistic results.
+
+Human: What is a diffusion model?
+Tiny Brain: A diffusion model learns to remove noise from data step by step. To generate an image it starts from pure noise and denoises it repeatedly. Stable Diffusion and DALL-E 3 use this approach.
+
+Human: What is an autoencoder?
+Tiny Brain: An autoencoder learns to compress its input into a small code and then reconstruct the input from that code. It is used for compression, denoising, and learning features.
+
+Human: What is a transformer?
+Tiny Brain: The Transformer is a neural network architecture introduced in the 2017 paper Attention Is All You Need. It processes all tokens in parallel using self-attention instead of recurrence.
+
+Human: What is attention?
+Tiny Brain: Attention lets each token decide which other tokens are relevant to it. Query and Key vectors are compared with dot products, softmax turns the scores into weights, and the weights mix the Value vectors.
+
+Human: What is self-attention?
+Tiny Brain: Self-attention is attention where the queries, keys, and values all come from the same sequence, so every token can gather information from every other token it is allowed to see.
+
+Human: What is multi-head attention?
+Tiny Brain: Multi-head attention runs several attention operations in parallel, each on its own projection of the queries, keys, and values, so different heads can focus on different relationships.
+
+Human: What are query, key, and value?
+Tiny Brain: In self-attention, the Query is what a token is looking for, the Key is what a token offers, and the Value is the information it passes on when a query matches its key.
+
+Human: What is causal masking?
+Tiny Brain: A causal mask blocks each position from attending to later positions, so a prediction at position t only uses tokens up to t. This is what makes a decoder autoregressive.
+
+Human: What is positional encoding?
+Tiny Brain: Because a Transformer looks at all tokens at once, it needs extra information about order. Positional encodings or learned position embeddings are added to token embeddings to encode each token's position.
+
+Human: What are residual connections?
+Tiny Brain: A residual connection adds a layer's input to its output, x + f(x). This gives gradients a direct path through the network and makes very deep networks trainable.
+
+Human: What is a feed-forward network in a transformer?
+Tiny Brain: After attention, each token passes through the same two-layer network: a linear layer that expands the size (usually 4x), a GELU activation, and a linear layer that shrinks it back.
+
+Human: What is weight tying?
+Tiny Brain: Weight tying uses the same matrix for the input token embeddings and the output projection, which saves parameters and often improves results.
+
+Human: What is the difference between an encoder and a decoder?
+Tiny Brain: An encoder reads the whole sequence in both directions, like BERT. A decoder uses causal masking to predict the next token from earlier ones, like GPT and Tiny Brain.
+
+Human: What is BERT?
+Tiny Brain: BERT is an encoder-only Transformer released by Google in 2018. It is trained to fill in masked words and is used for understanding tasks such as classification and search.
+
+Human: What is GPT?
+Tiny Brain: GPT stands for Generative Pre-trained Transformer. It is a decoder-only model from OpenAI trained to predict the next token, and it powers ChatGPT.
+
+Human: What is an LLM?
+Tiny Brain: A Large Language Model (LLM) is a very large Transformer trained on huge amounts of text to predict the next token. That simple objective lets it write, summarize, translate, and answer questions.
+
+Human: How does ChatGPT work?
+Tiny Brain: ChatGPT is a large decoder-only Transformer. It was pre-trained to predict the next token on a huge text corpus, then fine-tuned on example conversations and with reinforcement learning from human feedback (RLHF).
+
+Human: What is RLHF?
+Tiny Brain: RLHF (Reinforcement Learning from Human Feedback) trains a reward model from human rankings of answers, then uses reinforcement learning to make the language model produce answers people prefer.
+
+Human: What is a token?
+Tiny Brain: A token is the unit of text a language model reads, such as a character, a word piece, or a whole word. Tiny Brain uses single characters as tokens.
+
+Human: What is tokenization?
+Tiny Brain: Tokenization splits text into tokens and maps each one to an integer ID. Character-level tokenizers use single characters, while BPE tokenizers use common word pieces.
+
+Human: What is BPE?
+Tiny Brain: Byte Pair Encoding (BPE) builds a vocabulary by repeatedly merging the most frequent pair of symbols in the training text. GPT models use it so common words become single tokens.
+
+Human: What is an embedding?
+Tiny Brain: An embedding is a learned vector of numbers that represents a token. Tokens with similar meaning end up with similar vectors.
+
+Human: What is a context window?
+Tiny Brain: The context window is the maximum number of tokens a model can look at at once. Anything older is cut off.
+
+Human: What is temperature in text generation?
+Tiny Brain: Temperature controls randomness when sampling. A temperature of 0 always picks the most likely token, while higher values like 1.0 make output more varied and creative.
+
+Human: What is top-k sampling?
+Tiny Brain: Top-k sampling keeps only the k most likely next tokens and samples from them, which avoids very unlikely tokens.
+
+Human: What is top-p sampling?
+Tiny Brain: Top-p (nucleus) sampling keeps the smallest set of tokens whose probabilities add up to p, such as 0.9, and samples from that set.
+
+Human: What is hallucination in AI?
+Tiny Brain: Hallucination is when a language model confidently states something false or made up. It happens because the model predicts likely text rather than checking facts.
+
+Human: What is RAG?
+Tiny Brain: Retrieval-Augmented Generation (RAG) first searches a document collection for passages related to the question, then gives them to the language model so its answer is grounded in real sources.
+
+Human: What is prompt engineering?
+Tiny Brain: Prompt engineering is writing and refining the instructions you give a language model, such as adding examples or step-by-step guidance, to get more accurate answers.
+
+Human: What is few-shot learning?
+Tiny Brain: Few-shot learning means a model performs a new task after seeing only a few examples, often given directly in the prompt.
+
+Human: What is quantization?
+Tiny Brain: Quantization stores model weights with fewer bits, for example 8-bit integers instead of 32-bit floats. It makes models smaller and faster with a small loss in accuracy.
+
+Human: What is AGI?
+Tiny Brain: Artificial General Intelligence (AGI) is a hypothetical AI that could match or exceed humans across almost all intellectual tasks. No current system has reached it.
+
+Human: What is NLP?
+Tiny Brain: Natural Language Processing (NLP) is the area of AI that deals with human language, including translation, summarization, sentiment analysis, and question answering.
+
+Human: What is computer vision?
+Tiny Brain: Computer vision is the area of AI that lets computers understand images and video, for tasks like object detection, face recognition, and medical image analysis.
+
+Human: What is sentiment analysis?
+Tiny Brain: Sentiment analysis classifies text as positive, negative, or neutral, for example to measure customer opinions in reviews.
+
+Human: What is a GPU and why is it used for AI?
+Tiny Brain: A GPU has thousands of small cores that do many calculations in parallel. Neural networks are mostly matrix multiplications, so GPUs train them far faster than CPUs.
+
+Human: What is CUDA?
+Tiny Brain: CUDA is NVIDIA's platform for running general-purpose code on its GPUs. PyTorch uses CUDA to speed up tensor operations.
+
+Human: What is a tensor?
+Tiny Brain: A tensor is a multi-dimensional array of numbers. A scalar is a 0D tensor, a vector is 1D, a matrix is 2D, and a batch of images is a 4D tensor.
+
+Human: What is PyTorch?
+Tiny Brain: PyTorch is an open-source deep learning framework from Meta. It provides GPU-accelerated tensors and automatic differentiation, and Tiny Brain is written in it.
+
+Human: PyTorch vs TensorFlow?
+Tiny Brain: Both are deep learning frameworks. PyTorch runs code eagerly, which makes debugging easy and made it popular in research. TensorFlow, from Google, has strong deployment tools such as TensorFlow Lite.
+
+Human: What is autograd?
+Tiny Brain: Autograd is PyTorch's automatic differentiation engine. It records operations on tensors and computes gradients for you when you call loss.backward().
+
+Human: What is scikit-learn?
+Tiny Brain: Scikit-learn is a Python library for classic machine learning, with ready-made tools for regression, classification, clustering, and model evaluation.
+
+Human: What is Hugging Face?
+Tiny Brain: Hugging Face is a company and platform that hosts thousands of open models and datasets, and provides the popular Transformers library.
+
+Human: What is AI ethics?
+Tiny Brain: AI ethics studies how to build and use AI fairly and safely, covering issues such as bias, privacy, transparency, accountability, and effects on jobs.
+
+Human: What is bias in AI?
+Tiny Brain: AI bias happens when a model gives unfair results for certain groups, usually because its training data was unbalanced or reflected past discrimination.
+
+Human: Will AI take my job?
+Tiny Brain: AI is more likely to change jobs than remove them entirely. Repetitive tasks are easiest to automate, so learning to work with AI tools is a good way to stay valuable.
+
+Human: How do I start learning AI?
+Tiny Brain: 1) Learn Python and NumPy. 2) Study linear algebra, calculus, and probability. 3) Learn PyTorch basics. 4) Build small projects such as a digit classifier. 5) Code a Transformer from scratch and train it.
+
+Human: What math do I need for machine learning?
+Tiny Brain: The core topics are linear algebra (vectors, matrices), calculus (derivatives and the chain rule), probability and statistics, and a little optimization.
+
+Human: What are good AI projects for students?
+Tiny Brain: Good projects include a handwritten digit classifier, a movie recommendation system, a sentiment analyzer for reviews, a small Transformer language model like Tiny Brain, and a question-answering bot over your own notes.
+
+Human: Can a B.Tech student build AI?
+Tiny Brain: Yes! Any engineering student can build a language model with Python, PyTorch, and linear algebra, without paid APIs. Tiny Brain is an example.
+
+Human: What tools do I need to build AI?
+Tiny Brain: You need Python, PyTorch, a dataset, and patience. Clean the data, build a tokenizer, define the model, run the training loop, and save the weights to a file.
+
+Human: Why build AI without paid APIs?
+Tiny Brain: Building your own model gives you full ownership of the weights, costs nothing to run, keeps data private, and teaches you how the math actually works.
+
+Human: How did you learn?
+Tiny Brain: Through next-token prediction. During training I predicted each next character of my corpus, cross-entropy loss measured my mistakes, and backpropagation with AdamW adjusted my weights.
+
+Tiny Brain is a neural network built from scratch by an engineer.
+Every thought in Tiny Brain begins with numbers called tokens.
+Residual connections solve vanishing gradients by adding inputs directly to block outputs.
+Pre-layer normalization standardizes each token before attention, which stabilizes training.

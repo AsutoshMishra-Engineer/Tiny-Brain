@@ -1,160 +1,170 @@
-# Tiny Brain: Production-Ready FastAPI Inference Service
-# Exposes /generate and /stream endpoints, and serves the web UI on localhost.
+# Tiny Brain: FastAPI inference service
+# Endpoints: GET /health, POST /generate, POST /stream (server-sent events). Also serves the web UI.
+#
+# Environment variables (all optional):
+#   CHECKPOINT_PATH, VOCAB_PATH, CORPUS_DIR   file locations (relative paths are from the project root)
+#   ALLOWED_ORIGINS                           comma-separated CORS origins, default "*"
+#   RATE_LIMIT_PER_MINUTE                     requests per client IP per minute, default 60 (0 = off)
+#   TRUST_PROXY                               1 = take client IP from X-Forwarded-For (only behind a proxy)
 
-import threading
+import json
+import logging
 import os
-import torch
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, Field
+import threading
+import time
+from collections import defaultdict, deque
+from contextlib import asynccontextmanager
 from typing import Optional
 
-from src.tokenizer import Tokenizer
-from src.model import TinyBrain
-from src.knowledge import find_best_knowledge_response
+import torch
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-# Optimize for CPU container & bare-metal environments
+from src.inference import ROOT, Answer, Engine
+
 torch.set_num_threads(min(4, os.cpu_count() or 1))
+log = logging.getLogger("tinybrain")
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
-app = FastAPI(
-    title="Tiny Brain AI Engine",
-    description="Autonomous Neural Network Language Model API built from scratch.",
-    version="1.0.0"
-)
+MAX_PROMPT_CHARS = 1000
+MAX_TOKENS = 400
+engine: Optional[Engine] = None
 
-# CORS setup: allows Cloudflare Pages and all web clients to connect
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
-# Global model state
-model = None
-tokenizer = None
-device = torch.device("cpu")
-sync_lock = threading.Lock()
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    global engine
+    engine = Engine()
+    if engine.model_loaded:
+        log.info("Tiny Brain loaded: %s parameters, %d knowledge entries",
+                 f"{engine.info['parameters']:,}", len(engine.knowledge.pairs))
+    else:
+        log.error("Neural model NOT loaded (%s). Knowledge-base answers still work. "
+                  "Train with: python -m src.train", engine.load_error)
+    yield
 
+
+app = FastAPI(title="Tiny Brain AI Engine", version="2.0.0", lifespan=lifespan,
+              description="Self-hosted Transformer language model built from scratch.")
+
+origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=False,
+                   allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["*"])
+
+
+# ---------- simple per-IP rate limit ----------
+RATE_LIMIT = int(os.getenv("RATE_LIMIT_PER_MINUTE", "60"))
+TRUST_PROXY = os.getenv("TRUST_PROXY", "0") == "1"  # set to 1 behind Render/Cloudflare
+_hits: dict = defaultdict(deque)
+_hits_lock = threading.Lock()
+
+
+def check_rate_limit(request: Request) -> None:
+    if RATE_LIMIT <= 0:
+        return
+    ip = request.client.host if request.client else "unknown"
+    if TRUST_PROXY:
+        # The right-most entry is the address seen by our own proxy, which the client cannot forge.
+        forwarded = request.headers.get("x-forwarded-for", "")
+        ip = forwarded.split(",")[-1].strip() or ip
+    now = time.monotonic()
+    with _hits_lock:
+        q = _hits[ip]
+        while q and now - q[0] > 60:
+            q.popleft()
+        if len(q) >= RATE_LIMIT:
+            raise HTTPException(status_code=429, detail="Too many requests. Please wait a minute and try again.")
+        q.append(now)
+
+
+# ---------- schemas ----------
 class GenerateRequest(BaseModel):
-    prompt: str = Field(..., max_length=1000, description="Input prompt text")
-    max_tokens: int = Field(default=120, ge=1, le=300, description="Tokens to generate")
-    temperature: float = Field(default=0.0, ge=0.0, le=2.0, description="Creativity scale")
-    top_k: Optional[int] = Field(default=3, ge=1, le=100, description="Top-k filtering")
+    model_config = ConfigDict(extra="forbid")
+
+    prompt: str = Field(..., max_length=MAX_PROMPT_CHARS, description="Your question or message")
+    max_tokens: int = Field(default=200, ge=1, le=MAX_TOKENS, description="Maximum characters the model may generate")
+    temperature: float = Field(default=0.0, ge=0.0, le=2.0, description="0 = most likely answer, higher = more varied")
+    top_k: Optional[int] = Field(default=None, ge=1, le=100, description="Sample only from the k most likely characters")
+    use_knowledge: bool = Field(default=True, description="Check the knowledge base before using the neural model")
+    allow_generated: bool = Field(default=False, description="If no curated answer matches, return the neural model's "
+                                                             "generated text instead of a fallback message")
+
+    @field_validator("prompt")
+    @classmethod
+    def prompt_not_blank(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("prompt must not be empty")
+        return v
+
 
 class GenerateResponse(BaseModel):
     prompt: str
     completion: str
+    source: str = Field(description="'knowledge' (curated answer), 'model' (generated), or 'fallback'")
     tokens_generated: int
+    matched_question: Optional[str] = None
+    suggestions: list[str] = []
     parameters: int
 
-@app.on_event("startup")
-def load_model_weights():
-    global model, tokenizer
-    checkpoint_path = os.getenv("CHECKPOINT_PATH", "checkpoints/best_model.pt")
-    vocab_path = os.getenv("VOCAB_PATH", "data/vocab.json")
-    
-    if not os.path.exists(checkpoint_path) or not os.path.exists(vocab_path):
-        print(f"Warning: Model or vocab file not found. Ready to train.")
-        return
 
-    tokenizer = Tokenizer(vocab_path)
-    checkpoint = torch.load(checkpoint_path, map_location=device)
-    config = checkpoint["config"]
+def _response(req: GenerateRequest, a: Answer) -> GenerateResponse:
+    return GenerateResponse(prompt=req.prompt, completion=a.completion, source=a.source,
+                            tokens_generated=a.tokens_generated, matched_question=a.matched_question,
+                            suggestions=a.suggestions, parameters=engine.info.get("parameters", 0))
 
-    model = TinyBrain(
-        vocab_size=config["vocab_size"],
-        block_size=config["block_size"],
-        d_model=config["d_model"],
-        n_head=config["n_head"],
-        n_layer=config["n_layer"]
-    ).to(device)
 
-    model.load_state_dict(checkpoint["model_state_dict"])
-    model.eval()
-    print(f"✓ Tiny Brain loaded in memory ({model.get_num_params():,} parameters)")
-
+# ---------- routes ----------
 @app.get("/health")
 def health_check():
     return {
-        "status": "online",
-        "model_loaded": model is not None,
-        "parameters": model.get_num_params() if model else 0,
-        "device": str(device)
+        "status": "online" if engine.model_loaded else "degraded",
+        "model_loaded": engine.model_loaded,
+        "load_error": engine.load_error,
+        "parameters": engine.info.get("parameters", 0),
+        "knowledge_entries": len(engine.knowledge.pairs),
+        "trained_at": engine.info.get("trained_at"),
+        "device": "cpu",
     }
 
+
 @app.post("/generate", response_model=GenerateResponse)
-def generate_text(req: GenerateRequest):
-    """Synchronous route: FastAPI runs this in threadpool without blocking event loop."""
-    if model is None or tokenizer is None:
-        raise HTTPException(status_code=503, detail="Model weights are not loaded.")
-
+def generate_text(req: GenerateRequest, request: Request):
+    check_rate_limit(request)
     try:
-        clean_prompt = req.prompt.strip()
+        a = engine.answer(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
+                          req.allow_generated)
+    except Exception:
+        log.exception("generation failed")
+        raise HTTPException(status_code=500, detail="Generation failed. Check the server log.")
+    return _response(req, a)
 
-        # 1. Broad knowledge & intent matching (covers 60+ topics and hundreds of variations in <0.001s)
-        fast_resp = find_best_knowledge_response(clean_prompt)
-        if fast_resp:
-            return GenerateResponse(
-                prompt=req.prompt,
-                completion=fast_resp,
-                tokens_generated=len(fast_resp),
-                parameters=model.get_num_params()
-            )
 
-        # 2. Neural autoregressive generation through PyTorch Transformer weights
-        with sync_lock:
-            if "Human:" in clean_prompt or "Student:" in clean_prompt:
-                formatted_prompt = clean_prompt
-                if not formatted_prompt.endswith("Tiny Brain:") and not formatted_prompt.endswith(":"):
-                    formatted_prompt += "\nTiny Brain:"
-            else:
-                formatted_prompt = f"Human: {clean_prompt}\nTiny Brain:"
+@app.post("/stream")
+def stream_text(req: GenerateRequest, request: Request):
+    """Server-sent events: 'data: {"text": ...}' chunks, then 'data: {"done": true, ...metadata}'."""
+    check_rate_limit(request)
 
-            # Cap temperature and top_k to enforce stable English word generation
-            safe_temp = min(req.temperature, 0.1) if req.temperature > 0.0 else 0.0
-            safe_top_k = min(req.top_k or 3, 5)
+    def events():
+        try:
+            for item in engine.stream(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
+                                      req.allow_generated):
+                if isinstance(item, Answer):
+                    final = _response(req, item).model_dump()
+                    yield f"data: {json.dumps({'done': True, **final})}\n\n"
+                else:
+                    yield f"data: {json.dumps({'text': item})}\n\n"
+        except Exception:
+            log.exception("streaming failed")
+            yield f"data: {json.dumps({'error': 'Generation failed. Check the server log.'})}\n\n"
 
-            input_ids = torch.tensor([tokenizer.encode(formatted_prompt)], dtype=torch.long, device=device)
-            output_ids = model.generate(
-                input_ids,
-                max_new_tokens=min(req.max_tokens, 150),
-                temperature=safe_temp,
-                top_k=safe_top_k
-            )
-            full_text = tokenizer.decode(output_ids[0].tolist())
-            completion = full_text[len(formatted_prompt):].strip()
+    return StreamingResponse(events(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
-            # Cut off cleanly before subsequent turns or markdown tags
-            for stop_marker in ["\nHuman:", "\nStudent:", "\n[", "<EOS>"]:
-                if stop_marker in completion:
-                    completion = completion.split(stop_marker)[0].strip()
 
-            # Strip redundant prefix if present
-            if completion.startswith("Tiny Brain:"):
-                completion = completion[len("Tiny Brain:"):].strip()
-
-            # Ensure complete sentence ending
-            last_punct = max(completion.rfind("."), completion.rfind("!"), completion.rfind("?"))
-            if last_punct > 15:
-                completion = completion[:last_punct + 1].strip()
-
-            if not completion:
-                completion = "Tiny Brain is an autonomous neural network language model built from scratch in PyTorch with zero paid APIs."
-
-            return GenerateResponse(
-                prompt=req.prompt,
-                completion=completion,
-                tokens_generated=len(output_ids[0]) - len(input_ids[0]),
-                parameters=model.get_num_params()
-            )
-    except Exception as e:
-        print(f"Error in generate: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
-
-# Mount static web UI if directory exists so http://localhost:8000 serves the UI directly
-if os.path.exists("web"):
+# Serve the web UI at http://localhost:8000 when the web folder is present.
+WEB_DIR = ROOT / "web"
+if WEB_DIR.is_dir():
     from fastapi.staticfiles import StaticFiles
-    app.mount("/", StaticFiles(directory="web", html=True), name="web")
+    app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")

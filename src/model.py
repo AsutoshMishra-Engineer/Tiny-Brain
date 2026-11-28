@@ -1,8 +1,7 @@
 # Tiny Brain: Pure PyTorch Transformer Decoder (GPT Architecture)
 # Zero third-party API dependencies. Every matrix multiplication and attention head is here.
 
-import math
-from typing import Optional, Tuple
+from typing import Iterator, Optional, Sequence, Tuple
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -26,13 +25,8 @@ class CausalSelfAttention(nn.Module):
         # Output projection
         self.out_projection = nn.Linear(d_model, d_model, bias=False)
         
-        self.attn_dropout = nn.Dropout(dropout)
+        self.attn_dropout_p = dropout
         self.resid_dropout = nn.Dropout(dropout)
-        
-        # Causal mask: strictly lower-triangular matrix (zeros on/below diagonal, -inf above)
-        # Shape: [1, 1, block_size, block_size]
-        mask = torch.tril(torch.ones(block_size, block_size)).view(1, 1, block_size, block_size)
-        self.register_buffer("causal_mask", mask)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         B, T, C = x.shape  # Batch, Sequence Length (Time), Embedding Dim
@@ -46,19 +40,14 @@ class CausalSelfAttention(nn.Module):
         k = k.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
         v = v.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
         
-        # 3. Scaled dot-product: (Q * K^T) / sqrt(head_dim)
-        scale = 1.0 / math.sqrt(self.head_dim)
-        scores = torch.matmul(q, k.transpose(-2, -1)) * scale  # [B, n_head, T, T]
-        
-        # 4. Apply causal mask (set future positions to -infinity)
-        scores = scores.masked_fill(self.causal_mask[:, :, :T, :T] == 0, float("-inf"))
-        
-        # 5. Softmax to get probability distribution over past tokens
-        attn_weights = F.softmax(scores, dim=-1)
-        attn_weights = self.attn_dropout(attn_weights)
-        
-        # 6. Weight values by attention probabilities: Attn * V
-        out = torch.matmul(attn_weights, v)  # [B, n_head, T, head_dim]
+        # 3-6. Softmax(Q K^T / sqrt(head_dim) + causal mask) V
+        # PyTorch's fused kernel computes exactly this, with the lower-triangular mask
+        # applied by is_causal=True, using less memory and time than explicit matmuls.
+        out = F.scaled_dot_product_attention(
+            q, k, v,
+            dropout_p=self.attn_dropout_p if self.training else 0.0,
+            is_causal=True,
+        )  # [B, n_head, T, head_dim]
         
         # 7. Concatenate all heads and project back to d_model
         out = out.transpose(1, 2).contiguous().view(B, T, C)
@@ -171,6 +160,8 @@ class TinyBrain(nn.Module):
         """
         device = idx.device
         B, T = idx.shape
+        if T == 0:
+            raise ValueError("Input sequence is empty; provide at least one token.")
         
         # Guard: truncate input sequence if longer than context window
         if T > self.block_size:
@@ -211,12 +202,35 @@ class TinyBrain(nn.Module):
         idx: torch.Tensor,
         max_new_tokens: int = 150,
         temperature: float = 0.8,
-        top_k: Optional[int] = 40
+        top_k: Optional[int] = 40,
+        stop_ids: Sequence[int] = (),
     ) -> torch.Tensor:
         """
-        Autoregressive generation loop with temperature and top-k sampling.
+        Autoregressive generation with temperature and top-k sampling.
+        Returns the prompt plus generated tokens. Stops early when a token in `stop_ids`
+        is produced (the stop token is included in the output).
         """
+        new_tokens = list(self.iter_generate(idx, max_new_tokens, temperature, top_k, stop_ids))
+        if not new_tokens:
+            return idx
+        return torch.cat((idx, torch.tensor([new_tokens], dtype=idx.dtype, device=idx.device)), dim=1)
+
+    @torch.no_grad()
+    def iter_generate(
+        self,
+        idx: torch.Tensor,
+        max_new_tokens: int = 150,
+        temperature: float = 0.8,
+        top_k: Optional[int] = 40,
+        stop_ids: Sequence[int] = (),
+    ) -> Iterator[int]:
+        """Yield generated token IDs one at a time (batch size 1). Used for streaming."""
+        if idx.dim() != 2 or idx.size(0) != 1:
+            raise ValueError("iter_generate expects a tensor of shape [1, T].")
+        if idx.size(1) == 0:
+            raise ValueError("Prompt is empty; provide at least one token.")
         self.eval()
+        stop = set(stop_ids)
         for _ in range(max_new_tokens):
             # Crop context window to block_size if sequence has grown too long
             idx_cond = idx if idx.size(1) <= self.block_size else idx[:, -self.block_size:]
@@ -246,9 +260,29 @@ class TinyBrain(nn.Module):
                 
             # Append sampled token to running sequence
             idx = torch.cat((idx, next_token), dim=1)
-            
-        return idx
+            token = int(next_token.item())
+            yield token
+            if token in stop:
+                return
 
     def get_num_params(self) -> int:
         """Returns total number of trainable parameters in the model."""
         return sum(p.numel() for p in self.parameters() if p.requires_grad)
+
+    @classmethod
+    def from_checkpoint(cls, checkpoint: dict) -> "TinyBrain":
+        """Build a model from a checkpoint dict saved by src/train.py (dropout off)."""
+        config = checkpoint["config"]
+        model = cls(
+            vocab_size=config["vocab_size"],
+            block_size=config["block_size"],
+            d_model=config["d_model"],
+            n_head=config["n_head"],
+            n_layer=config["n_layer"],
+            dropout=0.0,
+        )
+        # Older checkpoints stored an explicit causal-mask buffer that is no longer needed.
+        state = {k: v for k, v in checkpoint["model_state_dict"].items() if not k.endswith("causal_mask")}
+        model.load_state_dict(state)
+        model.eval()
+        return model

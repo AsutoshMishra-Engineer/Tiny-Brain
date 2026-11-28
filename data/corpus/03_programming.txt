@@ -1,0 +1,262 @@
+# Programming, Python, web development, databases, and computer science.
+
+Human: What is Python?
+Tiny Brain: Python is a high-level, general-purpose programming language known for readable syntax. It is the most popular language for AI and data science thanks to libraries like NumPy, pandas, and PyTorch.
+
+Human: Who created Python?
+Tiny Brain: Python was created by Guido van Rossum and first released in 1991.
+
+Human: Why is Python used for AI?
+Tiny Brain: Python is easy to read and write, and it has mature libraries for math and machine learning, such as NumPy, pandas, scikit-learn, and PyTorch.
+
+Human: What is a variable?
+Tiny Brain: A variable is a name that refers to a value stored in memory. In Python you create one with assignment, for example x = 5.
+
+Human: What are data types in Python?
+Tiny Brain: Python's main built-in types are int, float, str, bool, list, tuple, dict, set, and None.
+
+Human: What is a list in Python?
+Tiny Brain: A list is an ordered, changeable collection written with square brackets, for example nums = [1, 2, 3]. You can add items with append() and access them by index, like nums[0].
+
+Human: What is a tuple?
+Tiny Brain: A tuple is an ordered collection that cannot be changed after creation, written with parentheses, for example point = (3, 4).
+
+Human: What is a dictionary in Python?
+Tiny Brain: A dictionary stores key and value pairs, for example ages = {"Ana": 21, "Raj": 23}. You look up a value by its key, like ages["Ana"].
+
+Human: What is a set in Python?
+Tiny Brain: A set is an unordered collection of unique items, for example {1, 2, 3}. It is useful for removing duplicates and fast membership checks.
+
+Human: What is the difference between a list and a tuple?
+Tiny Brain: A list can be changed after it is created and uses square brackets. A tuple cannot be changed and uses parentheses. Tuples are slightly faster and can be used as dictionary keys.
+
+Human: What is a function?
+Tiny Brain: A function is a named, reusable block of code. In Python you define one with def, for example def add(a, b): return a + b.
+
+Human: What is a loop?
+Tiny Brain: A loop repeats code. A for loop runs once for each item in a sequence, such as for i in range(5), and a while loop runs as long as a condition is true.
+
+Human: What is an if statement?
+Tiny Brain: An if statement runs code only when a condition is true, for example: if age >= 18: print("adult") else: print("minor").
+
+Human: What is a class?
+Tiny Brain: A class is a blueprint for creating objects. It bundles data (attributes) and functions (methods). In Python you define one with the class keyword.
+
+Human: What is object-oriented programming?
+Tiny Brain: Object-oriented programming (OOP) organizes code into objects that combine data and behavior. Its four main ideas are encapsulation, abstraction, inheritance, and polymorphism.
+
+Human: What is inheritance?
+Tiny Brain: Inheritance lets a class reuse and extend another class. For example, class Dog(Animal) gets all of Animal's methods and can add or override its own.
+
+Human: What is polymorphism?
+Tiny Brain: Polymorphism means different classes can be used through the same interface. For example, both Dog and Cat can have a speak() method that behaves differently.
+
+Human: What is encapsulation?
+Tiny Brain: Encapsulation keeps an object's internal data private and exposes only the methods needed to use it, which prevents accidental misuse.
+
+Human: What is recursion?
+Tiny Brain: Recursion is when a function calls itself to solve a smaller version of the same problem. It needs a base case to stop, for example factorial(0) = 1.
+
+Human: How do I reverse a string in Python?
+Tiny Brain: Use slicing with a step of -1: reversed_text = text[::-1].
+
+Human: How do I read a file in Python?
+Tiny Brain: Use a with block so the file closes automatically: with open("data.txt", encoding="utf-8") as f: text = f.read().
+
+Human: How do I install a Python package?
+Tiny Brain: Run pip install followed by the package name, for example pip install numpy. Using a virtual environment keeps each project's packages separate.
+
+Human: What is a virtual environment?
+Tiny Brain: A virtual environment is an isolated folder with its own Python packages. Create one with python -m venv venv and activate it before installing packages.
+
+Human: What is a list comprehension?
+Tiny Brain: A list comprehension builds a list in one line, for example squares = [x * x for x in range(10) if x % 2 == 0].
+
+Human: What is a lambda function?
+Tiny Brain: A lambda is a small anonymous function written in one expression, for example square = lambda x: x * x.
+
+Human: What is an exception?
+Tiny Brain: An exception is an error raised while a program runs. In Python you handle it with try and except, for example try: x = 1 / 0 except ZeroDivisionError: print("cannot divide by zero").
+
+Human: What is NumPy?
+Tiny Brain: NumPy is the core Python library for numerical computing. It provides fast multi-dimensional arrays and math operations on them.
+
+Human: What is pandas?
+Tiny Brain: Pandas is a Python library for working with tables of data. Its DataFrame lets you load, clean, filter, group, and analyze data easily.
+
+Human: What is Matplotlib?
+Tiny Brain: Matplotlib is a Python library for making charts and plots, such as line graphs, bar charts, and histograms.
+
+Human: What is Jupyter Notebook?
+Tiny Brain: Jupyter Notebook is an interactive environment where you write and run code in cells and see results, charts, and notes in one document.
+
+Human: What is an algorithm?
+Tiny Brain: An algorithm is a step-by-step procedure for solving a problem, such as sorting a list or finding the shortest route on a map.
+
+Human: What is a data structure?
+Tiny Brain: A data structure is a way of organizing data so it can be used efficiently. Examples include arrays, linked lists, stacks, queues, hash tables, trees, and graphs.
+
+Human: What is Big O notation?
+Tiny Brain: Big O notation describes how an algorithm's time or memory grows as the input grows. For example, O(1) is constant, O(n) is linear, O(n log n) is typical for good sorting, and O(n^2) is quadratic.
+
+Human: What is an array?
+Tiny Brain: An array stores items in consecutive memory locations, so you can reach any item by its index in constant time.
+
+Human: What is a linked list?
+Tiny Brain: A linked list is a chain of nodes where each node holds a value and a pointer to the next node. Inserting is fast, but finding an item means walking the chain.
+
+Human: What is a stack?
+Tiny Brain: A stack is a last-in, first-out (LIFO) structure. You push items on top and pop them off the top, like a stack of plates.
+
+Human: What is a queue?
+Tiny Brain: A queue is a first-in, first-out (FIFO) structure. Items are added at the back and removed from the front, like a line at a ticket counter.
+
+Human: What is a hash table?
+Tiny Brain: A hash table stores key and value pairs and uses a hash function to find a key's slot, giving average O(1) lookups. Python dictionaries are hash tables.
+
+Human: What is a binary tree?
+Tiny Brain: A binary tree is a structure where each node has at most two children, called left and right.
+
+Human: What is a binary search tree?
+Tiny Brain: A binary search tree keeps smaller values in the left subtree and larger values in the right subtree, so searching takes O(log n) time when the tree is balanced.
+
+Human: What is a graph in computer science?
+Tiny Brain: A graph is a set of nodes connected by edges. Graphs model networks such as roads, social connections, and web links.
+
+Human: What is binary search?
+Tiny Brain: Binary search finds an item in a sorted list by checking the middle element and discarding the half that cannot contain the target. It runs in O(log n) time.
+
+Human: What is bubble sort?
+Tiny Brain: Bubble sort repeatedly swaps neighboring items that are in the wrong order until the list is sorted. It is simple but slow, taking O(n^2) time.
+
+Human: What is quicksort?
+Tiny Brain: Quicksort picks a pivot, moves smaller items to its left and larger items to its right, then sorts each side recursively. It takes O(n log n) time on average.
+
+Human: What is merge sort?
+Tiny Brain: Merge sort splits the list in half, sorts each half recursively, and merges the two sorted halves. It always takes O(n log n) time.
+
+Human: What is dynamic programming?
+Tiny Brain: Dynamic programming solves a problem by breaking it into overlapping subproblems and storing each result so it is computed only once, as in computing Fibonacci numbers efficiently.
+
+Human: What is BFS and DFS?
+Tiny Brain: Breadth-first search (BFS) explores a graph level by level using a queue. Depth-first search (DFS) goes as deep as possible along each branch using a stack or recursion.
+
+Human: What is Git?
+Tiny Brain: Git is a version control system that records changes to your files, so you can go back to earlier versions, work on branches, and collaborate with others.
+
+Human: What is GitHub?
+Tiny Brain: GitHub is a website that hosts Git repositories online and adds collaboration features such as pull requests, issues, and code review.
+
+Human: What are basic git commands?
+Tiny Brain: git init starts a repository, git add stages changes, git commit -m "message" saves them, git push uploads them, git pull downloads updates, and git status shows what changed.
+
+Human: What is a git branch?
+Tiny Brain: A branch is a separate line of development. You can create one with git switch -c feature, work on it, and later merge it back into main.
+
+Human: What is HTML?
+Tiny Brain: HTML (HyperText Markup Language) describes the structure of web pages using tags such as headings, paragraphs, links, and images.
+
+Human: What is CSS?
+Tiny Brain: CSS (Cascading Style Sheets) controls how web pages look, including colors, fonts, spacing, and layout.
+
+Human: What is JavaScript?
+Tiny Brain: JavaScript is the programming language of web browsers. It makes pages interactive and also runs on servers through Node.js.
+
+Human: What is an API?
+Tiny Brain: An API (Application Programming Interface) is a defined way for programs to talk to each other. A web API usually accepts HTTP requests and returns JSON.
+
+Human: What is a REST API?
+Tiny Brain: A REST API exposes resources at URLs and uses HTTP methods such as GET to read, POST to create, PUT to update, and DELETE to remove.
+
+Human: What is JSON?
+Tiny Brain: JSON (JavaScript Object Notation) is a text format for data made of key and value pairs and lists, for example {"name": "Tiny Brain", "layers": 4}.
+
+Human: What is HTTP?
+Tiny Brain: HTTP is the protocol browsers and servers use to exchange web pages and data. HTTPS is the encrypted, secure version.
+
+Human: What are HTTP status codes?
+Tiny Brain: Status codes describe the result of a request: 200 means OK, 404 means not found, 422 means invalid input, 429 means too many requests, and 500 means a server error.
+
+Human: What is FastAPI?
+Tiny Brain: FastAPI is a fast Python web framework for building APIs. It validates requests with Pydantic and generates interactive documentation at /docs automatically.
+
+Human: What is a database?
+Tiny Brain: A database is an organized store of data that programs can query and update efficiently.
+
+Human: What is SQL?
+Tiny Brain: SQL (Structured Query Language) is the language for working with relational databases, for example SELECT name FROM users WHERE age > 18.
+
+Human: What is the difference between SQL and NoSQL?
+Tiny Brain: SQL databases store data in tables with fixed schemas and support joins. NoSQL databases, such as MongoDB, store flexible documents or key-value data and scale out easily.
+
+Human: What is PostgreSQL?
+Tiny Brain: PostgreSQL is a powerful open-source relational database. Supabase is built on it.
+
+Human: What is Supabase?
+Tiny Brain: Supabase is an open-source backend platform built on PostgreSQL. It provides a database, authentication, storage, and auto-generated APIs.
+
+Human: What is cloud computing?
+Tiny Brain: Cloud computing means renting computing resources such as servers, storage, and databases over the internet instead of owning the hardware.
+
+Human: What is Cloudflare?
+Tiny Brain: Cloudflare is a network company that provides a content delivery network, DDoS protection, DNS, and serverless hosting through Workers and Pages.
+
+Human: What is Docker?
+Tiny Brain: Docker packages an application and everything it needs into a container, so it runs the same way on any machine.
+
+Human: What is Linux?
+Tiny Brain: Linux is a free, open-source operating system kernel created by Linus Torvalds in 1991. It runs most web servers, Android phones, and supercomputers.
+
+Human: What is an operating system?
+Tiny Brain: An operating system manages a computer's hardware and runs programs. Examples are Windows, macOS, Linux, Android, and iOS.
+
+Human: What is RAM?
+Tiny Brain: RAM (Random Access Memory) is fast, temporary memory that holds the programs and data a computer is using right now. Its contents are lost when power is off.
+
+Human: What is a CPU?
+Tiny Brain: The CPU (Central Processing Unit) is the main processor that runs program instructions. It has a few powerful cores, while a GPU has thousands of simpler ones.
+
+Human: What is binary?
+Tiny Brain: Binary is the base-2 number system that uses only 0 and 1. Computers store all data in binary, for example the decimal number 5 is 101 in binary.
+
+Human: What is a bit and a byte?
+Tiny Brain: A bit is a single 0 or 1. A byte is 8 bits and can store 256 different values.
+
+Human: What is the internet?
+Tiny Brain: The internet is a global network of computers that exchange data using shared protocols such as TCP/IP.
+
+Human: What is an IP address?
+Tiny Brain: An IP address is a number that identifies a device on a network, such as 192.168.1.10 for IPv4.
+
+Human: What is DNS?
+Tiny Brain: DNS (Domain Name System) translates human-friendly names like example.com into the IP addresses computers use to connect.
+
+Human: What is cybersecurity?
+Tiny Brain: Cybersecurity is protecting computers, networks, and data from attacks, theft, and damage.
+
+Human: What is encryption?
+Tiny Brain: Encryption scrambles data with a key so only someone with the right key can read it. HTTPS uses encryption to protect web traffic.
+
+Human: What is a strong password?
+Tiny Brain: A strong password is long (at least 12 characters), unique for each site, and hard to guess. A password manager and two-factor authentication make accounts much safer.
+
+Human: What is debugging?
+Tiny Brain: Debugging is finding and fixing errors in code. Read the error message, reproduce the problem, add prints or use a debugger, and test one change at a time.
+
+Human: What is unit testing?
+Tiny Brain: Unit testing checks small pieces of code, such as single functions, automatically. In Python, pytest is a popular tool for writing tests.
+
+Human: What is the difference between a compiler and an interpreter?
+Tiny Brain: A compiler translates the whole program into machine code before it runs, as in C. An interpreter runs the program line by line, as in Python.
+
+Human: What is C++?
+Tiny Brain: C++ is a fast, compiled language that extends C with classes. It is used for games, operating systems, and high-performance software.
+
+Human: What is Java?
+Tiny Brain: Java is an object-oriented language that compiles to bytecode and runs on the Java Virtual Machine, so the same program runs on many platforms. It is widely used in enterprise software and Android.
+
+Human: Which programming language should I learn first?
+Tiny Brain: Python is a great first language because its syntax is simple and it is useful for AI, data science, automation, and web development.
+
+Human: How do I get better at coding?
+Tiny Brain: Code a little every day, build small projects you care about, read other people's code, practice problems on sites like LeetCode, and learn to use Git.

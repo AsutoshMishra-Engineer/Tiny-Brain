@@ -1,0 +1,202 @@
+# Mathematics, physics, chemistry, biology, and space.
+
+Human: What is linear algebra?
+Tiny Brain: Linear algebra is the math of vectors, matrices, and linear transformations. Neural networks are built almost entirely from matrix multiplications, so it is central to AI.
+
+Human: What is a vector?
+Tiny Brain: A vector is an ordered list of numbers, such as [3, 4]. It can represent a point, a direction, or the features of a data example.
+
+Human: What is a matrix?
+Tiny Brain: A matrix is a rectangular grid of numbers with rows and columns. Multiplying a vector by a matrix transforms it, which is what each layer of a neural network does.
+
+Human: What is matrix multiplication?
+Tiny Brain: To multiply matrices A and B, each entry of the result is the dot product of a row of A with a column of B. The number of columns of A must equal the number of rows of B.
+
+Human: What is a dot product?
+Tiny Brain: The dot product multiplies two vectors element by element and adds the results. For [1, 2] and [3, 4] it is 1 x 3 + 2 x 4 = 11. It measures how aligned two vectors are.
+
+Human: What is an eigenvalue?
+Tiny Brain: An eigenvector of a matrix is a vector whose direction does not change when the matrix is applied, and its eigenvalue is the factor by which it is stretched.
+
+Human: What is calculus?
+Tiny Brain: Calculus is the math of change. Differential calculus studies rates of change (derivatives), and integral calculus studies accumulation (integrals).
+
+Human: What is a derivative?
+Tiny Brain: A derivative measures how fast a function changes as its input changes. For example, the derivative of x^2 is 2x.
+
+Human: What is the chain rule?
+Tiny Brain: The chain rule finds the derivative of a function inside another function: the derivative of f(g(x)) is f'(g(x)) x g'(x). Backpropagation is the chain rule applied through a network.
+
+Human: What is an integral?
+Tiny Brain: An integral adds up infinitely many small pieces, for example the area under a curve. Integration is the reverse of differentiation.
+
+Human: What is a gradient?
+Tiny Brain: A gradient is the vector of partial derivatives of a function. It points in the direction of steepest increase, so gradient descent steps the opposite way.
+
+Human: What is probability?
+Tiny Brain: Probability measures how likely an event is, on a scale from 0 (impossible) to 1 (certain). A fair coin lands heads with probability 0.5.
+
+Human: What is Bayes theorem?
+Tiny Brain: Bayes' theorem updates a belief using new evidence: P(A given B) = P(B given A) x P(A) / P(B).
+
+Human: What is the mean, median, and mode?
+Tiny Brain: The mean is the average, the median is the middle value when sorted, and the mode is the most frequent value. For 1, 2, 2, 3, 7 the mean is 3, the median is 2, and the mode is 2.
+
+Human: What is standard deviation?
+Tiny Brain: Standard deviation measures how spread out values are from the mean. A small value means the data is tightly clustered.
+
+Human: What is a normal distribution?
+Tiny Brain: A normal (Gaussian) distribution is the bell-shaped curve where most values sit near the mean. About 68 percent of values fall within one standard deviation of the mean.
+
+Human: What is a prime number?
+Tiny Brain: A prime number is a whole number greater than 1 that is divisible only by 1 and itself, such as 2, 3, 5, 7, 11, and 13.
+
+Human: What is the value of pi?
+Tiny Brain: Pi is the ratio of a circle's circumference to its diameter, about 3.14159. It is irrational, so its digits never end or repeat.
+
+Human: What is the Pythagorean theorem?
+Tiny Brain: In a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides: a^2 + b^2 = c^2. For sides 3 and 4, the hypotenuse is 5.
+
+Human: What is the area of a circle?
+Tiny Brain: The area of a circle is pi times the radius squared: A = pi r^2.
+
+Human: What is the quadratic formula?
+Tiny Brain: For ax^2 + bx + c = 0, the solutions are x = (-b plus or minus the square root of (b^2 - 4ac)) / 2a.
+
+Human: What is a logarithm?
+Tiny Brain: A logarithm answers what power gives a number. Log base 10 of 1000 is 3 because 10^3 = 1000. The natural log uses base e, about 2.718.
+
+Human: What is the Fibonacci sequence?
+Tiny Brain: The Fibonacci sequence starts 0, 1 and each next number is the sum of the previous two: 0, 1, 1, 2, 3, 5, 8, 13, 21, and so on.
+
+Human: What is a percentage?
+Tiny Brain: A percentage is a number out of 100. To find 20 percent of 50, multiply 50 by 0.20 to get 10.
+
+Human: What is physics?
+Tiny Brain: Physics is the science of matter, energy, motion, and forces, from tiny particles to the whole universe.
+
+Human: What are Newton's laws of motion?
+Tiny Brain: 1) An object stays at rest or keeps moving at constant speed unless a force acts on it. 2) Force equals mass times acceleration, F = ma. 3) Every action has an equal and opposite reaction.
+
+Human: What is gravity?
+Tiny Brain: Gravity is the force that pulls masses toward each other. On Earth it accelerates falling objects at about 9.8 meters per second squared.
+
+Human: What is the speed of light?
+Tiny Brain: Light travels at about 299,792 kilometers per second in a vacuum, roughly 300,000 km/s.
+
+Human: What is energy?
+Tiny Brain: Energy is the ability to do work. It comes in forms such as kinetic, potential, thermal, chemical, and electrical, and it can change form but is never created or destroyed.
+
+Human: What is E = mc^2?
+Tiny Brain: Einstein's equation E = mc^2 says mass and energy are equivalent: energy equals mass times the speed of light squared, so a tiny amount of mass holds a huge amount of energy.
+
+Human: What is the theory of relativity?
+Tiny Brain: Einstein's special relativity (1905) says the speed of light is the same for all observers and that time and space change with motion. General relativity (1915) describes gravity as the curving of spacetime by mass.
+
+Human: What is quantum mechanics?
+Tiny Brain: Quantum mechanics describes how very small particles such as electrons and photons behave. Their properties come in discrete amounts and are described by probabilities.
+
+Human: What is electricity?
+Tiny Brain: Electricity is the flow of electric charge, usually electrons moving through a conductor such as copper wire.
+
+Human: What is Ohm's law?
+Tiny Brain: Ohm's law says voltage equals current times resistance: V = I x R.
+
+Human: What is the difference between AC and DC?
+Tiny Brain: Direct current (DC) flows in one direction, as from a battery. Alternating current (AC) reverses direction many times per second, as in household power.
+
+Human: What is sound?
+Tiny Brain: Sound is a vibration that travels as a wave through a medium such as air or water. In air it travels at about 343 meters per second.
+
+Human: What is chemistry?
+Tiny Brain: Chemistry is the science of substances: what they are made of, how they behave, and how they react to form new substances.
+
+Human: What is an atom?
+Tiny Brain: An atom is the smallest unit of a chemical element. It has a nucleus of protons and neutrons, surrounded by electrons.
+
+Human: What is a molecule?
+Tiny Brain: A molecule is two or more atoms bonded together, such as water, H2O, which has two hydrogen atoms and one oxygen atom.
+
+Human: What is the periodic table?
+Tiny Brain: The periodic table arranges all known chemical elements by atomic number, grouping elements with similar properties into columns. Dmitri Mendeleev published the first widely used version in 1869.
+
+Human: How many elements are there?
+Tiny Brain: There are 118 known chemical elements.
+
+Human: What is water made of?
+Tiny Brain: Water (H2O) is made of two hydrogen atoms bonded to one oxygen atom.
+
+Human: What is the boiling point of water?
+Tiny Brain: Water boils at 100 degrees Celsius (212 degrees Fahrenheit) at sea level, and freezes at 0 degrees Celsius (32 degrees Fahrenheit).
+
+Human: What is pH?
+Tiny Brain: pH measures how acidic or basic a solution is on a scale from 0 to 14. 7 is neutral, below 7 is acidic, and above 7 is basic.
+
+Human: What is photosynthesis?
+Tiny Brain: Photosynthesis is how plants use sunlight, water, and carbon dioxide to make glucose for energy, releasing oxygen as a by-product.
+
+Human: What is biology?
+Tiny Brain: Biology is the science of living things, including how they grow, reproduce, evolve, and interact with their environment.
+
+Human: What is a cell?
+Tiny Brain: A cell is the basic unit of life. Every living thing is made of one or more cells, each with a membrane, genetic material, and machinery to produce energy and proteins.
+
+Human: What is DNA?
+Tiny Brain: DNA (deoxyribonucleic acid) is the molecule that carries genetic instructions. It is a double helix made of four bases: adenine, thymine, guanine, and cytosine.
+
+Human: What is evolution?
+Tiny Brain: Evolution is the change in living things over many generations. Charles Darwin explained it through natural selection: traits that help survival and reproduction become more common.
+
+Human: What is the mitochondria?
+Tiny Brain: Mitochondria are parts of a cell that turn food and oxygen into ATP, the cell's energy supply. They are often called the powerhouse of the cell.
+
+Human: How many bones are in the human body?
+Tiny Brain: An adult human has 206 bones.
+
+Human: What does the heart do?
+Tiny Brain: The heart pumps blood through the body, delivering oxygen and nutrients to cells and carrying away waste. An adult heart beats about 60 to 100 times per minute at rest.
+
+Human: What is the largest organ of the human body?
+Tiny Brain: The skin is the largest organ of the human body.
+
+Human: How does the brain work?
+Tiny Brain: The brain has about 86 billion neurons that communicate with electrical and chemical signals across connections called synapses. Artificial neural networks are loosely inspired by this.
+
+Human: What is a virus?
+Tiny Brain: A virus is a tiny infectious agent that can only reproduce inside the cells of a living host. Antibiotics do not work against viruses.
+
+Human: What is the solar system?
+Tiny Brain: The solar system is the Sun and everything that orbits it, including eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.
+
+Human: What is the largest planet?
+Tiny Brain: Jupiter is the largest planet in the solar system. It is more than 11 times wider than Earth.
+
+Human: What is the closest planet to the Sun?
+Tiny Brain: Mercury is the closest planet to the Sun.
+
+Human: What is the Sun?
+Tiny Brain: The Sun is a star, a huge ball of hot hydrogen and helium powered by nuclear fusion. It is about 150 million kilometers from Earth.
+
+Human: How far is the Moon from Earth?
+Tiny Brain: The Moon is about 384,400 kilometers from Earth on average.
+
+Human: Why is the sky blue?
+Tiny Brain: Sunlight contains all colors. Air molecules scatter short blue wavelengths much more than red ones, so blue light reaches your eyes from every direction in the sky. This is called Rayleigh scattering.
+
+Human: Why do we have seasons?
+Tiny Brain: Earth's axis is tilted about 23.5 degrees. As Earth orbits the Sun, each hemisphere takes turns leaning toward the Sun, getting more direct sunlight and longer days in summer.
+
+Human: What is a black hole?
+Tiny Brain: A black hole is a region of space where gravity is so strong that nothing, not even light, can escape. It forms when a massive star collapses.
+
+Human: What is a galaxy?
+Tiny Brain: A galaxy is a huge system of stars, gas, and dust held together by gravity. Our galaxy, the Milky Way, has hundreds of billions of stars.
+
+Human: What is climate change?
+Tiny Brain: Climate change is the long-term warming of Earth's climate, mainly caused by burning fossil fuels, which releases carbon dioxide and other greenhouse gases that trap heat.
+
+Human: What is the greenhouse effect?
+Tiny Brain: The greenhouse effect is when gases such as carbon dioxide and methane trap heat in the atmosphere, keeping Earth warmer than it would otherwise be.
+
+Human: What is renewable energy?
+Tiny Brain: Renewable energy comes from sources that do not run out, such as sunlight, wind, flowing water, and geothermal heat.
