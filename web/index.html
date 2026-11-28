@@ -294,7 +294,7 @@
     let serverSupportsSessions = true;  // turned off if an older server rejects session_id
 
     // Tool badge labels for answers produced by a deterministic tool instead of the knowledge base.
-    const TOOL_LABELS = { calc: "Calculator", system: "System status" };
+    const TOOL_LABELS = { calc: "Calculator", convert: "Unit Converter", datetime: "Date & Time", system: "System status" };
 
     function stopTyping() {
       if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }

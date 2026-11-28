@@ -43,6 +43,8 @@ def print_help():
     print(f"  {CYAN}Ask any question{RESET}  : e.g. 'What is Docker?', 'Explain backpropagation'")
     print(f"  {CYAN}Multi-turn follow{RESET} : e.g. ask 'What is Python?' then 'Who created it?'")
     print(f"  {CYAN}Calculator tool{RESET}  : e.g. 'calc 25 * 4', '15% of 850', 'sqrt(144) + 10'")
+    print(f"  {CYAN}Converter tool{RESET}   : e.g. 'convert 10 km to miles', '16 gb in mb', '100 c to f'")
+    print(f"  {CYAN}DateTime tool{RESET}    : e.g. 'what time is it', 'what day is today', 'time in utc'")
     print(f"  {CYAN}System info tool{RESET} : e.g. 'system status', 'model parameters'")
     print(f"  {CYAN}/clear{RESET}           : Reset conversation session memory")
     print(f"  {CYAN}/status{RESET}          : Show model, memory, and engine health")
@@ -131,7 +133,13 @@ def main(argv=None):
         if final_answer:
             # If tool was used, announce it
             if final_answer.tool_used:
-                tool_name = "Calculator" if final_answer.tool_used == "calc" else "System Diagnostics"
+                tool_names = {
+                    "calc": "Calculator",
+                    "convert": "Unit Converter",
+                    "datetime": "Clock & Calendar",
+                    "system": "System Diagnostics",
+                }
+                tool_name = tool_names.get(final_answer.tool_used, final_answer.tool_used.capitalize())
                 print(f"\r{CORAL}{BOLD}Tiny Brain{RESET} {YELLOW}⚡ [Tool: {tool_name}]{RESET} > {final_answer.completion}", end="")
 
             print(f" {DIM}({final_answer.latency_ms:.1f}ms){RESET}")

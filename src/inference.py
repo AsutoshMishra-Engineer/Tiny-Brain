@@ -8,6 +8,7 @@ import re
 import threading
 import time
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator, List, Optional
 
@@ -91,6 +92,124 @@ def safe_math_eval(expr_str: str) -> Optional[float | int]:
         return round(val, 6) if isinstance(val, float) else val
     except Exception:
         return None
+
+
+# Unit conversion tables
+LENGTH_UNITS = {
+    "m": 1.0, "meter": 1.0, "meters": 1.0, "metre": 1.0, "metres": 1.0,
+    "km": 1000.0, "kilometer": 1000.0, "kilometers": 1000.0, "kilometre": 1000.0, "kilometres": 1000.0,
+    "cm": 0.01, "centimeter": 0.01, "centimeters": 0.01,
+    "mm": 0.001, "millimeter": 0.001, "millimeters": 0.001,
+    "mi": 1609.344, "mile": 1609.344, "miles": 1609.344,
+    "ft": 0.3048, "foot": 0.3048, "feet": 0.3048,
+    "in": 0.0254, "inch": 0.0254, "inches": 0.0254,
+    "yd": 0.9144, "yard": 0.9144, "yards": 0.9144,
+}
+
+STORAGE_UNITS = {
+    "b": 1.0, "byte": 1.0, "bytes": 1.0,
+    "kb": 1024.0, "kilobyte": 1024.0, "kilobytes": 1024.0,
+    "mb": 1024.0 ** 2, "megabyte": 1024.0 ** 2, "megabytes": 1024.0 ** 2,
+    "gb": 1024.0 ** 3, "gigabyte": 1024.0 ** 3, "gigabytes": 1024.0 ** 3,
+    "tb": 1024.0 ** 4, "terabyte": 1024.0 ** 4, "terabytes": 1024.0 ** 4,
+    "pb": 1024.0 ** 5, "petabyte": 1024.0 ** 5, "petabytes": 1024.0 ** 5,
+}
+
+MASS_UNITS = {
+    "g": 1.0, "gram": 1.0, "grams": 1.0,
+    "kg": 1000.0, "kilogram": 1000.0, "kilograms": 1000.0,
+    "mg": 0.001, "milligram": 0.001, "milligrams": 0.001,
+    "lb": 453.59237, "lbs": 453.59237, "pound": 453.59237, "pounds": 453.59237,
+    "oz": 28.349523, "ounce": 28.349523, "ounces": 28.349523,
+}
+
+TIME_UNITS = {
+    "s": 1.0, "sec": 1.0, "second": 1.0, "seconds": 1.0,
+    "min": 60.0, "mins": 60.0, "minute": 60.0, "minutes": 60.0,
+    "hr": 3600.0, "hrs": 3600.0, "hour": 3600.0, "hours": 3600.0,
+    "day": 86400.0, "days": 86400.0, "week": 604800.0, "weeks": 604800.0,
+}
+
+
+def convert_units(prompt: str) -> Optional[str]:
+    """Safe pure-Python unit converter across length, digital storage, mass, time, and temperature."""
+    s = prompt.strip().lower().rstrip("?!.")
+    m = re.match(r"^(?:convert\s+)?(\d+(?:\.\d+)?)\s*([a-zA-Z]+)\s+(?:to|in|into)\s+([a-zA-Z]+)$", s)
+    if not m:
+        return None
+
+    try:
+        val = float(m.group(1))
+    except ValueError:
+        return None
+
+    u1 = m.group(2).lower()
+    u2 = m.group(3).lower()
+
+    # Temperature conversions
+    temp_c = {"c", "celsius", "centigrade"}
+    temp_f = {"f", "fahrenheit"}
+    temp_k = {"k", "kelvin"}
+
+    if u1 in temp_c and u2 in temp_f:
+        res = val * 9.0 / 5.0 + 32.0
+        return f"{val:g} degrees C = {res:.2f} degrees F"
+    if u1 in temp_f and u2 in temp_c:
+        res = (val - 32.0) * 5.0 / 9.0
+        return f"{val:g} degrees F = {res:.2f} degrees C"
+    if u1 in temp_c and u2 in temp_k:
+        res = val + 273.15
+        return f"{val:g} degrees C = {res:.2f} K"
+    if u1 in temp_k and u2 in temp_c:
+        res = val - 273.15
+        return f"{val:g} K = {res:.2f} degrees C"
+
+    # Standard linear table conversions
+    for table in (LENGTH_UNITS, STORAGE_UNITS, MASS_UNITS, TIME_UNITS):
+        if u1 in table and u2 in table:
+            res = val * table[u1] / table[u2]
+            if abs(res - round(res)) < 1e-9:
+                res_str = f"{int(round(res)):,}"
+            elif abs(res) >= 1000:
+                res_str = f"{res:,.2f}"
+            else:
+                res_str = f"{res:.4g}"
+            return f"{val:g} {u1} = {res_str} {u2}"
+
+    return None
+
+
+def get_datetime_answer(prompt: str) -> Optional[str]:
+    """Deterministic, real-time clock, weekday, date, and timezone query resolver."""
+    s = prompt.strip().lower()
+    s = re.sub(r"[?!.,]+$", "", s).strip()
+
+    # Disqualify domain conceptual questions
+    if any(term in s for term in ["complexity", "sharing", "epoch", "unix time", "rtt", "latency", "lead time", "diff", "delta"]):
+        return None
+
+    now_utc = datetime.now(timezone.utc)
+    now_local = datetime.now()
+
+    # Specific: Day of week
+    if re.match(r"^(?:what\s+(?:day\s+(?:is\s+it|is\s+today)|is\s+today(?:'s)?\s+day)|today(?:'s)?\s+day)$", s):
+        return f"Today is {now_local.strftime('%A')}, {now_local.strftime('%B %d, %Y')}."
+
+    # Specific: Year
+    if re.match(r"^(?:what\s+year\s+is\s+(?:it|this)|current\s+year|which\s+year\s+is\s+(?:it|this))$", s):
+        return f"The current year is {now_local.year}."
+
+    # Specific: UTC time
+    if re.search(r"\b(?:in\s+utc|utc\s+time)\b", s):
+        return f"Current UTC time: {now_utc.strftime('%H:%M:%S')} on {now_utc.strftime('%A, %B %d, %Y')}."
+
+    # General: Current time or date
+    if re.match(r"^(?:what(?:\s+is|\s*'s)?\s+(?:the\s+)?(?:current\s+)?(?:time|date)|what\s+time\s+is\s+it|current\s+(?:time|date)|time\s+now|date\s+today|today(?:'s)?\s+date)$", s):
+        time_str = now_local.strftime("%I:%M %p").lstrip("0")
+        date_str = now_local.strftime("%A, %B %d, %Y")
+        return f"Current time is {time_str} ({date_str}, local time)."
+
+    return None
 
 
 def resolve_context(prompt: str, history: Optional[List[dict]] = None) -> str:
@@ -218,11 +337,28 @@ class Engine:
             yield Answer(ans, "tool", 0, None, [], tool_used="calc", latency_ms=lat, resolved_prompt=question)
             return
 
-        # 2. Deterministic Agent Tools: System Diagnostics
+        # 2. Deterministic Agent Tools: Unit Converter
+        conv = convert_units(raw_question)
+        if conv is not None:
+            ans = f"Conversion result: {conv}"
+            yield ans
+            lat = round((time.perf_counter() - t0) * 1000, 2)
+            yield Answer(ans, "tool", 0, None, [], tool_used="convert", latency_ms=lat, resolved_prompt=question)
+            return
+
+        # 3. Deterministic Agent Tools: Real-Time Date & Clock
+        dt_ans = get_datetime_answer(raw_question)
+        if dt_ans is not None:
+            yield dt_ans
+            lat = round((time.perf_counter() - t0) * 1000, 2)
+            yield Answer(dt_ans, "tool", 0, None, [], tool_used="datetime", latency_ms=lat, resolved_prompt=question)
+            return
+
+        # 4. Deterministic Agent Tools: System Diagnostics
         if re.match(r"^(?:system\s+(?:status|info)|model\s+stats|engine\s+status|parameters?\s+count)$", raw_question.strip().lower()):
             n_params = self.info.get("parameters", 1820000)
             n_pairs = len(self.knowledge.pairs)
-            ans = f"Tiny Brain Engine Status: Online. Active parameters: {n_params:,}. Knowledge base: {n_pairs:,} verified Q&A pairs across 19 topic files. Device: CPU."
+            ans = f"Tiny Brain Engine Status: Online. Active parameters: {n_params:,}. Knowledge base: {n_pairs:,} verified Q&A pairs across 20 topic files. Device: CPU."
             yield ans
             lat = round((time.perf_counter() - t0) * 1000, 2)
             yield Answer(ans, "tool", 0, None, [], tool_used="system", latency_ms=lat, resolved_prompt=question)

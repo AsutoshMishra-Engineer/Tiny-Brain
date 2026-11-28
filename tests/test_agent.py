@@ -178,6 +178,37 @@ def test_system_tool_reports_status_without_leaking_secrets(client):
     assert "Traceback" not in text
 
 
+@pytest.mark.parametrize("prompt, expected", [
+    ("convert 10 km to miles", "6.214"),
+    ("16 gb in mb", "16,384"),
+    ("1 tb to gb", "1,024"),
+    ("100 c to f", "212"),
+    ("10 kg to lbs", "22.05"),
+    ("1 hour in minutes", "60"),
+])
+def test_convert_tool_evaluates_units(client, prompt, expected):
+    r = ask(client, prompt)
+    assert r["tool_used"] == "convert", f"{prompt!r} was not routed to convert tool: {r}"
+    assert expected in r["completion"], f"{prompt!r} -> {r['completion']!r}, expected {expected}"
+
+
+@pytest.mark.parametrize("prompt", [
+    "what day is today",
+    "what year is it",
+    "current time in utc",
+    "today's date",
+])
+def test_datetime_tool_reports_time_and_date(client, prompt):
+    r = ask(client, prompt)
+    assert r["tool_used"] == "datetime", f"{prompt!r} was not routed to datetime tool: {r}"
+    assert r["completion"] and len(r["completion"]) > 5
+
+
+def test_concept_questions_do_not_trigger_datetime(client):
+    r = ask(client, "what is time complexity")
+    assert r["tool_used"] is None, "concept question was wrongly routed to datetime tool"
+
+
 # ---------------------------------------------------------------- multi-turn context
 def test_follow_up_question_uses_previous_turn(client):
     s = new_session()
