@@ -7,21 +7,33 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
-  <!-- Clean Top Navigation -->
-  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur px-6 py-4 flex items-center justify-between">
+  <!-- Clean Top Navigation with Dual-Mode Switch -->
+  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center space-x-3">
       <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/30 text-lg">🧠</div>
       <div>
         <h1 class="text-base font-semibold leading-tight text-white">Tiny Brain</h1>
-        <p class="text-xs text-slate-400">Custom Decoder-Only Transformer (Zero Paid APIs)</p>
+        <p class="text-xs text-slate-400">Autonomous Decoder-Only Transformer (Zero Paid APIs)</p>
       </div>
     </div>
     
     <div class="flex items-center space-x-3">
+      <!-- 🎛️ Dual-Mode Switcher: Cloud vs Local Laptop -->
+      <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-700 text-xs shadow-inner">
+        <button id="btn-cloud" class="px-3 py-1 rounded-lg transition font-medium bg-indigo-600 text-white shadow-sm flex items-center space-x-1.5">
+          <span>☁️</span>
+          <span>Cloud (24/7)</span>
+        </button>
+        <button id="btn-laptop" class="px-3 py-1 rounded-lg transition font-medium text-slate-400 hover:text-white flex items-center space-x-1.5">
+          <span>⚡</span>
+          <span>My Laptop (Turbo)</span>
+        </button>
+      </div>
+
       <!-- Live Status Badge -->
       <span id="status-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700">
         <span id="status-dot" class="w-2 h-2 mr-2 bg-slate-400 rounded-full"></span>
-        <span id="status-text">Connecting to AI...</span>
+        <span id="status-text">Checking AI...</span>
       </span>
 
       <!-- Clear Chat -->
@@ -30,6 +42,24 @@
       </button>
     </div>
   </header>
+
+  <!-- Laptop Tunnel Option Bar (Only visible when Laptop mode is selected) -->
+  <div id="laptop-bar" class="hidden bg-slate-900/90 border-b border-indigo-900/50 px-6 py-2 flex flex-wrap items-center justify-between text-xs text-slate-300 gap-2">
+    <div class="flex items-center space-x-2 flex-1 max-w-xl">
+      <span class="text-indigo-400 font-medium">⚡ Laptop Mode:</span>
+      <input 
+        id="local-url-input" 
+        type="text" 
+        value="http://localhost:8000"
+        placeholder="http://localhost:8000 or your Cloudflare tunnel URL" 
+        class="flex-1 bg-slate-950 border border-slate-700 rounded px-2.5 py-1 text-slate-200 focus:outline-none focus:border-indigo-500 text-xs font-mono"
+      />
+      <button id="save-local-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded transition text-xs">
+        Update
+      </button>
+    </div>
+    <span class="text-slate-400 text-[11px]">Make sure <strong>start_server.bat</strong> is running!</span>
+  </div>
 
   <!-- Main Chat Container -->
   <main class="flex-1 max-w-3xl w-full mx-auto p-4 flex flex-col">
@@ -40,8 +70,10 @@
         <div class="w-8 h-8 rounded-full bg-indigo-900 border border-indigo-700 flex items-center justify-center text-xs">🧠</div>
         <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-4 max-w-xl text-sm leading-relaxed">
           <p class="font-medium text-indigo-400 mb-1">Tiny Brain</p>
-          <p>Hello! I am <strong>Tiny Brain</strong>, an autonomous AI language model built and trained from scratch with 817,024 parameters.</p>
-          <p class="mt-2 text-xs text-slate-400">Ask me anything or say hello! (If the cloud server is waking up, the first reply may take ~30 seconds).</p>
+          <p>Hello! I am <strong>Tiny Brain</strong>, a Transformer AI model built and trained from scratch with 817,024 parameters.</p>
+          <p class="mt-2 text-xs text-slate-400">
+            You can switch between <strong>☁️ Cloud (24/7)</strong> and <strong>⚡ My Laptop (Turbo)</strong> at any time using the switch at the top!
+          </p>
         </div>
       </div>
     </div>
@@ -67,15 +99,23 @@
         </button>
       </form>
       <div class="flex justify-between items-center mt-2 px-1 text-xs text-slate-500">
-        <span>Hosted 24/7 on Cloudflare & Render</span>
+        <span id="mode-indicator-text">Active Engine: ☁️ Render Cloud (24/7)</span>
         <span>Zero Paid APIs • Self-Hosted Weights</span>
       </div>
     </div>
   </main>
 
   <script>
-    // Permanent 24/7 Cloud Backend (Zero manual setup needed)
-    const BACKEND_URL = "https://tiny-brain-fwy3.onrender.com";
+    const CLOUD_URL = "https://tiny-brain-fwy3.onrender.com";
+    let LOCAL_URL = localStorage.getItem("tinybrain_laptop_url") || "http://localhost:8000";
+    let currentMode = localStorage.getItem("tinybrain_active_mode") || "cloud"; // "cloud" or "laptop"
+
+    const btnCloud = document.getElementById("btn-cloud");
+    const btnLaptop = document.getElementById("btn-laptop");
+    const laptopBar = document.getElementById("laptop-bar");
+    const localUrlInput = document.getElementById("local-url-input");
+    const saveLocalBtn = document.getElementById("save-local-btn");
+    const modeIndicatorText = document.getElementById("mode-indicator-text");
 
     const chatBox = document.getElementById("chat-box");
     const chatForm = document.getElementById("chat-form");
@@ -86,26 +126,74 @@
     const statusDot = document.getElementById("status-dot");
     const statusText = document.getElementById("status-text");
 
-    // Automatically check backend status
+    localUrlInput.value = LOCAL_URL;
+
+    function getActiveUrl() {
+      return currentMode === "cloud" ? CLOUD_URL : LOCAL_URL;
+    }
+
+    function updateModeUI() {
+      if (currentMode === "cloud") {
+        btnCloud.className = "px-3 py-1 rounded-lg transition font-medium bg-indigo-600 text-white shadow-sm flex items-center space-x-1.5";
+        btnLaptop.className = "px-3 py-1 rounded-lg transition font-medium text-slate-400 hover:text-white flex items-center space-x-1.5";
+        laptopBar.classList.add("hidden");
+        modeIndicatorText.textContent = "Active Engine: ☁️ Render Cloud (24/7 Mode)";
+      } else {
+        btnLaptop.className = "px-3 py-1 rounded-lg transition font-medium bg-emerald-600 text-white shadow-sm flex items-center space-x-1.5";
+        btnCloud.className = "px-3 py-1 rounded-lg transition font-medium text-slate-400 hover:text-white flex items-center space-x-1.5";
+        laptopBar.classList.remove("hidden");
+        modeIndicatorText.textContent = "Active Engine: ⚡ Intel i5 Laptop (Turbo Mode)";
+      }
+      localStorage.setItem("tinybrain_active_mode", currentMode);
+      checkServer();
+    }
+
+    btnCloud.addEventListener("click", () => {
+      currentMode = "cloud";
+      updateModeUI();
+    });
+
+    btnLaptop.addEventListener("click", () => {
+      currentMode = "laptop";
+      updateModeUI();
+    });
+
+    saveLocalBtn.addEventListener("click", () => {
+      let val = localUrlInput.value.trim().replace(/\/+$/, "");
+      if (val) {
+        LOCAL_URL = val;
+        localStorage.setItem("tinybrain_laptop_url", LOCAL_URL);
+        checkServer();
+      }
+    });
+
+    // Automatically check status of selected engine
     async function checkServer() {
+      const activeUrl = getActiveUrl();
       try {
-        const res = await fetch(`${BACKEND_URL}/health`);
+        const res = await fetch(`${activeUrl}/health`);
         if (res.ok) {
           statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-950 text-emerald-400 border border-emerald-800";
           statusDot.className = "w-2 h-2 mr-2 bg-emerald-400 rounded-full animate-pulse";
-          statusText.textContent = "AI Online";
+          statusText.textContent = currentMode === "cloud" ? "Cloud Online" : "Laptop Turbo Online (0.1s)";
         } else {
           throw new Error();
         }
       } catch (e) {
-        statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-950 text-amber-400 border border-amber-800";
-        statusDot.className = "w-2 h-2 mr-2 bg-amber-400 rounded-full";
-        statusText.textContent = "Waking up cloud server...";
+        if (currentMode === "cloud") {
+          statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-950 text-amber-400 border border-amber-800";
+          statusDot.className = "w-2 h-2 mr-2 bg-amber-400 rounded-full";
+          statusText.textContent = "Waking up cloud server...";
+        } else {
+          statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-rose-950 text-rose-400 border border-rose-800";
+          statusDot.className = "w-2 h-2 mr-2 bg-rose-400 rounded-full";
+          statusText.textContent = "Laptop Server Offline (Run start_server.bat)";
+        }
       }
     }
 
-    checkServer();
-    setInterval(checkServer, 10000);
+    updateModeUI();
+    setInterval(checkServer, 8000);
 
     // Clear chat
     clearBtn.addEventListener("click", () => {
@@ -149,27 +237,35 @@
 
       const aiMsgDiv = appendMessage("assistant", "Thinking...");
       const textContainer = aiMsgDiv.querySelector("p.whitespace-pre-wrap");
+      const activeUrl = getActiveUrl();
 
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => {
-          textContainer.textContent = "Waking up cloud server (takes ~30s on free plan)... please wait a moment!";
+          if (currentMode === "cloud") {
+            textContainer.textContent = "Waking up cloud server (takes ~30s on free plan)... please wait a moment!";
+          }
         }, 3000);
 
-        const response = await fetch(`${BACKEND_URL}/generate`, {
+        const response = await fetch(`${activeUrl}/generate`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: prompt, max_tokens: 60, temperature: 0.7 })
+          body: JSON.stringify({ prompt: prompt, max_tokens: 60, temperature: 0.7 }),
+          signal: controller.signal
         });
 
         clearTimeout(timeoutId);
 
-        if (!response.ok) throw new Error("Server starting up");
+        if (!response.ok) throw new Error("Server error or offline");
         const data = await response.json();
         textContainer.textContent = data.completion || "No output generated.";
         checkServer();
       } catch (err) {
-        textContainer.textContent = "Tiny Brain is currently waking up or processing. Please try sending again in 10-20 seconds!";
+        if (currentMode === "laptop") {
+          textContainer.textContent = "Error: Cannot connect to laptop server. Make sure you double-clicked 'start_server.bat' on your laptop!";
+        } else {
+          textContainer.textContent = "Tiny Brain cloud server is waking up. Please try sending again in 10-15 seconds!";
+        }
       } finally {
         sendBtn.disabled = false;
         chatBox.scrollTop = chatBox.scrollHeight;
