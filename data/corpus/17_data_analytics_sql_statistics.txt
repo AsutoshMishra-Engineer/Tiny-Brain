@@ -1,0 +1,61 @@
+# Advanced SQL, window functions, query optimization, and applied statistics.
+
+Human: What is a window function in SQL?
+Tiny Brain: A window function performs a calculation across a set of table rows related to the current row without collapsing them into a single output row like GROUP BY. It uses the OVER clause with optional PARTITION BY and ORDER BY sub-clauses, preserving individual row identities alongside calculated aggregates.
+
+Human: What is the difference between ROW_NUMBER, RANK, and DENSE_RANK in SQL?
+Tiny Brain: ROW_NUMBER assigns a unique sequential integer to each row starting at 1 with no ties. RANK assigns identical numbers to tied values and skips subsequent ranks (such as 1, 2, 2, 4), while DENSE_RANK assigns identical numbers to ties without skipping subsequent integers (such as 1, 2, 2, 3).
+
+Human: What are LEAD and LAG functions in SQL?
+Tiny Brain: LEAD and LAG allow queries to access data from subsequent or preceding rows without performing a self-join. LAG accesses a column value from a row at a specified physical offset prior to the current row, while LEAD accesses a value from a row following the current row.
+
+Human: What is a Common Table Expression (CTE) in SQL?
+Tiny Brain: A CTE is a temporary named result set defined using the WITH clause that exists only during the execution of a single query. It improves readability over nested subqueries and can be referenced multiple times within the same SELECT, INSERT, UPDATE, or DELETE statement.
+
+Human: How does a recursive CTE work in SQL?
+Tiny Brain: A recursive CTE consists of an initial anchor query combined via UNION ALL with a recursive query that references the CTE itself, terminating when the recursive step returns an empty set. It is widely used to traverse hierarchical and graph-like data structures like organizational charts, category trees, and bill of materials.
+
+Human: What is the difference between WHERE and HAVING in SQL?
+Tiny Brain: The WHERE clause filters individual rows before any groupings or aggregate functions are calculated. The HAVING clause filters grouped rows after the GROUP BY clause and aggregate functions (like COUNT, SUM, AVG) have been evaluated.
+
+Human: What is the difference between EXPLAIN and EXPLAIN ANALYZE in SQL?
+Tiny Brain: EXPLAIN generates the query optimizer's estimated execution plan, including expected costs and row counts without running the query. EXPLAIN ANALYZE actually executes the query on the database engine, returning both the estimated plan and real-world execution times, actual row counts, and memory usage.
+
+Human: What is the difference between an Index Scan and an Index Only Scan?
+Tiny Brain: An Index Scan searches an index B-tree to find matching row pointers, then visits the main table heap pages to retrieve the required data columns. An Index Only Scan satisfies the entire query directly from the index leaf nodes without touching table heap pages, significantly reducing disk I/O.
+
+Human: What is a Bitmap Index Scan in PostgreSQL?
+Tiny Brain: A Bitmap Index Scan reads one or more indexes and constructs an in-memory bitmap of physical table pages containing matching rows, sorting page visits sequentially. It then reads table pages in physical disk order, turning random I/O into sequential disk reads.
+
+Human: What are database isolation levels?
+Tiny Brain: Database isolation levels define the degree to which transactions are protected from concurrent changes made by other transactions. The SQL standard defines four levels: Read Uncommitted, Read Committed, Repeatable Read, and Serializable, trading concurrency for protection against dirty reads, non-repeatable reads, and phantom reads.
+
+Human: What is a dirty read in database transactions?
+Tiny Brain: A dirty read occurs when a transaction reads uncommitted data written by another concurrent transaction that is subsequently rolled back. If the writing transaction aborts, the reading transaction has processed phantom data that never officially existed in the database.
+
+Human: What is a phantom read in SQL transactions?
+Tiny Brain: A phantom read occurs when a transaction queries a range of rows twice and discovers that another transaction has inserted or deleted rows matching the search condition in the interim. It is prevented by using the Serializable isolation level or range locks on the index.
+
+Human: What is the difference between optimistic and pessimistic locking?
+Tiny Brain: Pessimistic locking locks database rows immediately upon reading them to prevent any other transaction from modifying the data until the lock is released. Optimistic locking allows concurrent reads and writes without locks, checking a version number or timestamp before committing and aborting if another transaction updated the record first.
+
+Human: What does the Central Limit Theorem state?
+Tiny Brain: The Central Limit Theorem states that the distribution of sample means approaches a normal (Gaussian) distribution as the sample size increases, regardless of the underlying shape of the population distribution. This foundational theorem justifies using normal distribution assumptions for hypothesis testing and confidence intervals on large sample sizes.
+
+Human: What is a p-value in hypothesis testing?
+Tiny Brain: A p-value is the probability of obtaining test results at least as extreme as the observed data, assuming that the null hypothesis is true. A smaller p-value (typically p < 0.05) indicates that the observed data is unlikely under the null hypothesis, leading researchers to reject the null hypothesis.
+
+Human: What is the difference between a Type I and a Type II error?
+Tiny Brain: A Type I error is a false positive, occurring when the null hypothesis is rejected when it is actually true. A Type II error is a false negative, occurring when the test fails to reject the null hypothesis when it is actually false.
+
+Human: What is a 95 percent confidence interval?
+Tiny Brain: A 95 percent confidence interval is a range of values computed from sample data such that if the experiment were repeated independently many times, 95 percent of the constructed intervals would contain the true population parameter. It quantifies the estimation uncertainty around a sample statistic.
+
+Human: What is Simpson's Paradox in data analysis?
+Tiny Brain: Simpson's Paradox is a statistical phenomenon where a trend or correlation that appears across several distinct sub-groups disappears or reverses when the groups are aggregated together. It is caused by an overlooked confounding variable that is unevenly distributed among the sub-groups.
+
+Human: What is the difference between variance and standard deviation?
+Tiny Brain: Variance is the average of the squared differences from the mean, measuring overall data dispersion in squared units. Standard deviation is the square root of the variance, expressing data dispersion in the exact same physical units as the original dataset for intuitive interpretation.
+
+Human: What is statistical power in an experiment?
+Tiny Brain: Statistical power is the probability that a statistical test will correctly detect a real effect and reject a false null hypothesis, defined as 1 - beta (where beta is the Type II error rate). High statistical power (typically 80 percent or higher) ensures that an experiment has sufficient sample size to detect meaningful differences.
