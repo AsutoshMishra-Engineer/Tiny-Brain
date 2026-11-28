@@ -112,7 +112,7 @@ Tiny Brain: SIGTERM, signal 15, politely asks a process to stop, and the process
 Human: What is Bash?
 Tiny Brain: Bash, the Bourne Again Shell, is the command-line shell and scripting language that is the default on most Linux systems. It runs commands typed at the terminal and executes shell scripts, adding features such as arrays, double-bracket tests, and process substitution on top of the standard POSIX shell.
 
-Human: What does $? represent in Bash?
+Human: What does $? represent in Bash (exit status of the last command)?
 Tiny Brain: In Bash, the special variable $? holds the exit status of the most recently finished command, where 0 means success and any value from 1 to 255 means failure, so you must read it immediately before another command replaces it.
 
 Human: What are common exit codes in Linux?

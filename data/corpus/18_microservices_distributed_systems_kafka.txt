@@ -1,0 +1,152 @@
+# Microservices and distributed systems: Kafka, consensus, consistency models, data patterns, gRPC, service meshes, and tracing.
+# Related entries elsewhere: CAP theorem (07, 09), gRPC basics and monolith vs microservices (08), message queues, sharding, replication and circuit breaker basics (09), idempotency (14).
+
+Human: What is Kafka (Apache Kafka)?
+Tiny Brain: Apache Kafka is an open-source distributed event streaming platform that stores streams of records in durable, append-only logs. Producers write records to Kafka and consumers read them at their own pace, which makes it a common backbone for event-driven systems, log collection, and real-time data pipelines. It was created at LinkedIn and open-sourced in 2011.
+
+Human: What are topics and partitions in Kafka?
+Tiny Brain: A topic is a named stream of records, such as orders or page-views. Each topic is split into partitions, and each partition is an ordered, append-only log stored on a broker. Partitions let one topic spread across many machines and be read by many consumers in parallel.
+
+Human: What is a Kafka broker and a Kafka cluster?
+Tiny Brain: A broker is a Kafka server that stores partitions on disk and serves read and write requests from clients. A cluster is a group of brokers working together, where each partition has one leader broker that handles its traffic and follower brokers that keep copies of it.
+
+Human: How does Kafka guarantee message ordering?
+Tiny Brain: Kafka guarantees order only within a single partition, not across a whole topic. Records with the same key always go to the same partition, so if you use the customer ID as the key, all events for one customer are read in the order they were written.
+
+Human: What is a Kafka consumer group?
+Tiny Brain: A consumer group is a set of consumers that share the work of reading a topic, with each partition assigned to exactly one consumer in the group. If a group has more consumers than partitions, the extra consumers sit idle. Different groups read independently, so every group receives every record.
+
+Human: What is a consumer offset in Kafka?
+Tiny Brain: An offset is the position of a record within a partition, and a consumer's committed offset marks where it should continue reading. Consumers commit their offsets to an internal topic called __consumer_offsets, so after a restart or crash they resume from the last committed position.
+
+Human: What is a consumer group rebalance in Kafka?
+Tiny Brain: A rebalance reassigns partitions among the consumers in a group whenever a consumer joins, leaves, or stops sending heartbeats. With the older eager protocol, all consumers stop reading during the rebalance, while cooperative rebalancing moves only the partitions that need to change, which keeps pauses short.
+
+Human: What is consumer lag in Kafka?
+Tiny Brain: Consumer lag is the difference between the newest offset in a partition and the offset the consumer group has committed. Lag that keeps growing means consumers are falling behind producers, so it is one of the most important Kafka metrics to monitor and alert on.
+
+Human: How does replication work in Kafka?
+Tiny Brain: Each partition is copied to several brokers according to its replication factor, commonly 3, with one leader and the rest followers that fetch new records from the leader. Followers that are fully caught up form the in-sync replica set, or ISR. If the leader fails, a new leader is chosen from the ISR so no committed data is lost.
+
+Human: What does acks=all mean for a Kafka producer?
+Tiny Brain: With acks=all, the producer waits until every in-sync replica has stored a record before treating the write as successful. Combined with min.insync.replicas=2 and a replication factor of 3, a confirmed write survives the loss of any one broker. acks=1 waits only for the leader, and acks=0 does not wait at all, trading safety for speed.
+
+Human: What are at-most-once, at-least-once, and exactly-once delivery?
+Tiny Brain: At-most-once means a message is never redelivered, so it may be lost but never duplicated. At-least-once means failed deliveries are retried, so nothing is lost but duplicates can appear, which is why consumers should be idempotent. Exactly-once means each message affects the result one time, which requires extra coordination.
+
+Human: How does Kafka achieve exactly-once processing?
+Tiny Brain: An idempotent producer attaches a producer ID and sequence numbers so the broker discards duplicate retries. Transactions then let an application write to several partitions and commit its consumer offsets atomically, and consumers using the read_committed setting only see committed transactions. This guarantee covers data inside Kafka, so writes to outside systems still need their own idempotency.
+
+Human: What is log compaction in Kafka?
+Tiny Brain: Log compaction keeps at least the latest record for each key in a partition and removes older records with the same key, instead of deleting data by age. It suits topics that hold the current state of something, such as each user's latest profile, and a record with a null value, called a tombstone, deletes a key entirely.
+
+Human: What is KRaft in Kafka?
+Tiny Brain: KRaft is Kafka's built-in metadata system based on the Raft consensus algorithm, which replaced Apache ZooKeeper for storing cluster metadata and electing controllers. It makes clusters simpler to run and supports far more partitions, and ZooKeeper support was removed entirely in Kafka 4.0.
+
+Human: What is the difference between Kafka and a traditional message queue like RabbitMQ?
+Tiny Brain: Kafka keeps records in its log for a configured retention period whether or not they have been read, and each consumer tracks its own position, so data can be replayed. A traditional message queue such as RabbitMQ usually deletes a message once a consumer acknowledges it and offers flexible per-message routing. Kafka suits high-volume event streams and replay, while a queue suits distributing individual tasks to workers.
+
+Human: What is distributed consensus?
+Tiny Brain: Distributed consensus is the problem of getting several machines to agree on the same value, or the same ordered log of operations, even when some machines crash or messages are delayed. It is used for leader election, configuration stores such as etcd, and keeping replicas of a database identical.
+
+Human: What is the Raft consensus algorithm?
+Tiny Brain: Raft is a consensus algorithm published by Diego Ongaro and John Ousterhout in 2014 that was designed to be easier to understand than Paxos. It splits the problem into leader election, log replication, and safety rules, and it is used in etcd, Consul, and Kafka's KRaft.
+
+Human: How does leader election work in Raft?
+Tiny Brain: Every node starts as a follower, and if it hears no heartbeat from a leader within a randomized election timeout, it becomes a candidate, starts a new term, and asks the others for votes. A candidate that receives votes from a majority becomes the leader for that term. Randomized timeouts make it unlikely that two candidates split the vote repeatedly.
+
+Human: How does log replication work in Raft?
+Tiny Brain: Clients send commands to the leader, which appends each one to its log and sends it to followers in AppendEntries messages. Once a majority of nodes have stored an entry, the leader marks it committed and applies it to its state, and followers apply it when they learn the new commit index.
+
+Human: Why do consensus clusters use an odd number of nodes?
+Tiny Brain: Consensus decisions need a majority, so a cluster of 3 nodes keeps working with 1 failure and a cluster of 5 keeps working with 2 failures. A cluster of 4 still tolerates only 1 failure, because it needs 3 votes for a majority, so the extra even node adds cost without adding fault tolerance.
+
+Human: What is the Paxos algorithm?
+Tiny Brain: Paxos is a consensus algorithm described by Leslie Lamport in which proposers suggest values and acceptors vote on them. It runs in two phases, prepare and promise followed by accept and accepted, and a value is chosen once a majority of acceptors accept it. Multi-Paxos extends it to agree on a whole sequence of values.
+
+Human: What is the difference between Raft and Paxos?
+Tiny Brain: Both tolerate the crash of a minority of nodes and provide the same safety guarantees. Raft uses a strong leader and a tightly specified structure, which makes it easier to understand and implement correctly. Paxos is more general but is famously difficult to understand, and practical systems need many extra details that the basic algorithm leaves out.
+
+Human: What is split brain in distributed systems?
+Tiny Brain: Split brain happens when a network failure divides a cluster and both sides believe they are in charge, so each accepts conflicting writes. Majority-based consensus prevents it, because only the side that still has a majority of nodes can elect a leader and accept writes.
+
+Human: What is the PACELC theorem?
+Tiny Brain: PACELC, proposed by Daniel Abadi, extends the CAP theorem to cover normal operation as well as failures. If there is a Partition, a system must choose between Availability and Consistency; Else, when the network is healthy, it must still choose between low Latency and Consistency. It explains why some databases give up consistency even when nothing has failed.
+
+Human: How are databases classified under PACELC?
+Tiny Brain: Databases such as Cassandra are usually described as PA/EL, because they favor availability during partitions and low latency the rest of the time, accepting stale reads. Systems built on consensus, such as etcd, are PC/EC, because they always keep consistency and accept extra latency to do so. Many databases let you tune this choice per query.
+
+Human: What is eventual consistency?
+Tiny Brain: Eventual consistency means that if no new writes are made, all replicas will eventually return the same value, but a read in the meantime may return older data. It allows a system to stay available and fast during network problems, at the cost of sometimes showing stale results.
+
+Human: What is strong consistency or linearizability?
+Tiny Brain: Linearizability, the strongest common form of consistency, means every read returns the result of the most recent completed write, as if there were only one copy of the data. It is easy to reason about, but replicas must coordinate on every write, which adds latency and reduces availability during network failures.
+
+Human: What is the Saga pattern in microservices?
+Tiny Brain: A saga handles a business transaction that spans several services by running a sequence of local transactions, each in one service, with each step triggering the next. If a step fails, the saga runs compensating transactions to undo the steps that already succeeded, such as refunding a payment and releasing reserved stock. This avoids locking data across services at the cost of temporary inconsistency.
+
+Human: What is the difference between choreography and orchestration in sagas?
+Tiny Brain: In a choreographed saga, each service listens for events from the others and decides its own next step, with no central coordinator, which keeps services loosely coupled but makes the overall flow hard to follow. In an orchestrated saga, a central orchestrator tells each service what to do and tracks progress, which is easier to monitor and debug but adds a component that must stay available.
+
+Human: What is a compensating transaction?
+Tiny Brain: A compensating transaction is an action that undoes the business effect of an earlier step, such as cancelling a hotel reservation after the flight booking failed. It is not a database rollback, because the original change was already committed and may have been seen by others. Compensations must be safe to retry, since they can run more than once.
+
+Human: Why do microservices avoid two-phase commit?
+Tiny Brain: Two-phase commit locks data in every participating service until a coordinator decides to commit, so a slow or failed coordinator can block all of them. It reduces availability, couples services tightly, and many message brokers and NoSQL databases do not support it. Sagas give up immediate atomicity in exchange for services that keep working independently.
+
+Human: What is the Transactional Outbox pattern?
+Tiny Brain: The outbox pattern solves the dual-write problem, where a service updates its database and publishes a message separately and a crash between the two leaves them out of sync. The service writes the business change and the outgoing event to an outbox table in the same local database transaction. A separate relay process then reads the outbox and publishes each event to the message broker, guaranteeing it is sent at least once.
+
+Human: How are events relayed from an outbox table?
+Tiny Brain: A polling publisher periodically queries the outbox table for unsent rows, publishes them, and marks them as sent. Change data capture tools, such as Debezium, instead read the database's transaction log and stream new outbox rows to the broker with lower delay and no extra queries. Either way, consumers must handle duplicates, because an event can be published more than once.
+
+Human: What is CQRS?
+Tiny Brain: CQRS, or Command Query Responsibility Segregation, separates the model that handles writes, called commands, from the model that handles reads, called queries, often using different data stores. Read models can be denormalized for fast queries and are updated from events produced by the write side. It adds complexity and eventual consistency, so it is worth using only when read and write needs differ greatly.
+
+Human: What is event sourcing?
+Tiny Brain: Event sourcing stores every change to an entity as an immutable event in an append-only log, instead of storing only its current state. The current state is rebuilt by replaying the events, which gives a complete audit history and lets you reconstruct the state at any past moment. It is often combined with CQRS so that separate read models can be built from the event stream.
+
+Human: What are the three states of a circuit breaker?
+Tiny Brain: In the closed state, requests pass through normally while failures are counted. When failures cross a threshold, the breaker opens and rejects requests immediately without calling the failing service. After a timeout it becomes half-open and lets a few trial requests through, closing again if they succeed and reopening if they fail.
+
+Human: What is the bulkhead pattern?
+Tiny Brain: The bulkhead pattern isolates resources, such as thread pools or connection pools, for each dependency so that one slow or failing service cannot use up everything. It is named after the watertight compartments in a ship's hull, which keep one leak from sinking the whole ship.
+
+Human: What are Protocol Buffers (Protobuf)?
+Tiny Brain: Protocol Buffers, or Protobuf, is a language-neutral binary format for serializing structured data, originally developed at Google. You define messages with typed, numbered fields in a .proto file, and a compiler generates code for many languages. Protobuf messages are smaller and faster to parse than the same data in JSON.
+
+Human: Why are field numbers important in Protocol Buffers?
+Tiny Brain: On the wire, Protobuf identifies each field by its number, not its name, so a field's number must never change or be reused for something else. New fields can be added with new numbers, and older programs simply skip fields they do not recognize, which keeps old and new versions compatible. Numbers of deleted fields should be marked reserved so nobody reuses them by accident.
+
+Human: How does gRPC use HTTP/2?
+Tiny Brain: gRPC sends each call as an HTTP/2 stream over a long-lived connection, so many calls run at the same time on one connection without waiting for each other. HTTP/2 also provides binary framing and header compression, and its streams make long-running streaming calls possible. Browsers cannot use HTTP/2 this way directly, so web clients use gRPC-Web through a proxy.
+
+Human: What are the four types of gRPC streaming calls?
+Tiny Brain: A unary call sends one request and gets one response, like a normal function call. In server streaming the client sends one request and receives a stream of responses, and in client streaming the client sends a stream and gets one response. Bidirectional streaming lets both sides send streams of messages independently over the same call.
+
+Human: What is the sidecar pattern?
+Tiny Brain: The sidecar pattern runs a helper container next to the main application container, in the same Kubernetes Pod, sharing its network and lifecycle. The sidecar handles shared concerns such as proxying traffic, TLS, logging, or configuration reloads, so the application code does not have to.
+
+Human: What is Envoy proxy?
+Tiny Brain: Envoy is an open-source, high-performance proxy for network traffic, originally built at Lyft and now a graduated CNCF project. It provides load balancing, retries, timeouts, circuit breaking, and detailed metrics and traces for every request. Envoy is commonly deployed as a sidecar next to each service and is the data plane used by the Istio service mesh.
+
+Human: What is a service mesh?
+Tiny Brain: A service mesh is an infrastructure layer that manages communication between services using a proxy, usually a sidecar, in front of each service. The proxies form the data plane and handle encryption with mutual TLS, retries, traffic splitting, and telemetry, while a control plane configures them centrally. Istio and Linkerd are popular examples, and services get these features without changing their code.
+
+Human: What is distributed tracing?
+Tiny Brain: Distributed tracing follows a single request as it travels through many services and records how long each step takes. It shows exactly which service caused a slow response or an error, which is very hard to find from separate logs in a microservices system.
+
+Human: What are traces, spans, and context propagation?
+Tiny Brain: A trace represents the whole journey of one request, and it is made of spans, where each span is one operation with a start time, an end time, attributes, and a parent span. Context propagation passes the trace ID and parent span ID from service to service, usually in HTTP headers such as the W3C traceparent header, so all the spans join into one trace.
+
+Human: What is OpenTelemetry?
+Tiny Brain: OpenTelemetry is an open-source CNCF project that provides a standard API, SDKs, and tools for producing and collecting traces, metrics, and logs. Because it is vendor-neutral, you instrument your code once and send the data, usually over the OTLP protocol, to any backend such as Jaeger or Prometheus.
+
+Human: What is the OpenTelemetry Collector?
+Tiny Brain: The OpenTelemetry Collector is a standalone service that receives telemetry data from applications, processes it, and exports it to one or more backends. It can batch, filter, sample, and enrich data along the way. Running a collector keeps applications simple and lets you change backends without redeploying them.
+
+Human: What is the difference between head-based and tail-based trace sampling?
+Tiny Brain: Head-based sampling decides at the start of a request whether to keep its trace, for example keeping 10 percent at random, which is cheap but may miss rare errors. Tail-based sampling waits until a trace is complete and then decides, so it can keep every slow or failed trace, but it needs to buffer spans in memory before deciding.
+
+Human: What are the three pillars of observability?
+Tiny Brain: The three pillars are metrics, logs, and traces. Metrics are numbers measured over time, such as request rate and error rate, that show that something is wrong. Logs record individual events in detail, and traces show the path and timing of a request across services, which together help explain why it went wrong.
