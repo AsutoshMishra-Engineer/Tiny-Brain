@@ -28,18 +28,45 @@ STOP_WORDS = {
 
 # Common abbreviations and spellings mapped to one form, so "ml" matches "machine learning".
 ALIASES = {
+    # AI & ML
     "ai": "artificial intelligence", "ml": "machine learning", "dl": "deep learning",
     "nn": "neural network", "nns": "neural network", "llm": "large language model",
     "llms": "large language model", "rl": "reinforcement learning",
     "nlp": "natural language processing", "cnn": "convolutional neural network",
     "rnn": "recurrent neural network", "oop": "object oriented programming",
-    "os": "operating system", "db": "database", "js": "javascript", "py": "python",
-    "maths": "math", "mathematics": "math", "multihead": "multi head", "backprop": "backpropagation",
-    "sgd": "stochastic gradient descent", "agi": "artificial general intelligence",
-    "usa": "united states",
-    "uk": "united kingdom", "pm": "prime minister", "dsa": "data structure algorithm",
-    "avoid": "prevent", "stop": "prevent", "made": "built", "created": "built", "create": "build",
-    "developed": "built", "tips": "how", "tip": "how", "improve": "better",
+    "oops": "object oriented programming", "multihead": "multi head",
+    "backprop": "backpropagation", "sgd": "stochastic gradient descent",
+    "agi": "artificial general intelligence",
+    # Programming & Web
+    "js": "javascript", "py": "python", "maths": "math", "mathematics": "math",
+    "api": "application programming interface", "rest": "representational state transfer",
+    "crud": "create read update delete",
+    # Data Structures & Algorithms
+    "dsa": "data structure algorithm", "dp": "dynamic programming",
+    "dfs": "depth first search", "bfs": "breadth first search",
+    "bst": "binary search tree", "avl": "adelson velsky landis",
+    "fifo": "first in first out", "lifo": "last in first out", "lru": "least recently used",
+    # Operating Systems
+    "os": "operating system", "cpu": "central processing unit", "ram": "random access memory",
+    "io": "input output", "ipc": "inter process communication",
+    "fcfs": "first come first served", "sjf": "shortest job first", "rr": "round robin",
+    # Databases
+    "db": "database", "dbms": "database management system",
+    "rdbms": "relational database management system",
+    "sql": "structured query language", "nosql": "not only sql",
+    "acid": "atomicity consistency isolation durability",
+    # Networks & Protocols
+    "tcp": "transmission control protocol", "udp": "user datagram protocol",
+    "ip": "internet protocol", "mac": "media access control",
+    "dns": "domain name system", "http": "hypertext transfer protocol",
+    "https": "hypertext transfer protocol secure", "ssl": "secure sockets layer",
+    "tls": "transport layer security", "lan": "local area network",
+    "wan": "wide area network", "osi": "open systems interconnection",
+    # General & Queries
+    "usa": "united states", "uk": "united kingdom", "pm": "prime minister",
+    "avoid": "prevent", "stop": "prevent", "made": "built", "created": "built",
+    "create": "build", "developed": "built", "tips": "how", "tip": "how",
+    "improve": "better",
 }
 
 GREETING_WORDS = {"hi", "hello", "hey", "heya", "hii", "yo", "sup", "hola", "namaste", "greetings", "howdy"}
