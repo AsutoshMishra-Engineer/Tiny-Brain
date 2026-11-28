@@ -6,7 +6,9 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Tiny Brain — Autonomous AI Model</title>
+  <title>Tiny Brain</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,30 +22,25 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between">
   
-  <!-- Sleek Top Header -->
-  <header class="border-b border-slate-800/80 bg-slate-900/40 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+  <!-- Top Navigation Header -->
+  <header class="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-8 py-3 flex items-center justify-between">
     <div class="flex items-center space-x-3">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/25 text-lg">
-        🧠
-      </div>
+      <img src="/logo.png" alt="Tiny Brain Logo" class="w-9 h-9 rounded-xl shadow-md shrink-0 object-cover border border-slate-700/60">
       <div>
-        <div class="flex items-center space-x-2">
-          <h1 class="text-sm sm:text-base font-semibold leading-tight text-white tracking-tight">Tiny Brain</h1>
-          <span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-950/80 text-indigo-400 border border-indigo-800/50 font-mono">v1.0</span>
-        </div>
-        <p class="text-xs text-slate-400">Custom Autonomous AI • 817K Parameters</p>
+        <h1 class="text-sm sm:text-base font-semibold leading-tight text-white tracking-tight">Tiny Brain</h1>
+        <p class="text-xs text-slate-400">AI Assistant</p>
       </div>
     </div>
     
     <div class="flex items-center space-x-2.5">
-      <!-- Live Status Badge -->
+      <!-- Status Badge -->
       <div id="status-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 shadow-sm transition">
         <span id="status-dot" class="w-2 h-2 mr-2 bg-emerald-400 rounded-full animate-pulse"></span>
         <span id="status-text">Online</span>
       </div>
 
-      <!-- Clear Button -->
-      <button id="clear-btn" title="Clear Conversation" class="text-xs text-slate-400 hover:text-rose-400 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-rose-900/60 px-3 py-1.5 rounded-lg transition flex items-center space-x-1.5">
+      <!-- Clear Chat Button -->
+      <button id="clear-btn" title="Clear Conversation" class="text-xs text-slate-400 hover:text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 px-3 py-1.5 rounded-lg transition flex items-center space-x-1.5">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
         <span class="hidden sm:inline">Clear</span>
       </button>
@@ -56,42 +53,14 @@
     <!-- Messages Scroll Area -->
     <div id="chat-box" class="flex-1 overflow-y-auto space-y-5 pb-6 custom-scrollbar pr-1">
       
-      <!-- Welcome card -->
+      <!-- Welcome Message -->
       <div class="flex items-start space-x-3.5">
-        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-700 to-violet-600 flex items-center justify-center text-xs shadow-md shrink-0">🧠</div>
+        <img src="/logo.png" alt="Tiny Brain" class="w-8 h-8 rounded-lg shrink-0 object-cover shadow-sm border border-slate-700/60">
         <div class="bg-slate-900/90 border border-slate-800/90 rounded-2xl rounded-tl-sm p-4 sm:p-5 max-w-xl text-sm leading-relaxed shadow-sm">
-          <p class="font-semibold text-indigo-400 mb-1.5">Tiny Brain</p>
+          <p class="font-semibold text-slate-200 mb-1">Tiny Brain</p>
           <p class="text-slate-300">
-            Hello! I am <strong>Tiny Brain</strong>, a Transformer language model designed and trained from absolute scratch with zero third-party APIs.
+            Hello! I am Tiny Brain. How can I help you today?
           </p>
-          <p class="text-slate-400 text-xs mt-2.5">
-            Click any topic below or ask me your own question:
-          </p>
-          
-          <!-- Quick Suggestion Pills -->
-          <div class="flex flex-wrap gap-2 mt-3.5">
-            <button class="suggestion-pill text-xs bg-slate-800/90 hover:bg-indigo-900/40 text-slate-300 hover:text-indigo-300 border border-slate-700/80 hover:border-indigo-600/50 px-3 py-1.5 rounded-lg transition text-left">
-              💡 What is Tiny Brain?
-            </button>
-            <button class="suggestion-pill text-xs bg-slate-800/90 hover:bg-indigo-900/40 text-slate-300 hover:text-indigo-300 border border-slate-700/80 hover:border-indigo-600/50 px-3 py-1.5 rounded-lg transition text-left">
-              💡 How do you think?
-            </button>
-            <button class="suggestion-pill text-xs bg-slate-800/90 hover:bg-indigo-900/40 text-slate-300 hover:text-indigo-300 border border-slate-700/80 hover:border-indigo-600/50 px-3 py-1.5 rounded-lg transition text-left">
-              💡 Can a B.Tech student build AI?
-            </button>
-            <button class="suggestion-pill text-xs bg-slate-800/90 hover:bg-indigo-900/40 text-slate-300 hover:text-indigo-300 border border-slate-700/80 hover:border-indigo-600/50 px-3 py-1.5 rounded-lg transition text-left">
-              💡 What is Attention?
-            </button>
-            <button class="suggestion-pill text-xs bg-slate-800/90 hover:bg-indigo-900/40 text-slate-300 hover:text-indigo-300 border border-slate-700/80 hover:border-indigo-600/50 px-3 py-1.5 rounded-lg transition text-left">
-              💡 What is Machine Learning?
-            </button>
-            <button class="suggestion-pill text-xs bg-slate-800/90 hover:bg-indigo-900/40 text-slate-300 hover:text-indigo-300 border border-slate-700/80 hover:border-indigo-600/50 px-3 py-1.5 rounded-lg transition text-left">
-              💡 AI Roadmap for Students
-            </button>
-            <button class="suggestion-pill text-xs bg-slate-800/90 hover:bg-indigo-900/40 text-slate-300 hover:text-indigo-300 border border-slate-700/80 hover:border-indigo-600/50 px-3 py-1.5 rounded-lg transition text-left">
-              💡 PyTorch vs TensorFlow
-            </button>
-          </div>
         </div>
       </div>
 
@@ -110,7 +79,7 @@
         
         <button 
           type="submit" 
-          id="send-btn"
+          id="send-btn" 
           title="Send Message"
           class="bg-indigo-600 hover:bg-indigo-500 text-white w-9 h-9 rounded-xl flex items-center justify-center transition shadow-md shadow-indigo-600/30 disabled:opacity-40 disabled:hover:bg-indigo-600 shrink-0 mr-1"
         >
@@ -118,16 +87,14 @@
         </button>
       </form>
       
-      <div class="flex justify-between items-center mt-2.5 px-2 text-[11px] text-slate-500">
-        <span>Self-Hosted Weights (Pure PyTorch)</span>
-        <span>Hosted 24/7 on Cloudflare & Render</span>
+      <div class="text-center mt-2 px-2 text-[11px] text-slate-500">
+        Tiny Brain AI Assistant
       </div>
     </div>
 
   </main>
 
   <script>
-    // Automatic backend resolution: localhost if local, Render cloud if hosted
     const isLocalhost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
     const BACKEND_URL = isLocalhost ? "http://localhost:8000" : "https://tiny-brain-fwy3.onrender.com";
 
@@ -140,14 +107,13 @@
     const statusDot = document.getElementById("status-dot");
     const statusText = document.getElementById("status-text");
 
-    // Check backend health
     async function checkHealth() {
       try {
         const res = await fetch(`${BACKEND_URL}/health`);
         if (res.ok) {
           statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 shadow-sm transition";
           statusDot.className = "w-2 h-2 mr-2 bg-emerald-400 rounded-full animate-pulse";
-          statusText.textContent = isLocalhost ? "Local Turbo (0.05s)" : "Online";
+          statusText.textContent = "Online";
         } else {
           throw new Error();
         }
@@ -161,13 +127,11 @@
     checkHealth();
     setInterval(checkHealth, 12000);
 
-    // Auto-expand textarea
     promptInput.addEventListener("input", function() {
       this.style.height = "auto";
       this.style.height = (this.scrollHeight) + "px";
     });
 
-    // Enter to Send (Shift+Enter for new line)
     promptInput.addEventListener("keydown", function(e) {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
@@ -175,23 +139,13 @@
       }
     });
 
-    // Click on suggestion pills
-    document.querySelectorAll(".suggestion-pill").forEach(pill => {
-      pill.addEventListener("click", () => {
-        const text = pill.textContent.replace("💡 ", "").trim();
-        promptInput.value = text;
-        chatForm.dispatchEvent(new Event("submit"));
-      });
-    });
-
-    // Clear chat
     clearBtn.addEventListener("click", () => {
       chatBox.innerHTML = `
         <div class="flex items-start space-x-3.5">
-          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-700 to-violet-600 flex items-center justify-center text-xs shadow-md shrink-0">🧠</div>
+          <img src="/logo.png" alt="Tiny Brain" class="w-8 h-8 rounded-lg shrink-0 object-cover shadow-sm border border-slate-700/60">
           <div class="bg-slate-900/90 border border-slate-800/90 rounded-2xl rounded-tl-sm p-4 sm:p-5 max-w-xl text-sm leading-relaxed shadow-sm">
-            <p class="font-semibold text-indigo-400 mb-1">Tiny Brain</p>
-            <p class="text-slate-300">Conversation cleared. What would you like to explore next?</p>
+            <p class="font-semibold text-slate-200 mb-1">Tiny Brain</p>
+            <p class="text-slate-300">Conversation cleared. How can I help you today?</p>
           </div>
         </div>
       `;
@@ -203,12 +157,12 @@
       
       const isUser = role === "user";
       msgDiv.innerHTML = `
-        ${!isUser ? '<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-700 to-violet-600 flex items-center justify-center text-xs shadow-md shrink-0">🧠</div>' : ''}
+        ${!isUser ? '<img src="/logo.png" alt="Tiny Brain" class="w-8 h-8 rounded-lg shrink-0 object-cover shadow-sm border border-slate-700/60">' : ''}
         <div class="${isUser ? 'bg-indigo-600 text-white rounded-tr-sm' : 'bg-slate-900 border border-slate-800/90 rounded-tl-sm text-slate-200'} rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 max-w-xl text-sm leading-relaxed shadow-sm">
-          <p class="text-[11px] font-semibold ${isUser ? 'text-indigo-200' : 'text-indigo-400'} mb-1">${isUser ? 'You' : 'Tiny Brain'}</p>
+          <p class="text-[11px] font-semibold ${isUser ? 'text-indigo-200' : 'text-slate-400'} mb-1">${isUser ? 'You' : 'Tiny Brain'}</p>
           <p class="whitespace-pre-wrap">${text}</p>
         </div>
-        ${isUser ? '<div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs shrink-0">👤</div>' : ''}
+        ${isUser ? '<div class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-medium text-slate-300 shrink-0">You</div>' : ''}
       `;
       chatBox.appendChild(msgDiv);
       chatBox.scrollTop = chatBox.scrollHeight;
@@ -225,7 +179,7 @@
       promptInput.style.height = "auto";
       sendBtn.disabled = true;
 
-      const aiMsgDiv = appendMessage("assistant", "Thinking... (generating tokens on cloud CPU)");
+      const aiMsgDiv = appendMessage("assistant", "Thinking...");
       const textContainer = aiMsgDiv.querySelector("p.whitespace-pre-wrap");
 
       try {
@@ -238,7 +192,6 @@
         if (!response.ok) throw new Error("Backend error");
         const data = await response.json();
         
-        // Typing effect for smooth output
         const text = data.completion || "No output generated.";
         textContainer.textContent = "";
         let i = 0;
@@ -250,10 +203,10 @@
           } else {
             clearInterval(interval);
           }
-        }, 15);
+        }, 12);
 
       } catch (err) {
-        textContainer.textContent = "Tiny Brain is currently calculating or connecting. Please try sending again in a moment!";
+        textContainer.textContent = "Unable to connect right now. Please try again in a moment.";
       } finally {
         sendBtn.disabled = false;
         chatBox.scrollTop = chatBox.scrollHeight;
