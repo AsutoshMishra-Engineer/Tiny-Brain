@@ -1,0 +1,140 @@
+# Developer command-line tools, debugging and profiling, and robust Bash scripting.
+# Related entries elsewhere: chmod, links, file descriptors, pipes vs redirects, fork, zombies and cron are in 09.
+
+Human: What does jq do?
+Tiny Brain: jq is a command-line tool for reading, filtering, and transforming JSON data. It is often used with curl to pull specific fields out of an API response, as in curl -s https://api.example.com/user | jq '.name', and running jq with no filter simply pretty-prints the JSON.
+
+Human: How do you filter JSON on the command line with jq?
+Tiny Brain: Use select inside a jq filter to keep only the elements that match a condition. For example, jq '.items[] | select(.age > 30) | .name' people.json goes through each item, keeps those older than 30, and prints their names.
+
+Human: How do you print plain values from a JSON array with jq?
+Tiny Brain: Use [] to step through every element of an array and the -r option to print raw strings without quotes. For example, jq -r '.users[].email' users.json prints one email address per line, ready to pipe into other commands.
+
+Human: How does awk process columns and fields in a text file?
+Tiny Brain: awk reads input one line at a time and splits each line into fields, which you refer to as $1, $2, and so on, with $0 meaning the whole line and NF meaning the number of fields. By default fields are separated by spaces or tabs, and the -F option changes the separator, as in awk -F, '{print $2}' data.csv to print the second column of a CSV file.
+
+Human: How do you sum or filter a column with awk?
+Tiny Brain: To add up a column, accumulate it in a variable and print it at the end: awk '{sum += $3} END {print sum}' sales.txt. To filter rows, write a condition as the pattern, as in awk '$3 > 100' sales.txt, which prints only lines whose third field is greater than 100.
+
+Human: What is sed used for?
+Tiny Brain: sed is a stream editor that edits text line by line as it flows through, most often to find and replace. For example, sed 's/http:/https:/g' links.txt replaces every http: with https:, and with GNU sed the -i option edits the file in place.
+
+Human: What is the difference between grep, egrep, and ripgrep?
+Tiny Brain: grep searches text using basic regular expressions, where characters such as + and | need a backslash to act as operators. egrep is an old shortcut for grep -E, which uses extended regular expressions without those backslashes, and newer GNU grep versions warn that egrep is obsolete. ripgrep, run as rg, is a much faster modern tool that searches folders recursively by default and skips files listed in .gitignore, hidden files, and binary files.
+
+Human: What are the most useful grep options?
+Tiny Brain: -r searches folders recursively, -i ignores case, -n shows line numbers, and -w matches whole words only. -v prints lines that do not match, -l prints only the names of matching files, and -c counts matching lines.
+
+Human: How does xargs convert standard input into command arguments?
+Tiny Brain: xargs reads items from standard input, separated by spaces or newlines, and runs a command with those items added as arguments. For example, cat dirs.txt | xargs mkdir creates every directory listed in the file. It splits long lists into several runs so the command line never exceeds the system's argument length limit.
+
+Human: Why should you use find -print0 with xargs -0?
+Tiny Brain: By default xargs splits input on spaces and newlines, so a file named my report.txt is treated as two separate files. find /data -name "*.log" -print0 | xargs -0 gzip separates names with null characters instead, which cannot appear in file names, so every name arrives intact. xargs -P 4 also runs up to four commands in parallel.
+
+Human: How do you search for files with the find command?
+Tiny Brain: find walks a directory tree and filters files by tests such as name, type, size, and age. For example, find /home/me/project -name "*.py" -mtime -7 lists Python files changed in the last 7 days, and adding -exec or piping to xargs runs a command on each result.
+
+Human: What is the difference between rsync and scp?
+Tiny Brain: scp copies whole files over SSH every time, even if most of the data is already at the destination. rsync compares the source and destination first and sends only new files and the changed parts of existing ones, so repeated syncs are much faster. rsync can also resume interrupted transfers, preserve permissions and timestamps, and delete files that were removed from the source.
+
+Human: What are the most useful rsync options?
+Tiny Brain: rsync -avzP src/ user@server:/backup/ is a common choice: -a preserves permissions, times, and links while copying recursively, -v lists files, -z compresses data in transit, and -P shows progress and keeps partial files so transfers can resume. --delete makes the destination an exact mirror, and --dry-run shows what would change without copying anything. A trailing slash on src/ copies the folder's contents, while src without the slash copies the folder itself.
+
+Human: How do you follow a log file as it grows?
+Tiny Brain: tail -f app.log prints the end of the file and then keeps printing new lines as they are written, until you press Ctrl-C. On systems that use systemd, journalctl -u myservice -f does the same for a service's logs.
+
+Human: How do you find what is using disk space on Linux?
+Tiny Brain: df -h shows how full each file system is, in human-readable sizes. du -sh * | sort -h shows the size of each item in the current folder, sorted from smallest to largest, so you can drill down into the largest folders.
+
+Human: What is tmux?
+Tiny Brain: tmux is a terminal multiplexer that lets you run several terminal sessions inside one window and split it into panes. Sessions keep running on the server after you disconnect, so a long job started over SSH survives a dropped connection, and you can reattach later with tmux attach.
+
+Human: What causes a segmentation fault in C or C++?
+Tiny Brain: A segmentation fault happens when a program accesses memory it is not allowed to use, so the kernel stops it with the SIGSEGV signal. Common causes are dereferencing a null or dangling pointer, reading or writing past the end of an array, writing to read-only memory such as a string literal, and stack overflow from very deep recursion.
+
+Human: How do you debug a segmentation fault?
+Tiny Brain: Compile with debugging symbols and without optimization, using -g -O0, then run the program under GDB and type bt after the crash to see the exact line and call stack. Compiling with -fsanitize=address, called AddressSanitizer, is another fast way to find the bad memory access, and it reports where the memory was allocated and freed.
+
+Human: What is a core dump?
+Tiny Brain: A core dump is a file containing a snapshot of a process's memory, registers, and call stack at the moment it crashed. It lets you examine the crash afterward in a debugger, even on a machine where you could not watch it happen. Many systems disable core dumps by default, so enable them with ulimit -c unlimited, or use coredumpctl on systems that use systemd.
+
+Human: How do you inspect a core dump with GDB?
+Tiny Brain: Run gdb myprogram core, using the same binary that crashed, ideally built with -g so GDB can show function names and line numbers. Type bt to print the backtrace of function calls at the crash, then use frame N to select a call, info locals to show its variables, and print to examine a specific value.
+
+Human: What are the basic GDB commands?
+Tiny Brain: break sets a breakpoint at a function or line, run starts the program, and continue resumes it until the next breakpoint. next runs the next line without entering function calls, step enters them, and print shows a variable's value. bt prints the call stack, and watch stops the program whenever a variable changes.
+
+Human: How do you detect memory leaks using Valgrind?
+Tiny Brain: Run your program under Valgrind's Memcheck tool with valgrind --leak-check=full --show-leak-kinds=all myprogram. Memcheck tracks every allocation and free, and when the program exits it lists each block that was never freed together with the call stack that allocated it. Programs run much slower under Valgrind, often 10 to 50 times, so use small test inputs.
+
+Human: What do definitely lost and still reachable mean in Valgrind?
+Tiny Brain: Definitely lost means no pointer to the memory remains, so it is a real leak that should be fixed. Indirectly lost means the memory is reachable only through other lost blocks, and fixing the definitely lost block usually fixes it too. Still reachable means a pointer still existed when the program exited, which is often harmless, such as a global cache that was never freed.
+
+Human: What is the difference between Valgrind and AddressSanitizer?
+Tiny Brain: Valgrind runs an unmodified program on a simulated CPU, so it needs no recompiling but makes the program much slower. AddressSanitizer is built into the program by compiling with -fsanitize=address, slows it down only about two times, and catches out-of-bounds access and use-after-free errors, with leak detection included on Linux. Many teams run their tests with AddressSanitizer in CI and use Valgrind when recompiling is not possible.
+
+Human: How do you inspect open ports and network sockets with ss?
+Tiny Brain: ss -tulpn lists listening sockets: -t shows TCP, -u shows UDP, -l shows only listening sockets, -p shows the process that owns each one, and -n shows port numbers instead of service names. Run it with sudo to see processes owned by other users. ss replaces the older netstat command.
+
+Human: How do you find which process is using a port with lsof?
+Tiny Brain: lsof -i :8080 lists the processes that have port 8080 open, with their process IDs, so you can see what is blocking your server from starting. lsof -p PID lists every file, socket, and pipe a process has open, because in Unix network connections are files too.
+
+Human: What does strace do?
+Tiny Brain: strace runs a program, or attaches to a running one with strace -p PID, and prints every system call it makes, with the arguments and the return value. This shows exactly how the program talks to the kernel, such as which files it opens and which network calls it makes. For example, strace -f -e trace=openat python app.py shows every file opened by the script and its child processes.
+
+Human: When is strace useful for debugging?
+Tiny Brain: strace is useful when a program hangs, because the last system call shows what it is waiting on, and when it fails with an unclear file or permission error, because it shows the exact path it tried. strace -c prints a summary of how many times each system call was made and how long they took. It slows the traced program down a lot, so use it carefully in production.
+
+Human: What is perf in Linux?
+Tiny Brain: perf is the standard Linux profiler, which samples where the CPU is spending time using hardware performance counters. perf top shows the hottest functions live, while perf record -g saves samples with call stacks and perf report lets you explore them afterward.
+
+Human: What is a CPU flame graph?
+Tiny Brain: A flame graph, invented by Brendan Gregg, is a picture of many sampled call stacks where each box is a function and the boxes above it are the functions it called. The width of a box shows how much of the sampled CPU time was spent in that function and its children, so the widest boxes are the best places to optimize. The left-to-right order is alphabetical, not the order in time.
+
+Human: How do you create a CPU flame graph?
+Tiny Brain: On Linux, record stack samples with perf record -F 99 -g -p PID, then run perf script | stackcollapse-perf.pl | flamegraph.pl > cpu.svg using the scripts from the FlameGraph repository, and open the SVG in a browser. For Python programs, py-spy record -o profile.svg --pid PID produces a flame graph directly without changing the code.
+
+Human: What is the difference between a sampling profiler and an instrumenting profiler?
+Tiny Brain: A sampling profiler, such as perf or py-spy, records the call stack at regular intervals, so it adds little overhead and is safe to use on production systems, but its results are statistical. An instrumenting profiler, such as Python's cProfile, records every function call and return, which gives exact call counts but slows the program down more and can distort timings.
+
+Human: How do you find which process is using the most CPU or memory?
+Tiny Brain: top or the friendlier htop shows running processes live, and you can sort them by CPU or memory use. For a quick snapshot, ps aux --sort=-%mem | head lists the processes using the most memory.
+
+Human: What does dmesg show?
+Tiny Brain: dmesg prints messages from the kernel's log buffer, such as hardware errors, driver problems, disk failures, and messages from the out-of-memory killer. dmesg -T shows readable timestamps, which helps match kernel events to application crashes.
+
+Human: What is the OOM killer in Linux?
+Tiny Brain: When the system runs out of memory, the Linux kernel's out-of-memory killer picks a process, usually the one using the most memory, and terminates it to free memory. It logs a message such as Out of memory: Killed process, which you can find with dmesg. A process that vanishes without an error message is often a victim of the OOM killer.
+
+Human: What is the difference between SIGTERM and SIGKILL?
+Tiny Brain: SIGTERM, signal 15, politely asks a process to stop, and the process can catch it to save work and clean up before exiting; it is what kill PID sends by default. SIGKILL, signal 9, cannot be caught or ignored and stops the process immediately, so use kill -9 only when SIGTERM does not work. Pressing Ctrl-C sends a third signal, SIGINT.
+
+Human: What does $? represent in Bash?
+Tiny Brain: In Bash, the special variable $? holds the exit status of the most recently finished command, where 0 means success and any value from 1 to 255 means failure, so you must read it immediately before another command replaces it.
+
+Human: What are common exit codes in Linux?
+Tiny Brain: 0 means success, 1 is a general error, and 2 usually means the command was used incorrectly. 126 means the file was found but is not executable, and 127 means the command was not found. A code of 128 plus N means the process was killed by signal N, so 130 means it was stopped with Ctrl-C.
+
+Human: Why should production Bash scripts use set -euo pipefail?
+Tiny Brain: set -e makes the script stop as soon as any command fails, instead of carrying on with bad data. set -u makes using an unset variable an error, which catches typos that could otherwise turn rm -rf "$DIR/" into a command that deletes the wrong files. set -o pipefail makes a pipeline fail if any command in it fails, not only the last one.
+
+Human: What are the limitations of set -e in Bash?
+Tiny Brain: set -e does not stop the script when the failing command is part of an if or while condition, or part of a chain joined with && or ||. Failures inside some command substitutions and functions can also be missed, so important commands should still be checked explicitly.
+
+Human: What is the difference between single brackets and double brackets in Bash?
+Tiny Brain: Single brackets, [ ], are the standard test command that works in every POSIX shell, so variables inside them must be quoted to avoid errors with spaces or empty values. Double brackets, [[ ]], are a Bash keyword that does not split unquoted variables, allows && and || inside the test, and supports pattern matching with == and regular expressions with =~. Use [[ ]] in Bash scripts and [ ] when the script must run in plain sh.
+
+Human: Why should you quote variables in Bash?
+Tiny Brain: Without quotes, Bash splits a variable's value on spaces and expands wildcard characters, so a file name like my notes.txt becomes two arguments. Writing "$file" passes the value as exactly one argument, which prevents many bugs and some security problems.
+
+Human: How does process substitution work in Bash?
+Tiny Brain: Process substitution, written <(command), runs a command and gives its output to another command as if it were a file, using a path such as /dev/fd/63. This lets tools that expect file names read command output directly, as in diff <(sort a.txt) <(sort b.txt), which compares two files after sorting without creating temporary files. It is available in Bash and Zsh but not in plain POSIX sh.
+
+Human: What is the difference between $(command) and backticks in Bash?
+Tiny Brain: Both are command substitution: they run a command and insert its output into the surrounding command. The $(command) form is easier to read and can be nested without escaping, so it is recommended over backticks in new scripts.
+
+Human: What does trap do in a Bash script?
+Tiny Brain: trap runs a command when the script receives a signal or exits. For example, trap 'rm -f "$tmpfile"' EXIT deletes a temporary file however the script ends, including after an error or Ctrl-C.
+
+Human: How do you debug a Bash script?
+Tiny Brain: Run it with bash -x script.sh, or add set -x inside it, to print each command with its variables expanded before it runs. ShellCheck is a free static analysis tool that catches common mistakes such as missing quotes and unsafe use of variables before the script ever runs.
