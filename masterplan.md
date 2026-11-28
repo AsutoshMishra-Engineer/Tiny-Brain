@@ -10,6 +10,9 @@
 > | Backend on Hugging Face Spaces | Backend on Render, plus a local server started by `start_tinybrain.bat` |
 > | `/generate` and `/stream` | Both exist, plus `/health`, with input validation and a per-IP rate limit |
 > | Supabase stores conversations | Not connected. The web page does not use Supabase, and `web/supabase_setup.sql` is optional. |
+> | Answers depend on training data size | A curated knowledge base of 1,001 Q&A pairs in 19 topic files (`data/corpus/01` to `19`), searched with pure-Python TF-IDF. No external AI API, embedding service, or paid hosting is used. |
+>
+> **Milestone: 1,001 verified Q&A pairs.** At this milestone, every corpus question returned its own answer in a recall check: 1,001 of 1,001 typed exactly and 1,001 of 1,001 in lowercase without punctuation. All corpus quality rules (format, 1 to 3 sentences, ASCII only, no duplicates, no vendor names) were enforced by the test suite. The full topic list is in `README.md` under "What Tiny Brain knows".
 
 **Specification Version:** 1.0.0  
 **Target Platform:** Local Bare-Metal (Intel 12th Gen Core i5-H / 16GB RAM) + Cloudflare Pages + Supabase Cloud  

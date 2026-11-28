@@ -9,6 +9,55 @@ Tiny Brain answers in two ways:
 
 The easiest way to make Tiny Brain answer more questions is to add more Q&A pairs. Retraining matters much less.
 
+## How it works without paid APIs
+
+Every part of Tiny Brain runs on your own machine or on a free server, and no request ever goes to an outside AI service.
+
+```
+browser (web/index.html)
+   |  POST /generate
+   v
+FastAPI server (deploy/app.py)        validation, rate limit, CORS
+   v
+Engine (src/inference.py)
+   |-- 1. Knowledge base (src/knowledge.py)   TF-IDF search over data/corpus/*.txt
+   |        match found  -> curated answer, source "knowledge"
+   |        no match     -> fallback message + related questions, source "fallback"
+   |-- 2. Transformer (src/model.py)          only if allow_generated is true, source "model"
+```
+
+- **Search:** pure Python TF-IDF with aliases for common abbreviations (for example "ml" and "machine learning"). There are no embedding APIs and no extra libraries. The knowledge base loads in under 0.2 seconds, and a lookup takes about 0.1 ms.
+- **Model:** a 1.8M-parameter decoder-only Transformer written and trained from scratch in PyTorch on a laptop CPU. Its weights are stored in `checkpoints/best_model.pt`.
+- **Hosting:** the same server runs locally through `start_tinybrain.bat` and in the cloud on Render's free tier. The web page is also served from Cloudflare.
+
+## What Tiny Brain knows
+
+The knowledge base holds **1,001 question-and-answer pairs in 19 topic files**. Each file covers one area, so new topics are added as new files without touching existing ones.
+
+| File | Topic | Pairs |
+|---|---|---|
+| `01_tiny_brain.txt` | Identity, small talk, how to use and teach Tiny Brain | 37 |
+| `02_ai_ml.txt` | AI and machine learning fundamentals, Transformers, LLM concepts | 120 |
+| `03_programming.txt` | Python, data structures basics, Git, web, databases, computer basics | 86 |
+| `04_math_science.txt` | Math, physics, chemistry, biology, space | 67 |
+| `05_general.txt` | Geography, history, study and career advice, health, everyday help | 69 |
+| `06_data_structures_algorithms.txt` | Arrays to graphs, sorting, dynamic programming, complexity | 80 |
+| `07_operating_systems_dbms_networks.txt` | Operating systems, DBMS, computer networks | 79 |
+| `08_deep_learning_pytorch_web.txt` | Deep learning math, PyTorch, web APIs | 43 |
+| `09_linux_cybersecurity_system_design.txt` | Linux internals, security, system design | 29 |
+| `10_cloud_devops_git_cicd.txt` | AWS, Terraform, Docker, Kubernetes, CI/CD, advanced Git | 55 |
+| `11_python_ecosystem_data_engineering.txt` | Python ecosystem, concurrency, data engineering | 20 |
+| `12_software_engineering_testing_security.txt` | Design patterns, SOLID, testing, secure development | 57 |
+| `13_modern_web_frameworks_fullstack.txt` | React and modern full-stack frameworks | 15 |
+| `14_typescript_nodejs_mobile_engineering.txt` | TypeScript, Node.js runtime, React Native, Flutter, API patterns | 57 |
+| `15_mlops_vision_audio_ai.txt` | MLOps, computer vision, audio AI | 20 |
+| `16_developer_tooling_debugging_linux_cli.txt` | CLI tools, debugging and profiling, Bash | 47 |
+| `17_data_analytics_sql_statistics.txt` | Data analytics, SQL, statistics | 20 |
+| `18_microservices_distributed_systems_kafka.txt` | Kafka, consensus, distributed data patterns, gRPC, tracing | 50 |
+| `19_advanced_ai_nlp_llm_architectures.txt` | Advanced NLP and LLM architectures | 50 |
+
+The test suite checks every file on each run. It rejects bad formatting, non-ASCII text, answers outside 1 to 3 sentences, duplicate questions across files, and vendor names. A recall check at the 1,001 milestone showed that every question, typed exactly or in lowercase without punctuation, returns its own answer (1,001 of 1,001).
+
 ## Quick start (Windows)
 
 ```bat
