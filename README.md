@@ -32,13 +32,13 @@ Engine (src/inference.py)
 
 ## What Tiny Brain knows
 
-The knowledge base holds **1,001 question-and-answer pairs in 19 topic files**. Each file covers one area, so new topics are added as new files without touching existing ones.
+The knowledge base holds **1,002 question-and-answer pairs in 19 topic files**. Each file covers one area, so new topics are added as new files without touching existing ones.
 
 | File | Topic | Pairs |
 |---|---|---|
 | `01_tiny_brain.txt` | Identity, small talk, how to use and teach Tiny Brain | 37 |
 | `02_ai_ml.txt` | AI and machine learning fundamentals, Transformers, LLM concepts | 120 |
-| `03_programming.txt` | Python, data structures basics, Git, web, databases, computer basics | 86 |
+| `03_programming.txt` | Python, data structures basics, Git, web, databases, computer basics | 87 |
 | `04_math_science.txt` | Math, physics, chemistry, biology, space | 67 |
 | `05_general.txt` | Geography, history, study and career advice, health, everyday help | 69 |
 | `06_data_structures_algorithms.txt` | Arrays to graphs, sorting, dynamic programming, complexity | 80 |

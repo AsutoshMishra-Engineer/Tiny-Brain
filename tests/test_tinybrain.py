@@ -200,6 +200,9 @@ def test_parser_ignores_unpaired_lines():
     ("what is kmeans clustering", "What is k-means clustering?"),
     ("what is finetuning", "What is fine-tuning?"),
     ("what is crossvalidation", "What is cross-validation?"),
+    ("hello world code in python", "How do you write the Hello World code in Python?"),
+    ("hello world in python", "How do you write the Hello World code in Python?"),
+    ("how to print hello world in python", "How do you write the Hello World code in Python?"),
 ])
 def test_knowledge_matches(kb, prompt, expected_question):
     m = kb.find(prompt)

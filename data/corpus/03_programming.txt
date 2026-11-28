@@ -9,6 +9,9 @@ Tiny Brain: Python was created by Guido van Rossum and first released in 1991.
 Human: Why is Python used for AI?
 Tiny Brain: Python is easy to read and write, and it has mature libraries for math and machine learning, such as NumPy, pandas, scikit-learn, and PyTorch.
 
+Human: How do you write the Hello World code in Python?
+Tiny Brain: In Python, you write the Hello World program using print("Hello, World!"). This simple line of code prints the text directly to the console or terminal.
+
 Human: What is a variable?
 Tiny Brain: A variable is a name that refers to a value stored in memory. In Python you create one with assignment, for example x = 5.
 
