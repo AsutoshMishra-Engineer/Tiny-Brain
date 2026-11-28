@@ -1,0 +1,239 @@
+# Operating systems, database management systems, and computer networks.
+# Basic definitions (operating system, database, SQL, SQL vs NoSQL, HTTP, DNS, IP address) live in 03_programming.txt.
+
+Human: What is the difference between a process and a thread?
+Tiny Brain: A process is a program in execution with its own separate address space and resources. A thread is a unit of execution inside a process that shares the process's memory and open files but has its own stack and registers. Threads are cheaper to create and switch between, but a bug in one thread can corrupt data used by the others.
+
+Human: What is context switching?
+Tiny Brain: Context switching is when the CPU saves the state of the running process or thread, such as its registers and program counter, and loads the saved state of another one. It lets many tasks share one CPU, but the switch itself does no useful work. Switching between processes costs more than switching between threads because the memory mappings also change.
+
+Human: What are the states of a process?
+Tiny Brain: A process moves through the states new, ready, running, waiting, and terminated. The scheduler moves a process from ready to running, and a request for input or output moves it from running to waiting until the request completes.
+
+Human: What is multithreading?
+Tiny Brain: Multithreading runs several threads inside one process at the same time, all sharing the same memory. It keeps programs responsive and lets them use multiple CPU cores, but shared data must be protected with synchronization such as locks.
+
+Human: What is FCFS scheduling?
+Tiny Brain: First Come First Served runs processes in the order they arrive, and each one runs until it finishes or blocks. It is simple and fair in arrival order, but short jobs can wait a long time behind a long job, which is called the convoy effect.
+
+Human: What is SJF scheduling?
+Tiny Brain: Shortest Job First runs the process with the shortest next CPU burst, which gives the minimum possible average waiting time. Its weaknesses are that burst lengths must be predicted and long jobs can starve. The preemptive version is called Shortest Remaining Time First.
+
+Human: What is Round Robin scheduling?
+Tiny Brain: Round Robin gives each process a fixed time slice, called a quantum, and then moves it to the back of the ready queue. It is preemptive and gives good response time for interactive systems. A very small quantum wastes time on context switches, while a very large one makes it behave like FCFS.
+
+Human: What is priority scheduling and what is starvation?
+Tiny Brain: Priority scheduling always runs the ready process with the highest priority. Starvation happens when low-priority processes wait indefinitely because higher-priority ones keep arriving. Aging fixes this by gradually raising the priority of processes that have waited a long time.
+
+Human: What is the difference between preemptive and non-preemptive scheduling?
+Tiny Brain: In preemptive scheduling the operating system can interrupt a running process, for example when its time slice ends or a higher-priority process arrives. In non-preemptive scheduling a process keeps the CPU until it finishes or blocks on its own.
+
+Human: What is a deadlock?
+Tiny Brain: A deadlock is a situation where a group of processes are all waiting for resources held by each other, so none of them can ever continue. For example, process A holds a printer and waits for a scanner, while process B holds the scanner and waits for the printer.
+
+Human: What are the four necessary conditions for deadlock?
+Tiny Brain: The four Coffman conditions are mutual exclusion, hold and wait, no preemption, and circular wait. Mutual exclusion means a resource can be used by only one process, hold and wait means a process holds resources while requesting more, and no preemption means resources cannot be taken away. A deadlock can occur only when all four hold at the same time, including a circular chain of waiting processes.
+
+Human: How can deadlock be prevented?
+Tiny Brain: Deadlock is prevented by making sure at least one of the four necessary conditions can never hold. Common methods are requesting all resources at once to remove hold and wait, allowing resources to be preempted, and acquiring resources in a fixed global order to remove circular wait.
+
+Human: What is the difference between deadlock prevention and deadlock avoidance?
+Tiny Brain: Prevention designs the system so that one of the deadlock conditions can never occur. Avoidance allows all four conditions but checks every resource request at run time and grants it only if the system stays in a safe state. Avoidance needs each process to declare its maximum resource needs in advance.
+
+Human: What is the Banker's algorithm?
+Tiny Brain: The Banker's algorithm, proposed by Edsger Dijkstra, is a deadlock avoidance method. Each process declares its maximum need, and when it requests resources the system pretends to grant them and checks whether every process could still finish in some order. If that check fails the state is unsafe, so the request is made to wait.
+
+Human: What is a safe state in deadlock avoidance?
+Tiny Brain: A state is safe if there is some order in which every process can get its remaining maximum need from the available resources plus those released by processes that finish earlier. An unsafe state does not always lead to deadlock, but it makes deadlock possible.
+
+Human: What is virtual memory?
+Tiny Brain: Virtual memory gives each process its own large, private address space, which the operating system and hardware map onto physical RAM. Parts that are not in use can be kept on disk, so programs can be larger than RAM and processes cannot read each other's memory.
+
+Human: What is paging?
+Tiny Brain: Paging splits virtual memory into fixed-size blocks called pages and physical memory into blocks of the same size called frames, commonly 4 KB. A page table maps each page to a frame. Paging removes external fragmentation, though the last page of a process may be partly unused.
+
+Human: What is a page fault?
+Tiny Brain: A page fault happens when a program accesses a page that is not currently in RAM. The operating system pauses the program, loads the page from disk into a free frame, evicting another page if needed, updates the page table, and then restarts the instruction.
+
+Human: What are page replacement algorithms?
+Tiny Brain: When RAM is full, a page replacement algorithm chooses which page to evict. FIFO evicts the oldest page, LRU evicts the least recently used page, and the Optimal algorithm evicts the page that will not be used for the longest time. Optimal cannot be built in practice because it needs to know the future, so it is used as a benchmark.
+
+Human: What is thrashing?
+Tiny Brain: Thrashing happens when processes do not have enough memory frames for the pages they actively use, so the system spends most of its time swapping pages instead of running programs. CPU usage drops sharply. It is fixed by running fewer processes at once or adding more RAM.
+
+Human: What is a TLB?
+Tiny Brain: The Translation Lookaside Buffer is a small, fast cache inside the CPU that stores recent translations from virtual pages to physical frames. Most memory accesses find their translation in the TLB, which avoids a slower lookup in the page table in RAM.
+
+Human: What is segmentation in memory management?
+Tiny Brain: Segmentation divides a program's memory into variable-size segments that match logical parts such as code, data, stack, and heap. An address is a segment number plus an offset within that segment. It matches how programmers think about a program, but it causes external fragmentation.
+
+Human: What is the difference between paging and segmentation?
+Tiny Brain: Paging uses fixed-size blocks that are invisible to the programmer and can waste space inside the last page, which is internal fragmentation. Segmentation uses variable-size logical units and can leave small unusable gaps between segments, which is external fragmentation. Many systems combine both.
+
+Human: What is a race condition?
+Tiny Brain: A race condition happens when the result of a program depends on the timing of threads that access shared data, and at least one of them writes to it. For example, two threads incrementing the same counter can lose updates. It is prevented by allowing only one thread at a time into the code that touches the shared data.
+
+Human: What is a mutex?
+Tiny Brain: A mutex, short for mutual exclusion, is a lock that only one thread can hold at a time. A thread locks it before entering a critical section and unlocks it afterward, and only the thread that locked it should unlock it.
+
+Human: What is a semaphore?
+Tiny Brain: A semaphore is an integer counter changed only by two atomic operations, wait and signal. Wait takes one unit and blocks the caller when none are available, and signal returns a unit and wakes a waiting thread. A counting semaphore can limit access to a pool of N identical resources, such as database connections.
+
+Human: What is the difference between a semaphore and a mutex?
+Tiny Brain: A mutex is a lock with an owner: the thread that locks it must unlock it, and it protects a single critical section. A semaphore is a counter with no owner, so any thread can signal it, which makes it useful for limiting access to N resources or for signaling between threads. A binary semaphore behaves much like a mutex but without ownership.
+
+Human: What is a system call?
+Tiny Brain: A system call is a request from a user program to the operating system kernel for a privileged service, such as reading a file, creating a process, or allocating memory. It switches the CPU from user mode to kernel mode and back. Examples in Unix are read, write, fork, and exec.
+
+Human: What are the ACID properties?
+Tiny Brain: ACID stands for Atomicity, Consistency, Isolation, and Durability, the four guarantees that make database transactions reliable. Together they ensure that a transaction either fully happens or not at all, keeps the data valid, does not interfere with other transactions, and survives crashes once committed.
+
+Human: What is atomicity in a database?
+Tiny Brain: Atomicity means a transaction is all or nothing. If a bank transfer debits one account and the system fails before crediting the other, the debit is rolled back so no money disappears.
+
+Human: What is consistency in ACID?
+Tiny Brain: Consistency means a transaction takes the database from one valid state to another, never breaking its rules. Constraints such as primary keys, foreign keys, and checks like a balance never going below zero must hold before and after every transaction.
+
+Human: What is isolation in ACID?
+Tiny Brain: Isolation means transactions running at the same time do not see each other's unfinished changes. At the strictest level, called serializable, the result is the same as if the transactions had run one after another. Weaker levels allow more concurrency in exchange for some anomalies.
+
+Human: What is durability in ACID?
+Tiny Brain: Durability means that once a transaction is committed, its changes survive power failures and crashes. Databases achieve this by writing changes to a log on disk, called a write-ahead log, before confirming the commit.
+
+Human: What is a database transaction?
+Tiny Brain: A transaction is a group of database operations treated as a single unit of work. It ends with COMMIT to save all of its changes or ROLLBACK to undo all of them.
+
+Human: What is a primary key?
+Tiny Brain: A primary key is a column, or set of columns, that uniquely identifies each row in a table. Its values must be unique and cannot be NULL, and each table has only one primary key.
+
+Human: What is a foreign key?
+Tiny Brain: A foreign key is a column in one table that refers to the primary key of another table, linking the two. It enforces referential integrity, so you cannot add an order for a customer ID that does not exist in the customers table.
+
+Human: What is the difference between a primary key and a unique key?
+Tiny Brain: Both prevent duplicate values in a column. A table can have only one primary key and it can never be NULL, while a table can have several unique keys and most databases allow NULL values in them. The primary key is the main identifier that foreign keys usually reference.
+
+Human: What is a candidate key and a composite key?
+Tiny Brain: A candidate key is any minimal set of columns that could uniquely identify every row, and one of them is chosen as the primary key. A composite key is a key made of two or more columns, such as student ID and course ID together in an enrollment table.
+
+Human: What is normalization in DBMS?
+Tiny Brain: Normalization is the process of organizing tables to reduce duplicated data, usually by splitting a large table into smaller related tables. It follows a series of rules called normal forms, such as 1NF, 2NF, 3NF, and BCNF.
+
+Human: Why is normalization important?
+Tiny Brain: When the same fact is stored in many rows, updating one copy and missing another leaves the data inconsistent, which is called an update anomaly. Poor design also causes insert and delete anomalies, where you cannot add or remove one fact without affecting another. Normalization prevents these problems and saves storage.
+
+Human: What is first normal form (1NF)?
+Tiny Brain: A table is in first normal form (1NF) when every column holds a single atomic value and there are no repeating groups. For example, a phone column must not store a list of several phone numbers in one cell.
+
+Human: What is second normal form (2NF)?
+Tiny Brain: A table is in second normal form (2NF) when it is in 1NF and every non-key column depends on the whole primary key, not on just part of it. This matters only for composite keys: in a table keyed by student ID and course ID, the student's name depends on student ID alone, so it belongs in a separate table.
+
+Human: What is third normal form (3NF)?
+Tiny Brain: A table is in third normal form (3NF) when it is in 2NF and no non-key column depends on another non-key column. For example, if a students table stores department ID and department name, the name depends on the department ID, so it should move to a departments table.
+
+Human: What is BCNF?
+Tiny Brain: Boyce-Codd Normal Form is a stricter version of 3NF. It requires that for every functional dependency X determines Y, X is a superkey, meaning X alone uniquely identifies a row. Most tables in 3NF are also in BCNF, but tables with overlapping candidate keys may not be.
+
+Human: When should I choose a NoSQL database instead of a SQL database?
+Tiny Brain: A SQL database is the better choice for structured data with relationships, complex queries, and strong transaction guarantees, such as banking. NoSQL databases suit data whose structure changes often, very large scale spread across many servers, and simple access patterns, often accepting weaker consistency in return.
+
+Human: What is the CAP theorem?
+Tiny Brain: The CAP theorem says that when a network failure splits a distributed database, the system must choose between consistency, where every read sees the latest write, and availability, where every request gets a response. Because network failures cannot be ruled out, real systems decide which of the two to give up during a partition.
+
+Human: What is a database index?
+Tiny Brain: An index is a separate data structure, usually a B+ tree, that lets the database find rows by a column's value without scanning the whole table. It makes searches much faster but uses extra storage and slows down inserts and updates, because the index must be updated too.
+
+Human: Why do databases use B+ trees for indexes?
+Tiny Brain: B+ tree nodes hold many keys, so the tree stays only a few levels deep and a lookup needs very few disk reads. All records are stored in the leaves, and the leaves are linked in order, so range queries such as prices between 100 and 500 just scan along the leaves.
+
+Human: What is the difference between a B-tree and a B+ tree?
+Tiny Brain: A B-tree stores keys and their data in every node, including internal ones. A B+ tree stores data only in the leaf nodes, uses internal nodes only to guide the search, and links the leaves together. This lets B+ tree internal nodes hold more keys and makes range scans efficient.
+
+Human: What is the difference between a clustered and a non-clustered index?
+Tiny Brain: A clustered index determines the physical order in which rows are stored, so a table can have only one. A non-clustered index is a separate structure that stores key values with pointers to the rows, and a table can have many.
+
+Human: What is the difference between INNER JOIN, LEFT JOIN, and FULL OUTER JOIN?
+Tiny Brain: INNER JOIN returns only the rows that have a match in both tables. LEFT JOIN returns every row from the left table plus matching rows from the right, filling in NULL where there is no match. FULL OUTER JOIN returns every row from both tables, with NULL on whichever side has no match.
+
+Human: What is the difference between WHERE and HAVING?
+Tiny Brain: WHERE filters individual rows before they are grouped. HAVING filters groups after GROUP BY and can use aggregate functions, such as HAVING COUNT(*) > 5.
+
+Human: What is the difference between DELETE, TRUNCATE, and DROP?
+Tiny Brain: DELETE removes the rows that match a WHERE condition, one row at a time. TRUNCATE removes all rows from a table at once and is usually much faster, but the table itself remains. DROP removes the entire table, including its structure.
+
+Human: What is the OSI model?
+Tiny Brain: The OSI model is a reference model that describes networking in seven layers: Physical, Data Link, Network, Transport, Session, Presentation, and Application. Each layer provides services to the layer above it, which helps engineers design and troubleshoot networks one layer at a time.
+
+Human: What does each layer of the OSI model do?
+Tiny Brain: The Physical layer sends raw bits, the Data Link layer moves frames between neighboring devices using MAC addresses, and the Network layer routes packets across networks using IP addresses. The Transport layer provides end-to-end delivery with TCP or UDP, the Session layer manages connections, and the Presentation layer handles data formats and encryption. The Application layer is where protocols such as HTTP, DNS, and SMTP run.
+
+Human: What is the TCP/IP model?
+Tiny Brain: The TCP/IP model is the four-layer model the internet actually uses: Link, Internet, Transport, and Application. The Internet layer uses IP to route packets, and the Transport layer uses TCP or UDP to deliver data between programs.
+
+Human: What is the difference between the OSI model and the TCP/IP model?
+Tiny Brain: The OSI model has seven layers and is mainly a teaching and reference model. The TCP/IP model has four layers and is what real networks implement. TCP/IP combines the OSI Application, Presentation, and Session layers into one Application layer, and the Physical and Data Link layers into one Link layer.
+
+Human: What is the difference between TCP and UDP?
+Tiny Brain: TCP sets up a connection and guarantees that data arrives complete, in order, and without duplicates, using acknowledgments and retransmissions. UDP sends independent packets with no connection and no delivery guarantee. This makes UDP faster and lighter, while TCP is more reliable.
+
+Human: When should you use UDP instead of TCP?
+Tiny Brain: Use UDP when low delay matters more than receiving every packet, such as in video calls, live streaming, and online games, where a late packet is useless anyway. DNS queries also use UDP because they are small and quick. HTTP/3 runs on QUIC, a protocol built on top of UDP.
+
+Human: What is the TCP three-way handshake?
+Tiny Brain: The client sends a SYN packet, the server replies with SYN-ACK, and the client answers with ACK. During these three steps both sides agree on starting sequence numbers, and then the connection is ready to carry data.
+
+Human: How does TCP ensure reliable delivery?
+Tiny Brain: TCP numbers every byte with sequence numbers, and the receiver sends acknowledgments for what it has received. Data that is not acknowledged in time is sent again, and checksums detect corrupted segments. Flow control and congestion control also keep the sender from overwhelming the receiver or the network.
+
+Human: What happens when you type or enter a URL in a browser?
+Tiny Brain: The browser uses DNS to find the IP address of the domain, opens a TCP connection to that address, and performs a TLS handshake if the site uses HTTPS. It then sends an HTTP GET request, and the server replies with an HTML page. The browser parses the HTML, downloads the CSS, JavaScript, and images it references, and renders the page.
+
+Human: How does DNS resolution work?
+Tiny Brain: The browser and operating system first check their caches for the domain's IP address. If it is not cached, a recursive resolver, usually run by your internet provider, asks a root server, then the server for the top-level domain such as .com, and finally the domain's authoritative server, which returns the IP address. The answer is cached for a period set by its time-to-live value.
+
+Human: What is the difference between HTTP and HTTPS?
+Tiny Brain: HTTPS is HTTP sent over an encrypted TLS connection. It keeps data private, detects tampering, and uses a certificate to prove the server is who it claims to be, while plain HTTP sends everything as readable text. HTTP uses port 80 by default and HTTPS uses port 443.
+
+Human: What is the difference between SSL and TLS?
+Tiny Brain: TLS (Transport Layer Security) is the protocol that encrypts web traffic today, and it replaced the older SSL (Secure Sockets Layer). All versions of SSL are insecure and disabled in modern browsers, but people still often say SSL when they mean TLS.
+
+Human: What happens during a TLS handshake?
+Tiny Brain: The client sends the TLS versions and encryption methods it supports, and the server replies with its choice and its certificate. The client checks that the certificate is signed by a trusted certificate authority and matches the domain, then both sides use a key exchange such as Diffie-Hellman to agree on shared session keys. After that, all data is encrypted with fast symmetric encryption, and TLS 1.3 completes this setup in one round trip.
+
+Human: What is a digital certificate?
+Tiny Brain: A digital certificate links a website's domain name to its public key and is signed by a certificate authority. A browser trusts the certificate if its chain of signatures leads to a root certificate authority that the browser already trusts.
+
+Human: What is the difference between symmetric and asymmetric encryption?
+Tiny Brain: Symmetric encryption uses one shared secret key to encrypt and decrypt, and it is fast, as with AES. Asymmetric encryption uses a public key and a private key, as with RSA, and is slower but lets strangers set up secure communication. TLS uses asymmetric methods to agree on keys and symmetric encryption for the actual data.
+
+Human: What is the difference between IPv4 and IPv6?
+Tiny Brain: IPv4 addresses are 32 bits long, written like 192.168.1.10, which allows about 4.3 billion addresses. IPv6 addresses are 128 bits long, written in hexadecimal groups like 2001:db8::1, which provides vastly more addresses. IPv6 was created mainly because IPv4 addresses were running out.
+
+Human: What is the difference between a MAC address and an IP address?
+Tiny Brain: A MAC address is a 48-bit hardware address assigned to a network card, used to deliver frames within a local network at the Data Link layer. An IP address is a logical address assigned by the network, used to route packets between networks at the Network layer. Your MAC address normally stays the same, while your IP address changes when you join a different network.
+
+Human: What is ARP?
+Tiny Brain: The Address Resolution Protocol finds the MAC address that belongs to an IP address on the local network. A device broadcasts a request asking who has a given IP address, and the device with that address replies with its MAC address.
+
+Human: What is subnetting?
+Tiny Brain: Subnetting divides one IP network into smaller networks by using some of the host bits as subnet bits. It organizes addresses, limits broadcast traffic to smaller groups, and lets administrators separate departments or security zones.
+
+Human: What is a subnet mask and CIDR notation?
+Tiny Brain: A subnet mask marks which bits of an IP address identify the network and which identify the host. The mask 255.255.255.0 is written as /24 in CIDR notation, meaning the first 24 bits are the network part. A /24 network has 256 addresses, of which 254 can be given to hosts because the first and last are reserved.
+
+Human: How many hosts are in a /26 subnet?
+Tiny Brain: A /26 subnet leaves 32 - 26 = 6 bits for hosts, giving 2^6 = 64 addresses. Two are reserved for the network and broadcast addresses, so 62 hosts can be assigned, and the subnet mask is 255.255.255.192.
+
+Human: What are private IP addresses?
+Tiny Brain: Private IP addresses are ranges reserved for local networks that are not routed on the public internet: 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. Home and office devices use them, and a router translates them to a public address with NAT.
+
+Human: What is NAT?
+Tiny Brain: Network Address Translation lets many devices with private IP addresses share one public IP address. The router rewrites the source address and port of outgoing packets and keeps a table so it can send replies back to the right device.
+
+Human: What is DHCP?
+Tiny Brain: The Dynamic Host Configuration Protocol automatically gives a device an IP address, subnet mask, default gateway, and DNS server when it joins a network. It works in four steps: Discover, Offer, Request, and Acknowledge.
+
+Human: What is the difference between a hub, a switch, and a router?
+Tiny Brain: A hub repeats every signal to all of its ports and works at the Physical layer. A switch learns MAC addresses and forwards each frame only to the port where the destination is, working at the Data Link layer. A router forwards packets between different networks using IP addresses, working at the Network layer.
+
+Human: What is a port number?
+Tiny Brain: A port number is a 16-bit number that identifies a specific program or service on a device, so one IP address can serve many applications. Common ports are 22 for SSH, 53 for DNS, 80 for HTTP, and 443 for HTTPS.

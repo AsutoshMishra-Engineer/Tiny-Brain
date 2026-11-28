@@ -262,9 +262,9 @@ class KnowledgeBase:
         if rest != norm and rest in self.exact:
             return self._match(self.exact[rest], 1.0)
 
-        ranked = self.rank(rest, k=1)
-        if ranked and ranked[0][0] >= self.threshold and self._coverage(rest, ranked[0][1]) >= self.min_coverage:
-            return self._match(ranked[0][1], ranked[0][0])
+        for score, idx in self.rank(rest, k=5):
+            if score >= self.threshold and self._coverage(rest, idx) >= self.min_coverage:
+                return self._match(idx, score)
 
         words = set(rest.split())
         if words & THANKS_WORDS and words <= THANKS_WORDS | {"you", "so", "much", "a", "lot", "very"}:
