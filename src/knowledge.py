@@ -258,6 +258,16 @@ class KnowledgeBase:
         self._words_by_len: Dict[int, List[str]] = defaultdict(list)
         for w in self.idf.keys():
             self._words_by_len[len(w)].append(w)
+        self.compounds: Dict[str, str] = {}
+        for p in pairs:
+            for text in (p.question, p.answer):
+                for match in re.finditer(r"\b([a-zA-Z0-9]+(?:[\/\.-][a-zA-Z0-9]+)+)\b", text):
+                    raw = match.group(1)
+                    parts = re.split(r"[\/\.-]", raw)
+                    joined = "".join(parts).lower()
+                    split = " ".join(parts).lower()
+                    if len(joined) >= 3 and joined != split:
+                        self.compounds[joined] = split
 
     @classmethod
     def from_directory(cls, corpus_dir, facts=None, **kwargs) -> "KnowledgeBase":
@@ -309,6 +319,12 @@ class KnowledgeBase:
         norm = normalize_query(question)
         if not norm:
             return None
+
+        # Expand joined hyphenated/slash/dot compounds (e.g. "semisupervised" -> "semi supervised")
+        words = norm.split()
+        if any(w in self.compounds for w in words):
+            question = " ".join(self.compounds.get(w, w) for w in words)
+            norm = normalize_query(question)
         if norm in self.exact:
             return self._match(self.exact[norm], 1.0)
 

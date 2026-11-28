@@ -196,6 +196,10 @@ def test_parser_ignores_unpaired_lines():
     ("what is pythno", "What is Python?"),
     ("what is dockr", "What is Docker?"),
     ("what is kuberentes", "What is Kubernetes?"),
+    ("what is semisupervised learning", "What is semi-supervised learning?"),
+    ("what is kmeans clustering", "What is k-means clustering?"),
+    ("what is finetuning", "What is fine-tuning?"),
+    ("what is crossvalidation", "What is cross-validation?"),
 ])
 def test_knowledge_matches(kb, prompt, expected_question):
     m = kb.find(prompt)
