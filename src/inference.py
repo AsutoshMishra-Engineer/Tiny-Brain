@@ -74,12 +74,12 @@ def _eval_ast_node(node):
 def safe_math_eval(expr_str: str) -> Optional[float | int]:
     """Safe pure-Python math evaluation without eval() or arbitrary code execution."""
     s = expr_str.strip().lower()
-    pct = re.match(r"^(\d+(?:\.\d+)?)\s*%\s*(?:of)?\s*(\d+(?:\.\d+)?)$", s)
+    s = re.sub(r"^(?:calc|calculate|evaluate|eval|what is|compute)\s+", "", s).strip()
+    pct = re.match(r"^(\d+(?:\.\d+)?)\s*(?:%|percent)\s+of\s+(\d+(?:\.\d+)?)$", s)
     if pct:
         v = float(pct.group(1)) * float(pct.group(2)) / 100.0
         return int(v) if v.is_integer() else round(v, 6)
     s = s.replace("^", "**")
-    s = re.sub(r"^(?:calc|calculate|evaluate|eval|what is|compute)\s+", "", s).strip()
     s = s.rstrip("=?")
     if not s or not re.search(r"\d", s):
         return None

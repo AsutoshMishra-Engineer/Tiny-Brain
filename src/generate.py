@@ -1,56 +1,152 @@
-# Tiny Brain command-line chat.
+# Tiny Brain command-line interactive chat & agent shell.
 #
-#   venv\Scripts\python.exe -m src.generate                       # interactive chat
-#   venv\Scripts\python.exe -m src.generate --prompt "What is AI?"
-#   venv\Scripts\python.exe -m src.generate --no-knowledge        # neural model only
+# Usage:
+#   python -m src.generate                       # Interactive color streaming chat shell
+#   python -m src.generate --prompt "calc 25*4"   # One-shot command-line query
+#   python -m src.generate --no-knowledge        # Autoregressive neural model only
 
 import argparse
+import os
 import sys
+import time
 
-from src.inference import Engine
+from src.inference import Answer, Engine
+
+# Enable ANSI escape sequences on Windows terminals
+if sys.platform == "win32":
+    os.system("color")
+
+# ANSI Color Codes
+CYAN = "\033[96m"
+GREEN = "\033[92m"
+YELLOW = "\033[93m"
+CORAL = "\033[38;5;209m"
+DIM = "\033[90m"
+BOLD = "\033[1m"
+RESET = "\033[0m"
+
+
+def print_banner(engine: Engine):
+    n_params = engine.info.get("parameters", 1820544)
+    n_pairs = len(engine.knowledge.pairs)
+    status = "Online" if engine.model_loaded else "Degraded (Knowledge-Only)"
+    
+    print(f"\n{CORAL}{BOLD}╔════════════════════════════════════════════════════════════════╗{RESET}")
+    print(f"{CORAL}{BOLD}║         🧠 TINY BRAIN 2.0 — AUTONOMOUS AGENT SHELL             ║{RESET}")
+    print(f"{CORAL}{BOLD}╚════════════════════════════════════════════════════════════════╝{RESET}")
+    print(f" {DIM}• Parameters:{RESET} {BOLD}{n_params:,}{RESET}  {DIM}• Knowledge:{RESET} {BOLD}{n_pairs:,} Q&A pairs{RESET}  {DIM}• Status:{RESET} {GREEN}{status}{RESET}")
+    print(f" {DIM}• Zero External APIs  • Commands: {BOLD}/clear{RESET}{DIM}, {BOLD}/status{RESET}{DIM}, {BOLD}/help{RESET}{DIM}, {BOLD}exit{RESET}\n")
+
+
+def print_help():
+    print(f"\n{BOLD}Available Commands & Agent Capabilities:{RESET}")
+    print(f"  {CYAN}Ask any question{RESET}  : e.g. 'What is Docker?', 'Explain backpropagation'")
+    print(f"  {CYAN}Multi-turn follow{RESET} : e.g. ask 'What is Python?' then 'Who created it?'")
+    print(f"  {CYAN}Calculator tool{RESET}  : e.g. 'calc 25 * 4', '15% of 850', 'sqrt(144) + 10'")
+    print(f"  {CYAN}System info tool{RESET} : e.g. 'system status', 'model parameters'")
+    print(f"  {CYAN}/clear{RESET}           : Reset conversation session memory")
+    print(f"  {CYAN}/status{RESET}          : Show model, memory, and engine health")
+    print(f"  {CYAN}/help{RESET}            : Show this guide")
+    print(f"  {CYAN}exit / quit{RESET}      : Exit the shell\n")
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description="Chat with Tiny Brain")
-    p.add_argument("--prompt", type=str, help="Ask one question and exit")
+    p = argparse.ArgumentParser(description="Interactive Agent Shell for Tiny Brain")
+    p.add_argument("--prompt", type=str, help="Ask one question and exit immediately")
     p.add_argument("--checkpoint", type=str, help="Path to weights file (default checkpoints/best_model.pt)")
     p.add_argument("--max_tokens", type=int, default=200, help="Max characters to generate")
     p.add_argument("--temperature", type=float, default=0.0, help="0 = most likely answer, higher = more varied")
     p.add_argument("--top_k", type=int, default=None, help="Sample from the k most likely characters")
     p.add_argument("--no-knowledge", action="store_true", help="Skip the knowledge base and use only the neural model")
     p.add_argument("--allow-generated", action="store_true",
-                   help="When no curated answer matches, show the neural model's text instead of a fallback")
+                   help="When no curated answer matches, show neural model's text instead of fallback")
     args = p.parse_args(argv)
 
     engine = Engine(checkpoint_path=args.checkpoint)
-    if engine.model_loaded:
-        print(f"Tiny Brain ready: {engine.info['parameters']:,} parameters, "
-              f"{len(engine.knowledge.pairs)} knowledge entries.")
-    else:
-        print(f"Neural model not loaded ({engine.load_error}). Only knowledge-base answers are available.")
 
-    def ask(q: str) -> None:
-        a = engine.answer(q, args.max_tokens, args.temperature, args.top_k, not args.no_knowledge,
-                          args.allow_generated)
-        print(f"Tiny Brain [{a.source}]: {a.completion}")
-        if a.suggestions:
-            print("  Related: " + " | ".join(a.suggestions))
-
+    # One-shot mode
     if args.prompt:
-        ask(args.prompt)
+        a = engine.answer(args.prompt, args.max_tokens, args.temperature, args.top_k,
+                          not args.no_knowledge, args.allow_generated)
+        badge = f" {YELLOW}[Tool: {a.tool_used}]{RESET}" if a.tool_used else f" {DIM}[{a.source}]{RESET}"
+        print(f"{BOLD}Tiny Brain{RESET}{badge}: {a.completion}")
+        if a.suggestions:
+            print(f"  {DIM}Related:{RESET} " + " | ".join(a.suggestions))
         return 0
 
-    print("Type a question, or 'quit' to exit.")
+    # Interactive Shell mode
+    print_banner(engine)
+    history = []
+
     while True:
         try:
-            q = input("You: ").strip()
+            prompt = input(f"{CYAN}{BOLD}You > {RESET}").strip()
         except (EOFError, KeyboardInterrupt):
-            print()
+            print(f"\n{DIM}Goodbye!{RESET}")
             break
-        if q.lower() in {"quit", "exit", "q"}:
+
+        if not prompt:
+            continue
+
+        cmd = prompt.lower()
+        if cmd in {"quit", "exit", "q"}:
+            print(f"{DIM}Goodbye!{RESET}")
             break
-        if q:
-            ask(q)
+
+        if cmd == "/clear":
+            history.clear()
+            print(f"{GREEN}✓ Conversation context cleared.{RESET}\n")
+            continue
+
+        if cmd == "/status":
+            n_params = engine.info.get("parameters", 1820544)
+            n_pairs = len(engine.knowledge.pairs)
+            turns = len(history) // 2
+            print(f"\n{BOLD}Engine Status:{RESET}")
+            print(f"  • Parameters        : {n_params:,}")
+            print(f"  • Knowledge entries : {n_pairs:,} pairs (19 files)")
+            print(f"  • Active turns      : {turns} (in memory)")
+            print(f"  • Device            : CPU\n")
+            continue
+
+        if cmd == "/help":
+            print_help()
+            continue
+
+        # Run streaming inference
+        print(f"{CORAL}{BOLD}Tiny Brain{RESET} ", end="", flush=True)
+        final_answer = None
+        first_chunk = True
+
+        for item in engine.stream(prompt, args.max_tokens, args.temperature, args.top_k,
+                                  not args.no_knowledge, args.allow_generated, history=history):
+            if isinstance(item, Answer):
+                final_answer = item
+            else:
+                if first_chunk:
+                    print(f"> ", end="", flush=True)
+                    first_chunk = False
+                print(item, end="", flush=True)
+
+        if final_answer:
+            # If tool was used, announce it
+            if final_answer.tool_used:
+                tool_name = "Calculator" if final_answer.tool_used == "calc" else "System Diagnostics"
+                print(f"\r{CORAL}{BOLD}Tiny Brain{RESET} {YELLOW}⚡ [Tool: {tool_name}]{RESET} > {final_answer.completion}", end="")
+
+            print(f" {DIM}({final_answer.latency_ms:.1f}ms){RESET}")
+
+            if final_answer.suggestions:
+                print(f"  {DIM}Related topics:{RESET} " + f"{DIM} | {RESET}".join(final_answer.suggestions))
+
+            # Update rolling context window (last 6 items = 3 turns)
+            history.append({"role": "user", "content": prompt})
+            history.append({"role": "assistant", "content": final_answer.completion})
+            if len(history) > 6:
+                history = history[-6:]
+
+        print()
+
     return 0
 
 

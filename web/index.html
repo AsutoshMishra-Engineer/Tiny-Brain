@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Tiny Brains — Daily A.I.</title>
+  <title>Tiny Brains â€” Daily A.I.</title>
   <link rel="icon" type="image/png" href="/logo.png">
   <link rel="apple-touch-icon" href="/logo.png">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -64,6 +64,62 @@
     .custom-scrollbar::-webkit-scrollbar { width: 5px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--color-scrollbar); border-radius: 9999px; }
+
+    /* Code inside answers */
+    :root { --color-code-bg: #F3F1EA; --color-code-text: #3D3929; }
+    html.dark { --color-code-bg: #11110F; --color-code-text: #E8E6DC; }
+    .font-mono-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.84em;
+      background: var(--color-code-bg);
+      color: var(--color-code-text);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 0.05em 0.35em;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .code-block {
+      position: relative;
+      margin-top: 0.75rem;
+      background: var(--color-code-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .code-block pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--color-code-text);
+      white-space: pre;
+    }
+    .code-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.3rem 0.5rem 0.3rem 0.9rem;
+      border-bottom: 1px solid var(--color-border);
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: var(--color-secondary);
+    }
+    .code-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--color-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .code-copy-btn:hover { background: var(--color-muted-surface); color: var(--color-primary); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-[#D97757]/20 selection:text-[var(--color-primary)]">
@@ -116,6 +172,7 @@
           <p class="font-serif text-[17px] leading-[26px] text-[var(--color-primary)]">
             Hello! I am Tiny Brains. How can I help you today?
           </p>
+          <div class="starter-pills"></div>
         </div>
       </div>
 
@@ -143,12 +200,13 @@
       </form>
       
       <div class="text-center mt-2.5 px-2 text-[12px] font-sans text-[var(--color-secondary)]">
-        Tiny Brains • Daily A.I.
+        Tiny Brains â€¢ Daily A.I.
       </div>
     </div>
 
   </main>
 
+  <script src="/format.js"></script>
   <script>
     const isLocalhost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
     const BACKEND_URL = isLocalhost ? window.location.origin : "https://tiny-brain-fwy3.onrender.com";
@@ -242,6 +300,121 @@
       if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
     }
 
+    // ---------- Topic quick-starter pills (landing screen) ----------
+    const ICON_PATHS = {
+      ai: "M9 3v2m6-2v2M9 19v2m6-2v2M3 9h2m-2 6h2m14-6h2m-2 6h2M7 7h10v10H7z M10 10h4v4h-4z",
+      cloud: "M7 18a4 4 0 01-.6-7.96A5.5 5.5 0 0117 9.5a3.5 3.5 0 01.5 6.97V18H7z",
+      terminal: "M4 5h16v14H4z M8 10l2.5 2L8 14 M13 14h3",
+      tree: "M12 4v4m0 0l-5 5m5-5l5 5M7 13v3m10-3v3 M10 2h4v2h-4z M5 16h4v3H5z M15 16h4v3h-4z",
+      database: "M4 6c0-1.1 3.6-2 8-2s8 .9 8 2-3.6 2-8 2-8-.9-8-2z M4 6v12c0 1.1 3.6 2 8 2s8-.9 8-2V6 M4 12c0 1.1 3.6 2 8 2s8-.9 8-2",
+      code: "M9 8l-4 4 4 4 M15 8l4 4-4 4",
+    };
+    const STARTERS = [
+      { label: "AI & Transformers", icon: "ai", prompt: "What is LoRA?" },
+      { label: "Cloud & DevOps", icon: "cloud", prompt: "Docker vs VM" },
+      { label: "Linux & CLI", icon: "terminal", prompt: "What does grep -r do?" },
+      { label: "Data Structures", icon: "tree", prompt: "List vs tuple" },
+      { label: "SQL & Databases", icon: "database", prompt: "What is 3NF?" },
+      { label: "Python Basics", icon: "code", prompt: "Hello World in Python" },
+    ];
+
+    function renderStarters() {
+      const host = chatBox.querySelector(".starter-pills");
+      if (!host) return;
+      host.innerHTML = "";
+      const label = document.createElement("p");
+      label.className = "mt-4 mb-2 text-[12px] font-sans text-[var(--color-secondary)]";
+      label.textContent = "Try a topic:";
+      host.appendChild(label);
+      const wrap = document.createElement("div");
+      wrap.className = "flex flex-wrap gap-2";
+      STARTERS.forEach((s) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "starter-pill inline-flex items-center gap-1.5 text-[13px] font-sans px-3 py-1.5 rounded-full bg-[var(--color-muted-surface)] hover:bg-[var(--color-border)]/50 border border-[var(--color-border)] text-[var(--color-primary)] transition";
+        btn.title = s.prompt;
+        btn.innerHTML = `<svg class="w-3.5 h-3.5 text-[var(--color-tertiary)] shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON_PATHS[s.icon]}"/></svg><span></span>`;
+        btn.querySelector("span").textContent = s.label;
+        btn.addEventListener("click", () => sendMessage(s.prompt));
+        wrap.appendChild(btn);
+      });
+      host.appendChild(wrap);
+    }
+
+    function hideStarters() {
+      chatBox.querySelectorAll(".starter-pills").forEach((el) => el.remove());
+    }
+
+    // ---------- Code formatting inside answers ----------
+    const COPY_ICON = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>';
+
+    function copyText(text, labelEl, idle) {
+      const done = () => { labelEl.textContent = "Copied"; setTimeout(() => { labelEl.textContent = idle; }, 1600); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text) && done());
+      } else if (fallbackCopy(text)) {
+        done();
+      }
+    }
+
+    // Clipboard API needs HTTPS or localhost; this covers plain-HTTP tunnels and older browsers.
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+
+    // A styled code container with a language label and a "Copy Code" button in the corner.
+    function makeCodeBlock(code, lang) {
+      const box = document.createElement("div");
+      box.className = "code-block";
+      const head = document.createElement("div");
+      head.className = "code-block-head";
+      const name = document.createElement("span");
+      name.textContent = lang || "code";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "code-copy-btn";
+      btn.title = "Copy code";
+      btn.innerHTML = COPY_ICON + '<span class="code-copy-label">Copy Code</span>';
+      btn.addEventListener("click", () => copyText(code, btn.querySelector(".code-copy-label"), "Copy Code"));
+      head.append(name, btn);
+      const pre = document.createElement("pre");
+      const codeEl = document.createElement("code");
+      codeEl.textContent = code;
+      pre.appendChild(codeEl);
+      box.append(head, pre);
+      return box;
+    }
+
+    function guessLang(code) {
+      if (/^\s*(SELECT|INSERT|UPDATE|DELETE|CREATE|HAVING)\b/.test(code)) return "sql";
+      if (/^\s*(def |print\(|open\(|import |from |for .* in )/.test(code)) return "python";
+      if (/^\s*[A-Z]\w*\(\)\./.test(code)) return "code";
+      return "shell";
+    }
+
+    function formatParts(text) {
+      if (window.TinyFormat) {
+        try { return window.TinyFormat.segment(text); } catch (e) { /* fall through to plain text */ }
+      }
+      return [{ type: "text", value: text }];
+    }
+
+    // Collect the snippets worth copying from an answer into code containers below the text.
+    function renderCodePanel(container, parts) {
+      const snippets = window.TinyFormat ? window.TinyFormat.runnableSnippets(parts, 4) : [];
+      snippets.forEach((s) => container.appendChild(makeCodeBlock(s, guessLang(s))));
+    }
+
     clearBtn.addEventListener("click", () => {
       stopTyping();
       busy = false;
@@ -253,10 +426,14 @@
           <div class="bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
             <p class="text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
             <p class="font-serif text-[17px] leading-[26px] text-[var(--color-primary)]">Conversation cleared. How can I help you today?</p>
+            <div class="starter-pills"></div>
           </div>
         </div>
       `;
+      renderStarters();
     });
+
+    renderStarters();
 
     function appendMessage(role, text) {
       const isUser = role === "user";
@@ -266,10 +443,10 @@
         ${!isUser ? '<img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 mt-0.5">' : ''}
         <div class="${isUser ? "bg-[var(--color-user-bubble)] border border-[var(--color-border)] rounded-[24px] rounded-tr-sm text-[var(--color-primary)]" : "bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm text-[var(--color-primary)] shadow-[var(--color-card-shadow)]"} p-4 sm:p-5 max-w-xl">
           <p class="text-[12px] font-sans font-medium ${isUser ? "text-[var(--color-secondary)]" : "text-[var(--color-tertiary)]"} mb-1 tracking-wide">${isUser ? "You" : "Tiny Brains"}</p>
-          <p class="font-serif text-[16.5px] leading-[25px] whitespace-pre-wrap msg-text"></p>
+          <div class="font-serif text-[16.5px] leading-[25px] whitespace-pre-wrap msg-text"></div>
           <div class="msg-extra"></div>
           ${!isUser ? `
-            <div class="mt-2.5 pt-2 border-t border-[var(--color-border)]/40 flex items-center justify-between text-xs font-sans text-[var(--color-secondary)]">
+            <div class="mt-2.5 pt-2 border-t border-[var(--color-border)] flex items-center justify-between text-xs font-sans text-[var(--color-secondary)]">
               <span class="text-[11px] opacity-70">1.82M Transformer</span>
               <button type="button" class="copy-btn hover:text-[var(--color-primary)] transition flex items-center space-x-1 px-1.5 py-0.5 rounded-[6px] hover:bg-[var(--color-muted-surface)]" title="Copy answer">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
@@ -362,6 +539,7 @@
       sendBtn.disabled = true;
       stopTyping();
 
+      hideStarters();
       appendMessage("user", prompt);
       promptInput.value = "";
       promptInput.style.height = "auto";
@@ -380,16 +558,41 @@
         const text = data.completion || "No output generated.";
         renderToolBadge(aiMsgDiv, data.tool_used);
         textContainer.textContent = "";
-        let i = 0;
+
+        // Type the answer out part by part: prose and inline code character by character,
+        // fenced code blocks all at once. Code text is only ever set with textContent.
+        const parts = formatParts(text);
+        const perTick = text.length > 400 ? 3 : 1;
+        let p = 0, c = 0, target = null;
         typingTimer = setInterval(() => {
-          if (i < text.length) {
-            textContainer.textContent += text.charAt(i++);
-            chatBox.scrollTop = chatBox.scrollHeight;
-          } else {
-            stopTyping();
-            renderExtras(extras, data);
-            done();
+          for (let n = 0; n < perTick; n++) {
+            if (p >= parts.length) {
+              stopTyping();
+              renderCodePanel(extras, parts);
+              renderExtras(extras, data);
+              done();
+              return;
+            }
+            const part = parts[p];
+            if (part.type === "block") {
+              textContainer.appendChild(makeCodeBlock(part.value, part.lang));
+              p++; c = 0; target = null;
+              continue;
+            }
+            if (!target) {
+              if (part.type === "code") {
+                target = document.createElement("code");
+                target.className = "code-inline";
+                textContainer.appendChild(target);
+              } else {
+                target = document.createTextNode("");
+                textContainer.appendChild(target);
+              }
+            }
+            target.textContent += part.value.charAt(c++);
+            if (c >= part.value.length) { p++; c = 0; target = null; }
           }
+          chatBox.scrollTop = chatBox.scrollHeight;
         }, 12);
       } catch (err) {
         textContainer.textContent = err instanceof TypeError
