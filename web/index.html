@@ -13,6 +13,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+    // Prevent theme flash before DOM paints
+    (function() {
+      const savedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
   <style>
     :root {
       --color-primary: #141413;
@@ -22,41 +32,70 @@
       --color-surface: #FFFFFF;
       --color-muted-surface: #F3F1EA;
       --color-border: #D1CFC5;
+      --color-card-bg: #FFFFFF;
+      --color-card-shadow: 0 1px 3px rgba(20, 20, 19, 0.04);
+      --color-user-bubble: #F3F1EA;
+      --color-input-bg: #FFFFFF;
+      --color-scrollbar: #D1CFC5;
+    }
+    html.dark {
+      --color-primary: #F3F1EA;
+      --color-secondary: #A09E97;
+      --color-tertiary: #E08264;
+      --color-neutral: #171715;
+      --color-surface: #1E1E1B;
+      --color-muted-surface: #272724;
+      --color-border: #3A3935;
+      --color-card-bg: #1E1E1B;
+      --color-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --color-user-bubble: #272724;
+      --color-input-bg: #1E1E1B;
+      --color-scrollbar: #3A3935;
     }
     body {
       background-color: var(--color-neutral);
       color: var(--color-primary);
       font-family: 'Inter', -apple-system, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .font-serif {
       font-family: 'Newsreader', Georgia, serif;
     }
     .custom-scrollbar::-webkit-scrollbar { width: 5px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #D1CFC5; border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--color-scrollbar); border-radius: 9999px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-[#D97757]/20 selection:text-[#141413]">
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#D97757]/20 selection:text-[var(--color-primary)]">
   
   <!-- Claude Editorial Header -->
-  <header class="border-b border-[#D1CFC5] bg-[#FAF9F5]/90 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+  <header class="border-b border-[var(--color-border)] bg-[var(--color-neutral)]/90 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-8 py-3.5 flex items-center justify-between transition-colors">
     <div class="flex items-center space-x-3">
-      <img src="/logo.png" alt="Tiny Brains Logo" class="w-10 h-10 rounded-[10px] shrink-0 object-contain border border-[#D1CFC5] bg-[#FAF9F5] p-0.5">
+      <img src="/logo.png" alt="Tiny Brains Logo" class="w-10 h-10 rounded-[10px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5">
       <div>
-        <h1 class="font-serif text-lg font-medium leading-none text-[#141413] tracking-tight">Tiny Brains</h1>
-        <p class="text-xs text-[#5E5D59] font-sans mt-0.5">Daily A.I.</p>
+        <h1 class="font-serif text-lg font-medium leading-none text-[var(--color-primary)] tracking-tight">Tiny Brains</h1>
+        <p class="text-xs text-[var(--color-secondary)] font-sans mt-0.5">Daily A.I.</p>
       </div>
     </div>
     
-    <div class="flex items-center space-x-3">
+    <div class="flex items-center space-x-2.5 sm:space-x-3">
+      <!-- Theme Toggle Button -->
+      <button id="theme-btn" type="button" title="Toggle Light / Dark Mode" class="text-xs text-[var(--color-secondary)] hover:text-[var(--color-primary)] bg-transparent hover:bg-[var(--color-muted-surface)] border border-[var(--color-border)] px-2.5 py-1.5 rounded-[10px] transition flex items-center space-x-1.5">
+        <!-- Sun icon (shown in dark mode) -->
+        <svg id="sun-icon" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <!-- Moon icon (shown in light mode) -->
+        <svg id="moon-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <span id="theme-text" class="hidden sm:inline font-medium">Dark</span>
+      </button>
+
       <!-- Status Badge -->
-      <div id="status-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F3F1EA] text-[#5E5D59] border border-[#D1CFC5] transition">
+      <div id="status-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[var(--color-muted-surface)] text-[var(--color-secondary)] border border-[var(--color-border)] transition">
         <span id="status-dot" class="w-2 h-2 mr-2 bg-[#D97757] rounded-full animate-pulse"></span>
         <span id="status-text">Online</span>
       </div>
 
       <!-- Clear Button -->
-      <button id="clear-btn" title="Clear Conversation" class="text-xs text-[#5E5D59] hover:text-[#141413] bg-transparent hover:bg-[#F3F1EA] border border-[#D1CFC5] px-3 py-1.5 rounded-[10px] transition flex items-center space-x-1.5">
+      <button id="clear-btn" type="button" title="Clear Conversation" class="text-xs text-[var(--color-secondary)] hover:text-[var(--color-primary)] bg-transparent hover:bg-[var(--color-muted-surface)] border border-[var(--color-border)] px-3 py-1.5 rounded-[10px] transition flex items-center space-x-1.5">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
         <span class="hidden sm:inline font-medium">Clear</span>
       </button>
@@ -71,10 +110,10 @@
       
       <!-- Editorial Welcome Card -->
       <div class="flex items-start space-x-3.5">
-        <img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[#D1CFC5] bg-white p-0.5 mt-0.5">
-        <div class="bg-white border border-[#D1CFC5] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[0_1px_3px_rgba(20,20,19,0.04)]">
-          <p class="text-[12px] font-sans font-medium text-[#D97757] mb-1.5 tracking-wide">Tiny Brains</p>
-          <p class="font-serif text-[17px] leading-[26px] text-[#141413]">
+        <img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 mt-0.5">
+        <div class="bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
+          <p class="text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
+          <p class="font-serif text-[17px] leading-[26px] text-[var(--color-primary)]">
             Hello! I am Tiny Brains. How can I help you today?
           </p>
         </div>
@@ -84,12 +123,12 @@
 
     <!-- Input Section -->
     <div class="pt-3">
-      <form id="chat-form" class="relative flex items-center bg-white border border-[#D1CFC5] focus-within:border-[#141413] rounded-[14px] p-2 transition shadow-[0_2px_8px_rgba(20,20,19,0.04)]">
+      <form id="chat-form" class="relative flex items-center bg-[var(--color-input-bg)] border border-[var(--color-border)] focus-within:border-[var(--color-primary)] rounded-[14px] p-2 transition shadow-[var(--color-card-shadow)]">
         <textarea 
           id="prompt-input" 
           rows="1"
           placeholder="Message Tiny Brains... (Press Enter to send)"
-          class="flex-1 bg-transparent px-3.5 py-2 font-serif text-[16px] text-[#141413] placeholder-[#5E5D59]/60 focus:outline-none resize-none max-h-32"
+          class="flex-1 bg-transparent px-3.5 py-2 font-serif text-[16px] text-[var(--color-primary)] placeholder-[var(--color-secondary)]/60 focus:outline-none resize-none max-h-32"
           required
         ></textarea>
         
@@ -97,13 +136,13 @@
           type="submit" 
           id="send-btn" 
           title="Send Message"
-          class="bg-[#141413] hover:bg-[#D97757] text-[#FAF9F5] w-9 h-9 rounded-[10px] flex items-center justify-center transition disabled:opacity-30 disabled:hover:bg-[#141413] shrink-0 mr-0.5"
+          class="bg-[var(--color-primary)] hover:bg-[var(--color-tertiary)] text-[var(--color-neutral)] w-9 h-9 rounded-[10px] flex items-center justify-center transition disabled:opacity-30 disabled:hover:bg-[var(--color-primary)] shrink-0 mr-0.5"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
       </form>
       
-      <div class="text-center mt-2.5 px-2 text-[12px] font-sans text-[#5E5D59]">
+      <div class="text-center mt-2.5 px-2 text-[12px] font-sans text-[var(--color-secondary)]">
         Tiny Brains • Daily A.I.
       </div>
     </div>
@@ -123,18 +162,47 @@
     const statusDot = document.getElementById("status-dot");
     const statusText = document.getElementById("status-text");
 
+    // Theme Switcher Logic
+    const themeBtn = document.getElementById("theme-btn");
+    const sunIcon = document.getElementById("sun-icon");
+    const moonIcon = document.getElementById("moon-icon");
+    const themeText = document.getElementById("theme-text");
+
+    function updateThemeUI(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add("dark");
+        sunIcon.classList.remove("hidden");
+        moonIcon.classList.add("hidden");
+        themeText.textContent = "Light";
+      } else {
+        document.documentElement.classList.remove("dark");
+        sunIcon.classList.add("hidden");
+        moonIcon.classList.remove("hidden");
+        themeText.textContent = "Dark";
+      }
+    }
+
+    const currentDark = document.documentElement.classList.contains("dark");
+    updateThemeUI(currentDark);
+
+    themeBtn.addEventListener("click", () => {
+      const willBeDark = !document.documentElement.classList.contains("dark");
+      updateThemeUI(willBeDark);
+      localStorage.setItem("theme", willBeDark ? "dark" : "light");
+    });
+
     async function checkHealth() {
       try {
         const res = await fetch(`${BACKEND_URL}/health`);
         if (res.ok) {
-          statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F3F1EA] text-[#5E5D59] border border-[#D1CFC5] transition";
+          statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[var(--color-muted-surface)] text-[var(--color-secondary)] border border-[var(--color-border)] transition";
           statusDot.className = "w-2 h-2 mr-2 bg-emerald-600 rounded-full animate-pulse";
           statusText.textContent = "Online";
         } else {
           throw new Error();
         }
       } catch (e) {
-        statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F3F1EA] text-[#5E5D59] border border-[#D1CFC5] transition";
+        statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[var(--color-muted-surface)] text-[var(--color-secondary)] border border-[var(--color-border)] transition";
         statusDot.className = "w-2 h-2 mr-2 bg-[#D97757] rounded-full";
         statusText.textContent = "Connecting...";
       }
@@ -168,10 +236,10 @@
       sendBtn.disabled = false;
       chatBox.innerHTML = `
         <div class="flex items-start space-x-3.5">
-          <img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[#D1CFC5] bg-white p-0.5 mt-0.5">
-          <div class="bg-white border border-[#D1CFC5] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[0_1px_3px_rgba(20,20,19,0.04)]">
-            <p class="text-[12px] font-sans font-medium text-[#D97757] mb-1.5 tracking-wide">Tiny Brains</p>
-            <p class="font-serif text-[17px] leading-[26px] text-[#141413]">Conversation cleared. How can I help you today?</p>
+          <img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 mt-0.5">
+          <div class="bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
+            <p class="text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
+            <p class="font-serif text-[17px] leading-[26px] text-[var(--color-primary)]">Conversation cleared. How can I help you today?</p>
           </div>
         </div>
       `;
@@ -182,13 +250,13 @@
       const msgDiv = document.createElement("div");
       msgDiv.className = `flex items-start space-x-3.5 ${isUser ? "justify-end" : ""}`;
       msgDiv.innerHTML = `
-        ${!isUser ? '<img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[#D1CFC5] bg-white p-0.5 mt-0.5">' : ''}
-        <div class="${isUser ? "bg-[#F3F1EA] border border-[#D1CFC5] rounded-[24px] rounded-tr-sm text-[#141413]" : "bg-white border border-[#D1CFC5] rounded-[24px] rounded-tl-sm text-[#141413] shadow-[0_1px_3px_rgba(20,20,19,0.04)]"} p-4 sm:p-5 max-w-xl">
-          <p class="text-[12px] font-sans font-medium ${isUser ? "text-[#5E5D59]" : "text-[#D97757]"} mb-1 tracking-wide">${isUser ? "You" : "Tiny Brains"}</p>
+        ${!isUser ? '<img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 mt-0.5">' : ''}
+        <div class="${isUser ? "bg-[var(--color-user-bubble)] border border-[var(--color-border)] rounded-[24px] rounded-tr-sm text-[var(--color-primary)]" : "bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm text-[var(--color-primary)] shadow-[var(--color-card-shadow)]"} p-4 sm:p-5 max-w-xl">
+          <p class="text-[12px] font-sans font-medium ${isUser ? "text-[var(--color-secondary)]" : "text-[var(--color-tertiary)]"} mb-1 tracking-wide">${isUser ? "You" : "Tiny Brains"}</p>
           <p class="font-serif text-[16.5px] leading-[25px] whitespace-pre-wrap msg-text"></p>
           <div class="msg-extra"></div>
         </div>
-        ${isUser ? '<div class="w-8 h-8 rounded-[8px] bg-[#FAF9F5] border border-[#D1CFC5] flex items-center justify-center text-xs font-sans font-medium text-[#5E5D59] shrink-0 mt-0.5">You</div>' : ''}
+        ${isUser ? '<div class="w-8 h-8 rounded-[8px] bg-[var(--color-muted-surface)] border border-[var(--color-border)] flex items-center justify-center text-xs font-sans font-medium text-[var(--color-secondary)] shrink-0 mt-0.5">You</div>' : ''}
       `;
       msgDiv.querySelector(".msg-text").textContent = text;
       chatBox.appendChild(msgDiv);
@@ -199,7 +267,7 @@
     function renderExtras(container, data) {
       if (data.suggestions && data.suggestions.length) {
         const label = document.createElement("p");
-        label.className = "mt-3 text-[12px] font-sans text-[#5E5D59]";
+        label.className = "mt-3 text-[12px] font-sans text-[var(--color-secondary)]";
         label.textContent = "Related topics:";
         container.appendChild(label);
         const wrap = document.createElement("div");
@@ -207,7 +275,7 @@
         data.suggestions.forEach((q) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "text-xs font-sans px-3 py-1 rounded-full bg-[#F3F1EA] hover:bg-[#D1CFC5]/40 border border-[#D1CFC5] text-[#141413] transition";
+          btn.className = "text-xs font-sans px-3 py-1 rounded-full bg-[var(--color-muted-surface)] hover:bg-[var(--color-border)]/40 border border-[var(--color-border)] text-[var(--color-primary)] transition";
           btn.textContent = q;
           btn.addEventListener("click", () => sendMessage(q));
           wrap.appendChild(btn);
