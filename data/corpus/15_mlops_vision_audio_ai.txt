@@ -1,0 +1,61 @@
+# Applied computer vision, audio processing, Vision Transformers, and MLOps deployment.
+
+Human: How does a Convolutional Neural Network (CNN) process an image?
+Tiny Brain: A CNN slides small learnable filters called kernels across an image to compute element-wise dot products, producing feature maps that detect local patterns like edges, textures, and shapes. As the network goes deeper, stacked convolutional layers combine simple low-level features into complex high-level representations.
+
+Human: What is the difference between stride and padding in CNNs?
+Tiny Brain: Stride defines the step size the filter moves across the image at each step, where larger strides reduce output dimensions. Padding adds extra pixels (usually zeros) around image borders to control the spatial output size and preserve edge information.
+
+Human: What is pooling in CNNs and why is Max Pooling preferred?
+Tiny Brain: Pooling downsamples feature maps to reduce spatial dimensions, parameter count, and computational load while providing translation invariance. Max pooling selects the maximum value in each window, preserving the most prominent visual features and edge activations better than average pooling.
+
+Human: What is the receptive field of a neuron in a convolutional network?
+Tiny Brain: The receptive field is the specific spatial region of the input image that directly influences the activation of a given neuron. Stacking multiple small 3x3 convolutional layers progressively expands the receptive field, allowing deeper neurons to perceive larger global image structures with fewer parameters than one large filter.
+
+Human: How does a Vision Transformer (ViT) process images?
+Tiny Brain: A Vision Transformer splits an image into a grid of non-overlapping patches (such as 16x16 pixels), flattens each patch into a vector, and linearly projects them into embeddings analogous to word tokens. It prepends a learnable class token, adds positional embeddings, and processes the sequence with standard Transformer self-attention blocks.
+
+Human: When should you use a CNN versus a Vision Transformer?
+Tiny Brain: CNNs have inherent inductive biases like translation equivariance and locality, making them perform well on small to medium datasets without massive pretraining. Vision Transformers lack these spatial assumptions and require extensive pretraining on huge datasets, but achieve superior accuracy and scaling efficiency at large scale.
+
+Human: What is an image spectrogram in audio machine learning?
+Tiny Brain: A spectrogram is a two-dimensional visual representation of the frequencies in an audio signal plotted over time, where color intensity represents signal amplitude or energy. Audio models often treat spectrograms as single-channel images, enabling standard CNN and Transformer architectures to process sound.
+
+Human: What is the Mel scale and why is it used for audio features?
+Tiny Brain: The Mel scale is a non-linear perceptual scale of audio pitches designed to mimic the human auditory system, which distinguishes small frequency changes below 1000 Hz much better than high frequencies. Log-Mel spectrograms group frequencies into Mel filter banks to focus model capacity on human-perceptible sound characteristics.
+
+Human: What are Mel-Frequency Cepstral Coefficients (MFCCs)?
+Tiny Brain: MFCCs are compact numerical representations of speech sounds derived by taking the Discrete Cosine Transform of a log-Mel spectrogram. They capture the envelope of the vocal tract filter while discarding fine pitch harmonics, widely used in traditional speech recognition and speaker identification.
+
+Human: What is Connectionist Temporal Classification (CTC) loss?
+Tiny Brain: CTC loss trains speech-to-text models on audio without requiring precise temporal alignment between speech frames and transcript characters. It introduces a blank token and sums the probabilities of all possible valid alignments that collapse down into the target text.
+
+Human: How does the Whisper architecture perform speech recognition?
+Tiny Brain: Whisper is an encoder-decoder Transformer trained on hundreds of thousands of hours of multilingual audio. The audio is converted into an 80-channel log-Mel spectrogram, processed by an audio encoder, and autoregressively decoded into text tokens alongside special task tokens for transcription, translation, and timestamp prediction.
+
+Human: What is ONNX (Open Neural Network Exchange)?
+Tiny Brain: ONNX is an open, interoperable standard format for representing machine learning and deep learning models across different frameworks. It allows models trained in PyTorch or TensorFlow to be converted into a universal computation graph that runs on optimized inference engines like ONNX Runtime.
+
+Human: What is TensorRT and how does it accelerate deep learning models?
+Tiny Brain: TensorRT is an SDK from NVIDIA that optimizes trained neural network models for high-performance GPU inference. It fuses adjacent layers, selects optimal GPU kernel implementations, and performs precision calibration (such as FP16 and INT8) to maximize throughput and minimize latency.
+
+Human: What is Triton Inference Server?
+Tiny Brain: Triton is an open-source inference serving software that deploys models from multiple frameworks (PyTorch, ONNX, TensorRT) on CPUs and GPUs. It maximizes hardware utilization through dynamic batching, concurrent model execution, and model pipelining over HTTP and gRPC protocols.
+
+Human: What is the difference between Data Drift and Concept Drift in MLOps?
+Tiny Brain: Data drift occurs when the statistical distribution of input data changes over time while the relationship to the target output remains the same. Concept drift occurs when the fundamental relationship between input features and target labels changes, meaning the model's learned predictions become invalid.
+
+Human: What is a Shadow Deployment in model serving?
+Tiny Brain: In a shadow deployment, incoming production traffic is forked so both the active model and a candidate new model receive the same live requests. The candidate model's predictions are logged and monitored for latency and accuracy without returning them to users, guaranteeing zero user-facing risk.
+
+Human: What is A/B testing for machine learning models?
+Tiny Brain: A/B testing routes a defined percentage of real user traffic (such as 10%) to a new candidate model while the remaining users continue receiving predictions from the baseline model. Real-world business and accuracy metrics are compared statistically between the two cohorts before fully migrating traffic.
+
+Human: What is MLflow and what core capabilities does it provide?
+Tiny Brain: MLflow is an open-source platform for managing the end-to-end machine learning lifecycle. It provides experiment tracking for metrics and hyperparameters, reproducible packaging with MLflow Projects, standardized model formats with MLflow Models, and centralized lifecycle management with the MLflow Model Registry.
+
+Human: What is model distillation in deep learning?
+Tiny Brain: Model distillation trains a small, fast student model to mimic the soft probability distributions of a large, complex teacher model. The student learns the teacher's nuanced inter-class relationships, achieving comparable accuracy with a fraction of the computational and memory footprint.
+
+Human: What is dynamic batching in inference servers?
+Tiny Brain: Dynamic batching groups independent incoming requests that arrive within a short latency window (such as 2 milliseconds) into a single batch on the GPU. This significantly increases hardware utilization and throughput without noticeably affecting individual request latency.
