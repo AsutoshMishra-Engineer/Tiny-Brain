@@ -4,7 +4,7 @@
 
 import math
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -123,6 +123,23 @@ PHRASE_ALIASES = {
 }
 
 
+def _damerau_levenshtein(s1: str, s2: str) -> int:
+    """Distance between two strings, counting single-character edits and adjacent transpositions."""
+    d = {}
+    len1, len2 = len(s1), len(s2)
+    for i in range(-1, len1 + 1):
+        d[(i, -1)] = i + 1
+    for j in range(-1, len2 + 1):
+        d[(-1, j)] = j + 1
+    for i in range(len1):
+        for j in range(len2):
+            cost = 0 if s1[i] == s2[j] else 1
+            d[(i, j)] = min(d[(i - 1, j)] + 1, d[(i, j - 1)] + 1, d[(i - 1, j - 1)] + cost)
+            if i > 0 and j > 0 and s1[i] == s2[j - 1] and s1[i - 1] == s2[j]:
+                d[(i, j)] = min(d[(i, j)], d[(i - 2, j - 2)] + 1)
+    return d[(len1 - 1, len2 - 1)]
+
+
 def normalize_query(text: str) -> str:
     """Lowercase, ASCII-fold, collapse repeated letters ('hiiii' -> 'hi'), strip punctuation."""
     t = _to_ascii(text).lower()
@@ -238,6 +255,9 @@ class KnowledgeBase:
         self.q_vecs = [self._vector(t) for t in q_tokens]
         self.a_vecs = [self._vector(t) for t in a_tokens]
         self.pair_tokens = [set(q) | set(a) for q, a in zip(q_tokens, a_tokens)]
+        self._words_by_len: Dict[int, List[str]] = defaultdict(list)
+        for w in self.idf.keys():
+            self._words_by_len[len(w)].append(w)
 
     @classmethod
     def from_directory(cls, corpus_dir, facts=None, **kwargs) -> "KnowledgeBase":
@@ -311,6 +331,35 @@ class KnowledgeBase:
             second_score = ranked[1][0] if len(ranked) > 1 else 0.0
             if top_cov >= 1.0 and top_score >= 0.35 and (top_score - second_score >= 0.10 or top_score >= 1.5 * second_score):
                 return self._match(top_idx, top_score)
+
+        # Typo tolerance: if an unknown token (len >= 5) has edit distance 1 to a known corpus word, try correcting it
+        if tokens:
+            changed = False
+            new_tokens = []
+            for t in tokens:
+                if t not in self.idf and len(t) >= 5:
+                    cands = []
+                    for length in (len(t) - 1, len(t), len(t) + 1):
+                        cands.extend(self._words_by_len.get(length, []))
+                    matches = [c for c in cands if _damerau_levenshtein(t, c) == 1]
+                    if len(matches) == 1:
+                        new_tokens.append(matches[0])
+                        changed = True
+                        continue
+                new_tokens.append(t)
+            if changed:
+                corrected = " ".join(new_tokens)
+                corr_ranked = self.rank(corrected, k=5)
+                if corr_ranked:
+                    c_score, c_idx = corr_ranked[0]
+                    c_cov = self._coverage(corrected, c_idx)
+                    second_c = corr_ranked[1][0] if len(corr_ranked) > 1 else 0.0
+                    if (c_score >= self.threshold and c_cov >= self.min_coverage) or (
+                        1 <= len(new_tokens) <= 3 and c_cov >= 1.0 and c_score >= 0.35 and (
+                            c_score - second_c >= 0.10 or c_score >= 1.5 * second_c
+                        )
+                    ):
+                        return self._match(c_idx, c_score)
 
         words = set(rest.split())
         if words & THANKS_WORDS and words <= THANKS_WORDS | {"you", "so", "much", "a", "lot", "very"}:

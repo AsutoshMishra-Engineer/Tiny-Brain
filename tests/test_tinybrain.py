@@ -192,6 +192,10 @@ def test_parser_ignores_unpaired_lines():
     ("linux file permissions", "What does the chmod command do in Linux?"),
     ("how to study for exams", "How do I prepare for exams?"),
     ("monolith vs microservices", "What is the difference between a monolithic and a microservices architecture?"),
+    ("what is a trasformer", "What is a transformer?"),
+    ("what is pythno", "What is Python?"),
+    ("what is dockr", "What is Docker?"),
+    ("what is kuberentes", "What is Kubernetes?"),
 ])
 def test_knowledge_matches(kb, prompt, expected_question):
     m = kb.find(prompt)
