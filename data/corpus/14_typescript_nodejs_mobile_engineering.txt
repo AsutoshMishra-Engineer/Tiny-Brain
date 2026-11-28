@@ -1,0 +1,173 @@
+# TypeScript, Node.js runtime, mobile engineering (React Native, Flutter, PWAs), and API patterns.
+# Related entries elsewhere: JavaScript and APIs in 03, REST, GraphQL, SSE and WebSockets in 08, React and service workers in 13.
+
+Human: What is TypeScript?
+Tiny Brain: TypeScript is a superset of JavaScript, released by Microsoft in 2012, that adds static types. TypeScript code is checked by the compiler and then converted to plain JavaScript, and the types are removed, so they have no effect at run time.
+
+Human: Why use TypeScript instead of JavaScript?
+Tiny Brain: TypeScript catches many mistakes, such as misspelled properties or passing the wrong kind of value, before the code runs. It also gives much better autocomplete and safer refactoring in editors, and the types document how code is meant to be used. The cost is a build step and some extra time spent writing types.
+
+Human: What is the difference between interface and type in TypeScript?
+Tiny Brain: Both can describe the shape of an object, and most of the time either works. An interface can be extended with extends and can be declared again to add more fields, which is called declaration merging. A type alias cannot be reopened, but it can also describe unions, tuples, and other complex combinations, so a common rule is to use interface for object shapes and type for everything else.
+
+Human: What is declaration merging in TypeScript?
+Tiny Brain: When two interfaces with the same name are declared, TypeScript merges them into one interface that has all the fields of both. This is often used to add properties to types that come from a library or from the browser, such as the global Window type. Type aliases do not merge, and declaring the same type name twice is an error.
+
+Human: How do generics work in TypeScript?
+Tiny Brain: Generics let you write a function, class, or type that works with many types while keeping type safety, using a type parameter as a placeholder. For example, function first<T>(items: T[]): T returns a string when given a string array and a number when given a number array. TypeScript usually infers T from the arguments, so you rarely have to write it yourself.
+
+Human: What are generic constraints in TypeScript?
+Tiny Brain: A constraint limits which types a generic parameter accepts, using the extends keyword. For example, function longest<T extends HasLength>(a: T, b: T) only accepts types that have a length property, so the function can safely read a.length.
+
+Human: What does Partial<T> do in TypeScript?
+Tiny Brain: Partial<T> creates a new type with all the properties of T made optional. It is useful for update functions, where the caller passes only the fields that changed, such as updateUser(id, changes: Partial<User>).
+
+Human: What does Pick<T, K> do in TypeScript?
+Tiny Brain: Pick<T, K> creates a type containing only the listed properties of T. For example, Pick<User, "id" | "name"> keeps just the id and name fields, which is handy for small views of a large type.
+
+Human: What does Omit<T, K> do in TypeScript?
+Tiny Brain: Omit<T, K> creates a type with every property of T except the ones listed. For example, Omit<User, "password"> describes a user object that is safe to send to the browser.
+
+Human: What does Record<K, T> do in TypeScript?
+Tiny Brain: Record<K, T> describes an object whose keys are of type K and whose values are of type T. For example, Record<string, number> is a dictionary of numbers, and Record<"admin" | "user", string[]> must have exactly those two keys.
+
+Human: What are Required, Readonly, and ReturnType in TypeScript?
+Tiny Brain: Required<T> makes every property of T mandatory, the opposite of Partial. Readonly<T> marks every property as read-only so it cannot be reassigned. ReturnType<F> gives the type that a function F returns, which saves you from writing that type twice.
+
+Human: What is type narrowing in TypeScript?
+Tiny Brain: Type narrowing is when TypeScript works out a more specific type for a variable inside a block of code, based on a check you wrote. For example, after if (typeof value === "string"), TypeScript knows value is a string inside that block. The compiler follows if statements, switch statements, and early returns to do this.
+
+Human: How do typeof and instanceof type guards work?
+Tiny Brain: typeof checks narrow primitive types such as "string", "number", and "boolean", but note that typeof null is "object". instanceof checks whether a value was created by a class, such as value instanceof Date or err instanceof Error. instanceof cannot check interfaces or type aliases, because those do not exist at run time.
+
+Human: What is a custom type predicate in TypeScript?
+Tiny Brain: A custom type predicate is a function whose return type has the form value is SomeType, such as function isFish(pet: Fish | Bird): pet is Fish. It returns a boolean, and when it returns true, TypeScript narrows the argument to that type in the calling code.
+
+Human: What is a discriminated union in TypeScript?
+Tiny Brain: A discriminated union is a union of object types that all share a field with a different literal value, such as kind: "circle" or kind: "square". Checking that field in a switch statement narrows the object to the right member, so its other fields can be used safely.
+
+Human: What is the difference between unknown, any, and never in TypeScript?
+Tiny Brain: any turns off type checking for a value, so mistakes go unnoticed and it should be avoided. unknown also accepts any value, but you must narrow it with a check before using it, which makes it the safe choice for data from outside, such as the result of JSON.parse. never is the type with no possible values, used for functions that always throw and for code branches that should be impossible.
+
+Human: How do you use never for exhaustive checking in TypeScript?
+Tiny Brain: In the default branch of a switch over a union, assign the value to a variable of type never. If every case is handled, the value really is never there and the code compiles. If someone later adds a new member to the union and forgets to handle it, the assignment becomes a compile error that points straight to the missing case.
+
+Human: What are literal types and union types in TypeScript?
+Tiny Brain: A literal type allows only one exact value, such as "loading" or 404. A union type allows any one of several types, so status: "idle" | "loading" | "error" accepts exactly those three strings and rejects typos at compile time.
+
+Human: What are mapped types and conditional types in TypeScript?
+Tiny Brain: A mapped type builds a new type by transforming every key of another type, for example making each property optional, which is how Partial is implemented. A conditional type chooses between two types based on whether one type extends another, written with the extends keyword and a question mark like a ternary. Together they power most of the built-in utility types.
+
+Human: What does strict mode do in tsconfig?
+Tiny Brain: Setting "strict": true in tsconfig.json turns on a group of stricter checks, including strictNullChecks and noImplicitAny. With strictNullChecks, null and undefined must be handled explicitly, which prevents many run-time crashes. It is recommended for all new projects.
+
+Human: What is Node.js?
+Tiny Brain: Node.js is a runtime that runs JavaScript outside the browser, built on Google's V8 JavaScript engine and created by Ryan Dahl in 2009. It uses a single-threaded event loop with non-blocking input and output, which makes it well suited to web servers and tools that spend most of their time waiting on the network or disk.
+
+Human: How can Node.js handle many requests with a single thread?
+Tiny Brain: Your JavaScript runs on one main thread, but slow input and output work is handed off instead of waited on. Network operations use the operating system's asynchronous features, while file system work, DNS lookups, and some crypto and compression run on the libuv thread pool, which has 4 threads by default. When an operation finishes, its callback is queued and the event loop runs it.
+
+Human: How does the Node.js event loop work?
+Tiny Brain: Each turn of the event loop goes through phases in order: timers runs due setTimeout and setInterval callbacks, pending callbacks runs some deferred system callbacks (older documentation calls this phase I/O callbacks), poll waits for and runs most I/O callbacks, check runs setImmediate callbacks, and close runs close-event callbacks such as a socket's close handler. After every callback, Node empties the process.nextTick queue and then the promise microtask queue before moving on.
+
+Human: What is the difference between process.nextTick and setImmediate?
+Tiny Brain: process.nextTick runs its callback right after the current operation finishes, before promise callbacks and before the event loop moves to its next phase. setImmediate runs its callback in the check phase, after the poll phase of the current loop turn. Despite the names, nextTick runs sooner, and calling it recursively can starve the event loop so no I/O is ever handled.
+
+Human: What is the difference between setTimeout with zero delay and setImmediate in Node.js?
+Tiny Brain: When both are called from the main module, their order is not guaranteed, because it depends on how quickly the process enters the event loop. When both are called inside an I/O callback, setImmediate always runs first, because the check phase comes right after the poll phase.
+
+Human: What is the difference between microtasks and macrotasks in JavaScript?
+Tiny Brain: Microtasks are promise callbacks and functions scheduled with queueMicrotask, and they all run as soon as the current piece of code finishes. Macrotasks, or tasks, include timers, I/O callbacks, and setImmediate, and only one runs before the microtask queue is emptied again. This is why a resolved promise's then callback runs before a setTimeout callback with zero delay.
+
+Human: What blocks the Node.js event loop?
+Tiny Brain: Any long synchronous work on the main thread blocks the event loop, such as heavy loops, parsing a very large JSON string, synchronous crypto, or fs.readFileSync on a big file. While it runs, the server cannot respond to any other request. Move such work to worker threads, split it into smaller pieces, or use the asynchronous versions of the APIs.
+
+Human: What are Node.js worker threads?
+Tiny Brain: The worker_threads module runs JavaScript in parallel threads inside the same process, each with its own V8 instance and event loop. Workers communicate by passing messages and can share memory through SharedArrayBuffer. They are meant for CPU-heavy work such as image processing or large calculations, not for I/O, which Node already handles efficiently.
+
+Human: When should you use worker threads instead of clustering in Node.js?
+Tiny Brain: Clustering runs several separate Node.js processes, one per CPU core, that share the same server port, which lets an I/O-bound web server handle more requests in total. Worker threads run inside one process and are the right choice for moving a CPU-heavy task off the main thread so the server stays responsive. Many production apps use both: clustering or several containers for scale, and workers for heavy computations.
+
+Human: What are Node.js streams?
+Tiny Brain: Streams process data piece by piece, in chunks, instead of loading it all into memory at once. This lets Node.js copy a multi-gigabyte file or send it over HTTP with very little memory, for example by piping fs.createReadStream into the response. There are four types: Readable, Writable, Duplex, and Transform.
+
+Human: What is the difference between Readable, Writable, and Transform streams?
+Tiny Brain: A Readable stream produces data, such as a file being read or an incoming HTTP request. A Writable stream consumes data, such as a file being written or an HTTP response. A Transform stream sits in between and changes the data as it passes through, such as zlib compressing it with gzip.
+
+Human: What is backpressure in Node.js streams?
+Tiny Brain: Backpressure happens when a writable stream receives data faster than it can handle it. In that case write returns false, and the producer should stop writing until the stream emits a drain event. pipe and stream.pipeline handle this automatically, while ignoring it makes memory use grow without limit.
+
+Human: What is the difference between pipe and stream.pipeline in Node.js?
+Tiny Brain: Both connect streams so data flows from one to the next with backpressure handled. pipe does not forward errors, so a failure in one stream can leave the others open and leak resources. stream.pipeline forwards errors to a single callback or promise and destroys all the streams when one fails, so it is the recommended choice.
+
+Human: What is the difference between CommonJS and ES modules in Node.js?
+Tiny Brain: CommonJS uses require and module.exports and loads modules synchronously at run time; it was the original Node.js module system. ES modules use import and export, are the JavaScript standard used in browsers, and are analyzed before the code runs, which allows tools to remove unused code. Node.js treats a file as an ES module if it ends in .mjs or if package.json contains "type": "module".
+
+Human: What is the difference between package.json and package-lock.json?
+Tiny Brain: package.json lists your project's dependencies, usually with version ranges, along with scripts and metadata. package-lock.json records the exact version of every installed package, including indirect dependencies, so every install produces the same result. In CI, npm ci installs exactly what the lock file says.
+
+Human: How should errors be handled in asynchronous Node.js code?
+Tiny Brain: Wrap await calls in try and catch blocks, or attach a catch handler to every promise. Since Node.js 15, an unhandled promise rejection crashes the process by default, so a missing handler can take a server down. Add a process-level handler only for logging, and still fix the code that left the rejection unhandled.
+
+Human: What is middleware in Express?
+Tiny Brain: Middleware in Express is a function with the parameters req, res, and next that runs as part of the request pipeline, in the order it was added. It can log requests, parse JSON bodies, or check authentication, and it must either send a response or call next to pass control to the next function.
+
+Human: What is React Native?
+Tiny Brain: React Native is an open-source framework from Meta for building iOS and Android apps with JavaScript or TypeScript and React. Your components are rendered as real native views, so the app looks and feels like a normal native app while most of the code is shared between platforms.
+
+Human: How did the old React Native bridge work?
+Tiny Brain: In the original architecture, the JavaScript thread and the native side ran separately and communicated through the bridge, which sent messages serialized as JSON, in batches, and always asynchronously. This added delay and serialization cost, and it ruled out synchronous calls, which caused stutter in animations, gestures, and long lists.
+
+Human: What are JSI, Fabric, and TurboModules in React Native?
+Tiny Brain: JSI (JavaScript Interface) is a C++ layer that lets JavaScript hold direct references to native objects and call their methods, even synchronously, without JSON serialization. Fabric is the new rendering system built on JSI, which supports React's concurrent features and synchronous layout, and TurboModules are native modules accessed through JSI and loaded only when first used. Together they form the New Architecture, the default since React Native 0.76 in 2024.
+
+Human: What is Hermes in React Native?
+Tiny Brain: Hermes is a JavaScript engine built for React Native. It compiles JavaScript to bytecode when the app is built rather than when it starts, which speeds up startup and reduces memory use, and it is the default engine in React Native.
+
+Human: What is Expo in React Native?
+Tiny Brain: Expo is a framework and set of tools built around React Native that handles much of the native setup for you. It provides ready-made modules for the camera, notifications, and other device features, along with cloud build and update services, so you can start building without opening Xcode or Android Studio.
+
+Human: What is Flutter?
+Tiny Brain: Flutter is an open-source UI toolkit from Google for building mobile, web, and desktop apps from one codebase using the Dart language. Instead of using the platform's own widgets, Flutter draws every pixel of the interface with its own rendering engine, and release builds are compiled ahead of time to native machine code.
+
+Human: What are Skia and Impeller in Flutter?
+Tiny Brain: Skia is the 2D graphics library Flutter originally used to draw its interface. Impeller is Flutter's newer rendering engine, which compiles its shaders ahead of time to avoid the stutter that happened when Skia compiled shaders during animations. Impeller is now the default on iOS and on modern Android devices.
+
+Human: What is the difference between React Native and Flutter?
+Tiny Brain: React Native uses JavaScript or TypeScript and renders real platform components, so apps look native by default and React web developers can join easily. Flutter uses Dart and draws every widget itself, so the interface looks identical on every platform and complex animations are very smooth, but its widgets imitate the platform style rather than being the real ones. Both share most code across iOS and Android and perform well for typical apps.
+
+Human: What is the difference between native and cross-platform mobile development?
+Tiny Brain: Native development uses each platform's own language and tools, Swift for iOS and Kotlin for Android, giving the best performance and immediate access to every new platform feature, but it needs two codebases. Cross-platform frameworks such as React Native and Flutter share one codebase across both platforms, which saves time at the cost of an extra layer between your code and the platform.
+
+Human: What is a Progressive Web App?
+Tiny Brain: A Progressive Web App (PWA) is a website that uses modern browser features to behave like an installed app. It needs HTTPS, a web app manifest with its name and icons, and a service worker, which lets it work offline, be added to the home screen, and receive push notifications.
+
+Human: What are the tradeoffs between a native app and a PWA?
+Tiny Brain: A PWA uses one web codebase, needs no app store review, updates instantly, and can be shared with a simple link. Its limits are less access to device hardware and background features, weaker support on iOS, where web push works only for apps added to the home screen, and less visibility than an app store listing. A native app gives full device access, the best performance, and store presence, but costs more to build and maintain.
+
+Human: What is a webhook?
+Tiny Brain: A webhook is an HTTP request that a service sends to a URL you registered whenever a specific event happens. For example, a payment provider can send a POST request to your server as soon as a payment succeeds, with the event details in the body.
+
+Human: What is the difference between webhooks and polling?
+Tiny Brain: With polling, your system keeps asking the other service whether anything has changed, which wastes requests when nothing has and adds delay between checks. With webhooks, the other service pushes a notification to you the moment the event happens. Webhooks are more efficient and faster, but you need a public HTTPS endpoint and must handle retries and occasional missed events.
+
+Human: How do you secure a webhook endpoint?
+Tiny Brain: Verify the signature that the provider sends with each request, usually an HMAC of the raw body computed with a shared secret, and compare it in constant time. Reject requests whose timestamp is too old to prevent replay attacks, and accept webhooks only over HTTPS.
+
+Human: How should you design a webhook receiver?
+Tiny Brain: Respond with a 2xx status code quickly and put the actual work on a background queue, because providers retry if you are slow or fail. Expect the same event to arrive more than once and events to arrive out of order, so process each event idempotently using its unique event ID.
+
+Human: What does idempotent mean for an API request?
+Tiny Brain: An idempotent request has the same effect whether it is sent once or many times. By the HTTP standard, GET, PUT, and DELETE are idempotent, while POST is not, so sending the same POST twice may create two orders or two payments.
+
+Human: How do idempotency keys work?
+Tiny Brain: The client generates a unique key, such as a UUID, for each operation and sends it in a header, often named Idempotency-Key. The server stores the key along with the result of the first request, and if a retry arrives with the same key, it returns the stored result instead of performing the operation again. This makes it safe to retry requests like payments after a network timeout.
+
+Human: Why are idempotency keys important for payments?
+Tiny Brain: If a payment request times out, the client cannot tell whether the charge went through or not. Without an idempotency key, retrying could charge the customer twice, but with one, the retry either completes the original charge or returns its existing result.
+
+Human: What is long polling?
+Tiny Brain: In long polling, the client sends a request and the server holds it open until new data is available or a timeout is reached, then responds. The client immediately sends another request, which gives near real-time updates using only ordinary HTTP.
+
+Human: How should clients retry failed API requests?
+Tiny Brain: Retry only requests that are safe to repeat, meaning idempotent methods or requests that carry an idempotency key. Wait longer after each failure using exponential backoff, add random jitter so many clients do not retry at the same moment, and respect any Retry-After header the server sends. Stop after a fixed number of attempts and report the error.
