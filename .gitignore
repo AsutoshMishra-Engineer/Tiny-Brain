@@ -24,6 +24,9 @@ checkpoints/latest_model.pt
 cloudflared.exe
 *.exe
 
+# Cloudflare Wrangler cache
+.wrangler/
+
 # OS generated files
 .DS_Store
 Thumbs.db
