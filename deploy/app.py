@@ -1,5 +1,5 @@
 # Tiny Brain: Production-Ready FastAPI Inference Service
-# Exposes /generate and /stream endpoints for web and Cloudflare integration.
+# Exposes /generate and /stream endpoints, and serves the web UI on localhost.
 
 import threading
 import os
@@ -13,8 +13,8 @@ from typing import Optional
 from src.tokenizer import Tokenizer
 from src.model import TinyBrain
 
-# Optimize for cloud container environments
-torch.set_num_threads(min(2, os.cpu_count() or 1))
+# Optimize for CPU container & bare-metal environments
+torch.set_num_threads(min(4, os.cpu_count() or 1))
 
 app = FastAPI(
     title="Tiny Brain AI Engine",
@@ -95,7 +95,7 @@ def generate_text(req: GenerateRequest):
             input_ids = torch.tensor([tokenizer.encode(req.prompt)], dtype=torch.long, device=device)
             output_ids = model.generate(
                 input_ids,
-                max_new_tokens=min(req.max_tokens, 60),
+                max_new_tokens=min(req.max_tokens, 80),
                 temperature=req.temperature,
                 top_k=req.top_k
             )
@@ -112,35 +112,7 @@ def generate_text(req: GenerateRequest):
         print(f"Error in generate: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
-@app.post("/stream")
-async def stream_text(req: GenerateRequest):
-    """Streams tokens as they are calculated token-by-token using Server-Sent Events."""
-    if model is None or tokenizer is None:
-        raise HTTPException(status_code=503, detail="Model weights are not loaded.")
-
-    async def token_generator():
-        async with model_lock:
-            idx = torch.tensor([tokenizer.encode(req.prompt)], dtype=torch.long, device=device)
-            
-            for _ in range(req.max_tokens):
-                idx_cond = idx if idx.size(1) <= model.block_size else idx[:, -model.block_size:]
-                with torch.no_grad():
-                    logits, _ = model(idx_cond)
-                    logits = logits[:, -1, :]
-                    
-                    if req.temperature <= 0.0:
-                        next_token = torch.argmax(logits, dim=-1, keepdim=True)
-                    else:
-                        logits = logits / req.temperature
-                        if req.top_k:
-                            v, _ = torch.topk(logits, min(req.top_k, logits.size(-1)))
-                            logits[logits < v[:, [-1]]] = float("-inf")
-                        probs = torch.softmax(logits, dim=-1)
-                        next_token = torch.multinomial(probs, num_samples=1)
-
-                idx = torch.cat((idx, next_token), dim=1)
-                token_char = tokenizer.decode([next_token.item()])
-                yield f"data: {token_char}\n\n"
-                await asyncio.sleep(0.01)
-
-    return StreamingResponse(token_generator(), media_type="text/event-stream")
+# Mount static web UI if directory exists so http://localhost:8000 serves the UI directly
+if os.path.exists("web"):
+    from fastapi.staticfiles import StaticFiles
+    app.mount("/", StaticFiles(directory="web", html=True), name="web")

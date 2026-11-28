@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
-  <!-- Clean Top Navigation with Smart Auto-Routing -->
+  <!-- Clean Top Navigation -->
   <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center space-x-3">
       <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/30 text-lg">🧠</div>
@@ -18,10 +18,22 @@
     </div>
     
     <div class="flex items-center space-x-3">
-      <!-- Smart Auto-Routing Status Badge -->
+      <!-- Mode Toggle (Only on Cloud site) -->
+      <div id="mode-switcher" class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-700 text-xs shadow-inner">
+        <button id="btn-cloud" class="px-3 py-1 rounded-lg transition font-medium bg-indigo-600 text-white shadow-sm flex items-center space-x-1.5">
+          <span>☁️</span>
+          <span>Cloud 24/7</span>
+        </button>
+        <button id="btn-laptop" class="px-3 py-1 rounded-lg transition font-medium text-slate-400 hover:text-white flex items-center space-x-1.5">
+          <span>⚡</span>
+          <span>Laptop Turbo</span>
+        </button>
+      </div>
+
+      <!-- Live Status Badge -->
       <span id="status-badge" class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700 shadow-sm transition">
         <span id="status-dot" class="w-2 h-2 mr-2 bg-slate-400 rounded-full"></span>
-        <span id="status-text">Detecting AI Engine...</span>
+        <span id="status-text">Connecting...</span>
       </span>
 
       <!-- Clear Chat -->
@@ -31,22 +43,21 @@
     </div>
   </header>
 
-  <!-- Laptop Tunnel Bar (Compact) -->
-  <div class="bg-slate-900/80 border-b border-slate-800 px-6 py-2 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
+  <!-- Laptop Tunnel Bar (Only shown on Cloud site when Laptop mode is clicked) -->
+  <div id="laptop-bar" class="hidden bg-slate-900/90 border-b border-indigo-900/50 px-6 py-2 flex flex-wrap items-center justify-between text-xs text-slate-300 gap-2">
     <div class="flex items-center space-x-2 flex-1 max-w-xl">
-      <span class="text-slate-400 font-medium">⚡ Laptop Tunnel:</span>
+      <span class="text-indigo-400 font-medium">⚡ Tunnel URL:</span>
       <input 
         id="tunnel-url-input" 
         type="text" 
-        value="https://insert-oakland-specially-add.trycloudflare.com"
-        placeholder="Paste your https://...trycloudflare.com URL here" 
+        placeholder="Paste your https://...trycloudflare.com URL" 
         class="flex-1 bg-slate-950 border border-slate-700 rounded px-2.5 py-1 text-slate-200 focus:outline-none focus:border-indigo-500 text-xs font-mono"
       />
       <button id="save-tunnel-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded transition text-xs">
-        Save
+        Connect
       </button>
     </div>
-    <span id="routing-summary" class="text-slate-400 text-[11px]">Auto-Route: Laptop if ON, Cloud if OFF</span>
+    <span class="text-slate-400 text-[11px]">Running on laptop CPU via Cloudflare Tunnel</span>
   </div>
 
   <!-- Main Chat Container -->
@@ -58,9 +69,9 @@
         <div class="w-8 h-8 rounded-full bg-indigo-900 border border-indigo-700 flex items-center justify-center text-xs">🧠</div>
         <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-4 max-w-xl text-sm leading-relaxed">
           <p class="font-medium text-indigo-400 mb-1">Tiny Brain</p>
-          <p>Hello! I am <strong>Tiny Brain</strong>, an autonomous Transformer model built and trained from scratch with 817,024 parameters.</p>
-          <p class="mt-2 text-xs text-slate-400">
-            🔄 <strong>Smart Auto-Switch Active:</strong> If your laptop is running, it automatically uses your laptop CPU (<strong>0.8s speed</strong>). If your laptop is off, it automatically uses the cloud (<strong>24/7</strong>)!
+          <p>Hello! I am <strong>Tiny Brain</strong>, an autonomous AI model built from scratch with 817,024 parameters.</p>
+          <p id="welcome-subtext" class="mt-2 text-xs text-slate-400">
+            Connecting to AI engine...
           </p>
         </div>
       </div>
@@ -87,21 +98,28 @@
         </button>
       </form>
       <div class="flex justify-between items-center mt-2 px-1 text-xs text-slate-500">
-        <span id="active-engine-note">Routing: Checking engines...</span>
+        <span id="active-engine-note">Engine: Initializing...</span>
         <span>Zero Paid APIs • Self-Hosted Weights</span>
       </div>
     </div>
   </main>
 
   <script>
+    // 1. Check if running directly on laptop (localhost:8000)
+    const isLocalhost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    
+    // Cloud URL (Render 24/7)
     const CLOUD_URL = "https://tiny-brain-fwy3.onrender.com";
-    let LAPTOP_URL = localStorage.getItem("tinybrain_tunnel_url") || "https://insert-oakland-specially-add.trycloudflare.com";
-    let activeBackendUrl = CLOUD_URL;
-    let isLaptopActive = false;
+    let LAPTOP_URL = localStorage.getItem("tinybrain_laptop_tunnel") || "http://localhost:8000";
+    let activeMode = isLocalhost ? "laptop" : (localStorage.getItem("tinybrain_mode") || "cloud");
 
+    const modeSwitcher = document.getElementById("mode-switcher");
+    const btnCloud = document.getElementById("btn-cloud");
+    const btnLaptop = document.getElementById("btn-laptop");
+    const laptopBar = document.getElementById("laptop-bar");
     const tunnelInput = document.getElementById("tunnel-url-input");
     const saveTunnelBtn = document.getElementById("save-tunnel-btn");
-    const routingSummary = document.getElementById("routing-summary");
+    const welcomeSubtext = document.getElementById("welcome-subtext");
     const activeEngineNote = document.getElementById("active-engine-note");
 
     const chatBox = document.getElementById("chat-box");
@@ -113,66 +131,80 @@
     const statusDot = document.getElementById("status-dot");
     const statusText = document.getElementById("status-text");
 
-    tunnelInput.value = LAPTOP_URL;
+    // If running on localhost, hide the switcher and use direct CPU
+    if (isLocalhost) {
+      modeSwitcher.style.display = "none";
+      welcomeSubtext.textContent = "⚡ You are running directly on your Intel i5 CPU on localhost! Generation is instant (<0.1s).";
+      activeEngineNote.textContent = "Engine: Intel Core i5 Laptop (Instant Local Speed)";
+    } else {
+      tunnelInput.value = localStorage.getItem("tinybrain_laptop_tunnel") || "";
+    }
+
+    function getActiveUrl() {
+      if (isLocalhost) return window.location.origin;
+      return activeMode === "cloud" ? CLOUD_URL : (LAPTOP_URL || CLOUD_URL);
+    }
+
+    function updateModeDisplay() {
+      if (isLocalhost) return;
+
+      if (activeMode === "cloud") {
+        btnCloud.className = "px-3 py-1 rounded-lg transition font-medium bg-indigo-600 text-white shadow-sm flex items-center space-x-1.5";
+        btnLaptop.className = "px-3 py-1 rounded-lg transition font-medium text-slate-400 hover:text-white flex items-center space-x-1.5";
+        laptopBar.classList.add("hidden");
+        welcomeSubtext.textContent = "☁️ Connected to Cloud 24/7 Mode. Ready anytime!";
+        activeEngineNote.textContent = "Engine: Render Cloud (24/7 Online)";
+      } else {
+        btnLaptop.className = "px-3 py-1 rounded-lg transition font-medium bg-emerald-600 text-white shadow-sm flex items-center space-x-1.5";
+        btnCloud.className = "px-3 py-1 rounded-lg transition font-medium text-slate-400 hover:text-white flex items-center space-x-1.5";
+        laptopBar.classList.remove("hidden");
+        welcomeSubtext.textContent = "⚡ Laptop Turbo Mode selected. Connects to your laptop processor!";
+        activeEngineNote.textContent = "Engine: Laptop Processor (Turbo Mode)";
+      }
+      localStorage.setItem("tinybrain_mode", activeMode);
+      checkStatus();
+    }
+
+    btnCloud.addEventListener("click", () => {
+      activeMode = "cloud";
+      updateModeDisplay();
+    });
+
+    btnLaptop.addEventListener("click", () => {
+      activeMode = "laptop";
+      updateModeDisplay();
+    });
 
     saveTunnelBtn.addEventListener("click", () => {
       let val = tunnelInput.value.trim().replace(/\/+$/, "");
       if (val) {
         LAPTOP_URL = val;
-        localStorage.setItem("tinybrain_tunnel_url", LAPTOP_URL);
-        checkEngines();
+        localStorage.setItem("tinybrain_laptop_tunnel", val);
+        checkStatus();
       }
     });
 
-    // Smart Auto-Failover: Check Laptop first, fallback to Cloud
-    async function checkEngines() {
-      // 1. Check if Laptop Tunnel is alive
-      if (LAPTOP_URL) {
-        try {
-          const controller = new AbortController();
-          const tid = setTimeout(() => controller.abort(), 2000);
-          const res = await fetch(`${LAPTOP_URL}/health`, { signal: controller.signal });
-          clearTimeout(tid);
-
-          if (res.ok) {
-            activeBackendUrl = LAPTOP_URL;
-            isLaptopActive = true;
-            statusBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-950 text-emerald-300 border border-emerald-700 shadow-sm";
-            statusDot.className = "w-2 h-2 mr-2 bg-emerald-400 rounded-full animate-pulse";
-            statusText.textContent = "⚡ Laptop Turbo Active (0.8s speed)";
-            activeEngineNote.textContent = "Engine: Intel Core i5 Laptop (Instant Local Speed)";
-            routingSummary.textContent = "✓ Connected to Laptop CPU (Blazing Fast)";
-            return;
-          }
-        } catch (e) {
-          // Laptop is offline, proceed to Cloud fallback
-        }
-      }
-
-      // 2. Fallback to Render Cloud 24/7
-      isLaptopActive = false;
-      activeBackendUrl = CLOUD_URL;
-      activeEngineNote.textContent = "Engine: Render Cloud (24/7 Mode)";
-      routingSummary.textContent = "Laptop off -> Using Cloud 24/7";
-
+    async function checkStatus() {
+      const url = getActiveUrl();
       try {
-        const cRes = await fetch(`${CLOUD_URL}/health`);
-        if (cRes.ok) {
-          statusBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-indigo-950 text-indigo-300 border border-indigo-700 shadow-sm";
-          statusDot.className = "w-2 h-2 mr-2 bg-indigo-400 rounded-full animate-pulse";
-          statusText.textContent = "☁️ Cloud 24/7 Online";
+        const res = await fetch(`${url}/health`);
+        if (res.ok) {
+          statusBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-950 text-emerald-300 border border-emerald-700 shadow-sm";
+          statusDot.className = "w-2 h-2 mr-2 bg-emerald-400 rounded-full animate-pulse";
+          statusText.textContent = isLocalhost ? "⚡ Laptop Turbo (0.05s)" : (activeMode === "cloud" ? "☁️ Cloud Online" : "⚡ Laptop Connected");
         } else {
           throw new Error();
         }
       } catch (e) {
         statusBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-amber-950 text-amber-300 border border-amber-700 shadow-sm";
         statusDot.className = "w-2 h-2 mr-2 bg-amber-400 rounded-full";
-        statusText.textContent = "Waking up cloud server (~30s)...";
+        statusText.textContent = isLocalhost ? "Connecting..." : (activeMode === "cloud" ? "Cloud Ready" : "Laptop Offline");
       }
     }
 
-    checkEngines();
-    setInterval(checkEngines, 6000);
+    updateModeDisplay();
+    checkStatus();
+    setInterval(checkStatus, 10000);
 
     // Clear chat
     clearBtn.addEventListener("click", () => {
@@ -216,32 +248,20 @@
 
       const aiMsgDiv = appendMessage("assistant", "Thinking...");
       const textContainer = aiMsgDiv.querySelector("p.whitespace-pre-wrap");
+      const targetUrl = getActiveUrl();
 
       try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => {
-          if (!isLaptopActive) {
-            textContainer.textContent = "Waking up cloud server (takes ~30s on free plan)... please wait a moment!";
-          }
-        }, 2500);
-
-        const response = await fetch(`${activeBackendUrl}/generate`, {
+        const response = await fetch(`${targetUrl}/generate`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: prompt, max_tokens: 60, temperature: 0.7 }),
-          signal: controller.signal
+          body: JSON.stringify({ prompt: prompt, max_tokens: 60, temperature: 0.7 })
         });
 
-        clearTimeout(timeoutId);
-
-        if (!response.ok) throw new Error("Server error");
+        if (!response.ok) throw new Error("Backend error");
         const data = await response.json();
         textContainer.textContent = data.completion || "No output generated.";
-        checkEngines();
       } catch (err) {
-        textContainer.textContent = isLaptopActive 
-          ? "Error connecting to laptop server." 
-          : "Cloud server is waking up. Please try again in 10-15 seconds!";
+        textContainer.textContent = "Error: Cannot connect to engine. If using Cloud, it may be waking up. If using Laptop, make sure start_tinybrain.bat is running!";
       } finally {
         sendBtn.disabled = false;
         chatBox.scrollTop = chatBox.scrollHeight;
