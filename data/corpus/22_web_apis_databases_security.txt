@@ -1,0 +1,303 @@
+# Web APIs, databases, caching, and API security: API styles, HTTP semantics, real-time transports, SQL indexing
+# and connection pooling, the N+1 problem, Redis caching patterns, OAuth 2.0 with PKCE, JWT, CORS, and rate limiting.
+# Basic definitions (REST vs GraphQL, gRPC, SSE vs WebSockets, CORS, JWT, token bucket, ACID, idempotency keys) live in 07, 08, 14, 17, and 18.
+
+Human: When should you choose REST, GraphQL, or gRPC?
+Tiny Brain: REST is the simplest and most widely supported choice for public APIs, and it works well with HTTP caching. GraphQL suits front ends that need flexible queries across many related objects in one request. gRPC fits internal service-to-service calls where speed, strict typed contracts, and streaming matter most.
+
+Human: What are over-fetching and under-fetching in APIs?
+Tiny Brain: Over-fetching means an endpoint returns more fields than the client needs, wasting bandwidth. Under-fetching means one endpoint does not return enough, so the client must make several extra requests. GraphQL addresses both by letting the client ask for exactly the fields it needs in one query.
+
+Human: What is the N+1 problem in GraphQL and how does DataLoader fix it?
+Tiny Brain: When a query asks for a list of items and a related field for each, a naive resolver runs one database query for the list and one more for every item. DataLoader collects all the keys requested during one tick of the event loop and fetches them in a single batched query, also caching repeated keys. This turns N+1 queries into 2.
+
+Human: What are a GraphQL schema and resolvers?
+Tiny Brain: The schema defines every type, field, and operation the API offers, written in a typed schema language, so clients know exactly what they can ask for. Resolvers are the functions that fetch the data for each field when a query runs.
+
+Human: What are good naming conventions for REST endpoints?
+Tiny Brain: Use plural nouns for resources and let HTTP methods express the action, such as GET /users and POST /users instead of /getUsers. Nest only for clear ownership, such as /users/42/orders, and use query parameters for filtering, sorting, and pagination.
+
+Human: Which HTTP methods are safe and which are idempotent?
+Tiny Brain: Safe methods, GET, HEAD, and OPTIONS, should not change anything on the server. Idempotent methods give the same result whether sent once or many times, which includes the safe methods plus PUT and DELETE. POST is neither, and PATCH is not guaranteed to be idempotent.
+
+Human: What is the difference between PUT and PATCH?
+Tiny Brain: PUT replaces the entire resource with the body you send, so missing fields may be cleared, and repeating it gives the same result. PATCH applies a partial change, such as updating only the email field. A PATCH like "add 10 to balance" is not idempotent, which is why retries need care.
+
+Human: What is the difference between POST and PUT?
+Tiny Brain: POST asks the server to create a new resource or perform an action, and the server usually chooses the new resource's ID. PUT stores a resource at a URL the client already knows, such as PUT /users/42, creating or replacing it. Sending the same PUT twice has the same effect as sending it once, while two POSTs may create two resources.
+
+Human: How should you version a public API?
+Tiny Brain: The most common approach is a version in the URL path, such as /v1/users, which is clear and easy to route. Alternatives are a custom header or a media type in the Accept header. Whatever you choose, avoid breaking changes within a version and announce deprecations well in advance.
+
+Human: What is the difference between offset and cursor pagination?
+Tiny Brain: Offset pagination uses LIMIT and OFFSET, which is simple and allows jumping to any page, but it gets slow on deep pages and can skip or repeat rows when data changes. Cursor pagination returns a pointer to the last item seen, such as its ID, and fetches rows after it using an index. Cursors stay fast and consistent for infinite scroll and large tables.
+
+Human: How do ETags and HTTP caching headers work?
+Tiny Brain: Cache-Control tells browsers and proxies how long they may reuse a response, for example max-age=300 for five minutes. An ETag is a fingerprint of the response, and the client sends it back in an If-None-Match header. If nothing changed, the server answers 304 Not Modified with no body, saving bandwidth.
+
+Human: What is the difference between 401 and 403 status codes?
+Tiny Brain: 401 Unauthorized means the request has no valid authentication, so the client should log in or send a valid token. 403 Forbidden means the server knows who you are, but you do not have permission for that resource.
+
+Human: What is the difference between 400 and 422 status codes?
+Tiny Brain: 400 Bad Request means the server could not understand the request at all, such as malformed JSON. 422 Unprocessable Content means the request was well-formed but failed validation, such as an email field that is not a valid address.
+
+Human: How should an API respond when a client is rate limited?
+Tiny Brain: Return 429 Too Many Requests with a Retry-After header saying how many seconds to wait. Many APIs also send headers showing the limit, the remaining requests, and when the window resets, so well-behaved clients can slow down before hitting the limit.
+
+Human: What is OpenAPI?
+Tiny Brain: OpenAPI is a standard format, written in YAML or JSON, for describing a REST API's endpoints, parameters, request bodies, and responses. Tools can turn it into interactive documentation, client libraries, and request validation, and FastAPI generates it automatically at /openapi.json.
+
+Human: When should you use WebSockets?
+Tiny Brain: Use WebSockets when the client and server both need to send messages at any time with low delay, such as chat apps, multiplayer games, and collaborative editors. If only the server needs to push updates, Server-Sent Events are simpler, and for rare updates, plain HTTP requests are enough.
+
+Human: How does the WebSocket handshake work?
+Tiny Brain: The client sends a normal HTTP GET request with the headers Upgrade: websocket, Connection: Upgrade, and a random Sec-WebSocket-Key. The server replies with status 101 Switching Protocols and a Sec-WebSocket-Accept value derived from that key. After that, the same TCP connection carries WebSocket frames in both directions.
+
+Human: How does Server-Sent Events reconnection work?
+Tiny Brain: The browser's EventSource automatically reconnects if the connection drops, waiting a retry interval the server can set. If events include an id field, the browser sends the last one in a Last-Event-ID header, so the server can resend anything the client missed.
+
+Human: How do you scale WebSocket connections across many servers?
+Tiny Brain: Each client stays connected to one server, so a message for a user may arrive at a different server than the one holding that user's socket. A shared publish-subscribe channel, such as Redis Pub/Sub or a message broker, delivers each message to every server, and each one forwards it to its own connected clients. Load balancers also need sticky sessions or connection-aware routing.
+
+Human: Why do WebSocket connections need heartbeats?
+Tiny Brain: Proxies, load balancers, and mobile networks often silently drop connections that look idle. Sending small ping and pong messages every 20 to 30 seconds keeps the connection alive and lets each side detect a dead connection quickly and reconnect.
+
+Human: What is the difference between a B-tree index and a hash index?
+Tiny Brain: A B-tree index keeps keys in sorted order, so it supports equality, range queries, sorting, and prefix matches. A hash index maps each key to a bucket, so it only supports exact equality lookups, although those can be very fast. That is why B-tree is the default index type in most relational databases.
+
+Human: What is the leftmost prefix rule for composite indexes?
+Tiny Brain: A composite index on (a, b, c) is sorted by a, then b, then c, so it can help queries that filter on a, on a and b, or on a, b, and c. It usually cannot help a query that filters only on b or c, because those values are not sorted on their own. Put the most commonly filtered and most selective columns first.
+
+Human: What is a covering index?
+Tiny Brain: A covering index contains every column a query needs, so the database can answer it from the index alone without reading the table rows. In PostgreSQL this appears as an index-only scan, and you can add extra columns with the INCLUDE clause.
+
+Human: What is index selectivity?
+Tiny Brain: Selectivity measures how well an index narrows down rows: a column with many distinct values, such as email, is highly selective, while a boolean column is not. The query planner skips an index with low selectivity because reading most of the table directly is faster.
+
+Human: When can adding an index hurt performance?
+Tiny Brain: Every index must be updated on each insert, update, and delete, so too many indexes slow down writes and use extra disk and memory. Indexes on rarely queried or low-selectivity columns add that cost without helping reads. Check real query plans before adding one.
+
+Human: What is a partial index?
+Tiny Brain: A partial index covers only the rows that match a condition, such as CREATE INDEX ON orders (created_at) WHERE status = 'pending'. It is smaller and faster to maintain than a full index, and it helps queries that use the same condition.
+
+Human: How do you read a query plan with EXPLAIN?
+Tiny Brain: EXPLAIN shows how the database plans to run a query, such as which indexes it uses and how it joins tables, and EXPLAIN ANALYZE also runs the query and reports real times and row counts. Watch for sequential scans on large tables, row estimates far from the actual counts, and slow nested loops.
+
+Human: What is a full table scan and when is it acceptable?
+Tiny Brain: A full table scan reads every row in a table to answer a query. It is slow on large tables when only a few rows are needed, but it is perfectly fine for small tables or queries that need most of the rows, where an index would only add extra work.
+
+Human: What is database connection pooling?
+Tiny Brain: Connection pooling keeps a set of open database connections that the application borrows for each request and returns afterward. This avoids creating a new connection every time, which involves a network handshake, authentication, and setting up server memory.
+
+Human: Why does connection pooling improve performance?
+Tiny Brain: Opening a database connection can take several milliseconds or more, which adds up quickly under load. Each connection also uses memory on the database server, so a pool both removes that setup delay and caps the total number of connections, protecting the database from overload.
+
+Human: How big should a database connection pool be?
+Tiny Brain: Bigger is not better, because a database can only run a limited number of queries at once, roughly proportional to its CPU cores. A pool of a few dozen connections usually outperforms one with hundreds, which mostly creates waiting and contention. Measure throughput and latency, and remember that every application instance has its own pool.
+
+Human: What is PgBouncer?
+Tiny Brain: PgBouncer is a lightweight connection pooler that sits between applications and PostgreSQL. In transaction pooling mode, a server connection is assigned to a client only for the duration of a transaction, so thousands of clients can share a small number of real connections.
+
+Human: What is the N+1 query problem?
+Tiny Brain: The N+1 problem happens when code runs one query to load a list of N records and then one more query for each record to load related data, such as each post's author. With 100 posts that is 101 queries instead of 1 or 2, and it is a very common cause of slow pages in ORMs.
+
+Human: How do you fix the N+1 query problem?
+Tiny Brain: Load related data in bulk, either with a JOIN or with a second query that fetches all related rows at once using WHERE id IN (list of ids). ORMs provide this as eager loading, such as select_related and prefetch_related in Django or joinedload in SQLAlchemy. Logging the number of queries per request helps catch it early.
+
+Human: What are the pros and cons of using an ORM?
+Tiny Brain: An ORM maps tables to classes, which speeds up development, reduces repetitive SQL, and protects against SQL injection by default. On the downside, it can hide inefficient queries such as N+1 problems and makes complex queries harder to tune. Most teams use an ORM for everyday work and write raw SQL for performance-critical queries.
+
+Human: How do prepared statements prevent SQL injection?
+Tiny Brain: A prepared statement sends the SQL with placeholders, such as WHERE email = $1, separately from the user's values. The database treats the values only as data, never as SQL code, so input like ' OR 1=1 -- cannot change the query.
+
+Human: When should you use optimistic locking instead of pessimistic locking?
+Tiny Brain: Pessimistic locking locks a row when you read it, for example with a SELECT FOR UPDATE query, so others must wait until you finish. Optimistic locking does not lock; it stores a version number and the update succeeds only if the version is unchanged, otherwise you retry. Optimistic locking suits rare conflicts, and pessimistic locking suits frequent ones.
+
+Human: What causes deadlocks in a database?
+Tiny Brain: A deadlock happens when two transactions each hold a lock the other needs, such as transaction A locking row 1 then row 2 while transaction B locks row 2 then row 1. The database detects this and aborts one of them. Locking rows in a consistent order and keeping transactions short prevents most deadlocks.
+
+Human: What is MVCC in databases?
+Tiny Brain: Multi-Version Concurrency Control keeps several versions of a row, so each transaction reads a consistent snapshot without blocking writers. Readers do not wait for writers and writers do not wait for readers, which greatly improves concurrency. PostgreSQL and MySQL's InnoDB both use MVCC.
+
+Human: How does a write-ahead log make transactions atomic and durable?
+Tiny Brain: Before changing data files, the database writes a description of each change to a sequential log on disk. After a crash, it replays committed changes from the log and discards incomplete ones, so every transaction is either fully applied or not at all. Writing sequentially to the log is also much faster than updating scattered pages.
+
+Human: What is replication lag with read replicas?
+Tiny Brain: Read replicas copy changes from the primary database asynchronously, so they can be slightly behind, often by milliseconds but sometimes by seconds. A user who updates a profile and immediately reads from a replica may see old data. Sending a user's reads to the primary right after their own writes avoids this.
+
+Human: When should you denormalize a database?
+Tiny Brain: Denormalize when reads greatly outnumber writes and joins have become a measured bottleneck, for example by storing a comment count on each post. The cost is keeping duplicated data in sync on every write. Start normalized and denormalize specific hot paths only when needed.
+
+Human: How do you run database migrations without downtime?
+Tiny Brain: Use the expand and contract approach: first add new columns or tables in a backward-compatible way, then deploy code that writes to both old and new structures. After backfilling data and moving all reads, remove the old structure in a later release. Avoid long locks on large tables, for example by creating indexes concurrently.
+
+Human: What is a soft delete?
+Tiny Brain: A soft delete marks a row as deleted, often with a deleted_at timestamp, instead of removing it. It allows undo and keeps history, but every query must filter out deleted rows and unique constraints need extra care.
+
+Human: Should you use UUIDs or auto-increment IDs as primary keys?
+Tiny Brain: Auto-increment integers are small, fast to index, and naturally ordered, but they reveal how many records exist and need a central database to generate them. UUIDs can be generated anywhere and are hard to guess, but random UUIDs fragment B-tree indexes. Time-ordered versions such as UUIDv7 combine global uniqueness with good index locality.
+
+Human: What is Redis?
+Tiny Brain: Redis is an open-source, in-memory data store that holds data structures such as strings, hashes, lists, sets, and sorted sets. Because it keeps data in RAM, typical operations finish in well under a millisecond. It is widely used for caching, sessions, rate limiting, queues, and leaderboards.
+
+Human: Why is Redis so fast even though it runs commands on one thread?
+Tiny Brain: Redis keeps all data in memory, uses efficient data structures, and runs commands one at a time on a single main thread, which avoids locks and context switches between threads. It handles thousands of connections with non-blocking network I/O, and newer versions can use extra threads for network reading and writing.
+
+Human: What is the cache-aside pattern?
+Tiny Brain: In cache-aside, also called lazy loading, the application first checks the cache, and on a miss it reads from the database and stores the result in the cache with a TTL. On writes, it updates the database and deletes the cached entry. Only data that is actually requested gets cached, which makes it the most common caching pattern.
+
+Human: What is the write-through caching pattern?
+Tiny Brain: In write-through caching, every write goes to the cache and the database at the same time, so the cache always holds the latest data. Reads are fast and consistent, but writes are slower, and the cache can fill with data that is never read.
+
+Human: What is write-behind caching?
+Tiny Brain: In write-behind, or write-back, caching, writes go only to the cache, which saves them to the database later in batches. Writes become very fast and the database sees less load, but recent changes can be lost if the cache fails before they are saved.
+
+Human: What is read-through caching?
+Tiny Brain: In read-through caching, the application always reads from the cache, and the cache itself loads missing data from the database. It works like cache-aside, but the loading logic lives in the cache layer or library rather than in application code.
+
+Human: How should you invalidate cached data after a database update?
+Tiny Brain: The usual approach is to update the database first and then delete the cache key, so the next read loads fresh data. Deleting is safer than updating the cached value, because two concurrent updates can leave the cache with the older one. A TTL on every key limits how long any stale value can survive.
+
+Human: How do you choose a TTL for cached data?
+Tiny Brain: Base the TTL on how stale the data can safely be: seconds for prices or stock levels, minutes for profile pages, and hours for rarely changing reference data. Adding a small random jitter to each TTL prevents many keys from expiring at the same moment.
+
+Human: What is a cache stampede?
+Tiny Brain: A cache stampede, or thundering herd, happens when a popular cached value expires and many requests miss the cache at once, all hitting the database together. Fixes include letting only one request rebuild the value while others wait, using a short lock, or refreshing popular keys shortly before they expire.
+
+Human: What is cache penetration?
+Tiny Brain: Cache penetration happens when requests ask for keys that do not exist in the database, so they always miss the cache and hit the database. Caching empty results for a short time or filtering requests with a Bloom filter of valid keys stops this, including when it is used as an attack.
+
+Human: What is a cache avalanche?
+Tiny Brain: A cache avalanche happens when many cache keys expire at the same time, or the cache server goes down, sending a flood of traffic to the database. Random TTL jitter, cache replication, and rate limiting requests to the database prevent it.
+
+Human: What are Redis eviction policies?
+Tiny Brain: When Redis reaches its maxmemory limit, the maxmemory-policy setting decides what to remove. allkeys-lru removes the least recently used keys, allkeys-lfu removes the least frequently used ones, volatile policies only consider keys with a TTL, and noeviction rejects new writes instead. For a pure cache, allkeys-lru or allkeys-lfu is a common choice.
+
+Human: What is the difference between RDB and AOF persistence in Redis?
+Tiny Brain: RDB saves point-in-time snapshots of the whole dataset, which are compact and quick to restart from, but you can lose changes made since the last snapshot. AOF appends every write command to a log, which loses at most about a second of data with the default fsync setting, at the cost of larger files. Many deployments enable both.
+
+Human: How do you implement a rate limiter with Redis?
+Tiny Brain: For a fixed window, run INCR on a key such as ratelimit:user42:minute and set an EXPIRE when the key is first created, rejecting requests once the count passes the limit. For a sliding window, store request timestamps in a sorted set and remove old entries before counting. A Lua script makes these steps atomic.
+
+Human: How do you build a distributed lock with Redis?
+Tiny Brain: Acquire the lock with SET lock:resource unique-value NX PX 30000, which succeeds only if the key does not exist and expires automatically after 30 seconds. Release it with a Lua script that deletes the key only if it still holds your unique value, so you never remove someone else's lock. For strict correctness, also use fencing tokens, because a paused client can outlive its lock.
+
+Human: How do you keep a cache consistent with the database?
+Tiny Brain: Perfect consistency is hard, so most systems accept brief staleness: write to the database, delete the cache key, and rely on TTLs as a safety net. For stronger guarantees, invalidate caches from the database's change stream using change data capture, or skip caching for data that must always be exact, such as account balances.
+
+Human: What is OAuth 2.0?
+Tiny Brain: OAuth 2.0 is a standard for delegated authorization: it lets a user grant an application limited access to their data on another service without sharing their password. The application receives an access token with specific scopes, such as permission to read a calendar, from an authorization server.
+
+Human: What are the roles in OAuth 2.0?
+Tiny Brain: The resource owner is the user, the client is the application requesting access, the authorization server authenticates the user and issues tokens, and the resource server hosts the protected API that accepts those tokens. In many systems, one company runs both servers.
+
+Human: How does the OAuth 2.0 authorization code flow work?
+Tiny Brain: The client redirects the user to the authorization server, where they log in and approve the requested scopes. The server redirects back with a short-lived authorization code, which the client exchanges for tokens at the token endpoint over a direct back-channel request. Tokens never appear in the browser's address bar.
+
+Human: What is PKCE in OAuth 2.0?
+Tiny Brain: PKCE, Proof Key for Code Exchange, protects the authorization code flow from stolen codes. The client creates a random secret called the code verifier and sends only its hash, the code challenge, at the start, then sends the verifier itself when exchanging the code. An attacker who intercepts the code cannot use it without the verifier.
+
+Human: How are the PKCE code verifier and code challenge created?
+Tiny Brain: The code verifier is a high-entropy random string of 43 to 128 characters. With the S256 method, the code challenge is the base64url encoding of the SHA-256 hash of the verifier. The plain method, which sends the verifier unchanged, should only be used when SHA-256 is unavailable.
+
+Human: Why should every OAuth client use PKCE?
+Tiny Brain: Mobile apps and single-page apps cannot keep a client secret, because their code runs on users' devices, so PKCE gives them protection that a secret cannot. Current OAuth security guidance recommends PKCE for all clients, including server-side apps, because it also blocks authorization code injection attacks.
+
+Human: Why is the OAuth implicit flow deprecated?
+Tiny Brain: The implicit flow returned access tokens directly in the redirect URL, where they could leak through browser history, logs, and referrer headers. The authorization code flow with PKCE gives single-page apps the same convenience without exposing tokens in URLs, so it has replaced the implicit flow.
+
+Human: What is the difference between OAuth 2.0 and OpenID Connect?
+Tiny Brain: OAuth 2.0 handles authorization, giving an application permission to access an API. OpenID Connect is a layer on top that adds authentication, returning an ID token, a JWT that says who the user is. Login with a third-party account is usually OpenID Connect.
+
+Human: What is the difference between access tokens and refresh tokens?
+Tiny Brain: An access token is short-lived, often 5 to 60 minutes, and is sent with every API request. A refresh token lasts much longer and is used only to get new access tokens from the authorization server. Short access tokens limit the damage if one leaks, while refresh tokens avoid making the user log in again.
+
+Human: What is refresh token rotation?
+Tiny Brain: With rotation, every time a refresh token is used, the server issues a new one and invalidates the old one. If an old refresh token is ever used again, the server knows it was stolen and can revoke the whole token family, logging out the attacker.
+
+Human: What are best practices for using JWTs?
+Tiny Brain: Keep access tokens short-lived, always verify the signature, and only accept the algorithm you expect. Check the exp, iss, and aud claims, and never put secrets in the payload, because it is only base64url-encoded, not encrypted. Use well-maintained libraries instead of writing JWT parsing yourself.
+
+Human: What is the JWT alg none attack?
+Tiny Brain: A JWT header names its signing algorithm, and some old libraries accepted alg set to none, meaning no signature at all. An attacker could then forge any token by editing the payload and removing the signature. Servers must reject none and only accept a fixed, expected algorithm.
+
+Human: What is the difference between HS256 and RS256 for JWTs?
+Tiny Brain: HS256 signs tokens with a shared secret, so every service that verifies tokens can also create them. RS256 signs with a private key and verifies with a public key, so many services can check tokens while only the authorization server can issue them. RS256 or ES256 is the better choice when several services verify tokens.
+
+Human: Where should a web app store access tokens?
+Tiny Brain: Storing tokens in localStorage exposes them to any script on the page, so a single XSS bug can steal them. A safer option is an HttpOnly, Secure, SameSite cookie, which JavaScript cannot read, combined with CSRF protection. Many apps use a backend-for-frontend so the browser never sees the tokens at all.
+
+Human: Why is it hard to revoke a JWT?
+Tiny Brain: A JWT is self-contained, so servers accept it until it expires without asking a central database. To revoke tokens early, keep their lifetime short, maintain a denylist of revoked token IDs, or check a per-user token version on sensitive actions.
+
+Human: Should you use session cookies or JWTs for authentication?
+Tiny Brain: Server-side sessions store a random ID in a cookie and keep the data on the server, so revoking access is easy and tokens stay small. JWTs let services verify identity without a shared session store, which helps across many services, but they are harder to revoke. For a single web app, plain sessions are often simpler and safer.
+
+Human: What do the HttpOnly, Secure, and SameSite cookie flags do?
+Tiny Brain: HttpOnly stops JavaScript from reading the cookie, which protects it from XSS. Secure sends the cookie only over HTTPS. SameSite controls whether the cookie is sent with cross-site requests: Strict never, Lax only on top-level navigation, and None always, which requires Secure.
+
+Human: What is a dangerous CORS misconfiguration?
+Tiny Brain: Reflecting any request's Origin header back in Access-Control-Allow-Origin while also allowing credentials lets any website make logged-in requests to your API and read the responses. Use an explicit allow-list of trusted origins, and never combine a wildcard with credentials.
+
+Human: Does CORS protect my API from attackers?
+Tiny Brain: No. CORS only tells browsers which websites may read your responses; tools like curl and backend servers ignore it completely. Your API still needs real authentication, authorization, and input validation.
+
+Human: What is the fixed window rate limiting algorithm?
+Tiny Brain: Fixed window counts requests in set time blocks, such as each calendar minute, and rejects requests over the limit. It is simple and cheap, but a client can send double the limit by bursting at the end of one window and the start of the next.
+
+Human: What is sliding window rate limiting?
+Tiny Brain: A sliding window log stores the timestamp of each request and counts those within the last period, which is exact but uses more memory. A sliding window counter estimates the rate by weighting the previous window's count, which is nearly as accurate and much cheaper. Both avoid the burst problem at fixed window edges.
+
+Human: What is the leaky bucket algorithm?
+Tiny Brain: Leaky bucket puts incoming requests into a queue that drains at a constant rate, like water leaking from a bucket, and drops requests when the queue is full. It smooths traffic into a steady flow, while the token bucket algorithm allows short bursts up to the bucket size.
+
+Human: How do you rate limit across many servers?
+Tiny Brain: Store counters in a shared, fast store such as Redis so every server sees the same counts, and use atomic operations or Lua scripts to avoid race conditions. For very high traffic, each server can enforce a local limit and periodically sync with the shared store, accepting small inaccuracies.
+
+Human: What should a rate limit be keyed on?
+Tiny Brain: Key limits on the most reliable identity available: the API key or user ID for authenticated requests, and the client IP address for anonymous ones. IP limits alone can block many users behind one network and can be dodged by attackers with many addresses, so combining several keys works best.
+
+Human: What is the difference between API keys and OAuth tokens?
+Tiny Brain: An API key is a long-lived secret that identifies an application, simple for server-to-server use but risky if leaked because it rarely expires. OAuth access tokens are short-lived, carry scopes, and can act on behalf of a specific user. Use API keys for simple internal or partner access, and OAuth when users grant access to their data.
+
+Human: How does HMAC request signing authenticate API calls?
+Tiny Brain: The client computes an HMAC of the request, usually the method, path, timestamp, and body, using a shared secret, and sends it in a header. The server recomputes the HMAC with the same secret and compares the two in constant time. Including a timestamp and rejecting old requests prevents replay attacks.
+
+Human: What is server-side request forgery?
+Tiny Brain: Server-side request forgery (SSRF) tricks a server into making HTTP requests to a URL the attacker chooses, such as internal services or cloud metadata endpoints that are not reachable from outside. Prevent it by allowing only specific destination hosts, blocking private IP ranges, and not following redirects blindly.
+
+Human: What is broken object level authorization?
+Tiny Brain: Broken object level authorization, also called IDOR, happens when an API checks that a user is logged in but not that they own the object they request. Changing /orders/1001 to /orders/1002 then shows another user's order. Every request must check ownership or permissions for the specific object.
+
+Human: What is a mass assignment vulnerability?
+Tiny Brain: Mass assignment happens when an API copies all fields from the request body into a database object, letting an attacker set fields like is_admin or balance. Prevent it by accepting only an explicit list of allowed fields, for example with strict request schemas.
+
+Human: What security headers should a web application send?
+Tiny Brain: Content-Security-Policy limits which scripts and resources can load, which greatly reduces XSS. Strict-Transport-Security forces HTTPS, and X-Content-Type-Options: nosniff stops browsers from guessing file types. Use frame-ancestors in CSP or X-Frame-Options to prevent clickjacking.
+
+Human: How should a password reset flow be designed?
+Tiny Brain: Send a single-use, random, short-lived token to the user's verified email, and store only a hash of it on the server. Show the same message whether or not the email exists so attackers cannot find accounts, and invalidate existing sessions after the password changes.
+
+Human: What is the difference between authentication and authorization?
+Tiny Brain: Authentication answers who you are, for example by checking a password or a token. Authorization answers what you are allowed to do, such as whether this user may delete this file. Authentication always comes first, and both are needed on every protected request.
+
+Human: What is role-based access control?
+Tiny Brain: Role-based access control (RBAC) gives permissions to roles, such as admin, editor, and viewer, and assigns roles to users. It is easy to understand and audit, while attribute-based access control decides using properties of the user, the resource, and the context for finer-grained rules.
+
+Human: What is an API gateway responsible for in security?
+Tiny Brain: An API gateway is a central entry point that can verify tokens, enforce rate limits, terminate TLS, and validate requests before they reach backend services. Centralizing these checks keeps them consistent, but each service should still check authorization for the data it owns.
+
+Human: How do you protect an API from brute-force login attempts?
+Tiny Brain: Rate limit login attempts per account and per IP address, add increasing delays or temporary lockouts after repeated failures, and offer multi-factor authentication. Return the same error for wrong usernames and wrong passwords so attackers cannot discover valid accounts.
+
+Human: What is multi-factor authentication?
+Tiny Brain: Multi-factor authentication requires two or more kinds of proof: something you know, such as a password, something you have, such as a phone or security key, or something you are, such as a fingerprint. Even if a password is stolen, the attacker still cannot log in without the second factor.
+
+Human: How should API secrets be stored and rotated?
+Tiny Brain: Keep secrets out of code and Git, and load them from environment variables or a secrets manager at run time. Give each service only the secrets it needs, and rotate them on a schedule and immediately after any suspected leak, supporting two valid keys during the switch so nothing breaks.
+
+Human: What is the principle of defense in depth?
+Tiny Brain: Defense in depth means using several independent layers of protection, such as firewalls, authentication, authorization, input validation, encryption, and monitoring. If one layer fails or has a bug, the others still limit what an attacker can do.
+
+Human: What is input validation at an API boundary?
+Tiny Brain: Every request should be checked against a strict schema for types, lengths, formats, and allowed values before the API uses it, rejecting anything else with a 400 or 422 error. Frameworks such as FastAPI with Pydantic do this automatically from type hints, which also documents the API.
