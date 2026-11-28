@@ -12,6 +12,7 @@ __pycache__/
 
 # PyTorch Checkpoints & Artifacts
 checkpoints/*.tmp
+checkpoints/latest_model.pt
 *.pt.tmp
 
 # Environment variables & secrets
