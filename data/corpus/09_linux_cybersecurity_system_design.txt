@@ -1,0 +1,91 @@
+# Linux administration, cybersecurity foundations, and distributed system design.
+
+Human: What is the difference between a process and a thread in Linux?
+Tiny Brain: A process has its own dedicated address space, file descriptor table, and memory isolated by the Linux kernel. A thread exists inside a process and shares memory, global variables, and open files with other threads, making inter-thread communication faster but requiring synchronization.
+
+Human: What does the chmod command do in Linux?
+Tiny Brain: The chmod command changes the read, write, and execute permissions of files and directories for the owner, group, and other users. For example, chmod 755 gives the owner full access and others read and execute permissions.
+
+Human: What is the difference between hard links and symbolic links in Linux?
+Tiny Brain: A hard link points directly to the inode of the file on disk, sharing the exact same data blocks and remaining valid even if the original name is deleted. A symbolic link is a separate file containing a pathname that redirects to the target, becoming broken if the target is moved.
+
+Human: What is a file descriptor in Linux?
+Tiny Brain: A file descriptor is an integer handle assigned by the kernel to represent an open file, socket, or pipe. By default, every process starts with 0 for standard input (stdin), 1 for standard output (stdout), and 2 for standard error (stderr).
+
+Human: What is the difference between a pipe and a redirect in Linux?
+Tiny Brain: A pipe (|) connects the standard output of one command directly into the standard input of another command in memory. A redirect (> or >>) sends the standard output of a command to a file on disk.
+
+Human: How does the Linux fork() system call work?
+Tiny Brain: The fork() system call duplicates the calling process, creating an exact child process with a distinct process ID. Modern Linux uses copy-on-write so memory pages are shared between parent and child until one of them modifies a page.
+
+Human: What is a zombie process in Linux?
+Tiny Brain: A zombie process has completed execution but remains in the process table because its parent has not yet read its exit status with wait(). It consumes no CPU or memory, only an entry in the system process table.
+
+Human: What is an orphan process in Linux?
+Tiny Brain: An orphan process is a process whose parent has terminated while the child is still executing. The Linux init system or systemd (PID 1) automatically adopts orphaned processes and reaps them when they finish.
+
+Human: What does the cron daemon do in Linux?
+Tiny Brain: The cron daemon is a background scheduler that executes commands and scripts automatically at specified intervals, dates, and times defined in crontab files.
+
+Human: What is the purpose of swap space in Linux?
+Tiny Brain: Swap space is a designated disk area that acts as an overflow for physical RAM. When physical RAM is near capacity, inactive memory pages are paged out to swap, preventing out-of-memory kernel crashes at the expense of disk speed.
+
+Human: What is SQL Injection and how is it prevented?
+Tiny Brain: SQL injection occurs when untrusted user input is directly concatenated into a database query, allowing an attacker to execute arbitrary SQL commands. It is prevented by using parameterized queries and prepared statements, which treat input strictly as literal data rather than executable code.
+
+Human: What is Cross-Site Scripting (XSS)?
+Tiny Brain: XSS occurs when an application includes unvalidated, untrusted data in a web page, allowing attackers to execute malicious JavaScript in the victim's browser. It can steal session cookies, capture keystrokes, or redirect users, and is prevented by context-aware HTML encoding and Content Security Policy headers.
+
+Human: What is Cross-Site Request Forgery (CSRF)?
+Tiny Brain: CSRF tricks an authenticated user's browser into sending unauthorized commands to a vulnerable web application where the user is currently logged in. It is prevented using anti-CSRF tokens, SameSite cookie attributes, and re-authentication for sensitive actions.
+
+Human: What is the difference between symmetric and asymmetric encryption?
+Tiny Brain: Symmetric encryption uses a single shared secret key for both encryption and decryption, making it fast and efficient for bulk data like AES. Asymmetric encryption uses a mathematically linked public-private key pair, where the public key encrypts and the private key decrypts, used in RSA and TLS.
+
+Human: What is the difference between hashing and encryption?
+Tiny Brain: Encryption is a two-way function designed to scramble data so it can later be decrypted back to plain text using a key. Hashing is a one-way mathematical function that maps arbitrary-length input to a fixed-length string, making it mathematically infeasible to reverse.
+
+Human: Why should passwords always be hashed with a salt?
+Tiny Brain: A salt is a unique random string appended to each password before hashing. It prevents attackers from using precomputed rainbow tables to reverse passwords and ensures that two users with identical passwords produce completely different hash digests.
+
+Human: What is a DDoS (Distributed Denial of Service) attack?
+Tiny Brain: A DDoS attack floods a target server, network, or application with overwhelming traffic from thousands of compromised distributed machines (a botnet). This exhausts bandwidth, CPU, or memory, making the service unavailable to legitimate users.
+
+Human: What is the principle of least privilege in security?
+Tiny Brain: The principle of least privilege states that every user, process, and system component must be granted only the minimum permissions necessary to perform its intended job. This limits the blast radius if credentials or systems are compromised.
+
+Human: What is a Man-in-the-Middle (MITM) attack?
+Tiny Brain: In a Man-in-the-Middle attack, an adversary secretly intercepts and potentially alters communication between two parties who believe they are communicating directly. It is prevented using end-to-end encryption and verified digital certificates via TLS/HTTPS.
+
+Human: What is the Zero Trust security model?
+Tiny Brain: Zero Trust operates on the principle of never trust, always verify. No user or device is trusted by default, even inside the internal corporate network, requiring continuous authentication, authorization, and encrypted traffic for every request.
+
+Human: What is the CAP Theorem in distributed systems?
+Tiny Brain: The CAP Theorem states that a distributed data store can simultaneously guarantee at most two of three properties: Consistency (every read receives the most recent write), Availability (every non-failing node returns a response), and Partition Tolerance (the system continues operating despite network message drops).
+
+Human: What is database sharding?
+Tiny Brain: Sharding horizontally partitions a large database table across multiple independent physical database instances based on a shard key, such as user ID. This distributes query and write load across machines to overcome single-server storage and CPU limits.
+
+Human: What is database replication and what are primary-replica setups?
+Tiny Brain: Database replication copies data across multiple database servers to enhance read throughput and fault tolerance. In a primary-replica architecture, all write operations go to the primary node, which replicates changes to secondary replica nodes dedicated to serving read queries.
+
+Human: What is a load balancer and how does it distribute traffic?
+Tiny Brain: A load balancer sits between clients and multiple backend servers, distributing incoming network traffic across the servers to optimize resource utilization, maximize throughput, and prevent server overload. Common algorithms include Round Robin, Least Connections, and IP Hash.
+
+Human: What is consistent hashing in distributed caching?
+Tiny Brain: Consistent hashing maps both servers and cache keys to positions on a conceptual 360-degree hash ring. When servers are added or removed, only k/n keys need to be remapped on average, preventing massive cache stampedes and minimizing redistribution.
+
+Human: What is the difference between a write-through and a write-back cache?
+Tiny Brain: In a write-through cache, data is written simultaneously to both the cache and the permanent database before acknowledging success, ensuring data consistency at higher write latency. In a write-back cache, data is written only to the cache first and asynchronously written to the database later, maximizing speed at the risk of data loss on crashes.
+
+Human: What is a message queue and why is it used in distributed systems?
+Tiny Brain: A message queue, such as Apache Kafka or RabbitMQ, provides asynchronous, decoupled communication between producers and consumers. It buffers high-volume spikes, guarantees message delivery, and decouples microservices so slow background jobs do not block user requests.
+
+Human: What is the circuit breaker pattern in microservices?
+Tiny Brain: The circuit breaker pattern detects downstream service failures and temporarily trips open, failing fast without hammering the failing service. Once the service recovers, the circuit moves to half-open to test traffic before closing, preventing cascading failures across the entire system.
+
+Human: What is horizontal scaling versus vertical scaling in system design?
+Tiny Brain: Vertical scaling upgrades an existing server with more CPU, RAM, or faster NVMe drives, which is simple but has hard physical and cost limits. Horizontal scaling adds more commodity servers behind a load balancer, providing virtually limitless growth and resilience against hardware failures.
+
+Human: What is the difference between latency and throughput?
+Tiny Brain: Latency is the time it takes for a single request to travel from sender to receiver and receive a response, measured in milliseconds. Throughput is the number of requests or volume of data the system can successfully process per unit of time, such as requests per second.
