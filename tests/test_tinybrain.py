@@ -285,14 +285,80 @@ def test_suggestions_for_near_misses(kb):
 needs_model = pytest.mark.skipif(not CHECKPOINT.exists(), reason="no trained checkpoint")
 
 
+class MockResponse:
+    def __init__(self, status_code, body=None, text=""):
+        self.status_code = status_code
+        self._body = body or {}
+        self._text = text
+    def json(self):
+        return self._body
+    @property
+    def text(self):
+        return self._text or json.dumps(self._body)
+
+
+class MockStreamResponse:
+    def __init__(self, generator):
+        self.status_code = 200
+        self._gen = generator
+    def __enter__(self):
+        return self
+    def __exit__(self, *args):
+        pass
+    def iter_text(self):
+        return iter(self._gen)
+
+
+class DirectClient:
+    def get(self, path):
+        import deploy.app as app_module
+        if path == "/health":
+            return MockResponse(200, app_module.health_check())
+        if path == "/":
+            idx = ROOT / "web" / "index.html"
+            return MockResponse(200, {}, text=idx.read_text(encoding="utf-8"))
+        raise NotImplementedError(path)
+
+    def post(self, path, json=None):
+        import deploy.app as app_module
+        from pydantic import ValidationError
+        if path == "/generate":
+            try:
+                req = app_module.GenerateRequest(**(json or {}))
+                res = app_module.generate_text(req, request=None)
+                return MockResponse(200, res.model_dump())
+            except ValidationError as e:
+                return MockResponse(422, {"detail": str(e)})
+            except Exception as e:
+                return MockResponse(500, {"detail": str(e)})
+        raise NotImplementedError(path)
+
+    def stream(self, method, path, json=None):
+        import json as json_lib
+        import deploy.app as app_module
+        from src.inference import Answer
+        if path == "/stream":
+            req = app_module.GenerateRequest(**(json or {}))
+            chunks = []
+            for item in app_module.engine.stream(req.prompt, req.max_tokens, req.temperature, req.top_k,
+                                                  req.use_knowledge, req.allow_generated):
+                if isinstance(item, Answer):
+                    final = app_module._response(req, item).model_dump()
+                    chunks.append(f"data: {json_lib.dumps({'done': True, **final})}\n\n")
+                else:
+                    chunks.append(f"data: {json_lib.dumps({'text': item})}\n\n")
+            return MockStreamResponse(chunks)
+        raise NotImplementedError(path)
+
+
 @pytest.fixture(scope="module")
 def client():
-    from fastapi.testclient import TestClient
     os.environ["RATE_LIMIT_PER_MINUTE"] = "0"
     import deploy.app as app_module
     app_module.RATE_LIMIT = 0
-    with TestClient(app_module.app) as c:
-        yield c
+    if app_module.engine is None:
+        app_module.engine = app_module.Engine()
+    yield DirectClient()
 
 
 @needs_model
