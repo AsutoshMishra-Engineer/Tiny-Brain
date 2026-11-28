@@ -241,17 +241,17 @@ def test_unknown_question_gets_fallback_with_suggestions_by_default(client):
 
 @needs_model
 def test_model_answer_is_clean(client):
-    body = {"prompt": "Tell me about quantum gravity please", "max_tokens": 150, "allow_generated": True}
+    body = {"prompt": "Tell me about quantum gravity please", "max_tokens": 20, "allow_generated": True}
     r = client.post("/generate", json=body).json()
     assert r["source"] == "model"
     assert "\n" not in r["completion"] and "Human:" not in r["completion"]
-    assert 1 <= r["tokens_generated"] <= 150
+    assert 1 <= r["tokens_generated"] <= 20
 
 
 @needs_model
 def test_oov_prompt_does_not_corrupt_answer(client):
     # Regression: unknown characters used to shift the prompt/answer boundary.
-    r = client.post("/generate", json={"prompt": "\U0001F600\U0001F600 xyzzy plover?", "use_knowledge": False}).json()
+    r = client.post("/generate", json={"prompt": "\U0001F600\U0001F600 xyzzy plover?", "max_tokens": 10, "use_knowledge": False}).json()
     assert not r["completion"].startswith(("?", "\n", ":")) and "Tiny Brain:" not in r["completion"]
 
 

@@ -1,0 +1,242 @@
+# Data structures and algorithms: arrays, linked lists, stacks, hashing, trees, graphs, sorting, dynamic programming, and complexity.
+# Basic definitions (array, stack, queue, binary search, quicksort, merge sort) live in 03_programming.txt.
+
+Human: What is the time complexity of accessing an element in an array?
+Tiny Brain: Accessing an array element by index takes O(1) time. The address is computed directly as the base address plus the index times the element size, so no searching is needed.
+
+Human: What is a dynamic array?
+Tiny Brain: A dynamic array grows automatically by allocating a larger block, usually about twice the size, and copying the old elements into it. Appending is O(1) amortized. Python lists, C++ vectors, and Java ArrayLists are dynamic arrays.
+
+Human: What does amortized time complexity mean?
+Tiny Brain: Amortized complexity is the average cost per operation over a worst-case sequence of operations. A dynamic array resize costs O(n), but it happens so rarely that each append averages out to O(1).
+
+Human: What is the two pointer technique?
+Tiny Brain: The two pointer technique uses two indices that move through an array, often from both ends toward the middle. For example, finding a pair that sums to a target in a sorted array takes O(n) time this way instead of O(n^2).
+
+Human: What is the sliding window technique?
+Tiny Brain: A sliding window keeps track of a contiguous range of an array or string, extending the right edge and shrinking the left edge as needed. It solves problems such as the longest substring without repeating characters in O(n) time.
+
+Human: What is a prefix sum array?
+Tiny Brain: A prefix sum array stores at position i the sum of the first i elements. After O(n) preprocessing, the sum of any range from l to r is prefix[r + 1] - prefix[l], which takes O(1) time.
+
+Human: What is Kadane's algorithm?
+Tiny Brain: Kadane's algorithm finds the maximum sum of a contiguous subarray in O(n) time. At each element it keeps the best sum ending there, current = max(x, current + x), and tracks the largest value seen.
+
+Human: How do you find duplicates in an array efficiently?
+Tiny Brain: Insert each element into a hash set and report any element that is already present, which takes O(n) time and O(n) extra space. If extra space is not allowed, sort the array in O(n log n) time and compare neighbors.
+
+Human: How is a two-dimensional array stored in memory?
+Tiny Brain: Memory is one-dimensional, so a 2D array is laid out row by row (row-major order, as in C) or column by column (column-major order, as in Fortran). Visiting elements in storage order is faster because it uses the CPU cache well.
+
+Human: What is the difference between an array and a linked list?
+Tiny Brain: An array stores elements contiguously, so indexing is O(1) but inserting in the middle is O(n). A linked list stores nodes connected by pointers, so reaching an element is O(n) but inserting or deleting at a known node is O(1).
+
+Human: What is a doubly linked list?
+Tiny Brain: In a doubly linked list each node stores pointers to both the next and the previous node. This allows traversal in both directions and O(1) deletion of a given node, at the cost of extra memory per node.
+
+Human: What is a circular linked list?
+Tiny Brain: In a circular linked list the last node points back to the first instead of to null. It is useful for round-robin tasks, such as cycling through processes in a scheduler.
+
+Human: How do you reverse a linked list?
+Tiny Brain: Walk through the list with three pointers, prev, curr, and next, and point each node's next field back to prev. This takes O(n) time and O(1) extra space.
+
+Human: How do you detect a cycle in a linked list?
+Tiny Brain: Use Floyd's tortoise and hare algorithm: move a slow pointer one step and a fast pointer two steps at a time. If there is a cycle the two pointers eventually meet, and if the fast pointer reaches the end there is none. It runs in O(n) time with O(1) space.
+
+Human: How do you find the middle of a linked list?
+Tiny Brain: Move a slow pointer one step and a fast pointer two steps at a time. When the fast pointer reaches the end, the slow pointer is at the middle, all in a single pass.
+
+Human: How do you merge two sorted linked lists?
+Tiny Brain: Compare the heads of both lists, attach the smaller node to the result, and advance that list, repeating until one list is empty. Then attach the rest of the other list. This takes O(n + m) time.
+
+Human: How do you check if parentheses are balanced?
+Tiny Brain: Scan the string with a stack, pushing every opening bracket and popping on every closing bracket to check that the pair matches. The string is balanced if every pop matches and the stack is empty at the end.
+
+Human: What is a deque?
+Tiny Brain: A deque, or double-ended queue, allows insertion and removal at both the front and the back in O(1) time. In Python it is available as collections.deque.
+
+Human: What is a priority queue?
+Tiny Brain: A priority queue always removes the element with the highest (or lowest) priority first, rather than the oldest one. It is usually implemented with a binary heap, giving O(log n) insertion and removal.
+
+Human: What is a monotonic stack?
+Tiny Brain: A monotonic stack keeps its elements in increasing or decreasing order by popping anything that breaks the order before pushing. It finds the next greater element for every item in an array in O(n) total time.
+
+Human: How do you implement a queue using two stacks?
+Tiny Brain: Push new items onto an input stack. To dequeue, pop from an output stack, and when the output stack is empty first move every item from the input stack into it. Each item moves at most once, so operations are O(1) amortized.
+
+Human: What is the call stack?
+Tiny Brain: The call stack stores a frame for each active function call, holding its local variables and return address. Very deep or infinite recursion fills it up and causes a stack overflow error.
+
+Human: What is a hash function?
+Tiny Brain: A hash function maps a key, such as a string, to an integer that is used as an index into a table. A good hash function is fast and spreads keys evenly so few keys land in the same slot.
+
+Human: What is a hash collision and how is it handled?
+Tiny Brain: A collision happens when two keys hash to the same slot. Chaining stores a small list of entries in each slot, while open addressing searches for another free slot, for example with linear probing.
+
+Human: What is the worst-case time of a hash table lookup?
+Tiny Brain: In the worst case every key collides and a lookup takes O(n) time. With a good hash function and resizing, the average lookup is O(1).
+
+Human: What is load factor in a hash table?
+Tiny Brain: The load factor is the number of stored entries divided by the number of slots. When it passes a threshold, such as 0.75 in Java's HashMap, the table is resized and all entries are rehashed to keep lookups fast.
+
+Human: What are the types of tree traversal?
+Tiny Brain: Inorder visits left subtree, node, then right subtree. Preorder visits the node first, postorder visits it last, and level-order visits nodes level by level using a queue.
+
+Human: Why does inorder traversal of a binary search tree give sorted output?
+Tiny Brain: Inorder traversal visits the left subtree, then the node, then the right subtree. In a binary search tree everything on the left is smaller and everything on the right is larger, so the values come out in ascending order.
+
+Human: What is the height of a binary tree?
+Tiny Brain: The height is the number of edges on the longest path from the root down to a leaf. A balanced tree with n nodes has height of about log2(n), while a completely unbalanced one has height n - 1.
+
+Human: What is a balanced binary tree?
+Tiny Brain: A binary tree is height-balanced when, at every node, the heights of the left and right subtrees differ by at most one. Balance keeps the height near log n, so search, insertion, and deletion stay O(log n).
+
+Human: What is an AVL tree?
+Tiny Brain: An AVL tree is a self-balancing binary search tree, introduced by Adelson-Velsky and Landis in 1962. After each insertion or deletion it uses rotations to keep every node's balance factor at -1, 0, or 1, guaranteeing O(log n) operations.
+
+Human: What is a red-black tree?
+Tiny Brain: A red-black tree is a self-balancing binary search tree in which nodes are colored red or black under rules that keep the height at most 2 log2(n + 1). It is commonly used to implement C++ std::map and Java TreeMap.
+
+Human: What is the worst case of a binary search tree?
+Tiny Brain: If keys are inserted in sorted order, an unbalanced binary search tree becomes a chain like a linked list. Search, insertion, and deletion then take O(n) time, which is why self-balancing trees exist.
+
+Human: What is a heap?
+Tiny Brain: A heap is a complete binary tree where every parent is greater than or equal to its children (a max-heap) or less than or equal to them (a min-heap). It is stored in an array, with the children of index i at positions 2i + 1 and 2i + 2.
+
+Human: How long does it take to build a heap?
+Tiny Brain: Building a heap from an unsorted array takes O(n) time using bottom-up heapify. This is faster than inserting the n elements one at a time, which takes O(n log n).
+
+Human: What is a trie?
+Tiny Brain: A trie, or prefix tree, stores strings character by character along paths from the root. Looking up a word takes time proportional to its length, which makes tries useful for autocomplete and spell checking.
+
+Human: What is a segment tree?
+Tiny Brain: A segment tree is a binary tree built over an array where each node stores a summary, such as the sum or minimum, of a range. It answers range queries and handles updates in O(log n) time after O(n) construction.
+
+Human: What is a B-tree?
+Tiny Brain: A B-tree is a balanced search tree whose nodes hold many keys and have many children, which keeps the tree very shallow. Few levels means few disk reads, so databases and file systems use B-trees and B+ trees for indexes.
+
+Human: What is the lowest common ancestor in a tree?
+Tiny Brain: The lowest common ancestor of two nodes is the deepest node that has both of them as descendants. In a binary search tree, start at the root and go left if both values are smaller, right if both are larger, and stop otherwise.
+
+Human: What is the difference between a full and a complete binary tree?
+Tiny Brain: In a full binary tree every node has either zero or two children. In a complete binary tree every level is filled except possibly the last, which is filled from left to right, as in a heap.
+
+Human: How are graphs represented in memory?
+Tiny Brain: An adjacency matrix uses a V x V grid, taking O(V^2) space but checking any edge in O(1). An adjacency list stores each vertex's neighbors and uses O(V + E) space, which is better for sparse graphs.
+
+Human: What is the difference between a directed and an undirected graph?
+Tiny Brain: In a directed graph each edge goes one way, like a one-way street, while in an undirected graph each edge works in both directions. Either kind can be weighted, meaning each edge carries a cost such as distance.
+
+Human: What is the time complexity of BFS and DFS?
+Tiny Brain: Both breadth-first and depth-first search take O(V + E) time with an adjacency list, because each vertex and each edge is processed a constant number of times. With an adjacency matrix they take O(V^2).
+
+Human: How do you find the shortest path in an unweighted graph?
+Tiny Brain: Run breadth-first search from the source. BFS explores vertices in order of distance, so the first time it reaches a vertex is along a path with the fewest edges.
+
+Human: What is Dijkstra's algorithm?
+Tiny Brain: Dijkstra's algorithm finds the shortest paths from one source in a graph with non-negative edge weights. It repeatedly takes the closest unvisited vertex from a priority queue and relaxes its edges, running in O((V + E) log V) with a binary heap.
+
+Human: Why does Dijkstra's algorithm fail with negative edge weights?
+Tiny Brain: Dijkstra assumes that once a vertex is taken from the queue its distance is final. A negative edge found later could still shorten that distance, so the result can be wrong, and Bellman-Ford should be used instead.
+
+Human: What is the Bellman-Ford algorithm?
+Tiny Brain: Bellman-Ford finds shortest paths from one source by relaxing every edge V - 1 times, taking O(VE) time. It works with negative edge weights, and if one more pass still improves a distance, the graph has a negative cycle.
+
+Human: What is the Floyd-Warshall algorithm?
+Tiny Brain: Floyd-Warshall finds the shortest paths between every pair of vertices using dynamic programming. It tries each vertex as an intermediate stop and runs in O(V^3) time.
+
+Human: What is topological sorting?
+Tiny Brain: A topological sort orders the vertices of a directed acyclic graph so that every edge u to v puts u before v. It is computed with Kahn's algorithm or DFS finishing order, and it is used to schedule tasks with dependencies.
+
+Human: How do you detect a cycle in a directed graph?
+Tiny Brain: Run DFS and mark vertices that are on the current recursion path. Reaching a vertex that is still on the path means there is a cycle. Alternatively, if Kahn's algorithm cannot process every vertex, the graph has a cycle.
+
+Human: What is a minimum spanning tree?
+Tiny Brain: A minimum spanning tree connects all vertices of a connected, weighted, undirected graph using the smallest possible total edge weight and no cycles. It always has exactly V - 1 edges.
+
+Human: What is the difference between Prim's and Kruskal's algorithm?
+Tiny Brain: Kruskal's algorithm sorts all edges and adds the cheapest one that does not form a cycle, using union-find, in O(E log E) time. Prim's algorithm grows one tree from a starting vertex, always adding the cheapest edge leaving it, in O(E log V) time with a binary heap.
+
+Human: What is union-find?
+Tiny Brain: Union-find, or disjoint set union, tracks which elements belong to the same group with two operations, find and union. With path compression and union by rank, each operation runs in nearly constant amortized time.
+
+Human: What is a bipartite graph?
+Tiny Brain: A bipartite graph's vertices can be split into two groups so that every edge connects the two groups. You can test it by coloring vertices with two colors using BFS, and a graph is bipartite exactly when it has no odd-length cycle.
+
+Human: Which sorting algorithms are stable?
+Tiny Brain: A stable sort keeps equal elements in their original relative order. Merge sort, insertion sort, and bubble sort are stable, while quicksort, heap sort, and selection sort usually are not.
+
+Human: What is insertion sort?
+Tiny Brain: Insertion sort builds a sorted section one element at a time by inserting each new element into its correct place. It takes O(n^2) time in the worst case but O(n) on nearly sorted data, which makes it good for small or almost sorted arrays.
+
+Human: What is selection sort?
+Tiny Brain: Selection sort repeatedly finds the smallest element in the unsorted part and swaps it to the front. It always makes O(n^2) comparisons but at most n - 1 swaps.
+
+Human: What is heap sort?
+Tiny Brain: Heap sort builds a max-heap, then repeatedly swaps the root to the end of the array and restores the heap. It runs in O(n log n) time in every case and uses O(1) extra space, but it is not stable.
+
+Human: What is the worst case of quicksort and how is it avoided?
+Tiny Brain: Quicksort takes O(n^2) time when the pivot is always the smallest or largest element, for example on sorted input with the first element as pivot. Choosing a random pivot or the median of three elements makes this very unlikely.
+
+Human: What is the lower bound for comparison-based sorting?
+Tiny Brain: Any sort that only compares elements needs at least on the order of n log n comparisons in the worst case. A comparison sort must distinguish all n! possible orderings, and a binary decision tree with n! leaves has height of about n log n.
+
+Human: What is counting sort?
+Tiny Brain: Counting sort counts how many times each key appears and uses those counts to place elements in order. It runs in O(n + k) time, where k is the range of keys, so it is fast when keys are small integers.
+
+Human: What is radix sort?
+Tiny Brain: Radix sort sorts numbers digit by digit, starting from the least significant digit, using a stable sort such as counting sort for each digit. It runs in O(d(n + k)) time for d digits in base k.
+
+Human: Which sorting algorithm does Python use?
+Tiny Brain: Python's built-in sort is based on Timsort, a hybrid of merge sort and insertion sort that takes advantage of already sorted runs in the data. It is stable, takes O(n log n) in the worst case, and O(n) on data that is already sorted.
+
+Human: What is the time complexity of binary search and what does it need?
+Tiny Brain: Binary search runs in O(log n) time because each step halves the search range. It requires the data to be sorted and to support fast access by index, such as an array.
+
+Human: What is memoization?
+Tiny Brain: Memoization stores the result of each function call so repeated calls with the same arguments return instantly. It turns a naive recursive Fibonacci from O(2^n) time into O(n).
+
+Human: What is the difference between memoization and tabulation?
+Tiny Brain: Memoization is top-down: you write the recursive solution and cache results as they are computed. Tabulation is bottom-up: you fill a table from the smallest subproblems upward with loops, which avoids recursion depth limits.
+
+Human: What are overlapping subproblems and optimal substructure?
+Tiny Brain: Overlapping subproblems means the same smaller problems are solved again and again. Optimal substructure means the best solution can be built from the best solutions of its subproblems. When both hold, dynamic programming applies.
+
+Human: What is the 0/1 knapsack problem?
+Tiny Brain: Given items with weights and values and a bag with a weight limit, choose items to maximize total value, taking each item at most once. Dynamic programming solves it in O(nW) time, where n is the number of items and W is the capacity.
+
+Human: What is the longest common subsequence problem?
+Tiny Brain: The longest common subsequence is the longest sequence of characters that appears in both strings in the same order, though not necessarily next to each other. Dynamic programming solves it with an m x n table in O(mn) time.
+
+Human: What is edit distance?
+Tiny Brain: Edit distance, or Levenshtein distance, is the minimum number of insertions, deletions, and substitutions needed to turn one string into another. It is computed with dynamic programming in O(mn) time and is used in spell checkers.
+
+Human: What is the coin change problem?
+Tiny Brain: The coin change problem asks for the fewest coins that add up to a given amount, and dynamic programming solves it in O(amount x number of coins) time. A greedy approach can fail: with coins 1, 3, and 4, greedy makes 6 as 4 + 1 + 1, but 3 + 3 uses only two coins.
+
+Human: What is a greedy algorithm?
+Tiny Brain: A greedy algorithm makes the choice that looks best at each step without reconsidering it. It gives optimal results for problems such as activity selection, Huffman coding, and minimum spanning trees, but not for every problem.
+
+Human: What is divide and conquer?
+Tiny Brain: Divide and conquer splits a problem into smaller independent parts, solves each part recursively, and combines the results. Merge sort, quicksort, and binary search all follow this pattern.
+
+Human: What is backtracking?
+Tiny Brain: Backtracking builds a solution one choice at a time and undoes a choice as soon as it cannot lead to a valid answer. It is used for problems such as N-Queens, Sudoku, and generating all permutations.
+
+Human: What is the master theorem?
+Tiny Brain: The master theorem gives the running time of recurrences of the form T(n) = aT(n/b) + f(n), which describe divide and conquer algorithms. For merge sort, T(n) = 2T(n/2) + O(n), which solves to O(n log n).
+
+Human: What is the difference between Big O, Big Omega, and Big Theta?
+Tiny Brain: Big O gives an upper bound on growth, Big Omega gives a lower bound, and Big Theta gives a tight bound where both match. For example, merge sort is Theta(n log n) because it always takes that long.
+
+Human: What is space complexity?
+Tiny Brain: Space complexity measures how much extra memory an algorithm uses as the input grows. It includes data structures you create and the recursion stack, so a recursion that goes n levels deep uses O(n) space.
+
+Human: What are the common time complexities from fastest to slowest?
+Tiny Brain: From fastest to slowest: O(1) constant, O(log n) logarithmic, O(n) linear, O(n log n), O(n^2) quadratic, O(2^n) exponential, and O(n!) factorial.
+
+Human: What is the difference between P and NP?
+Tiny Brain: P is the class of problems that can be solved in polynomial time. NP is the class whose solutions can be checked in polynomial time. Whether P equals NP is one of the biggest open questions in computer science.
+
+Human: What is an NP-complete problem?
+Tiny Brain: An NP-complete problem is in NP, and every other NP problem can be reduced to it in polynomial time. Boolean satisfiability (SAT) and the decision version of the travelling salesman problem are examples, and no polynomial-time algorithm is known for any of them.
