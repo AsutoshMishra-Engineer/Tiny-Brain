@@ -5,122 +5,116 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tiny Brain — Autonomous AI Model</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
-  <!-- Clean Top Navigation -->
-  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between">
+  
+  <!-- Sleek Top Header -->
+  <header class="border-b border-slate-800/80 bg-slate-900/40 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-8 py-3.5 flex items-center justify-between">
     <div class="flex items-center space-x-3">
-      <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/30 text-lg">🧠</div>
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/25 text-lg">
+        🧠
+      </div>
       <div>
-        <h1 class="text-base font-semibold leading-tight text-white">Tiny Brain</h1>
-        <p class="text-xs text-slate-400">Autonomous Decoder-Only Transformer (Zero Paid APIs)</p>
+        <div class="flex items-center space-x-2">
+          <h1 class="text-sm sm:text-base font-semibold leading-tight text-white tracking-tight">Tiny Brain</h1>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-950/80 text-indigo-400 border border-indigo-800/50 font-mono">v1.0</span>
+        </div>
+        <p class="text-xs text-slate-400">Custom Autonomous AI • 817K Parameters</p>
       </div>
     </div>
     
-    <div class="flex items-center space-x-3">
-      <!-- Mode Toggle (Only on Cloud site) -->
-      <div id="mode-switcher" class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-700 text-xs shadow-inner">
-        <button id="btn-cloud" class="px-3 py-1 rounded-lg transition font-medium bg-indigo-600 text-white shadow-sm flex items-center space-x-1.5">
-          <span>☁️</span>
-          <span>Cloud 24/7</span>
-        </button>
-        <button id="btn-laptop" class="px-3 py-1 rounded-lg transition font-medium text-slate-400 hover:text-white flex items-center space-x-1.5">
-          <span>⚡</span>
-          <span>Laptop Turbo</span>
-        </button>
+    <div class="flex items-center space-x-2.5">
+      <!-- Live Status Badge -->
+      <div id="status-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 shadow-sm transition">
+        <span id="status-dot" class="w-2 h-2 mr-2 bg-emerald-400 rounded-full animate-pulse"></span>
+        <span id="status-text">Online</span>
       </div>
 
-      <!-- Live Status Badge -->
-      <span id="status-badge" class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700 shadow-sm transition">
-        <span id="status-dot" class="w-2 h-2 mr-2 bg-slate-400 rounded-full"></span>
-        <span id="status-text">Connecting...</span>
-      </span>
-
-      <!-- Clear Chat -->
-      <button id="clear-btn" class="text-xs text-slate-400 hover:text-rose-400 border border-slate-800 hover:border-rose-900 px-3 py-1.5 rounded-lg transition">
-        Clear
+      <!-- Clear Button -->
+      <button id="clear-btn" title="Clear Conversation" class="text-xs text-slate-400 hover:text-rose-400 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-rose-900/60 px-3 py-1.5 rounded-lg transition flex items-center space-x-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        <span class="hidden sm:inline">Clear</span>
       </button>
     </div>
   </header>
 
-  <!-- Laptop Tunnel Bar (Only shown on Cloud site when Laptop mode is clicked) -->
-  <div id="laptop-bar" class="hidden bg-slate-900/90 border-b border-indigo-900/50 px-6 py-2 flex flex-wrap items-center justify-between text-xs text-slate-300 gap-2">
-    <div class="flex items-center space-x-2 flex-1 max-w-xl">
-      <span class="text-indigo-400 font-medium">⚡ Tunnel URL:</span>
-      <input 
-        id="tunnel-url-input" 
-        type="text" 
-        placeholder="Paste your https://...trycloudflare.com URL" 
-        class="flex-1 bg-slate-950 border border-slate-700 rounded px-2.5 py-1 text-slate-200 focus:outline-none focus:border-indigo-500 text-xs font-mono"
-      />
-      <button id="save-tunnel-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded transition text-xs">
-        Connect
-      </button>
-    </div>
-    <span class="text-slate-400 text-[11px]">Running on laptop CPU via Cloudflare Tunnel</span>
-  </div>
-
   <!-- Main Chat Container -->
-  <main class="flex-1 max-w-3xl w-full mx-auto p-4 flex flex-col">
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 flex flex-col justify-between overflow-hidden">
+    
     <!-- Messages Scroll Area -->
-    <div id="chat-box" class="flex-1 overflow-y-auto space-y-4 pb-4">
-      <!-- Welcome message -->
-      <div class="flex items-start space-x-3">
-        <div class="w-8 h-8 rounded-full bg-indigo-900 border border-indigo-700 flex items-center justify-center text-xs">🧠</div>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-4 max-w-xl text-sm leading-relaxed">
-          <p class="font-medium text-indigo-400 mb-1">Tiny Brain</p>
-          <p>Hello! I am <strong>Tiny Brain</strong>, an autonomous AI model built from scratch with 817,024 parameters.</p>
-          <p id="welcome-subtext" class="mt-2 text-xs text-slate-400">
-            Connecting to AI engine...
+    <div id="chat-box" class="flex-1 overflow-y-auto space-y-5 pb-6 custom-scrollbar pr-1">
+      
+      <!-- Welcome card -->
+      <div class="flex items-start space-x-3.5">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-700 to-violet-600 flex items-center justify-center text-xs shadow-md shrink-0">🧠</div>
+        <div class="bg-slate-900/90 border border-slate-800/90 rounded-2xl rounded-tl-sm p-4 sm:p-5 max-w-xl text-sm leading-relaxed shadow-sm">
+          <p class="font-semibold text-indigo-400 mb-1.5">Tiny Brain</p>
+          <p class="text-slate-300">
+            Hello! I am <strong>Tiny Brain</strong>, a Transformer language model designed and trained from absolute scratch with zero third-party APIs.
           </p>
+          <p class="text-slate-400 text-xs mt-2.5">
+            Click any topic below or ask me your own question:
+          </p>
+          
+          <!-- Quick Suggestion Pills -->
+          <div class="flex flex-wrap gap-2 mt-3.5">
+            <button class="suggestion-pill text-xs bg-slate-800/90 hover:bg-indigo-900/40 text-slate-300 hover:text-indigo-300 border border-slate-700/80 hover:border-indigo-600/50 px-3 py-1.5 rounded-lg transition text-left">
+              💡 What is Tiny Brain?
+            </button>
+            <button class="suggestion-pill text-xs bg-slate-800/90 hover:bg-indigo-900/40 text-slate-300 hover:text-indigo-300 border border-slate-700/80 hover:border-indigo-600/50 px-3 py-1.5 rounded-lg transition text-left">
+              💡 How do you think?
+            </button>
+            <button class="suggestion-pill text-xs bg-slate-800/90 hover:bg-indigo-900/40 text-slate-300 hover:text-indigo-300 border border-slate-700/80 hover:border-indigo-600/50 px-3 py-1.5 rounded-lg transition text-left">
+              💡 Can a B.Tech student build AI?
+            </button>
+          </div>
         </div>
       </div>
+
     </div>
 
-    <!-- Input Form -->
-    <div class="mt-4 pt-2 border-t border-slate-800">
-      <form id="chat-form" class="flex space-x-3">
-        <input 
+    <!-- User Input Section -->
+    <div class="pt-2">
+      <form id="chat-form" class="relative flex items-center bg-slate-900/90 border border-slate-800 focus-within:border-indigo-500 rounded-2xl p-1.5 transition shadow-lg shadow-black/40">
+        <textarea 
           id="prompt-input" 
-          type="text" 
-          placeholder="Ask Tiny Brain something (e.g. Human: What is Tiny Brain?)..."
-          class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 transition text-white placeholder-slate-500"
-          autocomplete="off"
+          rows="1"
+          placeholder="Message Tiny Brain... (Press Enter to send)"
+          class="flex-1 bg-transparent px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none resize-none max-h-32"
           required
-        />
+        ></textarea>
+        
         <button 
           type="submit" 
           id="send-btn"
-          class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-6 py-3 rounded-xl text-sm transition flex items-center space-x-2 shadow-lg shadow-indigo-600/30 disabled:opacity-50"
+          title="Send Message"
+          class="bg-indigo-600 hover:bg-indigo-500 text-white w-9 h-9 rounded-xl flex items-center justify-center transition shadow-md shadow-indigo-600/30 disabled:opacity-40 disabled:hover:bg-indigo-600 shrink-0 mr-1"
         >
-          <span>Send</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
       </form>
-      <div class="flex justify-between items-center mt-2 px-1 text-xs text-slate-500">
-        <span id="active-engine-note">Engine: Initializing...</span>
-        <span>Zero Paid APIs • Self-Hosted Weights</span>
+      
+      <div class="flex justify-between items-center mt-2.5 px-2 text-[11px] text-slate-500">
+        <span>Self-Hosted Weights (Pure PyTorch)</span>
+        <span>Hosted 24/7 on Cloudflare & Render</span>
       </div>
     </div>
+
   </main>
 
   <script>
-    // 1. Check if running directly on laptop (localhost:8000)
+    // Automatic backend resolution: localhost if local, Render cloud if hosted
     const isLocalhost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-    
-    // Cloud URL (Render 24/7)
-    const CLOUD_URL = "https://tiny-brain-fwy3.onrender.com";
-    let LAPTOP_URL = localStorage.getItem("tinybrain_laptop_tunnel") || "http://localhost:8000";
-    let activeMode = isLocalhost ? "laptop" : (localStorage.getItem("tinybrain_mode") || "cloud");
-
-    const modeSwitcher = document.getElementById("mode-switcher");
-    const btnCloud = document.getElementById("btn-cloud");
-    const btnLaptop = document.getElementById("btn-laptop");
-    const laptopBar = document.getElementById("laptop-bar");
-    const tunnelInput = document.getElementById("tunnel-url-input");
-    const saveTunnelBtn = document.getElementById("save-tunnel-btn");
-    const welcomeSubtext = document.getElementById("welcome-subtext");
-    const activeEngineNote = document.getElementById("active-engine-note");
+    const BACKEND_URL = isLocalhost ? "http://localhost:8000" : "https://tiny-brain-fwy3.onrender.com";
 
     const chatBox = document.getElementById("chat-box");
     const chatForm = document.getElementById("chat-form");
@@ -131,89 +125,58 @@
     const statusDot = document.getElementById("status-dot");
     const statusText = document.getElementById("status-text");
 
-    // If running on localhost, hide the switcher and use direct CPU
-    if (isLocalhost) {
-      modeSwitcher.style.display = "none";
-      welcomeSubtext.textContent = "⚡ You are running directly on your Intel i5 CPU on localhost! Generation is instant (<0.1s).";
-      activeEngineNote.textContent = "Engine: Intel Core i5 Laptop (Instant Local Speed)";
-    } else {
-      tunnelInput.value = localStorage.getItem("tinybrain_laptop_tunnel") || "";
-    }
-
-    function getActiveUrl() {
-      if (isLocalhost) return window.location.origin;
-      return activeMode === "cloud" ? CLOUD_URL : (LAPTOP_URL || CLOUD_URL);
-    }
-
-    function updateModeDisplay() {
-      if (isLocalhost) return;
-
-      if (activeMode === "cloud") {
-        btnCloud.className = "px-3 py-1 rounded-lg transition font-medium bg-indigo-600 text-white shadow-sm flex items-center space-x-1.5";
-        btnLaptop.className = "px-3 py-1 rounded-lg transition font-medium text-slate-400 hover:text-white flex items-center space-x-1.5";
-        laptopBar.classList.add("hidden");
-        welcomeSubtext.textContent = "☁️ Connected to Cloud 24/7 Mode. Ready anytime!";
-        activeEngineNote.textContent = "Engine: Render Cloud (24/7 Online)";
-      } else {
-        btnLaptop.className = "px-3 py-1 rounded-lg transition font-medium bg-emerald-600 text-white shadow-sm flex items-center space-x-1.5";
-        btnCloud.className = "px-3 py-1 rounded-lg transition font-medium text-slate-400 hover:text-white flex items-center space-x-1.5";
-        laptopBar.classList.remove("hidden");
-        welcomeSubtext.textContent = "⚡ Laptop Turbo Mode selected. Connects to your laptop processor!";
-        activeEngineNote.textContent = "Engine: Laptop Processor (Turbo Mode)";
-      }
-      localStorage.setItem("tinybrain_mode", activeMode);
-      checkStatus();
-    }
-
-    btnCloud.addEventListener("click", () => {
-      activeMode = "cloud";
-      updateModeDisplay();
-    });
-
-    btnLaptop.addEventListener("click", () => {
-      activeMode = "laptop";
-      updateModeDisplay();
-    });
-
-    saveTunnelBtn.addEventListener("click", () => {
-      let val = tunnelInput.value.trim().replace(/\/+$/, "");
-      if (val) {
-        LAPTOP_URL = val;
-        localStorage.setItem("tinybrain_laptop_tunnel", val);
-        checkStatus();
-      }
-    });
-
-    async function checkStatus() {
-      const url = getActiveUrl();
+    // Check backend health
+    async function checkHealth() {
       try {
-        const res = await fetch(`${url}/health`);
+        const res = await fetch(`${BACKEND_URL}/health`);
         if (res.ok) {
-          statusBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-950 text-emerald-300 border border-emerald-700 shadow-sm";
+          statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 shadow-sm transition";
           statusDot.className = "w-2 h-2 mr-2 bg-emerald-400 rounded-full animate-pulse";
-          statusText.textContent = isLocalhost ? "⚡ Laptop Turbo (0.05s)" : (activeMode === "cloud" ? "☁️ Cloud Online" : "⚡ Laptop Connected");
+          statusText.textContent = isLocalhost ? "Local Turbo (0.05s)" : "Online";
         } else {
           throw new Error();
         }
       } catch (e) {
-        statusBadge.className = "inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-amber-950 text-amber-300 border border-amber-700 shadow-sm";
+        statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-950/80 text-amber-400 border border-amber-800/60 shadow-sm transition";
         statusDot.className = "w-2 h-2 mr-2 bg-amber-400 rounded-full";
-        statusText.textContent = isLocalhost ? "Connecting..." : (activeMode === "cloud" ? "Cloud Ready" : "Laptop Offline");
+        statusText.textContent = "Connecting...";
       }
     }
 
-    updateModeDisplay();
-    checkStatus();
-    setInterval(checkStatus, 10000);
+    checkHealth();
+    setInterval(checkHealth, 12000);
+
+    // Auto-expand textarea
+    promptInput.addEventListener("input", function() {
+      this.style.height = "auto";
+      this.style.height = (this.scrollHeight) + "px";
+    });
+
+    // Enter to Send (Shift+Enter for new line)
+    promptInput.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        chatForm.dispatchEvent(new Event("submit"));
+      }
+    });
+
+    // Click on suggestion pills
+    document.querySelectorAll(".suggestion-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        const text = pill.textContent.replace("💡 ", "").trim();
+        promptInput.value = text;
+        chatForm.dispatchEvent(new Event("submit"));
+      });
+    });
 
     // Clear chat
     clearBtn.addEventListener("click", () => {
       chatBox.innerHTML = `
-        <div class="flex items-start space-x-3">
-          <div class="w-8 h-8 rounded-full bg-indigo-900 border border-indigo-700 flex items-center justify-center text-xs">🧠</div>
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl rounded-tl-none p-4 max-w-xl text-sm leading-relaxed">
-            <p class="font-medium text-indigo-400 mb-1">Tiny Brain</p>
-            <p>Chat cleared! Ready for your next question.</p>
+        <div class="flex items-start space-x-3.5">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-700 to-violet-600 flex items-center justify-center text-xs shadow-md shrink-0">🧠</div>
+          <div class="bg-slate-900/90 border border-slate-800/90 rounded-2xl rounded-tl-sm p-4 sm:p-5 max-w-xl text-sm leading-relaxed shadow-sm">
+            <p class="font-semibold text-indigo-400 mb-1">Tiny Brain</p>
+            <p class="text-slate-300">Conversation cleared. What would you like to explore next?</p>
           </div>
         </div>
       `;
@@ -221,16 +184,16 @@
 
     function appendMessage(role, text) {
       const msgDiv = document.createElement("div");
-      msgDiv.className = `flex items-start space-x-3 ${role === 'user' ? 'justify-end' : ''}`;
+      msgDiv.className = `flex items-start space-x-3.5 ${role === 'user' ? 'justify-end' : ''}`;
       
       const isUser = role === "user";
       msgDiv.innerHTML = `
-        ${!isUser ? '<div class="w-8 h-8 rounded-full bg-indigo-900 border border-indigo-700 flex items-center justify-center text-xs">🧠</div>' : ''}
-        <div class="${isUser ? 'bg-indigo-600 text-white rounded-tr-none' : 'bg-slate-900 border border-slate-800 rounded-tl-none'} rounded-2xl p-4 max-w-xl text-sm leading-relaxed shadow-sm">
-          <p class="font-medium ${isUser ? 'text-indigo-200' : 'text-indigo-400'} mb-1">${isUser ? 'You' : 'Tiny Brain'}</p>
+        ${!isUser ? '<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-700 to-violet-600 flex items-center justify-center text-xs shadow-md shrink-0">🧠</div>' : ''}
+        <div class="${isUser ? 'bg-indigo-600 text-white rounded-tr-sm' : 'bg-slate-900 border border-slate-800/90 rounded-tl-sm text-slate-200'} rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 max-w-xl text-sm leading-relaxed shadow-sm">
+          <p class="text-[11px] font-semibold ${isUser ? 'text-indigo-200' : 'text-indigo-400'} mb-1">${isUser ? 'You' : 'Tiny Brain'}</p>
           <p class="whitespace-pre-wrap">${text}</p>
         </div>
-        ${isUser ? '<div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs">👤</div>' : ''}
+        ${isUser ? '<div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs shrink-0">👤</div>' : ''}
       `;
       chatBox.appendChild(msgDiv);
       chatBox.scrollTop = chatBox.scrollHeight;
@@ -244,14 +207,14 @@
 
       appendMessage("user", prompt);
       promptInput.value = "";
+      promptInput.style.height = "auto";
       sendBtn.disabled = true;
 
       const aiMsgDiv = appendMessage("assistant", "Thinking...");
       const textContainer = aiMsgDiv.querySelector("p.whitespace-pre-wrap");
-      const targetUrl = getActiveUrl();
 
       try {
-        const response = await fetch(`${targetUrl}/generate`, {
+        const response = await fetch(`${BACKEND_URL}/generate`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ prompt: prompt, max_tokens: 60, temperature: 0.7 })
@@ -259,9 +222,23 @@
 
         if (!response.ok) throw new Error("Backend error");
         const data = await response.json();
-        textContainer.textContent = data.completion || "No output generated.";
+        
+        // Typing effect for smooth output
+        const text = data.completion || "No output generated.";
+        textContainer.textContent = "";
+        let i = 0;
+        const interval = setInterval(() => {
+          if (i < text.length) {
+            textContainer.textContent += text.charAt(i);
+            i++;
+            chatBox.scrollTop = chatBox.scrollHeight;
+          } else {
+            clearInterval(interval);
+          }
+        }, 15);
+
       } catch (err) {
-        textContainer.textContent = "Error: Cannot connect to engine. If using Cloud, it may be waking up. If using Laptop, make sure start_tinybrain.bat is running!";
+        textContainer.textContent = "Tiny Brain is currently calculating or connecting. Please try sending again in a moment!";
       } finally {
         sendBtn.disabled = false;
         chatBox.scrollTop = chatBox.scrollHeight;
