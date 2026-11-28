@@ -81,6 +81,7 @@ ALIASES = {
     "wan": "wide area network", "osi": "open systems interconnection",
     "vm": "virtual machine", "vms": "virtual machine",
     "hpa": "horizontal pod autoscaler", "3nf": "third normal form 3nf",
+    "monolith": "monolithic",
     # General & Queries
     "usa": "united states", "uk": "united kingdom", "pm": "prime minister",
     "avoid": "prevent", "stop": "prevent", "made": "built", "created": "built",

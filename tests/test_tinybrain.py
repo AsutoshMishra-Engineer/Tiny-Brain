@@ -191,6 +191,7 @@ def test_parser_ignores_unpaired_lines():
     ("what is hpa", "How does the Horizontal Pod Autoscaler (HPA) work?"),
     ("linux file permissions", "What does the chmod command do in Linux?"),
     ("how to study for exams", "How do I prepare for exams?"),
+    ("monolith vs microservices", "What is the difference between a monolithic and a microservices architecture?"),
 ])
 def test_knowledge_matches(kb, prompt, expected_question):
     m = kb.find(prompt)
