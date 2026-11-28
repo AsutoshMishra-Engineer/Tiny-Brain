@@ -203,6 +203,9 @@ def test_parser_ignores_unpaired_lines():
     ("hello world code in python", "How do you write the Hello World code in Python?"),
     ("hello world in python", "How do you write the Hello World code in Python?"),
     ("how to print hello world in python", "How do you write the Hello World code in Python?"),
+    ("write python code for hello world", "How do you write the Hello World code in Python?"),
+    ("show me python code to print hello world", "How do you write the Hello World code in Python?"),
+    ("can you write a python program for hello world", "How do you write the Hello World code in Python?"),
 ])
 def test_knowledge_matches(kb, prompt, expected_question):
     m = kb.find(prompt)

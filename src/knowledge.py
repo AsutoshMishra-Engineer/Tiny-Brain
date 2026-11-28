@@ -151,6 +151,21 @@ def normalize_query(text: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+def normalize_code_intent(text: str) -> str:
+    """Normalizes natural user code queries ('write python code for X' -> 'X in python')."""
+    s = text.strip()
+    pattern = r"^(?:can you\s+)?(?:please\s+)?(?:write|give me|show me|how to write|provide|generate)?\s*(?:a\s+)?(python|javascript|js|c\+\+|cpp|java|sql|typescript|ts|html|css)?\s*(?:code|function|program|snippet|script|query)?\s*(?:for|to|of)?\s*"
+    m = re.match(pattern, s, flags=re.I)
+    if m and m.end() > 0:
+        lang = m.group(1)
+        rest = s[m.end():].strip()
+        if rest:
+            if lang and not re.search(r"\b" + re.escape(lang) + r"\b", rest, re.I):
+                return f"{rest} in {lang}"
+            return rest
+    return s
+
+
 def _stem(word: str) -> str:
     """Tiny suffix stripper: 'networks' -> 'network', 'classes' -> 'class', 'learning' -> 'learn'."""
     if len(word) <= 3:
@@ -319,6 +334,15 @@ class KnowledgeBase:
         norm = normalize_query(question)
         if not norm:
             return None
+
+        # Check code intent normalization (e.g. 'write python code for X' -> 'X in python')
+        code_norm = normalize_code_intent(question)
+        if code_norm != question:
+            code_norm_q = normalize_query(code_norm)
+            if code_norm_q in self.exact:
+                return self._match(self.exact[code_norm_q], 1.0)
+            question = code_norm
+            norm = code_norm_q
 
         # Expand joined hyphenated/slash/dot compounds (e.g. "semisupervised" -> "semi supervised")
         words = norm.split()
