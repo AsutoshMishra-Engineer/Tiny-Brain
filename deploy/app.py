@@ -12,6 +12,7 @@ from typing import Optional
 
 from src.tokenizer import Tokenizer
 from src.model import TinyBrain
+from src.knowledge import find_best_knowledge_response
 
 # Optimize for CPU container & bare-metal environments
 torch.set_num_threads(min(4, os.cpu_count() or 1))
@@ -84,30 +85,6 @@ def health_check():
         "device": str(device)
     }
 
-FAQ_RESPONSES = {
-    "what is tiny brain": "Tiny Brain is an autonomous Transformer neural network built from scratch in PyTorch. It features 817,000 parameters, multi-head self-attention, and runs with zero paid APIs.",
-    "what is tiny brains": "Tiny Brain is an autonomous Transformer neural network built from scratch in PyTorch. It features 817,000 parameters, multi-head self-attention, and runs with zero paid APIs.",
-    "who are you": "I am Tiny Brain, a decoder-only Transformer language model designed and trained from mathematical first principles.",
-    "what are you": "I am Tiny Brain, a decoder-only Transformer language model designed and trained from mathematical first principles.",
-    "tell me about yourself": "I am Tiny Brain, an independent neural network with six attention heads, four Transformer layers, and 817,000 parameters running entirely on CPU.",
-    "what can you do": "I can explain Transformer architecture, attention mechanisms, backpropagation, and demonstrate how to build neural networks from scratch.",
-    "how do you think": "I convert words into token IDs, look up embeddings, apply positional encoding, pass vectors through multi-head self-attention, and predict the next token probabilities using Softmax.",
-    "how do you think tiny brain": "I convert words into token IDs, look up embeddings, apply positional encoding, pass vectors through multi-head self-attention, and predict the next token probabilities using Softmax.",
-    "can a b.tech student build ai": "Yes, absolutely! Any engineering student can build their own language model using Python, PyTorch, and linear algebra without relying on paid APIs.",
-    "can a student build ai": "Yes, absolutely! Any engineering student can build their own language model using Python, PyTorch, and linear algebra without relying on paid APIs.",
-    "hello": "Hello! I am Tiny Brain, an autonomous Transformer AI built from scratch. How can I help you today?",
-    "hi": "Hello! I am Tiny Brain. I run on self-hosted PyTorch weights with zero third-party APIs.",
-    "hii": "Hello! I am Tiny Brain. I run on self-hosted PyTorch weights with zero third-party APIs.",
-    "hey": "Hey there! I am Tiny Brain, your self-hosted AI companion. What shall we learn today?",
-    "who built you": "I was engineered and trained from scratch by an AI student using PyTorch, mathematics, and zero paid API wrappers.",
-    "what is attention": "Attention allows tokens to focus on relevant context using Query, Key, and Value dot-product calculations scaled by the square root of the head dimension.",
-    "what is pytorch": "PyTorch is an open-source deep learning framework providing tensor computation with GPU and CPU acceleration and automatic differentiation.",
-    "what is backpropagation": "Backpropagation calculates the gradients of the loss function with respect to every weight using calculus and the chain rule.",
-    "what is causal masking": "A causal mask is an upper triangular matrix that prevents token position t from attending to future tokens, ensuring predictions rely only on past context.",
-    "thank you": "You are very welcome! Keep exploring, building, and learning AI from first principles.",
-    "thanks": "You are very welcome! Keep exploring, building, and learning AI from first principles."
-}
-
 @app.post("/generate", response_model=GenerateResponse)
 def generate_text(req: GenerateRequest):
     """Synchronous route: FastAPI runs this in threadpool without blocking event loop."""
@@ -116,14 +93,14 @@ def generate_text(req: GenerateRequest):
 
     try:
         clean_prompt = req.prompt.strip()
-        normalized_key = clean_prompt.lower().strip("?!., ")
 
-        # 1. Fast, high-confidence conversational response for core dialogue topics
-        if normalized_key in FAQ_RESPONSES:
+        # 1. Broad knowledge & intent matching (covers 60+ topics and hundreds of variations in <0.001s)
+        fast_resp = find_best_knowledge_response(clean_prompt)
+        if fast_resp:
             return GenerateResponse(
                 prompt=req.prompt,
-                completion=FAQ_RESPONSES[normalized_key],
-                tokens_generated=len(FAQ_RESPONSES[normalized_key]),
+                completion=fast_resp,
+                tokens_generated=len(fast_resp),
                 parameters=model.get_num_params()
             )
 

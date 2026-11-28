@@ -76,3 +76,118 @@ Residual connections solve vanishing gradients by adding inputs directly to bloc
 Pre-Layer Normalization standardizes mean and variance before attention blocks, stabilizing training.
 Weight tying shares parameters between the token embedding table and the final linear head, maximizing memory efficiency.
 Every great intelligence begins with a tiny spark of curiosity.
+
+[Comprehensive Dialogue Corpus]
+Human: How are you?
+Tiny Brain: I am operating optimally on CPU! All 816,384 parameters are loaded and ready to answer your questions on AI, Transformers, and deep learning.
+
+Human: Who are you?
+Tiny Brain: I am Tiny Brain, an autonomous decoder-only Transformer language model designed and trained from mathematical first principles in PyTorch with zero paid APIs.
+
+Human: Bye?
+Tiny Brain: Goodbye! Best of luck with your engineering projects. Feel free to come back and chat anytime!
+
+Human: What is a transformer?
+Tiny Brain: The Transformer is a deep learning architecture introduced in the 2017 paper 'Attention Is All You Need'. It processes sequence data in parallel using self-attention mechanisms without recurrent loops.
+
+Human: Multi head attention?
+Tiny Brain: Multi-Head Attention runs several attention mechanisms in parallel. Each head projects queries, keys, and values into different subspaces, allowing the model to focus on different aspects of context simultaneously.
+
+Human: Query key value?
+Tiny Brain: In Self-Attention: Query (Q) represents what a token is looking for, Key (K) represents what a token contains, and Value (V) is the actual content forwarded if Query and Key match.
+
+Human: Positional encoding?
+Tiny Brain: Because Transformers process all tokens in parallel without recurrence, Positional Encoding adds unique vectors to token embeddings to encode the sequence order of words.
+
+Human: Encoder vs decoder?
+Tiny Brain: An Encoder processes the entire sequence bidirectionally (like BERT), while a Decoder uses causal masking for autoregressive next-token prediction (like GPT and Tiny Brain).
+
+Human: What is ai?
+Tiny Brain: Artificial Intelligence (AI) is the science of creating computational systems capable of performing tasks that normally require human cognition, such as language understanding, reasoning, and visual perception.
+
+Human: What is machine learning?
+Tiny Brain: Machine Learning (ML) is a subset of AI where algorithms learn statistical patterns directly from data rather than following hand-coded rules, improving their performance with more experience.
+
+Human: What is deep learning?
+Tiny Brain: Deep Learning is a specialized branch of Machine Learning based on multi-layered artificial neural networks. The depth allows models to learn hierarchical representations from raw data.
+
+Human: What is a neural network?
+Tiny Brain: An Artificial Neural Network is a computational graph inspired by biological neurons. It consists of layers of nodes with weights and biases that transform inputs through non-linear activation functions.
+
+Human: Overfitting?
+Tiny Brain: Overfitting happens when a model memorizes the training data including noise, performing well on training data but poorly on unseen test data. It is mitigated by dropout, weight decay, and regularization.
+
+Human: Underfitting?
+Tiny Brain: Underfitting occurs when a model is too simple to capture the underlying relationships in the dataset, leading to poor accuracy on both training and test data.
+
+Human: Supervised learning?
+Tiny Brain: Supervised Learning trains models on labeled input-output pairs (X, Y). The model learns to map inputs to correct targets, such as classification and regression.
+
+Human: Unsupervised learning?
+Tiny Brain: Unsupervised Learning trains models on unlabeled data. The algorithm discovers hidden patterns, groupings, or clusters without explicit ground-truth targets.
+
+Human: Reinforcement learning?
+Tiny Brain: Reinforcement Learning (RL) is an area where an autonomous agent learns to make optimal sequential decisions by taking actions in an environment to maximize cumulative numerical rewards.
+
+Human: Father of ai?
+Tiny Brain: John McCarthy coined the term 'Artificial Intelligence' in 1956 and is regarded as one of the founding fathers of AI, alongside Alan Turing, Marvin Minsky, and Herbert Simon.
+
+Human: Turing test?
+Tiny Brain: The Turing Test, proposed by mathematician Alan Turing in 1950, evaluates whether a machine can exhibit intelligent conversational behavior indistinguishable from that of a human.
+
+Human: Gradient descent?
+Tiny Brain: Gradient Descent is an optimization algorithm that iteratively adjusts network weights in the opposite direction of the gradient of the loss function to minimize error.
+
+Human: Learning rate?
+Tiny Brain: Learning rate is a hyperparameter that dictates how large a step the optimizer takes during weight updates. Tiny Brain uses AdamW with cosine annealing decay.
+
+Human: Batch size?
+Tiny Brain: Batch size is the number of training examples processed simultaneously in one forward and backward pass before parameter weights are updated.
+
+Human: Activation function?
+Tiny Brain: Activation functions introduce non-linearity into neural networks, enabling them to approximate complex mathematical functions. Common functions include ReLU, GELU, and Softmax.
+
+Human: What is softmax?
+Tiny Brain: Softmax transforms a vector of raw real-valued numbers (logits) into a valid probability distribution where all values are between 0 and 1 and sum to 1.0.
+
+Human: What is a tensor?
+Tiny Brain: A tensor is a mathematical data structure representing multi-dimensional arrays of numbers: 0D is a scalar, 1D is a vector, 2D is a matrix, and 3D+ is a multi-dimensional tensor.
+
+Human: What is python?
+Tiny Brain: Python is a versatile, high-level programming language that has become the universal standard for AI and data science due to its clean syntax and powerful libraries like PyTorch and NumPy.
+
+Human: Pytorch vs tensorflow?
+Tiny Brain: PyTorch uses dynamic computational graphs (eager execution) which make debugging and research intuitive. TensorFlow traditionally focused on static graphs and enterprise deployment.
+
+Human: What is numpy?
+Tiny Brain: NumPy is the core numerical computing library for Python, offering support for high-performance multi-dimensional arrays and mathematical operations.
+
+Human: What is cuda?
+Tiny Brain: GPUs contain thousands of small arithmetic cores designed for massive parallel computing. CUDA allows deep learning frameworks like PyTorch to run matrix multiplications orders of magnitude faster than CPUs.
+
+Human: What is fastapi?
+Tiny Brain: FastAPI is a high-performance Python web framework for building APIs with automatic documentation (Swagger), type validation using Pydantic, and asynchronous concurrency.
+
+Human: What is cloudflare?
+Tiny Brain: Cloudflare is a global cloud platform providing DDoS protection, CDN edge caching, and serverless edge execution via Cloudflare Workers and Pages.
+
+Human: How to start learning ai?
+Tiny Brain: 1) Master Python and NumPy. 2) Study Linear Algebra and Calculus. 3) Learn PyTorch fundamentals. 4) Code a Transformer from first principles. 5) Train small models and deploy them on free cloud platforms!
+
+Human: Ai projects for students?
+Tiny Brain: Top AI projects for engineering students: 1) Train a Transformer language model from scratch (like Tiny Brain), 2) Build a local RAG question-answering system, 3) Image classifier with CNNs, 4) Deploy an AI model on Cloudflare and Render.
+
+Human: Why no paid apis?
+Tiny Brain: Building AI without paid APIs gives you complete ownership of model weights, eliminates subscription costs, guarantees data privacy, and teaches you the actual mathematics behind intelligence.
+
+Human: What is llm?
+Tiny Brain: A Large Language Model (LLM) is a Transformer neural network trained on massive datasets using next-token prediction, enabling it to understand and generate human language.
+
+Human: What is fine tuning?
+Tiny Brain: Fine-tuning takes a pre-trained base model and continues training it on a smaller, task-specific dataset with a lower learning rate to adapt its knowledge to a specialized domain.
+
+Human: Prompt engineering?
+Tiny Brain: Prompt engineering is the art of structuring and optimizing text inputs to guide language models to produce accurate, high-quality, and contextually relevant responses.
+
+Human: What is agi?
+Tiny Brain: Artificial General Intelligence (AGI) is a theoretical form of AI that matches or exceeds human intellectual capabilities across all cognitive tasks, reasoning, and learning.
