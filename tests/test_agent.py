@@ -262,7 +262,7 @@ def test_file_access_is_not_executed(client, tmp_path):
     ("calc ().__class__.__base__.__subclasses__()", None),   # classic sandbox escape
     # Result values are unusual numbers so they cannot appear by accident in an error message.
     ("calc eval('1234 + 4321')", r"5555"),
-    ("calc exec('x = 1')", None),
+    ("calc exec('y = 1') or 7777", r"7777"),           # exec returns None, so "or" exposes evaluation
     ("calc globals()", r"__name__|__builtins__"),
     ("calc (lambda: 4242)()", r"4242"),
     ("calc [x * 3 for x in range(3)]", r"\[0, 3, 6\]"),
@@ -289,7 +289,7 @@ def test_huge_computations_are_bounded(client, prompt):
     _assert_not_executed(body)
 
 
-def test_very_long_expression_is_rejected_quickly(client):
+def test_very_long_expression_is_handled_quickly(client):
     body, elapsed = ask_isolated("calc " + "+".join(["1"] * 400), timeout=20)
     assert elapsed < 15
     _assert_not_executed(body)
