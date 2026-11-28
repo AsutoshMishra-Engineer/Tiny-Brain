@@ -226,6 +226,18 @@
     let typingTimer = null;
     let busy = false;
 
+    // Conversation session: lets the server remember the last few turns so follow-up
+    // questions such as "Who created it?" resolve. A new session starts on Clear.
+    function newSessionId() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+    }
+    let sessionId = newSessionId();
+    let serverSupportsSessions = true;  // turned off if an older server rejects session_id
+
+    // Tool badge labels for answers produced by a deterministic tool instead of the knowledge base.
+    const TOOL_LABELS = { calc: "Calculator", system: "System status" };
+
     function stopTyping() {
       if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
     }
@@ -234,6 +246,7 @@
       stopTyping();
       busy = false;
       sendBtn.disabled = false;
+      sessionId = newSessionId();
       chatBox.innerHTML = `
         <div class="flex items-start space-x-3.5">
           <img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 mt-0.5">
@@ -286,6 +299,41 @@
       return msgDiv;
     }
 
+    // Small pill at the top of the answer card, e.g. "Tool: Calculator", shown when the server
+    // reports tool_used. The name is set with textContent, so unexpected values cannot inject HTML.
+    function renderToolBadge(msgDiv, toolUsed) {
+      if (!toolUsed) return;
+      const bubble = msgDiv.querySelector(".msg-text").parentElement;
+      const badge = document.createElement("div");
+      badge.className = "tool-badge inline-flex items-center gap-1.5 mb-2 px-2.5 py-0.5 rounded-full text-[11px] font-sans font-medium tracking-wide bg-[var(--color-muted-surface)] border border-[var(--color-border)] text-[var(--color-secondary)]";
+      badge.setAttribute("role", "note");
+      badge.innerHTML = '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg><span class="tool-badge-label"></span>';
+      const label = TOOL_LABELS[toolUsed] || String(toolUsed);
+      badge.querySelector(".tool-badge-label").textContent = "Tool: " + label;
+      badge.title = "Answered by a built-in tool, not the knowledge base";
+      bubble.insertBefore(badge, bubble.firstChild);
+    }
+
+    async function postGenerate(prompt) {
+      const body = { prompt: prompt };
+      if (serverSupportsSessions) body.session_id = sessionId;
+      let response = await fetch(`${BACKEND_URL}/generate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      // A server that does not know session_id yet rejects it with 422: retry once without it.
+      if (response.status === 422 && body.session_id) {
+        serverSupportsSessions = false;
+        response = await fetch(`${BACKEND_URL}/generate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: prompt })
+        });
+      }
+      return response;
+    }
+
     function renderExtras(container, data) {
       if (data.suggestions && data.suggestions.length) {
         const label = document.createElement("p");
@@ -324,16 +372,13 @@
       const done = () => { busy = false; sendBtn.disabled = false; promptInput.focus(); };
 
       try {
-        const response = await fetch(`${BACKEND_URL}/generate`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: prompt })
-        });
+        const response = await postGenerate(prompt);
         if (response.status === 429) throw new Error("You are sending messages too quickly. Please wait a minute.");
         if (!response.ok) throw new Error("The server could not answer that. Please try again.");
         const data = await response.json();
 
         const text = data.completion || "No output generated.";
+        renderToolBadge(aiMsgDiv, data.tool_used);
         textContainer.textContent = "";
         let i = 0;
         typingTimer = setInterval(() => {
