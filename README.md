@@ -58,7 +58,7 @@ Tiny Brain combines three complementary components to answer questions accuratel
 - **Voice Dictation (Speech-to-Text)**: Click the microphone button to dictate questions using browser-native SpeechRecognition ($0 cost).
 - **Voice Read-Aloud (Text-to-Speech)**: Click the "Speak" button on any assistant message to listen via native SpeechSynthesis.
 - **Copy Code & Syntax Highlighting**: Every code block features a single-click copy button and language-aware syntax highlighting.
-- **Contextual Follow-up Chips**: Interactive suggestions powered by `web/related.json` (1,662 multi-chip questions).
+- **No Suggested Prompts**: Answers show only the answer. Type follow-ups such as "simplify", "explain simpler", "step by step" or "convert to Java" yourself; no suggestion chips or "Related topics" lists are shown.
 - **Light & Dark Theme**: Toggle between calm editorial light mode and dark mode with persistent user preference.
 - **Chat Drawer & Markdown Export**: Save conversation sessions locally and export entire chat transcripts as formatted Markdown (`.md`).
 
