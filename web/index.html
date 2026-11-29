@@ -157,17 +157,6 @@
     .tb-menu-danger:hover, .tb-menu-danger:focus-visible { color: #C2553A; }
     html.dark .tb-menu-danger:hover, html.dark .tb-menu-danger:focus-visible { color: #F0A58A; }
     .tb-menu-sep { height: 1px; margin: .3rem .2rem; background: var(--color-border); }
-    .followup-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; }
-    .tb-followup {
-      display: inline-flex; align-items: center; gap: .35rem; max-width: 100%;
-      padding: .3rem .7rem; border-radius: 9999px; font-family: 'Inter', sans-serif; font-size: 12px; text-align: left;
-      color: var(--color-primary); background: transparent; border: 1px solid var(--color-border);
-      transition: border-color .15s ease, background-color .15s ease, color .15s ease;
-    }
-    .tb-followup svg { color: var(--color-tertiary); }
-    .tb-followup:hover { border-color: #D97757; background: var(--color-muted-surface); }
-    .tb-followup:focus-visible { outline: 2px solid #D97757; outline-offset: 2px; }
-    .tb-followup span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .tb-soon { font-size: 10px; padding: 1px 6px; border-radius: 9999px; color: var(--color-secondary); border: 1px solid var(--color-border); }
     .tb-icon-btn:focus-visible, .tb-user-pill:focus-visible, .tb-link:focus-visible,
     .tb-tab:focus-visible, .tb-primary-btn:focus-visible, .tb-history-item:focus-visible {
@@ -826,129 +815,8 @@
       return response;
     }
 
-    // ---------- Follow-up chips ----------
-    // web/related.json maps every knowledge-base question to closely related ones
-    // (built by scripts/build_related.py), so each chip sends a question Tiny Brain can answer.
-    let relatedIndex = null;
-    fetch("/related.json?v=3").then((r) => (r.ok ? r.json() : null)).then((d) => {
-      if (!d || !Array.isArray(d.questions) || !Array.isArray(d.related)) return;
-      relatedIndex = { questions: d.questions, related: d.related, byQuestion: new Map(d.questions.map((q, i) => [q, i])) };
-    }).catch(() => { /* chips are optional; the chat works without them */ });
-
-    function relatedFor(question) {
-      if (!relatedIndex || !question) return [];
-      const i = relatedIndex.byQuestion.get(question);
-      if (i === undefined) return [];
-      return (relatedIndex.related[i] || []).map((j) => relatedIndex.questions[j]).filter(Boolean);
-    }
-
-    function clearFollowUps() {
-      chatBox.querySelectorAll(".followup-chips").forEach((el) => el.remove());
-      chatBox.querySelectorAll(".code-action-chips").forEach((el) => el.remove());
-    }
-
-    function renderCodeActionChips(container, text, data) {
-      if (!container || !text) return;
-      // Theory answers (electrical, IoT, logical reasoning) get one shortcut: ask again more simply.
-      if (data && data.source === "theory") {
-        if (data.tool_used !== "theory") return;
-        const simpler = document.createElement("button");
-        simpler.type = "button";
-        simpler.className = "inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[8px] text-[11.5px] font-sans font-medium bg-[var(--color-muted-surface)] hover:bg-[var(--color-border)]/50 text-[var(--color-primary)] border border-[var(--color-border)] transition";
-        simpler.innerHTML = '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg><span>Explain Simpler</span>';
-        simpler.title = "explain simpler";
-        simpler.addEventListener("click", () => {
-          if (busy) return;
-          promptInput.value = "explain simpler";
-          sendMessage("explain simpler");
-        });
-        const theoryWrap = document.createElement("div");
-        theoryWrap.className = "mt-2.5 flex flex-wrap gap-1.5 code-action-chips";
-        theoryWrap.setAttribute("aria-label", "Explanation shortcuts");
-        theoryWrap.appendChild(simpler);
-        container.appendChild(theoryWrap);
-        return;
-      }
-      const hasCode = text.includes("```") || (data && (data.source === "synthesizer" || data.source === "ai_fallback" || data.tool_used === "simplifier" || data.tool_used === "converter" || data.tool_used === "explainer"));
-      if (!hasCode) return;
-
-      const actions = [
-        { label: "Simplify Code", prompt: "can you simplify this code?", icon: '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>' },
-        { label: "Step-by-Step", prompt: "explain step by step", icon: '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>' },
-        { label: "In Java", prompt: "convert to java", icon: '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>' },
-        { label: "In C++", prompt: "convert to cpp", icon: '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>' },
-      ];
-
-      const wrap = document.createElement("div");
-      wrap.className = "mt-2.5 flex flex-wrap gap-1.5 code-action-chips";
-      wrap.setAttribute("aria-label", "Code action shortcuts");
-
-      actions.forEach((a) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[8px] text-[11.5px] font-sans font-medium bg-[var(--color-muted-surface)] hover:bg-[var(--color-border)]/50 text-[var(--color-primary)] border border-[var(--color-border)] transition";
-        btn.innerHTML = a.icon + `<span>${a.label}</span>`;
-        btn.title = a.prompt;
-        btn.addEventListener("click", () => {
-          if (busy) return;
-          promptInput.value = a.prompt;
-          sendMessage(a.prompt);
-        });
-        wrap.appendChild(btn);
-      });
-
-      container.appendChild(wrap);
-    }
-
-    // Chips are optional extras: any problem here (for example an older cached format.js)
-    // must never stop the answer from finishing, so the whole step is guarded.
-    function renderFollowUps(container, data) {
-      try { renderFollowUpsUnsafe(container, data); } catch (e) { console.warn("Follow-up chips skipped:", e); }
-    }
-
-    function renderFollowUpsUnsafe(container, data) {
-      if (!window.TinyFormat || typeof window.TinyFormat.followUps !== "function" || !data || !container) return;
-      const chips = window.TinyFormat.followUps(data.matched_question, relatedFor(data.matched_question), data);
-      if (chips.length < 2) return;
-      const wrap = document.createElement("div");
-      wrap.className = "followup-chips";
-      wrap.setAttribute("aria-label", "Suggested follow-up questions");
-      chips.forEach((c) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tb-followup";
-        btn.title = c.prompt;
-        btn.innerHTML = '<svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span></span>';
-        btn.querySelector("span").textContent = c.label;
-        btn.addEventListener("click", () => {
-          if (busy) return;
-          promptInput.value = c.prompt;      // show the question in the input, then send it
-          sendMessage(c.prompt);
-        });
-        wrap.appendChild(btn);
-      });
-      container.appendChild(wrap);
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
+    // Keep the newest answer in view once it has finished rendering.
     function renderExtras(container, data) {
-      if (data.suggestions && data.suggestions.length) {
-        const label = document.createElement("p");
-        label.className = "mt-3 text-[12px] font-sans text-[var(--color-secondary)]";
-        label.textContent = "Related topics:";
-        container.appendChild(label);
-        const wrap = document.createElement("div");
-        wrap.className = "mt-1.5 flex flex-wrap gap-1.5";
-        data.suggestions.forEach((q) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "text-xs font-sans px-3 py-1 rounded-full bg-[var(--color-muted-surface)] hover:bg-[var(--color-border)]/40 border border-[var(--color-border)] text-[var(--color-primary)] transition";
-          btn.textContent = q;
-          btn.addEventListener("click", () => sendMessage(q));
-          wrap.appendChild(btn);
-        });
-        container.appendChild(wrap);
-      }
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
@@ -959,7 +827,6 @@
       sendBtn.disabled = true;
       stopTyping();
 
-      clearFollowUps();
       appendMessage("user", prompt);
       promptInput.value = "";
       promptInput.style.height = "auto";
@@ -1034,7 +901,6 @@
             if (p >= parts.length) {
               stopTyping();
               renderStoredAnswer(aiMsgDiv, text, data);
-              renderFollowUps(extras, data);
               done();
               return;
             }
@@ -1409,7 +1275,6 @@
       });
       renderToolBadge(msgDiv, data && data.tool_used);
       renderCodePanel(extras, parts);
-      renderCodeActionChips(extras, text, data);
       renderExtras(extras, data || {});
     }
 
@@ -1418,14 +1283,10 @@
       if (!conv) return;
       sessionId = conv.id;
       resetChat("Continuing an earlier conversation. Ask a follow-up any time.");
-      let lastAnswer = null;
       conv.messages.forEach((m) => {
         if (m.role === "user") appendMessage("user", m.text);
-        else { lastAnswer = appendMessage("assistant", ""); renderStoredAnswer(lastAnswer, m.text, m.data); }
+        else renderStoredAnswer(appendMessage("assistant", ""), m.text, m.data);
       });
-      // Follow-up chips only under the most recent answer, as in a live chat.
-      const lastMsg = conv.messages[conv.messages.length - 1];
-      if (lastAnswer && lastMsg && lastMsg.role === "assistant") renderFollowUps(lastAnswer.querySelector(".msg-extra"), lastMsg.data);
       chatBox.scrollTop = chatBox.scrollHeight;
       renderHistory();
       closeDrawer();
