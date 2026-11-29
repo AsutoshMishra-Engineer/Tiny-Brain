@@ -120,6 +120,7 @@ PHRASE_ALIASES = {
     "how to study for exams": "prepare for exams",
     "study for exams": "prepare for exams",
     "transformer model": "transformer",
+    "capital city": "capital",
 }
 
 
@@ -144,6 +145,8 @@ def normalize_query(text: str) -> str:
     """Lowercase, ASCII-fold, collapse repeated letters ('hiiii' -> 'hi'), strip punctuation."""
     t = _to_ascii(text).lower()
     t = re.sub(r"(.)\1{2,}", r"\1", t)
+    t = re.sub(r"\bc\+\+", "cpp", t)
+    t = re.sub(r"\bc#", "csharp", t)
     t = re.sub(r"[^a-z0-9\s]", " ", t)
     t = re.sub(r"\s+", " ", t).strip()
     for phrase, repl in PHRASE_ALIASES.items():
@@ -151,11 +154,37 @@ def normalize_query(text: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+PROG_LANG_MAP = {
+    "python": "python", "py": "python",
+    "javascript": "javascript", "js": "javascript",
+    "typescript": "typescript", "ts": "typescript",
+    "cpp": "cpp", "c++": "cpp",
+    "c": "c",
+    "java": "java",
+    "go": "go", "golang": "go",
+    "rust": "rust", "rs": "rust",
+    "sql": "sql",
+    "bash": "bash", "shell": "bash", "sh": "bash",
+}
+
+
+def detect_prog_lang(text: str) -> Optional[str]:
+    """Detects programming language from query or question, if explicitly specified."""
+    t = text.lower()
+    for alias, canonical in PROG_LANG_MAP.items():
+        if re.search(r"\b" + re.escape(alias) + r"\b", t):
+            return canonical
+    return None
+
+
 def normalize_code_intent(text: str) -> str:
     """Normalizes natural user code queries ('write python code for X' -> 'X in python')."""
     s = text.strip()
-    pattern = r"^(?:can you\s+)?(?:please\s+)?(?:write|give me|show me|how to write|provide|generate)?\s*(?:a\s+)?(python|javascript|js|c\+\+|cpp|java|sql|typescript|ts|html|css)?\s*(?:code|function|program|snippet|script|query)?\s*(?:for|to|of)?\s*"
+    pattern = r"^(?:can you\s+)?(?:please\s+)?(?:write|give me|show me|how to write|provide|generate|create)\s+(?:a\s+)?\b(python|javascript|js|c\+\+|cpp|c|java|go|golang|rust|rs|sql|bash|shell|typescript|ts|html|css)\b\s*(?:code|function|program|snippet|script|query)?\s*(?:for|to|of)?\s*"
     m = re.match(pattern, s, flags=re.I)
+    if not m:
+        pattern2 = r"^(?:can you\s+)?(?:please\s+)?(?:write|give me|show me|how to write|provide|generate|create)?\s*(?:a\s+)?\b(python|javascript|js|c\+\+|cpp|c|java|go|golang|rust|rs|sql|bash|shell|typescript|ts|html|css)\b\s+(?:code|function|program|snippet|script|query)\s*(?:for|to|of)?\s*"
+        m = re.match(pattern2, s, flags=re.I)
     if m and m.end() > 0:
         lang = m.group(1)
         rest = s[m.end():].strip()
@@ -303,6 +332,30 @@ class KnowledgeBase:
             a, b = b, a
         return sum(v * b.get(t, 0.0) for t, v in a.items())
 
+    def _is_compatible(self, query: str, idx: int) -> bool:
+        cand_q = self.pairs[idx].question
+        # 1. Programming language compatibility
+        q_lang = detect_prog_lang(query)
+        if q_lang:
+            cand_lang = detect_prog_lang(cand_q)
+            if not cand_lang and "```" in self.pairs[idx].answer:
+                m_code = re.search(r"```([a-zA-Z0-9_+-]+)", self.pairs[idx].answer)
+                if m_code:
+                    cand_lang = detect_prog_lang(m_code.group(1))
+            if cand_lang and cand_lang != q_lang:
+                return False
+
+        # 2. Key data structure compatibility
+        ds_types = ["linked list", "string", "array", "tree", "graph", "matrix", "stack", "queue"]
+        q_lower = query.lower()
+        c_lower = cand_q.lower()
+        q_ds = [d for d in ds_types if d in q_lower]
+        c_ds = [d for d in ds_types if d in c_lower]
+        if q_ds and c_ds and not any(d in c_ds for d in q_ds):
+            return False
+
+        return True
+
     def _coverage(self, query: str, i: int) -> float:
         """Share of the query's weight whose words appear in pair i (question or answer)."""
         q_vec = self._vector(tokenize(query))
@@ -360,6 +413,8 @@ class KnowledgeBase:
 
         ranked = self.rank(rest, k=5)
         for score, idx in ranked:
+            if not self._is_compatible(text, idx):
+                continue
             if score >= self.threshold and self._coverage(rest, idx) >= self.min_coverage:
                 return self._match(idx, score)
 
@@ -367,10 +422,11 @@ class KnowledgeBase:
         tokens = tokenize(rest)
         if 1 <= len(tokens) <= 3 and ranked:
             top_score, top_idx = ranked[0]
-            top_cov = self._coverage(rest, top_idx)
-            second_score = ranked[1][0] if len(ranked) > 1 else 0.0
-            if top_cov >= 1.0 and top_score >= 0.35 and (top_score - second_score >= 0.10 or top_score >= 1.5 * second_score):
-                return self._match(top_idx, top_score)
+            if self._is_compatible(text, top_idx):
+                top_cov = self._coverage(rest, top_idx)
+                second_score = ranked[1][0] if len(ranked) > 1 else 0.0
+                if top_cov >= 1.0 and top_score >= 0.35 and (top_score - second_score >= 0.10 or top_score >= 1.5 * second_score):
+                    return self._match(top_idx, top_score)
 
         # Typo tolerance: if an unknown token (len >= 5) has edit distance 1 to a known corpus word, try correcting it
         if tokens:
@@ -394,9 +450,11 @@ class KnowledgeBase:
                     c_score, c_idx = corr_ranked[0]
                     c_cov = self._coverage(corrected, c_idx)
                     second_c = corr_ranked[1][0] if len(corr_ranked) > 1 else 0.0
-                    if (c_score >= self.threshold and c_cov >= self.min_coverage) or (
-                        1 <= len(new_tokens) <= 3 and c_cov >= 1.0 and c_score >= 0.35 and (
-                            c_score - second_c >= 0.10 or c_score >= 1.5 * second_c
+                    if self._is_compatible(text, c_idx) and (
+                        (c_score >= self.threshold and c_cov >= self.min_coverage) or (
+                            1 <= len(new_tokens) <= 3 and c_cov >= 1.0 and c_score >= 0.35 and (
+                                c_score - second_c >= 0.10 or c_score >= 1.5 * second_c
+                            )
                         )
                     ):
                         return self._match(c_idx, c_score)

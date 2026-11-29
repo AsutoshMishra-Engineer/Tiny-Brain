@@ -232,7 +232,9 @@ def test_corpus_quality():
     seen = {}
 
     def count_sentences(text: str) -> int:
-        t = text
+        # Only prose counts: code in ``` fences or `backticks` is full of . ! ? that are not sentence ends.
+        t = re.sub(r"```.*?```", " CODE ", text)
+        t = re.sub(r"`[^`]*`", "CODE", t)
         t = re.sub(r"\b([A-Z]\.\s*)+", "INITIAL ", t)
         t = re.sub(r"\d+\.\d+", "NUM", t)
         t = re.sub(r"([a-zA-Z0-9])!", r"\1_fact", t)

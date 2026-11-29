@@ -1,0 +1,303 @@
+# Multi-language code templates: binary search, linked lists, sorting, BFS/DFS, LRU cache, two pointers,
+# stacks and queues, debounce/throttle, and Fibonacci in Python, JavaScript, Java, C++, C, Go, and Rust.
+# Python versions of the basics live in 24. Multi-line code uses a ```language fence where \n marks a line break.
+
+Human: Binary search in JavaScript
+Tiny Brain: Keep a closed range and halve it until the target is found or the range is empty: ```javascript\nfunction binarySearch(nums, target) {\n  let lo = 0, hi = nums.length - 1;\n  while (lo <= hi) {\n    const mid = lo + ((hi - lo) >> 1);\n    if (nums[mid] === target) return mid;\n    if (nums[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n  }\n  return -1;\n}``` It runs in O(log n) time and O(1) space, and returns -1 for an empty array or a missing value.
+
+Human: Binary search in Java
+Tiny Brain: The loop is the same idea in every language, and computing mid as lo + (hi - lo) / 2 avoids int overflow on huge arrays: ```java\nstatic int binarySearch(int[] nums, int target) {\n    int lo = 0, hi = nums.length - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (nums[mid] == target) return mid;\n        if (nums[mid] < target) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}``` It takes O(log n) time, and the array must already be sorted.
+
+Human: Binary search in C++
+Tiny Brain: Taking the vector by const reference avoids copying it on every call: ```cpp\nint binarySearch(const std::vector<int>& nums, int target) {\n    int lo = 0, hi = (int)nums.size() - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (nums[mid] == target) return mid;\n        if (nums[mid] < target) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}``` In real code, std::lower_bound from the algorithm header does the same job in O(log n).
+
+Human: Binary search in C language
+Tiny Brain: In C you pass the array and its length, because the array does not know its own size: ```c\nint binary_search(const int *nums, int n, int target) {\n    int lo = 0, hi = n - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (nums[mid] == target) return mid;\n        if (nums[mid] < target) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}``` It uses O(1) extra space, and n = 0 safely returns -1 because the loop never runs.
+
+Human: Binary search in Go
+Tiny Brain: Go has no while keyword, so a for loop with only a condition plays that role: ```go\nfunc binarySearch(nums []int, target int) int {\n\tlo, hi := 0, len(nums)-1\n\tfor lo <= hi {\n\t\tmid := lo + (hi-lo)/2\n\t\tif nums[mid] == target {\n\t\t\treturn mid\n\t\t} else if nums[mid] < target {\n\t\t\tlo = mid + 1\n\t\t} else {\n\t\t\thi = mid - 1\n\t\t}\n\t}\n\treturn -1\n}``` The standard library's sort.SearchInts gives you the insertion index if you prefer not to write it yourself.
+
+Human: Binary search in Rust
+Tiny Brain: Using a half-open range from lo to hi keeps the indices unsigned and avoids subtracting below zero: ```rust\nfn binary_search(nums: &[i32], target: i32) -> Option<usize> {\n    let (mut lo, mut hi) = (0, nums.len());\n    while lo < hi {\n        let mid = lo + (hi - lo) / 2;\n        if nums[mid] == target { return Some(mid); }\n        if nums[mid] < target { lo = mid + 1; } else { hi = mid; }\n    }\n    None\n}``` Returning Option makes the not-found case explicit, and slices also have a built-in binary_search method.
+
+Human: Lower bound binary search in Python
+Tiny Brain: A lower bound finds the first index whose value is at least the target, which also tells you where to insert it: ```python\ndef lower_bound(nums, target):\n    lo, hi = 0, len(nums)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo``` It returns len(nums) when every value is smaller, and it is what bisect.bisect_left does in O(log n).
+
+Human: Binary search with built-in library functions in Java
+Tiny Brain: Arrays.binarySearch and Collections.binarySearch do the work for sorted data: ```java\nint[] nums = {1, 3, 5, 7};\nint i = Arrays.binarySearch(nums, 5);\nint j = Arrays.binarySearch(nums, 4);``` Here i is 2, and j is negative, equal to minus the insertion point minus one, so a negative result means not found.
+
+Human: Binary search with std::lower_bound in C++
+Tiny Brain: lower_bound returns an iterator to the first element not less than the value, so check it before using it: ```cpp\nstd::vector<int> v = {1, 3, 5, 7};\nauto it = std::lower_bound(v.begin(), v.end(), 5);\nbool found = it != v.end() && *it == 5;\nint index = it - v.begin();``` std::binary_search only answers yes or no, while lower_bound also gives the position.
+
+Human: Reverse a linked list in JavaScript
+Tiny Brain: Walk the list once and point each node back at the previous one: ```javascript\nfunction reverseList(head) {\n  let prev = null;\n  while (head) {\n    const next = head.next;\n    head.next = prev;\n    prev = head;\n    head = next;\n  }\n  return prev;\n}``` It runs in O(n) time with O(1) extra space, and an empty list simply returns null.
+
+Human: Reverse a linked list in Java
+Tiny Brain: Save the next node before you overwrite the pointer, or you lose the rest of the list: ```java\nclass ListNode { int val; ListNode next; ListNode(int v) { val = v; } }\n\nstatic ListNode reverse(ListNode head) {\n    ListNode prev = null;\n    while (head != null) {\n        ListNode next = head.next;\n        head.next = prev;\n        prev = head;\n        head = next;\n    }\n    return prev;\n}``` The returned prev is the new head, in O(n) time and O(1) space.
+
+Human: Reverse a linked list in C++
+Tiny Brain: The pointer juggling is identical, using nullptr for the end of the list: ```cpp\nstruct ListNode { int val; ListNode* next; };\n\nListNode* reverseList(ListNode* head) {\n    ListNode* prev = nullptr;\n    while (head) {\n        ListNode* next = head->next;\n        head->next = prev;\n        prev = head;\n        head = next;\n    }\n    return prev;\n}``` No memory is allocated or freed, so the existing nodes are simply relinked.
+
+Human: Reverse a linked list in C language
+Tiny Brain: C uses the same three pointers, with struct pointers and NULL: ```c\nstruct Node { int val; struct Node *next; };\n\nstruct Node *reverse(struct Node *head) {\n    struct Node *prev = NULL;\n    while (head != NULL) {\n        struct Node *next = head->next;\n        head->next = prev;\n        prev = head;\n        head = next;\n    }\n    return prev;\n}``` Remember to update the caller's head pointer with the returned value, for example head = reverse(head).
+
+Human: Reverse a linked list in Go
+Tiny Brain: Go's multiple assignment lets you swap all three pointers in one line, because the right side is evaluated first: ```go\ntype ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc reverseList(head *ListNode) *ListNode {\n\tvar prev *ListNode\n\tfor head != nil {\n\t\thead.Next, prev, head = prev, head, head.Next\n\t}\n\treturn prev\n}``` It is O(n) time and O(1) space, and a nil head returns nil.
+
+Human: Reverse a linked list in Rust
+Tiny Brain: In safe Rust, Option<Box<Node>> owns each node, and take moves the next node out so ownership stays clear: ```rust\nstruct ListNode { val: i32, next: Option<Box<ListNode>> }\n\nfn reverse_list(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {\n    let mut prev = None;\n    while let Some(mut node) = head {\n        head = node.next.take();\n        node.next = prev;\n        prev = Some(node);\n    }\n    prev\n}``` This runs in O(n) time with no extra allocation, and the borrow checker guarantees no node is lost.
+
+Human: Reverse a linked list recursively in Python
+Tiny Brain: Reverse the rest of the list first, then make the next node point back at the current one: ```python\ndef reverse_recursive(head):\n    if head is None or head.next is None:\n        return head\n    new_head = reverse_recursive(head.next)\n    head.next.next = head\n    head.next = None\n    return new_head``` It is elegant but uses O(n) stack space, so very long lists can hit Python's recursion limit, where the iterative version is safer.
+
+Human: Quicksort in JavaScript
+Tiny Brain: This in-place version uses Lomuto partitioning with the last element as the pivot: ```javascript\nfunction quickSort(a, lo = 0, hi = a.length - 1) {\n  if (lo >= hi) return a;\n  const pivot = a[hi];\n  let i = lo;\n  for (let j = lo; j < hi; j++) {\n    if (a[j] < pivot) { [a[i], a[j]] = [a[j], a[i]]; i++; }\n  }\n  [a[i], a[hi]] = [a[hi], a[i]];\n  quickSort(a, lo, i - 1);\n  quickSort(a, i + 1, hi);\n  return a;\n}``` It averages O(n log n) but degrades to O(n^2) on already sorted input, which picking a random pivot avoids.
+
+Human: Quicksort in Java
+Tiny Brain: Partition around a pivot, then sort each side recursively, all inside the same array: ```java\nstatic void quickSort(int[] a, int lo, int hi) {\n    if (lo >= hi) return;\n    int pivot = a[hi], i = lo;\n    for (int j = lo; j < hi; j++) {\n        if (a[j] < pivot) { int t = a[i]; a[i] = a[j]; a[j] = t; i++; }\n    }\n    int t = a[i]; a[i] = a[hi]; a[hi] = t;\n    quickSort(a, lo, i - 1);\n    quickSort(a, i + 1, hi);\n}``` Call it as quickSort(nums, 0, nums.length - 1), and use Arrays.sort in production because it is heavily optimized.
+
+Human: Quicksort in C++
+Tiny Brain: std::swap keeps the partition loop short and readable: ```cpp\nvoid quickSort(std::vector<int>& a, int lo, int hi) {\n    if (lo >= hi) return;\n    int pivot = a[hi], i = lo;\n    for (int j = lo; j < hi; j++)\n        if (a[j] < pivot) std::swap(a[i++], a[j]);\n    std::swap(a[i], a[hi]);\n    quickSort(a, lo, i - 1);\n    quickSort(a, i + 1, hi);\n}``` It sorts in place with O(log n) average stack depth, while std::sort is usually faster in real programs.
+
+Human: Quicksort in C language
+Tiny Brain: The algorithm is the same, with a small swap helper because C has no built-in swap: ```c\nstatic void swap(int *x, int *y) { int t = *x; *x = *y; *y = t; }\n\nvoid quick_sort(int *a, int lo, int hi) {\n    if (lo >= hi) return;\n    int pivot = a[hi], i = lo;\n    for (int j = lo; j < hi; j++)\n        if (a[j] < pivot) swap(&a[i++], &a[j]);\n    swap(&a[i], &a[hi]);\n    quick_sort(a, lo, i - 1);\n    quick_sort(a, i + 1, hi);\n}``` Call it with quick_sort(a, 0, n - 1), and note that hi is an inclusive index.
+
+Human: Quicksort in Go
+Tiny Brain: Go slices share their underlying array, so sorting sub-slices sorts the original in place: ```go\nfunc quickSort(a []int) {\n\tif len(a) < 2 {\n\t\treturn\n\t}\n\tpivot, i := a[len(a)-1], 0\n\tfor j := 0; j < len(a)-1; j++ {\n\t\tif a[j] < pivot {\n\t\t\ta[i], a[j] = a[j], a[i]\n\t\t\ti++\n\t\t}\n\t}\n\ta[i], a[len(a)-1] = a[len(a)-1], a[i]\n\tquickSort(a[:i])\n\tquickSort(a[i+1:])\n}``` Slicing removes the need for lo and hi parameters, and slices.Sort is the standard choice in real code.
+
+Human: Quicksort in Rust
+Tiny Brain: Splitting the slice with split_at_mut lets Rust recurse on both halves without fighting the borrow checker: ```rust\nfn quick_sort(a: &mut [i32]) {\n    if a.len() < 2 { return; }\n    let last = a.len() - 1;\n    let mut i = 0;\n    for j in 0..last {\n        if a[j] < a[last] { a.swap(i, j); i += 1; }\n    }\n    a.swap(i, last);\n    let (left, right) = a.split_at_mut(i);\n    quick_sort(left);\n    quick_sort(&mut right[1..]);\n}``` It averages O(n log n), and the built-in sort_unstable is the fast, battle-tested option.
+
+Human: In-place quicksort with Lomuto partition in Python
+Tiny Brain: Unlike the short list-building version, this one sorts the list itself without extra lists: ```python\ndef quick_sort(a, lo=0, hi=None):\n    if hi is None:\n        hi = len(a) - 1\n    if lo >= hi:\n        return\n    pivot, i = a[hi], lo\n    for j in range(lo, hi):\n        if a[j] < pivot:\n            a[i], a[j] = a[j], a[i]\n            i += 1\n    a[i], a[hi] = a[hi], a[i]\n    quick_sort(a, lo, i - 1)\n    quick_sort(a, i + 1, hi)``` It uses O(log n) stack on average, and random.shuffle(a) beforehand protects you from the O(n^2) worst case.
+
+Human: Merge sort in JavaScript
+Tiny Brain: Split the array, sort both halves, and merge them by repeatedly taking the smaller front element: ```javascript\nfunction mergeSort(a) {\n  if (a.length <= 1) return a;\n  const mid = a.length >> 1;\n  const left = mergeSort(a.slice(0, mid));\n  const right = mergeSort(a.slice(mid));\n  const out = [];\n  let i = 0, j = 0;\n  while (i < left.length && j < right.length) {\n    out.push(left[i] <= right[j] ? left[i++] : right[j++]);\n  }\n  return out.concat(left.slice(i), right.slice(j));\n}``` It is always O(n log n), stable, and uses O(n) extra memory.
+
+Human: Merge sort in Java
+Tiny Brain: Sorting into a shared temporary buffer avoids creating new arrays at every level: ```java\nstatic void mergeSort(int[] a, int[] tmp, int lo, int hi) {\n    if (hi - lo < 2) return;\n    int mid = (lo + hi) >>> 1;\n    mergeSort(a, tmp, lo, mid);\n    mergeSort(a, tmp, mid, hi);\n    int i = lo, j = mid, k = lo;\n    while (i < mid && j < hi) tmp[k++] = a[i] <= a[j] ? a[i++] : a[j++];\n    while (i < mid) tmp[k++] = a[i++];\n    while (j < hi) tmp[k++] = a[j++];\n    System.arraycopy(tmp, lo, a, lo, hi - lo);\n}``` Call it as mergeSort(a, new int[a.length], 0, a.length), where hi is exclusive.
+
+Human: Merge sort in C++
+Tiny Brain: std::inplace_merge does the merge step for you, which keeps the code very short: ```cpp\nvoid mergeSort(std::vector<int>& a, int lo, int hi) {\n    if (hi - lo < 2) return;\n    int mid = lo + (hi - lo) / 2;\n    mergeSort(a, lo, mid);\n    mergeSort(a, mid, hi);\n    std::inplace_merge(a.begin() + lo, a.begin() + mid, a.begin() + hi);\n}``` Call it as mergeSort(v, 0, v.size()), and std::stable_sort is the library version of the same idea.
+
+Human: Merge sort in C language
+Tiny Brain: C needs an explicit temporary buffer that you allocate once and free at the end: ```c\nvoid merge_sort(int *a, int *tmp, int lo, int hi) {\n    if (hi - lo < 2) return;\n    int mid = lo + (hi - lo) / 2;\n    merge_sort(a, tmp, lo, mid);\n    merge_sort(a, tmp, mid, hi);\n    int i = lo, j = mid, k = lo;\n    while (i < mid && j < hi) tmp[k++] = a[i] <= a[j] ? a[i++] : a[j++];\n    while (i < mid) tmp[k++] = a[i++];\n    while (j < hi) tmp[k++] = a[j++];\n    for (k = lo; k < hi; k++) a[k] = tmp[k];\n}``` Allocate tmp with malloc(n * sizeof(int)), check that it is not NULL, and free it after sorting.
+
+Human: Merge sort in Go
+Tiny Brain: This version returns a new sorted slice, which is easy to reason about: ```go\nfunc mergeSort(a []int) []int {\n\tif len(a) <= 1 {\n\t\treturn a\n\t}\n\tmid := len(a) / 2\n\tleft, right := mergeSort(a[:mid]), mergeSort(a[mid:])\n\tout := make([]int, 0, len(a))\n\ti, j := 0, 0\n\tfor i < len(left) && j < len(right) {\n\t\tif left[i] <= right[j] {\n\t\t\tout = append(out, left[i])\n\t\t\ti++\n\t\t} else {\n\t\t\tout = append(out, right[j])\n\t\t\tj++\n\t\t}\n\t}\n\tout = append(out, left[i:]...)\n\treturn append(out, right[j:]...)\n}``` Preallocating out with the right capacity avoids repeated growth while appending.
+
+Human: Merge sort in Rust
+Tiny Brain: Sorting the two halves of a slice and merging them into a Vec keeps ownership simple: ```rust\nfn merge_sort(a: &[i32]) -> Vec<i32> {\n    if a.len() <= 1 { return a.to_vec(); }\n    let mid = a.len() / 2;\n    let (left, right) = (merge_sort(&a[..mid]), merge_sort(&a[mid..]));\n    let mut out = Vec::with_capacity(a.len());\n    let (mut i, mut j) = (0, 0);\n    while i < left.len() && j < right.len() {\n        if left[i] <= right[j] { out.push(left[i]); i += 1; }\n        else { out.push(right[j]); j += 1; }\n    }\n    out.extend_from_slice(&left[i..]);\n    out.extend_from_slice(&right[j..]);\n    out\n}``` It is stable and O(n log n), like the standard library's slice sort.
+
+Human: Bottom-up merge sort in Python
+Tiny Brain: Instead of recursion, merge runs of width 1, then 2, then 4, and so on until the whole list is sorted: ```python\ndef merge_sort_bottom_up(a):\n    a, width = list(a), 1\n    while width < len(a):\n        for lo in range(0, len(a), 2 * width):\n            mid, hi = lo + width, min(lo + 2 * width, len(a))\n            a[lo:hi] = merge(a[lo:mid], a[mid:hi])\n        width *= 2\n    return a``` It reuses a merge(left, right) helper like the one in the recursive version and never hits the recursion limit.
+
+Human: Breadth-first search in JavaScript
+Tiny Brain: A queue with a head index avoids the O(n) cost of Array.prototype.shift: ```javascript\nfunction bfs(graph, start) {\n  const visited = new Set([start]);\n  const queue = [start];\n  for (let head = 0; head < queue.length; head++) {\n    for (const next of graph[queue[head]] || []) {\n      if (!visited.has(next)) { visited.add(next); queue.push(next); }\n    }\n  }\n  return queue;\n}``` The returned queue is the visiting order, and the whole search is O(V + E).
+
+Human: Breadth-first search in Java
+Tiny Brain: ArrayDeque is the fast, standard queue for BFS: ```java\nstatic List<Integer> bfs(Map<Integer, List<Integer>> graph, int start) {\n    List<Integer> order = new ArrayList<>();\n    Set<Integer> visited = new HashSet<>(List.of(start));\n    Deque<Integer> queue = new ArrayDeque<>(List.of(start));\n    while (!queue.isEmpty()) {\n        int node = queue.poll();\n        order.add(node);\n        for (int next : graph.getOrDefault(node, List.of())) {\n            if (visited.add(next)) queue.add(next);\n        }\n    }\n    return order;\n}``` visited.add returns false when the node was already there, which saves a separate contains check.
+
+Human: Breadth-first search in C++
+Tiny Brain: With an adjacency list stored as vector of vectors, BFS also gives the shortest distance in edges: ```cpp\nstd::vector<int> bfs(const std::vector<std::vector<int>>& adj, int start) {\n    std::vector<int> dist(adj.size(), -1);\n    std::queue<int> q;\n    dist[start] = 0;\n    q.push(start);\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        for (int v : adj[u])\n            if (dist[v] == -1) { dist[v] = dist[u] + 1; q.push(v); }\n    }\n    return dist;\n}``` A distance of -1 at the end means that node is unreachable from the start.
+
+Human: Breadth-first search on a grid in C
+Tiny Brain: For a grid, store cells in a plain array used as a queue, with separate head and tail indices: ```c\n#define R 50\n#define C 50\nint dist[R][C], qr[R * C], qc[R * C];\n\nint bfs(char g[R][C], int sr, int sc, int tr, int tc) {\n    int dr[] = {1, -1, 0, 0}, dc[] = {0, 0, 1, -1}, head = 0, tail = 0;\n    for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) dist[i][j] = -1;\n    dist[sr][sc] = 0; qr[tail] = sr; qc[tail++] = sc;\n    while (head < tail) {\n        int r = qr[head], c = qc[head++];\n        if (r == tr && c == tc) return dist[r][c];\n        for (int k = 0; k < 4; k++) {\n            int nr = r + dr[k], nc = c + dc[k];\n            if (nr >= 0 && nr < R && nc >= 0 && nc < C && g[nr][nc] != '#' && dist[nr][nc] == -1) {\n                dist[nr][nc] = dist[r][c] + 1; qr[tail] = nr; qc[tail++] = nc;\n            }\n        }\n    }\n    return -1;\n}``` Each cell enters the queue once, so it runs in O(R x C) and returns -1 when the target cannot be reached.
+
+Human: Breadth-first search in Go
+Tiny Brain: A slice works as a queue by appending to the back and re-slicing from the front: ```go\nfunc bfs(graph map[int][]int, start int) []int {\n\tvisited := map[int]bool{start: true}\n\tqueue, order := []int{start}, []int{}\n\tfor len(queue) > 0 {\n\t\tnode := queue[0]\n\t\tqueue = queue[1:]\n\t\torder = append(order, node)\n\t\tfor _, next := range graph[node] {\n\t\t\tif !visited[next] {\n\t\t\t\tvisited[next] = true\n\t\t\t\tqueue = append(queue, next)\n\t\t\t}\n\t\t}\n\t}\n\treturn order\n}``` Reading a missing key from a Go map returns false, so unvisited nodes need no special handling.
+
+Human: Breadth-first search in Rust
+Tiny Brain: VecDeque is Rust's double-ended queue, ideal for BFS: ```rust\nuse std::collections::{HashSet, VecDeque};\n\nfn bfs(adj: &Vec<Vec<usize>>, start: usize) -> Vec<usize> {\n    let mut seen = HashSet::from([start]);\n    let mut queue = VecDeque::from([start]);\n    let mut order = Vec::new();\n    while let Some(u) = queue.pop_front() {\n        order.push(u);\n        for &v in &adj[u] {\n            if seen.insert(v) { queue.push_back(v); }\n        }\n    }\n    order\n}``` HashSet::insert returns false for nodes already seen, which keeps the loop clean.
+
+Human: Shortest path in a grid with BFS in Python
+Tiny Brain: Treat each open cell as a node and explore the four neighbors level by level: ```python\nfrom collections import deque\n\ndef shortest_path(grid, start, goal):\n    rows, cols = len(grid), len(grid[0])\n    dist = {start: 0}\n    queue = deque([start])\n    while queue:\n        r, c = queue.popleft()\n        if (r, c) == goal:\n            return dist[(r, c)]\n        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] != "#" and (nr, nc) not in dist:\n                dist[(nr, nc)] = dist[(r, c)] + 1\n                queue.append((nr, nc))\n    return -1``` It returns the number of steps, or -1 if walls block every route, in O(rows x cols) time.
+
+Human: Level order traversal of a binary tree in JavaScript
+Tiny Brain: Process the queue one level at a time by noting its length before each level: ```javascript\nfunction levelOrder(root) {\n  if (!root) return [];\n  const levels = [];\n  let queue = [root];\n  while (queue.length) {\n    levels.push(queue.map((n) => n.val));\n    queue = queue.flatMap((n) => [n.left, n.right].filter(Boolean));\n  }\n  return levels;\n}``` Building the next level as a new array is simple and runs in O(n) overall.
+
+Human: Depth-first search in JavaScript
+Tiny Brain: Recursive DFS visits a node and then dives into each unvisited neighbor: ```javascript\nfunction dfs(graph, node, visited = new Set()) {\n  visited.add(node);\n  for (const next of graph[node] || []) {\n    if (!visited.has(next)) dfs(graph, next, visited);\n  }\n  return visited;\n}``` For very deep graphs, use an explicit stack array instead, because JavaScript engines limit recursion depth.
+
+Human: Depth-first search in Java
+Tiny Brain: An iterative DFS with ArrayDeque used as a stack avoids StackOverflowError on deep graphs: ```java\nstatic Set<Integer> dfs(Map<Integer, List<Integer>> graph, int start) {\n    Set<Integer> visited = new HashSet<>();\n    Deque<Integer> stack = new ArrayDeque<>(List.of(start));\n    while (!stack.isEmpty()) {\n        int node = stack.pop();\n        if (!visited.add(node)) continue;\n        for (int next : graph.getOrDefault(node, List.of())) stack.push(next);\n    }\n    return visited;\n}``` Each node and edge is handled a constant number of times, giving O(V + E).
+
+Human: Depth-first search in C++
+Tiny Brain: A recursive lambda keeps the visited array close to where it is used: ```cpp\nstd::vector<bool> seen(n, false);\nstd::function<void(int)> dfs = [&](int u) {\n    seen[u] = true;\n    for (int v : adj[u])\n        if (!seen[v]) dfs(v);\n};\ndfs(0);``` Include the functional header for std::function, and count how many times you start dfs from an unseen node to get the number of connected components.
+
+Human: Depth-first search in C language
+Tiny Brain: With an adjacency matrix, DFS is a short recursive function over a visited array: ```c\n#define N 100\nint adj[N][N], visited[N], n;\n\nvoid dfs(int u) {\n    visited[u] = 1;\n    for (int v = 0; v < n; v++)\n        if (adj[u][v] && !visited[v]) dfs(v);\n}``` A matrix makes each visit O(V), so the full search is O(V^2), which is fine for small graphs.
+
+Human: Depth-first search in Go
+Tiny Brain: A closure can capture the visited map and call itself recursively once it is declared: ```go\nfunc dfsOrder(graph map[int][]int, start int) []int {\n\tvisited := map[int]bool{}\n\torder := []int{}\n\tvar dfs func(int)\n\tdfs = func(u int) {\n\t\tvisited[u] = true\n\t\torder = append(order, u)\n\t\tfor _, v := range graph[u] {\n\t\t\tif !visited[v] {\n\t\t\t\tdfs(v)\n\t\t\t}\n\t\t}\n\t}\n\tdfs(start)\n\treturn order\n}``` Declaring var dfs first is necessary, because a function literal cannot refer to itself otherwise.
+
+Human: Depth-first search in Rust
+Tiny Brain: Passing the visited vector as a mutable reference keeps the recursion safe and simple: ```rust\nfn dfs(adj: &Vec<Vec<usize>>, u: usize, seen: &mut Vec<bool>, order: &mut Vec<usize>) {\n    seen[u] = true;\n    order.push(u);\n    for &v in &adj[u] {\n        if !seen[v] { dfs(adj, v, seen, order); }\n    }\n}``` Call it with let mut seen = vec![false; n]; and the order vector collects nodes in visiting order.
+
+Human: Detect a cycle in a directed graph with DFS in Python
+Tiny Brain: Color each node white, gray while it is on the current path, and black when finished, and a gray neighbor means a cycle: ```python\ndef has_cycle(graph):\n    color = {}\n    def visit(u):\n        color[u] = "gray"\n        for v in graph.get(u, []):\n            if color.get(v) == "gray" or (v not in color and visit(v)):\n                return True\n        color[u] = "black"\n        return False\n    return any(u not in color and visit(u) for u in graph)``` It runs in O(V + E), and it is the basis of DFS topological sorting.
+
+Human: LRU cache with OrderedDict in Python
+Tiny Brain: OrderedDict remembers order and can move a key to the end in O(1), which is exactly what an LRU cache needs: ```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity, self.data = capacity, OrderedDict()\n    def get(self, key):\n        if key not in self.data:\n            return -1\n        self.data.move_to_end(key)\n        return self.data[key]\n    def put(self, key, value):\n        self.data[key] = value\n        self.data.move_to_end(key)\n        if len(self.data) > self.capacity:\n            self.data.popitem(last=False)``` popitem(last=False) removes the least recently used entry from the front.
+
+Human: LRU cache with a hash map and doubly linked list in Python
+Tiny Brain: Interviewers often want the classic design: a dict from key to node, and a linked list with sentinel nodes so there are no edge cases: ```python\nclass Node:\n    def __init__(self, key=0, val=0):\n        self.key, self.val, self.prev, self.next = key, val, None, None\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.cap, self.map = capacity, {}\n        self.head, self.tail = Node(), Node()\n        self.head.next, self.tail.prev = self.tail, self.head\n    def _remove(self, n):\n        n.prev.next, n.next.prev = n.next, n.prev\n    def _add_front(self, n):\n        n.prev, n.next = self.head, self.head.next\n        self.head.next.prev = n\n        self.head.next = n\n    def get(self, key):\n        if key not in self.map:\n            return -1\n        n = self.map[key]\n        self._remove(n); self._add_front(n)\n        return n.val\n    def put(self, key, val):\n        if key in self.map:\n            self._remove(self.map[key])\n        n = self.map[key] = Node(key, val)\n        self._add_front(n)\n        if len(self.map) > self.cap:\n            lru = self.tail.prev\n            self._remove(lru)\n            del self.map[lru.key]``` Both get and put run in O(1), and the dummy head and tail mean you never check for None.
+
+Human: LRU cache with functools.lru_cache in Python
+Tiny Brain: For caching function results, the standard library already provides an LRU cache decorator: ```python\nfrom functools import lru_cache\n\n@lru_cache(maxsize=128)\ndef load_profile(user_id):\n    return expensive_database_call(user_id)``` load_profile.cache_info() shows hits and misses, and arguments must be hashable, so pass tuples rather than lists.
+
+Human: LRU cache in JavaScript
+Tiny Brain: A Map keeps insertion order, so deleting and re-inserting a key marks it as most recently used: ```javascript\nclass LRUCache {\n  constructor(capacity) { this.capacity = capacity; this.map = new Map(); }\n  get(key) {\n    if (!this.map.has(key)) return -1;\n    const value = this.map.get(key);\n    this.map.delete(key);\n    this.map.set(key, value);\n    return value;\n  }\n  put(key, value) {\n    this.map.delete(key);\n    this.map.set(key, value);\n    if (this.map.size > this.capacity) this.map.delete(this.map.keys().next().value);\n  }\n}``` The first key in the Map is the least recently used one, so evicting it is O(1).
+
+Human: LRU cache in Java
+Tiny Brain: LinkedHashMap with access order turned on is an LRU cache in a few lines: ```java\nclass LRUCache<K, V> extends LinkedHashMap<K, V> {\n    private final int capacity;\n    LRUCache(int capacity) {\n        super(16, 0.75f, true);\n        this.capacity = capacity;\n    }\n    @Override\n    protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {\n        return size() > capacity;\n    }\n}``` The third constructor argument true orders entries by access, and it is not thread-safe, so wrap it with Collections.synchronizedMap if threads share it.
+
+Human: LRU cache in C++
+Tiny Brain: Combine std::list for recency order with an unordered_map from key to list iterator: ```cpp\nclass LRUCache {\n    int cap;\n    std::list<std::pair<int, int>> items;\n    std::unordered_map<int, std::list<std::pair<int, int>>::iterator> pos;\npublic:\n    LRUCache(int capacity) : cap(capacity) {}\n    int get(int key) {\n        auto it = pos.find(key);\n        if (it == pos.end()) return -1;\n        items.splice(items.begin(), items, it->second);\n        return it->second->second;\n    }\n    void put(int key, int value) {\n        if (get(key) != -1) { items.begin()->second = value; return; }\n        items.emplace_front(key, value);\n        pos[key] = items.begin();\n        if ((int)items.size() > cap) { pos.erase(items.back().first); items.pop_back(); }\n    }\n};``` splice moves a node to the front without copying, so every operation is O(1).
+
+Human: LRU cache in Go
+Tiny Brain: The container/list package provides the doubly linked list, and a map points to its elements: ```go\ntype entry struct{ key, val int }\n\ntype LRUCache struct {\n\tcap   int\n\tll    *list.List\n\titems map[int]*list.Element\n}\n\nfunc NewLRU(capacity int) *LRUCache {\n\treturn &LRUCache{capacity, list.New(), map[int]*list.Element{}}\n}\n\nfunc (c *LRUCache) Get(key int) int {\n\tif e, ok := c.items[key]; ok {\n\t\tc.ll.MoveToFront(e)\n\t\treturn e.Value.(*entry).val\n\t}\n\treturn -1\n}\n\nfunc (c *LRUCache) Put(key, val int) {\n\tif e, ok := c.items[key]; ok {\n\t\te.Value.(*entry).val = val\n\t\tc.ll.MoveToFront(e)\n\t\treturn\n\t}\n\tc.items[key] = c.ll.PushFront(&entry{key, val})\n\tif c.ll.Len() > c.cap {\n\t\toldest := c.ll.Back()\n\t\tc.ll.Remove(oldest)\n\t\tdelete(c.items, oldest.Value.(*entry).key)\n\t}\n}``` Import container/list, and add a sync.Mutex if several goroutines use the cache.
+
+Human: LRU cache in Rust
+Tiny Brain: A simple, safe version stores values in a HashMap and keys in a VecDeque ordered by recency: ```rust\nuse std::collections::{HashMap, VecDeque};\n\nstruct LruCache { cap: usize, map: HashMap<i32, i32>, order: VecDeque<i32> }\n\nimpl LruCache {\n    fn new(cap: usize) -> Self { Self { cap, map: HashMap::new(), order: VecDeque::new() } }\n    fn touch(&mut self, key: i32) {\n        self.order.retain(|&k| k != key);\n        self.order.push_back(key);\n    }\n    fn get(&mut self, key: i32) -> Option<i32> {\n        let v = *self.map.get(&key)?;\n        self.touch(key);\n        Some(v)\n    }\n    fn put(&mut self, key: i32, val: i32) {\n        self.map.insert(key, val);\n        self.touch(key);\n        if self.map.len() > self.cap {\n            if let Some(old) = self.order.pop_front() { self.map.remove(&old); }\n        }\n    }\n}``` Updating recency here is O(n) because retain scans the deque, so for large caches use the lru crate, which is O(1).
+
+Human: Two sum on a sorted array in Python
+Tiny Brain: Move the left pointer up when the sum is too small and the right pointer down when it is too large: ```python\ndef two_sum_sorted(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo < hi:\n        s = nums[lo] + nums[hi]\n        if s == target:\n            return lo, hi\n        if s < target:\n            lo += 1\n        else:\n            hi -= 1\n    return None``` It is O(n) time and O(1) space, and it only works because the array is sorted.
+
+Human: 3Sum in Python
+Tiny Brain: Sort first, fix one number, and run two pointers on the rest while skipping repeated values: ```python\ndef three_sum(nums):\n    nums.sort()\n    out = []\n    for i in range(len(nums) - 2):\n        if i and nums[i] == nums[i - 1]:\n            continue\n        lo, hi = i + 1, len(nums) - 1\n        while lo < hi:\n            s = nums[i] + nums[lo] + nums[hi]\n            if s < 0:\n                lo += 1\n            elif s > 0:\n                hi -= 1\n            else:\n                out.append([nums[i], nums[lo], nums[hi]])\n                lo += 1\n                while lo < hi and nums[lo] == nums[lo - 1]:\n                    lo += 1\n    return out``` The total is O(n^2), and the skipping steps are what keep duplicate triplets out of the result.
+
+Human: Remove duplicates from a sorted array in place in Python
+Tiny Brain: A slow pointer marks where the next unique value goes while a fast pointer scans: ```python\ndef remove_duplicates(nums):\n    if not nums:\n        return 0\n    k = 1\n    for i in range(1, len(nums)):\n        if nums[i] != nums[k - 1]:\n            nums[k] = nums[i]\n            k += 1\n    return k``` The first k elements are the unique values, found in O(n) time with O(1) extra space.
+
+Human: Check a palindrome with two pointers in JavaScript
+Tiny Brain: Skip characters that are not letters or digits and compare from both ends inward: ```javascript\nfunction isPalindrome(s) {\n  const ok = (ch) => /[a-z0-9]/i.test(ch);\n  let i = 0, j = s.length - 1;\n  while (i < j) {\n    if (!ok(s[i])) { i++; continue; }\n    if (!ok(s[j])) { j--; continue; }\n    if (s[i].toLowerCase() !== s[j].toLowerCase()) return false;\n    i++; j--;\n  }\n  return true;\n}``` It needs no extra string, so space stays O(1), and an empty string counts as a palindrome.
+
+Human: Reverse an array in place in Java
+Tiny Brain: Swap the outermost pair and move both pointers toward the middle: ```java\nstatic void reverse(int[] a) {\n    for (int i = 0, j = a.length - 1; i < j; i++, j--) {\n        int t = a[i]; a[i] = a[j]; a[j] = t;\n    }\n}``` It makes n / 2 swaps, and an empty or one-element array is left unchanged automatically.
+
+Human: Move zeroes to the end of an array in Java
+Tiny Brain: Copy every non-zero value forward with a write pointer, then fill the rest with zeroes: ```java\nstatic void moveZeroes(int[] nums) {\n    int w = 0;\n    for (int x : nums) if (x != 0) nums[w++] = x;\n    while (w < nums.length) nums[w++] = 0;\n}``` The relative order of the non-zero values is kept, in O(n) time and O(1) space.
+
+Human: Container with most water in C++
+Tiny Brain: Start at both ends and always move the shorter line, because the taller one can never give a bigger area while the width shrinks: ```cpp\nint maxArea(const std::vector<int>& h) {\n    int i = 0, j = (int)h.size() - 1, best = 0;\n    while (i < j) {\n        best = std::max(best, std::min(h[i], h[j]) * (j - i));\n        if (h[i] < h[j]) i++; else j--;\n    }\n    return best;\n}``` One pass gives the answer in O(n) time.
+
+Human: Remove duplicates from a sorted array in C
+Tiny Brain: The two-pointer idea is the same in C, returning the new logical length: ```c\nint remove_duplicates(int *a, int n) {\n    if (n == 0) return 0;\n    int k = 1;\n    for (int i = 1; i < n; i++)\n        if (a[i] != a[k - 1]) a[k++] = a[i];\n    return k;\n}``` The array itself does not shrink in C, so the caller uses only the first k elements afterwards.
+
+Human: Two sum on a sorted array in Go
+Tiny Brain: Go returns multiple values naturally, so you can return both indices plus a found flag: ```go\nfunc twoSumSorted(nums []int, target int) (int, int, bool) {\n\tlo, hi := 0, len(nums)-1\n\tfor lo < hi {\n\t\tswitch s := nums[lo] + nums[hi]; {\n\t\tcase s == target:\n\t\t\treturn lo, hi, true\n\t\tcase s < target:\n\t\t\tlo++\n\t\tdefault:\n\t\t\thi--\n\t\t}\n\t}\n\treturn 0, 0, false\n}``` Returning a bool is the idiomatic Go way to signal that nothing was found.
+
+Human: Check a palindrome with two pointers in Rust
+Tiny Brain: Filter and lowercase the characters into a Vec once, then compare from both ends: ```rust\nfn is_palindrome(s: &str) -> bool {\n    let chars: Vec<char> = s.chars().filter(|c| c.is_alphanumeric()).map(|c| c.to_ascii_lowercase()).collect();\n    let (mut i, mut j) = (0, chars.len());\n    while i + 1 < j {\n        if chars[i] != chars[j - 1] { return false; }\n        i += 1;\n        j -= 1;\n    }\n    true\n}``` Working on chars rather than bytes keeps it correct for non-ASCII letters too.
+
+Human: Stack using a list in Python
+Tiny Brain: A Python list is already a fast stack when you push and pop at the end: ```python\nstack = []\nstack.append(1)\nstack.append(2)\ntop = stack[-1]\nlast = stack.pop()\nis_empty = not stack``` append and pop are O(1), but popping from an empty list raises IndexError, so check is_empty first.
+
+Human: Queue using deque in Python
+Tiny Brain: collections.deque gives O(1) operations at both ends, unlike list.pop(0), which is O(n): ```python\nfrom collections import deque\n\nqueue = deque()\nqueue.append("first")\nqueue.append("second")\nfront = queue.popleft()``` For queues shared between threads, use queue.Queue instead, which adds locking.
+
+Human: Queue using two stacks in Python
+Tiny Brain: Push onto an inbox stack, and when you need the front, pour the inbox into an outbox stack only if the outbox is empty: ```python\nclass MyQueue:\n    def __init__(self):\n        self.inbox, self.outbox = [], []\n    def push(self, x):\n        self.inbox.append(x)\n    def pop(self):\n        if not self.outbox:\n            while self.inbox:\n                self.outbox.append(self.inbox.pop())\n        return self.outbox.pop()``` Each element moves at most twice, so operations are O(1) amortized.
+
+Human: Min stack in Python
+Tiny Brain: Store the current minimum next to every value, so the minimum is always at the top: ```python\nclass MinStack:\n    def __init__(self):\n        self.items = []\n    def push(self, x):\n        current_min = min(x, self.items[-1][1]) if self.items else x\n        self.items.append((x, current_min))\n    def pop(self):\n        return self.items.pop()[0]\n    def get_min(self):\n        return self.items[-1][1]``` push, pop, and get_min are all O(1), at the cost of storing one extra number per element.
+
+Human: Stack in JavaScript
+Tiny Brain: Arrays have push and pop at the end, which is all a stack needs: ```javascript\nconst stack = [];\nstack.push("a");\nstack.push("b");\nconst top = stack[stack.length - 1];\nconst removed = stack.pop();``` pop returns undefined on an empty array instead of throwing, so check stack.length when that matters.
+
+Human: Queue in JavaScript
+Tiny Brain: shift is O(n) on large arrays, so a small class with a head index keeps dequeue O(1): ```javascript\nclass Queue {\n  constructor() { this.items = []; this.head = 0; }\n  enqueue(x) { this.items.push(x); }\n  dequeue() {\n    if (this.head >= this.items.length) return undefined;\n    const x = this.items[this.head++];\n    if (this.head > 1000 && this.head * 2 > this.items.length) {\n      this.items = this.items.slice(this.head);\n      this.head = 0;\n    }\n    return x;\n  }\n  get size() { return this.items.length - this.head; }\n}``` The occasional slice cleans up used slots so memory does not grow forever.
+
+Human: Stack and queue with ArrayDeque in Java
+Tiny Brain: ArrayDeque is the recommended choice for both, faster than the old Stack class and LinkedList: ```java\nDeque<Integer> stack = new ArrayDeque<>();\nstack.push(1);\nint top = stack.pop();\n\nDeque<Integer> queue = new ArrayDeque<>();\nqueue.offer(1);\nInteger front = queue.poll();``` poll returns null on an empty queue while pop throws an exception, and ArrayDeque does not allow null elements.
+
+Human: Valid parentheses in Java
+Tiny Brain: Push the expected closing bracket for each opener, then each closer must match the top of the stack: ```java\nstatic boolean isValid(String s) {\n    Deque<Character> stack = new ArrayDeque<>();\n    for (char c : s.toCharArray()) {\n        if (c == '(') stack.push(')');\n        else if (c == '[') stack.push(']');\n        else if (c == '{') stack.push('}');\n        else if (stack.isEmpty() || stack.pop() != c) return false;\n    }\n    return stack.isEmpty();\n}``` Pushing the expected closer means no lookup table is needed, and the check runs in O(n).
+
+Human: Stack and queue in C++
+Tiny Brain: std::stack and std::queue are adapters with simple, safe interfaces: ```cpp\nstd::stack<int> st;\nst.push(1);\nint top = st.top();\nst.pop();\n\nstd::queue<int> q;\nq.push(1);\nint front = q.front();\nq.pop();``` pop returns nothing in C++, so read top or front first, and never call them on an empty container because that is undefined behavior.
+
+Human: Stack using an array in C
+Tiny Brain: A fixed array plus a top index is a complete stack, as long as you check for overflow and underflow: ```c\n#define CAP 100\nint items[CAP], top = -1;\n\nint push(int x) { if (top == CAP - 1) return 0; items[++top] = x; return 1; }\nint pop(int *out) { if (top < 0) return 0; *out = items[top--]; return 1; }``` Returning 0 or 1 lets the caller know whether the operation succeeded, which is the usual C style.
+
+Human: Circular queue in C
+Tiny Brain: A circular buffer reuses freed slots by wrapping indices with the modulo operator: ```c\n#define CAP 8\nint buf[CAP], head = 0, count = 0;\n\nint enqueue(int x) {\n    if (count == CAP) return 0;\n    buf[(head + count) % CAP] = x;\n    count++;\n    return 1;\n}\nint dequeue(int *out) {\n    if (count == 0) return 0;\n    *out = buf[head];\n    head = (head + 1) % CAP;\n    count--;\n    return 1;\n}``` Tracking count separately makes it easy to tell a full queue from an empty one.
+
+Human: Stack and queue with slices in Go
+Tiny Brain: Slices handle both: append to push, and re-slice to pop from either end: ```go\nstack := []int{}\nstack = append(stack, 1, 2)\ntop := stack[len(stack)-1]\nstack = stack[:len(stack)-1]\n\nqueue := []int{1, 2}\nfront := queue[0]\nqueue = queue[1:]``` Always check len first, because indexing an empty slice panics at run time.
+
+Human: Valid parentheses in Go
+Tiny Brain: A map from closing to opening bracket plus a rune slice as the stack keeps it short: ```go\nfunc isValid(s string) bool {\n\tpairs := map[rune]rune{')': '(', ']': '[', '}': '{'}\n\tstack := []rune{}\n\tfor _, ch := range s {\n\t\tif open, ok := pairs[ch]; ok {\n\t\t\tif len(stack) == 0 || stack[len(stack)-1] != open {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tstack = stack[:len(stack)-1]\n\t\t} else {\n\t\t\tstack = append(stack, ch)\n\t\t}\n\t}\n\treturn len(stack) == 0\n}``` Ranging over a string yields runes, so it handles any characters safely.
+
+Human: Stack and queue in Rust
+Tiny Brain: Vec is a stack, and VecDeque is a queue, both returning Option so empty cases are handled explicitly: ```rust\nuse std::collections::VecDeque;\n\nlet mut stack = vec![1, 2];\nlet top = stack.pop();\n\nlet mut queue = VecDeque::from([1, 2]);\nqueue.push_back(3);\nlet front = queue.pop_front();``` top and front are Option values, so use if let Some(x) or match to read them without any risk of a crash.
+
+Human: Debounce with a leading-edge option in JavaScript
+Tiny Brain: A leading debounce runs the function on the first call and then ignores calls until things go quiet, which is great for submit buttons: ```javascript\nfunction debounce(fn, wait = 300, { leading = false } = {}) {\n  let timer = null;\n  return function (...args) {\n    const callNow = leading && timer === null;\n    clearTimeout(timer);\n    timer = setTimeout(() => {\n      timer = null;\n      if (!leading) fn.apply(this, args);\n    }, wait);\n    if (callNow) fn.apply(this, args);\n  };\n}``` Using a normal function and fn.apply keeps the correct this when the debounced function is a method.
+
+Human: Debounce with a cancel method in JavaScript
+Tiny Brain: Attaching a cancel method lets components stop a pending call when they unmount: ```javascript\nfunction debounce(fn, wait = 300) {\n  let timer;\n  const debounced = (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), wait);\n  };\n  debounced.cancel = () => clearTimeout(timer);\n  return debounced;\n}``` Calling search.cancel() in a cleanup function prevents a late update to a page that is already gone.
+
+Human: Throttle with a trailing call in JavaScript
+Tiny Brain: A plain throttle can drop the final event, so this version schedules one trailing call with the latest arguments: ```javascript\nfunction throttle(fn, wait = 200) {\n  let last = 0, timer = null, lastArgs;\n  return (...args) => {\n    const now = Date.now();\n    lastArgs = args;\n    if (now - last >= wait) {\n      last = now;\n      fn(...args);\n    } else if (!timer) {\n      timer = setTimeout(() => {\n        last = Date.now();\n        timer = null;\n        fn(...lastArgs);\n      }, wait - (now - last));\n    }\n  };\n}``` The trailing call makes sure the final scroll or resize position is always handled.
+
+Human: Debounce function in TypeScript
+Tiny Brain: Generics let the debounced function keep the original parameter types: ```typescript\nfunction debounce<A extends unknown[]>(fn: (...args: A) => void, wait = 300) {\n  let timer: ReturnType<typeof setTimeout> | undefined;\n  return (...args: A): void => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), wait);\n  };\n}``` ReturnType of setTimeout works in both browsers and Node.js, where the timer types differ.
+
+Human: useDebounce hook in React
+Tiny Brain: A small hook returns a value that only updates after the user stops typing: ```javascript\nfunction useDebounce(value, delay = 400) {\n  const [debounced, setDebounced] = useState(value);\n  useEffect(() => {\n    const id = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(id);\n  }, [value, delay]);\n  return debounced;\n}``` The cleanup function clears the old timer on every change, and you can then run your search in a useEffect that depends on the debounced value.
+
+Human: Fibonacci with memoization in JavaScript
+Tiny Brain: A Map remembers computed values so each one is calculated only once: ```javascript\nfunction fib(n, memo = new Map()) {\n  if (n < 2) return n;\n  if (memo.has(n)) return memo.get(n);\n  const value = fib(n - 1, memo) + fib(n - 2, memo);\n  memo.set(n, value);\n  return value;\n}``` It is O(n), but JavaScript numbers lose precision after fib(78), so use BigInt for larger values.
+
+Human: Fibonacci with BigInt in JavaScript
+Tiny Brain: An iterative loop with BigInt handles huge Fibonacci numbers exactly: ```javascript\nfunction fib(n) {\n  let a = 0n, b = 1n;\n  for (let i = 0; i < n; i++) [a, b] = [b, a + b];\n  return a;\n}``` The n suffix makes a BigInt literal, and fib(100) returns 354224848179261915075n with no rounding.
+
+Human: Fibonacci with dynamic programming in Java
+Tiny Brain: Build the answers from the bottom up, keeping only the last two values: ```java\nstatic long fib(int n) {\n    long a = 0, b = 1;\n    for (int i = 0; i < n; i++) {\n        long next = a + b;\n        a = b;\n        b = next;\n    }\n    return a;\n}``` long overflows after fib(92), so switch to java.math.BigInteger for bigger inputs.
+
+Human: Fibonacci with memoization in Java
+Tiny Brain: A HashMap cache turns the exponential recursion into linear time: ```java\nstatic Map<Integer, Long> memo = new HashMap<>();\n\nstatic long fib(int n) {\n    if (n < 2) return n;\n    Long cached = memo.get(n);\n    if (cached != null) return cached;\n    long value = fib(n - 1) + fib(n - 2);\n    memo.put(n, value);\n    return value;\n}``` Avoid computeIfAbsent with recursion here, because modifying the same HashMap inside its own computation can throw ConcurrentModificationException.
+
+Human: Fibonacci with dynamic programming in C++
+Tiny Brain: A table makes the bottom-up idea very visible, which is helpful when learning DP: ```cpp\nlong long fib(int n) {\n    if (n < 2) return n;\n    std::vector<long long> dp(n + 1);\n    dp[0] = 0; dp[1] = 1;\n    for (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];\n    return dp[n];\n}``` It uses O(n) space, and replacing the vector with two variables reduces that to O(1).
+
+Human: Fibonacci in C
+Tiny Brain: An iterative loop with unsigned long long is fast and safe from stack overflow: ```c\nunsigned long long fib(int n) {\n    unsigned long long a = 0, b = 1;\n    for (int i = 0; i < n; i++) {\n        unsigned long long t = a + b;\n        a = b;\n        b = t;\n    }\n    return a;\n}``` It stays exact up to fib(93), after which the value no longer fits in 64 bits.
+
+Human: Fibonacci with memoization in Go
+Tiny Brain: A map passed into a recursive function stores results the first time they are computed: ```go\nfunc fib(n int, memo map[int]int) int {\n\tif n < 2 {\n\t\treturn n\n\t}\n\tif v, ok := memo[n]; ok {\n\t\treturn v\n\t}\n\tmemo[n] = fib(n-1, memo) + fib(n-2, memo)\n\treturn memo[n]\n}``` Call it as fib(50, map[int]int{}), and switch to math/big for results beyond 64 bits.
+
+Human: Fibonacci iteratively in Go
+Tiny Brain: Go's parallel assignment updates both values at once without a temporary: ```go\nfunc fib(n int) uint64 {\n\tvar a, b uint64 = 0, 1\n\tfor i := 0; i < n; i++ {\n\t\ta, b = b, a+b\n\t}\n\treturn a\n}``` It runs in O(n) time with O(1) memory.
+
+Human: Fibonacci in Rust
+Tiny Brain: u128 holds much larger values than u64, and checked_add reports overflow instead of panicking: ```rust\nfn fib(n: u32) -> Option<u128> {\n    let (mut a, mut b): (u128, u128) = (0, 1);\n    for _ in 0..n {\n        let next = a.checked_add(b)?;\n        a = b;\n        b = next;\n    }\n    Some(a)\n}``` It returns None if the result would overflow, which happens just after fib(186).
+
+Human: Fibonacci with memoization in Rust
+Tiny Brain: Passing a mutable HashMap through the recursion caches each result: ```rust\nuse std::collections::HashMap;\n\nfn fib(n: u64, memo: &mut HashMap<u64, u64>) -> u64 {\n    if n < 2 { return n; }\n    if let Some(&v) = memo.get(&n) { return v; }\n    let v = fib(n - 1, memo) + fib(n - 2, memo);\n    memo.insert(n, v);\n    v\n}``` Reading from the map before recursing avoids holding a borrow across the recursive calls.
+
+Human: Fibonacci with a bottom-up table in Python
+Tiny Brain: The table version makes each dynamic programming step easy to trace on paper: ```python\ndef fib(n):\n    if n < 2:\n        return n\n    dp = [0] * (n + 1)\n    dp[1] = 1\n    for i in range(2, n + 1):\n        dp[i] = dp[i - 1] + dp[i - 2]\n    return dp[n]``` Python integers never overflow, so fib(1000) works, just with very long numbers.
+
+Human: Fibonacci in logarithmic time with matrix exponentiation in Python
+Tiny Brain: Raising the matrix [[1, 1], [1, 0]] to the nth power gives fib(n), and repeated squaring needs only O(log n) multiplications: ```python\ndef mat_mult(x, y):\n    return [[x[0][0] * y[0][0] + x[0][1] * y[1][0], x[0][0] * y[0][1] + x[0][1] * y[1][1]],\n            [x[1][0] * y[0][0] + x[1][1] * y[1][0], x[1][0] * y[0][1] + x[1][1] * y[1][1]]]\n\ndef fib(n):\n    result, base = [[1, 0], [0, 1]], [[1, 1], [1, 0]]\n    while n:\n        if n & 1:\n            result = mat_mult(result, base)\n        base = mat_mult(base, base)\n        n >>= 1\n    return result[0][1]``` It is the fastest exact method for very large n, such as computing fib(10**6) modulo a prime.
+
+Human: Merge two sorted arrays in place in C++
+Tiny Brain: When the first vector has room for both, fill it from the back so nothing is overwritten before it is read: ```cpp\nvoid merge(std::vector<int>& a, int m, const std::vector<int>& b, int n) {\n    int i = m - 1, j = n - 1, k = m + n - 1;\n    while (j >= 0) {\n        if (i >= 0 && a[i] > b[j]) a[k--] = a[i--];\n        else a[k--] = b[j--];\n    }\n}``` The loop only needs to run while b has values left, because the rest of a is already in place, giving O(m + n) time and O(1) extra space.
+
+Human: Sort an array with qsort in C
+Tiny Brain: qsort needs a comparison function that returns negative, zero, or positive: ```c\n#include <stdlib.h>\n\nint cmp_int(const void *a, const void *b) {\n    int x = *(const int *)a, y = *(const int *)b;\n    return (x > y) - (x < y);\n}\n\nqsort(nums, n, sizeof(int), cmp_int);``` Writing (x > y) - (x < y) instead of x - y avoids integer overflow for large values.
+
+Human: Sort a slice in Go
+Tiny Brain: slices.Sort handles ordered types, and slices.SortFunc or sort.Slice handle custom rules: ```go\nnums := []int{5, 2, 9}\nslices.Sort(nums)\n\nsort.Slice(people, func(i, j int) bool {\n\treturn people[i].Age < people[j].Age\n})``` slices.Sort needs Go 1.21 or newer, and sort.SliceStable keeps equal elements in their original order.
+
+Human: Sort a vector in Rust
+Tiny Brain: sort is stable, sort_unstable is usually faster, and sort_by_key sorts by a field: ```rust\nlet mut nums = vec![5, 2, 9];\nnums.sort_unstable();\n\npeople.sort_by_key(|person| person.age);\nnums.sort_by(|a, b| b.cmp(a));``` Floats do not implement Ord, so sort them with v.sort_by(|a, b| a.total_cmp(b)).
+
+Human: Binary search with sort.Search in Go
+Tiny Brain: sort.Search finds the smallest index where a condition becomes true, which works for any monotonic predicate: ```go\ni := sort.Search(len(nums), func(i int) bool { return nums[i] >= target })\nfound := i < len(nums) && nums[i] == target``` The same function solves binary search on the answer problems, not just lookups in arrays.
+
+Human: Binary search with the built-in method in Rust
+Tiny Brain: Slices have binary_search, which returns Ok with the index or Err with the insertion point: ```rust\nlet v = [1, 3, 5, 7];\nmatch v.binary_search(&5) {\n    Ok(i) => println!("found at {}", i),\n    Err(i) => println!("insert at {}", i),\n}``` Using the Err value with insert keeps a vector sorted as you add items.

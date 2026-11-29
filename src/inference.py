@@ -15,6 +15,7 @@ from typing import Iterator, List, Optional
 import torch
 
 from src.knowledge import KnowledgeBase, strip_role_prefixes
+from src.synthesizer import synthesize_response
 from src.model import TinyBrain
 from src.tokenizer import Tokenizer
 
@@ -372,6 +373,15 @@ class Engine:
                 lat = round((time.perf_counter() - t0) * 1000, 2)
                 yield Answer(match.answer, "knowledge", 0, match.question, [], None, latency_ms=lat, resolved_prompt=question)
                 return
+
+        # 4. Intelligent Code & Humane Persona Synthesizer
+        synth_res = synthesize_response(question)
+        if synth_res:
+            ans_text, category = synth_res
+            yield ans_text
+            lat = round((time.perf_counter() - t0) * 1000, 2)
+            yield Answer(ans_text, "synthesizer", 0, question, [], None, latency_ms=lat, resolved_prompt=question)
+            return
 
         suggestions = self.knowledge.suggest(question) if use_knowledge else []
         lat = round((time.perf_counter() - t0) * 1000, 2)

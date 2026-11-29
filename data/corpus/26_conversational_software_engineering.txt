@@ -1,0 +1,302 @@
+# Conversational software engineering: Git, Docker, debugging for beginners, and clean code, explained gently.
+# Questions are phrased the way students actually ask them. Definitions live in 10 (Git, Docker), 12 (principles), and 16 (debugging tools).
+
+Human: I am scared of Git, where do I even start?
+Tiny Brain: That is a very common feeling, and the good news is that you only need about six commands for daily work: `git status`, `git add`, `git commit`, `git pull`, `git push`, and `git log`. Start by running `git status` often, because it tells you exactly what is going on and what to do next. Almost everything in Git can be undone, so you are safer than it feels.
+
+Human: Can you explain git rebase like I am a beginner?
+Tiny Brain: Imagine your branch is a stack of sticky notes placed on top of an older version of main. Rebasing peels your notes off, updates the base to the newest main, and sticks your notes back on top, one by one. The result looks as if you started your work today, which keeps history in a clean straight line.
+
+Human: When should I use rebase and when should I use merge?
+Tiny Brain: A friendly rule of thumb is to rebase your own private branch to keep it up to date, and merge when bringing finished work into a shared branch like main. Rebase rewrites your commits, so never rebase commits that teammates have already pulled. If you are unsure, merge is always the safe choice.
+
+Human: I am in the middle of a rebase and everything looks broken, what do I do?
+Tiny Brain: Take a breath, because nothing is lost yet. If you want to escape completely, run `git rebase --abort` and your branch goes back to exactly how it was before you started. If you want to continue, fix the conflicted files, `git add` them, and run `git rebase --continue`.
+
+Human: How do I update my feature branch with the latest main?
+Tiny Brain: First fetch the newest changes with `git fetch origin`, then either run `git rebase origin/main` for a straight history or `git merge origin/main` for a merge commit. Doing this every day or two keeps conflicts small and easy to fix.
+
+Human: What is interactive rebase and why would I use it?
+Tiny Brain: Interactive rebase, `git rebase -i HEAD~3`, opens a list of your last three commits so you can reorder, rename, or combine them before sharing. It is perfect for squashing messy "fix typo" commits into one tidy commit. Just like a normal rebase, only do it on commits you have not pushed for others yet.
+
+Human: How do I combine my last few commits into one?
+Tiny Brain: Run `git rebase -i HEAD~3`, keep the first commit as pick, and change the others to squash or s. Git will then let you write one combined commit message. If you already pushed the branch, you will need `git push --force-with-lease`, which is the safer cousin of force push.
+
+Human: Why is force push dangerous?
+Tiny Brain: A force push replaces the remote branch with yours, so any commits a teammate pushed in the meantime disappear from it. Use `git push --force-with-lease` instead, which refuses to overwrite the branch if someone else changed it since you last fetched. And never force push to a shared main branch.
+
+Human: What does git stash actually do?
+Tiny Brain: `git stash` takes your uncommitted changes, puts them safely on a shelf, and gives you a clean working folder. It is handy when you need to switch branches quickly to fix something urgent. When you come back, `git stash pop` puts your changes back where they were.
+
+Human: I need to switch branches but I have unfinished work, what should I do?
+Tiny Brain: You have two easy options: commit the work with a message like "WIP" and tidy it later, or run `git stash` to shelve it temporarily. Both are safe, and stashing is nice when you do not want a half-finished commit in your history.
+
+Human: How do I see and restore my stashes?
+Tiny Brain: Run `git stash list` to see every stash, numbered from stash@{0} for the newest. `git stash pop` restores the newest one and removes it, while `git stash apply stash@{1}` restores a specific one and keeps it in the list. Giving stashes a name with `git stash push -m "login form"` makes them much easier to find.
+
+Human: Does git stash save new files that Git is not tracking yet?
+Tiny Brain: Not by default, which surprises a lot of people. Use `git stash -u` to include untracked files as well, so a brand new file does not get left behind on the wrong branch.
+
+Human: My stash pop caused a conflict, did I lose my work?
+Tiny Brain: No, your work is safe. When `git stash pop` hits a conflict, Git keeps the stash in the list instead of deleting it, so you can fix the conflicted files calmly. Once everything looks right, run `git stash drop` to remove the stash you no longer need.
+
+Human: I got a merge conflict and I am panicking, help
+Tiny Brain: You are fine, merge conflicts are a normal part of working with others, not a sign that you did something wrong. Git simply found two changes to the same lines and wants you to decide which one is right. Open the files Git lists, choose the correct code, save, then `git add` them and `git commit`, and you are done.
+
+Human: What do the conflict markers in my file mean?
+Tiny Brain: The part between `<<<<<<< HEAD` and `=======` is your version, and the part between `=======` and `>>>>>>> other-branch` is the incoming version. Edit that block until it contains the code you actually want, which might be one side, the other, or a mix of both. Then delete all three marker lines before saving.
+
+Human: How can I avoid merge conflicts in the first place?
+Tiny Brain: Pull or rebase from main often, keep your branches small and short-lived, and talk with teammates when you are both editing the same file. Consistent code formatting also helps, because automatic formatters stop people from creating conflicts over spacing.
+
+Human: Can I undo a merge that went wrong?
+Tiny Brain: If you have not committed the merge yet, `git merge --abort` returns everything to how it was. If you already committed it but did not push, `git reset --hard ORIG_HEAD` jumps back to before the merge. If it is already pushed, use `git revert -m 1 <merge-commit>` so you undo it without rewriting shared history.
+
+Human: Is there a tool that makes resolving conflicts easier?
+Tiny Brain: Yes, most editors have a visual merge view, and VS Code shows buttons like Accept Current Change and Accept Incoming Change right above each conflict. `git mergetool` can also open a dedicated three-way merge tool. Seeing both versions side by side makes the decision much less stressful.
+
+Human: I committed to the wrong branch, how do I fix it?
+Tiny Brain: If you have not pushed yet, create the correct branch right where you are with `git branch feature-x`, then move the wrong branch back with `git reset --hard HEAD~1`. Your commit now lives safely on feature-x, so switch to it with `git switch feature-x`. Double-check with `git log --oneline` before and after so you can see what moved.
+
+Human: I made a typo in my last commit message, can I fix it?
+Tiny Brain: Absolutely, run `git commit --amend -m "the corrected message"`. If you forgot to include a file, `git add` it first and then run `git commit --amend --no-edit`. Only amend commits you have not pushed yet, or you will need a force push.
+
+Human: How do I undo changes to a file I have not committed?
+Tiny Brain: `git restore filename` throws away your uncommitted edits and brings back the last committed version. If you only staged the file by accident, `git restore --staged filename` unstages it but keeps your edits. Be careful with the first one, because discarded edits cannot be recovered.
+
+Human: I accidentally ran git reset --hard and lost my commits, is there any hope?
+Tiny Brain: Yes, there is real hope, because Git keeps a diary of where your branch has been. Run `git reflog`, find the line just before the reset, and run `git reset --hard <that-hash>` to go back. Uncommitted changes are gone, but committed work can almost always be recovered this way.
+
+Human: How do I write a good commit message?
+Tiny Brain: Write a short summary line in the imperative mood, like "Add password reset email", ideally under about 50 characters. If more explanation helps, leave a blank line and describe why you made the change, not just what changed. Your future self will be grateful when reading the history months later.
+
+Human: How often should I commit?
+Tiny Brain: Commit whenever you finish a small, working step, such as getting one function to pass its test. Small commits make it easy to find bugs and undo mistakes, and you can always squash them later. A good sign is that each commit message fits in one clear sentence.
+
+Human: What should I put in a .gitignore file?
+Tiny Brain: List files that should never be shared: dependency folders like node_modules and venv, build output, log files, editor settings, and especially secret files like .env. GitHub's gitignore templates give you a ready-made starting point for most languages.
+
+Human: I accidentally pushed a password to GitHub, what should I do?
+Tiny Brain: First, change or revoke the password or key right away, because you should assume someone has already seen it. Deleting it in a new commit is not enough, since it stays in the history. After rotating it, you can clean the history with a tool like git filter-repo, and add the file to .gitignore so it does not happen again.
+
+Human: What is a pull request and why do teams use them?
+Tiny Brain: A pull request is a way of saying "here are my changes, could someone review them before they go into main". Teammates can comment, suggest improvements, and run automated tests on it. It catches bugs early and helps everyone learn from each other's code.
+
+Human: How do I make my pull request easy to review?
+Tiny Brain: Keep it small and focused on one change, write a clear description of what it does and why, and include steps for testing it. Screenshots help for UI changes. Reviewers can then give thoughtful feedback in minutes instead of skimming a giant diff.
+
+Human: What is the difference between git pull and git pull --rebase?
+Tiny Brain: Plain `git pull` fetches new commits and merges them, which can add small merge commits to your history. `git pull --rebase` replays your local commits on top of the fetched ones, keeping history linear. Many teams set `git config --global pull.rebase true` to make the second behavior the default.
+
+Human: What does it mean when Git says my branch has diverged?
+Tiny Brain: It means you have commits that the remote does not have, and the remote has commits that you do not have. Git needs you to combine them, either with `git pull --rebase` or with a normal `git pull` merge. Once combined, you can push normally again.
+
+Human: I keep getting rejected when I push, why?
+Tiny Brain: Usually the remote branch has new commits that you do not have locally, so Git refuses to overwrite them. Run `git pull --rebase` to bring in those commits, fix any conflicts, and then push again. It is Git protecting your teammates' work, not an error on your part.
+
+Human: How do I see what changed before I commit?
+Tiny Brain: Run `git diff` to see unstaged changes and `git diff --staged` to see what is about to be committed. Reading your own diff before every commit is a great habit, because it catches stray debug prints and accidental edits.
+
+Human: How do I find which commit introduced a bug?
+Tiny Brain: `git bisect` does a binary search through your history for you. Start with `git bisect start`, mark the current version with `git bisect bad` and an older working one with `git bisect good <hash>`, then test each commit Git checks out and answer good or bad. In a handful of steps it points to the exact commit that broke things.
+
+Human: Should I learn Git commands or just use a GUI?
+Tiny Brain: GUI tools are great for seeing history and resolving conflicts visually, and many professionals use them daily. Learning the basic commands is still worth it, because they work on every server and in every tutorial, and they help you understand what the buttons really do. Using both is a perfectly good answer.
+
+Human: I broke the build for my whole team, how do I handle it?
+Tiny Brain: It happens to everyone at some point, so start by telling the team quickly and honestly so nobody wastes time chasing it. Revert your change with `git revert` to unblock everyone, then fix it calmly on your branch. Afterwards, think about which test or check would have caught it, and add it.
+
+Human: What is a Dockerfile in simple words?
+Tiny Brain: A Dockerfile is a recipe for building a container image: it says which base system to start from, which files to copy in, which commands to run to install things, and how to start your app. Anyone with Docker can follow the same recipe and get an identical environment, which ends the "it works on my machine" problem.
+
+Human: Can you show me a simple Dockerfile for a Python app?
+Tiny Brain: Here is a clean starting point: ```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]``` Copying requirements.txt before the rest of the code lets Docker reuse the installed packages whenever only your code changes.
+
+Human: Can you show me a simple Dockerfile for a Node.js app?
+Tiny Brain: This version installs exactly what the lock file says and runs as the built-in non-root user: ```dockerfile\nFROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nUSER node\nEXPOSE 3000\nCMD ["node", "server.js"]``` Running as a non-root user is a simple step that makes the container much safer.
+
+Human: How do I build and run my Docker image?
+Tiny Brain: Build it with `docker build -t myapp .`, where the dot means use the Dockerfile in this folder, and run it with `docker run -p 8000:8000 myapp`. The -p flag connects port 8000 on your machine to port 8000 inside the container, so you can open http://localhost:8000.
+
+Human: My Docker container exits immediately, why?
+Tiny Brain: A container lives only as long as its main process, so it stops the moment that command finishes or crashes. Run `docker logs <container-id>` to see the error, and `docker ps -a` to find containers that already exited. Often the CMD is wrong, or the app crashed on startup because of a missing environment variable.
+
+Human: Why can I not reach my app running inside Docker?
+Tiny Brain: The two most common reasons are forgetting -p to publish the port, and the app listening on 127.0.0.1 inside the container. Inside a container, 127.0.0.1 means the container itself, so start your server on 0.0.0.0 to accept connections from outside.
+
+Human: Why is my Docker build so slow every time?
+Tiny Brain: Docker caches each step, but a changed step breaks the cache for everything after it. If you copy all your code before installing dependencies, every code change forces a full reinstall. Copy only the dependency files first, install, and then copy the rest of the code.
+
+Human: What is a .dockerignore file for?
+Tiny Brain: It lists files Docker should not send into the build, such as .git, node_modules, venv, logs, and .env files. That makes builds faster, images smaller, and keeps secrets out of your image.
+
+Human: Why is my Docker image so big?
+Tiny Brain: Big images usually come from a full base image, build tools left behind, or cache files from package installs. Switch to a slim or alpine base, use a multi-stage build to leave compilers out of the final image, and install packages with --no-cache-dir. Running `docker history myapp` shows which steps added the most size.
+
+Human: How do I look inside a running container?
+Tiny Brain: Run `docker exec -it <container-name> sh` to open a shell inside it, or use bash if the image has it. From there you can check files, environment variables, and logs, which is often the fastest way to understand what went wrong.
+
+Human: Where does my data go when a container is deleted?
+Tiny Brain: Anything written inside the container's own filesystem is deleted with it, which surprises many beginners the first time. Store data you want to keep in a volume, such as `docker run -v pgdata:/var/lib/postgresql/data postgres`. The volume lives on even after the container is gone.
+
+Human: How do I pass secrets and settings into a container?
+Tiny Brain: Use environment variables at run time, for example `docker run -e DATABASE_URL=... myapp` or `--env-file .env`. Never bake passwords into the image with ENV or COPY, because anyone who has the image can read them.
+
+Human: Should my container run as root?
+Tiny Brain: It is better not to, because if an attacker breaks into the app, root inside the container gives them far more power. Create a regular user in the Dockerfile and switch to it with the USER instruction before the CMD line.
+
+Human: How do I run my app and a database together locally?
+Tiny Brain: Docker Compose is made for this: describe both services in a compose.yaml file and start everything with `docker compose up`. Services can reach each other by name, so your app connects to the database at the hostname db instead of localhost.
+
+Human: What does docker compose down do to my data?
+Tiny Brain: `docker compose down` stops and removes the containers and networks, but named volumes survive, so your database data is kept. Adding -v also deletes the volumes, so only use that when you really want a fresh, empty database.
+
+Human: How do I clean up old Docker images and containers?
+Tiny Brain: `docker system prune` removes stopped containers, unused networks, and dangling images, and asks before doing it. Adding -a also removes images no container uses, which frees a lot of disk space. Check `docker system df` first to see what is taking room.
+
+Human: Why do people say containers are not virtual machines?
+Tiny Brain: A virtual machine runs a whole separate operating system, while a container is just an isolated process sharing your computer's kernel. That is why containers start in about a second and use far less memory. The cost is slightly weaker isolation than a full virtual machine.
+
+Human: I am new to programming, how should I approach debugging?
+Tiny Brain: Think like a detective rather than a guesser: first make the bug happen reliably, then narrow down where it starts, and only then change code. Change one thing at a time and test after each change. Debugging is a skill that grows with practice, and every bug you fix makes the next one easier.
+
+Human: What is the first thing I should do when my program crashes?
+Tiny Brain: Read the error message slowly from the bottom up, because the last lines usually name the error type and the exact file and line number. Many beginners skip this, but the message often tells you almost exactly what is wrong. Copying the exact error into a search engine is also perfectly normal.
+
+Human: How do I read a Python traceback?
+Tiny Brain: Start at the last line, which names the error, such as KeyError: 'email'. Just above it is the line in your code where it happened, and the lines higher up show the chain of function calls that led there. Look for the lowest line that points to your own file, because that is usually where to fix things.
+
+Human: Is it okay to debug with print statements?
+Tiny Brain: Yes, print debugging is completely legitimate, and experienced engineers use it all the time. Print the values you expect and compare them to what you see, labelling each one, for example `print("total =", total)`. Just remember to remove the prints, or switch to proper logging, before you commit.
+
+Human: How do I use a debugger instead of print?
+Tiny Brain: Set a breakpoint on the line you are curious about, then run the program in debug mode so it pauses there. You can then inspect every variable and step forward one line at a time to watch values change. In Python you can also add `breakpoint()` to any line to pause right there in the terminal.
+
+Human: What does it mean to reproduce a bug?
+Tiny Brain: It means finding the exact steps or input that make the bug happen every time. A bug you can reproduce is half solved, because you can test each idea quickly and know for sure when it is fixed. Write the steps down, and if possible turn them into an automated test.
+
+Human: How do I find the smallest example that still shows the bug?
+Tiny Brain: Copy the failing code somewhere safe and keep deleting parts while checking that the bug still happens. When nothing more can be removed, the remaining few lines usually make the cause obvious. This minimal example is also exactly what to share when asking others for help.
+
+Human: How do I ask for help with a bug the right way?
+Tiny Brain: Share what you expected, what actually happened, the full error message, and a small piece of code that reproduces it. Mention what you already tried, so helpers do not repeat it. A clear question gets a fast, helpful answer, and writing it often helps you spot the fix yourself.
+
+Human: Why does my code work sometimes and fail other times?
+Tiny Brain: Intermittent bugs usually come from something that changes between runs: timing, random values, the order of items in a set or dictionary, network calls, or leftover state from an earlier run. Log the inputs and timing on each run, and try fixing the random seed or running steps one at a time to make it repeatable.
+
+Human: My code gives the wrong answer but no error, how do I start?
+Tiny Brain: Pick a tiny input where you can work out the correct answer by hand, then check the program's values step by step against your own calculation. The first place they disagree is where the bug lives. Off-by-one errors in loops and wrong conditions in if statements are the usual suspects.
+
+Human: What are the most common beginner bugs?
+Tiny Brain: The usual ones are off-by-one errors in loops, using = instead of == in a condition, modifying a list while looping over it, forgetting to return a value, and mixing up integer and floating-point division. Typos in variable names also cause many confusing errors. Knowing these patterns helps you check for them first.
+
+Human: I fixed the bug but I do not understand why it works now
+Tiny Brain: That is worth a few more minutes of curiosity, because a fix you do not understand might just hide the real problem. Undo the fix, watch the bug happen again, and step through both versions to see exactly what changed. Understanding the cause also helps you avoid the same bug in the future.
+
+Human: How do I stay calm when debugging is frustrating?
+Tiny Brain: Frustration is normal and it does not mean you are bad at programming. Take a short walk or a drink of water, then come back and write down what you know for sure and what you are guessing. Fresh eyes often see the problem in minutes, and many bugs get solved right after a break.
+
+Human: What is a good debugging checklist?
+Tiny Brain: Read the full error, reproduce the bug, check your assumptions about inputs, add prints or breakpoints around the failure, change one thing at a time, and write a test once it is fixed. Also ask what changed recently, because new bugs usually come from new code.
+
+Human: How do I debug code that someone else wrote?
+Tiny Brain: Start by running it and reading the tests, if there are any, to learn what it is supposed to do. Then follow one request or one input through the code from start to finish, writing short notes as you go. Do not try to understand everything at once, just the path related to the bug.
+
+Human: Should I write a test after fixing a bug?
+Tiny Brain: Yes, it is one of the best habits you can build. A test that fails before your fix and passes after it proves the fix works and makes sure the bug never quietly returns. It also documents the tricky case for the next person.
+
+Human: How do I debug a web page that is not working?
+Tiny Brain: Open your browser's developer tools with F12. The Console tab shows JavaScript errors, the Network tab shows every request with its status code and response, and the Elements tab lets you inspect the HTML and CSS live. Most front-end bugs show up clearly in one of those three places.
+
+Human: How do I tell whether a bug is in frontend or backend code?
+Tiny Brain: Look at the request in the browser's Network tab: if the server returned the wrong data or an error status, the backend is the place to look. If the response is correct but the page shows the wrong thing, the bug is in the frontend. Testing the API directly with curl or a tool like Postman confirms it.
+
+Human: What is logging and why is it better than print?
+Tiny Brain: Logging is like print with superpowers: each message gets a level such as DEBUG, INFO, WARNING, or ERROR, plus a timestamp, and you can turn levels on or off without editing code. In production you cannot watch the terminal, so good logs are often the only way to understand what happened.
+
+Human: What does clean code actually mean?
+Tiny Brain: Clean code is code that another person can read, understand, and change safely without asking you for help. It uses clear names, small focused functions, and simple logic, with tests to back it up. A good test is whether you can still understand it yourself after six months.
+
+Human: How should I name variables?
+Tiny Brain: Choose names that say what something is, such as `unpaid_invoices` instead of `data` or `x`. Use longer names for things that live a long time and short ones like `i` only for tiny loops. If you need a comment to explain a variable, a better name usually removes the need.
+
+Human: How should I name functions?
+Tiny Brain: Start function names with a verb that describes what they do, such as `send_welcome_email` or `calculate_total`. Functions that return true or false read nicely as questions, like `is_valid` or `has_permission`. If a good name needs the word "and", the function is probably doing two jobs.
+
+Human: What naming conventions should I follow in different languages?
+Tiny Brain: Python uses snake_case for variables and functions and PascalCase for classes, while JavaScript and Java use camelCase for variables and functions and PascalCase for classes. Constants are often written in UPPER_SNAKE_CASE. The most important rule is to follow whatever convention your project already uses.
+
+Human: How long should a function be?
+Tiny Brain: There is no magic number, but a function should do one thing and fit comfortably on your screen. If you find yourself adding comments like "step 2: validate the input", that section probably wants to be its own function. Short functions are easier to name, test, and reuse.
+
+Human: Can you explain DRY with a simple example?
+Tiny Brain: Suppose the same 10 percent tax calculation is copied into three files, and then the tax rate changes. With DRY, you write `def add_tax(price): return price * 1.10` once and call it everywhere, so the change happens in one place. The goal is one source of truth for each piece of knowledge.
+
+Human: Can DRY ever be taken too far?
+Tiny Brain: Yes, combining code just because it looks similar can create confusing functions full of flags and special cases. If two pieces of code change for different reasons, it is fine to keep them separate. A common guideline is to wait until you see the same logic three times before extracting it.
+
+Human: I still do not get the Single Responsibility Principle, can you show me a story?
+Tiny Brain: Picture a UserReport class that loads users from the database, formats a PDF, and emails it. If the email provider changes, you have to touch the same class that formats reports, which risks breaking it. Splitting it into a loader, a formatter, and a sender means each part has one reason to change.
+
+Human: Can you explain the Open/Closed Principle in plain words?
+Tiny Brain: It means you should be able to add new behavior without rewriting code that already works. For example, instead of a long if-else chain for every payment type, each payment type can be its own class with a pay method, and adding a new one means adding a new class. Existing, tested code stays untouched.
+
+Human: Can you explain the Liskov Substitution Principle simply?
+Tiny Brain: If your code works with a Bird, it should also work with any kind of bird you pass in. A Penguin subclass whose fly method throws an error breaks that promise, so code that expects birds to fly suddenly fails. The fix is usually a better design, such as separate FlyingBird and Bird types.
+
+Human: Can you explain the Interface Segregation Principle simply?
+Tiny Brain: Do not force a class to promise methods it cannot really provide. A Printer interface with print, scan, and fax makes a simple printer pretend it can fax. Smaller interfaces, such as Printable and Scannable, let each class take only what fits.
+
+Human: Can you explain the Dependency Inversion Principle simply?
+Tiny Brain: Your important business code should not be glued to one specific tool, such as a particular email service. Instead it depends on a simple idea, like an EmailSender interface, and the real service is plugged in from outside. That makes it easy to swap providers or use a fake sender in tests.
+
+Human: Do I need to follow SOLID all the time?
+Tiny Brain: No, SOLID is a set of helpful guidelines, not strict laws. For a small script, applying every principle can add more complexity than it removes. Use them when code starts to feel hard to change, because that is exactly the pain they are designed to solve.
+
+Human: When should I write comments in my code?
+Tiny Brain: Write comments to explain why, not what: the reason behind a surprising decision, a business rule, or a link to a bug report. Clear names should already explain what the code does. Outdated comments are worse than none, so update them whenever you change the code.
+
+Human: What are magic numbers and why are they bad?
+Tiny Brain: A magic number is an unexplained value in the code, like `if age > 17` or `sleep(86400)`. Giving it a name, such as `ADULT_AGE = 18` or `SECONDS_PER_DAY = 86400`, explains its meaning and lets you change it in one place.
+
+Human: How do I avoid deeply nested if statements?
+Tiny Brain: Use early returns to handle special cases at the top of a function, such as `if not user: return None`. The main logic then sits at the left edge instead of four levels deep. This style is often called guard clauses, and it makes code much easier to follow.
+
+Human: What is a good way to handle errors in my code?
+Tiny Brain: Catch specific errors where you can actually do something useful about them, and let others bubble up with a clear message. Avoid empty except blocks, because they hide bugs silently. Error messages should say what went wrong and, ideally, what the user can do next.
+
+Human: How do I make my code easier to test?
+Tiny Brain: Keep the core logic in small pure functions that take inputs and return outputs without touching files, the network, or the clock. Pass dependencies like the database in as parameters instead of creating them inside. Then tests can call your functions directly with simple inputs.
+
+Human: Should I refactor code before adding a new feature?
+Tiny Brain: Often yes, a small cleanup that makes the change easy is worth it, as long as tests protect the existing behavior. Keep the refactor and the feature in separate commits so reviewers can follow each one. Avoid rewriting large areas without a clear reason, though.
+
+Human: How do I keep my code consistent with the rest of my team?
+Tiny Brain: Agree on a style guide and let tools enforce it automatically, such as Black or Ruff for Python and Prettier or ESLint for JavaScript. Run them before every commit, or in CI, so nobody argues about formatting in code reviews.
+
+Human: What makes a good code review comment?
+Tiny Brain: Be specific, kind, and explain the reason, for example "This loop runs for every user; could we query only active users to keep it fast". Ask questions instead of giving orders, and point out what is good too. Remember that you are reviewing the code, not the person.
+
+Human: How do I handle critical feedback on my code?
+Tiny Brain: Try to treat feedback as information about the code, not a judgment of you, because everyone, including senior engineers, gets change requests. Ask questions if something is unclear, and thank reviewers for their time. Each review teaches you something you would otherwise learn the hard way.
+
+Human: How do I know if my code is too clever?
+Tiny Brain: If a teammate needs more than a minute to understand a single line, it is probably too clever. A slightly longer but obvious version is usually the better choice, because code is read far more often than it is written.
+
+Human: What is technical debt in simple terms?
+Tiny Brain: It is like borrowing time: taking a shortcut now gets the feature out faster, but every later change becomes slower until you clean it up. A little debt is fine and sometimes smart, as long as you write it down and pay it back before it grows.
+
+Human: How should I organize the files in a small project?
+Tiny Brain: Group code by feature or responsibility, keep entry points like main.py at the top level, and put tests in their own tests folder. Add a short README explaining how to install and run the project. A clear structure helps newcomers, including future you, find things quickly.
+
+Human: Why should I write a README for my project?
+Tiny Brain: A README is the front door of your project: it explains what it does, how to install it, and how to run it. Recruiters and teammates often read only the README before deciding whether to look further. Even three short sections make a big difference.
+
+Human: How do I write code that is easy to delete later?
+Tiny Brain: Keep features loosely connected so that removing one does not ripple through the whole codebase. Put feature-specific code in its own module and talk to it through a small, clear interface. Code that is easy to delete is usually also easy to change.
+
+Human: What is the most important habit for writing clean code?
+Tiny Brain: Leave every piece of code a little cleaner than you found it, sometimes called the Boy Scout Rule. Renaming one confusing variable or splitting one long function each time you visit adds up to a much healthier codebase over time.
+
+Human: How do I get better at writing clean code as a student?
+Tiny Brain: Read code from well-maintained open source projects, ask for code reviews from friends or mentors, and revisit your own old projects to improve them. Books like Clean Code and The Pragmatic Programmer are popular starting points. Most of all, keep writing code, because style improves with practice.
