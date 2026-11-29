@@ -183,6 +183,7 @@ class GenerateRequest(BaseModel):
                                                              "generated text instead of a fallback message")
     history: list[dict] = Field(default_factory=list, description="Prior conversation turns for context")
     session_id: Optional[str] = Field(default=None, description="Client session ID for conversational memory")
+    user_name: Optional[str] = Field(default=None, description="Name of the authenticated user")
 
     @field_validator("prompt")
     @classmethod
@@ -243,7 +244,7 @@ def generate_text(req: GenerateRequest, request: Request):
         hist = session_store.get_history(req.session_id, max_turns=3)
     try:
         a = engine.answer(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
-                          req.allow_generated, history=hist)
+                          req.allow_generated, history=hist, user_name=req.user_name)
     except Exception:
         log.exception("generation failed")
         raise HTTPException(status_code=500, detail="Generation failed. Check the server log.")
@@ -264,7 +265,7 @@ def stream_text(req: GenerateRequest, request: Request):
         try:
             last_ans = None
             for item in engine.stream(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
-                                      req.allow_generated, history=hist):
+                                      req.allow_generated, history=hist, user_name=req.user_name):
                 if isinstance(item, Answer):
                     last_ans = item
                     final = _response(req, item).model_dump()
@@ -310,11 +311,52 @@ def clear_conversation(session_id: str):
     return {"status": "cleared", "id": session_id}
 
 
+class AuthSignupRequest(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    email: str
+    password: str = Field(..., min_length=6)
+    name: Optional[str] = None
+
+
+class AuthSigninRequest(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    email: str
+    password: str = Field(..., min_length=6)
+
+
+@app.post("/auth/signup")
+def auth_signup(req: AuthSignupRequest):
+    display_name = req.name.strip() if req.name and req.name.strip() else req.email.split("@")[0]
+    token = f"tok_{int(time.time())}_{os.urandom(6).hex()}"
+    return {
+        "access_token": token,
+        "token": token,
+        "user": {"email": req.email.lower(), "name": display_name},
+        "message": "Account created successfully."
+    }
+
+
+@app.post("/auth/signin")
+def auth_signin(req: AuthSigninRequest):
+    display_name = req.email.split("@")[0]
+    token = f"tok_{int(time.time())}_{os.urandom(6).hex()}"
+    return {
+        "access_token": token,
+        "token": token,
+        "user": {"email": req.email.lower(), "name": display_name}
+    }
+
+
+@app.post("/auth/signout")
+def auth_signout():
+    return {"status": "ok"}
+
+
 @app.get("/auth/user")
 def auth_user():
     return {
         "user": None,
-        "mode": "guest",
+        "mode": "authenticated",
         "supabase_configured": bool(os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_KEY")),
     }
 

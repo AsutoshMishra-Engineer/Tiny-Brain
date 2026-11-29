@@ -5,6 +5,7 @@
 
 import re
 from typing import Optional, Tuple, Dict, Any
+from src.backup_solutions import BACKUP_SOLUTIONS, ADDITIONAL_SOLUTIONS
 
 LANG_ALIASES = {
     "python": "python", "py": "python", "python3": "python",
@@ -29,20 +30,42 @@ def format_solution(
     code: str,
     example_in: str,
     example_out: str,
+    backup_approach: Optional[str] = None,
+    backup_code: Optional[str] = None,
+    backup_time: Optional[str] = None,
+    backup_space: Optional[str] = None,
 ) -> str:
-    """Standardizes every programming response into clean Markdown with approach, complexity, code box, and example."""
-    return (
+    """Standardizes every programming response into clean Markdown with approach, complexity, code box, backup code, and example."""
+    res = (
         f"### Intuition & Approach: {title}\n"
+        f"#### Approach 1: Optimal / Standard Method\n"
         f"{approach}\n\n"
         f"- **Time Complexity**: `{time_comp}`\n"
         f"- **Space Complexity**: `{space_comp}`\n\n"
         f"```{lang}\n"
         f"{code.strip()}\n"
         f"```\n\n"
+    )
+    if backup_code:
+        b_app = backup_approach or "Alternative implementation (beginner-friendly or recursive alternative) providing another way to solve the problem."
+        b_time = backup_time or time_comp
+        b_space = backup_space or space_comp
+        res += (
+            f"#### Approach 2: Alternative / Beginner-Friendly Method\n"
+            f"{b_app}\n\n"
+            f"- **Time Complexity**: `{b_time}`\n"
+            f"- **Space Complexity**: `{b_space}`\n\n"
+            f"```{lang}\n"
+            f"{backup_code.strip()}\n"
+            f"```\n\n"
+        )
+    res += (
         f"### Example Walkthrough\n"
         f"- **Input**: `{example_in}`\n"
-        f"- **Output**: `{example_out}`\n"
+        f"- **Output**: `{example_out}`\n\n"
+        f"> *Need an even simpler breakdown?* Ask **\"simplify\"** or **\"make it simpler\"** anytime for an ultra-simple beginner breakdown with another code.\n"
     )
+    return res
 
 
 # Comprehensive Universal Algorithms & Solutions Catalog
@@ -2550,6 +2573,8 @@ int main() {
     }
 }
 
+SOLUTIONS.update(ADDITIONAL_SOLUTIONS)
+
 # Persona & Humane Guidance Engine
 PERSONA_PATTERNS = [
     (
@@ -2652,54 +2677,106 @@ def synthesize_code(query: str) -> Optional[str]:
     elif re.search(r"\b(?:sql|query)\b", q) and re.search(r"\b(?:window|rank|salary|dense_rank)\b", q):
         topic = "sql_window_functions"
         lang = "sql"
-    elif re.search(r"\b(?:bash|shell)\b", q) and re.search(r"\b(?:script|automation|disk|log|cleanup)\b", q):
-        topic = "bash_automation"
-        lang = "bash"
-    elif re.search(r"\b(?:calculator|arithmetic\s+calculator|calc\s+program|simple\s+calculator)\b", q):
-        topic = "simple_calculator"
-    elif re.search(r"\b(?:fibonacci|fib\s+series|fibonacci\s+number)\b", q):
-        topic = "fibonacci"
-    elif re.search(r"\b(?:palindrome|check\s+palindrome|is\s+palindrome)\b", q):
-        topic = "palindrome"
-    elif re.search(r"\b(?:factorial|find\s+factorial)\b", q):
-        topic = "factorial"
-    elif re.search(r"\b(?:prime\s+number|check\s+prime|is\s+prime|sieve\s+of\s+eratosthenes)\b", q):
-        topic = "prime_checker"
-    elif re.search(r"\b(?:valid\s+parenthes(?:es|is)|balanced\s+brackets|matching\s+brackets)\b", q):
-        topic = "valid_parentheses"
-    elif re.search(r"\b(?:merge\s+sort)\b", q):
-        topic = "merge_sort"
-    elif re.search(r"\b(?:quick\s+sort|quicksort)\b", q):
-        topic = "quick_sort"
-    elif re.search(r"\b(?:valid\s+anagram|is\s+anagram|check\s+anagram|anagram)\b", q):
-        topic = "anagram"
-    elif re.search(r"\b(?:lru\s+cache|least\s+recently\s+used)\b", q):
-        topic = "lru_cache"
-    elif re.search(r"\b(?:trie|prefix\s+tree)\b", q):
-        topic = "trie"
-    elif re.search(r"\b(?:matrix\s+multiplication|multiply\s+(?:two\s+)?matrices)\b", q):
-        topic = "matrix_multiplication"
-    elif re.search(r"\b(?:breadth\s+first\s+search|bfs\s+graph|bfs\s+traversal|bfs)\b", q):
-        topic = "bfs_graph"
-    elif re.search(r"\b(?:depth\s+first\s+search|dfs\s+graph|dfs\s+traversal|dfs)\b", q):
-        topic = "dfs_graph"
-    elif re.search(r"\b(?:gcd|greatest\s+common\s+divisor|hcf|lcm|euclidean\s+algorithm)\b", q):
-        topic = "gcd_lcm"
-    elif re.search(r"\b(?:fast\s+power|pow\(x|power\s+function|binary\s+exponentiation)\b", q):
-        topic = "fast_power"
-    elif re.search(r"\b(?:missing\s+number|find\s+missing\s+number)\b", q):
-        topic = "missing_number"
-    elif re.search(r"\b(?:min\s+stack|minimum\s+stack)\b", q):
-        topic = "min_stack"
+def detect_coding_topic(query: str) -> Optional[str]:
+    """Predicts and identifies the algorithm topic from prompt keywords."""
+    q = query.lower()
+    if re.search(r"\bbinary\s+search\b", q):
+        return "binary_search"
+    if re.search(r"\btwo\s+sum\b", q) and not re.search(r"\bthree\s+sum|3sum\b", q):
+        return "two_sum"
+    if re.search(r"\b(?:three\s+sum|3sum)\b", q):
+        return "three_sum"
+    if re.search(r"\brevers(?:e|ing)\s+(?:a\s+)?(?:string|text|word)\b", q):
+        return "reverse_string"
+    if re.search(r"\b(?:kadane|max(?:imum)?\s+sub\s*array)\b", q):
+        return "kadane"
+    if re.search(r"\b(?:sliding\s+window|longest\s+substring\s+without\s+repeat)\b", q):
+        return "sliding_window"
+    if re.search(r"\btrap(?:ping)?\s+rain\s*water\b", q):
+        return "trapping_rain_water"
+    if re.search(r"\b(?:cycle\s+in\s+linked\s+list|detect\s+cycle|floyd)\b", q):
+        return "linked_list_cycle"
+    if re.search(r"\binvert\s+(?:binary\s+)?tree\b", q):
+        return "invert_tree"
+    if re.search(r"\b(?:level\s+order|tree\s+bfs)\b", q):
+        return "level_order"
+    if re.search(r"\b(?:number\s+of\s+islands|num\s+islands)\b", q):
+        return "number_of_islands"
+    if re.search(r"\bcoin\s+change\b", q):
+        return "coin_change"
+    if re.search(r"\b(?:longest\s+increasing\s+subsequence|lis)\b", q):
+        return "longest_increasing_subsequence"
+    if re.search(r"\bdijkstra\b", q):
+        return "dijkstra"
+    if re.search(r"\b(?:sql|query)\b", q) and re.search(r"\b(?:window|rank|salary|dense_rank)\b", q):
+        return "sql_window_functions"
+    if re.search(r"\b(?:bash|shell)\b", q) and re.search(r"\b(?:script|automation|disk|log|cleanup)\b", q):
+        return "bash_automation"
+    if re.search(r"\b(?:calculator|arithmetic\s+calculator|calc\s+program|simple\s+calculator)\b", q):
+        return "simple_calculator"
+    if re.search(r"\b(?:fibonacci|fib\s+series|fibonacci\s+number)\b", q):
+        return "fibonacci"
+    if re.search(r"\b(?:palindrome|check\s+palindrome|is\s+palindrome)\b", q):
+        return "palindrome"
+    if re.search(r"\b(?:factorial|find\s+factorial)\b", q):
+        return "factorial"
+    if re.search(r"\b(?:prime\s+number|check\s+prime|is\s+prime|sieve\s+of\s+eratosthenes)\b", q):
+        return "prime_checker"
+    if re.search(r"\b(?:valid\s+parenthes(?:es|is)|balanced\s+brackets|matching\s+brackets)\b", q):
+        return "valid_parentheses"
+    if re.search(r"\b(?:merge\s+sort)\b", q):
+        return "merge_sort"
+    if re.search(r"\b(?:quick\s+sort|quicksort)\b", q):
+        return "quick_sort"
+    if re.search(r"\b(?:valid\s+anagram|is\s+anagram|check\s+anagram|anagram)\b", q):
+        return "anagram"
+    if re.search(r"\b(?:lru\s+cache|least\s+recently\s+used)\b", q):
+        return "lru_cache"
+    if re.search(r"\b(?:trie|prefix\s+tree)\b", q):
+        return "trie"
+    if re.search(r"\b(?:matrix\s+multiplication|multiply\s+(?:two\s+)?matrices)\b", q):
+        return "matrix_multiplication"
+    if re.search(r"\b(?:breadth\s+first\s+search|bfs\s+graph|bfs\s+traversal|bfs)\b", q):
+        return "bfs_graph"
+    if re.search(r"\b(?:depth\s+first\s+search|dfs\s+graph|dfs\s+traversal|dfs)\b", q):
+        return "dfs_graph"
+    if re.search(r"\b(?:gcd|greatest\s+common\s+divisor|hcf|lcm|euclidean\s+algorithm)\b", q):
+        return "gcd_lcm"
+    if re.search(r"\b(?:fast\s+power|pow\(x|power\s+function|binary\s+exponentiation)\b", q):
+        return "fast_power"
+    if re.search(r"\b(?:missing\s+number|find\s+missing\s+number)\b", q):
+        return "missing_number"
+    if re.search(r"\b(?:min\s+stack|minimum\s+stack)\b", q):
+        return "min_stack"
+    if re.search(r"\b(?:bubble\s+sort|bubblesort)\b", q):
+        return "bubble_sort"
+    if re.search(r"\b(?:linear\s+search|sequential\s+search)\b", q):
+        return "linear_search"
+    if re.search(r"\b(?:reverse\s+linked\s+list|reverse\s+list)\b", q):
+        return "reverse_linked_list"
+    return None
 
 
+def synthesize_code(query: str) -> Optional[str]:
+    """Inspects query for algorithm/code keywords and returns a formatted solution with 2 backup options."""
+    topic = detect_coding_topic(query)
     if not topic or topic not in SOLUTIONS:
         return None
+
+    lang = _detect_lang(query)
+    if topic == "sql_window_functions":
+        lang = "sql"
+    elif topic == "bash_automation":
+        lang = "bash"
 
     entry = SOLUTIONS[topic]
     codes = entry["code"]
     selected_code = codes.get(lang) or codes.get("python") or next(iter(codes.values()))
     selected_lang = lang if lang in codes else "python"
+
+    backup_entry = BACKUP_SOLUTIONS.get(topic, {})
+    backup_codes = backup_entry.get("code", {})
+    backup_code = backup_codes.get(selected_lang) or backup_codes.get("python")
 
     return format_solution(
         title=entry["title"],
@@ -2710,6 +2787,43 @@ def synthesize_code(query: str) -> Optional[str]:
         code=selected_code,
         example_in=entry["in"],
         example_out=entry["out"],
+        backup_approach=backup_entry.get("approach"),
+        backup_code=backup_code,
+        backup_time=backup_entry.get("time"),
+        backup_space=backup_entry.get("space"),
+    )
+
+
+def synthesize_simplification(topic_or_query: str, lang: Optional[str] = None) -> Optional[str]:
+    """Produces an ultra-simple, beginner-friendly version when user asks to simplify."""
+    q = topic_or_query.lower()
+    selected_lang = lang or _detect_lang(q)
+
+    topic = detect_coding_topic(q)
+    if not topic:
+        for k in SOLUTIONS:
+            if k in q:
+                topic = k
+                break
+    if not topic or topic not in SOLUTIONS:
+        return None
+
+    entry = SOLUTIONS[topic]
+    backup_entry = BACKUP_SOLUTIONS.get(topic, {})
+    simp_code = backup_entry.get("simplified")
+    if not simp_code:
+        simp_code = backup_entry.get("code", {}).get(selected_lang) or entry["code"].get(selected_lang, "")
+
+    return (
+        f"### Simplified Beginner Version: {entry['title']}\n\n"
+        f"Here is an ultra-simple, step-by-step beginner version written with plain English logic and explanatory comments:\n\n"
+        f"```{selected_lang}\n"
+        f"{simp_code.strip()}\n"
+        f"```\n\n"
+        f"### Beginner Walkthrough:\n"
+        f"- **Input**: `{entry.get('in', 'Sample input')}`\n"
+        f"- **Expected Result**: `{entry.get('out', 'Sample output')}`\n"
+        f"- **Simplicity Key**: Each variable has an intuitive name, and operations run step-by-step with zero complex one-liners.\n"
     )
 
 

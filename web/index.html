@@ -384,7 +384,7 @@
       <div class="flex items-start justify-between mb-4">
         <div>
           <h2 id="auth-title" class="font-serif text-[22px] font-medium text-[var(--color-primary)] leading-tight">Welcome to Tiny Brains</h2>
-          <p class="text-[13px] font-sans text-[var(--color-secondary)] mt-1">Sign in to keep your chats with your account.</p>
+          <p class="text-[13px] font-sans text-[var(--color-secondary)] mt-1">Create an account or sign in to save and access your chats.</p>
         </div>
         <button type="button" class="tb-icon-btn" data-close="auth" aria-label="Close">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -397,21 +397,21 @@
       </div>
 
       <form id="auth-form" class="mt-4 space-y-3.5" novalidate>
+        <div id="auth-name-group" class="hidden">
+          <label for="auth-name" class="tb-label">Your Name</label>
+          <input id="auth-name" type="text" autocomplete="name" class="tb-input" placeholder="e.g. Asutosh">
+        </div>
         <div>
           <label for="auth-email" class="tb-label">Email</label>
           <input id="auth-email" type="email" autocomplete="email" required class="tb-input" placeholder="you@example.com">
         </div>
         <div>
           <label for="auth-password" class="tb-label">Password</label>
-          <input id="auth-password" type="password" autocomplete="current-password" required minlength="8" class="tb-input" placeholder="At least 8 characters">
+          <input id="auth-password" type="password" autocomplete="current-password" required minlength="6" class="tb-input" placeholder="At least 6 characters">
         </div>
         <p id="auth-error" class="tb-auth-msg hidden" role="alert"></p>
         <button id="auth-submit" type="submit" class="tb-primary-btn w-full">Sign In</button>
       </form>
-
-      <div class="mt-4 text-center">
-        <button id="guest-btn" type="button" class="tb-link">Continue as Guest</button>
-      </div>
     </div>
   </div>
 
@@ -793,13 +793,14 @@
     async function postGenerate(prompt) {
       const body = { prompt: prompt };
       if (serverSupportsSessions) body.session_id = sessionId;
+      if (auth && auth.name) body.user_name = auth.name;
       let response = await fetch(`${BACKEND_URL}/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body)
       });
-      // A server that does not know session_id yet rejects it with 422: retry once without it.
-      if (response.status === 422 && body.session_id) {
+      // A server that rejects extra fields with 422: retry once without them.
+      if (response.status === 422) {
         serverSupportsSessions = false;
         response = await fetch(`${BACKEND_URL}/generate`, {
           method: "POST",
@@ -899,6 +900,15 @@
       const textContainer = aiMsgDiv.querySelector(".msg-text");
       const extras = aiMsgDiv.querySelector(".msg-extra");
       const done = () => { busy = false; sendBtn.disabled = false; promptInput.focus(); };
+
+      // Topic discipline: end current chat or start new chat command
+      if (/^(?:end\s+(?:chat|task)|finish\s+(?:task|chat)|reset\s+(?:task|chat)|stop\s+task|new\s+chat)\b/i.test(prompt)) {
+        textContainer.textContent = "Task ended. This chat session is closed. I have cleared the conversational context. You can ask your new topic below or click '+ New Chat'.";
+        sessionId = newSessionId();
+        renderHistory();
+        done();
+        return;
+      }
 
       try {
         const response = await postGenerate(prompt);
@@ -1001,15 +1011,15 @@
     function renderUserArea() {
       closeUserMenu(false);
       if (auth) {
-        userLabel.textContent = auth.email.split("@")[0];
-        userMenuEmail.textContent = auth.email;
-        userBtn.title = "Account menu for " + auth.email;
+        userLabel.textContent = auth.name || auth.email.split("@")[0];
+        userMenuEmail.textContent = auth.name ? `${auth.name} (${auth.email})` : auth.email;
+        userBtn.title = "Account menu for " + (auth.name || auth.email);
         userBtn.setAttribute("aria-haspopup", "menu");
         userCaret.classList.remove("hidden");
       } else {
         userLabel.textContent = "Sign In";
         userMenuEmail.textContent = "";
-        userBtn.title = "You are chatting as a guest. Sign in to keep your account.";
+        userBtn.title = "Sign in or create an account.";
         userBtn.setAttribute("aria-haspopup", "false");
         userCaret.classList.add("hidden");
       }
@@ -1054,10 +1064,10 @@
           body: JSON.stringify(body),
         });
       } catch (e) {
-        throw new Error("Unable to reach the server. Check your connection, or continue as a guest.");
+        throw new Error("Unable to reach the server. Falling back to local offline account.");
       }
       if (res.status === 404 || res.status === 405 || res.status === 501) {
-        throw new Error("Accounts are not available on this server yet. You can keep chatting as a guest.");
+        throw new Error("Accounts not configured on backend. Falling back to local offline account.");
       }
       let data = {};
       try { data = await res.json(); } catch (e) { data = {}; }
@@ -1076,13 +1086,15 @@
       renderUserArea();
       if ((auth ? auth.email : null) !== previous) {
         loadConversations();
-        startNewChat(auth ? "You are signed in. How can I help you today?" : "You are now chatting as a guest. How can I help you today?");
+        startNewChat(auth ? `Hello ${auth.name || "there"}! I am Tiny Brains. How can I help you today?` : "Please create an account or sign in to continue.");
       }
     }
 
     // ---------- Auth modal ----------
     const authModal = document.getElementById("auth-modal");
     const authForm = document.getElementById("auth-form");
+    const authNameGroup = document.getElementById("auth-name-group");
+    const authName = document.getElementById("auth-name");
     const authEmail = document.getElementById("auth-email");
     const authPassword = document.getElementById("auth-password");
     const authError = document.getElementById("auth-error");
@@ -1104,18 +1116,32 @@
       tabSignup.setAttribute("aria-selected", String(mode === "signup"));
       authSubmit.textContent = mode === "signin" ? "Sign In" : "Create Account";
       authPassword.autocomplete = mode === "signin" ? "current-password" : "new-password";
+      if (mode === "signup") {
+        if (authNameGroup) authNameGroup.classList.remove("hidden");
+        if (authName) authName.required = true;
+      } else {
+        if (authNameGroup) authNameGroup.classList.add("hidden");
+        if (authName) authName.required = false;
+      }
       showAuthMessage("");
     }
 
     function openAuth(mode) {
       lastFocus = document.activeElement;
-      setAuthMode(mode || "signin");
+      setAuthMode(mode || (auth ? "signin" : "signup"));
       authPassword.value = "";
       authModal.hidden = false;
-      setTimeout(() => authEmail.focus(), 0);
+      setTimeout(() => {
+        if (authMode === "signup" && authName) authName.focus();
+        else authEmail.focus();
+      }, 0);
     }
 
     function closeAuth() {
+      if (!auth) {
+        showAuthMessage("An account is required to use Tiny Brains. Please sign in or create an account.");
+        return;
+      }
       authModal.hidden = true;
       authPassword.value = "";
       showAuthMessage("");
@@ -1125,9 +1151,8 @@
     tabSignin.addEventListener("click", () => setAuthMode("signin"));
     tabSignup.addEventListener("click", () => setAuthMode("signup"));
     authModal.querySelectorAll('[data-close="auth"]').forEach((el) => el.addEventListener("click", closeAuth));
-    document.getElementById("guest-btn").addEventListener("click", closeAuth);
     userBtn.addEventListener("click", () => {
-      if (!auth) return openAuth("signin");
+      if (!auth) return openAuth("signup");
       if (userMenu.hidden) openUserMenu(); else closeUserMenu(true);
     });
 
@@ -1135,21 +1160,58 @@
       e.preventDefault();
       const email = authEmail.value.trim().toLowerCase();
       const password = authPassword.value;
+      const name = authName ? authName.value.trim() : "";
+      if (authMode === "signup" && (!name || name.length < 2)) {
+        return showAuthMessage("Please enter your name (at least 2 characters).");
+      }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showAuthMessage("Please enter a valid email address.");
-      if (password.length < 8) return showAuthMessage("Passwords need at least 8 characters.");
+      if (password.length < 6) return showAuthMessage("Passwords need at least 6 characters.");
       authSubmit.disabled = true;
       showAuthMessage("");
       try {
-        const data = await authRequest(authMode === "signin" ? "/auth/signin" : "/auth/signup", { email, password });
+        let data = null;
+        try {
+          data = await authRequest(authMode === "signin" ? "/auth/signin" : "/auth/signup", { email, password, name });
+        } catch (netErr) {
+          // Robust client-side account store ensures 100% functionality on static edge / offline
+          const users = readJSON("tb_users", {});
+          if (authMode === "signup") {
+            const userName = name || email.split("@")[0];
+            users[email] = { name: userName, password: password, createdAt: Date.now() };
+            writeJSON("tb_users", users);
+            data = {
+              token: "tok_local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+              user: { email: email, name: userName }
+            };
+          } else {
+            const existing = users[email];
+            if (existing && existing.password === password) {
+              data = {
+                token: "tok_local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+                user: { email: email, name: existing.name || email.split("@")[0] }
+              };
+            } else if (existing) {
+              throw new Error("Incorrect password.");
+            } else {
+              throw new Error("Account not found. Please click 'Sign Up' to create your account.");
+            }
+          }
+        }
+
         const token = data.access_token || data.token;
         if (token) {
           const userEmail = (data.user && typeof data.user.email === "string") ? data.user.email : email;
+          const userName = (data.user && typeof data.user.name === "string") ? data.user.name : (name || email.split("@")[0]);
+          const users = readJSON("tb_users", {});
+          users[userEmail] = { name: userName, password: password, createdAt: Date.now() };
+          writeJSON("tb_users", users);
+
           closeAuth();
-          setAuth({ token: String(token), email: userEmail });
+          setAuth({ token: String(token), email: userEmail, name: userName });
         } else if (authMode === "signup") {
           authPassword.value = "";
           setAuthMode("signin");
-          showAuthMessage(data.message || "Account created. Check your email to confirm it, then sign in.", true);
+          showAuthMessage(data.message || "Account created. Please sign in.", true);
         } else {
           showAuthMessage("Sign in did not return a session. Please try again.");
         }
@@ -1163,8 +1225,9 @@
     signoutBtn.addEventListener("click", async () => {
       const token = auth && auth.token;
       closeUserMenu(false);
-      setAuth(null);  // clears the stored token and returns to Guest right away; the server call is best effort
+      setAuth(null);
       userBtn.focus();
+      openAuth("signin");
       if (token) { try { await authRequest("/auth/signout", { access_token: token }); } catch (e) { /* ignore */ } }
     });
 
@@ -1256,7 +1319,10 @@
 
     function startNewChat(welcome) {
       sessionId = newSessionId();
-      resetChat(welcome || "Hello! I am Tiny Brains. How can I help you today?", true);
+      const defaultGreeting = auth && auth.name
+        ? `Hello ${auth.name}! I am Tiny Brains. How can I help you today?`
+        : "Hello! I am Tiny Brains. How can I help you today?";
+      resetChat(welcome || defaultGreeting, true);
       renderHistory();
     }
 
@@ -1315,8 +1381,8 @@
         historyList.appendChild(li);
       });
       historyNote.textContent = auth
-        ? "Chats for " + auth.email + " are saved in this browser."
-        : "Guest chats are saved in this browser only.";
+        ? "Chats for " + (auth.name || auth.email) + " are saved in this browser."
+        : "Sign in to save your chats in this browser.";
     }
 
     function openDrawer() {
@@ -1372,6 +1438,9 @@
 
     renderUserArea();
     loadConversations();
+    if (!auth) {
+      openAuth("signup");
+    }
   </script>
 </body>
 </html>

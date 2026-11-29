@@ -15,7 +15,7 @@ from typing import Iterator, List, Optional
 import torch
 
 from src.knowledge import KnowledgeBase, strip_role_prefixes
-from src.synthesizer import synthesize_response
+from src.synthesizer import synthesize_response, synthesize_simplification, detect_coding_topic
 from src.model import TinyBrain
 from src.tokenizer import Tokenizer
 
@@ -305,7 +305,8 @@ class Engine:
     # ---------- answering ----------
     def answer(self, prompt: str, max_tokens: int = 200, temperature: float = 0.0,
                top_k: Optional[int] = None, use_knowledge: bool = True,
-               allow_generated: bool = False, history: Optional[List[dict]] = None) -> Answer:
+               allow_generated: bool = False, history: Optional[List[dict]] = None,
+               user_name: Optional[str] = None) -> Answer:
         """
         use_knowledge=True, allow_generated=False : curated answers only; otherwise a fallback
                                                     message with related questions (default).
@@ -313,21 +314,59 @@ class Engine:
         use_knowledge=False                       : neural model only.
         """
         result = None
-        for item in self._run(prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history):
+        for item in self._run(prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history, user_name):
             if isinstance(item, Answer):
                 result = item
         return result
 
     def stream(self, prompt: str, max_tokens: int = 200, temperature: float = 0.0,
                top_k: Optional[int] = None, use_knowledge: bool = True,
-               allow_generated: bool = False, history: Optional[List[dict]] = None) -> Iterator[object]:
+               allow_generated: bool = False, history: Optional[List[dict]] = None,
+               user_name: Optional[str] = None) -> Iterator[object]:
         """Yields text chunks as they are generated, then a final Answer with the metadata."""
-        return self._run(prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history)
+        return self._run(prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history, user_name)
 
-    def _run(self, prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history=None) -> Iterator[object]:
+    def _run(self, prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history=None, user_name=None) -> Iterator[object]:
         t0 = time.perf_counter()
         raw_question = strip_role_prefixes(prompt)
         question = resolve_context(raw_question, history)
+
+        # 0a. Conversational Session & Task Commands
+        if re.match(r"^(?:end\s+(?:chat|task)|finish\s+(?:task|chat)|reset\s+(?:task|chat)|stop\s+task|new\s+chat)\b", raw_question.strip().lower()):
+            ans = "Task ended. I have closed this conversation context. You can start a fresh topic or click '+ New Chat' anytime!"
+            yield ans
+            lat = round((time.perf_counter() - t0) * 1000, 2)
+            yield Answer(ans, "command", 0, None, [], tool_used="command", latency_ms=lat, resolved_prompt=question)
+            return
+
+        # 0b. Personalized User Greeting
+        if user_name and re.match(r"^(?:hi|hello|hey|good\s+(?:morning|afternoon|evening)|who\s+am\s+i|what\s+is\s+my\s+name)\b", raw_question.strip().lower()):
+            ans = f"Hello {user_name}! I am Tiny Brains, your autonomous programming and engineering assistant. How can I help you today?"
+            yield ans
+            lat = round((time.perf_counter() - t0) * 1000, 2)
+            yield Answer(ans, "greeting", 0, None, [], tool_used="greeting", latency_ms=lat, resolved_prompt=question)
+            return
+
+        # 0c. Code Simplification Handler
+        if re.match(r"^(?:simplify|make it simpler|simpler|explain simpler|easier code|simpler version|i don't understand the code|can you simplify)\b", raw_question.strip().lower()):
+            last_topic = None
+            if history:
+                for turn in reversed(history):
+                    content = turn.get("content", "")
+                    detected = detect_coding_topic(content)
+                    if detected:
+                        last_topic = detected
+                        break
+            if not last_topic:
+                last_topic = detect_coding_topic(raw_question)
+
+            if last_topic:
+                simp_ans = synthesize_simplification(last_topic)
+                if simp_ans:
+                    yield simp_ans
+                    lat = round((time.perf_counter() - t0) * 1000, 2)
+                    yield Answer(simp_ans, "simplifier", 0, None, [], tool_used="simplifier", latency_ms=lat, resolved_prompt=question)
+                    return
 
         # 1. Deterministic Agent Tools: Safe Math Evaluation
         val = safe_math_eval(raw_question)
