@@ -13,6 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
   <script>
     // Prevent theme flash before DOM paints
     (function() {
@@ -563,14 +566,68 @@
       return ok;
     }
 
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderMarkdownToHTML(text) {
+      if (!text) return "";
+      const lines = text.split("\n");
+      const out = [];
+      let inList = false;
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        if (trimmed.startsWith("### ")) {
+          if (inList) { out.push("</ul>"); inList = false; }
+          out.push('<h3 class="font-sans font-semibold text-[15.5px] text-[var(--color-primary)] mt-3 mb-1.5 border-b border-[var(--color-border)]/40 pb-1">' + escapeHTML(trimmed.slice(4)) + '</h3>');
+        } else if (trimmed.startsWith("#### ")) {
+          if (inList) { out.push("</ul>"); inList = false; }
+          out.push('<h4 class="font-sans font-medium text-[14px] text-[var(--color-primary)] mt-2.5 mb-1">' + escapeHTML(trimmed.slice(5)) + '</h4>');
+        } else if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
+          if (!inList) { out.push('<ul class="my-1.5 space-y-1">'); inList = true; }
+          let content = escapeHTML(trimmed.slice(2));
+          content = content.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-[var(--color-primary)]">$1</strong>');
+          content = content.replace(/`([^`]+)`/g, '<code class="code-inline">$1</code>');
+          out.push('<li class="ml-4 list-disc text-[15px] leading-relaxed">' + content + '</li>');
+        } else if (trimmed.startsWith("> ")) {
+          if (inList) { out.push("</ul>"); inList = false; }
+          let content = escapeHTML(trimmed.slice(2));
+          content = content.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-[var(--color-primary)]">$1</strong>');
+          content = content.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+          content = content.replace(/`([^`]+)`/g, '<code class="code-inline">$1</code>');
+          out.push('<blockquote class="border-l-2 border-[var(--color-border)] pl-2.5 my-2 italic text-[14px] text-[var(--color-secondary)]">' + content + '</blockquote>');
+        } else if (trimmed === "") {
+          if (inList) { out.push("</ul>"); inList = false; }
+          out.push('<div class="h-1.5"></div>');
+        } else {
+          if (inList) { out.push("</ul>"); inList = false; }
+          let content = escapeHTML(line);
+          content = content.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-[var(--color-primary)]">$1</strong>');
+          content = content.replace(/`([^`]+)`/g, '<code class="code-inline">$1</code>');
+          out.push('<p class="my-1 text-[15.5px] leading-[25px]">' + content + '</p>');
+        }
+      }
+      if (inList) out.push("</ul>");
+      return out.join("");
+    }
+
     // A styled code container with a language label and a "Copy Code" button in the corner.
     function makeCodeBlock(code, lang) {
       const box = document.createElement("div");
       box.className = "code-block";
       const head = document.createElement("div");
       head.className = "code-block-head";
+      const cleanLang = (lang || "code").toLowerCase();
       const name = document.createElement("span");
-      name.textContent = lang || "code";
+      name.textContent = cleanLang;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "code-copy-btn";
@@ -580,9 +637,13 @@
       head.append(name, btn);
       const pre = document.createElement("pre");
       const codeEl = document.createElement("code");
+      codeEl.className = "language-" + cleanLang;
       codeEl.textContent = code;
       pre.appendChild(codeEl);
       box.append(head, pre);
+      if (window.Prism && typeof window.Prism.highlightElement === "function") {
+        try { window.Prism.highlightElement(codeEl); } catch (e) {}
+      }
       return box;
     }
 
@@ -890,8 +951,7 @@
           for (let n = 0; n < steps; n++) {
             if (p >= parts.length) {
               stopTyping();
-              renderCodePanel(extras, parts);
-              renderExtras(extras, data);
+              renderStoredAnswer(aiMsgDiv, text, data);
               renderFollowUps(extras, data);
               done();
               return;
@@ -1248,15 +1308,22 @@
       const textContainer = msgDiv.querySelector(".msg-text");
       const extras = msgDiv.querySelector(".msg-extra");
       textContainer.textContent = "";
+      extras.innerHTML = "";
       const parts = formatParts(text);
       parts.forEach((part) => {
-        if (part.type === "block") textContainer.appendChild(makeCodeBlock(part.value, part.lang));
-        else if (part.type === "code") {
+        if (part.type === "block") {
+          textContainer.appendChild(makeCodeBlock(part.value, part.lang));
+        } else if (part.type === "code") {
           const el = document.createElement("code");
           el.className = "code-inline";
           el.textContent = part.value;
           textContainer.appendChild(el);
-        } else textContainer.appendChild(document.createTextNode(part.value));
+        } else {
+          const div = document.createElement("div");
+          div.className = "markdown-content";
+          div.innerHTML = renderMarkdownToHTML(part.value);
+          textContainer.appendChild(div);
+        }
       });
       renderToolBadge(msgDiv, data && data.tool_used);
       renderCodePanel(extras, parts);
