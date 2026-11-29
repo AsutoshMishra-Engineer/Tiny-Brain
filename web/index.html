@@ -345,8 +345,8 @@
         </button>
       </form>
       
-      <div class="text-center mt-2.5 px-2 text-[12px] font-sans text-[var(--color-secondary)]">
-        Tiny Brains &middot; Daily A.I.
+      <div class="text-center mt-2.5 px-2 text-[11.5px] font-sans text-[var(--color-secondary)]/80">
+        Tiny Brains can make mistakes. Please verify critical code and technical details independently.
       </div>
     </div>
 
@@ -728,6 +728,9 @@
                 </button>
               </div>
             </div>
+            <p class="mt-2 pt-1 border-t border-[var(--color-border)]/60 text-[11px] font-sans text-[var(--color-secondary)]/80 select-none tracking-normal">
+              AI systems can make mistakes. Please verify critical code and technical results independently.
+            </p>
           ` : ''}
         </div>
         ${isUser ? '<div class="w-8 h-8 rounded-[8px] bg-[var(--color-muted-surface)] border border-[var(--color-border)] flex items-center justify-center text-xs font-sans font-medium text-[var(--color-secondary)] shrink-0 mt-0.5">You</div>' : ''}
@@ -1079,6 +1082,13 @@
       return data;
     }
 
+    function getTimeGreeting() {
+      const hour = new Date().getHours();
+      if (hour >= 5 && hour < 12) return "Good morning";
+      if (hour >= 12 && hour < 17) return "Good afternoon";
+      return "Good evening";
+    }
+
     function setAuth(next) {
       const previous = auth ? auth.email : null;
       auth = next;
@@ -1086,7 +1096,8 @@
       renderUserArea();
       if ((auth ? auth.email : null) !== previous) {
         loadConversations();
-        startNewChat(auth ? `Hello ${auth.name || "there"}! I am Tiny Brains. How can I help you today?` : "Please create an account or sign in to continue.");
+        const timeGreet = getTimeGreeting();
+        startNewChat(auth ? `${timeGreet}, ${auth.name || "there"}! I am Tiny Brains. How can I help you today?` : "Please create an account or sign in to continue.");
       }
     }
 
@@ -1319,9 +1330,10 @@
 
     function startNewChat(welcome) {
       sessionId = newSessionId();
+      const timeGreet = getTimeGreeting();
       const defaultGreeting = auth && auth.name
-        ? `Hello ${auth.name}! I am Tiny Brains. How can I help you today?`
-        : "Hello! I am Tiny Brains. How can I help you today?";
+        ? `${timeGreet}, ${auth.name}! I am Tiny Brains. How can I help you today?`
+        : `${timeGreet}! I am Tiny Brains. How can I help you today?`;
       resetChat(welcome || defaultGreeting, true);
       renderHistory();
     }
