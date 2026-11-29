@@ -533,7 +533,7 @@
     let serverSupportsSessions = true;  // turned off if an older server rejects session_id
 
     // Tool badge labels for answers produced by a deterministic tool instead of the knowledge base.
-    const TOOL_LABELS = { calc: "Calculator", convert: "Unit Converter", datetime: "Date & Time", system: "System status", ai: "Neural AI" };
+    const TOOL_LABELS = { calc: "Calculator", convert: "Unit Converter", datetime: "Date & Time", system: "System status", ai: "Neural AI", converter: "Language Converter", explainer: "Logic Explainer" };
 
     function stopTyping() {
       if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
@@ -817,6 +817,40 @@
 
     function clearFollowUps() {
       chatBox.querySelectorAll(".followup-chips").forEach((el) => el.remove());
+      chatBox.querySelectorAll(".code-action-chips").forEach((el) => el.remove());
+    }
+
+    function renderCodeActionChips(container, text, data) {
+      if (!container || !text) return;
+      const hasCode = text.includes("```") || (data && (data.source === "synthesizer" || data.source === "ai_fallback" || data.tool_used === "simplifier" || data.tool_used === "converter" || data.tool_used === "explainer"));
+      if (!hasCode) return;
+
+      const actions = [
+        { label: "Simplify Code", prompt: "can you simplify this code?", icon: '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>' },
+        { label: "Step-by-Step", prompt: "explain step by step", icon: '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>' },
+        { label: "In Java", prompt: "convert to java", icon: '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>' },
+        { label: "In C++", prompt: "convert to cpp", icon: '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>' },
+      ];
+
+      const wrap = document.createElement("div");
+      wrap.className = "mt-2.5 flex flex-wrap gap-1.5 code-action-chips";
+      wrap.setAttribute("aria-label", "Code action shortcuts");
+
+      actions.forEach((a) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[8px] text-[11.5px] font-sans font-medium bg-[var(--color-muted-surface)] hover:bg-[var(--color-border)]/50 text-[var(--color-primary)] border border-[var(--color-border)] transition";
+        btn.innerHTML = a.icon + `<span>${a.label}</span>`;
+        btn.title = a.prompt;
+        btn.addEventListener("click", () => {
+          if (busy) return;
+          promptInput.value = a.prompt;
+          sendMessage(a.prompt);
+        });
+        wrap.appendChild(btn);
+      });
+
+      container.appendChild(wrap);
     }
 
     // Chips are optional extras: any problem here (for example an older cached format.js)
@@ -1327,6 +1361,7 @@
       });
       renderToolBadge(msgDiv, data && data.tool_used);
       renderCodePanel(extras, parts);
+      renderCodeActionChips(extras, text, data);
       renderExtras(extras, data || {});
     }
 

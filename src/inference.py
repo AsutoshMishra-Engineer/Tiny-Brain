@@ -15,7 +15,14 @@ from typing import Iterator, List, Optional
 import torch
 
 from src.knowledge import KnowledgeBase, strip_role_prefixes
-from src.synthesizer import synthesize_response, synthesize_simplification, detect_coding_topic
+from src.synthesizer import (
+    synthesize_response,
+    synthesize_simplification,
+    detect_coding_topic,
+    synthesize_code,
+    LANG_ALIASES,
+    SOLUTIONS,
+)
 from src.model import TinyBrain
 from src.tokenizer import Tokenizer
 
@@ -386,6 +393,72 @@ class Engine:
                     lat = round((time.perf_counter() - t0) * 1000, 2)
                     yield Answer(simp_ans, "simplifier", 0, None, [], tool_used="simplifier", latency_ms=lat, resolved_prompt=question)
                     return
+
+        # 0d. Language Conversion & Transliteration Follow-Up
+        m_lang = re.search(r"\b(?:convert\s+to|switch\s+to|translate\s+to|show\s+in|write\s+(?:it\s+)?in|in)\s+([a-zA-Z\+#]+)\b", raw_question.strip().lower())
+        if m_lang and not detect_coding_topic(raw_question):
+            target_alias = m_lang.group(1).lower()
+            if target_alias in LANG_ALIASES:
+                target_lang = LANG_ALIASES[target_alias]
+                last_topic = None
+                if history:
+                    for turn in reversed(history):
+                        content = turn.get("content", "")
+                        detected = detect_coding_topic(content)
+                        if detected:
+                            last_topic = detected
+                            break
+
+                if last_topic:
+                    conv_ans = synthesize_code(f"{last_topic} in {target_lang}")
+                    if conv_ans:
+                        yield conv_ans
+                        lat = round((time.perf_counter() - t0) * 1000, 2)
+                        yield Answer(conv_ans, "synthesizer", 0, None, [], tool_used="converter", latency_ms=lat, resolved_prompt=question)
+                        return
+
+        # 0e. Step-by-Step Logic Walkthrough Follow-Up
+        if re.search(r"\b(?:explain\s+step\s+by\s+step|step\s+by\s+step|line\s+by\s+line|walk\s+me\s+through|how\s+does\s+(?:this|the)\s+code\s+work|explain\s+the\s+logic)\b", raw_question.strip().lower()):
+            last_topic = None
+            if history:
+                for turn in reversed(history):
+                    content = turn.get("content", "")
+                    detected = detect_coding_topic(content)
+                    if detected:
+                        last_topic = detected
+                        break
+            if not last_topic:
+                last_topic = detect_coding_topic(raw_question)
+
+            if last_topic and last_topic in SOLUTIONS:
+                entry = SOLUTIONS[last_topic]
+                title = entry.get("title", last_topic)
+                approach = entry.get("approach", "")
+                ex_in = entry.get("in", "")
+                ex_out = entry.get("out", "")
+                time_c = entry.get("time", "")
+                space_c = entry.get("space", "")
+                code_snippet = entry.get("code", {}).get("python", "")
+
+                step_ans = (
+                    f"### Step-by-Step Logic Walkthrough: {title}\n\n"
+                    f"Here is how **{title}** executes line by line:\n\n"
+                    f"#### 1. Core Intuition\n"
+                    f"{approach}\n\n"
+                    f"#### 2. Execution Trace with Example\n"
+                    f"- **Initial Input State**: `{ex_in}`\n"
+                    f"- **Processing Step**: The algorithm processes the input state step by step, maintaining state invariants.\n"
+                    f"- **Final Computed Output**: `{ex_out}`\n\n"
+                    f"#### 3. Complexity Guarantee\n"
+                    f"- **Time Complexity**: `{time_c}` (optimal bound)\n"
+                    f"- **Space Complexity**: `{space_c}` (memory footprint)\n\n"
+                    f"```python\n{code_snippet.strip()}\n```\n\n"
+                    f"> *Tip: You can ask to **\"simplify\"** for a beginner version or ask **\"convert to Java / C++\"** anytime.*"
+                )
+                yield step_ans
+                lat = round((time.perf_counter() - t0) * 1000, 2)
+                yield Answer(step_ans, "synthesizer", 0, None, [], tool_used="explainer", latency_ms=lat, resolved_prompt=question)
+                return
 
         # 1. Deterministic Agent Tools: Safe Math Evaluation
         val = safe_math_eval(raw_question)
