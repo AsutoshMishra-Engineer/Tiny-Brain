@@ -1,0 +1,303 @@
+# Practical Engineering, Data Structures & Algorithms, Concurrency, and System Patterns.
+# Strict plain ASCII format with complete runnable code examples and optimal complexities.
+
+Human: How do you write a simple interactive calculator in Python?
+Tiny Brain: Read two numbers and an arithmetic operator, execute the corresponding operation with zero-division error handling, and return the computed result: ```python\ndef calc(a, op, b):\n    if op == '+': return a + b\n    if op == '-': return a - b\n    if op == '*': return a * b\n    if op == '/': return a / b if b != 0 else 'Error: div by zero'\n    return 'Error: bad op'``` Example: calling `calc(20, '/', 4)` yields `5.0` in O(1) time.
+
+Human: How do you write a basic CLI to-do list manager in Python?
+Tiny Brain: Maintain an in-memory list of tasks with functions to append, display with indices, and remove by index: ```python\ntodos = []\ndef add_task(t): todos.append(t)\ndef list_tasks(): return [f'{i+1}. {t}' for i, t in enumerate(todos)]\ndef remove_task(i): return todos.pop(i - 1) if 1 <= i <= len(todos) else None``` Example: `add_task('Read book')` appends in O(1) time and index lookups run in O(1).
+
+Human: How do you find the first non-repeating character in a string in Python?
+Tiny Brain: Count character frequencies with collections.Counter or a dictionary, then traverse the string to return the first character whose count equals 1: ```python\nfrom collections import Counter\ndef first_unique_char(s: str) -> int:\n    counts = Counter(s)\n    for i, c in enumerate(s):\n        if counts[c] == 1: return i\n    return -1``` It takes O(N) time and O(1) auxiliary space for the 26-character alphabet.
+
+Human: How do you implement a circular buffer (ring buffer) in Python?
+Tiny Brain: Maintain head and tail indices modulo the fixed capacity, allowing constant-time O(1) overwrites when full: ```python\nclass CircularBuffer:\n    def __init__(self, cap): self.cap = cap; self.buf = [None] * cap; self.head = self.tail = self.size = 0\n    def push(self, x): self.buf[self.tail] = x; self.tail = (self.tail + 1) % self.cap; self.size = min(self.size + 1, self.cap)\n    def pop(self):\n        if self.size == 0: return None\n        val = self.buf[self.head]; self.head = (self.head + 1) % self.cap; self.size -= 1; return val``` Ring buffers bound memory usage for audio and streaming packets.
+
+Human: How do you implement a stack using two queues in Python?
+Tiny Brain: When pushing a new element into queue1, enqueue it and transfer all preceding elements behind it so the top is always at the front: ```python\nfrom collections import deque\nclass StackWithQueues:\n    def __init__(self):\n        self.q = deque()\n    def push(self, x):\n        self.q.append(x)\n        for _ in range(len(self.q) - 1): self.q.append(self.q.popleft())\n    def pop(self): return self.q.popleft() if self.q else None``` Push costs O(N) time while pop executes in instant O(1) time.
+
+Human: How do you detect and remove a loop in a singly linked list in Python?
+Tiny Brain: Find the loop junction with Floyd's algorithm, reset one pointer to head, and advance both until they meet at loop entrance: ```python\ndef remove_loop(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n        if slow == fast: break\n    else: return head\n    slow = head\n    while slow.next != fast.next:\n        slow, fast = slow.next, fast.next\n    fast.next = None; return head``` It breaks cyclic memory references in linear O(N) time and O(1) space.
+
+Human: How do you find the intersection node of two singly linked lists in Python?
+Tiny Brain: Traverse both lists with two pointers and switch each pointer to the other list's head upon reaching the end: ```python\ndef get_intersection_node(headA, headB):\n    pA, pB = headA, headB\n    while pA != pB:\n        pA = pA.next if pA else headB\n        pB = pB.next if pB else headA\n    return pA``` Both pointers travel identical total distances and meet at the intersection in O(M + N) time and O(1) space.
+
+Human: How do you check if a binary tree is symmetric in Python?
+Tiny Brain: Use a helper function to recursively check whether the left and right subtrees are mirror reflections of each other: ```python\ndef is_symmetric(root):\n    def is_mirror(t1, t2):\n        if not t1 and not t2: return True\n        if not t1 or not t2: return False\n        return t1.val == t2.val and is_mirror(t1.left, t2.right) and is_mirror(t1.right, t2.left)\n    return is_mirror(root, root) if root else True``` It visits every node in O(N) time and O(H) recursion stack space.
+
+Human: How do you compute the maximum depth of a binary tree in Python?
+Tiny Brain: Return 1 plus the maximum depth between the left and right subtrees recursively: ```python\ndef max_depth(root):\n    if not root: return 0\n    return 1 + max(max_depth(root.left), max_depth(root.right))``` The recursive traversal executes in O(N) time and requires O(H) space for the call stack.
+
+Human: How do you find the lowest common ancestor in a binary search tree in Python?
+Tiny Brain: Traverse from the root downward; if both values are smaller, move left; if both are larger, move right; otherwise, the current node is the split: ```python\ndef lowest_common_ancestor_bst(root, p, q):\n    while root:\n        if p.val < root.val and q.val < root.val: root = root.left\n        elif p.val > root.val and q.val > root.val: root = root.right\n        else: return root``` It runs in O(H) time where H is tree height, using O(1) auxiliary space.
+
+Human: How do you find the next lexicographical permutation of an array in Python?
+Tiny Brain: Find the rightmost pivot where nums[i] < nums[i+1], swap with the smallest larger element to its right, and reverse the remaining suffix: ```python\ndef next_permutation(nums: list[int]) -> None:\n    i = len(nums) - 2\n    while i >= 0 and nums[i] >= nums[i + 1]: i -= 1\n    if i >= 0:\n        j = len(nums) - 1\n        while nums[j] <= nums[i]: j -= 1\n        nums[i], nums[j] = nums[j], nums[i]\n    nums[i + 1:] = reversed(nums[i + 1:])``` This standard C++ std::next_permutation algorithm runs in O(N) time and O(1) space.
+
+Human: How do you generate all subsets (power set) of a list in Python?
+Tiny Brain: Use backtracking or cascading to include or exclude each element successively: ```python\ndef subsets(nums: list[int]) -> list[list[int]]:\n    res = [[]]\n    for num in nums: res += [curr + [num] for curr in res]\n    return res``` For an array of size N, it generates all 2^N subsets in O(N * 2^N) time and space.
+
+Human: How do you rotate an array to the right by K steps in O(1) space in Python?
+Tiny Brain: Reverse the entire array, reverse the first K elements, and then reverse the remaining elements: ```python\ndef rotate_array(nums: list[int], k: int) -> None:\n    k %= len(nums)\n    def rev(l, r):\n        while l < r: nums[l], nums[r] = nums[r], nums[l]; l += 1; r -= 1\n    rev(0, len(nums) - 1)\n    rev(0, k - 1)\n    rev(k, len(nums) - 1)``` This triple-reverse pattern shifts elements in O(N) time with zero extra heap allocations.
+
+Human: How do you merge two sorted linked lists in Python?
+Tiny Brain: Use a dummy head node and iteratively attach the smaller node between list1 and list2: ```python\ndef merge_two_lists(l1, l2):\n    dummy = cur = ListNode(0)\n    while l1 and l2:\n        if l1.val <= l2.val: cur.next = l1; l1 = l1.next\n        else: cur.next = l2; l2 = l2.next\n        cur = cur.next\n    cur.next = l1 or l2\n    return dummy.next``` Splicing pointers executes in O(N + M) time and O(1) auxiliary space.
+
+Human: How do you reverse words in a string sentence in Python?
+Tiny Brain: Split the string on whitespace, reverse the resulting list of words, and join them with a single space: ```python\ndef reverse_words(s: str) -> str:\n    return ' '.join(s.strip().split()[::-1])``` Example: `reverse_words('  the sky is blue  ')` yields `'blue is sky the'` in O(N) time and O(N) space.
+
+Human: How do you implement the Boyer-Moore majority voting algorithm in Python?
+Tiny Brain: Maintain a candidate and count; increment when encountering candidate, decrement otherwise, and adopt new candidate when count hits zero: ```python\ndef majority_element(nums: list[int]) -> int:\n    candidate, count = None, 0\n    for n in nums:\n        if count == 0: candidate = n\n        count += 1 if n == candidate else -1\n    return candidate``` It identifies the majority element appearing > N/2 times in O(N) time and O(1) space.
+
+Human: How do you implement topological sort using Kahn's algorithm in Python?
+Tiny Brain: Calculate in-degrees for all vertices, enqueue vertices with 0 in-degree, and decrement neighbor in-degrees as nodes are removed: ```python\nfrom collections import deque\ndef topological_sort(v, adj):\n    in_deg = [0] * v\n    for u in range(v):\n        for neighbor in adj[u]: in_deg[neighbor] += 1\n    q = deque([i for i in range(v) if in_deg[i] == 0])\n    order = []\n    while q:\n        u = q.popleft(); order.append(u)\n        for nxt in adj[u]:\n            in_deg[nxt] -= 1\n            if in_deg[nxt] == 0: q.append(nxt)\n    return order if len(order) == v else []``` It runs in O(V + E) time and detects cycles if output length < V.
+
+Human: How do you implement an in-memory key-value cache with TTL in Python?
+Tiny Brain: Store each value alongside an expiration timestamp and lazily check whether `time.time() > expiry` upon retrieval: ```python\nimport time\nclass TTLCache:\n    def __init__(self): self.store = {}\n    def set(self, k, v, ttl_sec): self.store[k] = (v, time.time() + ttl_sec)\n    def get(self, k):\n        if k in self.store:\n            val, exp = self.store[k]\n            if time.time() < exp: return val\n            del self.store[k]\n        return None``` Lookups and insertions operate in average O(1) time.
+
+Human: How do you implement an exponential backoff retry decorator in Python?
+Tiny Brain: Catch transient exceptions in a loop, sleeping for `base_delay * (2 ** attempt)` with jitter before raising on final failure: ```python\nimport time, random\ndef retry(max_attempts=3, base=0.5):\n    def decorator(func):\n        def wrapper(*args, **kwargs):\n            for attempt in range(max_attempts):\n                try: return func(*args, **kwargs)\n                except Exception:\n                    if attempt == max_attempts - 1: raise\n                    time.sleep(base * (2 ** attempt) + random.uniform(0, 0.1))\n        return wrapper\n    return decorator``` It prevents server thrashing during transient outages.
+
+Human: How do you compute the SHA-256 hash of a file efficiently in Python?
+Tiny Brain: Read the file in fixed binary chunks (such as 64KB) to avoid loading massive files entirely into memory: ```python\nimport hashlib\ndef sha256_file(path: str) -> str:\n    h = hashlib.sha256()\n    with open(path, 'rb') as f:\n        while chunk := f.read(65536): h.update(chunk)\n    return h.hexdigest()``` Streaming chunks processes multi-gigabyte files in O(N) time with constant O(1) RAM usage.
+
+Human: How do you implement a thread-safe counter in Go?
+Tiny Brain: Use sync.Mutex to protect counter increments or employ atomic operations from the sync/atomic package: ```go\npackage main\nimport ("fmt"; "sync"; "sync/atomic")\nfunc main() {\n    var counter int64\n    var wg sync.WaitGroup\n    for i := 0; i < 100; i++ {\n        wg.Add(1)\n        go func() { defer wg.Done(); atomic.AddInt64(&counter, 1) }()\n    }\n    wg.Wait()\n    fmt.Println("Total count:", counter)\n}``` Atomic operations avoid mutex context switches, achieving near hardware-speed thread safety.
+
+Human: How do you implement a fixed worker pool pattern in Go?
+Tiny Brain: Create buffered jobs and results channels, launch a fixed number of worker goroutines, and collect processed results: ```go\nfunc worker(id int, jobs <-chan int, results chan<- int) {\n    for j := range jobs { results <- j * 2 }\n}\nfunc main() {\n    jobs := make(chan int, 10); results := make(chan int, 10)\n    for w := 1; w <= 3; w++ { go worker(w, jobs, results) }\n    for j := 1; j <= 5; j++ { jobs <- j }; close(jobs)\n    for a := 1; a <= 5; a++ { fmt.Println(<-results) }\n}``` Worker pools bound concurrent resource usage in high-throughput network applications.
+
+Human: How do you implement debounce in JavaScript?
+Tiny Brain: Clear the previous timer and schedule a new timer whenever the function is invoked within the threshold delay: ```javascript\nfunction debounce(func, delay) {\n  let timer;\n  return function(...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => func.apply(this, args), delay);\n  };\n}``` This ensures rapid events like window resizing or search keystrokes only trigger one execution.
+
+Human: How do you implement throttle in JavaScript?
+Tiny Brain: Maintain a flag or timestamp to ensure the callback fires at most once per specified time interval: ```javascript\nfunction throttle(func, interval) {\n  let last = 0;\n  return function(...args) {\n    const now = Date.now();\n    if (now - last >= interval) {\n      last = now;\n      func.apply(this, args);\n    }\n  };\n}``` Throttling keeps high-frequency scroll or mousemove handlers smoothly rate-limited.
+
+Human: How do you implement Promise.all from scratch in JavaScript?
+Tiny Brain: Return a new Promise that tracks resolved values in an array and rejects immediately if any input promise rejects: ```javascript\nfunction customPromiseAll(promises) {\n  return new Promise((resolve, reject) => {\n    const results = [];\n    let completed = 0;\n    if (promises.length === 0) return resolve(results);\n    promises.forEach((p, i) => {\n      Promise.resolve(p).then(val => {\n        results[i] = val;\n        if (++completed === promises.length) resolve(results);\n      }).catch(reject);\n    });\n  });\n}``` It maintains sequential array ordering while executing asynchronously in parallel.
+
+Human: How do you flatten a deeply nested array in JavaScript without Array.prototype.flat?
+Tiny Brain: Use recursion or a stack to traverse sub-arrays and accumulate individual primitive elements: ```javascript\nfunction flatten(arr) {\n  return arr.reduce((acc, item) => \n    acc.concat(Array.isArray(item) ? flatten(item) : item), []);\n}\nconsole.log(flatten([1, [2, [3, [4]], 5]])); // [1, 2, 3, 4, 5]``` It flattens arbitrary nesting depths in O(N) total element visits.
+
+Human: How do you implement an EventEmitter Pub/Sub pattern in JavaScript?
+Tiny Brain: Store event names mapped to arrays of callback functions, supporting on, emit, and off methods: ```javascript\nclass EventEmitter {\n  constructor() { this.events = {}; }\n  on(e, fn) { (this.events[e] = this.events[e] || []).push(fn); }\n  emit(e, ...args) { (this.events[e] || []).forEach(fn => fn(...args)); }\n  off(e, fn) { this.events[e] = (this.events[e] || []).filter(cb => cb !== fn); }\n}``` It provides decoupled event-driven communication across frontend components.
+
+Human: How do you implement RAII resource management in C++?
+Tiny Brain: Acquire resources in the constructor and release them automatically in the destructor when the object leaves scope: ```cpp\n#include <iostream>\n#include <fstream>\nclass FileGuard {\n    std::ofstream file;\npublic:\n    FileGuard(const std::string& path) : file(path) {}\n    ~FileGuard() { if (file.is_open()) file.close(); }\n    void write(const std::string& msg) { file << msg; }\n};``` Destructors guarantee resource release even when exceptions are thrown.
+
+Human: What is the difference between std::unique_ptr and std::shared_ptr in C++?
+Tiny Brain: std::unique_ptr enforces exclusive single ownership of a heap resource with zero memory overhead over raw pointers. std::shared_ptr implements reference-counted shared ownership where the resource is freed only when the last owner is destroyed. Move semantics transfer unique_ptr ownership while copying shared_ptr increments the control block count.
+
+Human: How do you write a thread-safe queue in C++?
+Tiny Brain: Wrap a std::queue with a std::mutex and std::condition_variable for blocking pop operations: ```cpp\n#include <queue>\n#include <mutex>\n#include <condition_variable>\ntemplate<typename T>\nclass SafeQueue {\n    std::queue<T> q; std::mutex m; std::condition_variable cv;\npublic:\n    void push(T val) {\n        std::lock_guard<std::mutex> lk(m); q.push(val); cv.notify_one();\n    }\n    T pop() {\n        std::unique_lock<std::mutex> lk(m);\n        cv.wait(lk, [this]{ return !q.empty(); });\n        T val = q.front(); q.pop(); return val;\n    }\n};``` It blocks consumer threads safely without busy-waiting.
+
+Human: How do you calculate the maximum path sum in a binary tree in Python?
+Tiny Brain: At each node, compute maximum branch gains from left and right children, update global max path sum, and return node.val + max(left, right): ```python\ndef max_path_sum(root) -> int:\n    max_sum = -float('inf')\n    def gain(node):\n        nonlocal max_sum\n        if not node: return 0\n        left = max(gain(node.left), 0); right = max(gain(node.right), 0)\n        max_sum = max(max_sum, node.val + left + right)\n        return node.val + max(left, right)\n    gain(root); return max_sum``` It evaluates arbitrary node-to-node paths in O(N) time and O(H) space.
+
+Human: How do you serialize and deserialize a binary tree in Python?
+Tiny Brain: Encode nodes with preorder traversal using a delimiter and null marker ('#'), and reconstruct recursively by consuming tokens from a queue: ```python\nclass Codec:\n    def serialize(self, root):\n        if not root: return '#'\n        return f'{root.val},{self.serialize(root.left)},{self.serialize(root.right)}'\n    def deserialize(self, data):\n        vals = iter(data.split(','))\n        def build():\n            v = next(vals)\n            if v == '#': return None\n            node = TreeNode(int(v))\n            node.left, node.right = build(), build()\n            return node\n        return build()``` Both operations run in linear O(N) time and O(N) memory.
+
+Human: How do you solve the Word Break problem using dynamic programming in Python?
+Tiny Brain: Let dp[i] be True if s[:i] can be segmented into words from wordDict, checking all valid suffixes ending at index i: ```python\ndef word_break(s: str, wordDict: list[str]) -> bool:\n    words = set(wordDict)\n    dp = [False] * (len(s) + 1)\n    dp[0] = True\n    for i in range(1, len(s) + 1):\n        for j in range(i):\n            if dp[j] and s[j:i] in words:\n                dp[i] = True\n                break\n    return dp[len(s)]``` It solves the problem in O(N^2 * K) time where K is max word length.
+
+Human: How do you solve the Jump Game problem in Python?
+Tiny Brain: Traverse the array while maintaining the furthest index reachable, returning False if current index exceeds max reach: ```python\ndef can_jump(nums: list[int]) -> bool:\n    max_reach = 0\n    for i, jump in enumerate(nums):\n        if i > max_reach: return False\n        max_reach = max(max_reach, i + jump)\n    return True``` The greedy single-pass approach runs in O(N) time and O(1) space.
+
+Human: How do you find the median of two sorted arrays in O(log(min(m, n))) time in Python?
+Tiny Brain: Perform binary search on the partition of the smaller array so that elements on the left side are smaller than elements on the right: ```python\ndef find_median_sorted_arrays(A, B):\n    if len(A) > len(B): A, B = B, A\n    m, n = len(A), len(B)\n    imin, imax, half = 0, m, (m + n + 1) // 2\n    while imin <= imax:\n        i = (imin + imax) // 2; j = half - i\n        if i < m and B[j-1] > A[i]: imin = i + 1\n        elif i > 0 and A[i-1] > B[j]: imax = i - 1\n        else:\n            max_left = max(A[i-1] if i > 0 else -float('inf'), B[j-1] if j > 0 else -float('inf'))\n            if (m + n) % 2: return max_left\n            min_right = min(A[i] if i < m else float('inf'), B[j] if j < n else float('inf'))\n            return (max_left + min_right) / 2.0``` Binary searching partitions achieves optimal O(log(min(m, n))) complexity.
+
+Human: How do you implement a monotonic increasing stack in Python?
+Tiny Brain: Pop elements from the stack whenever the incoming element is smaller than the stack top to preserve non-decreasing order: ```python\ndef next_greater_element(nums: list[int]) -> list[int]:\n    res = [-1] * len(nums)\n    stack = []\n    for i, num in enumerate(nums):\n        while stack and nums[stack[-1]] < num: res[stack.pop()] = num\n        stack.append(i)\n    return res``` Every element is pushed and popped at most once in O(N) time.
+
+Human: How do you find all bridge edges in an undirected graph using Tarjan's algorithm?
+Tiny Brain: Track discovery times and lowest reachable arrival times (low-link) during DFS; an edge (u, v) is a bridge if low[v] > disc[u]: ```python\ndef find_bridges(n, edges):\n    adj = [[] for _ in range(n)]\n    for u, v in edges: adj[u].append(v); adj[v].append(u)\n    disc = [-1] * n; low = [-1] * n; timer = 0; bridges = []\n    def dfs(u, p):\n        nonlocal timer\n        disc[u] = low[u] = timer; timer += 1\n        for v in adj[u]:\n            if v == p: continue\n            if disc[v] != -1: low[u] = min(low[u], disc[v])\n            else:\n                dfs(v, u); low[u] = min(low[u], low[v])\n                if low[v] > disc[u]: bridges.append((u, v))\n    for i in range(n):\n        if disc[i] == -1: dfs(i, -1)\n    return bridges``` Tarjan's bridge finding identifies all critical connections in O(V + E) time.
+
+Human: How do you implement the KMP (Knuth-Morris-Pratt) string matching algorithm in Python?
+Tiny Brain: Precompute a longest prefix suffix (LPS) array for the pattern to skip redundant character comparisons upon mismatch: ```python\ndef kmp_search(text: str, pattern: str) -> list[int]:\n    lps = [0] * len(pattern)\n    j = 0\n    for i in range(1, len(pattern)):\n        while j > 0 and pattern[i] != pattern[j]: j = lps[j - 1]\n        if pattern[i] == pattern[j]: j += 1; lps[i] = j\n    matches, j = [], 0\n    for i in range(len(text)):\n        while j > 0 and text[i] != pattern[j]: j = lps[j - 1]\n        if text[i] == pattern[j]: j += 1\n        if j == len(pattern): matches.append(i - j + 1); j = lps[j - 1]\n    return matches``` KMP searches text of length N with pattern M in strictly linear O(N + M) time.
+
+Human: How do you solve the 3Sum Closest problem in Python?
+Tiny Brain: Sort the array and use two pointers for each element, updating the closest sum when `abs(curr_sum - target)` is minimized: ```python\ndef three_sum_closest(nums: list[int], target: int) -> int:\n    nums.sort()\n    closest = nums[0] + nums[1] + nums[2]\n    for i in range(len(nums) - 2):\n        l, r = i + 1, len(nums) - 1\n        while l < r:\n            s = nums[i] + nums[l] + nums[r]\n            if abs(s - target) < abs(closest - target): closest = s\n            if s < target: l += 1\n            elif s > target: r -= 1\n            else: return target\n    return closest``` Sorting followed by two-pointer scans takes O(N^2) time and O(1) space.
+
+Human: How do you implement an in-place string compression algorithm in Python?
+Tiny Brain: Iterate through the string with read and write pointers, writing character and repeat counts when runs terminate: ```python\ndef compress(chars: list[str]) -> int:\n    write, i = 0, 0\n    while i < len(chars):\n        ch = chars[i]; count = 0\n        while i < len(chars) and chars[i] == ch: i += 1; count += 1\n        chars[write] = ch; write += 1\n        if count > 1:\n            for digit in str(count): chars[write] = digit; write += 1\n    return write``` It compresses repetitive sequences in O(N) time with O(1) auxiliary space.
+
+Human: How do you find the first and last position of an element in a sorted array in Python?
+Tiny Brain: Run two binary searches: one finding the leftmost boundary where `nums[mid] == target`, and one finding the rightmost boundary: ```python\ndef search_range(nums: list[int], target: int) -> list[int]:\n    def find_bound(is_first):\n        l, r, ans = 0, len(nums) - 1, -1\n        while l <= r:\n            mid = (l + r) // 2\n            if nums[mid] == target:\n                ans = mid\n                if is_first: r = mid - 1\n                else: l = mid + 1\n            elif nums[mid] < target: l = mid + 1\n            else: r = mid - 1\n        return ans\n    return [find_bound(True), find_bound(False)]``` Both searches execute in O(log N) time and O(1) space.
+
+Human: How do you search in a rotated sorted array in Python?
+Tiny Brain: Check which half of the array is normally sorted; if the target lies within the sorted half, narrow the search there, else search the opposite half: ```python\ndef search_rotated(nums: list[int], target: int) -> int:\n    l, r = 0, len(nums) - 1\n    while l <= r:\n        mid = (l + r) // 2\n        if nums[mid] == target: return mid\n        if nums[l] <= nums[mid]:\n            if nums[l] <= target < nums[mid]: r = mid - 1\n            else: l = mid + 1\n        else:\n            if nums[mid] < target <= nums[r]: l = mid + 1\n            else: r = mid - 1\n    return -1``` The modified binary search runs in O(log N) time and O(1) space.
+
+Human: How do you find a peak element in an array in O(log N) time in Python?
+Tiny Brain: Compare mid with mid + 1; if `nums[mid] < nums[mid + 1]`, a peak must exist in the right half, otherwise a peak exists on the left: ```python\ndef find_peak_element(nums: list[int]) -> int:\n    l, r = 0, len(nums) - 1\n    while l < r:\n        mid = (l + r) // 2\n        if nums[mid] < nums[mid + 1]: l = mid + 1\n        else: r = mid\n    return l``` Binary searching slopes achieves optimal O(log N) runtime.
+
+Human: How do you convert a sorted array into a height-balanced binary search tree in Python?
+Tiny Brain: Recursively choose the middle element as the subtree root to balance left and right branches: ```python\ndef sorted_array_to_bst(nums: list[int]):\n    if not nums: return None\n    mid = len(nums) // 2\n    root = TreeNode(nums[mid])\n    root.left = sorted_array_to_bst(nums[:mid])\n    root.right = sorted_array_to_bst(nums[mid + 1:])\n    return root``` Dividing at medians produces a tree with height at most log2(N) in O(N) time.
+
+Human: How do you find the right side view of a binary tree in Python?
+Tiny Brain: Perform level-order traversal with BFS and append the last node of each level queue to the result list: ```python\nfrom collections import deque\ndef right_side_view(root):\n    if not root: return []\n    q = deque([root]); view = []\n    while q:\n        level_len = len(q)\n        for i in range(level_len):\n            node = q.popleft()\n            if i == level_len - 1: view.append(node.val)\n            if node.left: q.append(node.left)\n            if node.right: q.append(node.right)\n    return view``` Level-by-level queue traversal takes O(N) time and O(D) space for tree diameter D.
+
+Human: How do you flatten a binary tree to a linked list in-place in Python?
+Tiny Brain: For each node with a left child, find the rightmost node of the left subtree, connect it to the right child, and move the left subtree to the right: ```python\ndef flatten_tree(root) -> None:\n    curr = root\n    while curr:\n        if curr.left:\n            prev = curr.left\n            while prev.right: prev = prev.right\n            prev.right = curr.right\n            curr.right = curr.left\n            curr.left = None\n        curr = curr.right``` Morris-style pointer rewiring flattens the tree in O(N) time and O(1) space.
+
+Human: How do you solve Course Schedule using cycle detection in Python?
+Tiny Brain: Model courses as a directed graph and detect cycles using DFS with three states (unvisited=0, visiting=1, visited=2): ```python\ndef can_finish(num_courses: int, prerequisites: list[list[int]]) -> bool:\n    adj = [[] for _ in range(num_courses)]\n    for crs, pre in prerequisites: adj[crs].append(pre)\n    state = [0] * num_courses\n    def has_cycle(crs):\n        if state[crs] == 1: return True\n        if state[crs] == 2: return False\n        state[crs] = 1\n        for pre in adj[crs]:\n            if has_cycle(pre): return True\n        state[crs] = 2; return False\n    return all(not has_cycle(c) for c in range(num_courses))``` Cycle checking guarantees course completion feasibility in O(V + E) time.
+
+Human: How do you clone an undirected graph with deep copy in Python?
+Tiny Brain: Use a hash map to map original nodes to their cloned copies and traverse recursively with DFS: ```python\ndef clone_graph(node):\n    if not node: return None\n    cloned = {}\n    def dfs(n):\n        if n in cloned: return cloned[n]\n        copy = Node(n.val)\n        cloned[n] = copy\n        for nei in n.neighbors: copy.neighbors.append(dfs(nei))\n        return copy\n    return dfs(node)``` Mapping visited nodes prevents cycles and clones the entire graph in O(V + E) time.
+
+Human: How do you solve the House Robber dynamic programming problem in Python?
+Tiny Brain: Track maximum loot at each house: `rob = max(prev1, prev2 + val)` using two variables instead of a full array: ```python\ndef rob_houses(nums: list[int]) -> int:\n    prev1, prev2 = 0, 0\n    for n in nums: prev1, prev2 = max(prev1, prev2 + n), prev1\n    return prev1``` Space optimization achieves O(N) time and constant O(1) memory.
+
+Human: How do you solve the Maximum Product Subarray problem in Python?
+Tiny Brain: Maintain both running maximum and minimum products at each position because multiplying by a negative number flips signs: ```python\ndef max_product(nums: list[int]) -> int:\n    res = max(nums)\n    cur_min, cur_max = 1, 1\n    for n in nums:\n        vals = (n, n * cur_max, n * cur_min)\n        cur_max, cur_min = max(vals), min(vals)\n        res = max(res, cur_max)\n    return res``` Tracking sign inversions finds the optimal product in O(N) time and O(1) space.
+
+Human: How do you solve the Container With Most Water problem in Python?
+Tiny Brain: Use two pointers at opposite ends of the array, calculate area as `min(h[l], h[r]) * (r - l)`, and move the shorter line inward: ```python\ndef max_area(height: list[int]) -> int:\n    l, r, max_w = 0, len(height) - 1, 0\n    while l < r:\n        w = min(height[l], height[r]) * (r - l)\n        max_w = max(max_w, w)\n        if height[l] < height[r]: l += 1\n        else: r -= 1\n    return max_w``` The two-pointer greedy squeeze executes in O(N) time and O(1) space.
+
+Human: How do you merge overlapping intervals in Python?
+Tiny Brain: Sort intervals by start time, then merge adjacent intervals if `curr.start <= prev.end`: ```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    intervals.sort(key=lambda x: x[0])\n    merged = []\n    for iv in intervals:\n        if not merged or merged[-1][1] < iv[0]: merged.append(iv)\n        else: merged[-1][1] = max(merged[-1][1], iv[1])\n    return merged``` Sorting by start boundaries ensures merging finishes in O(N log N) time.
+
+Human: How do you insert an interval into a sorted list of non-overlapping intervals in Python?
+Tiny Brain: Add all intervals ending before newInterval starts, merge overlapping intervals into newInterval, and append remaining intervals: ```python\ndef insert_interval(intervals: list[list[int]], new_iv: list[int]) -> list[list[int]]:\n    res, i, n = [], 0, len(intervals)\n    while i < n and intervals[i][1] < new_iv[0]: res.append(intervals[i]); i += 1\n    while i < n and intervals[i][0] <= new_iv[1]:\n        new_iv = [min(new_iv[0], intervals[i][0]), max(new_iv[1], intervals[i][1])]; i += 1\n    res.append(new_iv)\n    while i < n: res.append(intervals[i]); i += 1\n    return res``` Inserting and merging operates in a single linear O(N) sweep.
+
+Human: How do you set matrix zeroes in-place in Python?
+Tiny Brain: Use the first row and column as markers to record which rows and columns must be zeroed, with a flag for row 0: ```python\ndef set_zeroes(matrix: list[list[int]]) -> None:\n    R, C = len(matrix), len(matrix[0])\n    row_zero = any(matrix[0][c] == 0 for c in range(C))\n    for r in range(1, R):\n        for c in range(C):\n            if matrix[r][c] == 0: matrix[r][0] = 0; matrix[0][c] = 0\n    for r in range(1, R):\n        for c in range(1, C):\n            if matrix[r][0] == 0 or matrix[0][c] == 0: matrix[r][c] = 0\n    if matrix[0][0] == 0:\n        for r in range(R): matrix[r][0] = 0\n    if row_zero:\n        for c in range(C): matrix[0][c] = 0``` Using matrix borders as storage achieves O(M * N) time with O(1) space.
+
+Human: How do you traverse a 2D matrix in spiral order in Python?
+Tiny Brain: Maintain four boundaries (top, bottom, left, right), traverse outer perimeter edges, and shrink boundaries inward: ```python\ndef spiral_order(matrix: list[list[int]]) -> list[int]:\n    res = []\n    t, b, l, r = 0, len(matrix) - 1, 0, len(matrix[0]) - 1\n    while t <= b and l <= r:\n        for c in range(l, r + 1): res.append(matrix[t][c])\n        t += 1\n        for row in range(t, b + 1): res.append(matrix[row][r])\n        r -= 1\n        if t <= b:\n            for c in range(r, l - 1, -1): res.append(matrix[b][c])\n            b -= 1\n        if l <= r:\n            for row in range(b, t - 1, -1): res.append(matrix[row][l])\n            l += 1\n    return res``` Boundary shrinking visits every cell exactly once in O(M * N) time.
+
+Human: How do you find the longest palindromic substring in Python?
+Tiny Brain: Expand around each character and between adjacent pairs as centers, tracking the longest palindrome encountered: ```python\ndef longest_palindrome(s: str) -> str:\n    res = ''\n    def expand(l, r):\n        while l >= 0 and r < len(s) and s[l] == s[r]: l -= 1; r += 1\n        return s[l + 1:r]\n    for i in range(len(s)):\n        p1 = expand(i, i); p2 = expand(i, i + 1)\n        res = max(res, p1, p2, key=len)\n    return res``` Expanding centers finds the optimal palindrome in O(N^2) time and O(1) space.
+
+Human: How do you group anagrams together in Python?
+Tiny Brain: Sort each word or use its 26-character frequency tuple as a dictionary key to group matching words: ```python\nfrom collections import defaultdict\ndef group_anagrams(strs: list[str]) -> list[list[str]]:\n    groups = defaultdict(list)\n    for s in strs:\n        count = [0] * 26\n        for c in s: count[ord(c) - ord('a')] += 1\n        groups[tuple(count)].append(s)\n    return list(groups.values())``` Frequency tuple hashing groups words in O(N * K) time where K is max word length.
+
+Human: How do you find the maximum subarray in a circular array in Python?
+Tiny Brain: The maximum circular sum is either standard Kadane's max, or total array sum minus Kadane's minimum subarray: ```python\ndef max_subarray_sum_circular(nums: list[int]) -> int:\n    cur_max = cur_min = 0; glob_max = glob_min = nums[0]; total = 0\n    for n in nums:\n        cur_max = max(n, cur_max + n); glob_max = max(glob_max, cur_max)\n        cur_min = min(n, cur_min + n); glob_min = min(glob_min, cur_min)\n        total += n\n    return glob_max if glob_max < 0 else max(glob_max, total - glob_min)``` Running dual Kadane scans executes in O(N) time and O(1) space.
+
+Human: How do you find the sliding window maximum in Python?
+Tiny Brain: Use a monotonic decreasing deque storing indices; remove elements outside window and pop smaller elements before adding new indices: ```python\nfrom collections import deque\ndef max_sliding_window(nums: list[int], k: int) -> list[int]:\n    q = deque(); res = []\n    for i, n in enumerate(nums):\n        while q and q[0] <= i - k: q.popleft()\n        while q and nums[q[-1]] < n: q.pop()\n        q.append(i)\n        if i >= k - 1: res.append(nums[q[0]])\n    return res``` Since each index is pushed and popped at most once, it runs in O(N) time.
+
+Human: How do you evaluate Reverse Polish Notation (RPN) in Python?
+Tiny Brain: Use a stack to store operands; whenever an operator is encountered, pop the top two operands, evaluate, and push the result back: ```python\ndef eval_rpn(tokens: list[str]) -> int:\n    stack = []\n    ops = {\n        '+': lambda a, b: a + b, '-': lambda a, b: a - b,\n        '*': lambda a, b: a * b, '/': lambda a, b: int(a / b)\n    }\n    for t in tokens:\n        if t in ops:\n            b, a = stack.pop(), stack.pop(); stack.append(ops[t](a, b))\n        else: stack.append(int(t))\n    return stack[0]``` Evaluating postfix expressions with a stack executes in linear O(N) time.
+
+Human: How do you count set bits (Hamming weight) of an integer in Python?
+Tiny Brain: Use Brian Kernighan's algorithm `n &= (n - 1)` to clear the lowest set bit in each iteration until n becomes zero: ```python\ndef hamming_weight(n: int) -> int:\n    count = 0\n    while n:\n        n &= (n - 1); count += 1\n    return count``` It executes in O(K) time where K is the number of 1 bits, using O(1) space.
+
+Human: How do you find the single number that appears once while all others appear twice in Python?
+Tiny Brain: XOR all numbers together; since `x ^ x = 0` and `x ^ 0 = x`, all pairs cancel out, leaving the unique number: ```python\ndef single_number(nums: list[int]) -> int:\n    res = 0\n    for n in nums: res ^= n\n    return res``` Bitwise cancellation finds the unique element in O(N) time and O(1) space.
+
+Human: How do you reverse bits of a 32-bit unsigned integer in Python?
+Tiny Brain: Shift the result left by 1 and append the lowest bit of n (`n & 1`) before shifting n right: ```python\ndef reverse_bits(n: int) -> int:\n    res = 0\n    for _ in range(32):\n        res = (res << 1) | (n & 1); n >>= 1\n    return res``` Bitwise shifting reverses a fixed 32-bit word in constant O(1) time.
+
+Human: How do you count the number of 1 bits for every number from 0 to N in Python?
+Tiny Brain: Use dynamic programming: `dp[i] = dp[i >> 1] + (i & 1)` since i has the same bits as i/2 plus its least significant bit: ```python\ndef count_bits(n: int) -> list[int]:\n    dp = [0] * (n + 1)\n    for i in range(1, n + 1): dp[i] = dp[i >> 1] + (i & 1)\n    return dp``` Bitwise recurrence computes all bit counts from 0 to N in linear O(N) time.
+
+Human: How do you implement the Sieve of Eratosthenes in Python?
+Tiny Brain: Initialize a boolean array of True values, mark 0 and 1 False, and cross off multiples of each prime starting from p*p: ```python\ndef sieve(n: int) -> list[int]:\n    is_prime = [True] * (n + 1)\n    is_prime[0] = is_prime[1] = False\n    for p in range(2, int(n**0.5) + 1):\n        if is_prime[p]:\n            for multiple in range(p * p, n + 1, p): is_prime[multiple] = False\n    return [i for i, prime in enumerate(is_prime) if prime]``` The sieve generates all primes up to N in O(N log log N) time.
+
+Human: How do you compute the Greatest Common Divisor and LCM in Python?
+Tiny Brain: Apply Euclidean modulo reduction `gcd(a, b) = gcd(b, a % b)` and compute `lcm = abs(a * b) // gcd`: ```python\ndef gcd_lcm(a: int, b: int) -> tuple[int, int]:\n    x, y = a, b\n    while y: x, y = y, x % y\n    g = abs(x)\n    l = abs(a * b) // g if g != 0 else 0\n    return g, l``` Euclidean division calculates both values in logarithmic O(log(min(a, b))) time.
+
+Human: How do you calculate fast power x to the n in Python?
+Tiny Brain: Square the base for even exponents and multiply when odd: ```python\ndef pow_fast(x: float, n: int) -> float:\n    if n < 0: x = 1 / x; n = -n\n    res, curr = 1.0, x\n    while n > 0:\n        if n % 2 == 1: res *= curr\n        curr *= curr; n //= 2\n    return res``` Binary exponentiation reduces multiplication steps from O(N) down to O(log N).
+
+Human: How do you find the duplicate number in an array of N+1 integers between 1 and N?
+Tiny Brain: Treat values as next pointers in a linked list and find the cycle entrance using Floyd's Tortoise and Hare algorithm: ```python\ndef find_duplicate(nums: list[int]) -> int:\n    slow = fast = nums[0]\n    while True:\n        slow, fast = nums[slow], nums[nums[fast]]\n        if slow == fast: break\n    slow = nums[0]\n    while slow != fast:\n        slow, fast = nums[slow], nums[fast]\n    return slow``` Cycle detection identifies the duplicate in O(N) time without modifying the array or using extra space.
+
+Human: How do you solve the Dutch National Flag 3-way partition problem in Python?
+Tiny Brain: Maintain low, mid, and high pointers to sort 0s to the left, 1s in the center, and 2s to the right in-place: ```python\ndef sort_colors(nums: list[int]) -> None:\n    low, mid, high = 0, 0, len(nums) - 1\n    while mid <= high:\n        if nums[mid] == 0:\n            nums[low], nums[mid] = nums[mid], nums[low]; low += 1; mid += 1\n        elif nums[mid] == 1: mid += 1\n        else:\n            nums[mid], nums[high] = nums[high], nums[mid]; high -= 1``` The three-way partition completes in a single O(N) pass with O(1) space.
+
+Human: How do you find the contiguous subarray with sum equal to K in Python?
+Tiny Brain: Use a hash map to record prefix sum frequencies; if `current_sum - k` exists in the map, increment count by its frequency: ```python\ndef subarray_sum(nums: list[int], k: int) -> int:\n    counts = {0: 1}; cur_sum = count = 0\n    for n in nums:\n        cur_sum += n\n        count += counts.get(cur_sum - k, 0)\n        counts[cur_sum] = counts.get(cur_sum, 0) + 1\n    return count``` Prefix sum hashing finds all matching subarrays in O(N) time and O(N) space.
+
+Human: How do you implement a producer-consumer queue with asyncio in Python?
+Tiny Brain: Create an `asyncio.Queue` and launch asynchronous producer and consumer coroutines synchronized by queue await points: ```python\nimport asyncio\nasync def producer(q):\n    for i in range(5): await q.put(i); await asyncio.sleep(0.01)\n    await q.put(None)\nasync def consumer(q):\n    while (item := await q.get()) is not None: print('Consumed', item); q.task_done()\nasync def main():\n    q = asyncio.Queue()\n    await asyncio.gather(producer(q), consumer(q))``` Async queues allow cooperative multi-tasking without operating system thread overhead.
+
+Human: How do you run CPU-bound work concurrently in Python using ProcessPoolExecutor?
+Tiny Brain: Bypass Python's Global Interpreter Lock (GIL) by dispatching tasks to separate OS worker processes using concurrent.futures: ```python\nfrom concurrent.futures import ProcessPoolExecutor\ndef heavy_calc(n): return sum(i * i for i in range(n))\nif __name__ == '__main__':\n    with ProcessPoolExecutor() as executor:\n        results = list(executor.map(heavy_calc, [10**6, 10**6 + 1]))\n        print(results)``` ProcessPoolExecutor achieves true parallel core utilization for CPU-intensive computing.
+
+Human: How do you implement a thread-safe Singleton pattern in Python?
+Tiny Brain: Use a metaclass with a threading.Lock to synchronize instance creation across concurrent threads: ```python\nimport threading\nclass SingletonMeta(type):\n    _instances, _lock = {}, threading.Lock()\n    def __call__(cls, *args, **kwargs):\n        with cls._lock:\n            if cls not in cls._instances:\n                cls._instances[cls] = super().__call__(*args, **kwargs)\n        return cls._instances[cls]\nclass Config(metaclass=SingletonMeta): pass``` Double-checked locking prevents race conditions during lazy instantiation.
+
+Human: How do you create a custom context manager in Python?
+Tiny Brain: Implement `__enter__` to allocate resources and `__exit__` to guarantee cleanup, or decorate a generator with contextlib.contextmanager: ```python\nfrom contextlib import contextmanager\n@contextmanager\ndef managed_resource():\n    print('Acquired')\n    try: yield 'resource_handle'\n    finally: print('Released')\nwith managed_resource() as r: print('Using', r)``` The finally block executes reliably even if an unhandled exception occurs.
+
+Human: How do you write a generator function that yields an infinite sequence in Python?
+Tiny Brain: Use an infinite `while True` loop that yields successive elements and suspends execution until `next()` is called: ```python\ndef count_infinite(start=0, step=1):\n    n = start\n    while True:\n        yield n; n += step\ncounter = count_infinite(10, 2)\nprint([next(counter) for _ in range(3)]) # [10, 12, 14]``` Generators evaluate lazily, consuming O(1) memory regardless of sequence length.
+
+Human: How do you deep clone a dictionary in Python without third-party libraries?
+Tiny Brain: Use the copy.deepcopy standard module or recursion for nested dict and list structures: ```python\nimport copy\noriginal = {'a': [1, 2], 'b': {'c': 3}}\ncloned = copy.deepcopy(original)\ncloned['b']['c'] = 99\nprint(original['b']['c']) # 3 (unaffected)``` Deep copying recursively clones all nested objects so modifications never alter the original.
+
+Human: How do you create custom exceptions in Python?
+Tiny Brain: Subclass Python's built-in `Exception` class and provide helpful error attributes: ```python\nclass ValidationError(Exception):\n    def __init__(self, field, msg):\n        super().__init__(f'{field}: {msg}')\n        self.field = field\ntry:\n    raise ValidationError('age', 'Must be positive')\nexcept ValidationError as e:\n    print(e.field, 'failed validation')``` Custom exception classes allow callers to catch domain-specific errors cleanly.
+
+Human: How do you read a large CSV file line by line without running out of RAM in Python?
+Tiny Brain: Iterate over the file handle directly or use csv.reader as a stream generator: ```python\nimport csv\ndef stream_csv(path: str):\n    with open(path, 'r', encoding='utf-8') as f:\n        reader = csv.reader(f)\n        header = next(reader)\n        for row in reader: yield row``` Streaming rows processes multi-gigabyte datasets with minimal constant RAM.
+
+Human: How do you write structured JSON logs in Python?
+Tiny Brain: Use a custom logging Formatter that serializes LogRecord attributes into JSON strings: ```python\nimport logging, json\nclass JsonFormatter(logging.Formatter):\n    def format(self, record):\n        log_entry = {'level': record.levelname, 'msg': record.getMessage(), 'time': record.created}\n        return json.dumps(log_entry)\nhandler = logging.StreamHandler()\nhandler.setFormatter(JsonFormatter())\nlogging.getLogger().addHandler(handler)``` Structured JSON logging simplifies log parsing and ingestion in modern log aggregators.
+
+Human: How do you implement a timing decorator that benchmarks functions in Python?
+Tiny Brain: Wrap the target function with functools.wraps, record timestamps with time.perf_counter before and after, and log elapsed time: ```python\nimport time, functools\ndef timer(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        t0 = time.perf_counter()\n        res = func(*args, **kwargs)\n        print(f'{func.__name__} took {(time.perf_counter() - t0)*1000:.2f}ms')\n        return res\n    return wrapper``` functools.wraps preserves function docstrings and metadata.
+
+Human: How do you write an SQL query to delete duplicate emails keeping only the smallest id?
+Tiny Brain: Join the table against itself where emails match and delete rows whose id is greater than the other: ```sql\nDELETE p1 FROM Person p1\nJOIN Person p2 ON p1.email = p2.email AND p1.id > p2.id;``` The self-join identifies all duplicates and removes them while retaining the original record.
+
+Human: How do you write an SQL query to find employees earning more than their managers?
+Tiny Brain: Join the Employee table with itself on `e.managerId = m.id` and filter for `e.salary > m.salary`: ```sql\nSELECT e.name AS Employee\nFROM Employee e\nJOIN Employee m ON e.managerId = m.id\nWHERE e.salary > m.salary;``` Self-joins pair each worker directly with their supervisor to evaluate salary comparisons.
+
+Human: How do you find consecutive numbers appearing at least three times in SQL?
+Tiny Brain: Use the LEAD window function or join the table on sequential id increments: ```sql\nSELECT DISTINCT num AS ConsecutiveNums\nFROM (\n    SELECT num, \n           LEAD(num, 1) OVER (ORDER BY id) AS next1,\n           LEAD(num, 2) OVER (ORDER BY id) AS next2\n    FROM Logs\n) t\nWHERE num = next1 AND num = next2;``` Window functions look ahead in O(N log N) time without multi-table joins.
+
+Human: How do you implement optimistic locking in SQL databases?
+Tiny Brain: Add a `version` column to the table, increment it on update, and verify `version = expected_version` in the WHERE clause: ```sql\nUPDATE Account\nSET balance = balance - 100, version = version + 1\nWHERE id = 42 AND version = 3;\n-- If affected rows == 0, rollback and abort or retry transaction.``` Optimistic locking prevents overwrite conflicts without holding database locks.
+
+Human: How do you implement pessimistic locking in SQL databases?
+Tiny Brain: Append `FOR UPDATE` to the SELECT query inside a transaction to acquire row-level exclusive locks: ```sql\nBEGIN;\nSELECT balance FROM Account WHERE id = 42 FOR UPDATE;\n-- Perform calculations and update balance\nUPDATE Account SET balance = balance - 100 WHERE id = 42;\nCOMMIT;``` Pessimistic locks prevent concurrent transactions from reading or modifying the locked row until commit.
+
+Human: What is the difference between Redis RDB and AOF persistence?
+Tiny Brain: RDB (Redis Database Backup) creates point-in-time compact snapshots of dataset at specified intervals. AOF (Append Only File) logs every write command received by the server sequentially. AOF offers higher durability with less data loss risk, whereas RDB allows faster server restarts on large datasets.
+
+Human: How do you implement a distributed lock using Redis?
+Tiny Brain: Use `SET resource_name my_random_value NX PX 30000` to set the key only if it does not exist with an automatic TTL expiration: ```python\ndef acquire_lock(redis_client, lock_key, token, ttl_ms=30000):\n    return bool(redis_client.set(lock_key, token, nx=True, px=ttl_ms))\ndef release_lock(redis_client, lock_key, token):\n    lua = 'if redis.call("get", KEYS[1]) == ARGV[1] then return redis.call("del", KEYS[1]) else return 0 end'\n    return redis_client.eval(lua, 1, lock_key, token)``` Checking the unique token with Lua ensures clients only release their own locks.
+
+Human: What is the difference between gRPC and REST APIs?
+Tiny Brain: REST typically uses JSON over HTTP/1.1 with standard HTTP verbs and textual payloads. gRPC runs over HTTP/2 using Protocol Buffers (Protobuf) for compact binary serialization, strict contract schemas, and bidirectional streaming. gRPC delivers significantly higher throughput and lower latency for microservice communication.
+
+Human: What is database connection pooling and why is it needed?
+Tiny Brain: Connection pooling maintains a cache of open database connections that are reused across application requests. Establishing a new TCP handshake and SSL/TLS session with authentication per request introduces high latency and exhausts database server connection limits. A pool bounds maximum connections and reuses existing sockets in constant time.
+
+Human: How do you secure API secrets using environment variables in production?
+Tiny Brain: Never hardcode secrets in source code or commit them to version control. Inject secrets at container startup using environment variables or dedicated secret managers like AWS Secrets Manager or HashiCorp Vault. In application code, read them with `os.environ.get('SECRET_KEY')`.
+
+Human: What is the difference between process.nextTick and setImmediate in Node.js?
+Tiny Brain: process.nextTick executes immediately after the current operation finishes, before the event loop continues to other phases. setImmediate schedules callbacks to run in the Check phase of the event loop after I/O events are processed. Starving the event loop with nested nextTick calls can cause I/O starvation.
+
+Human: How do you build a custom middleware in Express or Node.js?
+Tiny Brain: A middleware is a function accepting `req`, `res`, and `next`; it processes the request, modifies headers or state, and calls `next()`: ```javascript\nconst loggerMiddleware = (req, res, next) => {\n  console.log(`${req.method} ${req.url} at ${Date.now()}`);\n  next();\n};\napp.use(loggerMiddleware);``` Middlewares enable modular authentication, logging, and CORS handling.
+
+Human: How do you implement deep equality check between two objects in JavaScript?
+Tiny Brain: Recursively compare keys and values for nested objects while checking primitive types and null references: ```javascript\nfunction deepEqual(a, b) {\n  if (a === b) return true;\n  if (a == null || b == null || typeof a !== 'object' || typeof b !== 'object') return false;\n  const keysA = Object.keys(a), keysB = Object.keys(b);\n  if (keysA.length !== keysB.length) return false;\n  for (const k of keysA) {\n    if (!keysB.includes(k) || !deepEqual(a[k], b[k])) return false;\n  }\n  return true;\n}``` It verifies structural and value parity across nested JSON objects.
+
+Human: What is TypeScript type narrowing and how does it work?
+Tiny Brain: Type narrowing refines a broad type into a more specific type using runtime guards like `typeof`, `instanceof`, or discriminated unions: ```typescript\ntype Shape = { kind: 'circle'; radius: number } | { kind: 'square'; size: number };\nfunction area(s: Shape): number {\n  if (s.kind === 'circle') return Math.PI * s.radius ** 2;\n  return s.size * s.size;\n}``` The compiler tracks control flow to guarantee type safety in each branch.
+
+Human: How do you implement generic utility types like Partial and Readonly in TypeScript?
+Tiny Brain: Use mapped types to iterate over object keys with `[P in keyof T]` and apply modifiers like `?` or `readonly`: ```typescript\ntype CustomPartial<T> = { [P in keyof T]?: T[P] };\ntype CustomReadonly<T> = { readonly [P in keyof T]: T[P] };\ntype User = { id: number; name: string };\ntype UpdatableUser = CustomPartial<User>;``` Mapped types generate derived shapes without repetitive boilerplate.
+
+Human: How do you handle panics in Go with recover?
+Tiny Brain: Call recover inside a deferred function to catch a runtime panic and prevent process termination: ```go\npackage main\nimport "fmt"\nfunc safeDivide(a, b int) (res int) {\n    defer func() {\n        if r := recover(); r != nil {\n            fmt.Println("Recovered from panic:", r)\n            res = 0\n        }\n    }()\n    return a / b\n}\nfunc main() {\n    fmt.Println(safeDivide(10, 0))\n}``` Deferred recovery restores execution control after unexpected runtime failures.
+
+Human: How do you implement a channel pipeline in Go?
+Tiny Brain: Chain goroutines where the output channel of one stage serves as the input channel for the next: ```go\nfunc generator(nums ...int) <-chan int {\n    out := make(chan int)\n    go func() {\n        for _, n := range nums { out <- n }\n        close(out)\n    }()\n    return out\n}\nfunc square(in <-chan int) <-chan int {\n    out := make(chan int)\n    go func() {\n        for n := range in { out <- n * n }\n        close(out)\n    }()\n    return out\n}\nfunc main() {\n    for res := range square(generator(2, 3, 4)) { fmt.Println(res) }\n}``` Pipelines structure stream processing with backpressure.
+
+Human: How do you implement move semantics in C++11?
+Tiny Brain: Define a move constructor taking an rvalue reference `T&&` and transfer resource ownership from the source object before resetting it: ```cpp\nclass Buffer {\n    int* data; size_t size;\npublic:\n    Buffer(size_t s) : size(s), data(new int[s]) {}\n    ~Buffer() { delete[] data; }\n    Buffer(Buffer&& other) noexcept : data(other.data), size(other.size) {\n        other.data = nullptr; other.size = 0;\n    }\n};``` Move semantics eliminate expensive deep copies when returning temporary objects.
+
+Human: What is the difference between process and thread stack vs heap memory?
+Tiny Brain: Each thread has its own small, contiguous call stack (typically a few megabytes) for local variables and function frames with fast O(1) allocation. All threads within a process share the dynamic heap for arbitrarily sized objects allocated at runtime. Heap allocations require lock coordination and allocator tracking.
+
+Human: How do you build a minimal container using Docker multi-stage builds?
+Tiny Brain: Compile the binary in a heavyweight build image with compilers, then copy the binary into a minimal scratch or alpine image: ```dockerfile\nFROM golang:1.22-alpine AS builder\nWORKDIR /app\nCOPY . .\nRUN CGO_ENABLED=0 go build -o server .\n\nFROM scratch\nCOPY --from=builder /app/server /server\nCMD ["/server"]\n``` Multi-stage builds produce tiny, secure production images containing zero compiler toolchains.
+

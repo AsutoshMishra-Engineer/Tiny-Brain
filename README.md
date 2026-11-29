@@ -31,7 +31,7 @@ Tiny Brain combines three complementary components to answer questions accuratel
   src/knowledge.py                            src/synthesizer.py
   - Pure Python TF-IDF search                 - Multi-language code synthesis
   - Typo resilience & token normalization     - Standardized Intuition & Complexity
-  - 2,372 verified pairs in 32 files          - 25+ algorithms across 8 languages
+  - 2,472 verified pairs in 33 files          - 35+ algorithms across 8 languages
          |                                           |
          +---------------------+---------------------+
                                |
@@ -43,7 +43,7 @@ Tiny Brain combines three complementary components to answer questions accuratel
                       - Character-level autoregressive generation
 ```
 
-1. **Knowledge Base (`src/knowledge.py`)**: Instant lookup (~0.1 ms) over 2,372 curated domain questions and answers across 32 domain files in `data/corpus/`.
+1. **Knowledge Base (`src/knowledge.py`)**: Instant lookup (~0.1 ms) over 2,472 curated domain questions and answers across 33 domain files in `data/corpus/`.
 2. **Universal Code Synthesizer (`src/synthesizer.py`)**: Dispatches complete, runnable code solutions across Python, JavaScript, TypeScript, Java, C++, C, Go, Rust, and SQL formatted with:
    - `Intuition & Approach`
    - `Time & Space Complexity`
@@ -64,9 +64,9 @@ Tiny Brain combines three complementary components to answer questions accuratel
 
 ---
 
-## Knowledge Base Scope (2,372 Verified Pairs)
+## Knowledge Base Scope (2,472 Verified Pairs)
 
-The knowledge base holds **2,372 verified question-and-answer pairs** across 32 modular files in `data/corpus/`:
+The knowledge base holds **2,472 verified question-and-answer pairs** across 33 modular files in `data/corpus/`:
 
 | File | Topic | Pairs |
 |---|---|---|
@@ -102,7 +102,8 @@ The knowledge base holds **2,372 verified question-and-answer pairs** across 32 
 | `30_concurrency_multithreading_async.txt` | Goroutines, WaitGroups, Mutex, Promise.all, Arc/Mutex | 95 |
 | `31_concurrency_systems_sql_snippets.txt` | CTEs, window functions, WAL, consistent hashing, rate limiting | 100 |
 | `32_fullstack_web_apis_sql.txt` | Keyset pagination, FastAPI CRUD, GraphQL depth limits, SSE, WS | 73 |
-| **Total** | **32 modular domain files** | **2,372 pairs** |
+| `33_practical_engineering_dsa_patterns.txt` | Circular buffers, LRU, Trie, tree serialization, bitwise DP | 100 |
+| **Total** | **33 modular domain files** | **2,472 pairs** |
 
 ---
 

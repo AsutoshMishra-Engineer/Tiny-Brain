@@ -58,6 +58,18 @@ def test_language_detection():
     ("factorial in javascript", "function factorial"),
     ("valid parentheses in python", "def is_valid"),
     ("check prime number in cpp", "bool isPrime"),
+    ("merge sort in python", "def merge_sort"),
+    ("quick sort in cpp", "void quickSort"),
+    ("valid anagram in javascript", "function isAnagram"),
+    ("lru cache in python", "class LRUCache"),
+    ("trie in cpp", "class Trie"),
+    ("matrix multiplication in python", "def multiply_matrices"),
+    ("bfs traversal in python", "def bfs"),
+    ("dfs traversal in cpp", "dfs(const std::vector"),
+    ("gcd of two numbers in python", "def gcd"),
+    ("fast power in javascript", "function myPow"),
+    ("find missing number in python", "def missing_number"),
+    ("min stack in cpp", "class MinStack"),
 ])
 def test_code_synthesis_multi_language(prompt, expected_lang_marker):
     code = synthesize_code(prompt)

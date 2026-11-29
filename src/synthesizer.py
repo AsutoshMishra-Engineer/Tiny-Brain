@@ -1471,6 +1471,1083 @@ func main() {
 }"""
         }
     }
+,
+    "merge_sort": {
+        "title": "Merge Sort Algorithm",
+        "approach": "Divide array recursively into two halves until single elements remain, then merge the sorted halves back together in linear time.",
+        "time": "O(N log N)",
+        "space": "O(N)",
+        "in": "nums = [38, 27, 43, 3, 9, 82, 10]",
+        "out": "[3, 9, 10, 27, 38, 43, 82]",
+        "code": {
+            "python": """def merge_sort(nums: list[int]) -> list[int]:
+    if len(nums) <= 1:
+        return nums
+    mid = len(nums) // 2
+    left = merge_sort(nums[:mid])
+    right = merge_sort(nums[mid:])
+    
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+print(merge_sort([38, 27, 43, 3, 9, 82, 10]))""",
+            "javascript": """function mergeSort(arr) {
+  if (arr.length <= 1) return arr;
+  const mid = Math.floor(arr.length / 2);
+  const left = mergeSort(arr.slice(0, mid));
+  const right = mergeSort(arr.slice(mid));
+  
+  const merged = [];
+  let i = 0, j = 0;
+  while (i < left.length && j < right.length) {
+    if (left[i] <= right[j]) merged.push(left[i++]);
+    else merged.push(right[j++]);
+  }
+  return merged.concat(left.slice(i)).concat(right.slice(j));
+}
+
+console.log(mergeSort([38, 27, 43, 3, 9, 82, 10]));""",
+            "cpp": """#include <iostream>
+#include <vector>
+
+void merge(std::vector<int>& arr, int l, int m, int r) {
+    std::vector<int> left(arr.begin() + l, arr.begin() + m + 1);
+    std::vector<int> right(arr.begin() + m + 1, arr.begin() + r + 1);
+    int i = 0, j = 0, k = l;
+    while (i < left.size() && j < right.size()) {
+        if (left[i] <= right[j]) arr[k++] = left[i++];
+        else arr[k++] = right[j++];
+    }
+    while (i < left.size()) arr[k++] = left[i++];
+    while (j < right.size()) arr[k++] = right[j++];
+}
+
+void mergeSort(std::vector<int>& arr, int l, int r) {
+    if (l >= r) return;
+    int m = l + (r - l) / 2;
+    mergeSort(arr, l, m);
+    mergeSort(arr, m + 1, r);
+    merge(arr, l, m, r);
+}
+
+int main() {
+    std::vector<int> nums = {38, 27, 43, 3, 9, 82, 10};
+    mergeSort(nums, 0, nums.size() - 1);
+    for (int n : nums) std::cout << n << " ";
+    std::cout << std::endl;
+    return 0;
+}""",
+            "java": """import java.util.Arrays;
+
+public class MergeSort {
+    public static void mergeSort(int[] arr, int l, int r) {
+        if (l >= r) return;
+        int m = l + (r - l) / 2;
+        mergeSort(arr, l, m);
+        mergeSort(arr, m + 1, r);
+        merge(arr, l, m, r);
+    }
+
+    private static void merge(int[] arr, int l, int m, int r) {
+        int[] left = Arrays.copyOfRange(arr, l, m + 1);
+        int[] right = Arrays.copyOfRange(arr, m + 1, r + 1);
+        int i = 0, j = 0, k = l;
+        while (i < left.length && j < right.length) {
+            if (left[i] <= right[j]) arr[k++] = left[i++];
+            else arr[k++] = right[j++];
+        }
+        while (i < left.length) arr[k++] = left[i++];
+        while (j < right.length) arr[k++] = right[j++];
+    }
+
+    public static void main(String[] args) {
+        int[] nums = {38, 27, 43, 3, 9, 82, 10};
+        mergeSort(nums, 0, nums.length - 1);
+        System.out.println(Arrays.toString(nums));
+    }
+}""",
+            "go": """package main
+
+import "fmt"
+
+func mergeSort(nums []int) []int {
+	if len(nums) <= 1 {
+		return nums
+	}
+	mid := len(nums) / 2
+	left := mergeSort(nums[:mid])
+	right := mergeSort(nums[mid:])
+	return merge(left, right)
+}
+
+func merge(left, right []int) []int {
+	res := make([]int, 0, len(left)+len(right))
+	i, j := 0, 0
+	for i < len(left) && j < len(right) {
+		if left[i] <= right[j] {
+			res = append(res, left[i])
+			i++
+		} else {
+			res = append(res, right[j])
+			j++
+		}
+	}
+	res = append(res, left[i:]...)
+	res = append(res, right[j:]...)
+	return res
+}
+
+func main() {
+	fmt.Println(mergeSort([]int{38, 27, 43, 3, 9, 82, 10}))
+}"""
+        }
+    },
+    "quick_sort": {
+        "title": "Quick Sort Algorithm",
+        "approach": "Choose a pivot element, partition the array in-place so elements smaller than pivot are on left and larger on right, then recursively sort subarrays.",
+        "time": "O(N log N) average, O(N^2) worst case",
+        "space": "O(log N)",
+        "in": "nums = [10, 80, 30, 90, 40, 50, 70]",
+        "out": "[10, 30, 40, 50, 70, 80, 90]",
+        "code": {
+            "python": """def quick_sort(nums: list[int], low: int, high: int) -> None:
+    if low < high:
+        pi = partition(nums, low, high)
+        quick_sort(nums, low, pi - 1)
+        quick_sort(nums, pi + 1, high)
+
+def partition(nums: list[int], low: int, high: int) -> int:
+    pivot = nums[high]
+    i = low - 1
+    for j in range(low, high):
+        if nums[j] <= pivot:
+            i += 1
+            nums[i], nums[j] = nums[j], nums[i]
+    nums[i + 1], nums[high] = nums[high], nums[i + 1]
+    return i + 1
+
+nums = [10, 80, 30, 90, 40, 50, 70]
+quick_sort(nums, 0, len(nums) - 1)
+print(nums)""",
+            "javascript": """function quickSort(arr, low = 0, high = arr.length - 1) {
+  if (low < high) {
+    const pi = partition(arr, low, high);
+    quickSort(arr, low, pi - 1);
+    quickSort(arr, pi + 1, high);
+  }
+  return arr;
+}
+
+function partition(arr, low, high) {
+  const pivot = arr[high];
+  let i = low - 1;
+  for (let j = low; j < high; j++) {
+    if (arr[j] <= pivot) {
+      i++;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+  }
+  [arr[i + 1], arr[high]] = [arr[high], arr[i + 1]];
+  return i + 1;
+}
+
+console.log(quickSort([10, 80, 30, 90, 40, 50, 70]));""",
+            "cpp": """#include <iostream>
+#include <vector>
+
+int partition(std::vector<int>& arr, int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+    for (int j = low; j < high; ++j) {
+        if (arr[j] <= pivot) {
+            std::swap(arr[++i], arr[j]);
+        }
+    }
+    std::swap(arr[i + 1], arr[high]);
+    return i + 1;
+}
+
+void quickSort(std::vector<int>& arr, int low, int high) {
+    if (low < high) {
+        int pi = partition(arr, low, high);
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+
+int main() {
+    std::vector<int> nums = {10, 80, 30, 90, 40, 50, 70};
+    quickSort(nums, 0, nums.size() - 1);
+    for (int n : nums) std::cout << n << " ";
+    std::cout << std::endl;
+    return 0;
+}""",
+            "java": """import java.util.Arrays;
+
+public class QuickSort {
+    public static void quickSort(int[] arr, int low, int high) {
+        if (low < high) {
+            int pi = partition(arr, low, high);
+            quickSort(arr, low, pi - 1);
+            quickSort(arr, pi + 1, high);
+        }
+    }
+
+    private static int partition(int[] arr, int low, int high) {
+        int pivot = arr[high];
+        int i = low - 1;
+        for (int j = low; j < high; j++) {
+            if (arr[j] <= pivot) {
+                int temp = arr[++i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+        int temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+        return i + 1;
+    }
+
+    public static void main(String[] args) {
+        int[] nums = {10, 80, 30, 90, 40, 50, 70};
+        quickSort(nums, 0, nums.length - 1);
+        System.out.println(Arrays.toString(nums));
+    }
+}""",
+            "go": """package main
+
+import "fmt"
+
+func quickSort(arr []int, low, high int) {
+	if low < high {
+		pi := partition(arr, low, high)
+		quickSort(arr, low, pi-1)
+		quickSort(arr, pi+1, high)
+	}
+}
+
+func partition(arr []int, low, high int) int {
+	pivot := arr[high]
+	i := low - 1
+	for j := low; j < high; j++ {
+		if arr[j] <= pivot {
+			i++
+			arr[i], arr[j] = arr[j], arr[i]
+		}
+	}
+	arr[i+1], arr[high] = arr[high], arr[i+1]
+	return i + 1
+}
+
+func main() {
+	nums := []int{10, 80, 30, 90, 40, 50, 70}
+	quickSort(nums, 0, len(nums)-1)
+	fmt.Println(nums)
+}"""
+        }
+    },
+    "anagram": {
+        "title": "Valid Anagram Verification",
+        "approach": "Count character frequencies using a fixed-size array or hash map. Increment counts for the first string and decrement for the second; verify all frequencies return to zero.",
+        "time": "O(N)",
+        "space": "O(1) (26 alphabetic characters)",
+        "in": "s = 'anagram', t = 'nagaram'",
+        "out": "True",
+        "code": {
+            "python": """def is_anagram(s: str, t: str) -> bool:
+    if len(s) != len(t):
+        return False
+    counts = [0] * 26
+    for c1, c2 in zip(s, t):
+        counts[ord(c1) - ord('a')] += 1
+        counts[ord(c2) - ord('a')] -= 1
+    return all(c == 0 for c in counts)
+
+print(is_anagram("anagram", "nagaram")) # True
+print(is_anagram("rat", "car"))         # False""",
+            "javascript": """function isAnagram(s, t) {
+  if (s.length !== t.length) return false;
+  const count = {};
+  for (const c of s) count[c] = (count[c] || 0) + 1;
+  for (const c of t) {
+    if (!count[c]) return false;
+    count[c]--;
+  }
+  return true;
+}
+
+console.log(isAnagram("anagram", "nagaram")); // true""",
+            "cpp": """#include <iostream>
+#include <string>
+#include <vector>
+
+bool isAnagram(const std::string& s, const std::string& t) {
+    if (s.size() != t.size()) return false;
+    std::vector<int> counts(26, 0);
+    for (int i = 0; i < s.size(); ++i) {
+        counts[s[i] - 'a']++;
+        counts[t[i] - 'a']--;
+    }
+    for (int c : counts) {
+        if (c != 0) return false;
+    }
+    return true;
+}
+
+int main() {
+    std::cout << std::boolalpha << isAnagram("anagram", "nagaram") << std::endl;
+    return 0;
+}""",
+            "java": """public class AnagramChecker {
+    public static boolean isAnagram(String s, String t) {
+        if (s.length() != t.length()) return false;
+        int[] counts = new int[26];
+        for (int i = 0; i < s.length(); i++) {
+            counts[s.charAt(i) - 'a']++;
+            counts[t.charAt(i) - 'a']--;
+        }
+        for (int count : counts) {
+            if (count != 0) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isAnagram("anagram", "nagaram")); // true
+    }
+}""",
+            "go": """package main
+
+import "fmt"
+
+func isAnagram(s, t string) bool {
+	if len(s) != len(t) {
+		return false
+	}
+	counts := [26]int{}
+	for i := 0; i < len(s); i++ {
+		counts[s[i]-'a']++
+		counts[t[i]-'a']--
+	}
+	for _, c := range counts {
+		if c != 0 {
+			return false
+		}
+	}
+	return true
+}
+
+func main() {
+	fmt.Println(isAnagram("anagram", "nagaram")) // true
+}"""
+        }
+    },
+    "lru_cache": {
+        "title": "LRU (Least Recently Used) Cache",
+        "approach": "Combine a hash map for O(1) key lookup with a doubly linked list for O(1) eviction of the least recently used element when capacity is exceeded.",
+        "time": "O(1) for get and put",
+        "space": "O(capacity)",
+        "in": "cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.get(1); cache.put(3, 3)",
+        "out": "cache.get(2) returns -1 (evicted)",
+        "code": {
+            "python": """class Node:
+    def __init__(self, key=0, val=0):
+        self.key, self.val = key, val
+        self.prev = self.next = None
+
+class LRUCache:
+    def __init__(self, capacity: int):
+        self.cap = capacity
+        self.cache = {}
+        self.head, self.tail = Node(), Node()
+        self.head.next = self.tail
+        self.tail.prev = self.head
+
+    def _remove(self, node: Node):
+        node.prev.next = node.next
+        node.next.prev = node.prev
+
+    def _add_to_front(self, node: Node):
+        node.next = self.head.next
+        node.prev = self.head
+        self.head.next.prev = node
+        self.head.next = node
+
+    def get(self, key: int) -> int:
+        if key in self.cache:
+            node = self.cache[key]
+            self._remove(node)
+            self._add_to_front(node)
+            return node.val
+        return -1
+
+    def put(self, key: int, value: int) -> None:
+        if key in self.cache:
+            self._remove(self.cache[key])
+        node = Node(key, value)
+        self.cache[key] = node
+        self._add_to_front(node)
+        if len(self.cache) > self.cap:
+            lru = self.tail.prev
+            self._remove(lru)
+            del self.cache[lru.key]
+
+lru = LRUCache(2)
+lru.put(1, 1)
+lru.put(2, 2)
+print("get(1):", lru.get(1)) # 1
+lru.put(3, 3)                # evicts key 2
+print("get(2):", lru.get(2)) # -1""",
+            "cpp": """#include <iostream>
+#include <unordered_map>
+#include <list>
+
+class LRUCache {
+    int cap;
+    std::list<std::pair<int, int>> dll;
+    std::unordered_map<int, std::list<std::pair<int, int>>::iterator> map;
+
+public:
+    LRUCache(int capacity) : cap(capacity) {}
+
+    int get(int key) {
+        if (!map.count(key)) return -1;
+        dll.splice(dll.begin(), dll, map[key]);
+        return map[key]->second;
+    }
+
+    void put(int key, int value) {
+        if (map.count(key)) {
+            dll.splice(dll.begin(), dll, map[key]);
+            map[key]->second = value;
+            return;
+        }
+        if (dll.size() == cap) {
+            int d_key = dll.back().first;
+            dll.pop_back();
+            map.erase(d_key);
+        }
+        dll.emplace_front(key, value);
+        map[key] = dll.begin();
+    }
+};
+
+int main() {
+    LRUCache lru(2);
+    lru.put(1, 1);
+    lru.put(2, 2);
+    std::cout << lru.get(1) << std::endl; // 1
+    lru.put(3, 3);
+    std::cout << lru.get(2) << std::endl; // -1
+    return 0;
+}"""
+        }
+    },
+    "trie": {
+        "title": "Trie (Prefix Tree) Implementation",
+        "approach": "Store strings in a 26-ary tree where each node represents a character. Support O(L) insertion, exact search, and prefix matching.",
+        "time": "O(L) per operation where L is word length",
+        "space": "O(N * L)",
+        "in": "insert('apple'); search('apple'); startsWith('app')",
+        "out": "True, True",
+        "code": {
+            "python": """class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.is_end = False
+
+class Trie:
+    def __init__(self):
+        self.root = TrieNode()
+
+    def insert(self, word: str) -> None:
+        curr = self.root
+        for ch in word:
+            if ch not in curr.children:
+                curr.children[ch] = TrieNode()
+            curr = curr.children[ch]
+        self.is_end = True
+
+    def search(self, word: str) -> bool:
+        curr = self.root
+        for ch in word:
+            if ch not in curr.children:
+                return False
+            curr = curr.children[ch]
+        return self.is_end
+
+    def starts_with(self, prefix: str) -> bool:
+        curr = self.root
+        for ch in prefix:
+            if ch not in curr.children:
+                return False
+            curr = curr.children[ch]
+        return True
+
+t = Trie()
+t.insert("apple")
+print("search('apple'):", t.search("apple"))       # True
+print("search('app'):", t.search("app"))           # False
+print("starts_with('app'):", t.starts_with("app")) # True""",
+            "cpp": """#include <iostream>
+#include <string>
+#include <vector>
+
+struct TrieNode {
+    std::vector<TrieNode*> children;
+    bool is_end;
+    TrieNode() : children(26, nullptr), is_end(false) {}
+};
+
+class Trie {
+    TrieNode* root;
+public:
+    Trie() { root = new TrieNode(); }
+
+    void insert(const std::string& word) {
+        TrieNode* curr = root;
+        for (char c : word) {
+            int idx = c - 'a';
+            if (!curr->children[idx]) curr->children[idx] = new TrieNode();
+            curr = curr->children[idx];
+        }
+        curr->is_end = true;
+    }
+
+    bool search(const std::string& word) {
+        TrieNode* curr = root;
+        for (char c : word) {
+            int idx = c - 'a';
+            if (!curr->children[idx]) return false;
+            curr = curr->children[idx];
+        }
+        return curr->is_end;
+    }
+
+    bool startsWith(const std::string& prefix) {
+        TrieNode* curr = root;
+        for (char c : prefix) {
+            int idx = c - 'a';
+            if (!curr->children[idx]) return false;
+            curr = curr->children[idx];
+        }
+        return true;
+    }
+};
+
+int main() {
+    Trie t;
+    t.insert("apple");
+    std::cout << std::boolalpha << t.search("apple") << std::endl; // true
+    std::cout << t.startsWith("app") << std::endl;                 // true
+    return 0;
+}"""
+        }
+    },
+    "matrix_multiplication": {
+        "title": "Matrix Multiplication",
+        "approach": "Compute row-column dot products: C[i][j] = sum(A[i][k] * B[k][j]) for k in range cols(A). Verify columns of A match rows of B.",
+        "time": "O(R1 * C1 * C2)",
+        "space": "O(R1 * C2)",
+        "in": "A = [[1, 2], [3, 4]], B = [[5, 6], [7, 8]]",
+        "out": "[[19, 22], [43, 50]]",
+        "code": {
+            "python": """def multiply_matrices(A: list[list[float]], B: list[list[float]]) -> list[list[float]]:
+    r1, c1 = len(A), len(A[0])
+    r2, c2 = len(B), len(B[0])
+    if c1 != r2:
+        raise ValueError(f"Cannot multiply: cols(A)={c1} != rows(B)={r2}")
+    
+    C = [[0.0] * c2 for _ in range(r1)]
+    for i in range(r1):
+        for k in range(c1):
+            for j in range(c2):
+                C[i][j] += A[i][k] * B[k][j]
+    return C
+
+A = [[1, 2], [3, 4]]
+B = [[5, 6], [7, 8]]
+print("A x B =", multiply_matrices(A, B))""",
+            "javascript": """function multiplyMatrices(A, B) {
+  const r1 = A.length, c1 = A[0].length;
+  const r2 = B.length, c2 = B[0].length;
+  if (c1 !== r2) throw new Error("Incompatible dimensions");
+
+  const C = Array.from({ length: r1 }, () => Array(c2).fill(0));
+  for (let i = 0; i < r1; i++) {
+    for (let k = 0; k < c1; k++) {
+      for (let j = 0; j < c2; j++) {
+        C[i][j] += A[i][k] * B[k][j];
+      }
+    }
+  }
+  return C;
+}
+
+console.log(multiplyMatrices([[1, 2], [3, 4]], [[5, 6], [7, 8]]));""",
+            "cpp": """#include <iostream>
+#include <vector>
+
+std::vector<std::vector<int>> multiply(const std::vector<std::vector<int>>& A,
+                                       const std::vector<std::vector<int>>& B) {
+    int r1 = A.size(), c1 = A[0].size(), c2 = B[0].size();
+    std::vector<std::vector<int>> C(r1, std::vector<int>(c2, 0));
+    for (int i = 0; i < r1; ++i) {
+        for (int k = 0; k < c1; ++k) {
+            for (int j = 0; j < c2; ++j) {
+                C[i][j] += A[i][k] * B[k][j];
+            }
+        }
+    }
+    return C;
+}
+
+int main() {
+    std::vector<std::vector<int>> A = {{1, 2}, {3, 4}};
+    std::vector<std::vector<int>> B = {{5, 6}, {7, 8}};
+    auto C = multiply(A, B);
+    for (const auto& row : C) {
+        for (int val : row) std::cout << val << " ";
+        std::cout << std::endl;
+    }
+    return 0;
+}"""
+        }
+    },
+    "bfs_graph": {
+        "title": "Breadth-First Search (BFS) on Graph",
+        "approach": "Traverse graph level by level starting from source node using a FIFO queue and a visited set to avoid infinite loops in cyclic graphs.",
+        "time": "O(V + E)",
+        "space": "O(V)",
+        "in": "graph = {0: [1, 2], 1: [2], 2: [0, 3], 3: [3]}, start = 2",
+        "out": "[2, 0, 3, 1]",
+        "code": {
+            "python": """from collections import deque
+
+def bfs(graph: dict[int, list[int]], start: int) -> list[int]:
+    visited = {start}
+    queue = deque([start])
+    traversal = []
+
+    while queue:
+        node = queue.popleft()
+        traversal.append(node)
+        for neighbor in graph.get(node, []):
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+    return traversal
+
+g = {0: [1, 2], 1: [2], 2: [0, 3], 3: [3]}
+print("BFS Traversal from node 2:", bfs(g, 2))""",
+            "javascript": """function bfs(graph, start) {
+  const visited = new Set([start]);
+  const queue = [start];
+  const result = [];
+
+  while (queue.length > 0) {
+    const node = queue.shift();
+    result.push(node);
+    for (const neighbor of graph[node] || []) {
+      if (!visited.has(neighbor)) {
+        visited.add(neighbor);
+        queue.push(neighbor);
+      }
+    }
+  }
+  return result;
+}
+
+const g = { 0: [1, 2], 1: [2], 2: [0, 3], 3: [3] };
+console.log("BFS from 2:", bfs(g, 2));""",
+            "cpp": """#include <iostream>
+#include <vector>
+#include <queue>
+#include <unordered_set>
+
+std::vector<int> bfs(const std::vector<std::vector<int>>& adj, int start) {
+    std::unordered_set<int> visited;
+    std::queue<int> q;
+    std::vector<int> result;
+
+    visited.insert(start);
+    q.push(start);
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        result.push_back(u);
+        for (int v : adj[u]) {
+            if (!visited.count(v)) {
+                visited.insert(v);
+                q.push(v);
+            }
+        }
+    }
+    return result;
+}
+
+int main() {
+    std::vector<std::vector<int>> adj = {{1, 2}, {2}, {0, 3}, {3}};
+    auto res = bfs(adj, 2);
+    for (int n : res) std::cout << n << " ";
+    std::cout << std::endl;
+    return 0;
+}"""
+        }
+    },
+    "dfs_graph": {
+        "title": "Depth-First Search (DFS) on Graph",
+        "approach": "Explore as far as possible along each branch before backtracking using recursion or an explicit stack and a visited set.",
+        "time": "O(V + E)",
+        "space": "O(V)",
+        "in": "graph = {0: [1, 2], 1: [2], 2: [0, 3], 3: [3]}, start = 2",
+        "out": "[2, 0, 1, 3]",
+        "code": {
+            "python": """def dfs(graph: dict[int, list[int]], start: int) -> list[int]:
+    visited = set()
+    result = []
+
+    def explore(node: int):
+        visited.add(node)
+        result.append(node)
+        for neighbor in graph.get(node, []):
+            if neighbor not in visited:
+                explore(neighbor)
+
+    explore(start)
+    return result
+
+g = {0: [1, 2], 1: [2], 2: [0, 3], 3: [3]}
+print("DFS Traversal from node 2:", dfs(g, 2))""",
+            "javascript": """function dfs(graph, start) {
+  const visited = new Set();
+  const result = [];
+
+  function explore(node) {
+    visited.add(node);
+    result.push(node);
+    for (const neighbor of graph[node] || []) {
+      if (!visited.has(neighbor)) {
+        explore(neighbor);
+      }
+    }
+  }
+  explore(start);
+  return result;
+}
+
+const g = { 0: [1, 2], 1: [2], 2: [0, 3], 3: [3] };
+console.log("DFS from 2:", dfs(g, 2));""",
+            "cpp": """#include <iostream>
+#include <vector>
+#include <unordered_set>
+
+void dfsUtil(int u, const std::vector<std::vector<int>>& adj,
+             std::unordered_set<int>& visited, std::vector<int>& result) {
+    visited.insert(u);
+    result.push_back(u);
+    for (int v : adj[u]) {
+        if (!visited.count(v)) {
+            dfsUtil(v, adj, visited, result);
+        }
+    }
+}
+
+std::vector<int> dfs(const std::vector<std::vector<int>>& adj, int start) {
+    std::unordered_set<int> visited;
+    std::vector<int> result;
+    dfsUtil(start, adj, visited, result);
+    return result;
+}
+
+int main() {
+    std::vector<std::vector<int>> adj = {{1, 2}, {2}, {0, 3}, {3}};
+    auto res = dfs(adj, 2);
+    for (int n : res) std::cout << n << " ";
+    std::cout << std::endl;
+    return 0;
+}"""
+        }
+    },
+    "gcd_lcm": {
+        "title": "Greatest Common Divisor (GCD) & LCM",
+        "approach": "Euclidean algorithm: gcd(a, b) = gcd(b, a % b) until b is zero in O(log min(a, b)). Compute lcm(a, b) = (a * b) // gcd(a, b).",
+        "time": "O(log min(a, b))",
+        "space": "O(1)",
+        "in": "a = 48, b = 18",
+        "out": "GCD: 6, LCM: 144",
+        "code": {
+            "python": """def gcd(a: int, b: int) -> int:
+    while b:
+        a, b = b, a % b
+    return abs(a)
+
+def lcm(a: int, b: int) -> int:
+    if a == 0 or b == 0:
+        return 0
+    return abs(a * b) // gcd(a, b)
+
+print("GCD(48, 18) =", gcd(48, 18)) # 6
+print("LCM(48, 18) =", lcm(48, 18)) # 144""",
+            "javascript": """function gcd(a, b) {
+  while (b) {
+    const t = b;
+    b = a % b;
+    a = t;
+  }
+  return Math.abs(a);
+}
+
+function lcm(a, b) {
+  return a === 0 || b === 0 ? 0 : Math.abs(a * b) / gcd(a, b);
+}
+
+console.log("GCD(48, 18) =", gcd(48, 18)); // 6
+console.log("LCM(48, 18) =", lcm(48, 18)); // 144""",
+            "cpp": """#include <iostream>
+#include <numeric>
+
+long long gcd(long long a, long long b) {
+    while (b) {
+        long long t = b;
+        b = a % b;
+        a = t;
+    }
+    return std::abs(a);
+}
+
+long long lcm(long long a, long long b) {
+    if (a == 0 || b == 0) return 0;
+    return std::abs(a * b) / gcd(a, b);
+}
+
+int main() {
+    std::cout << "GCD(48, 18) = " << gcd(48, 18) << std::endl;
+    std::cout << "LCM(48, 18) = " << lcm(48, 18) << std::endl;
+    return 0;
+}"""
+        }
+    },
+    "fast_power": {
+        "title": "Fast Binary Exponentiation (Pow(x, n))",
+        "approach": "Square the base x when exponent n is even (x^(2k) = (x^2)^k) and multiply when odd, reducing computation time from O(N) to O(log N).",
+        "time": "O(log N)",
+        "space": "O(1)",
+        "in": "x = 2.0, n = 10",
+        "out": "1024.0",
+        "code": {
+            "python": """def my_pow(x: float, n: int) -> float:
+    if n < 0:
+        x = 1.0 / x
+        n = -n
+    result = 1.0
+    current_product = x
+    while n > 0:
+        if n % 2 == 1:
+            result *= current_product
+        current_product *= current_product
+        n //= 2
+    return result
+
+print("2^10 =", my_pow(2.0, 10))   # 1024.0
+print("2^-2 =", my_pow(2.0, -2))   # 0.25""",
+            "javascript": """function myPow(x, n) {
+  if (n < 0) {
+    x = 1 / x;
+    n = -n;
+  }
+  let res = 1.0;
+  let curr = x;
+  while (n > 0) {
+    if (n % 2 === 1) res *= curr;
+    curr *= curr;
+    n = Math.floor(n / 2);
+  }
+  return res;
+}
+
+console.log("2^10 =", myPow(2.0, 10)); // 1024""",
+            "cpp": """#include <iostream>
+
+double myPow(double x, long long n) {
+    if (n < 0) {
+        x = 1.0 / x;
+        n = -n;
+    }
+    double result = 1.0;
+    double current = x;
+    while (n > 0) {
+        if (n % 2 == 1) result *= current;
+        current *= current;
+        n /= 2;
+    }
+    return result;
+}
+
+int main() {
+    std::cout << "2^10 = " << myPow(2.0, 10) << std::endl;
+    return 0;
+}"""
+        }
+    },
+    "missing_number": {
+        "title": "Find Missing Number in Array",
+        "approach": "Compute expected sum of numbers 0 to N using Gauss formula N*(N+1)/2, then subtract the actual sum of array elements in O(N) time and O(1) space.",
+        "time": "O(N)",
+        "space": "O(1)",
+        "in": "nums = [3, 0, 1]",
+        "out": "2",
+        "code": {
+            "python": """def missing_number(nums: list[int]) -> int:
+    n = len(nums)
+    expected_sum = n * (n + 1) // 2
+    actual_sum = sum(nums)
+    return expected_sum - actual_sum
+
+print(missing_number([3, 0, 1]))       # 2
+print(missing_number([9,6,4,2,3,5,7,0,1])) # 8""",
+            "javascript": """function missingNumber(nums) {
+  const n = nums.length;
+  const expected = (n * (n + 1)) / 2;
+  const actual = nums.reduce((acc, curr) => acc + curr, 0);
+  return expected - actual;
+}
+
+console.log(missingNumber([3, 0, 1])); // 2""",
+            "cpp": """#include <iostream>
+#include <vector>
+#include <numeric>
+
+int missingNumber(const std::vector<int>& nums) {
+    int n = nums.size();
+    int expected = n * (n + 1) / 2;
+    int actual = std::accumulate(nums.begin(), nums.end(), 0);
+    return expected - actual;
+}
+
+int main() {
+    std::cout << missingNumber({3, 0, 1}) << std::endl; // 2
+    return 0;
+}"""
+        }
+    },
+    "min_stack": {
+        "title": "Min Stack (O(1) Minimum Retrieval)",
+        "approach": "Maintain an auxiliary min_stack alongside the main stack to track the running minimum at each stack level in O(1) time.",
+        "time": "O(1) for push, pop, top, get_min",
+        "space": "O(N)",
+        "in": "push(-2); push(0); push(-3); getMin(); pop(); top(); getMin()",
+        "out": "-3, 0, -2",
+        "code": {
+            "python": """class MinStack:
+    def __init__(self):
+        self.stack = []
+        self.min_stack = []
+
+    def push(self, val: int) -> None:
+        self.stack.append(val)
+        current_min = min(val, self.min_stack[-1] if self.min_stack else val)
+        self.min_stack.append(current_min)
+
+    def pop(self) -> None:
+        self.stack.pop()
+        self.min_stack.pop()
+
+    def top(self) -> int:
+        return self.stack[-1]
+
+    def get_min(self) -> int:
+        return self.min_stack[-1]
+
+ms = MinStack()
+ms.push(-2)
+ms.push(0)
+ms.push(-3)
+print("min:", ms.get_min()) # -3
+ms.pop()
+print("top:", ms.top())     # 0
+print("min:", ms.get_min()) # -2""",
+            "javascript": """class MinStack {
+  constructor() {
+    this.stack = [];
+    this.minStack = [];
+  }
+
+  push(val) {
+    this.stack.push(val);
+    const min = this.minStack.length === 0 ? val : Math.min(val, this.minStack[this.minStack.length - 1]);
+    this.minStack.push(min);
+  }
+
+  pop() {
+    this.stack.pop();
+    this.minStack.pop();
+  }
+
+  top() {
+    return this.stack[this.stack.length - 1];
+  }
+
+  getMin() {
+    return this.minStack[this.minStack.length - 1];
+  }
+}
+
+const ms = new MinStack();
+ms.push(-2);
+ms.push(0);
+ms.push(-3);
+console.log("min:", ms.getMin()); // -3
+ms.pop();
+console.log("top:", ms.top());    // 0
+console.log("min:", ms.getMin()); // -2""",
+            "cpp": """#include <iostream>
+#include <stack>
+
+class MinStack {
+    std::stack<int> s;
+    std::stack<int> min_s;
+
+public:
+    void push(int val) {
+        s.push(val);
+        if (min_s.empty() || val <= min_s.top()) min_s.push(val);
+        else min_s.push(min_s.top());
+    }
+
+    void pop() {
+        s.pop();
+        min_s.pop();
+    }
+
+    int top() { return s.top(); }
+    int getMin() { return min_s.top(); }
+};
+
+int main() {
+    MinStack ms;
+    ms.push(-2);
+    ms.push(0);
+    ms.push(-3);
+    std::cout << ms.getMin() << std::endl; // -3
+    ms.pop();
+    std::cout << ms.top() << std::endl;    // 0
+    std::cout << ms.getMin() << std::endl; // -2
+    return 0;
+}"""
+        }
+    }
 }
 
 # Persona & Humane Guidance Engine
@@ -1590,6 +2667,31 @@ def synthesize_code(query: str) -> Optional[str]:
         topic = "prime_checker"
     elif re.search(r"\b(?:valid\s+parenthes(?:es|is)|balanced\s+brackets|matching\s+brackets)\b", q):
         topic = "valid_parentheses"
+    elif re.search(r"\b(?:merge\s+sort)\b", q):
+        topic = "merge_sort"
+    elif re.search(r"\b(?:quick\s+sort|quicksort)\b", q):
+        topic = "quick_sort"
+    elif re.search(r"\b(?:valid\s+anagram|is\s+anagram|check\s+anagram|anagram)\b", q):
+        topic = "anagram"
+    elif re.search(r"\b(?:lru\s+cache|least\s+recently\s+used)\b", q):
+        topic = "lru_cache"
+    elif re.search(r"\b(?:trie|prefix\s+tree)\b", q):
+        topic = "trie"
+    elif re.search(r"\b(?:matrix\s+multiplication|multiply\s+(?:two\s+)?matrices)\b", q):
+        topic = "matrix_multiplication"
+    elif re.search(r"\b(?:breadth\s+first\s+search|bfs\s+graph|bfs\s+traversal|bfs)\b", q):
+        topic = "bfs_graph"
+    elif re.search(r"\b(?:depth\s+first\s+search|dfs\s+graph|dfs\s+traversal|dfs)\b", q):
+        topic = "dfs_graph"
+    elif re.search(r"\b(?:gcd|greatest\s+common\s+divisor|hcf|lcm|euclidean\s+algorithm)\b", q):
+        topic = "gcd_lcm"
+    elif re.search(r"\b(?:fast\s+power|pow\(x|power\s+function|binary\s+exponentiation)\b", q):
+        topic = "fast_power"
+    elif re.search(r"\b(?:missing\s+number|find\s+missing\s+number)\b", q):
+        topic = "missing_number"
+    elif re.search(r"\b(?:min\s+stack|minimum\s+stack)\b", q):
+        topic = "min_stack"
+
 
     if not topic or topic not in SOLUTIONS:
         return None
