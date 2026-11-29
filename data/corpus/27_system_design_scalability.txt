@@ -1,0 +1,453 @@
+# System design and scalability: distributed caching, message queues, sharding and replication, consistent hashing,
+# rate limiting, and classic design-interview scenarios. Definitions live in 09, 18, and 22; this file covers
+# design decisions, tradeoffs, failure modes, and capacity reasoning.
+
+Human: How do I approach a system design interview question?
+Tiny Brain: Start by clarifying requirements and scale, such as daily users, read-to-write ratio, and latency goals, before drawing anything. Then sketch a simple high-level design, estimate the load, and deep-dive into the hardest parts, such as storage, caching, or consistency. Finish by discussing bottlenecks, failure modes, and tradeoffs, because interviewers care more about your reasoning than a perfect diagram.
+
+Human: How do I do back-of-the-envelope estimation in system design?
+Tiny Brain: Turn users into requests per second: 10 million daily active users making 10 requests each is 100 million requests a day, or about 1,200 per second on average and several times that at peak. Then estimate storage by multiplying records per day by record size and retention, such as 1 KB times 100 million times 365 days, which is about 36 TB a year. Round aggressively, because the goal is the order of magnitude, not exact numbers.
+
+Human: What are useful numbers to remember for system design?
+Tiny Brain: A day has about 86,400 seconds, so 1 million requests a day is roughly 12 per second. A main-memory read takes about 100 nanoseconds, a round trip within one data center about 0.5 milliseconds, and a cross-continent round trip about 150 milliseconds. A single well-tuned server can often handle thousands of simple requests per second, and Redis can serve around 100,000 simple operations per second per instance.
+
+Human: What is the difference between vertical and horizontal scaling?
+Tiny Brain: Vertical scaling means buying a bigger machine with more CPU and RAM, which is simple but has a hard ceiling and a single point of failure. Horizontal scaling means adding more machines behind a load balancer, which can grow almost without limit but requires stateless services and data partitioning. Most systems start vertical and move to horizontal when they need to.
+
+Human: Why should web servers be stateless for scaling?
+Tiny Brain: If a server keeps user sessions in its own memory, each user must keep hitting that same server, and losing the server loses the sessions. Storing session data in a shared store, such as Redis or a database, lets any server handle any request. Then you can add or remove servers freely and the load balancer can spread traffic evenly.
+
+Human: Which load balancing algorithms are commonly used?
+Tiny Brain: Round robin sends requests to servers in turn, least connections picks the server with the fewest active requests, and weighted variants give stronger servers more traffic. IP hash or consistent hashing sends the same client to the same server, which helps with caching. Least connections usually works best when request durations vary a lot.
+
+Human: What is the difference between layer 4 and layer 7 load balancing?
+Tiny Brain: A layer 4 load balancer routes by IP address and port without reading the request, so it is very fast and works for any TCP or UDP traffic. A layer 7 load balancer reads HTTP details such as the path, headers, and cookies, so it can route /api to one service and /images to another, terminate TLS, and retry failed requests. Layer 7 is more flexible but does more work per request.
+
+Human: How do health checks work in a load balancer?
+Tiny Brain: The load balancer regularly calls an endpoint on each server, such as /health, and stops sending traffic to servers that fail several checks in a row. A good health check verifies that the service can really do work, for example that it can reach its database, without being so heavy that it adds load. Servers return to the pool automatically once they pass again.
+
+Human: What is a single point of failure and how do you remove it?
+Tiny Brain: A single point of failure is any component whose failure takes the whole system down, such as one database server or one load balancer. Remove it with redundancy: multiple instances, replicas with automatic failover, and deployment across several availability zones. Then test failover regularly, because untested backups often fail when you need them.
+
+Human: How much downtime do different availability nines allow?
+Tiny Brain: 99 percent allows about 3.65 days of downtime a year, 99.9 percent about 8.8 hours, 99.99 percent about 53 minutes, and 99.999 percent about 5 minutes. Each extra nine costs much more engineering effort and money. When components are chained, their availabilities multiply, so two 99.9 percent services in series give only about 99.8 percent.
+
+Human: Where should caches be placed in a typical web architecture?
+Tiny Brain: Caches can sit in the browser, at a CDN edge, in a reverse proxy, inside the application as an in-memory cache, and in a shared distributed cache such as Redis in front of the database. Each layer closer to the user saves more latency but is harder to invalidate. Most systems combine a CDN for static content with a shared Redis cache for dynamic data.
+
+Human: When should I use an in-process cache instead of Redis?
+Tiny Brain: An in-process cache, such as a dictionary or an LRU cache inside your application, is fastest because it avoids a network call, which makes it great for small, rarely changing data like configuration. Its downsides are that every server has its own copy, so invalidation is hard, and the data is lost on restart. Use Redis when several servers must share the same cached data or the data is large.
+
+Human: How do you choose between cache-aside and write-through for a new feature?
+Tiny Brain: Choose cache-aside when reads are much more common than writes and occasional slightly stale data is acceptable, because it caches only what is actually read. Choose write-through when users must immediately see their own updates and the data is read soon after it is written. Many systems use cache-aside by default and write-through only for specific hot entities.
+
+Human: What happens to cache-aside if the database write succeeds but deleting the cache key fails?
+Tiny Brain: The cache keeps serving the old value until its TTL expires, which is why every cached key should have a TTL as a safety net. To reduce the risk, retry the delete, publish an invalidation event to a queue, or use change data capture to invalidate keys from the database log. For critical data, keep TTLs short so any inconsistency heals quickly.
+
+Human: Why can caching cause race conditions with stale data?
+Tiny Brain: Suppose request A reads an old value from the database after a miss, request B then updates the database and deletes the key, and finally A writes its old value into the cache. The cache now holds stale data until the TTL expires. Short TTLs, versioned values, or a delayed second delete, sometimes called double delete, reduce this window.
+
+Human: What is cache warming?
+Tiny Brain: Cache warming means loading frequently used data into the cache before real traffic arrives, for example after a deploy or a cache restart. Without it, a cold cache sends every request to the database at once, which can overload it. Warm the most popular keys from access logs or a precomputed list.
+
+Human: What is a hot key problem in distributed caches?
+Tiny Brain: A hot key is a single key that receives a huge share of traffic, such as a celebrity's profile, so the one cache node holding it becomes overloaded while others sit idle. Fixes include a local in-process cache for that key, replicating it under several suffixed keys such as profile:42:1 to profile:42:8 and reading one at random, or using read replicas. Monitoring per-key traffic helps detect hot keys early.
+
+Human: What is a big key problem in Redis?
+Tiny Brain: A big key is a single value or collection so large, such as a hash with millions of fields, that reading or deleting it blocks Redis for a noticeable time. Since Redis runs commands on one main thread, that delay affects every other client. Split large collections into smaller keys, read them incrementally with SCAN-style commands, and delete them with UNLINK, which frees memory in the background.
+
+Human: How does Redis Cluster distribute data?
+Tiny Brain: Redis Cluster splits the key space into 16,384 hash slots and assigns ranges of slots to different primary nodes, each with its own replicas. A key's slot is the CRC16 hash of the key modulo 16,384, and clients are redirected to the node that owns it. Adding a node means moving some slots to it, without rehashing every key.
+
+Human: What are hash tags in Redis Cluster?
+Tiny Brain: A hash tag is the part of a key inside curly braces, such as user:{42}:cart, and only that part is hashed to choose the slot. Keys with the same tag land on the same node, which allows multi-key commands and transactions across them. Use tags carefully, because putting too many keys under one tag creates a hot slot.
+
+Human: What is the difference between Redis Sentinel and Redis Cluster?
+Tiny Brain: Redis Sentinel monitors a single primary with its replicas and automatically promotes a replica if the primary fails, giving high availability without splitting data. Redis Cluster also shards data across several primaries, giving both scaling and failover. Use Sentinel when one node's memory is enough and Cluster when data or traffic must be spread out.
+
+Human: How do you build a leaderboard with Redis?
+Tiny Brain: Use a sorted set, where each member is a player and the score is their points: ZADD leaderboard 1500 alice updates a score, ZREVRANGE leaderboard 0 9 WITHSCORES returns the top 10, and ZREVRANK returns a player's position. All of these run in O(log n), so the leaderboard stays fast even with millions of players.
+
+Human: How do you store user sessions in Redis?
+Tiny Brain: Store each session under a random, unguessable key such as session:8f3a, with the user data as a hash and an EXPIRE matching the session timeout. Refresh the TTL on activity for sliding expiration, and delete the key on logout. Because every web server reads the same Redis, users stay logged in whichever server handles their request.
+
+Human: What is the difference between Redis Pub/Sub and Redis Streams?
+Tiny Brain: Pub/Sub delivers each message only to subscribers connected at that moment, with no storage, so offline consumers miss messages. Streams store messages in an append-only log with IDs, support consumer groups, and let consumers acknowledge messages and resume after a crash. Use Pub/Sub for live notifications and Streams when messages must not be lost.
+
+Human: How do you cache data that is expensive to compute but changes rarely?
+Tiny Brain: Cache the computed result with a long TTL and explicitly invalidate or recompute it when the underlying data changes. For very expensive results, refresh them in a background job before they expire, so users never wait for a recomputation. Version the cache key, such as report:v3:2026-11, so a format change never mixes old and new values.
+
+Human: What is stale-while-revalidate caching?
+Tiny Brain: Stale-while-revalidate serves a slightly expired cached value immediately while fetching a fresh one in the background. Users get fast responses and the cache updates itself without a thundering herd. HTTP supports it with Cache-Control: max-age=60, stale-while-revalidate=300, and the same idea works in application caches.
+
+Human: Should I cache database query results or whole objects?
+Tiny Brain: Caching objects by ID, such as user:42, is easier to invalidate because a change to that user means deleting one key. Caching query results, such as the first page of a search, saves more work but is hard to invalidate because many writes can affect one query. Prefer object caching, and cache query results only with short TTLs.
+
+Human: How does a CDN help scale a website?
+Tiny Brain: A CDN caches static files and cacheable pages at edge servers near users, so most requests never reach your origin. This cuts latency, saves origin bandwidth, and absorbs traffic spikes and some attacks. Use long cache lifetimes with versioned file names, such as app.3f9a.js, so a new deploy changes the URL instead of needing a purge.
+
+Human: How do you decide how many partitions a Kafka topic needs?
+Tiny Brain: Partitions set the maximum parallelism, because each partition is read by at most one consumer in a group. Estimate the target throughput, divide by what one consumer can process, and add headroom for growth, since adding partitions later changes which partition each key maps to. Avoid going extremely high, because each partition adds memory, file handles, and recovery time on the brokers.
+
+Human: How do you choose a partition key in Kafka?
+Tiny Brain: Pick a key whose events must stay in order, such as order ID or user ID, because the same key always goes to the same partition. The key should also spread traffic evenly, so avoid low-cardinality keys like country, which can send most traffic to one partition. If ordering does not matter, sending with no key spreads messages across partitions.
+
+Human: What is a hot partition in Kafka and how do you fix it?
+Tiny Brain: A hot partition receives far more messages than the others, usually because one key is extremely popular, so its consumer falls behind while others are idle. Fixes include choosing a better key, adding a random suffix to the hot key and merging results downstream, or processing that key's events in a separate topic. Monitor lag per partition to spot it quickly.
+
+Human: What is the difference between auto-commit and manual offset commits in Kafka?
+Tiny Brain: With auto-commit, the consumer commits offsets in the background on a timer, which is simple but can mark messages as done before you finish processing them, losing them on a crash. With manual commits, you commit only after processing succeeds, which gives at-least-once delivery. Manual commits are the safer default for anything important.
+
+Human: Should I commit Kafka offsets before or after processing a message?
+Tiny Brain: Committing after processing gives at-least-once delivery: a crash may cause a message to be processed twice, but never lost. Committing before processing gives at-most-once delivery: a crash may skip messages. Most systems commit after processing and make the processing idempotent so duplicates are harmless.
+
+Human: How do you make a Kafka consumer idempotent?
+Tiny Brain: Give each message a unique ID and record processed IDs in the same database transaction as the side effect, skipping any message already recorded. Alternatively, design writes as upserts keyed by the event ID, so applying them twice gives the same result. This turns at-least-once delivery into effectively exactly-once results.
+
+Human: How do you handle messages that keep failing in a consumer?
+Tiny Brain: Retry a few times with backoff, and if a message still fails, move it to a dead letter queue or topic so it does not block the partition forever. Store the error and original message for investigation and replay it once the bug is fixed. Without this, one bad message, sometimes called a poison pill, can stall all processing behind it.
+
+Human: How do you implement delayed retries with Kafka?
+Tiny Brain: Kafka has no built-in delayed delivery, so a common pattern is a chain of retry topics, such as orders.retry.1m and orders.retry.10m, each with a consumer that waits until the message is old enough before reprocessing it. After the last retry topic, failures go to a dead letter topic. This keeps the main topic flowing while failed messages wait.
+
+Human: How do you scale Kafka consumers?
+Tiny Brain: Add consumers to the same consumer group, up to the number of partitions, and Kafka spreads the partitions among them. Beyond that, extra consumers sit idle, so you would need more partitions. Within one consumer, you can also process messages in parallel threads, as long as you preserve ordering per key and commit offsets carefully.
+
+Human: How do you preserve ordering while processing Kafka messages in parallel?
+Tiny Brain: Ordering is only guaranteed within a partition, so process each partition sequentially, or inside a partition hash each message's key to a fixed worker thread. That way messages for the same key stay in order while different keys run in parallel. Commit an offset only after all earlier messages in that partition are done.
+
+Human: What causes consumer lag to grow and how do you fix it?
+Tiny Brain: Lag grows when producers write faster than consumers process, often because of slow downstream calls, a hot partition, frequent rebalances, or too few consumers. Fixes include batching database writes, adding partitions and consumers, speeding up processing, and alerting when lag exceeds a threshold. Measure lag per partition to find the real bottleneck.
+
+Human: How long should Kafka keep messages?
+Tiny Brain: Set retention by how far back consumers might need to replay, such as 7 days to recover from a consumer bug over a weekend, balanced against disk cost. Retention can be time-based, size-based, or use compaction for topics that hold the latest state per key. Longer retention also lets new services rebuild their data from history.
+
+Human: What is a schema registry and why use it with Kafka?
+Tiny Brain: A schema registry stores the schemas of messages, usually in Avro, Protobuf, or JSON Schema, and producers include only a small schema ID in each message. It checks that new schema versions stay compatible, so a producer cannot break consumers by renaming or removing a field. This makes evolving event formats safe across many teams.
+
+Human: When should I use a message queue instead of direct API calls?
+Tiny Brain: Use a queue when the work does not need an immediate answer, such as sending emails or resizing images, or when you need to absorb traffic spikes and protect a slower service. Queues decouple services, so the producer keeps working even if the consumer is down. Use direct calls when the caller needs the result right away.
+
+Human: What is backpressure in a message-driven system?
+Tiny Brain: Backpressure is how a system copes when consumers cannot keep up with producers. A queue absorbs short bursts, but if the backlog keeps growing you must add consumers, slow producers with rate limits, or shed less important work. Ignoring it leads to unbounded queues, rising latency, and eventually out-of-memory failures.
+
+Human: How do you design an event-driven system with Kafka?
+Tiny Brain: Services publish facts about what happened, such as OrderPlaced, to topics, and other services subscribe and react independently, such as billing and shipping. Use the outbox pattern so database changes and events never get out of sync, make consumers idempotent, and version event schemas. This keeps services loosely coupled, at the cost of eventual consistency and harder debugging.
+
+Human: How does sharding help a database scale?
+Tiny Brain: Sharding splits data across several database servers, each holding a subset of rows, so storage, writes, and queries are spread over many machines instead of one. It lets you grow beyond the limits of a single server. The cost is more complex queries, transactions, and operations, so shard only when simpler options like indexing, caching, and read replicas are not enough.
+
+Human: What makes a good shard key?
+Tiny Brain: A good shard key has high cardinality, spreads load evenly, and matches the most common queries, so most requests touch only one shard. For a multi-tenant app, tenant ID is often ideal because each tenant's data stays together. Avoid keys like creation date, which send all new writes to the newest shard.
+
+Human: What is the difference between range, hash, and directory-based sharding?
+Tiny Brain: Range sharding assigns key ranges to shards, such as users A to M and N to Z, which makes range queries easy but can create hotspots. Hash sharding hashes the key to pick a shard, which spreads load evenly but makes range queries touch every shard. Directory sharding keeps a lookup table from key to shard, which is the most flexible but adds a lookup service that must itself be reliable.
+
+Human: How do you handle queries that need data from several shards?
+Tiny Brain: A scatter-gather query sends the request to every relevant shard and merges the results in the application, which works but is slower and less reliable. Better options are choosing a shard key so common queries stay on one shard, denormalizing data, or maintaining a separate search index such as Elasticsearch for cross-shard searches. Cross-shard joins and transactions are best avoided.
+
+Human: How do you add shards to a database that is already sharded?
+Tiny Brain: With simple modulo hashing, adding a shard remaps almost every key, so data must be moved in a carefully planned migration. Consistent hashing or a fixed large number of logical shards mapped to fewer physical servers lets you move only some data. Migrations usually copy data in the background, dual-write during the switch, and then cut over reads.
+
+Human: What are logical shards?
+Tiny Brain: Logical shards split data into many more partitions than you have servers, such as 1,024 logical shards on 8 machines. When you add a server, you move whole logical shards to it instead of rehashing individual rows. This makes rebalancing simpler and is used by many large production systems.
+
+Human: How do you generate unique IDs across many database shards?
+Tiny Brain: Auto-increment does not work across shards, so systems use UUIDs, which need no coordination, or Snowflake-style IDs made of a timestamp, a machine ID, and a sequence number. Snowflake IDs fit in 64 bits and sort roughly by creation time, which keeps indexes efficient. Ticket servers that hand out ranges of IDs are another simple option.
+
+Human: What is a Snowflake ID?
+Tiny Brain: A Snowflake ID, popularized by Twitter, is a 64-bit number made of a millisecond timestamp, a worker or machine ID, and a per-millisecond sequence counter. Each machine can generate thousands of unique IDs per millisecond without talking to others, and the IDs sort roughly by time. Clocks must not move backwards, or the generator could produce duplicates.
+
+Human: How do read replicas help scale a database?
+Tiny Brain: Read replicas receive a copy of every change from the primary and serve read queries, so read traffic is spread across several machines while writes still go to the primary. They work best for read-heavy systems, such as most web apps. They do not help with write-heavy loads, which need sharding or a faster primary.
+
+Human: How do you provide read-your-writes consistency with read replicas?
+Tiny Brain: After a user writes, route that user's reads to the primary for a short window, such as a few seconds, or until the replica has caught up to the write's position in the log. Another option is reading from the primary for the user's own data and from replicas for everyone else's. This keeps users from seeing their own changes disappear.
+
+Human: What is the difference between synchronous and asynchronous replication?
+Tiny Brain: With synchronous replication, the primary waits until a replica confirms each write, so no committed data is lost if the primary fails, but writes are slower. With asynchronous replication, the primary confirms immediately and replicas catch up later, which is faster but can lose the most recent writes during failover. Many systems use one synchronous replica and several asynchronous ones.
+
+Human: How does database failover work?
+Tiny Brain: A monitoring system detects that the primary is down, promotes the most up-to-date replica to primary, and redirects clients to it, often by updating DNS or a proxy. The old primary must be prevented from accepting writes if it comes back, to avoid split brain. Failover usually takes from seconds to a minute, and applications should retry briefly during that time.
+
+Human: What is quorum replication?
+Tiny Brain: In quorum replication, data is copied to N replicas, a write succeeds when W replicas confirm it, and a read asks R replicas and takes the newest value. If R + W is greater than N, every read overlaps with at least one replica that has the latest write. For example, N = 3, W = 2, and R = 2 tolerates one failed node while staying consistent.
+
+Human: What is the difference between leader-based and leaderless replication?
+Tiny Brain: In leader-based replication, one leader accepts all writes and copies them to followers, which keeps ordering simple. In leaderless replication, used by Cassandra and DynamoDB-style systems, clients write to several replicas directly and use quorums, which stays available when nodes fail. Leaderless systems must resolve conflicting writes, for example with timestamps or version vectors.
+
+Human: How do you handle multi-region databases?
+Tiny Brain: A common setup keeps one primary region for writes and read replicas in other regions, which is simple but makes writes from far regions slower. Multi-primary setups accept writes everywhere and replicate between regions, which is faster but requires conflict resolution. Choose based on whether low write latency or strong consistency matters more for each kind of data.
+
+Human: Why does simple modulo hashing fail when servers change?
+Tiny Brain: With hash(key) mod N, changing N from 4 to 5 servers changes the result for about 80 percent of keys, so almost the whole cache misses or most data must move at once. Consistent hashing changes the mapping only for the keys near the added or removed server, which is about 1/N of the keys.
+
+Human: How does consistent hashing work?
+Tiny Brain: Servers and keys are hashed onto the same circular range of numbers, and each key belongs to the first server found by moving clockwise around the ring. When a server is added, it takes over only the keys between it and the previous server, and when one leaves, its keys move to the next server. This keeps data movement small as the cluster changes size.
+
+Human: What are virtual nodes in consistent hashing?
+Tiny Brain: Instead of placing each server once on the ring, each server is placed at many points, such as 100 to 200 virtual nodes. This spreads keys much more evenly and, when a server leaves, spreads its load across many servers instead of dumping it all on one neighbor. Stronger servers can get more virtual nodes to take a bigger share.
+
+Human: Where is consistent hashing used in practice?
+Tiny Brain: It is used to distribute keys in distributed caches such as Memcached clients, to place data in databases such as Cassandra and DynamoDB, and in load balancers that want the same client to reach the same server. Any system where nodes join and leave and keys should move as little as possible is a good fit.
+
+Human: How do you design a rate limiter for an API?
+Tiny Brain: First decide what to limit, such as requests per user per minute, and where, usually at the API gateway or in middleware. Store counters in a shared fast store like Redis using an atomic algorithm such as token bucket or sliding window counter, and return 429 with a Retry-After header when the limit is hit. Make it fail open or closed deliberately if Redis is down, and add headers showing remaining quota.
+
+Human: How do token bucket and leaky bucket differ in practice?
+Tiny Brain: A token bucket allows bursts up to the bucket size, then limits clients to the refill rate, which suits APIs where short bursts are fine. A leaky bucket forces output into a steady, constant rate, queuing or dropping excess requests, which suits protecting a backend that cannot handle bursts. Token bucket is the more common choice for public API limits.
+
+Human: How do you implement a token bucket?
+Tiny Brain: Store two values per client: the current token count and the time of the last refill. On each request, add tokens for the elapsed time, capped at the bucket size, then allow the request and subtract one token if at least one is available. Because only two numbers are stored and updated lazily, it uses very little memory per client.
+
+Human: How do you implement a sliding window counter rate limiter?
+Tiny Brain: Keep a count for the current fixed window and the previous one, then estimate requests in the last minute as current count plus previous count times the fraction of the previous window still inside the sliding window. For example, 30 seconds into a minute with 40 requests last minute and 10 so far gives 10 + 40 x 0.5 = 30. It is nearly as accurate as a full log and uses only two counters.
+
+Human: Which rate limiting algorithm should I choose?
+Tiny Brain: Fixed window is simplest but allows double bursts at window edges, while a sliding window log is exact but stores every timestamp. Sliding window counter is a good, cheap default for most APIs, token bucket is best when you want to allow controlled bursts, and leaky bucket is best for smoothing traffic into a steady stream. Many gateways use token bucket.
+
+Human: How do you make a Redis-based rate limiter atomic?
+Tiny Brain: Reading a counter and then writing it in two steps lets two requests slip through at once, so run the whole check-and-update in one Lua script, which Redis executes atomically. Simple fixed windows can also use INCR followed by EXPIRE, since INCR is atomic. Always set expirations so keys for inactive clients disappear.
+
+Human: Should a rate limiter fail open or fail closed?
+Tiny Brain: Failing open means allowing requests when the rate limiter's store is unavailable, which keeps the service working but removes protection. Failing closed means rejecting requests, which protects backends but causes an outage. Most public APIs fail open with a local in-memory fallback limit, while security-critical limits, such as login attempts, often fail closed.
+
+Human: How do you rate limit by more than one dimension?
+Tiny Brain: Apply several limits together, such as 100 requests per minute per user, 1,000 per minute per IP, and a global cap per endpoint, and reject the request if any one is exceeded. Expensive endpoints, such as search or login, usually get stricter limits than cheap ones. Tiered limits by plan, such as free and paid, are also common.
+
+Human: How do you design a URL shortener?
+Tiny Brain: Generate a short code, such as 7 base62 characters for about 3.5 trillion combinations, either from a unique ID encoded in base62 or a random value checked for collisions. Store the mapping from code to long URL in a key-value store, and serve redirects with 301 or 302 responses through a cache, since reads vastly outnumber writes. Add rate limiting and malicious URL checks to prevent abuse.
+
+Human: How do you design a news feed?
+Tiny Brain: With fan-out on write, each new post is pushed into the precomputed feed of every follower, which makes reading fast but writing slow for accounts with millions of followers. With fan-out on read, feeds are built when requested by merging recent posts from followed accounts. Large systems use a hybrid: push for normal users and pull for celebrities.
+
+Human: How do you design a chat application?
+Tiny Brain: Clients keep a WebSocket connection to chat servers, and a message is stored in a database and then delivered to the recipient's connected server through a pub-sub system or message queue. Each message gets an ordered ID per conversation so clients can sync what they missed after reconnecting. Presence, read receipts, and push notifications for offline users are separate services.
+
+Human: How do you design a notification system?
+Tiny Brain: Services publish notification requests to a queue, and workers per channel, such as email, SMS, and push, send them through providers with retries and rate limits. Store user preferences and templates centrally, deduplicate with idempotency keys, and track delivery status. The queue absorbs bursts, such as a sale announcement sent to millions of users at once.
+
+Human: How do you design a file upload service for large files?
+Tiny Brain: Let clients upload directly to object storage with short-lived pre-signed URLs, so your servers never handle the file bytes. Split large files into chunks with multipart upload, so failed parts can be retried and uploads can resume. After upload, a queue triggers processing such as virus scanning, thumbnails, or transcoding.
+
+Human: How do you design a typeahead search suggestion system?
+Tiny Brain: Precompute the most popular completions for each prefix from search logs, store them in a trie or a key-value store keyed by prefix, and cache the results heavily. Update the popularity data in batches, such as hourly, rather than on every search. Responses must come back in a few tens of milliseconds to feel instant while typing.
+
+Human: How do you design a distributed job scheduler?
+Tiny Brain: Store scheduled jobs in a database with their next run time, and have scheduler instances claim due jobs using leases or row locks, so each job runs only once even with several schedulers. Workers execute jobs from a queue, report status, and retry failures with backoff. Make jobs idempotent, because a crash can cause a job to run twice.
+
+Human: How do you design a payment system?
+Tiny Brain: Use idempotency keys on every payment request so retries never double-charge, and record each money movement in an append-only double-entry ledger. Talk to payment providers asynchronously with webhooks, and run regular reconciliation jobs that compare your ledger with provider reports. Correctness and auditability matter far more than raw speed.
+
+Human: How do you design a video streaming service?
+Tiny Brain: Uploaded videos are transcoded into several resolutions and split into short segments, then stored in object storage and served through a CDN. The player uses adaptive bitrate streaming, such as HLS or DASH, switching quality as network speed changes. Most of the cost and scale lives in transcoding and the CDN, not the application servers.
+
+Human: How do you design a ticket booking system that prevents double booking?
+Tiny Brain: Temporarily hold a seat for a user with an expiring reservation, using a database row lock, a unique constraint, or an atomic update such as UPDATE seats SET held_by = 42 WHERE id = 7 AND held_by IS NULL. Only confirm the booking after payment succeeds, and release the hold automatically when it expires. A queue or waiting room protects the system during huge on-sale spikes.
+
+Human: How do you design a counter that counts millions of likes per second?
+Tiny Brain: Updating one database row for every like creates a hotspot, so buffer increments in memory or Redis and flush them to the database in batches. For extreme traffic, split the counter into several sharded sub-counters and add them up on read. Readers usually accept a count that is a few seconds behind.
+
+Human: How do you design an analytics pipeline for page view events?
+Tiny Brain: Clients send events to a collector service that writes them to Kafka, stream processors aggregate them into metrics in near real time, and raw events land in object storage for batch analysis. A columnar store such as ClickHouse or a data warehouse serves dashboards. Sampling and batching keep costs reasonable at very high volume.
+
+Human: How do you design a key-value store?
+Tiny Brain: Partition keys across nodes with consistent hashing, replicate each key to several nodes, and use quorum reads and writes for tunable consistency. Each node stores data in a log-structured merge tree, which makes writes fast and compacts data in the background. Gossip protocols track which nodes are alive, and hinted handoff covers temporary failures.
+
+Human: What is an LSM tree?
+Tiny Brain: A log-structured merge tree first writes data to an in-memory table and a write-ahead log, then flushes sorted files to disk and merges them in the background through compaction. This makes writes very fast because they are sequential, while reads may check several files, helped by Bloom filters. RocksDB, Cassandra, and many other databases use LSM trees.
+
+Human: What is the difference between B-tree and LSM tree storage engines?
+Tiny Brain: B-tree engines update pages in place, which gives fast, predictable reads and suits read-heavy workloads, as in PostgreSQL and MySQL. LSM tree engines append writes and merge them later, which gives much higher write throughput but more read and compaction overhead. Pick LSM for write-heavy workloads such as logging or time-series data.
+
+Human: How does a Bloom filter help a database?
+Tiny Brain: A Bloom filter is a compact bit array that can say a key is definitely not present, or might be present. LSM-tree databases keep one per data file, so a lookup skips every file that cannot contain the key, saving many disk reads. Its false positives cost only an extra check, and it never gives false negatives.
+
+Human: What is a write-heavy versus read-heavy system design?
+Tiny Brain: A read-heavy system, such as a news site, benefits from caching, CDNs, and read replicas. A write-heavy system, such as logging or IoT sensors, needs sharding, append-friendly storage like LSM trees, batching, and queues to absorb bursts. Knowing the read-to-write ratio early shapes almost every later design decision.
+
+Human: What is eventual consistency in a system design interview answer?
+Tiny Brain: Say clearly which data can be eventually consistent, such as like counts or follower lists, and which must be strongly consistent, such as account balances or inventory at checkout. Then explain how you handle the gap, for example with read-your-writes routing or short cache TTLs. Interviewers look for this per-feature reasoning rather than one rule for everything.
+
+Human: How do you handle a sudden traffic spike?
+Tiny Brain: Absorb it with autoscaling, caching, and queues for work that can wait, and protect core services with rate limits and load shedding for non-essential features. Pre-scale ahead of known events, such as a product launch, because autoscaling takes minutes to react. Graceful degradation, such as hiding recommendations, keeps the main path working.
+
+Human: What is load shedding?
+Tiny Brain: Load shedding means deliberately rejecting some requests when a system is overloaded, so the requests it does accept still succeed quickly. It is usually based on priority, such as dropping analytics before checkout traffic. Without it, an overloaded service slows down for everyone and can collapse entirely.
+
+Human: What is graceful degradation?
+Tiny Brain: Graceful degradation means the system keeps its most important features working when parts fail, instead of failing completely. For example, a store can still sell products when its recommendation service is down by simply hiding recommendations. Designing fallbacks and timeouts for each dependency makes this possible.
+
+Human: What is a cascading failure?
+Tiny Brain: A cascading failure happens when one overloaded or failing component makes others fail too, such as a slow database causing app servers to run out of threads, which then breaks every feature. Timeouts, circuit breakers, bulkheads, retry limits with backoff, and load shedding stop the chain reaction.
+
+Human: Why are retries dangerous at scale?
+Tiny Brain: When a service is struggling, every client retrying several times multiplies the load and can push it from slow to completely down, which is called a retry storm. Use exponential backoff with jitter, cap the number of retries, retry only at one layer, and stop retrying when a circuit breaker is open.
+
+Human: How should timeouts be set between services?
+Tiny Brain: Every network call needs a timeout, chosen from the dependency's normal latency, such as a little above its 99th percentile. Timeouts should get shorter deeper in the call chain, so the caller's own deadline is not exceeded while waiting. Passing a deadline along with each request lets every service know how much time is left.
+
+Human: What is tail latency and why does it matter?
+Tiny Brain: Tail latency is the slowest part of the response time distribution, such as the 99th percentile. When one user request fans out to many services, the chance of hitting at least one slow call grows quickly, so tail latency of each service often decides the user's experience. Hedged requests, timeouts, and removing slow outliers help reduce it.
+
+Human: What are p50, p95, and p99 latency?
+Tiny Brain: They are percentiles of response time: p50 is the median, so half of requests are faster, while p95 and p99 mean 95 and 99 percent of requests are faster than that value. Averages hide slow outliers, so service level objectives are usually written in terms of p95 or p99.
+
+Human: What are SLIs, SLOs, and SLAs?
+Tiny Brain: A service level indicator is a measured metric, such as the percentage of requests faster than 300 milliseconds. A service level objective is the target for it, such as 99.9 percent over 30 days. A service level agreement is a contract with customers that includes penalties if the objective is missed.
+
+Human: What is an error budget?
+Tiny Brain: An error budget is the amount of failure an SLO allows, such as 0.1 percent of requests for a 99.9 percent target, or about 43 minutes of downtime in 30 days. While budget remains, teams can ship features quickly, and when it is used up, they focus on reliability. It turns reliability into a shared, measurable tradeoff.
+
+Human: What is autoscaling and what metrics should drive it?
+Tiny Brain: Autoscaling adds or removes servers automatically based on load. CPU utilization is the usual default, but request rate, queue length, or latency often reflect real demand better, especially for I/O-bound services. Set minimum capacity for sudden spikes and cooldown periods so the system does not scale up and down constantly.
+
+Human: How do you scale a database that is getting too slow?
+Tiny Brain: Start with the cheapest fixes: add missing indexes, fix slow queries and N+1 problems, and add connection pooling. Then add caching and read replicas for read load, and scale the primary up to a larger machine. Only after these should you consider sharding or moving some data to a specialized store.
+
+Human: When should I choose a NoSQL database in a system design?
+Tiny Brain: Choose NoSQL when you need very high write throughput, flexible or nested documents, simple access by key, and easy horizontal scaling, such as for sessions, events, or user activity. Stay with a relational database when you need complex queries, joins, and strong transactions, such as for orders and payments. Many systems use both, each for what it does best.
+
+Human: What is polyglot persistence?
+Tiny Brain: Polyglot persistence means using different databases for different needs in one system, such as PostgreSQL for orders, Redis for caching, Elasticsearch for search, and object storage for files. It lets each part use the best tool, at the cost of more operational work and keeping data in sync between stores.
+
+Human: How do you keep a search index in sync with the main database?
+Tiny Brain: Publish change events from the database, ideally through change data capture or the outbox pattern, and have a consumer update the search index. Accept that the index lags by a few seconds, and run periodic full reindexing jobs to repair any drift. Avoid dual writes from application code, which drift apart on failures.
+
+Human: What is change data capture used for in system design?
+Tiny Brain: Change data capture reads a database's transaction log and streams every insert, update, and delete as events, for example with Debezium into Kafka. It is used to update caches and search indexes, feed analytics systems, and migrate data, all without changing application code or adding load from polling queries.
+
+Human: What is object storage and when should I use it?
+Tiny Brain: Object storage, such as Amazon S3, stores files as objects in buckets and scales to practically unlimited size cheaply and durably. Use it for images, videos, backups, logs, and data lake files, and serve public files through a CDN. Do not use it as a low-latency database, because each request takes tens of milliseconds.
+
+Human: How do you design for idempotency across a distributed system?
+Tiny Brain: Give every operation a unique ID that travels with it through queues and service calls, and have each service record processed IDs so repeated deliveries do nothing. Prefer state-setting operations, such as set status to shipped, over relative ones, such as add one, which are harmful when repeated. This lets you retry safely at every layer.
+
+Human: What is the saga pattern's role in system design interviews?
+Tiny Brain: When an operation like placing an order spans several services, mention a saga: a sequence of local transactions with compensating actions if a later step fails. Explain whether it is orchestrated by a coordinator or choreographed through events, and how you make each step idempotent. This shows you understand transactions without distributed locks.
+
+Human: How do you design a system to be highly available?
+Tiny Brain: Remove single points of failure with redundant instances across availability zones, use health checks and automatic failover, and keep services stateless. Add timeouts, retries with backoff, circuit breakers, and graceful degradation so failures stay contained. Practice failure regularly, for example with game days or chaos testing.
+
+Human: What is chaos engineering?
+Tiny Brain: Chaos engineering deliberately injects failures, such as killing servers, adding network delay, or making a dependency return errors, to see whether the system handles them as expected. Netflix popularized it with Chaos Monkey. Start in test environments with small, controlled experiments and a clear way to stop them.
+
+Human: How do you design a system for multiple data centers?
+Tiny Brain: Route users to the nearest region with geo DNS or anycast, keep services stateless in each region, and decide per data type whether it is replicated asynchronously or needs a single home region. Plan for a whole region failing by keeping enough spare capacity elsewhere. Test regional failover, because it is complex and rarely exercised.
+
+Human: What is geo-DNS?
+Tiny Brain: Geo-DNS returns different IP addresses depending on where the user is located, so users connect to the closest region. It is also used for failover by removing a failed region's addresses. DNS caching means changes take time to reach all users, so keep TTLs short for records you may need to change quickly.
+
+Human: How do you handle time and clocks in distributed systems?
+Tiny Brain: Server clocks drift and can even jump backwards, so never rely on wall-clock timestamps to order events across machines. Use database sequences, logical clocks such as Lamport timestamps, or version numbers for ordering, and synchronize clocks with NTP for everything else. Systems needing tight global ordering use specialized services like Google's TrueTime.
+
+Human: What is a Lamport clock?
+Tiny Brain: A Lamport clock is a counter each process increases on every event and includes in every message; on receiving a message, a process sets its counter to the larger of its own and the received value, plus one. It guarantees that if one event caused another, the cause has a smaller timestamp. It cannot tell whether two events were concurrent, which vector clocks can.
+
+Human: What are vector clocks?
+Tiny Brain: A vector clock keeps one counter per node, so comparing two vectors shows whether one event happened before the other or whether they were concurrent. Leaderless databases use them to detect conflicting writes that need merging. Their size grows with the number of nodes, which limits them in very large clusters.
+
+Human: What is leader election and when is it needed?
+Tiny Brain: Leader election chooses one node to perform a task that must happen exactly once, such as running scheduled jobs or accepting writes for a partition. It is usually done with a consensus system like etcd or ZooKeeper, using leases that expire if the leader stops renewing them. Fencing tokens prevent an old leader that comes back from acting after a new one is chosen.
+
+Human: What is a distributed lock and what are its risks?
+Tiny Brain: A distributed lock lets only one process across many machines work on a resource at a time, often built with Redis or etcd. The main risk is that a process pauses, for example during garbage collection, its lock expires, and another process takes over while the first still thinks it holds the lock. Fencing tokens and idempotent operations protect against this.
+
+Human: What is the thundering herd problem?
+Tiny Brain: The thundering herd problem happens when many clients wake up or retry at the same moment, such as when a cache key expires or a service comes back online, and all hit the same backend together. Jittered retries, request coalescing, staggered TTLs, and gradual traffic ramp-up prevent it.
+
+Human: What is request coalescing?
+Tiny Brain: Request coalescing means that when many requests ask for the same missing data at once, only one actually fetches it and the others wait for that result. It prevents cache stampedes and duplicate backend work. CDNs and many caching libraries support it, sometimes calling it single-flight.
+
+Human: How do you design an API for millions of mobile clients?
+Tiny Brain: Keep responses small and paginated, version the API carefully because old app versions stay in use for years, and push updates with notifications instead of frequent polling. Put a CDN and an API gateway in front, rate limit per device or user, and make every write idempotent so flaky mobile networks can retry safely.
+
+Human: What is the difference between push and pull models in system design?
+Tiny Brain: In a push model, the server sends updates as soon as they happen, using WebSockets, Server-Sent Events, or mobile push, which is fast but requires keeping connections or device tokens. In a pull model, clients ask periodically, which is simpler and easier to scale but adds delay and wasted requests. Many systems push a small signal and let clients pull the details.
+
+Human: How do you design a presence system that shows who is online?
+Tiny Brain: Clients send a heartbeat every few seconds, and the server stores each user's last-seen time in Redis with a short TTL, so missing heartbeats make the user appear offline automatically. Friends are notified of changes through pub-sub, ideally batched to avoid floods when many users connect at once.
+
+Human: How do you design a system that handles hot products during a flash sale?
+Tiny Brain: Put a virtual waiting room in front to admit users at a controlled rate, keep inventory counts in Redis with atomic decrements, and process orders asynchronously through a queue. Serve the product page from a CDN and cache, and make checkout idempotent. Reconcile Redis inventory with the database afterwards to catch any discrepancies.
+
+Human: How do you design a geolocation service to find nearby places?
+Tiny Brain: Index locations with a spatial structure such as a geohash, a quadtree, or S2 cells, so a nearby search only checks a few neighboring cells instead of every place. Redis has built-in geospatial commands, and databases like PostgreSQL with PostGIS support spatial indexes. Cache popular areas, since many users search the same city centers.
+
+Human: How do you design a metrics and monitoring system?
+Tiny Brain: Services expose or push numeric metrics with labels, a time-series database such as Prometheus stores them, and dashboards and alert rules query them. Keep the number of label combinations, called cardinality, under control, because labels like user ID can create millions of series. Downsample old data to save storage.
+
+Human: How do you design centralized logging?
+Tiny Brain: Applications write structured JSON logs, agents ship them to a pipeline that buffers through a queue, and a search store such as Elasticsearch or Loki indexes them for querying. Include a request or trace ID in every log line so you can follow one request across services. Set retention limits and sample noisy debug logs to control cost.
+
+Human: How do you estimate the number of servers a system needs?
+Tiny Brain: Divide the peak requests per second by what one server can handle, measured with a load test, then add headroom of 30 to 50 percent and extra capacity to survive losing a zone. For example, 20,000 peak requests per second at 1,000 per server needs 20 servers, or about 30 with headroom. Always validate estimates with real load tests.
+
+Human: How do you estimate storage needs in a system design?
+Tiny Brain: Multiply new records per day by average record size, then by the retention period and the replication factor. For example, 50 million records a day of 2 KB each is 100 GB a day, about 36 TB a year, or 108 TB with three replicas. Add indexes and growth margin, and move old data to cheaper storage tiers.
+
+Human: How do you estimate bandwidth in a system design?
+Tiny Brain: Multiply requests per second by average response size: 5,000 requests per second of 100 KB images is 500 MB per second, or about 4 gigabits per second. That number shows whether you need a CDN, which for media-heavy systems is almost always yes. Calculate upload and download separately, since they are often very different.
+
+Human: What tradeoffs should I mention in a system design interview?
+Tiny Brain: Common tradeoffs are consistency versus availability, latency versus durability, cost versus performance, and simplicity versus flexibility. Name the choice you made, why it fits the requirements, and what you would change if the requirements changed. Showing that you see both sides matters more than picking the perfect option.
+
+Human: How do I handle a follow-up like what happens if this component fails?
+Tiny Brain: Walk through the failure step by step: how it is detected, what users see, how traffic fails over, and whether any data could be lost. Then mention the protections you would add, such as replicas, retries with backoff, circuit breakers, or a fallback. Interviewers want to see that you think about failure as a normal event.
+
+Human: What is the difference between a monolith-first and microservices-first approach?
+Tiny Brain: A monolith-first approach builds one well-structured application and splits out services only when a part clearly needs independent scaling or deployment. Starting with microservices adds network calls, distributed data, and operational overhead before you know where the real boundaries are. Most experienced teams recommend starting with a modular monolith.
+
+Human: What is service discovery?
+Tiny Brain: Service discovery lets services find each other's current network addresses as instances start, stop, and move. Services register in a registry, such as Consul, etcd, or the Kubernetes DNS system, and clients look up healthy instances by name. It replaces hard-coded IP addresses, which break as soon as anything is rescheduled.
+
+Human: How do you design a backend for a read-heavy social profile page?
+Tiny Brain: Serve the page from a cache keyed by user ID, with profile data in a primary database and read replicas behind it. Counters such as followers can be precomputed and updated asynchronously, and images come from a CDN. Invalidate the profile cache when the user edits their profile.
+
+Human: How do you design the database for a multi-tenant SaaS application?
+Tiny Brain: The options are one shared schema with a tenant ID column, a separate schema per tenant, or a separate database per tenant. A shared schema is cheapest and simplest but needs strict tenant filtering on every query, while separate databases give the strongest isolation at higher cost. Many SaaS products shard the shared schema by tenant ID as they grow.
+
+Human: How do you prevent one tenant from slowing down everyone in a SaaS system?
+Tiny Brain: Apply per-tenant rate limits and quotas, isolate heavy tenants on separate shards or resource pools, and use bulkheads such as separate queues per tier. Monitor usage per tenant so noisy neighbors are spotted quickly. Large enterprise customers often get dedicated infrastructure.
+
+Human: How do you migrate a large system with no downtime?
+Tiny Brain: Run the old and new systems side by side, write to both, backfill historical data, and compare results before switching reads gradually with feature flags. Keep the ability to switch back until the new system has proved itself under real traffic. This approach, sometimes called the strangler fig pattern, replaces the old system piece by piece.
+
+Human: What is the strangler fig pattern?
+Tiny Brain: The strangler fig pattern replaces a legacy system gradually by routing a few features at a time to new services, while the rest still goes to the old system through a proxy or gateway. Over time the new system handles everything and the old one can be removed. It avoids risky big-bang rewrites.
+
+Human: What is capacity planning?
+Tiny Brain: Capacity planning forecasts future load from growth trends and planned events, then makes sure servers, databases, and network limits will cope with headroom to spare. It combines load tests, current usage metrics, and business projections. Review it regularly, because running out of capacity is a common cause of outages.
+
+Human: How do you load test a system?
+Tiny Brain: Use tools such as k6, Locust, or JMeter to simulate realistic traffic patterns against a production-like environment, increasing load until latency or errors rise. Measure throughput, p95 and p99 latency, and resource usage to find the first bottleneck. Fix it and repeat, because the next bottleneck is usually somewhere else.
+
+Human: What is the difference between throughput and latency?
+Tiny Brain: Latency is how long one request takes, while throughput is how many requests the system completes per second. Batching often raises throughput but increases latency for individual items, and adding parallel servers raises throughput without changing latency. Systems usually need targets for both.
+
+Human: What is Little's law?
+Tiny Brain: Little's law says the average number of requests in a system equals the arrival rate times the average time each spends inside: L = lambda x W. For example, 1,000 requests per second each taking 0.2 seconds means about 200 requests are in progress at once. It helps size thread pools, connection pools, and queues.
+
+Human: What is the role of queues in smoothing traffic?
+Tiny Brain: A queue accepts work as fast as it arrives and lets consumers process it at a steady rate, so short bursts do not overload backend services. It turns a spike of 10,000 requests in one second into steady work over a minute. Monitor queue depth, because a backlog that keeps growing means consumers need to scale.
+
+Human: What is a priority queue in a distributed system?
+Tiny Brain: Separate queues or topics per priority let urgent work, such as password reset emails, skip ahead of bulk work, such as marketing newsletters. Workers check the high-priority queue first or have more consumers assigned to it. This prevents a large batch job from delaying time-sensitive tasks.
+
+Human: What is data partitioning by time?
+Tiny Brain: Time partitioning stores data in separate tables or files per day or month, which is common for logs, events, and metrics. Queries for recent data only touch recent partitions, and old data can be dropped or archived by removing whole partitions, which is much faster than deleting rows. PostgreSQL supports this with declarative partitioning.
+
+Human: What is the difference between OLTP and OLAP systems?
+Tiny Brain: OLTP systems handle many small, fast transactions, such as placing orders, using row-oriented databases like PostgreSQL. OLAP systems run large analytical queries over huge datasets, such as monthly revenue by region, using columnar stores like BigQuery or ClickHouse. Keeping them separate stops heavy analytics from slowing down the live application.
+
+Human: Why are columnar databases fast for analytics?
+Tiny Brain: Columnar databases store each column separately, so a query that sums one column reads only that column instead of entire rows. Values in a column are similar, so they compress very well, and engines process them in vectorized batches. This makes scanning billions of rows for aggregates practical.
+
+Human: How do you design an email sending service at scale?
+Tiny Brain: Queue outgoing emails, send them through workers that respect provider rate limits and retry temporary failures with backoff, and track bounces and complaints to protect your sender reputation. Separate transactional emails, such as receipts, from bulk marketing emails so a large campaign never delays important messages.
+
+Human: How do you design an API gateway for many services?
+Tiny Brain: The gateway terminates TLS, authenticates requests, applies rate limits, and routes each path to the right service, often using service discovery. Keep it stateless and horizontally scaled behind a load balancer, and keep business logic out of it so it does not become a bottleneck that every team must change.
+
+Human: What is the most common mistake in system design interviews?
+Tiny Brain: Jumping straight into drawing components without clarifying requirements and scale is the most common mistake. Others are over-engineering a simple problem with too many services, and ignoring failure handling. Start simple, justify each component by a requirement, and add complexity only where the numbers demand it.

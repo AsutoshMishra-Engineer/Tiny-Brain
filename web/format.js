@@ -273,7 +273,52 @@
     return out;
   }
 
-  const api = { segment, rebuild, runnableSnippets };
+  // ---------- Follow-up chips ----------
+  // The prompts come from web/related.json (built by scripts/build_related.py from the knowledge
+  // base), so every chip sends a question Tiny Brain can answer. This function only picks short
+  // chip labels, such as "Show in Go" or "Time complexity", for those related questions.
+  const LANG_NAMES = "Python|JavaScript|TypeScript|Java|C\\+\\+|C language|Go|Rust|SQL";
+  const IN_LANG = new RegExp("^(.*?)\\s+(?:in|with \\w+ in)\\s+(" + LANG_NAMES + ")\\??$", "i");
+
+  function cleanTopic(question) {
+    let t = String(question || "").trim().replace(/[?.!]+$/, "");
+    t = t.replace(/^(what (is|are|does)|how (do|does|can|should) (i|you|we)|explain|define|describe|tell me about|show me|write( a| the)?|can you (explain|show)( me)?)\s+/i, "");
+    t = t.replace(/^(an?|the)\s+/i, "");
+    t = t.replace(new RegExp("\\s+(in|with|using)\\s+(" + LANG_NAMES + ")\\b.*$", "i"), "");
+    return t.trim();
+  }
+
+  function langOf(question) {
+    const m = String(question || "").match(IN_LANG);
+    return m ? m[2].replace(/ language$/i, "").toLowerCase() : null;
+  }
+
+  function shortLabel(current, other) {
+    const m = other.match(IN_LANG);
+    if (m && langOf(other) !== langOf(current)) {
+      const a = cleanTopic(current).toLowerCase(), b = cleanTopic(m[1]).toLowerCase();
+      if (a && b && (a.includes(b) || b.includes(a))) return "Show in " + m[2].replace(/ language$/i, "");
+    }
+    if (/time complexity/i.test(other) && !/time complexity/i.test(current)) return "Time complexity";
+    const t = other.replace(/[?.!]+$/, "");
+    return t.length > 52 ? t.slice(0, 49).replace(/\s+\S*$/, "") + "..." : t;
+  }
+
+  // related: array of question strings for the answer that was shown. Returns [{label, prompt}].
+  function followUps(currentQuestion, related, data) {
+    data = data || {};
+    let prompts = Array.isArray(data.follow_ups) && data.follow_ups.length ? data.follow_ups : related;
+    if (!Array.isArray(prompts) || data.source === "fallback" || data.tool_used) return [];
+    const seen = new Set();
+    return prompts.filter((p) => typeof p === "string" && p.trim()).slice(0, 3).map((p) => {
+      let label = shortLabel(currentQuestion || "", p);
+      if (seen.has(label)) label = p.length > 44 ? p.slice(0, 41) + "..." : p;
+      seen.add(label);
+      return { label, prompt: p };
+    });
+  }
+
+  const api = { segment, rebuild, runnableSnippets, followUps, cleanTopic, shortLabel };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TinyFormat = api;
 })(typeof window !== "undefined" ? window : this);

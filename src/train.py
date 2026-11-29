@@ -77,6 +77,22 @@ def estimate_loss(model, data, args, generator) -> float:
     return sum(losses) / len(losses)
 
 
+def _safe_save(obj, target: Path):
+    target = Path(target)
+    tmp = target.with_name(f"{target.name}.tmp")
+    torch.save(obj, tmp)
+    for attempt in range(5):
+        try:
+            if target.exists():
+                os.replace(tmp, target)
+            else:
+                os.rename(tmp, target)
+            return
+        except (PermissionError, OSError):
+            time.sleep(0.2)
+    os.replace(tmp, target)
+
+
 def train(argv=None):
     args = get_args(argv)
     torch.manual_seed(args.seed)
@@ -157,11 +173,11 @@ def train(argv=None):
                     "vocab": tokenizer.char_to_id, "corpus_chars": len(text),
                     "trained_at": time.strftime("%Y-%m-%d %H:%M:%S")}
             # latest_model.pt keeps optimizer state (for inspection/resume); best_model.pt is weights only.
-            torch.save({**meta, "model_state_dict": model.state_dict(),
+            _safe_save({**meta, "model_state_dict": model.state_dict(),
                         "optimizer_state_dict": optimizer.state_dict()}, ckpt_dir / "latest_model.pt")
             if improved:
                 best_val, best_step, bad_evals = val_loss, step, 0
-                torch.save({**meta, "model_state_dict": model.state_dict()}, ckpt_dir / "best_model.pt")
+                _safe_save({**meta, "model_state_dict": model.state_dict()}, ckpt_dir / "best_model.pt")
             else:
                 bad_evals += 1
             if args.patience and bad_evals >= args.patience:

@@ -154,6 +154,17 @@
     .tb-menu-danger:hover, .tb-menu-danger:focus-visible { color: #C2553A; }
     html.dark .tb-menu-danger:hover, html.dark .tb-menu-danger:focus-visible { color: #F0A58A; }
     .tb-menu-sep { height: 1px; margin: .3rem .2rem; background: var(--color-border); }
+    .followup-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; }
+    .tb-followup {
+      display: inline-flex; align-items: center; gap: .35rem; max-width: 100%;
+      padding: .3rem .7rem; border-radius: 9999px; font-family: 'Inter', sans-serif; font-size: 12px; text-align: left;
+      color: var(--color-primary); background: transparent; border: 1px solid var(--color-border);
+      transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+    }
+    .tb-followup svg { color: var(--color-tertiary); }
+    .tb-followup:hover { border-color: #D97757; background: var(--color-muted-surface); }
+    .tb-followup:focus-visible { outline: 2px solid #D97757; outline-offset: 2px; }
+    .tb-followup span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .tb-soon { font-size: 10px; padding: 1px 6px; border-radius: 9999px; color: var(--color-secondary); border: 1px solid var(--color-border); }
     .tb-icon-btn:focus-visible, .tb-user-pill:focus-visible, .tb-link:focus-visible,
     .tb-tab:focus-visible, .tb-primary-btn:focus-visible, .tb-history-item:focus-visible {
@@ -348,7 +359,13 @@
       </button>
     </div>
     <ul id="history-list" class="flex-1 overflow-y-auto custom-scrollbar px-2 pb-3 space-y-0.5"></ul>
-    <p id="history-note" class="px-4 py-3 border-t border-[var(--color-border)] text-[11px] font-sans text-[var(--color-secondary)]"></p>
+    <div class="px-3 py-2 border-t border-[var(--color-border)] flex items-center justify-between gap-2">
+      <button id="export-chat-btn" type="button" class="tb-link flex items-center gap-1.5 text-[12px] text-[var(--color-secondary)] hover:text-[var(--color-primary)]" title="Export this chat as a Markdown file">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Export Chat (.md)</span>
+      </button>
+    </div>
+    <p id="history-note" class="px-4 py-2.5 border-t border-[var(--color-border)] text-[11px] font-sans text-[var(--color-secondary)]"></p>
   </aside>
 
   <!-- Auth Modal: Sign In / Sign Up -->
@@ -635,10 +652,16 @@
           ${!isUser ? `
             <div class="mt-2.5 pt-2 border-t border-[var(--color-border)] flex items-center justify-between text-xs font-sans text-[var(--color-secondary)]">
               <span class="text-[11px] opacity-70">1.82M Transformer</span>
-              <button type="button" class="copy-btn hover:text-[var(--color-primary)] transition flex items-center space-x-1 px-1.5 py-0.5 rounded-[6px] hover:bg-[var(--color-muted-surface)]" title="Copy answer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                <span class="copy-label">Copy</span>
-              </button>
+              <div class="flex items-center space-x-1 sm:space-x-1.5">
+                <button type="button" class="voice-btn hover:text-[var(--color-primary)] transition flex items-center space-x-1 px-1.5 py-0.5 rounded-[6px] hover:bg-[var(--color-muted-surface)]" title="Read aloud">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  <span class="voice-label">Speak</span>
+                </button>
+                <button type="button" class="copy-btn hover:text-[var(--color-primary)] transition flex items-center space-x-1 px-1.5 py-0.5 rounded-[6px] hover:bg-[var(--color-muted-surface)]" title="Copy answer">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
             </div>
           ` : ''}
         </div>
@@ -656,6 +679,30 @@
             setTimeout(() => { label.textContent = "Copy"; }, 2000);
           });
         });
+      }
+
+      const voiceBtn = msgDiv.querySelector(".voice-btn");
+      if (voiceBtn && "speechSynthesis" in window) {
+        voiceBtn.addEventListener("click", () => {
+          const label = voiceBtn.querySelector(".voice-label");
+          if (window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
+            label.textContent = "Speak";
+            return;
+          }
+          const textToSpeak = msgDiv.querySelector(".msg-text").textContent
+            .replace(/```[\s\S]*?```/g, "Code block omitted.")
+            .replace(/`([^`]+)`/g, "$1");
+          const utter = new SpeechSynthesisUtterance(textToSpeak);
+          utter.rate = 1.0;
+          utter.pitch = 1.0;
+          utter.onend = () => { label.textContent = "Speak"; };
+          utter.onerror = () => { label.textContent = "Speak"; };
+          label.textContent = "Stop";
+          window.speechSynthesis.speak(utter);
+        });
+      } else if (voiceBtn) {
+        voiceBtn.remove();
       }
 
       chatBox.appendChild(msgDiv);
@@ -727,6 +774,7 @@
       stopTyping();
 
       hideStarters();
+      clearFollowUps();
       appendMessage("user", prompt);
       promptInput.value = "";
       promptInput.style.height = "auto";
@@ -753,11 +801,15 @@
         const perTick = text.length > 400 ? 3 : 1;
         let p = 0, c = 0, target = null;
         typingTimer = setInterval(() => {
-          for (let n = 0; n < perTick; n++) {
+          // Browsers slow timers in background tabs to about once per second, which would
+          // freeze the typing effect; when the tab is hidden, finish the answer in one go.
+          const steps = document.hidden ? Infinity : perTick;
+          for (let n = 0; n < steps; n++) {
             if (p >= parts.length) {
               stopTyping();
               renderCodePanel(extras, parts);
               renderExtras(extras, data);
+              renderFollowUps(extras, data);
               done();
               return;
             }
@@ -1038,7 +1090,9 @@
       conv.messages.push({ role: "user", text: prompt });
       conv.messages.push({
         role: "assistant", text: text,
-        data: { tool_used: data.tool_used || null, source: data.source || null, suggestions: Array.isArray(data.suggestions) ? data.suggestions.slice(0, 5) : [] },
+        data: { tool_used: data.tool_used || null, source: data.source || null,
+                matched_question: typeof data.matched_question === "string" ? data.matched_question : null,
+                suggestions: Array.isArray(data.suggestions) ? data.suggestions.slice(0, 5) : [] },
       });
       conv.messages = conv.messages.slice(-MAX_MESSAGES);
       conv.updatedAt = Date.now();
@@ -1070,10 +1124,14 @@
       if (!conv) return;
       sessionId = conv.id;
       resetChat("Continuing an earlier conversation. Ask a follow-up any time.", false);
+      let lastAnswer = null;
       conv.messages.forEach((m) => {
         if (m.role === "user") appendMessage("user", m.text);
-        else renderStoredAnswer(appendMessage("assistant", ""), m.text, m.data);
+        else { lastAnswer = appendMessage("assistant", ""); renderStoredAnswer(lastAnswer, m.text, m.data); }
       });
+      // Follow-up chips only under the most recent answer, as in a live chat.
+      const lastMsg = conv.messages[conv.messages.length - 1];
+      if (lastAnswer && lastMsg && lastMsg.role === "assistant") renderFollowUps(lastAnswer.querySelector(".msg-extra"), lastMsg.data);
       chatBox.scrollTop = chatBox.scrollHeight;
       renderHistory();
       closeDrawer();
@@ -1166,13 +1224,12 @@
     document.getElementById("history-close").addEventListener("click", closeDrawer);
     overlay.addEventListener("click", closeDrawer);
     document.getElementById("new-chat-btn").addEventListener("click", () => { startNewChat(); closeDrawer(); promptInput.focus(); });
-    document.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape") return;
-      if (!authModal.hidden) closeAuth(); else closeDrawer();
-    });
-
-    renderUserArea();
-    loadConversations();
-  </script>
-</body>
-</html>
+    document.getElementById("export-chat-btn").addEventListener("click", () => {
+      const messages = chatBox.querySelectorAll(".msg-text");
+      if (!messages || messages.length === 0) return;
+      let md = `# Tiny Brains Chat Export\n*Exported on ${new Date().toLocaleString()}*\n\n---\n\n`;
+      let count = 0;
+      messages.forEach((el) => {
+        const isUser = el.closest(".justify-end") !== null;
+        const role = isUser ? "You" : "Tiny Brains";
+   
