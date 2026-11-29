@@ -153,6 +153,16 @@ The UI expects these endpoints. Until the server provides them, it shows "Accoun
 
 Errors should return `{"detail": "message"}`, with 401 for wrong credentials and 429 when rate limited. The token goes in the JSON body, not an `Authorization` header, because the API's CORS policy allows only `Content-Type`. The browser stores only the token and email, never the password.
 
+## Follow-up chips
+
+Under each answer, the web UI shows 2 or 3 clickable follow-up questions, such as "Show in Python" or a closely related topic. They come from `web/related.json`, which lists related knowledge-base questions for every entry, so every chip sends a question Tiny Brain can answer. Rebuild it after changing the corpus:
+
+```bat
+venv\Scripts\python.exe scripts\build_related.py
+```
+
+When you change `web/format.js` or `web/related.json`, also bump the `?v=` number where `index.html` loads them, so browsers do not keep an old cached copy.
+
 ## Tests
 
 ```bat

@@ -406,7 +406,8 @@
     </div>
   </div>
 
-  <script src="/format.js"></script>
+  <!-- Bump ?v= whenever format.js changes so browsers do not keep an old cached copy. -->
+  <script src="/format.js?v=3"></script>
   <script>
     const isLocalhost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
     const BACKEND_URL = isLocalhost ? window.location.origin : "https://tiny-brain-fwy3.onrender.com";
@@ -749,7 +750,7 @@
     // web/related.json maps every knowledge-base question to closely related ones
     // (built by scripts/build_related.py), so each chip sends a question Tiny Brain can answer.
     let relatedIndex = null;
-    fetch("/related.json").then((r) => (r.ok ? r.json() : null)).then((d) => {
+    fetch("/related.json?v=3").then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (!d || !Array.isArray(d.questions) || !Array.isArray(d.related)) return;
       relatedIndex = { questions: d.questions, related: d.related, byQuestion: new Map(d.questions.map((q, i) => [q, i])) };
     }).catch(() => { /* chips are optional; the chat works without them */ });
@@ -765,8 +766,14 @@
       chatBox.querySelectorAll(".followup-chips").forEach((el) => el.remove());
     }
 
+    // Chips are optional extras: any problem here (for example an older cached format.js)
+    // must never stop the answer from finishing, so the whole step is guarded.
     function renderFollowUps(container, data) {
-      if (!window.TinyFormat || !data || !container) return;
+      try { renderFollowUpsUnsafe(container, data); } catch (e) { console.warn("Follow-up chips skipped:", e); }
+    }
+
+    function renderFollowUpsUnsafe(container, data) {
+      if (!window.TinyFormat || typeof window.TinyFormat.followUps !== "function" || !data || !container) return;
       const chips = window.TinyFormat.followUps(data.matched_question, relatedFor(data.matched_question), data);
       if (chips.length < 2) return;
       const wrap = document.createElement("div");
