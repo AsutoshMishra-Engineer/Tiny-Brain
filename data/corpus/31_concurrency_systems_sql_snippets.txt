@@ -1,0 +1,301 @@
+# Concurrency, multi-threading, asynchronous programming, Linux systems, and advanced SQL.
+# Strict plain ASCII format with runnable code examples and system design insights.
+
+Human: How do you create and synchronize goroutines using a WaitGroup in Go?
+Tiny Brain: Increment the WaitGroup counter with Add before launching a goroutine, defer Done inside the worker, and block with Wait: ```go\npackage main\nimport ("fmt"; "sync")\nfunc main() {\n    var wg sync.WaitGroup\n    for i := 1; i <= 3; i++ {\n        wg.Add(1)\n        go func(id int) {\n            defer wg.Done()\n            fmt.Printf("Worker %d finished\\n", id)\n        }(i)\n    }\n    wg.Wait()\n}``` This ensures main does not exit before all asynchronous workers complete.
+
+Human: How do you implement a buffered channel in Go?
+Tiny Brain: Create a channel with a non-zero capacity parameter using make(chan T, capacity): ```go\nch := make(chan int, 2)\nch <- 1\nch <- 2\nclose(ch)\nfor val := range ch {\n    fmt.Println(val)\n}``` Sending to a buffered channel only blocks when the buffer is completely full.
+
+Human: How do you multiplex channel operations with the select statement in Go?
+Tiny Brain: Use select with multiple cases and an optional timeout or default case: ```go\nselect {\ncase msg1 := <-ch1:\n    fmt.Println("Received:", msg1)\ncase ch2 <- 42:\n    fmt.Println("Sent 42")\ncase <-time.After(500 * time.Millisecond):\n    fmt.Println("Timed out")\n}``` It executes the first non-blocking communication channel ready.
+
+Human: How do you implement a worker pool pattern in Go?
+Tiny Brain: Fan-out work across multiple worker goroutines pulling jobs from a shared channel: ```go\nfunc worker(id int, jobs <-chan int, results chan<- int) {\n    for j := range jobs {\n        results <- j * 2\n    }\n}\n// In main: spawn N workers and feed jobs\nfor w := 1; w <= 3; w++ { go worker(w, jobs, results) }``` This limits maximum concurrency to a fixed number of goroutines.
+
+Human: How do you prevent race conditions using sync.Mutex in Go?
+Tiny Brain: Guard shared read and write memory regions using Lock and Unlock: ```go\ntype SafeCounter struct {\n    mu sync.Mutex\n    val int\n}\nfunc (c *SafeCounter) Inc() {\n    c.mu.Lock()\n    defer c.mu.Unlock()\n    c.val++\n}``` Deferring Unlock guarantees the mutex is freed even if a panic occurs.
+
+Human: How do you use sync.RWMutex for read-heavy workloads in Go?
+Tiny Brain: Use RLock and RUnlock for concurrent readers, and Lock and Unlock for exclusive writers: ```go\ntype Cache struct {\n    mu sync.RWMutex\n    data map[string]string\n}\nfunc (c *Cache) Get(k string) string {\n    c.mu.RLock()\n    defer c.mu.RUnlock()\n    return c.data[k]\n}``` Multiple readers can access memory concurrently without blocking each other.
+
+Human: How do you perform atomic operations without locks in Go?
+Tiny Brain: Use the sync/atomic package to perform lock-free operations at hardware speed: ```go\nimport "sync/atomic"\nvar counter int64\natomic.AddInt64(&counter, 1)\nval := atomic.LoadInt64(&counter)``` Atomic CPU instructions eliminate mutex context switching overhead.
+
+Human: How do you cancel long-running goroutines using context in Go?
+Tiny Brain: Pass a context.Context to the worker and listen for ctx.Done(): ```go\nfunc doWork(ctx context.Context) {\n    for {\n        select {\n        case <-ctx.Done():\n            return // cancelled or timed out\n        default:\n            // continue work\n        }\n    }\n}\n// Call ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)``` It propagates cancellation signals across API and goroutine boundaries.
+
+Human: How do you run concurrent tasks and gather results with asyncio.gather in Python?
+Tiny Brain: Await asyncio.gather with multiple coroutines to execute them concurrently on the event loop: ```python\nimport asyncio\nasync def fetch(id):\n    await asyncio.sleep(0.1)\n    return f"result_{id}"\nasync def main():\n    results = await asyncio.gather(fetch(1), fetch(2), fetch(3))\n    print(results)\nasyncio.run(main())``` All coroutines run cooperatively in a single thread without blocking.
+
+Human: How do you create an asyncio background task in Python?
+Tiny Brain: Schedule a coroutine on the running event loop using asyncio.create_task: ```python\nasync def background_job():\n    while True:\n        await asyncio.sleep(1)\n        print("Heartbeat")\ntask = asyncio.create_task(background_job())``` Creating a task allows other work to proceed concurrently without awaiting immediately.
+
+Human: How do you protect shared state with threading.Lock in Python?
+Tiny Brain: Use a with statement on a Lock instance to automatically acquire and release the mutex: ```python\nimport threading\nlock = threading.Lock()\ncounter = 0\ndef increment():\n    global counter\n    with lock:\n        counter += 1``` The with block guarantees the lock releases even if an exception occurs.
+
+Human: How do you run tasks concurrently across CPU cores using ProcessPoolExecutor in Python?
+Tiny Brain: Use concurrent.futures.ProcessPoolExecutor to bypass the Global Interpreter Lock (GIL): ```python\nfrom concurrent.futures import ProcessPoolExecutor\ndef cpu_heavy(n):\n    return sum(i * i for i in range(n))\nwith ProcessPoolExecutor() as executor:\n    results = list(executor.map(cpu_heavy, [1000000, 2000000, 3000000]))``` Each task runs in its own separate Python process with independent memory.
+
+Human: How do you wait for multiple Promises concurrently with Promise.all in JavaScript?
+Tiny Brain: Pass an array of promises to Promise.all to await them in parallel; it resolves when all succeed or rejects if any fails: ```javascript\nasync function loadData() {\n    const [users, posts] = await Promise.all([\n        fetch("/api/users").then(r => r.json()),\n        fetch("/api/posts").then(r => r.json())\n    ]);\n    return { users, posts };\n}``` It achieves maximum network concurrency in the browser or Node.js.
+
+Human: How do you handle partial failures with Promise.allSettled in JavaScript?
+Tiny Brain: Use Promise.allSettled to inspect the outcome of every promise regardless of success or failure: ```javascript\nconst results = await Promise.allSettled([p1, p2, p3]);\nresults.forEach(res => {\n    if (res.status === "fulfilled") console.log(res.value);\n    else console.error(res.reason);\n});``` It never throws an error, allowing safe error handling for each request.
+
+Human: How do you race multiple Promises with Promise.race in JavaScript?
+Tiny Brain: Use Promise.race to return the value or error of the first settled promise: ```javascript\nconst timeout = new Promise((_, reject) => setTimeout(() => reject("Timeout"), 5000));\nconst data = await Promise.race([fetch("/data"), timeout]);``` This pattern is commonly used to enforce request deadlines.
+
+Human: How do you implement a debounce function in JavaScript?
+Tiny Brain: Reset a timer on each call and execute the function only after delay milliseconds of silence: ```javascript\nfunction debounce(fn, delay) {\n    let timer;\n    return function(...args) {\n        clearTimeout(timer);\n        timer = setTimeout(() => fn.apply(this, args), delay);\n    };\n}``` This prevents rapid repetitive calls during search input typing or window resizing.
+
+Human: How do you implement a throttle function in JavaScript?
+Tiny Brain: Enforce a maximum execution rate by ignoring calls that occur within the cooldown window: ```javascript\nfunction throttle(fn, limit) {\n    let inThrottle;\n    return function(...args) {\n        if (!inThrottle) {\n            fn.apply(this, args);\n            inThrottle = true;\n            setTimeout(() => inThrottle = false, limit);\n        }\n    };\n}``` This ensures smooth handling for scroll, mouse movement, or drag events.
+
+Human: How does the JavaScript Event Loop handle microtasks vs macrotasks?
+Tiny Brain: Microtasks (Promise callbacks, queueMicrotask) run immediately after the current script executes and before the next rendering tick or macrotask (setTimeout, setInterval, I/O). Running endless microtasks will starve the macrotask queue and freeze browser rendering.
+
+Human: How do you create and join threads in C++?
+Tiny Brain: Instantiate an std::thread with a callable and call .join() to block until execution completes: ```cpp\n#include <iostream>\n#include <thread>\nvoid task(int id) { std::cout << "Thread " << id << "\\n"; }\nint main() {\n    std::thread t1(task, 1);\n    t1.join();\n}``` Forgetting to call join() or detach() before the thread destructor runs will call std::terminate.
+
+Human: How do you lock resources safely with std::lock_guard in C++?
+Tiny Brain: Use RAII std::lock_guard to lock a mutex upon construction and unlock upon going out of scope: ```cpp\n#include <mutex>\nstd::mutex mtx;\nint counter = 0;\nvoid safeInc() {\n    std::lock_guard<std::mutex> lock(mtx);\n    counter++;\n}``` This guarantees exception safety without manual unlock calls.
+
+Human: How do you prevent deadlocks when locking multiple mutexes in C++?
+Tiny Brain: Use std::scoped_lock (C++17) to acquire multiple mutexes simultaneously with a deadlock-avoidance algorithm: ```cpp\nstd::mutex m1, m2;\nvoid transfer() {\n    std::scoped_lock lock(m1, m2);\n    // Critical section accessing both resources\n}``` It prevents circular wait conditions by sorting or multi-acquiring locks atomically.
+
+Human: How do you synchronize threads using std::condition_variable in C++?
+Tiny Brain: Wait on a condition variable with a unique_lock and a predicate, and notify with notify_one or notify_all: ```cpp\n#include <condition_variable>\nstd::condition_variable cv;\nstd::mutex mtx;\nbool ready = false;\nvoid waitTask() {\n    std::unique_lock<std::mutex> lock(mtx);\n    cv.wait(lock, [] { return ready; });\n}\nvoid trigger() {\n    { std::lock_guard<std::mutex> lock(mtx); ready = true; }\n    cv.notify_one();\n}``` The predicate guards against spurious wakeups.
+
+Human: How do you perform lock-free operations using std::atomic in C++?
+Tiny Brain: Wrap shared primitives in std::atomic to enable thread-safe reads and modifications: ```cpp\n#include <atomic>\nstd::atomic<int> counter(0);\nvoid increment() {\n    counter.fetch_add(1, std::memory_order_relaxed);\n}``` Atomic operations use lock-free CPU primitives such as compare-and-swap (CAS).
+
+Human: How do you spawn threads and transfer ownership with move semantics in Rust?
+Tiny Brain: Use std::thread::spawn with the move keyword to transfer captured variables into the thread closure: ```rust\nuse std::thread;\nlet data = vec![1, 2, 3];\nlet handle = thread::spawn(move || {\n    println!("Vector sum: {}", data.iter().sum::<i32>());\n});\nhandle.join().unwrap();``` The Rust borrow checker prevents data races at compile time.
+
+Human: How do you share mutable state between threads using Arc and Mutex in Rust?
+Tiny Brain: Wrap the Mutex in an Arc (Atomically Reference Counted pointer) and clone the Arc for each thread: ```rust\nuse std::sync::{Arc, Mutex};\nuse std::thread;\nlet counter = Arc::new(Mutex::new(0));\nlet mut handles = vec![];\nfor _ in 0..5 {\n    let c = Arc::clone(&counter);\n    handles.push(thread::spawn(move || {\n        let mut num = c.lock().unwrap();\n        *num += 1;\n    }));\n}\nfor h in handles { h.join().unwrap(); }``` Unlocking is automatic when the MutexGuard goes out of scope.
+
+Human: How do you implement thread communication using channels in Rust?
+Tiny Brain: Create a channel using std::sync::mpsc::channel and send values across thread boundaries: ```rust\nuse std::sync::mpsc;\nuse std::thread;\nlet (tx, rx) = mpsc::channel();\nthread::spawn(move || {\n    tx.send("Task complete").unwrap();\n});\nlet msg = rx.recv().unwrap();``` Rust channels enforce single-consumer message passing safely without shared memory locks.
+
+Human: How do you find the Nth highest salary in SQL using DENSE_RANK?
+Tiny Brain: Use a Common Table Expression with DENSE_RANK to rank salaries without skipping rank numbers: ```sql\nWITH RankedSalaries AS (\n    SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rank_pos\n    FROM Employee\n)\nSELECT MAX(salary) AS NthHighestSalary\nFROM RankedSalaries\nWHERE rank_pos = 2;``` DENSE_RANK assigns identical ranks to duplicate salaries.
+
+Human: How do you find the running total (cumulative sum) in SQL?
+Tiny Brain: Use the SUM window function with an OVER clause ordered by date or transaction id: ```sql\nSELECT order_id, order_date, amount,\n       SUM(amount) OVER (ORDER BY order_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total\nFROM Orders;``` This computes cumulative volume in a single database pass.
+
+Human: How do you delete duplicate records while keeping the smallest ID in SQL?
+Tiny Brain: Join the table onto itself on matching unique attributes and delete rows with a larger ID: ```sql\nDELETE p1\nFROM Person p1\nJOIN Person p2 ON p1.email = p2.email AND p1.id > p2.id;``` This removes duplicates while preserving the original record.
+
+Human: How do you compute difference from previous row using LAG in SQL?
+Tiny Brain: Access values from the preceding row using the LAG window function: ```sql\nSELECT day, temperature,\n       temperature - LAG(temperature, 1) OVER (ORDER BY day) AS temp_change\nFROM Weather;``` LAG returns NULL for the initial record unless a default value is supplied.
+
+Human: How do you find consecutive numbers appearing at least 3 times in SQL?
+Tiny Brain: Use LEAD and LAG to compare the current row with adjacent preceding and succeeding rows: ```sql\nSELECT DISTINCT num AS ConsecutiveNums\nFROM (\n    SELECT num,\n           LAG(num) OVER (ORDER BY id) AS prev_num,\n           LEAD(num) OVER (ORDER BY id) AS next_num\n    FROM Logs\n) t\nWHERE num = prev_num AND num = next_num;``` This eliminates self-joins and operates in linear time.
+
+Human: How do you partition data into quantiles using NTILE in SQL?
+Tiny Brain: Divide ordered rows into N equally sized buckets using NTILE(N): ```sql\nSELECT student_id, score,\n       NTILE(4) OVER (ORDER BY score DESC) AS quartile\nFROM ExamScores;``` Quartile 1 represents the top 25 percent of scoring students.
+
+Human: How do you write a recursive CTE in SQL to generate a series?
+Tiny Brain: Define an anchor query followed by UNION ALL referencing the CTE itself with a termination condition: ```sql\nWITH RECURSIVE Sequence AS (\n    SELECT 1 AS num\n    UNION ALL\n    SELECT num + 1 FROM Sequence WHERE num < 10\n)\nSELECT num FROM Sequence;``` Recursive CTEs are ideal for hierarchical data, trees, and number sequences.
+
+Human: How do you find the highest salary in each department in SQL?
+Tiny Brain: Join the main table with a subquery or use the DENSE_RANK window function partitioned by department: ```sql\nWITH Ranked AS (\n    SELECT department_id, name, salary,\n           DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rnk\n    FROM Employee\n)\nSELECT department_id, name, salary\nFROM Ranked\nWHERE rnk = 1;``` Partitioning resets the ranking count for each department group.
+
+Human: How do you calculate running totals and moving averages in SQL?
+Tiny Brain: Use SUM() or AVG() as window functions with an ORDER BY and ROWS BETWEEN frame: ```sql\nSELECT sale_date, amount,\n       SUM(amount) OVER (ORDER BY sale_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total,\n       AVG(amount) OVER (ORDER BY sale_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS moving_avg_7d\nFROM DailySales;``` This computes cumulative metrics in O(N log N) time without expensive self-joins.
+
+Human: What are the ACID properties in database transactions?
+Tiny Brain: Atomicity guarantees all operations succeed or rollback, while Consistency enforces database constraints across state transitions. Isolation prevents concurrent transactions from observing uncommitted changes, and Durability guarantees committed writes survive crashes.
+
+Human: What are the four SQL transaction isolation levels?
+Tiny Brain: Read Uncommitted allows dirty reads, whereas Read Committed guarantees queries only see committed data. Repeatable Read prevents non-repeatable reads via snapshot locking, and Serializable enforces strict serial execution to eliminate phantom reads.
+
+Human: How do B-Tree indexes accelerate SQL database queries?
+Tiny Brain: B-Tree indexes keep balanced, sorted tree structures of keys and row pointers, reducing search, range scan, and insertion time from O(N) full table scans to O(log N) page lookups.
+Human: What is an index covering query in SQL?
+Tiny Brain: A covering query is satisfied entirely from the index tree without looking up rows in the clustered table storage: `CREATE INDEX idx_user_cover ON Users (department_id, name, email)`. When a query selects only indexed columns, disk I/O drops significantly.
+
+Human: How does database connection pooling improve backend throughput?
+Tiny Brain: Opening a TCP socket and authenticating a database connection takes 10 to 50 milliseconds. A connection pool keeps a pool of open, authenticated connections ready to be loaned to requests and returned, eliminating connection handshake latency.
+
+Human: How does optimistic locking work in database systems?
+Tiny Brain: Transactions read a record with a version number and update it only if the version in the database still matches: `UPDATE Accounts SET balance = 100, version = version + 1 WHERE id = 1 AND version = 3`. If another transaction modified the row, the update affects 0 rows, triggering an application retry.
+
+Human: How does pessimistic locking work with SELECT FOR UPDATE in SQL?
+Tiny Brain: Acquiring row-level write locks prevents other transactions from reading or updating until the current transaction commits: `BEGIN; SELECT balance FROM Accounts WHERE id = 1 FOR UPDATE; UPDATE Accounts SET balance = balance - 50 WHERE id = 1; COMMIT;`. This prevents concurrent withdrawals and race conditions.
+
+Human: How do you prevent deadlocks in distributed transactions?
+Tiny Brain: Order lock acquisition deterministically across all resources (e.g., always lock Account A before Account B by comparing IDs), keep transactions short, and configure strict lock timeout limits to abort blocked transactions.
+
+Human: What is the N+1 query problem in Object Relational Mappers (ORMs)?
+Tiny Brain: An initial query fetches N parent rows, followed by N separate queries to fetch children for each parent. Solve it using eager loading (JOIN or WHERE IN) to fetch all parents and children in 1 or 2 queries.
+
+Human: What is write-ahead logging (WAL) in database engines?
+Tiny Brain: Database changes are appended sequentially to an append-only log on non-volatile disk before modifying in-memory database pages: `Write WAL -> Update Buffer Pool -> Commit`. This ensures durability and fast commits while deferring random disk writes.
+
+Human: How do database read-replicas scale read-heavy applications?
+Tiny Brain: A single primary database handles write transactions and asynchronously streams its replication log to multiple read-only replica servers. Analytical queries and API read traffic are routed to replicas to reduce primary database load.
+
+Human: What is distributed database partitioning using range-based vs hash-based keys?
+Tiny Brain: Range-based partitioning assigns contiguous key ranges (such as date or alphabetic ranges) to specific shards, which enables fast range scans but risks hotspots. Hash-based partitioning applies a hash function across keys to distribute data uniformly across nodes, eliminating hotspots at the expense of requiring scatter-gather queries for range lookups.
+
+Human: What is consistent hashing in distributed caching and storage?
+Tiny Brain: Consistent hashing maps both server nodes and keys to positions on a 360-degree circular ring using a hash function. When a node is added or removed, only K/N keys are remapped rather than reshuffling the entire keyspace.
+
+Human: How does the Token Bucket rate limiting algorithm work?
+Tiny Brain: A bucket has a maximum capacity and fills with tokens at a constant rate per second. Each incoming request consumes one token; if the bucket is empty, the request is rejected with HTTP 429 Too Many Requests.
+
+Human: How does the Leaky Bucket algorithm work?
+Tiny Brain: Requests enter a FIFO queue of fixed capacity and leak out to the server at a steady, constant processing rate. Bursts of traffic are smoothed into a uniform stream, and excess requests overflowing the queue are dropped.
+
+Human: How does a Sliding Window Log rate limiter work?
+Tiny Brain: Each request timestamp is saved in a sorted set (e.g., in Redis). Upon a new request, elements older than (now - window) are pruned with ZREMRANGEBYSCORE, and ZCARD checks if the remaining count exceeds the rate limit.
+
+Human: How does Redis achieve sub-millisecond in-memory throughput?
+Tiny Brain: Redis executes commands single-threaded in an in-memory event loop using I/O multiplexing (epoll/kqueue), eliminating thread context-switching overhead and mutex locks while keeping all datasets in RAM.
+
+Human: What is cache stampede (thundering herd) and how do you prevent it?
+Tiny Brain: When a popular cached key expires, thousands of concurrent requests miss the cache simultaneously and overwhelm the backend database. Prevent it using mutex locks around cache misses (probabilistic early expiration) or background cache warming.
+
+Human: What is the difference between Cache-Aside and Write-Through caching?
+Tiny Brain: In Cache-Aside, the application reads the cache; on a miss, it loads from the database and updates the cache manually. In Write-Through, the application writes to the cache layer, which synchronously updates the underlying database before acknowledging success.
+
+Human: What is the difference between Write-Through and Write-Behind (Write-Back) caching?
+Tiny Brain: Write-Through synchronously writes to both cache and database before returning. Write-Behind acknowledges writes immediately in cache and asynchronously flushes batches to the database, offering higher write speed at the risk of data loss if the cache node crashes.
+
+Human: How do Kafka partition offsets ensure reliable message processing?
+Tiny Brain: Each message in a Kafka partition receives a sequential 64-bit integer ID called an offset. Consumer groups track their committed offset; if a consumer restarts, it resumes reading from its last committed offset without message loss.
+
+Human: What is the difference between at-least-once, at-most-once, and exactly-once delivery?
+Tiny Brain: At-most-once commits offsets before processing (messages may be lost). At-least-once commits offsets after processing (messages may be re-delivered on failure). Exactly-once uses transactional producer APIs and idempotent consumers to guarantee single processing.
+
+Human: How do consumer groups enable parallel processing in Kafka?
+Tiny Brain: Kafka assigns each partition within a topic to exactly one consumer instance in a group. Scaling the number of consumer instances up to the partition count scales message throughput in parallel without message duplication.
+
+Human: What is backpressure in stream processing and reactive systems?
+Tiny Brain: Backpressure is a flow-control mechanism where a slow consumer signals the upstream producer to slow down or pause message generation, preventing buffer overflow and out-of-memory crashes.
+
+Human: What is a dead letter queue (DLQ)?
+Tiny Brain: A dead letter queue stores messages that repeatedly fail processing after a configured number of retries, allowing systems to continue processing healthy messages while engineers inspect malformed payloads.
+
+Human: How does a circuit breaker pattern protect distributed services?
+Tiny Brain: A circuit breaker monitors remote service call failures; when error rates exceed a threshold, it trips open to fail immediately without sending requests, periodically half-opening to test if the remote service has recovered.
+
+Human: What is idempotent API design and how is it implemented?
+Tiny Brain: An idempotent request can be executed multiple times without changing the result beyond the initial call. Clients send a unique Idempotency-Key header; servers cache the response of completed requests and return the cached result for retried requests.
+
+Human: What is the CAP theorem and PACELC theorem in distributed systems?
+Tiny Brain: The CAP theorem states a distributed system can guarantee at most two of Consistency, Availability, and Partition Tolerance during network partitions. The PACELC theorem extends this: if there is a Partition (P), trade off Availability (A) or Consistency (C); Else (E), trade off Latency (L) or Consistency (C).
+
+Human: What is the difference between process and thread in operating systems?
+Tiny Brain: A process has its own isolated virtual address space, file descriptor table, and memory. Threads exist within a process and share its heap, global variables, and code segment, but maintain independent stacks and register sets.
+
+Human: What is a context switch in CPU scheduling?
+Tiny Brain: The operating system saves the state (registers, program counter, stack pointer) of a currently executing thread or process into its Control Block, and restores the saved state of the next thread to resume execution on the CPU core.
+
+Human: What is thrashing in virtual memory systems?
+Tiny Brain: Thrashing occurs when the system spends more time swapping pages between RAM and disk swap space than executing application instructions, causing system performance to collapse.
+
+Human: What is a zombie process in Unix/Linux?
+Tiny Brain: A zombie process has completed execution via exit(), but its entry remains in the process table because its parent has not yet read its exit status with the wait() or waitpid() system calls.
+
+Human: What is an orphan process in Unix/Linux?
+Tiny Brain: An orphan process is a running process whose parent process terminated before it. The init or systemd daemon (PID 1) automatically adopts orphan processes and reaps their exit status upon termination.
+
+Human: How does the epoll system call enable high-concurrency servers in Linux?
+Tiny Brain: Unlike select and poll which scan all file descriptors in O(N) time, epoll registers an interest list with the kernel and uses a ready list in O(1) time to return only descriptors that currently have readable or writable events.
+
+Human: What is the difference between blocking and non-blocking I/O?
+Tiny Brain: Blocking I/O suspends thread execution until data is available in the kernel buffer. Non-blocking I/O returns immediately with EAGAIN or EWOULDBLOCK if no data is available, allowing a single thread to poll multiple sockets.
+
+Human: What is edge-triggered vs level-triggered epoll in Linux?
+Tiny Brain: Level-triggered epoll notifies the application as long as data remains in the socket buffer. Edge-triggered epoll notifies only when new data arrives, requiring the application to read the socket in a loop until EAGAIN to avoid missed events.
+
+Human: What is the zero-copy sendfile system call in Linux?
+Tiny Brain: The sendfile() system call transfers data directly between the file descriptor and the network socket buffer inside kernel space, bypassing user-space buffer copies and reducing CPU context switches.
+
+Human: What is memory-mapped file I/O using mmap in Linux?
+Tiny Brain: The mmap() system call maps file bytes directly into the application's virtual address space, allowing files to be read and modified with pointer arithmetic without explicit read() and write() system calls.
+
+Human: How does copy-on-write (COW) optimize process creation in fork()?
+Tiny Brain: When fork() creates a child process, the operating system shares identical physical memory pages between parent and child as read-only. Only when either process writes to a page does the kernel duplicate that specific page.
+
+Human: What is a deadlock and what are the four Coffman conditions required for it?
+Tiny Brain: A deadlock occurs when processes are unable to proceed because each holds a resource the other needs. The four conditions are mutual exclusion, hold and wait, no preemption, and circular wait.
+
+Human: How do you prevent thread starvation in priority scheduling?
+Tiny Brain: Use aging algorithms that gradually increase the priority of long-waiting threads in the ready queue until they are scheduled, ensuring lower-priority threads eventually gain CPU execution time.
+
+Human: What is false sharing in multi-core CPU architectures?
+Tiny Brain: False sharing occurs when threads running on different cores modify independent variables that reside on the same 64-byte CPU cache line. Cores repeatedly invalidate each other's cache lines, causing severe performance degradation.
+
+Human: How do you prevent false sharing in high-performance code?
+Tiny Brain: Pad variables or align data structures to 64-byte boundaries (using alignas(64) in C++ or @Contended in Java) so variables accessed by different threads sit on separate CPU cache lines.
+
+Human: How do you check open network ports in Linux using ss?
+Tiny Brain: Run `ss -tulnp` to list all listening (-l) TCP (-t) and UDP (-u) numeric (-n) sockets along with the process name and PID (-p).
+
+Human: How do you monitor memory usage per process in Linux?
+Tiny Brain: Run `ps aux --sort=-%mem | head -n 10` to view the top ten memory-consuming processes along with their PID, Resident Set Size (RSS), and command path.
+
+Human: How do you trace system calls of a running process in Linux?
+Tiny Brain: Run `strace -p <PID> -f` to attach to a process and trace all system calls executed by its threads in real time.
+
+Human: How do you find which process is holding a file or port in Linux?
+Tiny Brain: Run `lsof -i :8080` to find the process listening on port 8080, or `lsof /path/to/file` to inspect open file handles.
+
+Human: How do you inspect CPU and memory limits of a Docker container?
+Tiny Brain: Run `docker stats --no-stream` to display CPU percentage, memory usage, limits, network I/O, and block I/O for all running containers.
+
+Human: How do you clean up unused Docker images and volumes safely?
+Tiny Brain: Run `docker system prune --volumes -f` to remove stopped containers, unused networks, dangling images, and unreferenced build cache.
+
+Human: What is the purpose of multi-stage Docker builds?
+Tiny Brain: Multi-stage builds compile code in a heavy build environment with compilers and SDKs, then copy only the compiled binary or dist files into a minimal runtime base image (such as alpine or scratch), keeping production images tiny and secure.
+
+Human: How do you configure a non-root user in a Dockerfile?
+Tiny Brain: Create a dedicated user and switch to it using the USER instruction: `RUN addgroup -S app && adduser -S app -G app \n USER app`. Running containers as root poses a significant privilege escalation security risk.
+
+Human: What is the difference between CMD and ENTRYPOINT in a Dockerfile?
+Tiny Brain: ENTRYPOINT specifies the default executable that always runs when the container starts. CMD provides default arguments to the ENTRYPOINT that can be overridden by arguments passed to `docker run`.
+
+Human: How do you implement graceful shutdown in a Node.js or Python web server?
+Tiny Brain: Listen for SIGTERM and SIGINT signals, stop accepting new connections, finish inflight requests within a timeout window, close database connection pools, and exit with code 0.
+
+Human: How do you monitor CPU steal time in cloud virtual machines?
+Tiny Brain: Run `top` or `vmstat 1` and check the `%st` column. High steal time indicates the cloud hypervisor is starving your virtual CPU of physical CPU cycles due to noisy neighbors on the host.
+
+Human: How does TCP Head-of-Line blocking compare to HTTP/3 QUIC over UDP?
+Tiny Brain: In HTTP/2 over TCP, if a single packet is dropped or delayed, the TCP stack stalls all multiplexed streams until the missing packet is retransmitted. HTTP/3 runs over QUIC on top of UDP, implementing independent stream-level flow control so packet loss in one stream never blocks other streams.
+
+Human: How does the TCP Three-Way Handshake establish a connection?
+Tiny Brain: The client sends a SYN packet with an initial sequence number. The server replies with SYN-ACK acknowledging the client sequence. The client sends an ACK packet, completing connection setup and enabling two-way data transmission.
+
+Human: What is the TCP TIME_WAIT state and why is it necessary?
+Tiny Brain: The socket endpoint that initiates active close remains in TIME_WAIT for 2 MSL (Maximum Segment Lifetime, typically 60 seconds) to ensure final ACK delivery and prevent stale packets from corrupting a new connection on the same port.
+
+Human: What is HTTP Keep-Alive (Persistent Connections)?
+Tiny Brain: Keep-Alive keeps an underlying TCP connection open across multiple HTTP requests and responses, eliminating the latency of repeated TCP handshakes and TLS negotiations.
+
+Human: What are the main differences between HTTP/1.1 and HTTP/2?
+Tiny Brain: HTTP/1.1 is text-based and suffers from head-of-line blocking on single connections. HTTP/2 is binary, multiplexes multiple streams concurrently over a single TCP connection, supports server push, and compresses headers with HPACK.
+
+Human: What is HTTP/3 and why does it use QUIC over UDP?
+Tiny Brain: HTTP/3 replaces TCP with QUIC over UDP, eliminating TCP head-of-line blocking (packet loss in one stream does not pause other streams) and enabling 0-RTT connection resumption and connection migration across networks.
+
+Human: How does Cross-Origin Resource Sharing (CORS) work?
+Tiny Brain: Browsers enforce the Same-Origin Policy and send preflight OPTIONS requests with Origin headers to foreign domains. The server must respond with Access-Control-Allow-Origin headers explicitly authorizing the caller's origin.
+
+Human: How does JWT authentication protect against CSRF attacks?
+Tiny Brain: Storing JWTs in memory or Authorization headers prevents browser auto-attachment of credentials during cross-site requests. If stored in cookies, the cookie must have the HttpOnly, Secure, and SameSite=Strict attributes set.
+
+Human: What is Content Security Policy (CSP) in web applications?
+Tiny Brain: CSP is an HTTP response header that restricts where browsers can load scripts, styles, images, and fonts from, preventing Cross-Site Scripting (XSS) and data exfiltration attacks.
+
+Human: How does a reverse proxy like NGINX improve web application performance?
+Tiny Brain: NGINX terminates TLS handshakes, serves static assets from memory, load balances traffic across upstream application workers, and buffers slow client connections to shield backend servers.
+
+Human: What is the difference between forward proxy and reverse proxy?
+Tiny Brain: A forward proxy sits in front of client browsers to control outbound internet access, cache web pages, or bypass geo-blocks. A reverse proxy sits in front of backend servers to route incoming traffic, balance load, and terminate SSL.

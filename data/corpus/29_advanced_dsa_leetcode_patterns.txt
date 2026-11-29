@@ -1,0 +1,304 @@
+# Advanced LeetCode patterns, dynamic programming, tree/graph algorithms, monotonic stacks, and sliding windows.
+# Strict plain ASCII format with runnable code examples and time/space complexity.
+
+Human: How do you solve the 0/1 Knapsack problem in Python?
+Tiny Brain: Build a 2D table dp[i][w] representing the max value using a subset of the first i items with capacity w, or optimize space to a 1D array traversed backwards: ```python\ndef knapsack(weights, values, W):\n    dp = [0] * (W + 1)\n    for wt, val in zip(weights, values):\n        for w in range(W, wt - 1, -1):\n            dp[w] = max(dp[w], dp[w - wt] + val)\n    return dp[W]``` It runs in O(N*W) pseudo-polynomial time and O(W) space.
+
+Human: How do you solve the Coin Change problem in Python?
+Tiny Brain: Use bottom-up dynamic programming where dp[i] is the minimum coins needed to make amount i: ```python\ndef coin_change(coins, amount):\n    dp = [float("inf")] * (amount + 1)\n    dp[0] = 0\n    for i in range(1, amount + 1):\n        for c in coins:\n            if i >= c:\n                dp[i] = min(dp[i], dp[i - c] + 1)\n    return dp[amount] if dp[amount] != float("inf") else -1``` It takes O(amount * len(coins)) time and O(amount) space.
+
+Human: How do you find the Longest Increasing Subsequence in O(n log n) time in Python?
+Tiny Brain: Maintain a tails array where tails[k] stores the smallest tail of all increasing subsequences of length k+1, and update it using binary search: ```python\nimport bisect\ndef length_of_lis(nums):\n    tails = []\n    for x in nums:\n        idx = bisect.bisect_left(tails, x)\n        if idx == len(tails):\n            tails.append(x)\n        else:\n            tails[idx] = x\n    return len(tails)``` This reduces the O(n^2) DP time to O(n log n) with O(n) space.
+
+Human: How do you find the Longest Common Subsequence in Python?
+Tiny Brain: Use a 2D DP grid where dp[i][j] stores the LCS length of prefixes s1[:i] and s2[:j]: ```python\ndef lcs(s1, s2):\n    m, n = len(s1), len(s2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if s1[i - 1] == s2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n    return dp[m][n]``` It runs in O(m*n) time and O(m*n) space.
+
+Human: How do you solve the House Robber problem in Python?
+Tiny Brain: Maintain two variables for the maximum cash robbed up to the previous house and two houses ago: ```python\ndef rob(nums):\n    prev1 = prev2 = 0\n    for num in nums:\n        prev1, prev2 = max(prev1, prev2 + num), prev1\n    return prev1``` It executes in O(n) time and O(1) space.
+
+Human: How do you solve the Edit Distance problem between two words in Python?
+Tiny Brain: Use dynamic programming where dp[i][j] tracks the minimum operations (insert, delete, replace) to transform word1[:i] into word2[:j]: ```python\ndef min_distance(w1, w2):\n    m, n = len(w1), len(w2)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1): dp[i][0] = i\n    for j in range(n + 1): dp[0][j] = j\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if w1[i - 1] == w2[j - 1]: dp[i][j] = dp[i - 1][j - 1]\n            else: dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])\n    return dp[m][n]``` It runs in O(m*n) time and space.
+
+Human: How do you solve the Climbing Stairs problem in Python?
+Tiny Brain: Each step can be reached from either 1 step or 2 steps below, making it identical to the Fibonacci sequence: ```python\ndef climb_stairs(n):\n    a, b = 1, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a``` This takes O(n) time and O(1) space.
+
+Human: How do you find the maximum subarray sum with Kadane's algorithm in Python?
+Tiny Brain: Track the running current sum and reset to zero whenever it drops below zero: ```python\ndef max_sub_array(nums):\n    cur = 0\n    max_val = nums[0]\n    for x in nums:\n        cur = max(x, cur + x)\n        max_val = max(max_val, cur)\n    return max_val``` It operates in a single pass of O(n) time and O(1) space.
+
+Human: How do you find the container with most water in Python?
+Tiny Brain: Start two pointers at opposite ends of the height array and move the pointer with the smaller height inward at each step: ```python\ndef max_area(height):\n    l, r, ans = 0, len(height) - 1, 0\n    while l < r:\n        ans = max(ans, min(height[l], height[r]) * (r - l))\n        if height[l] < height[r]: l += 1\n        else: r -= 1\n    return ans``` This achieves O(n) time and O(1) space.
+
+Human: How do you solve Trapping Rain Water in Python?
+Tiny Brain: Maintain left and right boundaries with two pointers, moving the side with the lower peak inward: ```python\ndef trap_rain(height):\n    l, r = 0, len(height) - 1\n    max_l = max_r = total = 0\n    while l < r:\n        if height[l] < height[r]:\n            max_l = max(max_l, height[l])\n            total += max_l - height[l]\n            l += 1\n        else:\n            max_r = max(max_r, height[r])\n            total += max_r - height[r]\n            r -= 1\n    return total``` It solves the problem in O(n) time and O(1) auxiliary space.
+
+Human: How do you solve the 3Sum problem in Python?
+Tiny Brain: Sort the array, fix the first number with an outer loop, and use two pointers to find pairs that sum to its negation while skipping duplicate values: ```python\ndef three_sum(nums):\n    nums.sort()\n    res = []\n    for i in range(len(nums) - 2):\n        if i > 0 and nums[i] == nums[i - 1]: continue\n        l, r = i + 1, len(nums) - 1\n        while l < r:\n            s = nums[i] + nums[l] + nums[r]\n            if s == 0:\n                res.append([nums[i], nums[l], nums[r]])\n                while l < r and nums[l] == nums[l + 1]: l += 1\n                while l < r and nums[r] == nums[r - 1]: r -= 1\n                l += 1; r -= 1\n            elif s < 0: l += 1\n            else: r -= 1\n    return res``` It takes O(n^2) time and O(1) space beyond the output.
+
+Human: How do you find the longest substring without repeating characters in Python?
+Tiny Brain: Slide a window from left to right while storing the most recent index of each character in a hash map: ```python\ndef length_of_longest_substring(s):\n    seen = {}\n    left = max_len = 0\n    for right, ch in enumerate(s):\n        if ch in seen and seen[ch] >= left:\n            left = seen[ch] + 1\n        seen[ch] = right\n        max_len = max(max_len, right - left + 1)\n    return max_len``` This runs in O(n) time and O(min(n, alphabet)) space.
+
+Human: How do you find the minimum window substring in Python?
+Tiny Brain: Expand a right pointer until all characters from the target are satisfied, then contract the left pointer to find the minimal valid window: ```python\nfrom collections import Counter\ndef min_window(s, t):\n    need = Counter(t)\n    missing = len(t)\n    start = end = 0\n    res = (0, float("inf"))\n    for end, ch in enumerate(s, 1):\n        if need[ch] > 0: missing -= 1\n        need[ch] -= 1\n        if missing == 0:\n            while start < end and need[s[start]] < 0:\n                need[s[start]] += 1; start += 1\n            if end - start < res[1] - res[0]: res = (start, end)\n            need[s[start]] += 1; missing += 1; start += 1\n    return s[res[0]:res[1]] if res[1] != float("inf") else ""``` It runs in O(len(s) + len(t)) time and O(len(t)) space.
+
+Human: How do you invert a binary tree in Python?
+Tiny Brain: Recursively swap the left and right children of every node in the tree: ```python\ndef invert_tree(root):\n    if not root: return None\n    root.left, root.right = invert_tree(root.right), invert_tree(root.left)\n    return root``` It visits all nodes once in O(n) time and O(h) recursion stack space.
+
+Human: How do you find the maximum depth of a binary tree in Python?
+Tiny Brain: Compute 1 plus the maximum depth of the left and right subtrees recursively: ```python\ndef max_depth(root):\n    if not root: return 0\n    return 1 + max(max_depth(root.left), max_depth(root.right))``` It executes in O(n) time and O(h) space where h is the tree height.
+
+Human: How do you check if two binary trees are identical in Python?
+Tiny Brain: Check that both nodes are None or have matching values with recursively identical left and right subtrees: ```python\ndef is_same_tree(p, q):\n    if not p and not q: return True\n    if not p or not q or p.val != q.val: return False\n    return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)``` It checks both trees in O(n) time.
+
+Human: How do you validate a binary search tree in Python?
+Tiny Brain: Perform a recursive DFS carrying the valid (min_val, max_val) interval for each node: ```python\ndef is_valid_bst(root, low=float("-inf"), high=float("inf")):\n    if not root: return True\n    if not (low < root.val < high): return False\n    return is_valid_bst(root.left, low, root.val) and is_valid_bst(root.right, root.val, high)``` It verifies the BST property in O(n) time and O(h) space.
+
+Human: How do you find the lowest common ancestor of two nodes in a binary tree in Python?
+Tiny Brain: Search both subtrees recursively; if both return non-null, the current root is their lowest common ancestor: ```python\ndef lowest_common_ancestor(root, p, q):\n    if not root or root == p or root == q: return root\n    left = lowest_common_ancestor(root.left, p, q)\n    right = lowest_common_ancestor(root.right, p, q)\n    if left and right: return root\n    return left or right``` It runs in O(n) time and O(h) stack space.
+
+Human: How do you perform a level order traversal on a binary tree in Python?
+Tiny Brain: Use a collections.deque queue and pop exactly queue-length elements per loop iteration: ```python\nfrom collections import deque\ndef level_order(root):\n    if not root: return []\n    q = deque([root])\n    res = []\n    while q:\n        level = [q.popleft() for _ in range(len(q))]\n        res.append([n.val for n in level])\n        for n in level:\n            if n.left: q.append(n.left)\n            if n.right: q.append(n.right)\n    return res``` It visits every node in O(n) time and O(w) space where w is the tree width.
+
+Human: How do you find the diameter of a binary tree in Python?
+Tiny Brain: Compute the height of each subtree while maintaining a running maximum of (left_height + right_height): ```python\ndef tree_diameter(root):\n    max_d = 0\n    def height(node):\n        nonlocal max_d\n        if not node: return 0\n        l, r = height(node.left), height(node.right)\n        max_d = max(max_d, l + r)\n        return 1 + max(l, r)\n    height(root)\n    return max_d``` It takes O(n) time and O(h) recursion space.
+
+Human: How do you implement a Trie (Prefix Tree) in Python?
+Tiny Brain: Use nested dictionaries with a boolean flag indicating the end of a word: ```python\nclass Trie:\n    def __init__(self):\n        self.root = {}\n    def insert(self, word: str) -> None:\n        cur = self.root\n        for ch in word: cur = cur.setdefault(ch, {})\n        cur["#"] = True\n    def search(self, word: str) -> bool:\n        cur = self.root\n        for ch in word:\n            if ch not in cur: return False\n            cur = cur[ch]\n        return "#" in cur\n    def starts_with(self, prefix: str) -> bool:\n        cur = self.root\n        for ch in prefix:\n            if ch not in cur: return False\n            cur = cur[ch]\n        return True``` Operations run in O(L) time where L is the word length.
+
+Human: How do you count the number of islands in a 2D grid in Python?
+Tiny Brain: Scan the grid and sink connected land ('1' to '0') using DFS or BFS whenever a new land cell is met: ```python\ndef num_islands(grid):\n    if not grid: return 0\n    rows, cols = len(grid), len(grid[0])\n    count = 0\n    def sink(r, c):\n        if 0 <= r < rows and 0 <= c < cols and grid[r][c] == "1":\n            grid[r][c] = "0"\n            for dr, dc in [(1,0),(-1,0),(0,1),(0,-1)]: sink(r + dr, c + dc)\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == "1": count += 1; sink(r, c)\n    return count``` It runs in O(M*N) time and O(M*N) space.
+
+Human: How do you detect a cycle in a directed graph using Kahn's algorithm in Python?
+Tiny Brain: Count in-degrees for all nodes, push nodes with in-degree 0 into a queue, and verify if all nodes are visited during BFS: ```python\nfrom collections import deque, defaultdict\ndef has_cycle(num_nodes, edges):\n    in_deg = [0] * num_nodes\n    adj = defaultdict(list)\n    for u, v in edges: adj[u].append(v); in_deg[v] += 1\n    q = deque([i for i in range(num_nodes) if in_deg[i] == 0])\n    visited = 0\n    while q:\n        u = q.popleft()\n        visited += 1\n        for v in adj[u]:\n            in_deg[v] -= 1\n            if in_deg[v] == 0: q.append(v)\n    return visited != num_nodes``` It detects cycles in O(V + E) time.
+
+Human: How do you implement Dijkstra's shortest path algorithm in Python?
+Tiny Brain: Use a min-heap priority queue to greedily expand the lowest distance node and relax outgoing edges: ```python\nimport heapq\ndef dijkstra(graph, start):\n    dist = {start: 0}\n    pq = [(0, start)]\n    while pq:\n        d, u = heapq.heappop(pq)\n        if d > dist.get(u, float("inf")): continue\n        for v, weight in graph.get(u, []):\n            if d + weight < dist.get(v, float("inf")):\n                dist[v] = d + weight\n                heapq.heappush(pq, (d + weight, v))\n    return dist``` It executes in O((V + E) log V) time.
+
+Human: How do you implement Disjoint Set Union (Union-Find) with path compression in Python?
+Tiny Brain: Maintain a parent array with recursive path compression and rank-based union: ```python\nclass DSU:\n    def __init__(self, n):\n        self.parent = list(range(n))\n        self.rank = [0] * n\n    def find(self, i):\n        if self.parent[i] != i:\n            self.parent[i] = self.find(self.parent[i])\n        return self.parent[i]\n    def union(self, x, y):\n        rx, ry = self.find(x), self.find(y)\n        if rx == ry: return False\n        if self.rank[rx] < self.rank[ry]: rx, ry = ry, rx\n        self.parent[ry] = rx\n        if self.rank[rx] == self.rank[ry]: self.rank[rx] += 1\n        return True``` Find and union run in nearly O(1) inverse Ackermann time alpha(N).
+
+Human: How do you solve the Next Greater Element problem using a monotonic stack in Python?
+Tiny Brain: Traverse the array and use a decreasing stack to resolve the next greater element for each index: ```python\ndef next_greater_elements(nums):\n    res = [-1] * len(nums)\n    stack = []\n    for i, num in enumerate(nums):\n        while stack and nums[stack[-1]] < num:\n            res[stack.pop()] = num\n        stack.append(i)\n    return res``` Every element is pushed and popped at most once in O(n) time and O(n) space.
+
+Human: How do you solve the Daily Temperatures problem in Python?
+Tiny Brain: Use a monotonic decreasing stack of indices to compute how many days you must wait for a warmer temperature: ```python\ndef daily_temperatures(temperatures):\n    res = [0] * len(temperatures)\n    stack = []\n    for i, t in enumerate(temperatures):\n        while stack and temperatures[stack[-1]] < t:\n            prev = stack.pop()\n            res[prev] = i - prev\n        stack.append(i)\n    return res``` It operates in linear O(n) time and O(n) space.
+
+Human: How do you find all subsets of an array (Power Set) in Python?
+Tiny Brain: Use backtracking by choosing to either include or exclude the current element at each step: ```python\ndef subsets(nums):\n    res = []\n    def backtrack(idx, path):\n        res.append(path[:])\n        for i in range(idx, len(nums)):\n            path.append(nums[i])\n            backtrack(i + 1, path)\n            path.pop()\n    backtrack(0, [])\n    return res``` It generates all 2^n subsets in O(n * 2^n) time.
+
+Human: How do you generate all permutations of an array in Python?
+Tiny Brain: Use backtracking with a boolean used array or swap elements in-place to explore all n! arrangements: ```python\ndef permutations(nums):\n    res = []\n    def backtrack(path, used):\n        if len(path) == len(nums):\n            res.append(path[:]); return\n        for i in range(len(nums)):\n            if not used[i]:\n                used[i] = True\n                backtrack(path + [nums[i]], used)\n                used[i] = False\n    backtrack([], [False] * len(nums))\n    return res``` It produces all permutations in O(n * n!) time.
+
+Human: How do you solve the Combination Sum problem in Python?
+Tiny Brain: Sort candidates and backtrack, allowing candidates[i] to be reused while pruning paths when the sum exceeds target: ```python\ndef combination_sum(candidates, target):\n    res = []\n    def backtrack(start, remain, path):\n        if remain == 0: res.append(path[:]); return\n        for i in range(start, len(candidates)):\n            if candidates[i] > remain: break\n            backtrack(i, remain - candidates[i], path + [candidates[i]])\n    candidates.sort()\n    backtrack(0, target, [])\n    return res``` It runs in O(2^target) worst-case time with O(target) recursion depth.
+
+Human: How do you find the single number in an array where every other element appears twice in Python?
+Tiny Brain: XOR all numbers together; identical numbers cancel out to 0 (a ^ a = 0), leaving only the unique number: `def single_number(nums): from functools import reduce; import operator; return reduce(operator.xor, nums)`. This runs in O(n) time and O(1) space.
+
+Human: How do you count the number of 1 bits (Hamming Weight) in Python?
+Tiny Brain: Use Brian Kernighan's algorithm `n = n & (n - 1)`, which clears the lowest set bit in each iteration: ```python\ndef hamming_weight(n: int) -> int:\n    count = 0\n    while n:\n        n &= (n - 1)\n        count += 1\n    return count``` It runs in O(k) time where k is the count of set bits.
+
+Human: How do you reverse words in a string in Python?
+Tiny Brain: Split the string on whitespace, reverse the resulting list of words, and join them with a single space: `def reverse_words(s: str) -> str: return " ".join(s.split()[::-1])`. Splitting on whitespace automatically trims leading, trailing, and duplicate spaces.
+
+Human: How do you check if two strings are anagrams in Python?
+Tiny Brain: Count character frequencies with collections.Counter and compare equality: `from collections import Counter; is_anagram = lambda s, t: Counter(s) == Counter(t)`. This runs in O(n) time and O(alphabet) space.
+
+Human: How do you find the longest common prefix of a list of strings in Python?
+Tiny Brain: Sort the array lexicographically and compare only the first and last strings, since they are the most divergent: ```python\ndef longest_common_prefix(strs):\n    if not strs: return ""\n    strs.sort()\n    s1, s2 = strs[0], strs[-1]\n    i = 0\n    while i < len(s1) and i < len(s2) and s1[i] == s2[i]: i += 1\n    return s1[:i]``` It achieves O(N log N * M) sorting time and O(1) auxiliary space.
+
+Human: How do you rotate an array to the right by k steps in Python?
+Tiny Brain: Normalize k with k % len(nums) and reverse the whole array, followed by reversing the first k and remaining elements: ```python\ndef rotate(nums, k):\n    k %= len(nums)\n    def rev(l, r):\n        while l < r: nums[l], nums[r] = nums[r], nums[l]; l += 1; r -= 1\n    rev(0, len(nums) - 1)\n    rev(0, k - 1)\n    rev(k, len(nums) - 1)``` It achieves O(n) time and O(1) in-place memory.
+
+Human: How do you merge two sorted arrays in-place in Python?
+Tiny Brain: Fill the array backwards from the end using three pointers to avoid overwriting elements in nums1: ```python\ndef merge_sorted(nums1, m, nums2, n):\n    p1, p2, p = m - 1, n - 1, m + n - 1\n    while p2 >= 0:\n        if p1 >= 0 and nums1[p1] > nums2[p2]:\n            nums1[p] = nums1[p1]; p1 -= 1\n        else:\n            nums1[p] = nums2[p2]; p2 -= 1\n        p -= 1``` It runs in O(m + n) time and O(1) extra space.
+
+Human: How do you move all zeroes to the end of an array in Python?
+Tiny Brain: Use two pointers: a slow pointer pointing to the next non-zero insertion index and a fast pointer scanning the array: ```python\ndef move_zeroes(nums):\n    slow = 0\n    for fast in range(len(nums)):\n        if nums[fast] != 0:\n            nums[slow], nums[fast] = nums[fast], nums[slow]\n            slow += 1``` It takes O(n) time and O(1) extra space.
+
+Human: How do you compute product of array except self in O(n) without division in Python?
+Tiny Brain: Calculate prefix products in a first pass, then multiply running suffix products in a backward pass: ```python\ndef product_except_self(nums):\n    n = len(nums)\n    res = [1] * n\n    prefix = 1\n    for i in range(n):\n        res[i] = prefix; prefix *= nums[i]\n    suffix = 1\n    for i in range(n - 1, -1, -1):\n        res[i] *= suffix; suffix *= nums[i]\n    return res``` It runs in O(n) time with O(1) auxiliary space beyond the output.
+
+Human: How do you find the middle of a singly linked list in Python?
+Tiny Brain: Advance slow by 1 step and fast by 2 steps; when fast reaches the end, slow is at the middle: ```python\ndef middle_node(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next; fast = fast.next.next\n    return slow``` It runs in O(n) time and O(1) space.
+
+Human: How do you remove the Nth node from the end of a linked list in Python?
+Tiny Brain: Advance a fast pointer n steps ahead, then move both fast and slow together until fast reaches the last node: ```python\ndef remove_nth_from_end(head, n):\n    dummy = ListNode(0, head)\n    slow = fast = dummy\n    for _ in range(n + 1): fast = fast.next\n    while fast:\n        slow = slow.next; fast = fast.next\n    slow.next = slow.next.next\n    return dummy.next``` It operates in a single pass of O(n) time and O(1) space.
+
+Human: How do you check if a linked list is a palindrome in Python?
+Tiny Brain: Find the middle using fast and slow pointers, reverse the second half, and compare values node by node: ```python\ndef is_palindrome_list(head):\n    slow = fast = head\n    while fast and fast.next: slow = slow.next; fast = fast.next.next\n    prev = None\n    while slow:\n        nxt = slow.next; slow.next = prev; prev = slow; slow = nxt\n    while prev:\n        if prev.val != head.val: return False\n        prev = prev.next; head = head.next\n    return True``` It achieves O(n) time and O(1) space.
+
+Human: How do you find the Kth largest element in an array in Python?
+Tiny Brain: Use a min-heap of size k to keep the k largest elements seen so far, or use quickselect: ```python\nimport heapq\ndef find_kth_largest(nums, k):\n    return heapq.nlargest(k, nums)[-1]``` Heap-based selection takes O(n log k) time and O(k) memory.
+
+Human: How do you find top K frequent elements in Python?
+Tiny Brain: Count frequencies with Counter and use bucket sort where index represents frequency: ```python\nfrom collections import Counter\ndef top_k_frequent(nums, k):\n    counts = Counter(nums)\n    buckets = [[] for _ in range(len(nums) + 1)]\n    for num, freq in counts.items(): buckets[freq].append(num)\n    res = []\n    for b in reversed(buckets):\n        res.extend(b)\n        if len(res) >= k: return res[:k]``` Bucket sort yields strictly O(n) time and space.
+
+Human: How do you implement a Min Stack in Python?
+Tiny Brain: Store tuples of (value, current_min) in the main stack so retrieval of the minimum is always O(1): ```python\nclass MinStack:\n    def __init__(self):\n        self.stack = []\n    def push(self, val: int) -> None:\n        cur_min = min(val, self.stack[-1][1] if self.stack else val)\n        self.stack.append((val, cur_min))\n    def pop(self) -> None: self.stack.pop()\n    def top(self) -> int: return self.stack[-1][0]\n    def get_min(self) -> int: return self.stack[-1][1]``` All operations run in O(1) time.
+
+Human: How do you implement a queue using two stacks in Python?
+Tiny Brain: Push items into an input stack; when popping or peeking, if the output stack is empty, transfer all elements from input to output: ```python\nclass MyQueue:\n    def __init__(self): self.s1, self.s2 = [], []\n    def push(self, x: int) -> None: self.s1.append(x)\n    def pop(self) -> int:\n        self.peek(); return self.s2.pop()\n    def peek(self) -> int:\n        if not self.s2:\n            while self.s1: self.s2.append(self.s1.pop())\n        return self.s2[-1]\n    def empty(self) -> bool: return not self.s1 and not self.s2``` Operations have an amortized O(1) time complexity.
+
+Human: How do you calculate Fibonacci numbers with matrix exponentiation in Python?
+Tiny Brain: Raise the transition matrix [[1, 1], [1, 0]] to the power n using repeated squaring in O(log n) time: ```python\ndef fib_matrix(n):\n    if n <= 0: return 0\n    def mul(A, B):\n        return [[A[0][0]*B[0][0]+A[0][1]*B[1][0], A[0][0]*B[0][1]+A[0][1]*B[1][1]],\n                [A[1][0]*B[0][0]+A[1][1]*B[1][0], A[1][0]*B[0][1]+A[1][1]*B[1][1]]]\n    def power(M, p):\n        res = [[1, 0], [0, 1]]\n        while p:\n            if p % 2: res = mul(res, M)\n            M = mul(M, M); p //= 2\n        return res\n    return power([[1, 1], [1, 0]], n - 1)[0][0]``` It runs in O(log n) time and O(1) space.
+
+Human: How do you solve the Word Search problem on a grid in Python?
+Tiny Brain: Iterate over every cell and use recursive backtracking DFS with a set or in-place character mask to avoid revisiting cells: ```python\ndef exist(board, word):\n    rows, cols = len(board), len(board[0])\n    def dfs(r, c, k):\n        if k == len(word): return True\n        if not (0 <= r < rows and 0 <= c < cols) or board[r][c] != word[k]: return False\n        tmp, board[r][c] = board[r][c], "#"\n        found = any(dfs(r + dr, c + dc, k + 1) for dr, dc in [(0,1),(0,-1),(1,0),(-1,0)])\n        board[r][c] = tmp\n        return found\n    return any(dfs(r, c, 0) for r in range(rows) for c in range(cols))``` It takes O(N * 4^L) worst-case time.
+
+Human: How do you check if a graph is bipartite in Python?
+Tiny Brain: Color vertices using BFS or DFS with alternating colors (0 and 1); if any adjacent node has the same color, it is not bipartite: ```python\nfrom collections import deque\ndef is_bipartite(graph):\n    color = {}\n    for i in range(len(graph)):\n        if i not in color:\n            q = deque([i]); color[i] = 0\n            while q:\n                node = q.popleft()\n                for neighbor in graph[node]:\n                    if neighbor not in color:\n                        color[neighbor] = 1 - color[node]; q.append(neighbor)\n                    elif color[neighbor] == color[node]: return False\n    return True``` It checks the graph in O(V + E) time.
+
+Human: How do you find the course schedule topological order in Python?
+Tiny Brain: Build an adjacency list and in-degree array, queue courses with in-degree 0, and append to result as prerequisites resolve: ```python\nfrom collections import deque, defaultdict\ndef find_order(num_courses, prereqs):\n    adj = defaultdict(list)\n    in_deg = [0] * num_courses\n    for dest, src in prereqs: adj[src].append(dest); in_deg[dest] += 1\n    q = deque([i for i in range(num_courses) if in_deg[i] == 0])\n    order = []\n    while q:\n        c = q.popleft(); order.append(c)\n        for nxt in adj[c]:\n            in_deg[nxt] -= 1\n            if in_deg[nxt] == 0: q.append(nxt)\n    return order if len(order) == num_courses else []``` It runs in O(V + E) time.
+
+Human: How do you solve the N-Queens puzzle in Python?
+Tiny Brain: Place queens row by row while tracking attacked columns and diagonals (r - c and r + c) using sets: ```python\ndef solve_n_queens(n):\n    cols, diag1, diag2, res = set(), set(), set(), []\n    def backtrack(r, state):\n        if r == n:\n            res.append(["".join(row) for row in state]); return\n        for c in range(n):\n            if c in cols or (r - c) in diag1 or (r + c) in diag2: continue\n            cols.add(c); diag1.add(r - c); diag2.add(r + c)\n            state[r][c] = "Q"\n            backtrack(r + 1, state)\n            state[r][c] = "."\n            cols.remove(c); diag1.remove(r - c); diag2.remove(r + c)\n    backtrack(0, [["."] * n for _ in range(n)])\n    return res``` It finds all valid configurations in O(N!) time.
+Human: How do you solve the 0/1 Knapsack problem in C++?
+Tiny Brain: Build a 1D DP table updated in reverse order from capacity down to item weight: ```cpp\nint knapsack(const std::vector<int>& weights, const std::vector<int>& values, int W) {\n    std::vector<int> dp(W + 1, 0);\n    for (size_t i = 0; i < weights.size(); ++i)\n        for (int w = W; w >= weights[i]; --w)\n            dp[w] = std::max(dp[w], dp[w - weights[i]] + values[i]);\n    return dp[W];\n}``` It takes O(N*W) time and O(W) auxiliary space.
+
+Human: How do you solve Coin Change in JavaScript?
+Tiny Brain: Initialize a DP array of length amount + 1 with Infinity, setting dp[0] to 0: ```javascript\nfunction coinChange(coins, amount) {\n    const dp = new Array(amount + 1).fill(Infinity);\n    dp[0] = 0;\n    for (let i = 1; i <= amount; i++)\n        for (const c of coins)\n            if (i >= c) dp[i] = Math.min(dp[i], dp[i - c] + 1);\n    return dp[amount] === Infinity ? -1 : dp[amount];\n}``` It takes O(amount * len(coins)) time and O(amount) space.
+
+Human: How do you find the Longest Increasing Subsequence in C++?
+Tiny Brain: Maintain a tails vector and use std::lower_bound to update or append values in O(log n): ```cpp\nint lengthOfLIS(const std::vector<int>& nums) {\n    std::vector<int> tails;\n    for (int x : nums) {\n        auto it = std::lower_bound(tails.begin(), tails.end(), x);\n        if (it == tails.end()) tails.push_back(x);\n        else *it = x;\n    }\n    return tails.size();\n}``` It achieves O(n log n) runtime and O(n) memory.
+
+Human: How do you solve the House Robber problem in Go?
+Tiny Brain: Track the last two robber sums iteratively without allocating an array: ```go\nfunc rob(nums []int) int {\n    prev1, prev2 := 0, 0\n    for _, num := range nums {\n        if cur := prev2 + num; cur > prev1 {\n            prev1, prev2 = cur, prev1\n        } else {\n            prev2 = prev1\n        }\n    }\n    return prev1\n}``` It operates in O(n) time and O(1) space.
+
+Human: How do you find the maximum subarray sum in C++?
+Tiny Brain: Implement Kadane's algorithm by tracking the running sum and recording the global maximum: ```cpp\nint maxSubArray(const std::vector<int>& nums) {\n    int cur = 0, maxVal = nums[0];\n    for (int x : nums) {\n        cur = std::max(x, cur + x);\n        maxVal = std::max(maxVal, cur);\n    }\n    return maxVal;\n}``` It runs in O(n) time and O(1) space.
+
+Human: How do you find the container with most water in C++?
+Tiny Brain: Move left and right boundary pointers inward from both ends of the heights vector: ```cpp\nint maxArea(const std::vector<int>& height) {\n    int l = 0, r = height.size() - 1, maxA = 0;\n    while (l < r) {\n        maxA = std::max(maxA, std::min(height[l], height[r]) * (r - l));\n        if (height[l] < height[r]) l++; else r--;\n    }\n    return maxA;\n}``` It runs in O(n) time and O(1) space.
+
+Human: How do you solve Trapping Rain Water in C++?
+Tiny Brain: Maintain running maximum boundaries from left and right with two pointers: ```cpp\nint trap(const std::vector<int>& height) {\n    int l = 0, r = height.size() - 1, maxL = 0, maxR = 0, water = 0;\n    while (l < r) {\n        if (height[l] < height[r]) {\n            maxL = std::max(maxL, height[l]); water += maxL - height[l++];\n        } else {\n            maxR = std::max(maxR, height[r]); water += maxR - height[r--];\n        }\n    }\n    return water;\n}``` It runs in O(n) time and O(1) auxiliary space.
+
+Human: How do you solve 3Sum in JavaScript?
+Tiny Brain: Sort the array, loop through each index, and use two pointers to converge on sums of zero: ```javascript\nfunction threeSum(nums) {\n    nums.sort((a, b) => a - b);\n    const res = [];\n    for (let i = 0; i < nums.length - 2; i++) {\n        if (i > 0 && nums[i] === nums[i - 1]) continue;\n        let l = i + 1, r = nums.length - 1;\n        while (l < r) {\n            const sum = nums[i] + nums[l] + nums[r];\n            if (sum === 0) {\n                res.push([nums[i], nums[l], nums[r]]);\n                while (l < r && nums[l] === nums[l + 1]) l++;\n                while (l < r && nums[r] === nums[r - 1]) r--;\n                l++; r--;\n            } else if (sum < 0) l++; else r--;\n        }\n    }\n    return res;\n}``` It runs in O(n^2) time and O(1) extra space.
+
+Human: How do you invert a binary tree in C++?
+Tiny Brain: Recursively swap left and right pointers for each visited node: ```cpp\nstruct TreeNode { int val; TreeNode *left, *right; };\nTreeNode* invertTree(TreeNode* root) {\n    if (!root) return nullptr;\n    std::swap(root->left, root->right);\n    invertTree(root->left); invertTree(root->right);\n    return root;\n}``` It runs in O(n) time and O(h) stack space.
+
+Human: How do you invert a binary tree in Go?
+Tiny Brain: Recursively swap the left and right child pointers of each node: ```go\ntype TreeNode struct { Val int; Left, Right *TreeNode }\nfunc invertTree(root *TreeNode) *TreeNode {\n    if root == nil { return nil }\n    root.Left, root.Right = invertTree(root.Right), invertTree(root.Left)\n    return root\n}``` It visits every node in O(n) time.
+
+Human: How do you find the maximum depth of a binary tree in Java?
+Tiny Brain: Compute 1 plus the maximum depth of left and right subtrees recursively: ```java\npublic int maxDepth(TreeNode root) {\n    if (root == null) return 0;\n    return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));\n}``` It operates in O(n) time and O(h) recursion space.
+
+Human: How do you validate a binary search tree in Java?
+Tiny Brain: Pass valid lower and upper bounds through recursive calls: ```java\npublic boolean isValidBST(TreeNode root) { return check(root, null, null); }\nprivate boolean check(TreeNode node, Integer min, Integer max) {\n    if (node == null) return true;\n    if ((min != null && node.val <= min) || (max != null && node.val >= max)) return false;\n    return check(node.left, min, node.val) && check(node.right, node.val, max);\n}``` It verifies the BST in O(n) time and O(h) space.
+
+Human: How do you find the lowest common ancestor in a BST in Python?
+Tiny Brain: Exploit the BST sorting property: if both p and q are smaller than root, go left; if both are larger, go right; otherwise root is the split point: ```python\ndef lowest_common_ancestor_bst(root, p, q):\n    while root:\n        if p.val < root.val and q.val < root.val: root = root.left\n        elif p.val > root.val and q.val > root.val: root = root.right\n        else: return root``` It runs iteratively in O(h) time and O(1) space.
+
+Human: How do you perform a level order traversal on a binary tree in C++?
+Tiny Brain: Enqueue nodes into an std::queue and process all nodes of the current level in a loop: ```cpp\nstd::vector<std::vector<int>> levelOrder(TreeNode* root) {\n    if (!root) return {};\n    std::vector<std::vector<int>> res;\n    std::queue<TreeNode*> q; q.push(root);\n    while (!q.empty()) {\n        int sz = q.size();\n        std::vector<int> level;\n        for (int i = 0; i < sz; ++i) {\n            TreeNode* n = q.front(); q.pop();\n            level.push_back(n->val);\n            if (n->left) q.push(n->left);\n            if (n->right) q.push(n->right);\n        }\n        res.push_back(level);\n    }\n    return res;\n}``` It runs in O(n) time and O(w) memory.
+
+Human: How do you find the diameter of a binary tree in Java?
+Tiny Brain: Compute the height of each node recursively while updating a global diameter maximum: ```java\nclass Solution {\n    int maxD = 0;\n    public int diameterOfBinaryTree(TreeNode root) {\n        height(root); return maxD;\n    }\n    private int height(TreeNode node) {\n        if (node == null) return 0;\n        int l = height(node.left), r = height(node.right);\n        maxD = Math.max(maxD, l + r);\n        return 1 + Math.max(l, r);\n    }\n}``` It runs in O(n) time and O(h) space.
+
+Human: How do you count the number of islands in C++?
+Tiny Brain: Traverse the grid and sink connected land with a recursive DFS upon finding '1': ```cpp\nvoid sink(std::vector<std::vector<char>>& grid, int r, int c) {\n    if (r < 0 || r >= grid.size() || c < 0 || c >= grid[0].size() || grid[r][c] != '1') return;\n    grid[r][c] = '0';\n    sink(grid, r + 1, c); sink(grid, r - 1, c);\n    sink(grid, r, c + 1); sink(grid, r, c - 1);\n}\nint numIslands(std::vector<std::vector<char>>& grid) {\n    int count = 0;\n    for (size_t r = 0; r < grid.size(); ++r)\n        for (size_t c = 0; c < grid[0].size(); ++c)\n            if (grid[r][c] == '1') { count++; sink(grid, r, c); }\n    return count;\n}``` It runs in O(M*N) time and O(M*N) stack space.
+
+Human: How do you detect a cycle in a directed graph in C++?
+Tiny Brain: Use DFS with three node states (unvisited, visiting, visited) to detect back-edges: ```cpp\nbool dfs(int u, const std::vector<std::vector<int>>& adj, std::vector<int>& state) {\n    state[u] = 1;\n    for (int v : adj[u]) {\n        if (state[v] == 1) return true;\n        if (state[v] == 0 && dfs(v, adj, state)) return true;\n    }\n    state[u] = 2;\n    return false;\n}``` It runs in O(V + E) time.
+
+Human: How do you implement Dijkstra's algorithm in C++?
+Tiny Brain: Use std::priority_queue with greater<pair<int, int>> to extract the minimum distance node: ```cpp\nstd::vector<int> dijkstra(int n, int start, const std::vector<std::vector<std::pair<int, int>>>& adj) {\n    std::vector<int> dist(n, 1e9); dist[start] = 0;\n    std::priority_queue<std::pair<int, int>, std::vector<std::pair<int, int>>, std::greater<>> pq;\n    pq.push({0, start});\n    while (!pq.empty()) {\n        auto [d, u] = pq.top(); pq.pop();\n        if (d > dist[u]) continue;\n        for (auto& [v, w] : adj[u])\n            if (d + w < dist[v]) { dist[v] = d + w; pq.push({dist[v], v}); }\n    }\n    return dist;\n}``` It runs in O((V + E) log V) time.
+
+Human: How do you implement Union-Find in Go?
+Tiny Brain: Use slice-based parent pointers with recursive path compression and rank balance: ```go\ntype DSU struct { parent, rank []int }\nfunc NewDSU(n int) *DSU {\n    p, r := make([]int, n), make([]int, n)\n    for i := range p { p[i] = i }\n    return &DSU{p, r}\n}\nfunc (d *DSU) Find(i int) int {\n    if d.parent[i] != i { d.parent[i] = d.Find(d.parent[i]) }\n    return d.parent[i]\n}\nfunc (d *DSU) Union(i, j int) bool {\n    ri, rj := d.Find(i), d.Find(j)\n    if ri == rj { return false }\n    if d.rank[ri] < d.rank[rj] { ri, rj = rj, ri }\n    d.parent[rj] = ri\n    if d.rank[ri] == d.rank[rj] { d.rank[ri]++ }\n    return true\n}``` It achieves near O(1) amortized operations.
+
+Human: How do you solve Next Greater Element in C++?
+Tiny Brain: Use an std::stack to store indices and pop elements smaller than the current number: ```cpp\nstd::vector<int> nextGreaterElements(const std::vector<int>& nums) {\n    std::vector<int> res(nums.size(), -1);\n    std::stack<int> s;\n    for (size_t i = 0; i < nums.size(); ++i) {\n        while (!s.empty() && nums[s.top()] < nums[i]) {\n            res[s.top()] = nums[i]; s.pop();\n        }\n        s.push(i);\n    }\n    return res;\n}``` It runs in O(n) time and O(n) space.
+
+Human: How do you solve Daily Temperatures in C++?
+Tiny Brain: Use a monotonic decreasing stack to record day offsets when a warmer temperature appears: ```cpp\nstd::vector<int> dailyTemperatures(const std::vector<int>& temperatures) {\n    std::vector<int> res(temperatures.size(), 0);\n    std::stack<int> s;\n    for (size_t i = 0; i < temperatures.size(); ++i) {\n        while (!s.empty() && temperatures[s.top()] < temperatures[i]) {\n            int prev = s.top(); s.pop(); res[prev] = i - prev;\n        }\n        s.push(i);\n    }\n    return res;\n}``` It takes O(n) time and O(n) space.
+
+Human: How do you generate all subsets of a vector in C++?
+Tiny Brain: Backtrack through indices by including the current element, recursing, and popping: ```cpp\nvoid backtrack(int idx, const std::vector<int>& nums, std::vector<int>& path, std::vector<std::vector<int>>& res) {\n    res.push_back(path);\n    for (size_t i = idx; i < nums.size(); ++i) {\n        path.push_back(nums[i]); backtrack(i + 1, nums, path, res); path.pop_back();\n    }\n}``` It generates all 2^n subsets in O(n * 2^n) time.
+
+Human: How do you generate permutations of a vector in C++?
+Tiny Brain: Use std::next_permutation after sorting or write recursive swap-based backtracking: ```cpp\nstd::vector<std::vector<int>> permute(std::vector<int> nums) {\n    std::vector<std::vector<int>> res;\n    std::sort(nums.begin(), nums.end());\n    do { res.push_back(nums); } while (std::next_permutation(nums.begin(), nums.end()));\n    return res;\n}``` It generates all arrangements in O(n * n!) time.
+
+Human: How do you solve Single Number using XOR in C++?
+Tiny Brain: Accumulate XOR across the entire vector using std::accumulate: ```cpp\nint singleNumber(const std::vector<int>& nums) {\n    return std::accumulate(nums.begin(), nums.end(), 0, std::bit_xor<int>());\n}``` It runs in O(n) time and O(1) space.
+
+Human: How do you count set bits in Go?
+Tiny Brain: Use Brian Kernighan's bitwise clearing algorithm or bits.OnesCount: ```go\nfunc hammingWeight(n uint32) int {\n    count := 0\n    for n > 0 {\n        n &= (n - 1)\n        count++\n    }\n    return count\n}``` It operates in O(number of 1s) time and O(1) space.
+
+Human: How do you reverse words in a string in JavaScript?
+Tiny Brain: Split on regular expression whitespace, reverse the token array, and join: `function reverseWords(s) { return s.trim().split(/\s+/).reverse().join(" "); }`. This executes in O(n) time and space.
+
+Human: How do you check if two strings are anagrams in JavaScript?
+Tiny Brain: Check string lengths and frequency-count characters with a 26-element integer array: ```javascript\nfunction isAnagram(s, t) {\n    if (s.length !== t.length) return false;\n    const counts = new Array(26).fill(0);\n    for (let i = 0; i < s.length; i++) {\n        counts[s.charCodeAt(i) - 97]++;\n        counts[t.charCodeAt(i) - 97]--;\n    }\n    return counts.every(c => c === 0);\n}``` It runs in O(n) time and O(1) auxiliary space.
+
+Human: How do you find the longest common prefix in JavaScript?
+Tiny Brain: Sort the array of strings and compare matching characters between the first and last strings: ```javascript\nfunction longestCommonPrefix(strs) {\n    if (!strs.length) return "";\n    strs.sort();\n    const s1 = strs[0], s2 = strs[strs.length - 1];\n    let i = 0;\n    while (i < s1.length && i < s2.length && s1[i] === s2[i]) i++;\n    return s1.slice(0, i);\n}``` It runs in O(N log N * M) time and O(1) space.
+
+Human: How do you rotate a slice in Go by k positions?
+Tiny Brain: Reverse the entire slice, then reverse the first k and remaining elements: ```go\nfunc rotate(nums []int, k int) {\n    k %= len(nums)\n    rev := func(l, r int) {\n        for l < r { nums[l], nums[r] = nums[r], nums[l]; l++; r-- }\n    }\n    rev(0, len(nums)-1); rev(0, k-1); rev(k, len(nums)-1)\n}``` It takes O(n) time and O(1) space.
+
+Human: How do you merge two sorted arrays in Java?
+Tiny Brain: Iterate from the end using three pointers, placing the larger value at the rear: ```java\npublic void merge(int[] nums1, int m, int[] nums2, int n) {\n    int p1 = m - 1, p2 = n - 1, p = m + n - 1;\n    while (p2 >= 0) {\n        if (p1 >= 0 && nums1[p1] > nums2[p2]) nums1[p--] = nums1[p1--];\n        else nums1[p--] = nums2[p2--];\n    }\n}``` It operates in O(m + n) time and O(1) space.
+
+Human: How do you move zeroes to the end of an array in C++?
+Tiny Brain: Use std::remove or two pointers to shift non-zeroes forward and fill trailing positions with zero: ```cpp\nvoid moveZeroes(std::vector<int>& nums) {\n    int slow = 0;\n    for (size_t fast = 0; fast < nums.size(); ++fast)\n        if (nums[fast] != 0) std::swap(nums[slow++], nums[fast]);\n}``` It takes O(n) time and O(1) extra space.
+
+Human: How do you compute product of array except self in C++?
+Tiny Brain: Build prefix products directly in the output vector, then multiply running suffix products in reverse: ```cpp\nstd::vector<int> productExceptSelf(const std::vector<int>& nums) {\n    int n = nums.size();\n    std::vector<int> res(n, 1);\n    for (int i = 1; i < n; ++i) res[i] = res[i - 1] * nums[i - 1];\n    int suffix = 1;\n    for (int i = n - 1; i >= 0; --i) { res[i] *= suffix; suffix *= nums[i]; }\n    return res;\n}``` It takes O(n) time and O(1) auxiliary space beyond the output.
+
+Human: How do you find the middle of a linked list in C++?
+Tiny Brain: Advance a fast pointer by two nodes and a slow pointer by one node: ```cpp\nListNode* middleNode(ListNode* head) {\n    ListNode *slow = head, *fast = head;\n    while (fast && fast->next) { slow = slow->next; fast = fast->next->next; }\n    return slow;\n}``` It operates in O(n) time and O(1) space.
+
+Human: How do you remove the Nth node from the end of a linked list in Java?
+Tiny Brain: Use a dummy head and advance a fast pointer n+1 nodes ahead before walking both pointers together: ```java\npublic ListNode removeNthFromEnd(ListNode head, int n) {\n    ListNode dummy = new ListNode(0, head), slow = dummy, fast = dummy;\n    for (int i = 0; i <= n; i++) fast = fast.next;\n    while (fast != null) { slow = slow.next; fast = fast.next; }\n    slow.next = slow.next.next;\n    return dummy.next;\n}``` It runs in O(n) time and O(1) memory.
+
+Human: How do you check if a linked list is a palindrome in Java?
+Tiny Brain: Find the middle node, reverse the second half in-place, and compare corresponding values: ```java\npublic boolean isPalindrome(ListNode head) {\n    ListNode slow = head, fast = head;\n    while (fast != null && fast.next != null) { slow = slow.next; fast = fast.next.next; }\n    ListNode prev = null;\n    while (slow != null) { ListNode nxt = slow.next; slow.next = prev; prev = slow; slow = nxt; }\n    while (prev != null) {\n        if (head.val != prev.val) return false;\n        head = head.next; prev = prev.next;\n    }\n    return true;\n}``` It takes O(n) time and O(1) space.
+
+Human: How do you find the Kth largest element in C++?
+Tiny Brain: Use std::priority_queue with greater<int> to maintain a min-heap of size k, or use std::nth_element: ```cpp\nint findKthLargest(std::vector<int>& nums, int k) {\n    std::nth_element(nums.begin(), nums.end() - k, nums.end());\n    return *(nums.end() - k);\n}``` Quickselect using std::nth_element runs in O(n) average time and O(1) space.
+
+Human: How do you implement a Min Stack in C++?
+Tiny Brain: Store value and current minimum pairs in an std::stack: ```cpp\nclass MinStack {\n    std::stack<std::pair<int, int>> st;\npublic:\n    void push(int val) {\n        int curMin = st.empty() ? val : std::min(val, st.top().second);\n        st.push({val, curMin});\n    }\n    void pop() { st.pop(); }\n    int top() { return st.top().first; }\n    int getMin() { return st.top().second; }\n};``` All operations complete in O(1) time and O(n) space.
+
+Human: How do you implement a queue using two stacks in Java?
+Tiny Brain: Push items onto stack1; when popping or peeking, shift elements to stack2 if stack2 is empty: ```java\nclass MyQueue {\n    Stack<Integer> s1 = new Stack<>(), s2 = new Stack<>();\n    public void push(int x) { s1.push(x); }\n    public int pop() { peek(); return s2.pop(); }\n    public int peek() {\n        if (s2.isEmpty()) while (!s1.isEmpty()) s2.push(s1.pop());\n        return s2.peek();\n    }\n    public boolean empty() { return s1.isEmpty() && s2.isEmpty(); }\n}``` Amortized time per operation is O(1).
+
+Human: How do you solve the Word Search problem in C++?
+Tiny Brain: Use recursive backtracking DFS with in-place character masking to prevent revisiting grid cells: ```cpp\nbool dfs(std::vector<std::vector<char>>& b, const std::string& w, int r, int c, int k) {\n    if (k == w.size()) return true;\n    if (r < 0 || r >= b.size() || c < 0 || c >= b[0].size() || b[r][c] != w[k]) return false;\n    char tmp = b[r][c]; b[r][c] = '#';\n    bool found = dfs(b, w, r + 1, c, k + 1) || dfs(b, w, r - 1, c, k + 1) ||\n                 dfs(b, w, r, c + 1, k + 1) || dfs(b, w, r, c - 1, k + 1);\n    b[r][c] = tmp;\n    return found;\n}``` It takes O(N * 4^L) worst-case time.
+
+Human: How do you check if a graph is bipartite in C++?
+Tiny Brain: Perform a BFS/DFS coloring vertices with alternating values 0 and 1: ```cpp\nbool isBipartite(const std::vector<std::vector<int>>& graph) {\n    std::vector<int> color(graph.size(), -1);\n    for (size_t i = 0; i < graph.size(); ++i) {\n        if (color[i] != -1) continue;\n        std::queue<int> q; q.push(i); color[i] = 0;\n        while (!q.empty()) {\n            int u = q.front(); q.pop();\n            for (int v : graph[u]) {\n                if (color[v] == -1) { color[v] = 1 - color[u]; q.push(v); }\n                else if (color[v] == color[u]) return false;\n            }\n        }\n    }\n    return true;\n}``` It checks the entire graph in O(V + E) time.
+
+Human: How do you find the course schedule order in C++?
+Tiny Brain: Build an adjacency list and in-degrees, queue nodes with in-degree 0, and record order as prerequisites clear: ```cpp\nstd::vector<int> findOrder(int n, const std::vector<std::vector<int>>& prereqs) {\n    std::vector<int> inDeg(n, 0), order;\n    std::vector<std::vector<int>> adj(n);\n    for (auto& p : prereqs) { adj[p[1]].push_back(p[0]); inDeg[p[0]]++; }\n    std::queue<int> q;\n    for (int i = 0; i < n; ++i) if (inDeg[i] == 0) q.push(i);\n    while (!q.empty()) {\n        int u = q.front(); q.pop(); order.push_back(u);\n        for (int v : adj[u]) if (--inDeg[v] == 0) q.push(v);\n    }\n    return order.size() == n ? order : std::vector<int>{};\n}``` It runs in O(V + E) time.
+
+Human: How do you solve N-Queens in C++?
+Tiny Brain: Backtrack row by row while tracking columns, main diagonals, and anti-diagonals with unordered sets or bitmasks: ```cpp\nvoid backtrack(int r, int n, std::vector<std::string>& board, std::vector<bool>& col, std::vector<bool>& d1, std::vector<bool>& d2, std::vector<std::vector<std::string>>& res) {\n    if (r == n) { res.push_back(board); return; }\n    for (int c = 0; c < n; ++c) {\n        if (col[c] || d1[r - c + n] || d2[r + c]) continue;\n        col[c] = d1[r - c + n] = d2[r + c] = true;\n        board[r][c] = 'Q';\n        backtrack(r + 1, n, board, col, d1, d2, res);\n        board[r][c] = '.';\n        col[c] = d1[r - c + n] = d2[r + c] = false;\n    }\n}``` It searches the decision tree in O(N!) time.
+
+Human: How do you detect cycles in an undirected graph using DSU in Python?
+Tiny Brain: For each edge (u, v), find roots; if find(u) == find(v), a cycle exists, otherwise union them: ```python\ndef has_cycle_undirected(n, edges):\n    dsu = DSU(n)\n    for u, v in edges:\n        if not dsu.union(u, v): return True\n    return False``` It runs in O(E * alpha(V)) time.
+
+Human: How do you compute the greatest common divisor (GCD) using the Euclidean algorithm in Python?
+Tiny Brain: Repeatedly replace (a, b) with (b, a % b) until b is 0: `def gcd(a, b): return a if b == 0 else gcd(b, a % b)`. It runs in O(log(min(a, b))) time and O(1) space.
+
+Human: How do you generate prime numbers up to n using the Sieve of Eratosthenes in Python?
+Tiny Brain: Maintain a boolean array initialized to True, marking multiples of each discovered prime starting at p*p: ```python\ndef sieve(n):\n    is_prime = [True] * (n + 1)\n    is_prime[0] = is_prime[1] = False\n    for p in range(2, int(n**0.5) + 1):\n        if is_prime[p]:\n            for i in range(p * p, n + 1, p): is_prime[i] = False\n    return [i for i, prime in enumerate(is_prime) if prime]``` It runs in O(n log log n) time and O(n) space.
+
+Human: How do you find the lowest common ancestor in a general binary tree in Java?
+Tiny Brain: Recursively search left and right subtrees; if both calls return non-null, the current root is the LCA: ```java\npublic TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n    if (root == null || root == p || root == q) return root;\n    TreeNode l = lowestCommonAncestor(root.left, p, q), r = lowestCommonAncestor(root.right, p, q);\n    if (l != null && r != null) return root;\n    return l != null ? l : r;\n}``` It operates in O(n) time and O(h) recursion space.
+
+Human: How do you flatten a nested list of integers in Python?
+Tiny Brain: Use a recursive generator that yields from items when they are iterable lists: ```python\ndef flatten(nested):\n    for item in nested:\n        if isinstance(item, list): yield from flatten(item)\n        else: yield item``` It flattens arbitrary depths in O(n) time and O(d) recursion stack.
+
+Human: How do you count frequency of characters in a string in Go?
+Tiny Brain: Iterate over the string and increment values in a map[rune]int: ```go\nfunc countFrequencies(s string) map[rune]int {\n    freq := make(map[rune]int)\n    for _, ch := range s { freq[ch]++ }\n    return freq\n}``` It processes UTF-8 characters cleanly in O(n) time and space.
+
+Human: How do you find the second largest element in an array in Python?
+Tiny Brain: Maintain two variables for first and second largest in a single pass: ```python\ndef second_largest(nums):\n    first = second = float("-inf")\n    for x in nums:\n        if x > first: first, second = x, first\n        elif first > x > second: second = x\n    return second if second != float("-inf") else None``` It runs in O(n) time and O(1) space.
+
+Human: How do you implement a rate limiter using the Token Bucket algorithm in Python?
+Tiny Brain: Track current token count and replenish tokens proportional to elapsed time since last request: ```python\nimport time\nclass TokenBucket:\n    def __init__(self, capacity, fill_rate):\n        self.capacity = capacity\n        self.fill_rate = fill_rate\n        self.tokens = capacity\n        self.last = time.time()\n    def allow(self) -> bool:\n        now = time.time()\n        self.tokens = min(self.capacity, self.tokens + (now - self.last) * self.fill_rate)\n        self.last = now\n        if self.tokens >= 1:\n            self.tokens -= 1\n            return True\n        return False``` Each request decision completes in O(1) time.

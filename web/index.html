@@ -327,6 +327,15 @@
         ></textarea>
         
         <button 
+          type="button" 
+          id="mic-btn" 
+          title="Voice Dictation"
+          class="text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-muted-surface)] w-9 h-9 rounded-[10px] flex items-center justify-center transition shrink-0 mr-1"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m8 0h-8m4-18a3 3 0 00-3 3v5a3 3 0 006 0V6a3 3 0 00-3-3z"/></svg>
+        </button>
+
+        <button 
           type="submit" 
           id="send-btn" 
           title="Send Message"
@@ -449,6 +458,61 @@
       updateThemeUI(willBeDark);
       localStorage.setItem("theme", willBeDark ? "dark" : "light");
     });
+
+    // Voice Dictation (Microphone Speech Recognition)
+    const micBtn = document.getElementById("mic-btn");
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (micBtn && SpeechRec) {
+      const recognition = new SpeechRec();
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.lang = "en-US";
+      let isListening = false;
+
+      recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add("text-[#D97757]", "animate-pulse");
+        micBtn.setAttribute("title", "Listening... (Click to stop)");
+      };
+
+      recognition.onresult = (e) => {
+        let transcript = "";
+        for (let i = e.resultIndex; i < e.results.length; ++i) {
+          transcript += e.results[i][0].transcript;
+        }
+        promptInput.value = transcript;
+        promptInput.style.height = "auto";
+        promptInput.style.height = Math.min(promptInput.scrollHeight, 128) + "px";
+      };
+
+      recognition.onerror = () => {
+        stopListening();
+      };
+
+      recognition.onend = () => {
+        stopListening();
+      };
+
+      function stopListening() {
+        isListening = false;
+        micBtn.classList.remove("text-[#D97757]", "animate-pulse");
+        micBtn.setAttribute("title", "Voice Dictation");
+      }
+
+      micBtn.addEventListener("click", () => {
+        if (isListening) {
+          recognition.stop();
+        } else {
+          try {
+            recognition.start();
+          } catch (err) {
+            console.warn("Recognition start failed:", err);
+          }
+        }
+      });
+    } else if (micBtn) {
+      micBtn.remove();
+    }
 
     async function checkHealth() {
       try {
