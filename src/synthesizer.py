@@ -4,7 +4,7 @@
 # Pure Python, zero dependencies, <1ms execution.
 
 import re
-from typing import Optional, Tuple
+from typing import Optional, Tuple, Dict, Any
 
 LANG_ALIASES = {
     "python": "python", "py": "python", "python3": "python",
@@ -19,633 +19,799 @@ LANG_ALIASES = {
     "bash": "bash", "shell": "bash", "sh": "bash",
 }
 
-# Standard Algorithm & Utility Code Catalog
-# Each entry provides runnable code and an intuitive explanation with time/space complexity.
-CODE_TEMPLATES = {
+
+def format_solution(
+    title: str,
+    approach: str,
+    time_comp: str,
+    space_comp: str,
+    lang: str,
+    code: str,
+    example_in: str,
+    example_out: str,
+) -> str:
+    """Standardizes every programming response into clean Markdown with approach, complexity, code box, and example."""
+    return (
+        f"### 💡 Intuition & Approach: {title}\n"
+        f"{approach}\n\n"
+        f"- **Time Complexity**: `{time_comp}`\n"
+        f"- **Space Complexity**: `{space_comp}`\n\n"
+        f"```{lang}\n"
+        f"{code.strip()}\n"
+        f"```\n\n"
+        f"### 🔍 Example Walkthrough\n"
+        f"- **Input**: `{example_in}`\n"
+        f"- **Output**: `{example_out}`\n"
+    )
+
+
+# Comprehensive Universal Algorithms & Solutions Catalog
+SOLUTIONS = {
     "binary_search": {
-        "python": (
-            "Binary search finds the target in a sorted list by repeatedly halving the search space.\n\n"
-            "```python\n"
-            "def binary_search(nums, target):\n"
-            "    left, right = 0, len(nums) - 1\n"
-            "    while left <= right:\n"
-            "        mid = left + (right - left) // 2\n"
-            "        if nums[mid] == target:\n"
-            "            return mid\n"
-            "        elif nums[mid] < target:\n"
-            "            left = mid + 1\n"
-            "        else:\n"
-            "            right = mid - 1\n"
-            "    return -1\n"
-            "```\n\n"
-            "Complexity: O(log n) time, O(1) space. The calculation `left + (right - left) // 2` avoids integer overflow."
-        ),
-        "javascript": (
-            "Binary search in JavaScript using two pointers on a sorted array.\n\n"
-            "```javascript\n"
-            "function binarySearch(nums, target) {\n"
-            "    let left = 0, right = nums.length - 1;\n"
-            "    while (left <= right) {\n"
-            "        const mid = Math.floor(left + (right - left) / 2);\n"
-            "        if (nums[mid] === target) return mid;\n"
-            "        if (nums[mid] < target) left = mid + 1;\n"
-            "        else right = mid - 1;\n"
-            "    }\n"
-            "    return -1;\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(log n) time, O(1) space."
-        ),
-        "cpp": (
-            "Binary search in C++ using zero-based indices.\n\n"
-            "```cpp\n"
-            "#include <vector>\n\n"
-            "int binarySearch(const std::vector<int>& nums, int target) {\n"
-            "    int left = 0, right = static_cast<int>(nums.size()) - 1;\n"
-            "    while (left <= right) {\n"
-            "        int mid = left + (right - left) / 2;\n"
-            "        if (nums[mid] == target) return mid;\n"
-            "        if (nums[mid] < target) left = mid + 1;\n"
-            "        else right = mid - 1;\n"
-            "    }\n"
-            "    return -1;\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(log n) time, O(1) auxiliary space."
-        ),
-        "java": (
-            "Binary search in Java.\n\n"
-            "```java\n"
-            "public class BinarySearch {\n"
-            "    public static int search(int[] nums, int target) {\n"
-            "        int left = 0, right = nums.length - 1;\n"
-            "        while (left <= right) {\n"
-            "            int mid = left + (right - left) / 2;\n"
-            "            if (nums[mid] == target) return mid;\n"
-            "            if (nums[mid] < target) left = mid + 1;\n"
-            "            else right = mid - 1;\n"
-            "        }\n"
-            "        return -1;\n"
-            "    }\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(log n) time, O(1) space."
-        ),
-        "go": (
-            "Binary search in Go.\n\n"
-            "```go\n"
-            "package main\n\n"
-            "func binarySearch(nums []int, target int) int {\n"
-            "    left, right := 0, len(nums)-1\n"
-            "    for left <= right {\n"
-            "        mid := left + (right-left)/2\n"
-            "        if nums[mid] == target {\n"
-            "            return mid\n"
-            "        } else if nums[mid] < target {\n"
-            "            left = mid + 1\n"
-            "        } else {\n"
-            "            right = mid - 1\n"
-            "        }\n"
-            "    }\n"
-            "    return -1\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(log n) time, O(1) space."
-        ),
-        "rust": (
-            "Binary search in Rust.\n\n"
-            "```rust\n"
-            "pub fn binary_search(nums: &[i32], target: i32) -> Option<usize> {\n"
-            "    let mut left = 0;\n"
-            "    let mut right = nums.len();\n"
-            "    while left < right {\n"
-            "        let mid = left + (right - left) / 2;\n"
-            "        if nums[mid] == target {\n"
-            "            return Some(mid);\n"
-            "        } else if nums[mid] < target {\n"
-            "            left = mid + 1;\n"
-            "        } else {\n"
-            "            right = mid;\n"
-            "        }\n"
-            "    }\n"
-            "    None\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(log n) time, O(1) memory."
-        ),
-    },
-    "reverse_string": {
-        "python": (
-            "Reverse a string in Python using backward step slicing.\n\n"
-            "```python\n"
-            "def reverse_string(s: str) -> str:\n"
-            "    return s[::-1]\n"
-            "```\n\n"
-            "Calling `reverse_string('hello')` yields `'olleh'`. Slicing operates at C-speed in O(n) time."
-        ),
-        "javascript": (
-            "Reverse a string in JavaScript by splitting into an array, reversing, and joining.\n\n"
-            "```javascript\n"
-            "function reverseString(str) {\n"
-            "    return str.split('').reverse().join('');\n"
-            "}\n"
-            "```\n\n"
-            "For full Unicode support (e.g. emoji), prefer Array.from(str).reverse().join(''). Complexity: O(n) time and space."
-        ),
-        "cpp": (
-            "Reverse a string in C++ in-place using two iterators.\n\n"
-            "```cpp\n"
-            "#include <string>\n"
-            "#include <algorithm>\n\n"
-            "std::string reverseString(std::string s) {\n"
-            "    std::reverse(s.begin(), s.end());\n"
-            "    return s;\n"
-            "}\n"
-            "```\n\n"
-            "Runs in O(n) time with O(1) auxiliary space."
-        ),
-        "java": (
-            "Reverse a string in Java using StringBuilder.\n\n"
-            "```java\n"
-            "public class StringReversal {\n"
-            "    public static String reverse(String str) {\n"
-            "        return new StringBuilder(str).reverse().toString();\n"
-            "    }\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(n) space."
-        ),
-        "go": (
-            "Reverse a string in Go while properly handling UTF-8 runes.\n\n"
-            "```go\n"
-            "package main\n\n"
-            "func reverseString(s string) string {\n"
-            "    runes := []rune(s)\n"
-            "    for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {\n"
-            "        runes[i], runes[j] = runes[j], runes[i]\n"
-            "    }\n"
-            "    return string(runes)\n"
-            "}\n"
-            "```\n\n"
-            "Using []rune prevents multi-byte character corruption. Complexity: O(n) time and space."
-        ),
-        "rust": (
-            "Reverse a string in Rust using grapheme clusters or char iterators.\n\n"
-            "```rust\n"
-            "pub fn reverse_string(s: &str) -> String {\n"
-            "    s.chars().rev().collect()\n"
-            "}\n"
-            "```\n\n"
-            "Runs in O(n) time, allocating a new String."
-        ),
+        "title": "Binary Search",
+        "approach": "Halve the search space repeatedly on a sorted array using two pointers (left and right). Compute mid safely with left + (right - left) // 2 to avoid integer overflow.",
+        "time": "O(log n)",
+        "space": "O(1)",
+        "in": "nums = [-1, 0, 3, 5, 9, 12], target = 9",
+        "out": "4 (index of target)",
+        "code": {
+            "python": """def binary_search(nums, target):
+    left, right = 0, len(nums) - 1
+    while left <= right:
+        mid = left + (right - left) // 2
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1""",
+            "javascript": """function binarySearch(nums, target) {
+    let left = 0, right = nums.length - 1;
+    while (left <= right) {
+        const mid = Math.floor(left + (right - left) / 2);
+        if (nums[mid] === target) return mid;
+        if (nums[mid] < target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}""",
+            "cpp": """#include <vector>
+
+int binarySearch(const std::vector<int>& nums, int target) {
+    int left = 0, right = static_cast<int>(nums.size()) - 1;
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+        if (nums[mid] == target) return mid;
+        if (nums[mid] < target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}""",
+            "java": """public class BinarySearch {
+    public static int search(int[] nums, int target) {
+        int left = 0, right = nums.length - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (nums[mid] == target) return mid;
+            if (nums[mid] < target) left = mid + 1;
+            else right = mid - 1;
+        }
+        return -1;
+    }
+}""",
+            "go": """package main
+
+func binarySearch(nums []int, target int) int {
+    left, right := 0, len(nums)-1
+    for left <= right {
+        mid := left + (right-left)/2
+        if nums[mid] == target {
+            return mid
+        } else if nums[mid] < target {
+            left = mid + 1
+        } else {
+            right = mid - 1
+        }
+    }
+    return -1
+}""",
+            "rust": """pub fn binary_search(nums: &[i32], target: i32) -> Option<usize> {
+    let mut left = 0;
+    let mut right = nums.len();
+    while left < right {
+        let mid = left + (right - left) / 2;
+        if nums[mid] == target {
+            return Some(mid);
+        } else if nums[mid] < target {
+            left = mid + 1;
+        } else {
+            right = mid;
+        }
+    }
+    None
+}""",
+        }
     },
     "two_sum": {
-        "python": (
-            "Two Sum in Python using a hash map for single-pass lookup.\n\n"
-            "```python\n"
-            "def two_sum(nums, target):\n"
-            "    seen = {}\n"
-            "    for i, num in enumerate(nums):\n"
-            "        diff = target - num\n"
-            "        if diff in seen:\n"
-            "            return [seen[diff], i]\n"
-            "        seen[num] = i\n"
-            "    return []\n"
-            "```\n\n"
-            "Complexity: O(n) time and O(n) space. Storing the complement avoids nested O(n^2) loops."
-        ),
-        "javascript": (
-            "Two Sum in JavaScript using a Map for O(1) key lookups.\n\n"
-            "```javascript\n"
-            "function twoSum(nums, target) {\n"
-            "    const seen = new Map();\n"
-            "    for (let i = 0; i < nums.length; i++) {\n"
-            "        const complement = target - nums[i];\n"
-            "        if (seen.has(complement)) {\n"
-            "            return [seen.get(complement), i];\n"
-            "        }\n"
-            "        seen.set(nums[i], i);\n"
-            "    }\n"
-            "    return [];\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(n) space."
-        ),
-        "cpp": (
-            "Two Sum in C++ using std::unordered_map.\n\n"
-            "```cpp\n"
-            "#include <vector>\n"
-            "#include <unordered_map>\n\n"
-            "std::vector<int> twoSum(const std::vector<int>& nums, int target) {\n"
-            "    std::unordered_map<int, int> seen;\n"
-            "    for (int i = 0; i < static_cast<int>(nums.size()); ++i) {\n"
-            "        int complement = target - nums[i];\n"
-            "        if (seen.count(complement)) {\n"
-            "            return {seen[complement], i};\n"
-            "        }\n"
-            "        seen[nums[i]] = i;\n"
-            "    }\n"
-            "    return {};\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n) average time, O(n) space."
-        ),
-        "java": (
-            "Two Sum in Java using HashMap.\n\n"
-            "```java\n"
-            "import java.util.HashMap;\n"
-            "import java.util.Map;\n\n"
-            "public class TwoSum {\n"
-            "    public static int[] find(int[] nums, int target) {\n"
-            "        Map<Integer, Integer> seen = new HashMap<>();\n"
-            "        for (int i = 0; i < nums.length; i++) {\n"
-            "            int complement = target - nums[i];\n"
-            "            if (seen.containsKey(complement)) {\n"
-            "                return new int[]{seen.get(complement), i};\n"
-            "            }\n"
-            "            seen.put(nums[i], i);\n"
-            "        }\n"
-            "        return new int[]{};\n"
-            "    }\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(n) space."
-        ),
+        "title": "Two Sum",
+        "approach": "Store previously seen numbers in a hash map mapping value to index. For each number, check if target - num exists in the map for a single O(n) pass.",
+        "time": "O(n)",
+        "space": "O(n)",
+        "in": "nums = [2, 7, 11, 15], target = 9",
+        "out": "[0, 1] (indices of 2 and 7)",
+        "code": {
+            "python": """def two_sum(nums, target):
+    seen = {}
+    for i, num in enumerate(nums):
+        diff = target - num
+        if diff in seen:
+            return [seen[diff], i]
+        seen[num] = i
+    return []""",
+            "javascript": """function twoSum(nums, target) {
+    const seen = new Map();
+    for (let i = 0; i < nums.length; i++) {
+        const diff = target - nums[i];
+        if (seen.has(diff)) {
+            return [seen.get(diff), i];
+        }
+        seen.set(nums[i], i);
+    }
+    return [];
+}""",
+            "cpp": """#include <vector>
+#include <unordered_map>
+
+std::vector<int> twoSum(const std::vector<int>& nums, int target) {
+    std::unordered_map<int, int> seen;
+    for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
+        int diff = target - nums[i];
+        if (seen.count(diff)) {
+            return {seen[diff], i};
+        }
+        seen[nums[i]] = i;
+    }
+    return {};
+}""",
+            "java": """import java.util.HashMap;
+import java.util.Map;
+
+public class TwoSum {
+    public static int[] find(int[] nums, int target) {
+        Map<Integer, Integer> seen = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) {
+            int diff = target - nums[i];
+            if (seen.containsKey(diff)) {
+                return new int[]{seen.get(diff), i};
+            }
+            seen.put(nums[i], i);
+        }
+        return new int[]{};
+    }
+}""",
+            "go": """func twoSum(nums []int, target int) []int {
+    seen := make(map[int]int)
+    for i, num := range nums {
+        diff := target - num
+        if idx, ok := seen[diff]; ok {
+            return []int{idx, i}
+        }
+        seen[num] = i
+    }
+    return nil
+}""",
+            "rust": """use std::collections::HashMap;
+
+pub fn two_sum(nums: &[i32], target: i32) -> Option<(usize, usize)> {
+    let mut seen = HashMap::new();
+    for (i, &num) in nums.iter().enumerate() {
+        let diff = target - num;
+        if let Some(&prev_idx) = seen.get(&diff) {
+            return Some((prev_idx, i));
+        }
+        seen.insert(num, i);
+    }
+    None
+}"""
+        }
     },
-    "palindrome": {
-        "python": (
-            "Check if a string is a palindrome in Python.\n\n"
-            "```python\n"
-            "def is_palindrome(text: str) -> bool:\n"
-            "    cleaned = ''.join(ch.lower() for ch in text if ch.isalnum())\n"
-            "    return cleaned == cleaned[::-1]\n"
-            "```\n\n"
-            "Filters non-alphanumeric characters and checks symmetry in O(n) time."
-        ),
-        "javascript": (
-            "Check palindrome in JavaScript with two pointers.\n\n"
-            "```javascript\n"
-            "function isPalindrome(s) {\n"
-            "    const clean = s.toLowerCase().replace(/[^a-z0-9]/g, '');\n"
-            "    let l = 0, r = clean.length - 1;\n"
-            "    while (l < r) {\n"
-            "        if (clean[l++] !== clean[r--]) return false;\n"
-            "    }\n"
-            "    return true;\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(1) auxiliary space beyond string clean."
-        ),
-        "cpp": (
-            "Palindrome verification in C++ with two pointers.\n\n"
-            "```cpp\n"
-            "#include <string>\n"
-            "#include <cctype>\n\n"
-            "bool isPalindrome(const std::string& s) {\n"
-            "    int left = 0, right = static_cast<int>(s.size()) - 1;\n"
-            "    while (left < right) {\n"
-            "        while (left < right && !std::isalnum(s[left])) left++;\n"
-            "        while (left < right && !std::isalnum(s[right])) right--;\n"
-            "        if (std::tolower(s[left]) != std::tolower(s[right])) return false;\n"
-            "        left++; right--;\n"
-            "    }\n"
-            "    return true;\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(1) auxiliary space."
-        ),
+    "reverse_string": {
+        "title": "Reverse String",
+        "approach": "Swap characters inward from both ends using two pointers, or use language-native reverse operations.",
+        "time": "O(n)",
+        "space": "O(1) in-place or O(n) new string",
+        "in": "'hello'",
+        "out": "'olleh'",
+        "code": {
+            "python": """def reverse_string(s: str) -> str:
+    return s[::-1]""",
+            "javascript": """function reverseString(str) {
+    return str.split('').reverse().join('');
+}""",
+            "cpp": """#include <string>
+#include <algorithm>
+
+std::string reverseString(std::string s) {
+    std::reverse(s.begin(), s.end());
+    return s;
+}""",
+            "java": """public class StringReversal {
+    public static String reverse(String str) {
+        return new StringBuilder(str).reverse().toString();
+    }
+}""",
+            "go": """func reverseString(s string) string {
+    runes := []rune(s)
+    for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
+        runes[i], runes[j] = runes[j], runes[i]
+    }
+    return string(runes)
+}""",
+            "rust": """pub fn reverse_string(s: &str) -> String {
+    s.chars().rev().collect()
+}"""
+        }
     },
-    "fibonacci": {
-        "python": (
-            "Fibonacci in Python: Iterative method with O(1) memory.\n\n"
-            "```python\n"
-            "def fibonacci(n: int) -> int:\n"
-            "    if n < 0:\n"
-            "        raise ValueError('n must be non-negative')\n"
-            "    a, b = 0, 1\n"
-            "    for _ in range(n):\n"
-            "        a, b = b, a + b\n"
-            "    return a\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(1) space. Avoids the 2^n exponential explosion of naive recursion."
-        ),
-        "javascript": (
-            "Fibonacci in JavaScript using constant space.\n\n"
-            "```javascript\n"
-            "function fibonacci(n) {\n"
-            "    if (n < 0) throw new Error('n must be non-negative');\n"
-            "    let a = 0, b = 1;\n"
-            "    for (let i = 0; i < n; i++) {\n"
-            "        [a, b] = [b, a + b];\n"
-            "    }\n"
-            "    return a;\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(1) space."
-        ),
-        "cpp": (
-            "Fibonacci in C++ with iterative state rotation.\n\n"
-            "```cpp\n"
-            "long long fibonacci(int n) {\n"
-            "    if (n <= 0) return 0;\n"
-            "    long long a = 0, b = 1;\n"
-            "    for (int i = 0; i < n; ++i) {\n"
-            "        long long next = a + b;\n"
-            "        a = b;\n"
-            "        b = next;\n"
-            "    }\n"
-            "    return a;\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(1) space."
-        ),
+    "kadane": {
+        "title": "Maximum Subarray (Kadane's Algorithm)",
+        "approach": "Maintain the current running sum and the global maximum sum. If running sum becomes negative, reset it to 0 at the next element.",
+        "time": "O(n)",
+        "space": "O(1)",
+        "in": "nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]",
+        "out": "6 (subarray [4, -1, 2, 1])",
+        "code": {
+            "python": """def max_subarray(nums):
+    max_sum = current_sum = nums[0]
+    for num in nums[1:]:
+        current_sum = max(num, current_sum + num)
+        max_sum = max(max_sum, current_sum)
+    return max_sum""",
+            "javascript": """function maxSubArray(nums) {
+    let maxSum = nums[0], currentSum = nums[0];
+    for (let i = 1; i < nums.length; i++) {
+        currentSum = Math.max(nums[i], currentSum + nums[i]);
+        maxSum = Math.max(maxSum, currentSum);
+    }
+    return maxSum;
+}""",
+            "cpp": """#include <vector>
+#include <algorithm>
+
+int maxSubArray(const std::vector<int>& nums) {
+    int maxSum = nums[0], currentSum = nums[0];
+    for (size_t i = 1; i < nums.size(); ++i) {
+        currentSum = std::max(nums[i], currentSum + nums[i]);
+        maxSum = std::max(maxSum, currentSum);
+    }
+    return maxSum;
+}""",
+            "java": """public class Kadane {
+    public static int maxSubArray(int[] nums) {
+        int maxSum = nums[0], currentSum = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            currentSum = Math.max(nums[i], currentSum + nums[i]);
+            maxSum = Math.max(maxSum, currentSum);
+        }
+        return maxSum;
+    }
+}""",
+            "go": """func maxSubArray(nums []int) int {
+    maxSum, curSum := nums[0], nums[0]
+    for i := 1; i < len(nums); i++ {
+        if curSum < 0 {
+            curSum = nums[i]
+        } else {
+            curSum += nums[i]
+        }
+        if curSum > maxSum {
+            maxSum = curSum
+        }
+    }
+    return maxSum
+}""",
+            "rust": """pub fn max_sub_array(nums: &[i32]) -> i32 {
+    let mut max_sum = nums[0];
+    let mut cur_sum = nums[0];
+    for &num in nums.iter().skip(1) {
+        cur_sum = cur_sum.max(0) + num;
+        max_sum = max_sum.max(cur_sum);
+    }
+    max_sum
+}"""
+        }
     },
-    "factorial": {
-        "python": (
-            "Factorial in Python (iterative calculation).\n\n"
-            "```python\n"
-            "def factorial(n: int) -> int:\n"
-            "    if n < 0:\n"
-            "        raise ValueError('Factorial not defined for negative numbers')\n"
-            "    result = 1\n"
-            "    for i in range(2, n + 1):\n"
-            "        result *= i\n"
-            "    return result\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(1) auxiliary space."
-        ),
-        "cpp": (
-            "Factorial in C++.\n\n"
-            "```cpp\n"
-            "unsigned long long factorial(unsigned int n) {\n"
-            "    unsigned long long res = 1;\n"
-            "    for (unsigned int i = 2; i <= n; ++i) res *= i;\n"
-            "    return res;\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(1) space."
-        ),
+    "sliding_window": {
+        "title": "Longest Substring Without Repeating Characters",
+        "approach": "Maintain a sliding window [left, right] and store the last seen index of each character in a map. When a repeat is found, jump left pointer past it.",
+        "time": "O(n)",
+        "space": "O(min(n, m)) where m is charset size",
+        "in": "s = 'abcabcbb'",
+        "out": "3 (substring 'abc')",
+        "code": {
+            "python": """def length_of_longest_substring(s: str) -> int:
+    char_map = {}
+    left = max_len = 0
+    for right, ch in enumerate(s):
+        if ch in char_map and char_map[ch] >= left:
+            left = char_map[ch] + 1
+        char_map[ch] = right
+        max_len = max(max_len, right - left + 1)
+    return max_len""",
+            "javascript": """function lengthOfLongestSubstring(s) {
+    const map = new Map();
+    let left = 0, maxLen = 0;
+    for (let right = 0; right < s.length; right++) {
+        const ch = s[right];
+        if (map.has(ch) && map.get(ch) >= left) {
+            left = map.get(ch) + 1;
+        }
+        map.set(ch, right);
+        maxLen = Math.max(maxLen, right - left + 1);
+    }
+    return maxLen;
+}""",
+            "cpp": """#include <string>
+#include <unordered_map>
+#include <algorithm>
+
+int lengthOfLongestSubstring(const std::string& s) {
+    std::unordered_map<char, int> seen;
+    int left = 0, maxLen = 0;
+    for (int right = 0; right < static_cast<int>(s.length()); ++right) {
+        if (seen.count(s[right]) && seen[s[right]] >= left) {
+            left = seen[s[right]] + 1;
+        }
+        seen[s[right]] = right;
+        maxLen = std::max(maxLen, right - left + 1);
+    }
+    return maxLen;
+}""",
+            "java": """import java.util.HashMap;
+import java.util.Map;
+
+public class Solution {
+    public int lengthOfLongestSubstring(String s) {
+        Map<Character, Integer> seen = new HashMap<>();
+        int left = 0, maxLen = 0;
+        for (int right = 0; right < s.length(); right++) {
+            char ch = s.charAt(right);
+            if (seen.containsKey(ch) && seen.get(ch) >= left) {
+                left = seen.get(ch) + 1;
+            }
+            seen.put(ch, right);
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+        return maxLen;
+    }
+}""",
+            "go": """func lengthOfLongestSubstring(s string) int {
+    seen := make(map[byte]int)
+    left, maxLen := 0, 0
+    for right := 0; right < len(s); right++ {
+        ch := s[right]
+        if idx, ok := seen[ch]; ok && idx >= left {
+            left = idx + 1
+        }
+        seen[ch] = right
+        if cur := right - left + 1; cur > maxLen {
+            maxLen = cur
+        }
+    }
+    return maxLen
+}"""
+        }
     },
-    "bubble_sort": {
-        "python": (
-            "Bubble Sort in Python with early-exit optimization.\n\n"
-            "```python\n"
-            "def bubble_sort(arr):\n"
-            "    n = len(arr)\n"
-            "    for i in range(n):\n"
-            "        swapped = False\n"
-            "        for j in range(0, n - i - 1):\n"
-            "            if arr[j] > arr[j + 1]:\n"
-            "                arr[j], arr[j + 1] = arr[j + 1], arr[j]\n"
-            "                swapped = True\n"
-            "        if not swapped:\n"
-            "            break\n"
-            "    return arr\n"
-            "```\n\n"
-            "Complexity: O(n^2) worst/average time, O(n) best time when already sorted, O(1) space."
-        ),
-        "javascript": (
-            "Bubble sort in JavaScript.\n\n"
-            "```javascript\n"
-            "function bubbleSort(arr) {\n"
-            "    let n = arr.length, swapped;\n"
-            "    do {\n"
-            "        swapped = false;\n"
-            "        for (let j = 0; j < n - 1; j++) {\n"
-            "            if (arr[j] > arr[j + 1]) {\n"
-            "                [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];\n"
-            "                swapped = true;\n"
-            "            }\n"
-            "        }\n"
-            "        n--;\n"
-            "    } while (swapped);\n"
-            "    return arr;\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n^2) worst case, O(1) space."
-        ),
+    "three_sum": {
+        "title": "3Sum (Three Sum)",
+        "approach": "Sort the array. Fix element nums[i] with an outer loop, then use two pointers (left and right) on the remaining subarray to find pairs summing to -nums[i]. Skip duplicates.",
+        "time": "O(n^2)",
+        "space": "O(1) extra auxiliary space beyond result",
+        "in": "nums = [-1, 0, 1, 2, -1, -4]",
+        "out": "[[-1, -1, 2], [-1, 0, 1]]",
+        "code": {
+            "python": """def three_sum(nums):
+    nums.sort()
+    res = []
+    for i in range(len(nums) - 2):
+        if i > 0 and nums[i] == nums[i - 1]:
+            continue
+        l, r = i + 1, len(nums) - 1
+        while l < r:
+            total = nums[i] + nums[l] + nums[r]
+            if total == 0:
+                res.append([nums[i], nums[l], nums[r]])
+                while l < r and nums[l] == nums[l + 1]: l += 1
+                while l < r and nums[r] == nums[r - 1]: r -= 1
+                l += 1; r -= 1
+            elif total < 0:
+                l += 1
+            else:
+                r -= 1
+    return res""",
+            "javascript": """function threeSum(nums) {
+    nums.sort((a, b) => a - b);
+    const res = [];
+    for (let i = 0; i < nums.length - 2; i++) {
+        if (i > 0 && nums[i] === nums[i - 1]) continue;
+        let l = i + 1, r = nums.length - 1;
+        while (l < r) {
+            const sum = nums[i] + nums[l] + nums[r];
+            if (sum === 0) {
+                res.push([nums[i], nums[l], nums[r]]);
+                while (l < r && nums[l] === nums[l + 1]) l++;
+                while (l < r && nums[r] === nums[r - 1]) r--;
+                l++; r--;
+            } else if (sum < 0) l++;
+            else r--;
+        }
+    }
+    return res;
+}"""
+        }
     },
-    "merge_sort": {
-        "python": (
-            "Merge Sort in Python: Divide-and-conquer stable sorting.\n\n"
-            "```python\n"
-            "def merge_sort(arr):\n"
-            "    if len(arr) <= 1:\n"
-            "        return arr\n"
-            "    mid = len(arr) // 2\n"
-            "    left = merge_sort(arr[:mid])\n"
-            "    right = merge_sort(arr[mid:])\n"
-            "    \n"
-            "    merged = []\n"
-            "    i = j = 0\n"
-            "    while i < len(left) and j < len(right):\n"
-            "        if left[i] <= right[j]:\n"
-            "            merged.append(left[i]); i += 1\n"
-            "        else:\n"
-            "            merged.append(right[j]); j += 1\n"
-            "    merged.extend(left[i:])\n"
-            "    merged.extend(right[j:])\n"
-            "    return merged\n"
-            "```\n\n"
-            "Complexity: O(n log n) guaranteed time in all cases, O(n) auxiliary space."
-        ),
-        "cpp": (
-            "Merge sort in C++ using recursive splitting and in-place merging.\n\n"
-            "```cpp\n"
-            "#include <vector>\n\n"
-            "void merge(std::vector<int>& arr, int l, int m, int r) {\n"
-            "    std::vector<int> left(arr.begin() + l, arr.begin() + m + 1);\n"
-            "    std::vector<int> right(arr.begin() + m + 1, arr.begin() + r + 1);\n"
-            "    int i = 0, j = 0, k = l;\n"
-            "    while (i < left.size() && j < right.size()) {\n"
-            "        arr[k++] = (left[i] <= right[j]) ? left[i++] : right[j++];\n"
-            "    }\n"
-            "    while (i < left.size()) arr[k++] = left[i++];\n"
-            "    while (j < right.size()) arr[k++] = right[j++];\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n log n) time, O(n) space."
-        ),
+    "trapping_rain_water": {
+        "title": "Trapping Rain Water",
+        "approach": "Use two pointers from left and right. Track max_left and max_right. The smaller max boundary determines water capacity at the current position.",
+        "time": "O(n)",
+        "space": "O(1)",
+        "in": "height = [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]",
+        "out": "6",
+        "code": {
+            "python": """def trap(height):
+    if not height: return 0
+    l, r = 0, len(height) - 1
+    max_l, max_r = height[l], height[r]
+    water = 0
+    while l < r:
+        if max_l < max_r:
+            l += 1
+            max_l = max(max_l, height[l])
+            water += max_l - height[l]
+        else:
+            r -= 1
+            max_r = max(max_r, height[r])
+            water += max_r - height[r]
+    return water""",
+            "cpp": """#include <vector>
+#include <algorithm>
+
+int trap(const std::vector<int>& height) {
+    if (height.empty()) return 0;
+    int l = 0, r = height.size() - 1;
+    int max_l = height[l], max_r = height[r], water = 0;
+    while (l < r) {
+        if (max_l < max_r) {
+            max_l = std::max(max_l, height[++l]);
+            water += max_l - height[l];
+        } else {
+            max_r = std::max(max_r, height[--r]);
+            water += max_r - height[r];
+        }
+    }
+    return water;
+}"""
+        }
     },
-    "quick_sort": {
-        "python": (
-            "QuickSort in Python using list comprehensions around a pivot.\n\n"
-            "```python\n"
-            "def quicksort(arr):\n"
-            "    if len(arr) <= 1:\n"
-            "        return arr\n"
-            "    pivot = arr[len(arr) // 2]\n"
-            "    left = [x for x in arr if x < pivot]\n"
-            "    middle = [x for x in arr if x == pivot]\n"
-            "    right = [x for x in arr if x > pivot]\n"
-            "    return quicksort(left) + middle + quicksort(right)\n"
-            "```\n\n"
-            "Complexity: O(n log n) average time, O(n^2) worst case if unbalanced, O(log n) stack space."
-        ),
-        "cpp": (
-            "In-place QuickSort in C++ with Lomuto partitioning.\n\n"
-            "```cpp\n"
-            "#include <vector>\n"
-            "#include <algorithm>\n\n"
-            "int partition(std::vector<int>& arr, int low, int high) {\n"
-            "    int pivot = arr[high], i = low - 1;\n"
-            "    for (int j = low; j < high; ++j) {\n"
-            "        if (arr[j] <= pivot) std::swap(arr[++i], arr[j]);\n"
-            "    }\n"
-            "    std::swap(arr[i + 1], arr[high]);\n"
-            "    return i + 1;\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n log n) average time, O(1) extra heap memory."
-        ),
+    "linked_list_cycle": {
+        "title": "Detect Cycle in Linked List (Floyd's Algorithm)",
+        "approach": "Run two pointers: slow moves 1 step, fast moves 2 steps. If a cycle exists, fast will inevitably lap slow and they will collide.",
+        "time": "O(n)",
+        "space": "O(1)",
+        "in": "head = [3, 2, 0, -4] with pos = 1 (cycle points back to 2)",
+        "out": "True",
+        "code": {
+            "python": """def has_cycle(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow == fast:
+            return True
+    return False""",
+            "javascript": """function hasCycle(head) {
+    let slow = head, fast = head;
+    while (fast && fast.next) {
+        slow = slow.next;
+        fast = fast.next.next;
+        if (slow === fast) return true;
+    }
+    return false;
+}""",
+            "cpp": """struct ListNode { int val; ListNode *next; };
+
+bool hasCycle(ListNode *head) {
+    ListNode *slow = head, *fast = head;
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+        if (slow == fast) return true;
+    }
+    return false;
+}"""
+        }
     },
-    "linked_list_reverse": {
-        "python": (
-            "Reverse a singly linked list in Python.\n\n"
-            "```python\n"
-            "class ListNode:\n"
-            "    def __init__(self, val=0, next=None):\n"
-            "        self.val = val\n"
-            "        self.next = next\n\n"
-            "def reverse_list(head: ListNode) -> ListNode:\n"
-            "    prev = None\n"
-            "    curr = head\n"
-            "    while curr:\n"
-            "        next_node = curr.next\n"
-            "        curr.next = prev\n"
-            "        prev = curr\n"
-            "        curr = next_node\n"
-            "    return prev\n"
-            "```\n\n"
-            "Complexity: O(n) time and O(1) auxiliary space."
-        ),
-        "cpp": (
-            "Reverse a singly linked list in C++.\n\n"
-            "```cpp\n"
-            "struct ListNode {\n"
-            "    int val;\n"
-            "    ListNode* next;\n"
-            "    ListNode(int x) : val(x), next(nullptr) {}\n"
-            "};\n\n"
-            "ListNode* reverseList(ListNode* head) {\n"
-            "    ListNode* prev = nullptr;\n"
-            "    ListNode* curr = head;\n"
-            "    while (curr != nullptr) {\n"
-            "        ListNode* nxt = curr->next;\n"
-            "        curr->next = prev;\n"
-            "        prev = curr;\n"
-            "        curr = nxt;\n"
-            "    }\n"
-            "    return prev;\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(1) space."
-        ),
-        "java": (
-            "Reverse a singly linked list in Java.\n\n"
-            "```java\n"
-            "class ListNode {\n"
-            "    int val;\n"
-            "    ListNode next;\n"
-            "    ListNode(int val) { this.val = val; }\n"
-            "}\n\n"
-            "public class ReverseLinkedList {\n"
-            "    public static ListNode reverse(ListNode head) {\n"
-            "        ListNode prev = null, curr = head;\n"
-            "        while (curr != null) {\n"
-            "            ListNode next = curr.next;\n"
-            "            curr.next = prev;\n"
-            "            prev = curr;\n"
-            "            curr = next;\n"
-            "        }\n"
-            "        return prev;\n"
-            "    }\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(1) space."
-        ),
+    "invert_tree": {
+        "title": "Invert / Mirror Binary Tree",
+        "approach": "Recursively swap the left and right children for every node in the binary tree.",
+        "time": "O(n)",
+        "space": "O(h) recursion stack where h is tree height",
+        "in": "root = [4, 2, 7, 1, 3, 6, 9]",
+        "out": "[4, 7, 2, 9, 6, 3, 1]",
+        "code": {
+            "python": """class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def invert_tree(root):
+    if not root:
+        return None
+    root.left, root.right = invert_tree(root.right), invert_tree(root.left)
+    return root""",
+            "javascript": """function invertTree(root) {
+    if (!root) return null;
+    const temp = root.left;
+    root.left = invertTree(root.right);
+    root.right = invertTree(temp);
+    return root;
+}""",
+            "cpp": """struct TreeNode {
+    int val;
+    TreeNode *left, *right;
+    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+};
+
+TreeNode* invertTree(TreeNode* root) {
+    if (!root) return nullptr;
+    TreeNode* temp = root->left;
+    root->left = invertTree(root->right);
+    root->right = invertTree(temp);
+    return root;
+}""",
+            "java": """public class InvertTree {
+    public TreeNode invert(TreeNode root) {
+        if (root == null) return null;
+        TreeNode temp = root.left;
+        root.left = invert(root.right);
+        root.right = invert(temp);
+        return root;
+    }
+}"""
+        }
     },
-    "valid_parentheses": {
-        "python": (
-            "Check valid parentheses in Python using a stack.\n\n"
-            "```python\n"
-            "def is_valid(s: str) -> bool:\n"
-            "    mapping = {')': '(', '}': '{', ']': '['}\n"
-            "    stack = []\n"
-            "    for char in s:\n"
-            "        if char in mapping:\n"
-            "            top = stack.pop() if stack else '#'\n"
-            "            if mapping[char] != top:\n"
-            "                return False\n"
-            "        else:\n"
-            "            stack.append(char)\n"
-            "    return not stack\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(n) space. Matches each closing bracket with its most recent open bracket."
-        ),
-        "javascript": (
-            "Valid parentheses in JavaScript with an array stack.\n\n"
-            "```javascript\n"
-            "function isValid(s) {\n"
-            "    const map = { ')': '(', '}': '{', ']': '[' };\n"
-            "    const stack = [];\n"
-            "    for (const ch of s) {\n"
-            "        if (map[ch]) {\n"
-            "            if (stack.pop() !== map[ch]) return false;\n"
-            "        } else {\n"
-            "            stack.push(ch);\n"
-            "        }\n"
-            "    }\n"
-            "    return stack.length === 0;\n"
-            "}\n"
-            "```\n\n"
-            "Complexity: O(n) time, O(n) space."
-        ),
+    "level_order": {
+        "title": "Binary Tree Level Order Traversal (BFS)",
+        "approach": "Use a queue to process nodes level by level. In each iteration, pop exactly queue.length nodes to group nodes on the same level together.",
+        "time": "O(n)",
+        "space": "O(n)",
+        "in": "root = [3, 9, 20, null, null, 15, 7]",
+        "out": "[[3], [9, 20], [15, 7]]",
+        "code": {
+            "python": """from collections import deque
+
+def level_order(root):
+    if not root: return []
+    res = []
+    q = deque([root])
+    while q:
+        level = []
+        for _ in range(len(q)):
+            node = q.popleft()
+            level.append(node.val)
+            if node.left: q.append(node.left)
+            if node.right: q.append(node.right)
+        res.append(level)
+    return res""",
+            "javascript": """function levelOrder(root) {
+    if (!root) return [];
+    const res = [], q = [root];
+    while (q.length > 0) {
+        const len = q.length, level = [];
+        for (let i = 0; i < len; i++) {
+            const node = q.shift();
+            level.push(node.val);
+            if (node.left) q.push(node.left);
+            if (node.right) q.push(node.right);
+        }
+        res.push(level);
+    }
+    return res;
+}"""
+        }
     },
-    "sql_queries": {
-        "sql": (
-            "Common SQL solutions for interviews and production data analysis:\n\n"
-            "**1. Find Second Highest Salary**:\n"
-            "```sql\n"
-            "SELECT MAX(salary) AS SecondHighestSalary\n"
-            "FROM Employee\n"
-            "WHERE salary < (SELECT MAX(salary) FROM Employee);\n"
-            "```\n\n"
-            "**2. Find Duplicate Records**:\n"
-            "```sql\n"
-            "SELECT email, COUNT(*)\n"
-            "FROM Users\n"
-            "GROUP BY email\n"
-            "HAVING COUNT(*) > 1;\n"
-            "```\n\n"
-            "**3. Left Join with Default Zero**:\n"
-            "```sql\n"
-            "SELECT u.name, COALESCE(SUM(o.amount), 0) AS total_spent\n"
-            "FROM Users u\n"
-            "LEFT JOIN Orders o ON u.id = o.user_id\n"
-            "GROUP BY u.id, u.name;\n"
-            "```"
-        )
+    "number_of_islands": {
+        "title": "Number of Islands",
+        "approach": "Iterate through the 2D grid. When a '1' (land) is found, increment island count and trigger a BFS/DFS to sink all connected land cells by marking them '0'.",
+        "time": "O(M * N)",
+        "space": "O(M * N) worst case recursion stack",
+        "in": "grid of 1s and 0s",
+        "out": "Total number of connected components",
+        "code": {
+            "python": """def num_islands(grid):
+    if not grid: return 0
+    rows, cols = len(grid), len(grid[0])
+    count = 0
+    
+    def dfs(r, c):
+        if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c] != '1':
+            return
+        grid[r][c] = '0'
+        dfs(r + 1, c); dfs(r - 1, c)
+        dfs(r, c + 1); dfs(r, c - 1)
+        
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] == '1':
+                count += 1
+                dfs(r, c)
+    return count""",
+            "cpp": """#include <vector>
+
+void dfs(std::vector<std::vector<char>>& grid, int r, int c) {
+    if (r < 0 || r >= grid.size() || c < 0 || c >= grid[0].size() || grid[r][c] != '1') return;
+    grid[r][c] = '0';
+    dfs(grid, r + 1, c); dfs(grid, r - 1, c);
+    dfs(grid, r, c + 1); dfs(grid, r, c - 1);
+}
+
+int numIslands(std::vector<std::vector<char>>& grid) {
+    int count = 0;
+    for (int r = 0; r < grid.size(); ++r) {
+        for (int c = 0; c < grid[0].size(); ++c) {
+            if (grid[r][c] == '1') {
+                count++;
+                dfs(grid, r, c);
+            }
+        }
+    }
+    return count;
+}"""
+        }
     },
-    "bash_scripts": {
-        "bash": (
-            "Useful Bash scripting patterns:\n\n"
-            "**1. Check Disk Space Alert (>90%)**:\n"
-            "```bash\n"
-            "#!/usr/bin/env bash\n"
-            "usage=$(df / | awk 'NR==2 {print $5}' | tr -d '%')\n"
-            "if [ \"$usage\" -gt 90 ]; then\n"
-            "    echo \"WARNING: Disk usage is ${usage}%!\"\n"
-            "fi\n"
-            "```\n\n"
-            "**2. Loop over files safely**:\n"
-            "```bash\n"
-            "for file in *.txt; do\n"
-            "    [ -e \"$file\" ] || continue\n"
-            "    echo \"Processing: $file\"\n"
-            "done\n"
-            "```"
-        )
+    "coin_change": {
+        "title": "Coin Change (Fewest Coins)",
+        "approach": "Bottom-up Dynamic Programming. dp[i] represents minimum coins needed for amount i. For each coin, dp[i] = min(dp[i], dp[i - coin] + 1).",
+        "time": "O(amount * len(coins))",
+        "space": "O(amount)",
+        "in": "coins = [1, 2, 5], amount = 11",
+        "out": "3 (5 + 5 + 1)",
+        "code": {
+            "python": """def coin_change(coins, amount):
+    dp = [float('inf')] * (amount + 1)
+    dp[0] = 0
+    for i in range(1, amount + 1):
+        for coin in coins:
+            if i - coin >= 0:
+                dp[i] = min(dp[i], dp[i - coin] + 1)
+    return dp[amount] if dp[amount] != float('inf') else -1""",
+            "javascript": """function coinChange(coins, amount) {
+    const dp = new Array(amount + 1).fill(Infinity);
+    dp[0] = 0;
+    for (let i = 1; i <= amount; i++) {
+        for (const coin of coins) {
+            if (i - coin >= 0) {
+                dp[i] = Math.min(dp[i], dp[i - coin] + 1);
+            }
+        }
+    }
+    return dp[amount] === Infinity ? -1 : dp[amount];
+}"""
+        }
+    },
+    "longest_increasing_subsequence": {
+        "title": "Longest Increasing Subsequence (LIS)",
+        "approach": "Maintain a tails array representing the smallest tail of all increasing subsequences of length i + 1. Use binary search (bisect_left) to update or append in O(n log n).",
+        "time": "O(n log n)",
+        "space": "O(n)",
+        "in": "nums = [10, 9, 2, 5, 3, 7, 101, 18]",
+        "out": "4 (subsequence [2, 3, 7, 101])",
+        "code": {
+            "python": """import bisect
+
+def length_of_lis(nums):
+    tails = []
+    for num in nums:
+        idx = bisect.bisect_left(tails, num)
+        if idx == len(tails):
+            tails.append(num)
+        else:
+            tails[idx] = num
+    return len(tails)""",
+            "cpp": """#include <vector>
+#include <algorithm>
+
+int lengthOfLIS(const std::vector<int>& nums) {
+    std::vector<int> tails;
+    for (int num : nums) {
+        auto it = std::lower_bound(tails.begin(), tails.end(), num);
+        if (it == tails.end()) tails.push_back(num);
+        else *it = num;
+    }
+    return tails.size();
+}"""
+        }
+    },
+    "dijkstra": {
+        "title": "Dijkstra's Shortest Path Algorithm",
+        "approach": "Greedy algorithm using a min-heap priority queue to explore the lowest-cost unvisited vertex, relaxing neighboring edges until all shortest paths are resolved.",
+        "time": "O((V + E) log V)",
+        "space": "O(V + E)",
+        "in": "graph edges with weights, start vertex = 0",
+        "out": "Dictionary of shortest distances to all reachable vertices",
+        "code": {
+            "python": """import heapq
+
+def dijkstra(graph, start):
+    # graph: {u: [(v, weight), ...]}
+    dist = {start: 0}
+    pq = [(0, start)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist.get(u, float('inf')):
+            continue
+        for v, weight in graph.get(u, []):
+            new_dist = d + weight
+            if new_dist < dist.get(v, float('inf')):
+                dist[v] = new_dist
+                heapq.heappush(pq, (new_dist, v))
+    return dist"""
+        }
+    },
+    "sql_window_functions": {
+        "title": "Advanced SQL: Nth Highest Salary & Deduplication",
+        "approach": "Use the DENSE_RANK() window function partitioned by key to rank salaries or values deterministically across rows.",
+        "time": "O(N log N) database index scan",
+        "space": "O(N) working memory",
+        "in": "Table Employee (id, salary, department_id)",
+        "out": "Second highest salary without duplicates",
+        "code": {
+            "sql": """-- 1. Second Highest Salary with DENSE_RANK
+WITH RankedSalaries AS (
+    SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rank_pos
+    FROM Employee
+)
+SELECT MAX(salary) AS SecondHighestSalary
+FROM RankedSalaries
+WHERE rank_pos = 2;
+
+-- 2. Top Earner per Department
+WITH DeptRanking AS (
+    SELECT d.name AS Department, e.name AS Employee, e.salary,
+           DENSE_RANK() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) AS ranking
+    FROM Employee e
+    JOIN Department d ON e.department_id = d.id
+)
+SELECT Department, Employee, salary
+FROM DeptRanking
+WHERE ranking = 1;"""
+        }
+    },
+    "bash_automation": {
+        "title": "Linux & Bash Production Automation",
+        "approach": "Standard production bash automation recipes with safe error handling (set -euo pipefail).",
+        "time": "O(N) filesystem traversal",
+        "space": "O(1)",
+        "in": "Local system filesystem / directory",
+        "out": "Formatted diagnostic alerts and cleanup actions",
+        "code": {
+            "bash": """#!/usr/bin/env bash
+set -euo pipefail
+
+# 1. Alert if disk usage exceeds 85%
+DISK_USAGE=$(df / | awk 'NR==2 {print $5}' | tr -d '%')
+if [ "$DISK_USAGE" -gt 85 ]; then
+    echo "[CRITICAL] Disk space low: ${DISK_USAGE}% utilized on /"
+fi
+
+# 2. Find and list files larger than 100MB safely
+echo "=== Top Large Files (>100MB) ==="
+find /var/log -type f -size +100M -exec ls -lh {} + 2>/dev/null || true
+
+# 3. Safe log rotation / cleanup older than 14 days
+find /var/log -name "*.log" -type f -mtime +14 -delete"""
+        }
     }
 }
 
@@ -671,10 +837,6 @@ PERSONA_PATTERNS = [
             "3. **Code the Theory**: When studying data structures or OS algorithms (LRU, round robin, binary search), implement them in 30 lines of Python or C++.\n"
             "4. **Sleep Prioritization**: Neural memory consolidation happens during deep sleep. Pulling all-nighters degrades recall by 40%."
         )
-    ),
-    (
-        r"\b(?:explain like i(?:'|\s*a)?m 5|eli5)\s*(?:what is\s*)?([a-z0-9_\s]+)",
-        None  # Handled dynamically below
     ),
     (
         r"\b(?:clean code|best practices|code review tips|how to write clean code)\b",
@@ -719,47 +881,64 @@ def _detect_lang(query: str) -> str:
 
 
 def synthesize_code(query: str) -> Optional[str]:
-    """Inspects query for algorithm/code keywords and returns a verified snippet."""
+    """Inspects query for algorithm/code keywords and returns a formatted solution."""
     q = query.lower()
     lang = _detect_lang(query)
 
-    # Detect requested algorithm or data structure
     topic = None
     if re.search(r"\bbinary\s+search\b", q):
         topic = "binary_search"
+    elif re.search(r"\btwo\s+sum\b", q) and not re.search(r"\bthree\s+sum|3sum\b", q):
+        topic = "two_sum"
+    elif re.search(r"\b(?:three\s+sum|3sum)\b", q):
+        topic = "three_sum"
     elif re.search(r"\brevers(?:e|ing)\s+(?:a\s+)?(?:string|text|word)\b", q):
         topic = "reverse_string"
-    elif re.search(r"\btwo\s+sum\b", q):
-        topic = "two_sum"
-    elif re.search(r"\bpalindrom(?:e|ic)\b", q):
-        topic = "palindrome"
-    elif re.search(r"\bfibonacci\b", q):
-        topic = "fibonacci"
-    elif re.search(r"\bfactorial\b", q):
-        topic = "factorial"
-    elif re.search(r"\bbubble\s+sort\b", q):
-        topic = "bubble_sort"
-    elif re.search(r"\bmerge\s+sort\b", q):
-        topic = "merge_sort"
-    elif re.search(r"\bquick\s*sort\b", q):
-        topic = "quick_sort"
-    elif re.search(r"\brevers(?:e|ing)\s+(?:a\s+)?(?:linked\s+list|singly\s+linked\s+list)\b", q):
-        topic = "linked_list_reverse"
-    elif re.search(r"\bvalid\s+parenthes(?:es|is)\b", q):
-        topic = "valid_parentheses"
-    elif re.search(r"\b(?:sql|query|database\s+query)\b", q) and re.search(r"\b(?:salary|duplicate|join|group\s+by)\b", q):
-        topic = "sql_queries"
+    elif re.search(r"\b(?:kadane|max(?:imum)?\s+sub\s*array)\b", q):
+        topic = "kadane"
+    elif re.search(r"\b(?:sliding\s+window|longest\s+substring\s+without\s+repeat)\b", q):
+        topic = "sliding_window"
+    elif re.search(r"\btrap(?:ping)?\s+rain\s*water\b", q):
+        topic = "trapping_rain_water"
+    elif re.search(r"\b(?:cycle\s+in\s+linked\s+list|detect\s+cycle|floyd)\b", q):
+        topic = "linked_list_cycle"
+    elif re.search(r"\binvert\s+(?:binary\s+)?tree\b", q):
+        topic = "invert_tree"
+    elif re.search(r"\b(?:level\s+order|tree\s+bfs)\b", q):
+        topic = "level_order"
+    elif re.search(r"\b(?:number\s+of\s+islands|num\s+islands)\b", q):
+        topic = "number_of_islands"
+    elif re.search(r"\bcoin\s+change\b", q):
+        topic = "coin_change"
+    elif re.search(r"\b(?:longest\s+increasing\s+subsequence|lis)\b", q):
+        topic = "longest_increasing_subsequence"
+    elif re.search(r"\bdijkstra\b", q):
+        topic = "dijkstra"
+    elif re.search(r"\b(?:sql|query)\b", q) and re.search(r"\b(?:window|rank|salary|dense_rank)\b", q):
+        topic = "sql_window_functions"
         lang = "sql"
-    elif re.search(r"\b(?:bash|shell)\s+script\b", q) or (re.search(r"\b(?:bash|shell)\b", q) and re.search(r"\b(?:disk|loop|file)\b", q)):
-        topic = "bash_scripts"
+    elif re.search(r"\b(?:bash|shell)\b", q) and re.search(r"\b(?:script|automation|disk|log|cleanup)\b", q):
+        topic = "bash_automation"
         lang = "bash"
 
-    if not topic or topic not in CODE_TEMPLATES:
+    if not topic or topic not in SOLUTIONS:
         return None
 
-    lang_dict = CODE_TEMPLATES[topic]
-    # Fallback to python if specific language template is not present
-    return lang_dict.get(lang) or lang_dict.get("python")
+    entry = SOLUTIONS[topic]
+    codes = entry["code"]
+    selected_code = codes.get(lang) or codes.get("python") or next(iter(codes.values()))
+    selected_lang = lang if lang in codes else "python"
+
+    return format_solution(
+        title=entry["title"],
+        approach=entry["approach"],
+        time_comp=entry["time"],
+        space_comp=entry["space"],
+        lang=selected_lang,
+        code=selected_code,
+        example_in=entry["in"],
+        example_out=entry["out"],
+    )
 
 
 def synthesize_persona(query: str) -> Optional[str]:

@@ -1,5 +1,6 @@
 # Tests for Tiny Brain Code & Persona Synthesizer
 
+from pathlib import Path
 import pytest
 from src.synthesizer import (
     synthesize_code,
@@ -35,21 +36,31 @@ def test_language_detection():
     ("two sum in cpp", "twoSum"),
     ("two sum in java", "public class TwoSum"),
     ("two sum in javascript", "function twoSum"),
-    ("check palindrome in python", "def is_palindrome"),
-    ("fibonacci in python", "def fibonacci"),
-    ("bubble sort in python", "def bubble_sort"),
-    ("merge sort in python", "def merge_sort"),
-    ("quicksort in python", "def quicksort"),
-    ("reverse linked list in python", "def reverse_list"),
-    ("valid parentheses in python", "def is_valid"),
-    ("sql query for second highest salary", "SELECT MAX(salary)"),
-    ("bash script for disk space", "#!/usr/bin/env bash"),
+    ("kadane algorithm in python", "def max_subarray"),
+    ("maximum subarray in cpp", "maxSubArray"),
+    ("sliding window in python", "def length_of_longest_substring"),
+    ("three sum in python", "def three_sum"),
+    ("trapping rain water in cpp", "int trap"),
+    ("detect cycle in linked list", "has_cycle"),
+    ("invert binary tree in javascript", "function invertTree"),
+    ("level order traversal in python", "def level_order"),
+    ("number of islands in python", "def num_islands"),
+    ("coin change in javascript", "function coinChange"),
+    ("longest increasing subsequence in cpp", "lengthOfLIS"),
+    ("dijkstra algorithm in python", "def dijkstra"),
+    ("sql query with dense_rank window", "DENSE_RANK()"),
+    ("bash script for disk alert", "DISK_USAGE"),
 ])
 def test_code_synthesis_multi_language(prompt, expected_lang_marker):
     code = synthesize_code(prompt)
     assert code is not None, f"Failed to synthesize code for: {prompt}"
     assert expected_lang_marker in code
     assert "```" in code
+    # Check that universal structured sections are always present
+    assert "### 💡 Intuition & Approach" in code
+    assert "- **Time Complexity**:" in code
+    assert "- **Space Complexity**:" in code
+    assert "### 🔍 Example Walkthrough" in code
 
 
 @pytest.mark.parametrize("prompt, expected_phrase", [
@@ -72,7 +83,6 @@ def test_persona_synthesis_humane_guidance(prompt, expected_phrase):
 
 
 def test_engine_integration_synthesizer_routing():
-    from pathlib import Path
     engine = Engine(corpus_dir=Path("data/corpus"), checkpoint_path=Path("checkpoints/best_model.pt"))
 
     # 1. Synthesizer routes multi-language code for queries without exact corpus match
@@ -80,26 +90,29 @@ def test_engine_integration_synthesizer_routing():
     assert ans_go.source == "synthesizer"
     assert "func reverseString" in ans_go.completion
     assert ans_go.tool_used is None
+    assert "### 💡 Intuition & Approach" in ans_go.completion
+    assert "- **Time Complexity**:" in ans_go.completion
 
-    ans_cpp = engine.answer("two sum in cpp")
-    assert ans_cpp.source == "synthesizer"
-    assert "twoSum" in ans_cpp.completion
+    ans_three_sum = engine.answer("three sum in python")
+    assert ans_three_sum.source == "synthesizer"
+    assert "three_sum" in ans_three_sum.completion
+    assert "### 💡 Intuition & Approach" in ans_three_sum.completion
 
-    # Queries in the curated corpus return knowledge
+    # 2. Queries in the curated corpus return knowledge
     ans_rust = engine.answer("write a rust function for binary search")
     assert ans_rust.source == "knowledge"
     assert "binary_search" in ans_rust.completion
 
-    # 2. Synthesizer routes humane emotional support
+    # 3. Synthesizer routes humane emotional support
     ans_stress = engine.answer("i feel so overwhelmed with learning programming")
     assert ans_stress.source == "synthesizer"
     assert "narrow your scope" in ans_stress.completion.lower()
 
-    # 3. Known knowledge base answers are preserved
+    # 4. Known knowledge base answers are preserved
     ans_kb = engine.answer("what is overfitting")
     assert ans_kb.source == "knowledge"
 
-    # 4. Math and convert tools still take priority
+    # 5. Math and convert tools still take priority
     ans_math = engine.answer("calc 25 * 4")
     assert ans_math.source == "tool"
     assert ans_math.tool_used == "calc"
@@ -108,6 +121,6 @@ def test_engine_integration_synthesizer_routing():
     assert ans_conv.source == "tool"
     assert ans_conv.tool_used == "convert"
 
-    # 5. Non-matching gibberish still falls back gracefully
+    # 6. Non-matching gibberish still falls back gracefully
     ans_fallback = engine.answer("xyzzy plover quux")
     assert ans_fallback.source == "fallback"
