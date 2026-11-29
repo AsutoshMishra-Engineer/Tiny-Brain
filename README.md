@@ -139,6 +139,20 @@ Environment variables (all optional):
 | `RATE_LIMIT_PER_MINUTE` | `60` | Requests allowed per client IP per minute (`0` turns it off) |
 | `TRUST_PROXY` | `0` | Set to `1` behind Render or Cloudflare so the real client IP is used |
 
+## Accounts and chat history (web UI)
+
+Guests can chat without signing in. The header has a **Sign In** pill and a history button that opens a drawer of earlier conversations, with **New Chat** at the top. Each conversation is saved in the browser's localStorage, with a separate list per account (or for the guest). Its id is also sent as `session_id`, so follow-up questions keep their context.
+
+The UI expects these endpoints. Until the server provides them, it shows "Accounts are not available on this server yet" and keeps working in guest mode.
+
+| Method | Path | Body | Success response |
+|---|---|---|---|
+| POST | `/auth/signup` | `{"email", "password"}` | `{"access_token", "user": {"email"}}`, or `{"user", "message"}` when email confirmation is pending |
+| POST | `/auth/signin` | `{"email", "password"}` | `{"access_token", "user": {"email"}}` |
+| POST | `/auth/signout` | `{"access_token"}` | any 2xx |
+
+Errors should return `{"detail": "message"}`, with 401 for wrong credentials and 429 when rate limited. The token goes in the JSON body, not an `Authorization` header, because the API's CORS policy allows only `Content-Type`. The browser stores only the token and email, never the password.
+
 ## Tests
 
 ```bat
