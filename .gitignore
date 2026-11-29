@@ -33,3 +33,7 @@ Thumbs.db
 
 # Training output
 training_log.txt
+
+# Session store & local persistence
+data/sessions.json
+*.sessions.json

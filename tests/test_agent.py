@@ -46,6 +46,28 @@ class MockResponse:
 
 
 class DirectClient:
+    def get(self, path):
+        import deploy.app as app_module
+        if path == "/conversations":
+            return MockResponse(200, app_module.list_conversations())
+        if path.startswith("/conversations/"):
+            session_id = path.split("/conversations/")[-1]
+            return MockResponse(200, app_module.get_conversation(session_id))
+        if path == "/auth/user":
+            return MockResponse(200, app_module.auth_user())
+        raise NotImplementedError(path)
+
+    def delete(self, path):
+        import deploy.app as app_module
+        if path.startswith("/conversations/"):
+            session_id = path.split("/conversations/")[-1]
+            try:
+                res = app_module.delete_conversation(session_id)
+                return MockResponse(200, res)
+            except Exception as e:
+                return MockResponse(404, {"detail": str(e)})
+        raise NotImplementedError(path)
+
     def post(self, path, json=None):
         import deploy.app as app_module
         from pydantic import ValidationError
@@ -60,6 +82,9 @@ class DirectClient:
                 return MockResponse(422, {"detail": str(e)})
             except Exception as e:
                 return MockResponse(500, {"detail": str(e)})
+        if path.startswith("/conversations/") and path.endswith("/clear"):
+            session_id = path.split("/conversations/")[1].split("/clear")[0]
+            return MockResponse(200, app_module.clear_conversation(session_id))
         raise NotImplementedError(path)
 
 
@@ -324,3 +349,39 @@ def test_very_long_expression_is_handled_quickly(client):
     body, elapsed = ask_isolated("calc " + "+".join(["1"] * 400), timeout=20)
     assert elapsed < 15
     _assert_not_executed(body)
+
+
+# ---------------------------------------------------------------- conversation persistence & auth
+def test_conversation_persistence_lifecycle(client):
+    sid = new_session()
+    # 1. Ask a question with session_id
+    r1 = ask(client, "What is Python?", session_id=sid)
+    assert r1["source"] == "knowledge"
+
+    # 2. Verify conversation appears in list
+    res = client.get("/conversations").json()
+    convs = res.get("conversations", [])
+    matching = [c for c in convs if c["id"] == sid]
+    assert len(matching) == 1, f"Session {sid} not found in /conversations: {convs}"
+    assert matching[0]["message_count"] == 2
+    assert "Python" in matching[0]["title"]
+
+    # 3. Retrieve specific conversation
+    detail = client.get(f"/conversations/{sid}").json()
+    assert len(detail.get("messages", [])) == 2
+    assert detail["messages"][0]["role"] == "user"
+    assert detail["messages"][1]["role"] == "assistant"
+
+    # 4. Delete conversation
+    del_res = client.delete(f"/conversations/{sid}").json()
+    assert del_res.get("status") == "deleted"
+
+    # 5. Confirm deletion
+    res_after = client.get("/conversations").json()
+    assert not any(c["id"] == sid for c in res_after.get("conversations", []))
+
+
+def test_auth_user_endpoint_guest_mode(client):
+    r = client.get("/auth/user").json()
+    assert "mode" in r and r["mode"] == "guest"
+    assert "supabase_configured" in r

@@ -61,8 +61,95 @@ RATE_LIMIT = int(os.getenv("RATE_LIMIT_PER_MINUTE", "60"))
 TRUST_PROXY = os.getenv("TRUST_PROXY", "1") == "1"  # default 1 behind Render/Cloudflare
 _hits: dict = defaultdict(deque)
 _hits_lock = threading.Lock()
-_sessions: dict[str, list[dict]] = defaultdict(list)
-_sessions_lock = threading.Lock()
+class SessionStore:
+    def __init__(self, persistence_file: Optional[Path] = None):
+        self.file = persistence_file
+        self.lock = threading.Lock()
+        self.conversations: dict[str, dict] = {}
+        self.load()
+
+    def load(self):
+        if self.file and self.file.exists():
+            try:
+                self.conversations = json.loads(self.file.read_text(encoding="utf-8"))
+            except Exception:
+                self.conversations = {}
+
+    def save(self):
+        if self.file:
+            try:
+                self.file.parent.mkdir(parents=True, exist_ok=True)
+                self.file.write_text(json.dumps(self.conversations), encoding="utf-8")
+            except Exception:
+                pass
+
+    def add_turn(self, session_id: str, prompt: str, completion: str) -> list[dict]:
+        with self.lock:
+            now = time.time()
+            if session_id not in self.conversations:
+                title = prompt.strip()
+                title = re.sub(r"^(?:what is|how do you|how to|explain|tell me about)\s+", "", title, flags=re.I)
+                title = title[:40].strip().rstrip("?.!").capitalize()
+                self.conversations[session_id] = {
+                    "id": session_id,
+                    "title": title or "New Conversation",
+                    "created_at": now,
+                    "updated_at": now,
+                    "messages": [],
+                }
+            c = self.conversations[session_id]
+            c["messages"].append({"role": "user", "content": prompt, "timestamp": now})
+            c["messages"].append({"role": "assistant", "content": completion, "timestamp": now})
+            c["updated_at"] = now
+            self.save()
+            return [{"role": m["role"], "content": m["content"]} for m in c["messages"][-6:]]
+
+    def get_history(self, session_id: str, max_turns: int = 3) -> list[dict]:
+        with self.lock:
+            if session_id not in self.conversations:
+                return []
+            msgs = self.conversations[session_id]["messages"]
+            return [{"role": m["role"], "content": m["content"]} for m in msgs[-(max_turns * 2):]]
+
+    def list_conversations(self, limit: int = 30) -> list[dict]:
+        with self.lock:
+            convs = [
+                {
+                    "id": c["id"],
+                    "title": c["title"],
+                    "created_at": c["created_at"],
+                    "updated_at": c["updated_at"],
+                    "message_count": len(c["messages"]),
+                }
+                for c in self.conversations.values()
+            ]
+            convs.sort(key=lambda x: x["updated_at"], reverse=True)
+            return convs[:limit]
+
+    def get_conversation(self, session_id: str) -> Optional[dict]:
+        with self.lock:
+            return self.conversations.get(session_id)
+
+    def delete_conversation(self, session_id: str) -> bool:
+        with self.lock:
+            if session_id in self.conversations:
+                del self.conversations[session_id]
+                self.save()
+                return True
+            return False
+
+    def clear_conversation(self, session_id: str) -> bool:
+        with self.lock:
+            if session_id in self.conversations:
+                self.conversations[session_id]["messages"] = []
+                self.conversations[session_id]["updated_at"] = time.time()
+                self.save()
+                return True
+            return False
+
+
+DATA_DIR = ROOT / "data"
+session_store = SessionStore(DATA_DIR / "sessions.json")
 
 
 def check_rate_limit(request: Optional[Request]) -> None:
@@ -153,8 +240,7 @@ def generate_text(req: GenerateRequest, request: Request):
     check_rate_limit(request)
     hist = req.history
     if req.session_id:
-        with _sessions_lock:
-            hist = list(_sessions[req.session_id])
+        hist = session_store.get_history(req.session_id, max_turns=3)
     try:
         a = engine.answer(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
                           req.allow_generated, history=hist)
@@ -162,11 +248,7 @@ def generate_text(req: GenerateRequest, request: Request):
         log.exception("generation failed")
         raise HTTPException(status_code=500, detail="Generation failed. Check the server log.")
     if req.session_id:
-        with _sessions_lock:
-            _sessions[req.session_id].append({"role": "user", "content": req.prompt})
-            _sessions[req.session_id].append({"role": "assistant", "content": a.completion})
-            if len(_sessions[req.session_id]) > 6:
-                _sessions[req.session_id] = _sessions[req.session_id][-6:]
+        session_store.add_turn(req.session_id, req.prompt, a.completion)
     return _response(req, a)
 
 
@@ -176,8 +258,7 @@ def stream_text(req: GenerateRequest, request: Request):
     check_rate_limit(request)
     hist = req.history
     if req.session_id:
-        with _sessions_lock:
-            hist = list(_sessions[req.session_id])
+        hist = session_store.get_history(req.session_id, max_turns=3)
 
     def events():
         try:
@@ -191,17 +272,51 @@ def stream_text(req: GenerateRequest, request: Request):
                 else:
                     yield f"data: {json.dumps({'text': item})}\n\n"
             if req.session_id and last_ans:
-                with _sessions_lock:
-                    _sessions[req.session_id].append({"role": "user", "content": req.prompt})
-                    _sessions[req.session_id].append({"role": "assistant", "content": last_ans.completion})
-                    if len(_sessions[req.session_id]) > 6:
-                        _sessions[req.session_id] = _sessions[req.session_id][-6:]
+                session_store.add_turn(req.session_id, req.prompt, last_ans.completion)
         except Exception:
             log.exception("streaming failed")
             yield f"data: {json.dumps({'error': 'Generation failed. Check the server log.'})}\n\n"
 
     return StreamingResponse(events(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+# ---------- conversation persistence routes ----------
+@app.get("/conversations")
+def list_conversations(limit: int = 30):
+    return {"conversations": session_store.list_conversations(limit=limit)}
+
+
+@app.get("/conversations/{session_id}")
+def get_conversation(session_id: str):
+    if not (1 <= len(session_id) <= 64) or not re.match(r"^[A-Za-z0-9_-]+$", session_id):
+        raise HTTPException(status_code=400, detail="Invalid session_id format")
+    c = session_store.get_conversation(session_id)
+    if not c:
+        return {"id": session_id, "messages": [], "title": "New Conversation"}
+    return c
+
+
+@app.delete("/conversations/{session_id}")
+def delete_conversation(session_id: str):
+    if not session_store.delete_conversation(session_id):
+        raise HTTPException(status_code=404, detail="Conversation not found")
+    return {"status": "deleted", "id": session_id}
+
+
+@app.post("/conversations/{session_id}/clear")
+def clear_conversation(session_id: str):
+    session_store.clear_conversation(session_id)
+    return {"status": "cleared", "id": session_id}
+
+
+@app.get("/auth/user")
+def auth_user():
+    return {
+        "user": None,
+        "mode": "guest",
+        "supabase_configured": bool(os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_KEY")),
+    }
 
 
 # Serve the web UI at http://localhost:8000 when the web folder is present.

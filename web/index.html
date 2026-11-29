@@ -120,6 +120,85 @@
       transition: background-color 0.15s ease, color 0.15s ease;
     }
     .code-copy-btn:hover { background: var(--color-muted-surface); color: var(--color-primary); }
+
+    /* Header controls */
+    .tb-icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 10px;
+      color: var(--color-secondary); border: 1px solid var(--color-border); background: transparent;
+      transition: background-color .15s ease, color .15s ease;
+    }
+    .tb-icon-btn:hover { background: var(--color-muted-surface); color: var(--color-primary); }
+    .tb-user-pill {
+      display: inline-flex; align-items: center; gap: .4rem; max-width: 160px;
+      padding: .3rem .8rem; border-radius: 9999px; font-size: 12px; font-weight: 500;
+      color: var(--color-primary); background: var(--color-muted-surface); border: 1px solid var(--color-border);
+      transition: border-color .15s ease;
+    }
+    .tb-user-pill:hover { border-color: var(--color-tertiary); }
+    .tb-user-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tb-signout { font-size: 11px; color: var(--color-secondary); padding: .2rem .35rem; border-radius: 6px; }
+    .tb-signout:hover { color: var(--color-tertiary); text-decoration: underline; }
+    .tb-icon-btn:focus-visible, .tb-user-pill:focus-visible, .tb-signout:focus-visible, .tb-link:focus-visible,
+    .tb-tab:focus-visible, .tb-primary-btn:focus-visible, .tb-history-item:focus-visible {
+      outline: 2px solid #D97757; outline-offset: 2px;
+    }
+
+    /* Overlay, drawer, and modal */
+    .tb-overlay { position: fixed; inset: 0; background: rgba(20, 20, 19, .35); z-index: 60; opacity: 0; transition: opacity .2s ease; }
+    .tb-overlay-show { opacity: 1; }
+    html.dark .tb-overlay { background: rgba(0, 0, 0, .55); }
+    .tb-drawer {
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: 70; width: min(320px, 86vw);
+      display: flex; flex-direction: column;
+      background: var(--color-surface); border-right: 1px solid var(--color-border);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .12);
+      transform: translateX(-100%); transition: transform .22s ease; visibility: hidden;
+    }
+    .tb-drawer.open { transform: translateX(0); visibility: visible; }
+    .tb-history-item {
+      width: 100%; display: flex; align-items: center; gap: .5rem; text-align: left;
+      padding: .55rem .7rem; border-radius: 10px; border: 1px solid transparent;
+      color: var(--color-primary); font-size: 13.5px;
+    }
+    .tb-history-item:hover { background: var(--color-muted-surface); }
+    .tb-history-item[aria-current="true"] { background: var(--color-muted-surface); border-color: var(--color-border); }
+    .tb-history-item[aria-current="true"] .tb-history-title { font-weight: 600; }
+    .tb-history-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tb-history-date { font-size: 11px; color: var(--color-secondary); }
+    .tb-history-del { opacity: 0; color: var(--color-secondary); padding: 2px; border-radius: 6px; }
+    li:hover .tb-history-del, .tb-history-del:focus-visible { opacity: 1; }
+    .tb-history-del:hover { color: var(--color-tertiary); }
+    .tb-modal-wrap { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    .tb-modal-wrap[hidden], .tb-overlay[hidden] { display: none; }
+    .tb-modal {
+      position: relative; z-index: 81; width: 100%; max-width: 400px;
+      background: var(--color-card-bg); border: 1px solid var(--color-border); border-radius: 20px;
+      padding: 1.5rem; box-shadow: 0 20px 60px rgba(0, 0, 0, .18);
+    }
+    .tb-tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 12px; background: var(--color-muted-surface); border: 1px solid var(--color-border); }
+    .tb-tab { padding: .45rem; border-radius: 9px; font-size: 13px; font-weight: 500; color: var(--color-secondary); transition: background-color .15s ease, color .15s ease; }
+    .tb-tab[aria-selected="true"] { background: var(--color-card-bg); color: var(--color-primary); box-shadow: var(--color-card-shadow); }
+    .tb-label { display: block; margin-bottom: .3rem; font-size: 12px; font-weight: 500; color: var(--color-secondary); }
+    .tb-input {
+      width: 100%; padding: .6rem .8rem; border-radius: 10px; font-size: 14.5px;
+      color: var(--color-primary); background: var(--color-input-bg); border: 1px solid var(--color-border);
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .tb-input::placeholder { color: var(--color-secondary); opacity: .6; }
+    .tb-input:focus { outline: none; border-color: #D97757; box-shadow: 0 0 0 3px rgba(217, 119, 87, .25); }
+    .tb-primary-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+      padding: .6rem 1rem; border-radius: 10px; font-size: 14px; font-weight: 500;
+      background: var(--color-primary); color: var(--color-neutral); transition: background-color .15s ease, opacity .15s ease;
+    }
+    .tb-primary-btn:hover { background: var(--color-tertiary); }
+    .tb-primary-btn:disabled { opacity: .5; cursor: progress; }
+    .tb-link { font-size: 13px; color: var(--color-secondary); text-decoration: underline; text-underline-offset: 3px; }
+    .tb-link:hover { color: var(--color-tertiary); }
+    .tb-auth-msg { font-size: 12.5px; line-height: 1.45; padding: .5rem .7rem; border-radius: 8px; color: #B4472A; background: rgba(217, 119, 87, .12); }
+    html.dark .tb-auth-msg { color: #F0A58A; }
+    .tb-auth-msg.ok { color: var(--color-primary); background: var(--color-muted-surface); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-[#D97757]/20 selection:text-[var(--color-primary)]">
@@ -127,6 +206,10 @@
   <!-- Claude Editorial Header -->
   <header class="border-b border-[var(--color-border)] bg-[var(--color-neutral)]/90 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-8 py-3.5 flex items-center justify-between transition-colors">
     <div class="flex items-center space-x-3">
+      <!-- Chat History Toggle -->
+      <button id="history-btn" type="button" title="Chat history" aria-label="Open chat history" aria-controls="history-drawer" aria-expanded="false" class="tb-icon-btn">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+      </button>
       <img src="/logo.png" alt="Tiny Brains Logo" class="w-10 h-10 rounded-[10px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5">
       <div>
         <h1 class="font-serif text-lg font-medium leading-none text-[var(--color-primary)] tracking-tight">Tiny Brains</h1>
@@ -155,6 +238,15 @@
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
         <span class="hidden sm:inline font-medium">Clear</span>
       </button>
+
+      <!-- User Area: "Sign In" for guests, email prefix plus Sign Out when signed in -->
+      <div id="user-area" class="flex items-center gap-1.5">
+        <button id="user-btn" type="button" class="tb-user-pill" title="Sign in to keep your account">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span id="user-label">Sign In</span>
+        </button>
+        <button id="signout-btn" type="button" class="tb-signout hidden" title="Sign out">Sign Out</button>
+      </div>
     </div>
   </header>
 
@@ -200,11 +292,68 @@
       </form>
       
       <div class="text-center mt-2.5 px-2 text-[12px] font-sans text-[var(--color-secondary)]">
-        Tiny Brains â€¢ Daily A.I.
+        Tiny Brains &middot; Daily A.I.
       </div>
     </div>
 
   </main>
+
+  <!-- Slide-out Chat History Drawer -->
+  <div id="history-overlay" class="tb-overlay" hidden></div>
+  <aside id="history-drawer" class="tb-drawer" aria-label="Chat history" aria-hidden="true">
+    <div class="flex items-center justify-between px-4 pt-4 pb-3 border-b border-[var(--color-border)]">
+      <h2 class="font-serif text-[17px] font-medium text-[var(--color-primary)]">Chats</h2>
+      <button id="history-close" type="button" class="tb-icon-btn" aria-label="Close chat history">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="px-4 py-3">
+      <button id="new-chat-btn" type="button" class="tb-primary-btn w-full">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New Chat</span>
+      </button>
+    </div>
+    <ul id="history-list" class="flex-1 overflow-y-auto custom-scrollbar px-2 pb-3 space-y-0.5"></ul>
+    <p id="history-note" class="px-4 py-3 border-t border-[var(--color-border)] text-[11px] font-sans text-[var(--color-secondary)]"></p>
+  </aside>
+
+  <!-- Auth Modal: Sign In / Sign Up -->
+  <div id="auth-modal" class="tb-modal-wrap" hidden>
+    <div class="tb-overlay tb-overlay-show" data-close="auth"></div>
+    <div class="tb-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <h2 id="auth-title" class="font-serif text-[22px] font-medium text-[var(--color-primary)] leading-tight">Welcome to Tiny Brains</h2>
+          <p class="text-[13px] font-sans text-[var(--color-secondary)] mt-1">Sign in to keep your chats with your account.</p>
+        </div>
+        <button type="button" class="tb-icon-btn" data-close="auth" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="tb-tabs" role="tablist">
+        <button id="tab-signin" type="button" role="tab" class="tb-tab" aria-selected="true">Sign In</button>
+        <button id="tab-signup" type="button" role="tab" class="tb-tab" aria-selected="false">Sign Up</button>
+      </div>
+
+      <form id="auth-form" class="mt-4 space-y-3.5" novalidate>
+        <div>
+          <label for="auth-email" class="tb-label">Email</label>
+          <input id="auth-email" type="email" autocomplete="email" required class="tb-input" placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="auth-password" class="tb-label">Password</label>
+          <input id="auth-password" type="password" autocomplete="current-password" required minlength="8" class="tb-input" placeholder="At least 8 characters">
+        </div>
+        <p id="auth-error" class="tb-auth-msg hidden" role="alert"></p>
+        <button id="auth-submit" type="submit" class="tb-primary-btn w-full">Sign In</button>
+      </form>
+
+      <div class="mt-4 text-center">
+        <button id="guest-btn" type="button" class="tb-link">Continue as Guest</button>
+      </div>
+    </div>
+  </div>
 
   <script src="/format.js"></script>
   <script>
@@ -415,23 +564,27 @@
       snippets.forEach((s) => container.appendChild(makeCodeBlock(s, guessLang(s))));
     }
 
-    clearBtn.addEventListener("click", () => {
+    // Clears the screen and shows the welcome card. withStarters adds the topic pills.
+    function resetChat(welcome, withStarters) {
       stopTyping();
       busy = false;
       sendBtn.disabled = false;
-      sessionId = newSessionId();
       chatBox.innerHTML = `
         <div class="flex items-start space-x-3.5">
           <img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 mt-0.5">
           <div class="bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
             <p class="text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
-            <p class="font-serif text-[17px] leading-[26px] text-[var(--color-primary)]">Conversation cleared. How can I help you today?</p>
+            <p class="welcome-text font-serif text-[17px] leading-[26px] text-[var(--color-primary)]"></p>
             <div class="starter-pills"></div>
           </div>
         </div>
       `;
-      renderStarters();
-    });
+      chatBox.querySelector(".welcome-text").textContent = welcome;
+      if (withStarters) renderStarters(); else hideStarters();
+    }
+
+    // Clear starts a fresh conversation; earlier ones stay in the history drawer.
+    clearBtn.addEventListener("click", () => startNewChat("Conversation cleared. How can I help you today?"));
 
     renderStarters();
 
@@ -556,6 +709,7 @@
         const data = await response.json();
 
         const text = data.completion || "No output generated.";
+        saveTurn(prompt, text, data);
         renderToolBadge(aiMsgDiv, data.tool_used);
         textContainer.textContent = "";
 
@@ -606,6 +760,339 @@
       e.preventDefault();
       sendMessage(promptInput.value);
     });
+
+    // =====================================================================
+    // Storage helpers: localStorage can be full or disabled (private mode),
+    // so every access is wrapped and the chat keeps working without it.
+    // =====================================================================
+    function readJSON(key, fallback) {
+      try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; } catch (e) { return fallback; }
+    }
+    function writeJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+    }
+
+    // =====================================================================
+    // Auth. Backend contract (implemented by the server, see README):
+    //   POST /auth/signup  {email, password}  -> 200 {access_token, user: {email}}
+    //                                             or 200 {user, message} when email confirmation is pending
+    //   POST /auth/signin  {email, password}  -> 200 {access_token, user: {email}}
+    //   POST /auth/signout {access_token}     -> 200
+    // Errors return {detail: "message"}. The token is sent in the JSON body, not an
+    // Authorization header, because the API's CORS policy only allows Content-Type.
+    // The password is never stored; only the token and email are kept in localStorage.
+    // =====================================================================
+    const AUTH_KEY = "tb_auth";
+    let auth = readJSON(AUTH_KEY, null);
+    if (!auth || typeof auth.email !== "string" || typeof auth.token !== "string") auth = null;
+
+    const userBtn = document.getElementById("user-btn");
+    const userLabel = document.getElementById("user-label");
+    const signoutBtn = document.getElementById("signout-btn");
+
+    function renderUserArea() {
+      if (auth) {
+        userLabel.textContent = auth.email.split("@")[0];
+        userBtn.title = "Signed in as " + auth.email;
+        signoutBtn.classList.remove("hidden");
+      } else {
+        userLabel.textContent = "Sign In";
+        userBtn.title = "You are chatting as a guest. Sign in to keep your account.";
+        signoutBtn.classList.add("hidden");
+      }
+    }
+
+    async function authRequest(path, body) {
+      let res;
+      try {
+        res = await fetch(`${BACKEND_URL}${path}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+      } catch (e) {
+        throw new Error("Unable to reach the server. Check your connection, or continue as a guest.");
+      }
+      if (res.status === 404 || res.status === 405 || res.status === 501) {
+        throw new Error("Accounts are not available on this server yet. You can keep chatting as a guest.");
+      }
+      let data = {};
+      try { data = await res.json(); } catch (e) { data = {}; }
+      if (res.status === 429) throw new Error("Too many attempts. Please wait a minute and try again.");
+      if (!res.ok) {
+        const detail = typeof data.detail === "string" ? data.detail : "";
+        throw new Error(detail || (res.status === 401 ? "Incorrect email or password." : "Something went wrong. Please try again."));
+      }
+      return data;
+    }
+
+    function setAuth(next) {
+      const previous = auth ? auth.email : null;
+      auth = next;
+      if (auth) writeJSON(AUTH_KEY, auth); else { try { localStorage.removeItem(AUTH_KEY); } catch (e) {} }
+      renderUserArea();
+      if ((auth ? auth.email : null) !== previous) {
+        loadConversations();
+        startNewChat(auth ? "You are signed in. How can I help you today?" : "You are now chatting as a guest. How can I help you today?");
+      }
+    }
+
+    // ---------- Auth modal ----------
+    const authModal = document.getElementById("auth-modal");
+    const authForm = document.getElementById("auth-form");
+    const authEmail = document.getElementById("auth-email");
+    const authPassword = document.getElementById("auth-password");
+    const authError = document.getElementById("auth-error");
+    const authSubmit = document.getElementById("auth-submit");
+    const tabSignin = document.getElementById("tab-signin");
+    const tabSignup = document.getElementById("tab-signup");
+    let authMode = "signin";
+    let lastFocus = null;
+
+    function showAuthMessage(text, ok) {
+      authError.textContent = text;
+      authError.classList.toggle("hidden", !text);
+      authError.classList.toggle("ok", !!ok);
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      tabSignin.setAttribute("aria-selected", String(mode === "signin"));
+      tabSignup.setAttribute("aria-selected", String(mode === "signup"));
+      authSubmit.textContent = mode === "signin" ? "Sign In" : "Create Account";
+      authPassword.autocomplete = mode === "signin" ? "current-password" : "new-password";
+      showAuthMessage("");
+    }
+
+    function openAuth(mode) {
+      lastFocus = document.activeElement;
+      setAuthMode(mode || "signin");
+      authPassword.value = "";
+      authModal.hidden = false;
+      setTimeout(() => authEmail.focus(), 0);
+    }
+
+    function closeAuth() {
+      authModal.hidden = true;
+      authPassword.value = "";
+      showAuthMessage("");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    tabSignin.addEventListener("click", () => setAuthMode("signin"));
+    tabSignup.addEventListener("click", () => setAuthMode("signup"));
+    authModal.querySelectorAll('[data-close="auth"]').forEach((el) => el.addEventListener("click", closeAuth));
+    document.getElementById("guest-btn").addEventListener("click", closeAuth);
+    userBtn.addEventListener("click", () => { if (!auth) openAuth("signin"); });
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = authEmail.value.trim().toLowerCase();
+      const password = authPassword.value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showAuthMessage("Please enter a valid email address.");
+      if (password.length < 8) return showAuthMessage("Passwords need at least 8 characters.");
+      authSubmit.disabled = true;
+      showAuthMessage("");
+      try {
+        const data = await authRequest(authMode === "signin" ? "/auth/signin" : "/auth/signup", { email, password });
+        const token = data.access_token || data.token;
+        if (token) {
+          const userEmail = (data.user && typeof data.user.email === "string") ? data.user.email : email;
+          closeAuth();
+          setAuth({ token: String(token), email: userEmail });
+        } else if (authMode === "signup") {
+          authPassword.value = "";
+          setAuthMode("signin");
+          showAuthMessage(data.message || "Account created. Check your email to confirm it, then sign in.", true);
+        } else {
+          showAuthMessage("Sign in did not return a session. Please try again.");
+        }
+      } catch (err) {
+        showAuthMessage(err.message);
+      } finally {
+        authSubmit.disabled = false;
+      }
+    });
+
+    signoutBtn.addEventListener("click", async () => {
+      const token = auth && auth.token;
+      setAuth(null);  // sign out locally right away; the server call is best effort
+      if (token) { try { await authRequest("/auth/signout", { access_token: token }); } catch (e) { /* ignore */ } }
+    });
+
+    // =====================================================================
+    // Chat history: stored in this browser, one list per account (or guest).
+    // Each conversation id doubles as the server session_id for follow-up questions.
+    // =====================================================================
+    const MAX_CONVERSATIONS = 50;
+    const MAX_MESSAGES = 100;
+    let conversations = [];
+
+    function historyKey() { return "tb_history:" + (auth ? auth.email : "guest"); }
+    function loadConversations() {
+      const list = readJSON(historyKey(), []);
+      conversations = Array.isArray(list) ? list.filter((c) => c && typeof c.id === "string" && Array.isArray(c.messages)) : [];
+      renderHistory();
+    }
+    function persistConversations() {
+      conversations.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      conversations = conversations.slice(0, MAX_CONVERSATIONS);
+      if (!writeJSON(historyKey(), conversations)) {
+        conversations = conversations.slice(0, Math.max(5, Math.floor(conversations.length / 2)));
+        writeJSON(historyKey(), conversations);
+      }
+      renderHistory();
+    }
+
+    function titleFrom(prompt) {
+      const t = prompt.replace(/\s+/g, " ").trim();
+      return t.length > 48 ? t.slice(0, 45).trimEnd() + "..." : t;
+    }
+
+    function saveTurn(prompt, text, data) {
+      let conv = conversations.find((c) => c.id === sessionId);
+      if (!conv) {
+        conv = { id: sessionId, title: titleFrom(prompt), createdAt: Date.now(), updatedAt: Date.now(), messages: [] };
+        conversations.unshift(conv);
+      }
+      conv.messages.push({ role: "user", text: prompt });
+      conv.messages.push({
+        role: "assistant", text: text,
+        data: { tool_used: data.tool_used || null, source: data.source || null, suggestions: Array.isArray(data.suggestions) ? data.suggestions.slice(0, 5) : [] },
+      });
+      conv.messages = conv.messages.slice(-MAX_MESSAGES);
+      conv.updatedAt = Date.now();
+      persistConversations();
+    }
+
+    // Renders a stored answer instantly (no typing effect) with the same formatting as live answers.
+    function renderStoredAnswer(msgDiv, text, data) {
+      const textContainer = msgDiv.querySelector(".msg-text");
+      const extras = msgDiv.querySelector(".msg-extra");
+      textContainer.textContent = "";
+      const parts = formatParts(text);
+      parts.forEach((part) => {
+        if (part.type === "block") textContainer.appendChild(makeCodeBlock(part.value, part.lang));
+        else if (part.type === "code") {
+          const el = document.createElement("code");
+          el.className = "code-inline";
+          el.textContent = part.value;
+          textContainer.appendChild(el);
+        } else textContainer.appendChild(document.createTextNode(part.value));
+      });
+      renderToolBadge(msgDiv, data && data.tool_used);
+      renderCodePanel(extras, parts);
+      renderExtras(extras, data || {});
+    }
+
+    function openConversation(id) {
+      const conv = conversations.find((c) => c.id === id);
+      if (!conv) return;
+      sessionId = conv.id;
+      resetChat("Continuing an earlier conversation. Ask a follow-up any time.", false);
+      conv.messages.forEach((m) => {
+        if (m.role === "user") appendMessage("user", m.text);
+        else renderStoredAnswer(appendMessage("assistant", ""), m.text, m.data);
+      });
+      chatBox.scrollTop = chatBox.scrollHeight;
+      renderHistory();
+      closeDrawer();
+      promptInput.focus();
+    }
+
+    function startNewChat(welcome) {
+      sessionId = newSessionId();
+      resetChat(welcome || "Hello! I am Tiny Brains. How can I help you today?", true);
+      renderHistory();
+    }
+
+    function deleteConversation(id) {
+      conversations = conversations.filter((c) => c.id !== id);
+      persistConversations();
+      if (id === sessionId) startNewChat();
+    }
+
+    function relativeDate(ts) {
+      const days = Math.floor((Date.now() - ts) / 86400000);
+      if (days <= 0) return "Today";
+      if (days === 1) return "Yesterday";
+      if (days < 7) return days + " days ago";
+      return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    }
+
+    // ---------- Drawer ----------
+    const historyBtn = document.getElementById("history-btn");
+    const drawer = document.getElementById("history-drawer");
+    const overlay = document.getElementById("history-overlay");
+    const historyList = document.getElementById("history-list");
+    const historyNote = document.getElementById("history-note");
+
+    function renderHistory() {
+      historyList.innerHTML = "";
+      if (!conversations.length) {
+        const empty = document.createElement("li");
+        empty.className = "px-3 py-6 text-center text-[13px] font-sans text-[var(--color-secondary)]";
+        empty.textContent = "No conversations yet. Ask something to get started.";
+        historyList.appendChild(empty);
+      }
+      conversations.forEach((c) => {
+        const li = document.createElement("li");
+        li.className = "flex items-center gap-1";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tb-history-item";
+        btn.setAttribute("aria-current", String(c.id === sessionId));
+        const title = document.createElement("span");
+        title.className = "tb-history-title";
+        title.textContent = c.title || "Untitled chat";
+        const date = document.createElement("span");
+        date.className = "tb-history-date";
+        date.textContent = relativeDate(c.updatedAt || c.createdAt || Date.now());
+        btn.append(title, date);
+        btn.addEventListener("click", () => openConversation(c.id));
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "tb-history-del";
+        del.title = "Delete conversation";
+        del.setAttribute("aria-label", "Delete " + (c.title || "conversation"));
+        del.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        del.addEventListener("click", () => deleteConversation(c.id));
+        li.append(btn, del);
+        historyList.appendChild(li);
+      });
+      historyNote.textContent = auth
+        ? "Chats for " + auth.email + " are saved in this browser."
+        : "Guest chats are saved in this browser only.";
+    }
+
+    function openDrawer() {
+      overlay.hidden = false;
+      requestAnimationFrame(() => overlay.classList.add("tb-overlay-show"));
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      historyBtn.setAttribute("aria-expanded", "true");
+      document.getElementById("new-chat-btn").focus();
+    }
+    function closeDrawer() {
+      if (!drawer.classList.contains("open")) return;
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      historyBtn.setAttribute("aria-expanded", "false");
+      overlay.classList.remove("tb-overlay-show");
+      setTimeout(() => { if (!drawer.classList.contains("open")) overlay.hidden = true; }, 200);
+    }
+
+    historyBtn.addEventListener("click", () => (drawer.classList.contains("open") ? closeDrawer() : openDrawer()));
+    document.getElementById("history-close").addEventListener("click", closeDrawer);
+    overlay.addEventListener("click", closeDrawer);
+    document.getElementById("new-chat-btn").addEventListener("click", () => { startNewChat(); closeDrawer(); promptInput.focus(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (!authModal.hidden) closeAuth(); else closeDrawer();
+    });
+
+    renderUserArea();
+    loadConversations();
   </script>
 </body>
 </html>
