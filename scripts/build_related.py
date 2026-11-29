@@ -26,8 +26,8 @@ def build():
     related = []
     for i, q in enumerate(questions):
         picks = []
-        # Greetings and one-word small talk ("hi", "thanks") have no meaningful neighbours.
-        if len(set(tokenize(q))) < 2:
+        # Greetings and tiny small talk ("hi", "thanks") have no meaningful neighbours.
+        if not tokenize(q) or len(norm[i]) < 8:
             related.append(picks)
             continue
         for score, j in kb.rank(q, k=12):

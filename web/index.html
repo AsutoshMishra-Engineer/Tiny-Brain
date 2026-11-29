@@ -745,6 +745,51 @@
       return response;
     }
 
+    // ---------- Follow-up chips ----------
+    // web/related.json maps every knowledge-base question to closely related ones
+    // (built by scripts/build_related.py), so each chip sends a question Tiny Brain can answer.
+    let relatedIndex = null;
+    fetch("/related.json").then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d || !Array.isArray(d.questions) || !Array.isArray(d.related)) return;
+      relatedIndex = { questions: d.questions, related: d.related, byQuestion: new Map(d.questions.map((q, i) => [q, i])) };
+    }).catch(() => { /* chips are optional; the chat works without them */ });
+
+    function relatedFor(question) {
+      if (!relatedIndex || !question) return [];
+      const i = relatedIndex.byQuestion.get(question);
+      if (i === undefined) return [];
+      return (relatedIndex.related[i] || []).map((j) => relatedIndex.questions[j]).filter(Boolean);
+    }
+
+    function clearFollowUps() {
+      chatBox.querySelectorAll(".followup-chips").forEach((el) => el.remove());
+    }
+
+    function renderFollowUps(container, data) {
+      if (!window.TinyFormat || !data || !container) return;
+      const chips = window.TinyFormat.followUps(data.matched_question, relatedFor(data.matched_question), data);
+      if (chips.length < 2) return;
+      const wrap = document.createElement("div");
+      wrap.className = "followup-chips";
+      wrap.setAttribute("aria-label", "Suggested follow-up questions");
+      chips.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tb-followup";
+        btn.title = c.prompt;
+        btn.innerHTML = '<svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span></span>';
+        btn.querySelector("span").textContent = c.label;
+        btn.addEventListener("click", () => {
+          if (busy) return;
+          promptInput.value = c.prompt;      // show the question in the input, then send it
+          sendMessage(c.prompt);
+        });
+        wrap.appendChild(btn);
+      });
+      container.appendChild(wrap);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
     function renderExtras(container, data) {
       if (data.suggestions && data.suggestions.length) {
         const label = document.createElement("p");
