@@ -134,6 +134,422 @@ ListNode* reverseList(ListNode* head) {
     return prev;
 }"""
         }
+    },
+
+    "armstrong_number": {
+        "title": "Armstrong Number Check",
+        "approach": "Extract each digit using modulo 10, raise it to the power of total digits (order), and sum them. If the total equals the original number, it is an Armstrong number.",
+        "time": "O(log10 n)",
+        "space": "O(1)",
+        "in": "n = 153",
+        "out": "True (1^3 + 5^3 + 3^3 = 1 + 125 + 27 = 153)",
+        "code": {
+            "python": """def is_armstrong(n: int) -> bool:
+    if n < 0:
+        return False
+    digits = str(n)
+    power = len(digits)
+    total = sum(int(d) ** power for d in digits)
+    return total == n""",
+            "javascript": """function isArmstrong(n) {
+    if (n < 0) return false;
+    const s = String(n);
+    const p = s.length;
+    let sum = 0;
+    for (let char of s) {
+        sum += Math.pow(Number(char), p);
+    }
+    return sum === n;
+}"""
+        }
+    },
+
+    "stack_implementation": {
+        "title": "Stack Implementation (LIFO)",
+        "approach": "Implement Last-In-First-Out data structure with push, pop, peek, is_empty, and size operations using dynamic array storage.",
+        "time": "O(1) per operation",
+        "space": "O(n)",
+        "in": "push(10), push(20), peek(), pop()",
+        "out": "peek() -> 20, pop() -> 20, size() -> 1",
+        "code": {
+            "python": """class Stack:
+    def __init__(self):
+        self._items = []
+
+    def push(self, val):
+        self._items.append(val)
+
+    def pop(self):
+        if self.is_empty():
+            raise IndexError("pop from empty stack")
+        return self._items.pop()
+
+    def peek(self):
+        if self.is_empty():
+            raise IndexError("peek from empty stack")
+        return self._items[-1]
+
+    def is_empty(self):
+        return len(self._items) == 0
+
+    def size(self):
+        return len(self._items)""",
+            "javascript": """class Stack {
+    constructor() {
+        this.items = [];
+    }
+    push(val) { this.items.push(val); }
+    pop() {
+        if (this.isEmpty()) throw new Error("Stack underflow");
+        return this.items.pop();
+    }
+    peek() {
+        if (this.isEmpty()) throw new Error("Stack is empty");
+        return this.items[this.items.length - 1];
+    }
+    isEmpty() { return this.items.length === 0; }
+    size() { return this.items.length; }
+}"""
+        }
+    },
+
+    "queue_implementation": {
+        "title": "Queue Implementation (FIFO)",
+        "approach": "Implement First-In-First-Out data structure using collections.deque with O(1) enqueue and dequeue operations.",
+        "time": "O(1) per operation",
+        "space": "O(n)",
+        "in": "enqueue(10), enqueue(20), dequeue()",
+        "out": "dequeue() -> 10, peek() -> 20",
+        "code": {
+            "python": """from collections import deque
+
+class Queue:
+    def __init__(self):
+        self._items = deque()
+
+    def enqueue(self, val):
+        self._items.append(val)
+
+    def dequeue(self):
+        if self.is_empty():
+            raise IndexError("dequeue from empty queue")
+        return self._items.popleft()
+
+    def peek(self):
+        if self.is_empty():
+            raise IndexError("peek from empty queue")
+        return self._items[0]
+
+    def is_empty(self):
+        return len(self._items) == 0
+
+    def size(self):
+        return len(self._items)""",
+            "javascript": """class Queue {
+    constructor() {
+        this.items = [];
+    }
+    enqueue(val) { this.items.push(val); }
+    dequeue() {
+        if (this.isEmpty()) throw new Error("Queue underflow");
+        return this.items.shift();
+    }
+    peek() {
+        if (this.isEmpty()) throw new Error("Queue is empty");
+        return this.items[0];
+    }
+    isEmpty() { return this.items.length === 0; }
+    size() { return this.items.length; }
+}"""
+        }
+    },
+
+    "singly_linked_list": {
+        "title": "Singly Linked List",
+        "approach": "Create linear node structure holding value and next pointer. Support insert_head in O(1), append in O(n), and delete by value in O(n).",
+        "time": "O(1) head insert, O(n) search/delete",
+        "space": "O(n)",
+        "in": "insert_head(10), append(20), append(30)",
+        "out": "[10 -> 20 -> 30 -> None]",
+        "code": {
+            "python": """class Node:
+    def __init__(self, val, next=None):
+        self.val = val
+        self.next = next
+
+class SinglyLinkedList:
+    def __init__(self):
+        self.head = None
+
+    def insert_head(self, val):
+        self.head = Node(val, self.head)
+
+    def append(self, val):
+        if not self.head:
+            self.head = Node(val)
+            return
+        curr = self.head
+        while curr.next:
+            curr = curr.next
+        curr.next = Node(val)
+
+    def delete(self, val):
+        if not self.head:
+            return False
+        if self.head.val == val:
+            self.head = self.head.next
+            return True
+        curr = self.head
+        while curr.next and curr.next.val != val:
+            curr = curr.next
+        if curr.next:
+            curr.next = curr.next.next
+            return True
+        return False
+
+    def to_list(self):
+        res = []
+        curr = self.head
+        while curr:
+            res.append(curr.val)
+            curr = curr.next
+        return res""",
+            "javascript": """class Node {
+    constructor(val, next = null) {
+        this.val = val;
+        this.next = next;
+    }
+}
+class SinglyLinkedList {
+    constructor() { this.head = null; }
+    insertHead(val) { this.head = new Node(val, this.head); }
+    append(val) {
+        if (!this.head) { this.head = new Node(val); return; }
+        let curr = this.head;
+        while (curr.next) curr = curr.next;
+        curr.next = new Node(val);
+    }
+    delete(val) {
+        if (!this.head) return false;
+        if (this.head.val === val) { this.head = this.head.next; return true; }
+        let curr = this.head;
+        while (curr.next && curr.next.val !== val) curr = curr.next;
+        if (curr.next) { curr.next = curr.next.next; return true; }
+        return false;
+    }
+}"""
+        }
+    },
+
+    "second_largest": {
+        "title": "Find Second Largest Element in Array",
+        "approach": "Track first and second largest elements in a single linear pass without sorting.",
+        "time": "O(n)",
+        "space": "O(1)",
+        "in": "nums = [12, 35, 1, 10, 34, 1]",
+        "out": "34",
+        "code": {
+            "python": """def find_second_largest(nums):
+    if len(nums) < 2:
+        return None
+    first = second = float('-inf')
+    for num in nums:
+        if num > first:
+            second = first
+            first = num
+        elif first > num > second:
+            second = num
+    return second if second != float('-inf') else None""",
+            "javascript": """function findSecondLargest(nums) {
+    if (nums.length < 2) return null;
+    let first = -Infinity, second = -Infinity;
+    for (let num of nums) {
+        if (num > first) {
+            second = first;
+            first = num;
+        } else if (num < first && num > second) {
+            second = num;
+        }
+    }
+    return second === -Infinity ? null : second;
+}"""
+        }
+    },
+
+    "remove_duplicates_array": {
+        "title": "Remove Duplicates from Sorted Array",
+        "approach": "Two-pointer in-place deduplication. Slow pointer tracks unique boundary, fast pointer iterates through elements.",
+        "time": "O(n)",
+        "space": "O(1)",
+        "in": "nums = [1, 1, 2, 2, 3, 4, 4]",
+        "out": "k = 4, unique elements = [1, 2, 3, 4]",
+        "code": {
+            "python": """def remove_duplicates(nums):
+    if not nums:
+        return 0
+    k = 0
+    for i in range(1, len(nums)):
+        if nums[i] != nums[k]:
+            k += 1
+            nums[k] = nums[i]
+    return k + 1""",
+            "javascript": """function removeDuplicates(nums) {
+    if (nums.length === 0) return 0;
+    let k = 0;
+    for (let i = 1; i < nums.length; i++) {
+        if (nums[i] !== nums[k]) {
+            k++;
+            nums[k] = nums[i];
+        }
+    }
+    return k + 1;
+}"""
+        }
+    },
+
+    "rotate_array": {
+        "title": "Rotate Array by K Steps",
+        "approach": "Three-reversal algorithm: reverse entire array, reverse first k elements, then reverse remaining n - k elements in-place.",
+        "time": "O(n)",
+        "space": "O(1)",
+        "in": "nums = [1, 2, 3, 4, 5, 6, 7], k = 3",
+        "out": "[5, 6, 7, 1, 2, 3, 4]",
+        "code": {
+            "python": """def rotate_array(nums, k):
+    n = len(nums)
+    if n == 0:
+        return nums
+    k %= n
+
+    def reverse(start, end):
+        while start < end:
+            nums[start], nums[end] = nums[end], nums[start]
+            start += 1
+            end -= 1
+
+    reverse(0, n - 1)
+    reverse(0, k - 1)
+    reverse(k, n - 1)
+    return nums""",
+            "javascript": """function rotateArray(nums, k) {
+    const n = nums.length;
+    if (n === 0) return nums;
+    k %= n;
+    const reverse = (l, r) => {
+        while (l < r) {
+            [nums[l], nums[r]] = [nums[r], nums[l]];
+            l++; r--;
+        }
+    };
+    reverse(0, n - 1);
+    reverse(0, k - 1);
+    reverse(k, n - 1);
+    return nums;
+}"""
+        }
+    },
+
+    "merge_sorted_arrays": {
+        "title": "Merge Two Sorted Arrays",
+        "approach": "Three-pointer backward placement. Compare ends of both arrays and place the larger element at the back of the merged buffer.",
+        "time": "O(m + n)",
+        "space": "O(1)",
+        "in": "nums1 = [1, 2, 3, 0, 0, 0], m = 3, nums2 = [2, 5, 6], n = 3",
+        "out": "[1, 2, 2, 3, 5, 6]",
+        "code": {
+            "python": """def merge_sorted_arrays(nums1, m, nums2, n):
+    p1 = m - 1
+    p2 = n - 1
+    p = m + n - 1
+    while p1 >= 0 and p2 >= 0:
+        if nums1[p1] > nums2[p2]:
+            nums1[p] = nums1[p1]
+            p1 -= 1
+        else:
+            nums1[p] = nums2[p2]
+            p2 -= 1
+        p -= 1
+    while p2 >= 0:
+        nums1[p] = nums2[p2]
+        p2 -= 1
+        p -= 1
+    return nums1""",
+            "javascript": """function mergeSortedArrays(nums1, m, nums2, n) {
+    let p1 = m - 1, p2 = n - 1, p = m + n - 1;
+    while (p1 >= 0 && p2 >= 0) {
+        if (nums1[p1] > nums2[p2]) {
+            nums1[p--] = nums1[p1--];
+        } else {
+            nums1[p--] = nums2[p2--];
+        }
+    }
+    while (p2 >= 0) {
+        nums1[p--] = nums2[p2--];
+    }
+    return nums1;
+}"""
+        }
+    },
+
+    "sum_of_digits": {
+        "title": "Sum of Digits of a Number",
+        "approach": "Extract digits iteratively using modulo 10 and divide by 10 until the number becomes zero.",
+        "time": "O(log10 n)",
+        "space": "O(1)",
+        "in": "n = 9875",
+        "out": "29 (9 + 8 + 7 + 5)",
+        "code": {
+            "python": """def sum_of_digits(n: int) -> int:
+    n = abs(n)
+    total = 0
+    while n > 0:
+        total += n % 10
+        n //= 10
+    return total""",
+            "javascript": """function sumOfDigits(n) {
+    n = Math.abs(n);
+    let total = 0;
+    while (n > 0) {
+        total += n % 10;
+        n = Math.floor(n / 10);
+    }
+    return total;
+}"""
+        }
+    },
+
+    "perfect_number": {
+        "title": "Perfect Number Check",
+        "approach": "Sum all proper divisors of n up to sqrt(n). If the sum of proper divisors equals n, the number is perfect.",
+        "time": "O(sqrt n)",
+        "space": "O(1)",
+        "in": "n = 28",
+        "out": "True (1 + 2 + 4 + 7 + 14 = 28)",
+        "code": {
+            "python": """def is_perfect_number(n: int) -> bool:
+    if n <= 1:
+        return False
+    divisor_sum = 1
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            divisor_sum += d
+            if d * d != n:
+                divisor_sum += n // d
+        d += 1
+    return divisor_sum == n""",
+            "javascript": """function isPerfectNumber(n) {
+    if (n <= 1) return false;
+    let sum = 1;
+    for (let d = 2; d * d <= n; d++) {
+        if (n % d === 0) {
+            sum += d;
+            if (d * d !== n) sum += Math.floor(n / d);
+        }
+    }
+    return sum === n;
+}"""
+        }
     }
 }
 
@@ -776,5 +1192,285 @@ def simple_gcd(a, b):
         a = b
         b = remainder
     return a"""
+    },
+
+    "armstrong_number": {
+        "approach": "Mathematical digit extraction using while loop with modulo 10 and integer division.",
+        "time": "O(log10 n)",
+        "space": "O(1)",
+        "code": {
+            "python": """def is_armstrong_math(n: int) -> bool:
+    if n < 0:
+        return False
+    orig = n
+    order = 0
+    temp = n
+    while temp > 0:
+        order += 1
+        temp //= 10
+    total = 0
+    temp = n
+    while temp > 0:
+        digit = temp % 10
+        total += digit ** order
+        temp //= 10
+    return total == orig"""
+        },
+        "simplified": """# Ultra-simple beginner Armstrong number check
+def simple_armstrong(n):
+    # Step 1: Convert number to string to count digits easily
+    digits_str = str(n)
+    power = len(digits_str)
+    
+    # Step 2: Sum each digit raised to the power
+    total = 0
+    for d in digits_str:
+        total += int(d) ** power
+        
+    # Step 3: Check if total matches original number
+    return total == n"""
+    },
+
+    "stack_implementation": {
+        "approach": "Node-based singly linked list implementation of a stack (LIFO).",
+        "time": "O(1) push and pop",
+        "space": "O(n)",
+        "code": {
+            "python": """class StackNode:
+    def __init__(self, val, next=None):
+        self.val = val
+        self.next = next
+
+class LinkedStack:
+    def __init__(self):
+        self.top = None
+        self._size = 0
+
+    def push(self, val):
+        self.top = StackNode(val, self.top)
+        self._size += 1
+
+    def pop(self):
+        if not self.top:
+            raise IndexError("pop from empty stack")
+        val = self.top.val
+        self.top = self.top.next
+        self._size -= 1
+        return val
+
+    def peek(self):
+        if not self.top:
+            raise IndexError("peek from empty stack")
+        return self.top.val"""
+        },
+        "simplified": """# Ultra-simple beginner Stack using Python list
+class SimpleStack:
+    def __init__(self):
+        self.items = []
+
+    def push(self, item):
+        self.items.append(item)
+
+    def pop(self):
+        if len(self.items) == 0:
+            return "Stack is empty"
+        return self.items.pop()
+
+    def peek(self):
+        if len(self.items) == 0:
+            return "Stack is empty"
+        return self.items[-1]"""
+    },
+
+    "queue_implementation": {
+        "approach": "Queue implementation using two stacks (in_stack and out_stack) for amortized O(1) operations.",
+        "time": "O(1) amortized",
+        "space": "O(n)",
+        "code": {
+            "python": """class MyQueueTwoStacks:
+    def __init__(self):
+        self.in_stack = []
+        self.out_stack = []
+
+    def push(self, x: int) -> None:
+        self.in_stack.append(x)
+
+    def pop(self) -> int:
+        self._shift()
+        return self.out_stack.pop()
+
+    def peek(self) -> int:
+        self._shift()
+        return self.out_stack[-1]
+
+    def _shift(self):
+        if not self.out_stack:
+            while self.in_stack:
+                self.out_stack.append(self.in_stack.pop())"""
+        },
+        "simplified": """# Ultra-simple beginner Queue using list
+class SimpleQueue:
+    def __init__(self):
+        self.items = []
+
+    def enqueue(self, item):
+        self.items.append(item)
+
+    def dequeue(self):
+        if len(self.items) == 0:
+            return "Queue is empty"
+        return self.items.pop(0)"""
+    },
+
+    "singly_linked_list": {
+        "approach": "Recursive search and traversal methods for linked list nodes.",
+        "time": "O(n)",
+        "space": "O(n) call stack",
+        "code": {
+            "python": """def search_recursive(node, target):
+    if not node:
+        return False
+    if node.val == target:
+        return True
+    return search_recursive(node.next, target)"""
+        },
+        "simplified": """# Ultra-simple beginner Node and List
+class SimpleNode:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
+
+# Connect two nodes manually
+first = SimpleNode(10)
+second = SimpleNode(20)
+first.next = second"""
+    },
+
+    "second_largest": {
+        "approach": "Remove duplicates using set, sort descending, and return second element.",
+        "time": "O(n log n)",
+        "space": "O(n)",
+        "code": {
+            "python": """def find_second_largest_sort(nums):
+    unique = sorted(list(set(nums)), reverse=True)
+    return unique[1] if len(unique) >= 2 else None"""
+        },
+        "simplified": """# Ultra-simple beginner Second Largest
+def simple_second_largest(numbers):
+    unique = list(set(numbers))
+    if len(unique) < 2:
+        return None
+    unique.sort()
+    return unique[-2]"""
+    },
+
+    "remove_duplicates_array": {
+        "approach": "Auxiliary list storing seen elements preserving order.",
+        "time": "O(n)",
+        "space": "O(n)",
+        "code": {
+            "python": """def remove_duplicates_aux(nums):
+    seen = set()
+    result = []
+    for x in nums:
+        if x not in seen:
+            seen.add(x)
+            result.append(x)
+    return result"""
+        },
+        "simplified": """# Ultra-simple beginner remove duplicates
+def simple_remove_duplicates(sorted_nums):
+    # Two-pointer in-place method
+    if not sorted_nums:
+        return 0
+    write_index = 1
+    for i in range(1, len(sorted_nums)):
+        if sorted_nums[i] != sorted_nums[i - 1]:
+            sorted_nums[write_index] = sorted_nums[i]
+            write_index += 1
+    return write_index"""
+    },
+
+    "rotate_array": {
+        "approach": "Slice and concatenate using Python list slicing syntax.",
+        "time": "O(n)",
+        "space": "O(n)",
+        "code": {
+            "python": """def rotate_array_slice(nums, k):
+    if not nums:
+        return nums
+    k %= len(nums)
+    return nums[-k:] + nums[:-k]"""
+        },
+        "simplified": """# Ultra-simple beginner rotate array
+def simple_rotate(nums, k):
+    k = k % len(nums)
+    # Take last k items and put them in front
+    return nums[-k:] + nums[:-k]"""
+    },
+
+    "merge_sorted_arrays": {
+        "approach": "Create a new result array and compare headers of both sorted lists.",
+        "time": "O(m + n)",
+        "space": "O(m + n)",
+        "code": {
+            "python": """def merge_sorted_new(a, b):
+    i = j = 0
+    result = []
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            result.append(a[i])
+            i += 1
+        else:
+            result.append(b[j])
+            j += 1
+    result.extend(a[i:])
+    result.extend(b[j:])
+    return result"""
+        },
+        "simplified": """# Ultra-simple beginner merge sorted arrays
+def simple_merge(a, b):
+    # Combine and sort
+    return sorted(a + b)"""
+    },
+
+    "sum_of_digits": {
+        "approach": "Recursive sum of digits breaking down the number.",
+        "time": "O(log10 n)",
+        "space": "O(log10 n) call stack",
+        "code": {
+            "python": """def sum_of_digits_rec(n: int) -> int:
+    n = abs(n)
+    if n == 0:
+        return 0
+    return (n % 10) + sum_of_digits_rec(n // 10)"""
+        },
+        "simplified": """# Ultra-simple beginner sum of digits
+def simple_sum_of_digits(number):
+    total = 0
+    for digit_char in str(abs(number)):
+        total += int(digit_char)
+    return total"""
+    },
+
+    "perfect_number": {
+        "approach": "Iterate from 1 up to n // 2 and sum every integer that divides n evenly.",
+        "time": "O(n)",
+        "space": "O(1)",
+        "code": {
+            "python": """def is_perfect_number_linear(n: int) -> bool:
+    if n <= 1:
+        return False
+    return sum(i for i in range(1, n // 2 + 1) if n % i == 0) == n"""
+        },
+        "simplified": """# Ultra-simple beginner perfect number check
+def simple_perfect_number(n):
+    if n <= 1:
+        return False
+    divisors_sum = 0
+    for i in range(1, n):
+        if n % i == 0:
+            divisors_sum += i
+    return divisors_sum == n"""
     }
 }

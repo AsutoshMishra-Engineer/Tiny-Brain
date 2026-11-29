@@ -2835,6 +2835,26 @@ def detect_coding_topic(query: str) -> Optional[str]:
         return "linear_search"
     if re.search(r"\b(?:reverse\s+linked\s+list|reverse\s+list)\b", q):
         return "reverse_linked_list"
+    if re.search(r"\b(?:armstrong\s+number|check\s+armstrong|is\s+armstrong)\b", q):
+        return "armstrong_number"
+    if re.search(r"\b(?:stack\s+implementation|implement\s+stack|create\s+stack|stack\s+data\s+structure)\b", q):
+        return "stack_implementation"
+    if re.search(r"\b(?:queue\s+implementation|implement\s+queue|create\s+queue|queue\s+data\s+structure)\b", q):
+        return "queue_implementation"
+    if re.search(r"\b(?:singly\s+linked\s+list|implement\s+linked\s+list|create\s+linked\s+list)\b", q):
+        return "singly_linked_list"
+    if re.search(r"\b(?:second\s+largest|2nd\s+largest)\b", q):
+        return "second_largest"
+    if re.search(r"\b(?:remove\s+duplicates?\s+from\s+(?:sorted\s+)?array|deduplicate\s+array)\b", q):
+        return "remove_duplicates_array"
+    if re.search(r"\b(?:rotate\s+array|cyclic\s+rotation)\b", q):
+        return "rotate_array"
+    if re.search(r"\b(?:merge\s+two\s+sorted\s+arrays|merge\s+sorted\s+arrays)\b", q):
+        return "merge_sorted_arrays"
+    if re.search(r"\b(?:sum\s+of\s+digits|digit\s+sum)\b", q):
+        return "sum_of_digits"
+    if re.search(r"\b(?:perfect\s+number|check\s+perfect\s+number|is\s+perfect\s+number)\b", q):
+        return "perfect_number"
     return None
 
 

@@ -21,8 +21,8 @@ from src.tokenizer import Tokenizer
 
 ROOT = Path(__file__).resolve().parent.parent
 FALLBACK_ANSWER = (
-    "I am currently in an active developing stage, so I do not have a verified answer for this specific question yet. "
-    "Please try rephrasing your query, or explore the related topics suggested below."
+    "I am in a developing stage, so I do not have a verified answer for this specific problem yet. "
+    "Later I will try to solve this correctly. Please try rephrasing your question or check the related topics below."
 )
 
 
