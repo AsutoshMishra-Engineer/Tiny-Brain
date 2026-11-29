@@ -719,6 +719,10 @@
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                   <span class="voice-label">Speak</span>
                 </button>
+                <button type="button" class="regen-btn hover:text-[var(--color-primary)] transition flex items-center space-x-1 px-1.5 py-0.5 rounded-[6px] hover:bg-[var(--color-muted-surface)]" title="Regenerate response">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                  <span class="regen-label">Regenerate</span>
+                </button>
                 <button type="button" class="copy-btn hover:text-[var(--color-primary)] transition flex items-center space-x-1 px-1.5 py-0.5 rounded-[6px] hover:bg-[var(--color-muted-surface)]" title="Copy answer">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                   <span class="copy-label">Copy</span>
@@ -734,6 +738,17 @@
       `;
       msgDiv.querySelector(".msg-text").textContent = text;
       
+      const regenBtn = msgDiv.querySelector(".regen-btn");
+      if (regenBtn) {
+        regenBtn.addEventListener("click", () => {
+          const userPrompt = msgDiv.dataset.userPrompt || "";
+          if (userPrompt && !busy) {
+            promptInput.value = userPrompt;
+            sendMessage(userPrompt);
+          }
+        });
+      }
+
       const copyBtn = msgDiv.querySelector(".copy-btn");
       if (copyBtn) {
         copyBtn.addEventListener("click", () => {
@@ -950,6 +965,7 @@
       promptInput.style.height = "auto";
 
       const aiMsgDiv = appendMessage("assistant", "Thinking...");
+      aiMsgDiv.dataset.userPrompt = prompt;
       const textContainer = aiMsgDiv.querySelector(".msg-text");
       const extras = aiMsgDiv.querySelector(".msg-extra");
       const done = () => { busy = false; sendBtn.disabled = false; promptInput.focus(); };

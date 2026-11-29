@@ -2214,6 +2214,543 @@ try {
     console.log(err.message); // Unknown notifier 'fax'. Choose from: email, push, sms
 }"""
         }
+    },
+    "lru_cache": {
+        "title": "LRU (Least Recently Used) Cache",
+        "approach": "Maintain a hash map of keys to doubly linked list nodes. On get(key) or put(key, val), move the accessed node to the head (most recently used). When capacity is exceeded during put, evict the tail node (least recently used) and delete its key from the hash map in O(1) time.",
+        "time": "O(1) time for both get and put operations",
+        "space": "O(capacity) space for the doubly linked list and hash map",
+        "in": "cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.get(1); cache.put(3, 3); cache.get(2)",
+        "out": "1 (for get(1)), -1 (for get(2) since key 2 was evicted as least recently used)",
+        "code": {
+            "python": """class Node:
+    def __init__(self, key=0, val=0):
+        self.key, self.val = key, val
+        self.prev = self.next = None
+
+
+class LRUCache:
+    def __init__(self, capacity: int):
+        self.capacity = capacity
+        self.cache = {}
+        # Dummy head and tail to simplify boundary pointer updates
+        self.head, self.tail = Node(), Node()
+        self.head.next, self.tail.prev = self.tail, self.head
+
+    def _remove(self, node: Node) -> None:
+        node.prev.next = node.next
+        node.next.prev = node.prev
+
+    def _add_to_head(self, node: Node) -> None:
+        node.next = self.head.next
+        node.prev = self.head
+        self.head.next.prev = node
+        self.head.next = node
+
+    def get(self, key: int) -> int:
+        if key not in self.cache:
+            return -1
+        node = self.cache[key]
+        self._remove(node)
+        self._add_to_head(node)
+        return node.val
+
+    def put(self, key: int, value: int) -> None:
+        if key in self.cache:
+            self._remove(self.cache[key])
+        node = Node(key, value)
+        self._add_to_head(node)
+        self.cache[key] = node
+        if len(self.cache) > self.capacity:
+            lru = self.tail.prev
+            self._remove(lru)
+            del self.cache[lru.key]
+
+
+if __name__ == "__main__":
+    cache = LRUCache(2)
+    cache.put(1, 1)
+    cache.put(2, 2)
+    print("get(1):", cache.get(1))  # returns 1
+    cache.put(3, 3)                # evicts key 2
+    print("get(2):", cache.get(2))  # returns -1 (not found)
+    cache.put(4, 4)                # evicts key 1
+    print("get(1):", cache.get(1))  # returns -1 (not found)
+    print("get(3):", cache.get(3))  # returns 3
+    print("get(4):", cache.get(4))  # returns 4""",
+            "javascript": """class LRUCache {
+    constructor(capacity) {
+        this.capacity = capacity;
+        this.cache = new Map(); // JavaScript Map preserves insertion order
+    }
+
+    get(key) {
+        if (!this.cache.has(key)) return -1;
+        const val = this.cache.get(key);
+        // Refresh position: delete and re-insert to make it most recent
+        this.cache.delete(key);
+        this.cache.set(key, val);
+        return val;
+    }
+
+    put(key, value) {
+        if (this.cache.has(key)) {
+            this.cache.delete(key);
+        }
+        this.cache.set(key, value);
+        if (this.cache.size > this.capacity) {
+            // First key in Map iterator is the oldest / least recently used
+            const oldestKey = this.cache.keys().next().value;
+            this.cache.delete(oldestKey);
+        }
+    }
+}
+
+const cache = new LRUCache(2);
+cache.put(1, 1);
+cache.put(2, 2);
+console.log("get(1):", cache.get(1)); // 1
+cache.put(3, 3);                      // evicts key 2
+console.log("get(2):", cache.get(2)); // -1"""
+        },
+        "simplified": """from collections import OrderedDict
+
+
+class SimpleLRUCache:
+    def __init__(self, capacity: int):
+        self.capacity = capacity
+        self.cache = OrderedDict()
+
+    def get(self, key: int) -> int:
+        if key not in self.cache:
+            return -1
+        self.cache.move_to_end(key)
+        return self.cache[key]
+
+    def put(self, key: int, value: int) -> None:
+        if key in self.cache:
+            self.cache.move_to_end(key)
+        self.cache[key] = value
+        if len(self.cache) > self.capacity:
+            self.cache.popitem(last=False)"""
+    },
+    "graph_traversal": {
+        "title": "Graph Traversal (BFS and DFS)",
+        "approach": "Represent the graph as an adjacency list dictionary. BFS uses a FIFO queue (collections.deque) to traverse nodes level by level, ideal for shortest paths on unweighted graphs. DFS uses recursion or a LIFO stack to explore as deep as possible down each branch before backtracking. A visited set prevents infinite loops in cyclic graphs.",
+        "time": "O(V + E) where V is vertices and E is edges",
+        "space": "O(V) for the visited set and queue/call stack",
+        "in": "graph = {'A': ['B', 'C'], 'B': ['D'], 'C': ['E'], 'D': [], 'E': []}; bfs(graph, 'A'), dfs(graph, 'A')",
+        "out": "BFS: ['A', 'B', 'C', 'D', 'E'], DFS: ['A', 'B', 'D', 'C', 'E']",
+        "code": {
+            "python": """from collections import deque
+
+
+def bfs(graph, start):
+    visited = {start}
+    order = []
+    queue = deque([start])
+    while queue:
+        node = queue.popleft()
+        order.append(node)
+        for neighbor in graph.get(node, []):
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+    return order
+
+
+def dfs(graph, start, visited=None, order=None):
+    if visited is None:
+        visited = set()
+    if order is None:
+        order = []
+    visited.add(start)
+    order.append(start)
+    for neighbor in graph.get(start, []):
+        if neighbor not in visited:
+            dfs(graph, neighbor, visited, order)
+    return order
+
+
+if __name__ == "__main__":
+    adj_graph = {
+        "A": ["B", "C"],
+        "B": ["D"],
+        "C": ["E"],
+        "D": [],
+        "E": []
+    }
+    print("BFS Order:", bfs(adj_graph, "A"))  # ['A', 'B', 'C', 'D', 'E']
+    print("DFS Order:", dfs(adj_graph, "A"))  # ['A', 'B', 'D', 'C', 'E']""",
+            "javascript": """function bfs(graph, start) {
+    const visited = new Set([start]);
+    const queue = [start];
+    const order = [];
+    while (queue.length > 0) {
+        const node = queue.shift();
+        order.push(node);
+        for (const neighbor of (graph[node] || [])) {
+            if (!visited.has(neighbor)) {
+                visited.add(neighbor);
+                queue.push(neighbor);
+            }
+        }
+    }
+    return order;
+}
+
+function dfs(graph, start, visited = new Set(), order = []) {
+    visited.add(start);
+    order.push(start);
+    for (const neighbor of (graph[start] || [])) {
+        if (!visited.has(neighbor)) {
+            dfs(graph, neighbor, visited, order);
+        }
+    }
+    return order;
+}
+
+const graph = { A: ["B", "C"], B: ["D"], C: ["E"], D: [], E: [] };
+console.log("BFS:", bfs(graph, "A"));
+console.log("DFS:", dfs(graph, "A"));"""
+        },
+        "simplified": """# Simple iterative DFS using a stack
+def dfs_iterative(graph, start):
+    visited = set()
+    stack = [start]
+    order = []
+    while stack:
+        node = stack.pop()
+        if node not in visited:
+            visited.add(node)
+            order.append(node)
+            for neighbor in reversed(graph.get(node, [])):
+                if neighbor not in visited:
+                    stack.append(neighbor)
+    return order"""
+    },
+    "dijkstra_shortest_path": {
+        "title": "Dijkstra's Shortest Path Algorithm",
+        "approach": "Compute the shortest path from a starting source node to all other nodes in a weighted graph with non-negative edge weights. Initialize distances to all vertices as infinity, with distance to start as 0. Use a priority queue (min-heap) to greedily extract the unvisited node with the smallest distance, then relax its outgoing neighbor edges.",
+        "time": "O((V + E) log V) using a min-heap priority queue",
+        "space": "O(V + E) for graph storage and distances table",
+        "in": "graph = {'A': [('B', 1), ('C', 4)], 'B': [('C', 2), ('D', 5)], 'C': [('D', 1)], 'D': []}; dijkstra(graph, 'A')",
+        "out": "{'A': 0, 'B': 1, 'C': 3, 'D': 4}",
+        "code": {
+            "python": """import heapq
+
+
+def dijkstra(graph, start):
+    distances = {node: float("inf") for node in graph}
+    distances[start] = 0
+    # Priority queue stores (cost, vertex)
+    pq = [(0, start)]
+
+    while pq:
+        curr_dist, u = heapq.heappop(pq)
+        # Skip if we already found a shorter path to u
+        if curr_dist > distances[u]:
+            continue
+
+        for v, weight in graph.get(u, []):
+            dist = curr_dist + weight
+            if dist < distances[v]:
+                distances[v] = dist
+                heapq.heappush(pq, (dist, v))
+
+    return distances
+
+
+if __name__ == "__main__":
+    graph = {
+        "A": [("B", 1), ("C", 4)],
+        "B": [("C", 2), ("D", 5)],
+        "C": [("D", 1)],
+        "D": []
+    }
+    print("Shortest distances from A:", dijkstra(graph, "A"))
+    # {'A': 0, 'B': 1, 'C': 3, 'D': 4}""",
+            "javascript": """function dijkstra(graph, start) {
+    const dist = {};
+    for (const node of Object.keys(graph)) dist[node] = Infinity;
+    dist[start] = 0;
+    const unvisited = new Set(Object.keys(graph));
+
+    while (unvisited.size > 0) {
+        let u = null;
+        for (const node of unvisited) {
+            if (u === null || dist[node] < dist[u]) u = node;
+        }
+        if (dist[u] === Infinity) break;
+        unvisited.delete(u);
+
+        for (const [v, weight] of (graph[u] || [])) {
+            const nextDist = dist[u] + weight;
+            if (nextDist < dist[v]) {
+                dist[v] = nextDist;
+            }
+        }
+    }
+    return dist;
+}
+
+const graph = {
+    A: [["B", 1], ["C", 4]],
+    B: [["C", 2], ["D", 5]],
+    C: [["D", 1]],
+    D: []
+};
+console.log(dijkstra(graph, "A")); // { A: 0, B: 1, C: 3, D: 4 }"""
+        },
+        "simplified": """# Beginner-friendly Dijkstra summary
+import heapq
+
+def simple_dijkstra(graph, start):
+    dist = {start: 0}
+    heap = [(0, start)]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d > dist.get(u, float('inf')):
+            continue
+        for v, w in graph.get(u, []):
+            if d + w < dist.get(v, float('inf')):
+                dist[v] = d + w
+                heapq.heappush(heap, (d + w, v))
+    return dist"""
+    },
+    "top_k_frequent": {
+        "title": "Top K Frequent Elements",
+        "approach": "Count element frequencies with a hash map (or collections.Counter). Maintain a min-heap of size k storing (frequency, element) tuples. For each unique element, push it into the heap; if heap size exceeds k, pop the element with lowest frequency. The heap retains the k most frequent elements in O(n log k) time.",
+        "time": "O(n log k) using a min-heap of size k",
+        "space": "O(n) for the frequency hash map",
+        "in": "nums = [1, 1, 1, 2, 2, 3], k = 2",
+        "out": "[1, 2] (the 2 most frequent numbers)",
+        "code": {
+            "python": """import heapq
+from collections import Counter
+
+
+def top_k_frequent(nums, k):
+    count = Counter(nums)
+    # Min-heap of size k
+    heap = []
+    for num, freq in count.items():
+        heapq.heappush(heap, (freq, num))
+        if len(heap) > k:
+            heapq.heappop(heap)
+    return [num for freq, num in heap]
+
+
+if __name__ == "__main__":
+    nums = [1, 1, 1, 2, 2, 3]
+    print("Top 2 frequent:", top_k_frequent(nums, 2))  # [2, 1]""",
+            "javascript": """function topKFrequent(nums, k) {
+    const freqMap = new Map();
+    for (const n of nums) {
+        freqMap.set(n, (freqMap.get(n) || 0) + 1);
+    }
+    return Array.from(freqMap.entries())
+        .sort((a, b) => b[1] - a[1]) // Sort by frequency descending
+        .slice(0, k)
+        .map(entry => entry[0]);
+}
+
+console.log(topKFrequent([1, 1, 1, 2, 2, 3], 2)); // [1, 2]"""
+        },
+        "simplified": """from collections import Counter
+
+
+def simple_top_k(nums, k):
+    # Standard Pythonic one-liner
+    return [item for item, count in Counter(nums).most_common(k)]"""
+    },
+    "rate_limiter": {
+        "title": "Token Bucket Rate Limiter",
+        "approach": "The token bucket algorithm controls request rates by maintaining a bucket with a fixed capacity of tokens that refills at a constant rate per second. Each incoming request consumes 1 token. If tokens are available, the request is allowed; otherwise, it is rejected with HTTP 429. Compute refilled tokens dynamically based on elapsed time without background timers.",
+        "time": "O(1) time per allow_request() check",
+        "space": "O(1) auxiliary space per bucket",
+        "in": "limiter = TokenBucket(capacity=5, refill_rate=2); limiter.allow_request()",
+        "out": "True (allowed) or False (rate limited)",
+        "code": {
+            "python": """import time
+
+
+class TokenBucket:
+    def __init__(self, capacity: float, refill_rate: float):
+        self.capacity = capacity        # Maximum bucket burst size
+        self.refill_rate = refill_rate  # Tokens added per second
+        self.tokens = capacity          # Initial full bucket
+        self.last_refill = time.time()
+
+    def allow_request(self, tokens: float = 1.0) -> bool:
+        now = time.time()
+        elapsed = now - self.last_refill
+        # Add tokens accrued over elapsed time
+        self.tokens = min(self.capacity, self.tokens + elapsed * self.refill_rate)
+        self.last_refill = now
+
+        if self.tokens >= tokens:
+            self.tokens -= tokens
+            return True
+        return False
+
+
+if __name__ == "__main__":
+    limiter = TokenBucket(capacity=3, refill_rate=1)
+    for i in range(5):
+        allowed = limiter.allow_request()
+        print(f"Request {i + 1}: {'Allowed' if allowed else 'Blocked (429)'}")
+        time.sleep(0.3)""",
+            "javascript": """class TokenBucket {
+    constructor(capacity, refillRate) {
+        this.capacity = capacity;
+        this.refillRate = refillRate; // Tokens per second
+        this.tokens = capacity;
+        this.lastRefill = Date.now();
+    }
+
+    allowRequest(cost = 1) {
+        const now = Date.now();
+        const elapsedSec = (now - this.lastRefill) / 1000;
+        this.tokens = Math.min(this.capacity, this.tokens + elapsedSec * this.refillRate);
+        this.lastRefill = now;
+
+        if (this.tokens >= cost) {
+            this.tokens -= cost;
+            return true;
+        }
+        return false;
+    }
+}
+
+const limiter = new TokenBucket(3, 1);
+console.log(limiter.allowRequest()); // true
+console.log(limiter.allowRequest()); // true
+console.log(limiter.allowRequest()); // true
+console.log(limiter.allowRequest()); // false (rate limited)"""
+        },
+        "simplified": """import time
+
+class SimpleLimiter:
+    def __init__(self, max_requests=5, window=1.0):
+        self.max = max_requests
+        self.window = window
+        self.timestamps = []
+
+    def allow(self):
+        now = time.time()
+        self.timestamps = [t for t in self.timestamps if now - t < self.window]
+        if len(self.timestamps) < self.max:
+            self.timestamps.append(now)
+            return True
+        return False"""
+    },
+    "producer_consumer": {
+        "title": "Thread-Safe Producer-Consumer Queue",
+        "approach": "Coordinate producer threads that generate data items and consumer threads that process them via a shared, bounded buffer. Use condition variables or semaphores with a mutex lock to signal when the buffer has space available for producers, and signal when items are available for consumers, preventing race conditions, buffer overflows, and busy waiting.",
+        "time": "O(1) for enqueue (put) and dequeue (get) operations",
+        "space": "O(N) where N is the maximum capacity of the bounded buffer",
+        "in": "buffer = BoundedBuffer(capacity=3); producer writes items, consumer reads items concurrently",
+        "out": "Items processed safely in FIFO order without data loss or race conditions",
+        "code": {
+            "python": """import threading
+import time
+from collections import deque
+
+
+class BoundedBuffer:
+    def __init__(self, capacity=5):
+        self.capacity = capacity
+        self.buffer = deque()
+        self.lock = threading.Lock()
+        self.not_full = threading.Condition(self.lock)
+        self.not_empty = threading.Condition(self.lock)
+
+    def produce(self, item):
+        with self.not_full:
+            while len(self.buffer) >= self.capacity:
+                self.not_full.wait()  # Wait until buffer has free space
+            self.buffer.append(item)
+            self.not_empty.notify()  # Signal waiting consumers
+
+    def consume(self):
+        with self.not_empty:
+            while not self.buffer:
+                self.not_empty.wait()  # Wait until buffer has items
+            item = self.buffer.popleft()
+            self.not_full.notify()  # Signal waiting producers
+            return item
+
+
+if __name__ == "__main__":
+    buf = BoundedBuffer(3)
+
+    def producer():
+        for i in range(5):
+            buf.produce(f"item-{i}")
+            print(f"Produced item-{i}")
+            time.sleep(0.05)
+
+    def consumer():
+        for _ in range(5):
+            val = buf.consume()
+            print(f"Consumed {val}")
+            time.sleep(0.1)
+
+    t1 = threading.Thread(target=producer)
+    t2 = threading.Thread(target=consumer)
+    t1.start(); t2.start()
+    t1.join(); t2.join()""",
+            "javascript": """// Node.js / JS async bounded queue
+class AsyncBoundedQueue {
+    constructor(capacity = 5) {
+        this.capacity = capacity;
+        this.queue = [];
+        this.waitingProducers = [];
+        this.waitingConsumers = [];
+    }
+
+    async produce(item) {
+        while (this.queue.length >= this.capacity) {
+            await new Promise(resolve => this.waitingProducers.push(resolve));
+        }
+        this.queue.push(item);
+        if (this.waitingConsumers.length > 0) {
+            const resolve = this.waitingConsumers.shift();
+            resolve();
+        }
+    }
+
+    async consume() {
+        while (this.queue.length === 0) {
+            await new Promise(resolve => this.waitingConsumers.push(resolve));
+        }
+        const item = this.queue.shift();
+        if (this.waitingProducers.length > 0) {
+            const resolve = this.waitingProducers.shift();
+            resolve();
+        }
+        return item;
+    }
+}
+
+const q = new AsyncBoundedQueue(2);
+q.produce("job-1").then(() => console.log("Produced job-1"));
+q.consume().then(item => console.log("Consumed:", item));"""
+        },
+        "simplified": """import queue
+import threading
+
+# Python standard library queue is already thread-safe
+safe_queue = queue.Queue(maxsize=10)
+
+def producer():
+    safe_queue.put("task-1")
+
+def consumer():
+    task = safe_queue.get()
+    print("Got:", task)
+    safe_queue.task_done()"""
     }
 }
 

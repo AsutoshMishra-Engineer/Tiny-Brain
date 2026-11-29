@@ -356,7 +356,7 @@ def auth_signout():
 def auth_user():
     return {
         "user": None,
-        "mode": "authenticated",
+        "mode": "guest",
         "supabase_configured": bool(os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_KEY")),
     }
 

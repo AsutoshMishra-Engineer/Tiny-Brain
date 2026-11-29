@@ -2781,6 +2781,19 @@ def detect_coding_topic(query: str) -> Optional[str]:
         return "singleton_pattern"
     if re.search(r"\bfactory\b", q):
         return "factory_pattern"
+    # Batch 5 advanced algorithms & system design topics
+    if re.search(r"\b(?:lru\s*cache|least\s+recently\s+used\s+cache)\b", q):
+        return "lru_cache"
+    if re.search(r"\b(?:graph\s+travers\w*|breadth\s+first\s+search\s+(?:and|or)\s+depth\s+first\s+search|graph\s+bfs\s+dfs|bfs\s+and\s+dfs\s+(?:on\s+)?graph)\b", q):
+        return "graph_traversal"
+    if re.search(r"\b(?:dijkstra\w*|shortest\s+path\s+algorithm|single\s+source\s+shortest\s+path)\b", q):
+        return "dijkstra_shortest_path"
+    if re.search(r"\b(?:top\s*k\s+frequent|k\s+most\s+frequent)\b", q):
+        return "top_k_frequent"
+    if re.search(r"\b(?:rate\s*limit(?:er|ing)?|token\s*bucket(?:\s+algorithm)?)\b", q):
+        return "rate_limiter"
+    if re.search(r"\b(?:producer\s+consumer(?:\s+problem|\s+queue)?|bounded\s+buffer(?:\s+problem)?)\b", q):
+        return "producer_consumer"
     # Batch 2 data structures: checked first because "binary search tree" contains "binary search"
     # and "circular queue implementation" contains "queue implementation".
     if re.search(r"\b(?:binary\s+search\s+trees?|bsts?)\b", q):

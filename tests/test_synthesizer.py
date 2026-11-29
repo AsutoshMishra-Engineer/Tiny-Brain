@@ -144,3 +144,29 @@ def test_engine_integration_synthesizer_routing():
     # 6. Non-matching gibberish still falls back gracefully
     ans_fallback = engine.answer("xyzzy plover quux")
     assert ans_fallback.source == "fallback"
+
+
+def test_batch_4_and_batch_5_topics_routing():
+    from src.synthesizer import detect_coding_topic, synthesize_code
+
+    topics = [
+        ("how to scrape a web page with python", "web_scraper"),
+        ("how to hash passwords safely with pbkdf2", "password_hashing"),
+        ("concurrent tasks with asyncio and async await", "async_concurrency"),
+        ("parse command line arguments with argparse", "cli_arg_parser"),
+        ("implement singleton pattern in python", "singleton_pattern"),
+        ("factory pattern in python", "factory_pattern"),
+        ("how to implement an lru cache", "lru_cache"),
+        ("explain graph traversal with bfs and dfs", "graph_traversal"),
+        ("dijkstra shortest path algorithm", "dijkstra_shortest_path"),
+        ("find top k frequent elements in list", "top_k_frequent"),
+        ("how to build a token bucket rate limiter", "rate_limiter"),
+        ("thread-safe producer consumer queue bounded buffer", "producer_consumer"),
+    ]
+
+    for q, expected in topics:
+        topic = detect_coding_topic(q)
+        assert topic == expected, f"Failed detection for '{q}': got {topic}, expected {expected}"
+        code = synthesize_code(q)
+        assert code is not None, f"Synthesis returned None for '{q}'"
+        assert "```" in code, f"Missing code block in synthesis for '{q}'"
