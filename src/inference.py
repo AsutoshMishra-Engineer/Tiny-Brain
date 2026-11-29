@@ -339,9 +339,14 @@ class Engine:
             yield Answer(ans, "command", 0, None, [], tool_used="command", latency_ms=lat, resolved_prompt=question)
             return
 
-        # 0b. Personalized User Greeting
-        if user_name and re.match(r"^(?:hi|hello|hey|good\s+(?:morning|afternoon|evening)|who\s+am\s+i|what\s+is\s+my\s+name)\b", raw_question.strip().lower()):
-            ans = f"Hello {user_name}! I am Tiny Brains, your autonomous programming and engineering assistant. How can I help you today?"
+        # 0b. Personalized User Greeting (Formal vs Casual Adaptability)
+        q_clean = raw_question.strip().lower()
+        if user_name and re.match(r"^(?:hi|hello|hey|yo|sup|what'?s\s+up|good\s+(?:morning|afternoon|evening)|greetings|who\s+am\s+i|what\s+is\s+my\s+name)\b", q_clean):
+            is_casual = bool(re.search(r"\b(?:yo|sup|what'?s\s+up|hey)\b", q_clean))
+            if is_casual:
+                ans = f"Hey {user_name}! Great to see you. What are we building or debugging today?"
+            else:
+                ans = f"Hello {user_name}! I am Tiny Brains, your autonomous programming and engineering assistant. How can I help you today?"
             yield ans
             lat = round((time.perf_counter() - t0) * 1000, 2)
             yield Answer(ans, "greeting", 0, None, [], tool_used="greeting", latency_ms=lat, resolved_prompt=question)

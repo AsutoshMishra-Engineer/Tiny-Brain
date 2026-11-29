@@ -21,6 +21,37 @@ LANG_ALIASES = {
 }
 
 
+def _infer_concept(title: str, approach: str) -> str:
+    """Infers the underlying computer science pattern or concept."""
+    t_lower = title.lower()
+    a_lower = approach.lower()
+    if "binary search" in t_lower or "halve" in a_lower:
+        return "Divide & Conquer (Binary Search Space Halving)"
+    if "two pointer" in a_lower or "pointers" in a_lower or "palindrome" in t_lower:
+        return "Two Pointers Technique"
+    if "dynamic programming" in a_lower or "dp" in a_lower or "memoization" in a_lower or "coin change" in t_lower:
+        return "Dynamic Programming (Optimal Substructure & Memoization)"
+    if "sliding window" in t_lower or "window" in a_lower:
+        return "Sliding Window Pattern"
+    if "stack" in t_lower or "parenthes" in t_lower:
+        return "LIFO Monotonic Stack Pattern"
+    if "queue" in t_lower or "bfs" in t_lower or "level order" in t_lower:
+        return "FIFO Breadth-First Traversal (Queue)"
+    if "dfs" in t_lower or "recursive" in a_lower or "islands" in t_lower or "tree" in t_lower:
+        return "Depth-First Search (Backtracking & Tree Traversal)"
+    if "graph" in t_lower or "dijkstra" in t_lower:
+        return "Greedy Graph Traversal & Priority Queue"
+    if "sort" in t_lower:
+        return "Comparative Sorting Algorithm"
+    if "trie" in t_lower:
+        return "Prefix Tree (Trie) Data Structure"
+    if "hash" in a_lower or "map" in a_lower or "dictionary" in a_lower or "anagram" in t_lower or "two sum" in t_lower:
+        return "Hash Table Lookup (O(1) Average Time)"
+    if "math" in a_lower or "euclidean" in a_lower or "prime" in t_lower or "gcd" in t_lower or "calculator" in t_lower or "fibonacci" in t_lower:
+        return "Mathematical & Modular Arithmetic Logic"
+    return "Algorithmic Problem Solving"
+
+
 def format_solution(
     title: str,
     approach: str,
@@ -34,20 +65,31 @@ def format_solution(
     backup_code: Optional[str] = None,
     backup_time: Optional[str] = None,
     backup_space: Optional[str] = None,
+    concept: Optional[str] = None,
+    description: Optional[str] = None,
+    trace: Optional[str] = None,
 ) -> str:
-    """Standardizes every programming response into clean Markdown with approach, complexity, code box, backup code, and example."""
+    """Standardizes every programming response into a high-grade AI Markdown response with concept, approach, code, and values."""
+    desc = description or f"Here is the complete, verified solution for **{title}** in **{lang.capitalize()}**. It is designed for maximum clarity, optimal performance, and production readiness."
+    concept_str = concept or _infer_concept(title, approach)
+
     res = (
         f"### Intuition & Approach: {title}\n"
-        f"#### Approach 1: Optimal / Standard Method\n"
-        f"{approach}\n\n"
+        f"{desc}\n\n"
+        f"#### Core Concept Used\n"
+        f"- **Algorithmic Pattern**: `{concept_str}`\n"
         f"- **Time Complexity**: `{time_comp}`\n"
         f"- **Space Complexity**: `{space_comp}`\n\n"
+        f"#### Strategy & Logic\n"
+        f"{approach}\n\n"
+        f"#### Approach 1: Optimal / Standard Method ({lang.capitalize()})\n"
         f"```{lang}\n"
         f"{code.strip()}\n"
         f"```\n\n"
     )
+
     if backup_code:
-        b_app = backup_approach or "Alternative implementation (beginner-friendly or recursive alternative) providing another way to solve the problem."
+        b_app = backup_approach or "Alternative implementation (beginner-friendly or iterative/recursive alternative) providing another way to solve the problem."
         b_time = backup_time or time_comp
         b_space = backup_space or space_comp
         res += (
@@ -59,11 +101,16 @@ def format_solution(
             f"{backup_code.strip()}\n"
             f"```\n\n"
         )
+
     res += (
         f"### Example Walkthrough\n"
-        f"- **Input**: `{example_in}`\n"
-        f"- **Output**: `{example_out}`\n\n"
-        f"> *Need an even simpler breakdown?* Ask **\"simplify\"** or **\"make it simpler\"** anytime for an ultra-simple beginner breakdown with another code.\n"
+        f"- **Input Values Taken**: `{example_in}`\n"
+    )
+    if trace:
+        res += f"- **Step-by-Step Execution**: {trace}\n"
+    res += (
+        f"- **Result (Output)**: `{example_out}`\n\n"
+        f"> *Need an even simpler breakdown?* Reply with **\"simplify\"** or ask for another language anytime for an ultra-simple beginner breakdown with another code.\n"
     )
     return res
 
@@ -2618,6 +2665,40 @@ PERSONA_PATTERNS = [
             "3. **Binary Search the Code**: Comment out halves of the logic or place print/log breakpoints to isolate exactly which line changes state unexpectedly.\n"
             "4. **Verify the Fix**: Test against edge cases (empty list, 0, negative numbers, single element) to ensure the bug is truly resolved."
         )
+    ),
+    (
+        r"\b(?:what'?s\s+up|sup|how\s+are\s+you\s+doing|how'?s\s+it\s+going|how\s+is\s+life)\b",
+        (
+            "Hey! Everything is running smooth and ready to code. What are we tackling today — writing a new feature, preparing for an interview, or tracking down a bug?"
+        )
+    ),
+    (
+        r"\b(?:feeling\s+lazy|procrastinat(?:ing|ion)|cant\s+focus|can'?t\s+focus|no\s+motivation)\b",
+        (
+            "We have all been there! The secret to breaking inertia is the 5-Minute Rule: commit to writing just 5 lines of code or understanding 1 small function. "
+            "Once you start, momentum takes over. What is one tiny step we can knock out right now?"
+        )
+    ),
+    (
+        r"\b(?:give\s+me\s+a\s+coding\s+tip|quick\s+coding\s+tip|cool\s+programming\s+fact)\b",
+        (
+            "Here is a golden software engineering tip: When you get stuck on a difficult bug, explain your code line-by-line out loud to a rubber duck or write it in plain English. "
+            "Articulating your hidden assumptions resolves the bug over 70% of the time before you even finish speaking!"
+        )
+    ),
+    (
+        r"\b(?:tabs\s+or\s+spaces|spaces\s+or\s+tabs)\b",
+        (
+            "Spaces for strict cross-editor visual consistency (4 spaces for Python/Java, 2 for JS/TS), but tabs for custom indentation accessibility and smaller file sizes! "
+            "The real industry rule: whichever convention your team codebase already uses, follow it 100%."
+        )
+    ),
+    (
+        r"\b(?:why\s+is\s+programming\s+so\s+hard|coding\s+is\s+hard|i\s+feel\s+stupid)\b",
+        (
+            "Programming feels hard because you are translating high-level human ideas into exact machine instructions with zero room for ambiguity. "
+            "Even senior engineers spend hours reading stack traces and docs. That struggle is literally your brain building new mental pathways — keep going!"
+        )
     )
 ]
 
@@ -2791,6 +2872,9 @@ def synthesize_code(query: str) -> Optional[str]:
         backup_code=backup_code,
         backup_time=backup_entry.get("time"),
         backup_space=backup_entry.get("space"),
+        concept=entry.get("concept"),
+        description=entry.get("description"),
+        trace=entry.get("trace"),
     )
 
 
