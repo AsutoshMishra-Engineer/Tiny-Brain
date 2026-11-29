@@ -414,6 +414,7 @@
   <script>
     const isLocalhost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
     const BACKEND_URL = isLocalhost ? window.location.origin : "https://tiny-brain-fwy3.onrender.com";
+    const AI_FALLBACK_URL = isLocalhost ? "https://tiny-brain.working-ai.workers.dev/ai-fallback" : "/ai-fallback";
 
     const chatBox = document.getElementById("chat-box");
     const chatForm = document.getElementById("chat-form");
@@ -530,7 +531,7 @@
     let serverSupportsSessions = true;  // turned off if an older server rejects session_id
 
     // Tool badge labels for answers produced by a deterministic tool instead of the knowledge base.
-    const TOOL_LABELS = { calc: "Calculator", convert: "Unit Converter", datetime: "Date & Time", system: "System status" };
+    const TOOL_LABELS = { calc: "Calculator", convert: "Unit Converter", datetime: "Date & Time", system: "System status", ai: "Neural AI" };
 
     function stopTyping() {
       if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
@@ -888,7 +889,38 @@
         const response = await postGenerate(prompt);
         if (response.status === 429) throw new Error("You are sending messages too quickly. Please wait a minute.");
         if (!response.ok) throw new Error("The server could not answer that. Please try again.");
-        const data = await response.json();
+        let data = await response.json();
+
+        // If the local engine could not answer, transparently call AI fallback
+        if (data.source === "fallback") {
+          textContainer.textContent = "Searching for the best answer...";
+          try {
+            const aiFallbackBody = { prompt: prompt };
+            if (auth && auth.name) aiFallbackBody.user_name = auth.name;
+            const aiRes = await fetch(AI_FALLBACK_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(aiFallbackBody),
+            });
+            if (aiRes.ok) {
+              const aiData = await aiRes.json();
+              if (aiData.completion && aiData.source === "ai_fallback") {
+                data = {
+                  completion: aiData.completion,
+                  source: "ai_fallback",
+                  model: aiData.model || "llama-3.1-8b",
+                  tool_used: "ai",
+                  suggestions: data.suggestions || [],
+                  matched_question: null,
+                  tokens_generated: 0,
+                };
+              }
+            }
+          } catch (aiErr) {
+            // AI fallback failed silently; keep the original fallback answer
+            console.warn("AI fallback unavailable:", aiErr);
+          }
+        }
 
         const text = data.completion || "No output generated.";
         saveTurn(prompt, text, data);
