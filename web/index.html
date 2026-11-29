@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Tiny Brains â€” Daily A.I.</title>
+  <title>Tiny Brains - Daily A.I.</title>
   <link rel="icon" type="image/png" href="/logo.png">
   <link rel="apple-touch-icon" href="/logo.png">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -255,12 +255,6 @@
         <span id="theme-text" class="hidden sm:inline font-medium">Dark</span>
       </button>
 
-      <!-- Status Badge -->
-      <div id="status-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[var(--color-muted-surface)] text-[var(--color-secondary)] border border-[var(--color-border)] transition">
-        <span id="status-dot" class="w-2 h-2 mr-2 bg-[#D97757] rounded-full animate-pulse"></span>
-        <span id="status-text">Online</span>
-      </div>
-
       <!-- Clear Button -->
       <button id="clear-btn" type="button" title="Clear Conversation" class="text-xs text-[var(--color-secondary)] hover:text-[var(--color-primary)] bg-transparent hover:bg-[var(--color-muted-surface)] border border-[var(--color-border)] px-3 py-1.5 rounded-[10px] transition flex items-center space-x-1.5">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
@@ -426,9 +420,6 @@
     const promptInput = document.getElementById("prompt-input");
     const sendBtn = document.getElementById("send-btn");
     const clearBtn = document.getElementById("clear-btn");
-    const statusBadge = document.getElementById("status-badge");
-    const statusDot = document.getElementById("status-dot");
-    const statusText = document.getElementById("status-text");
 
     // Theme Switcher Logic
     const themeBtn = document.getElementById("theme-btn");
@@ -513,26 +504,6 @@
     } else if (micBtn) {
       micBtn.remove();
     }
-
-    async function checkHealth() {
-      try {
-        const res = await fetch(`${BACKEND_URL}/health`);
-        if (res.ok) {
-          statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[var(--color-muted-surface)] text-[var(--color-secondary)] border border-[var(--color-border)] transition";
-          statusDot.className = "w-2 h-2 mr-2 bg-emerald-600 rounded-full animate-pulse";
-          statusText.textContent = "Online";
-        } else {
-          throw new Error();
-        }
-      } catch (e) {
-        statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[var(--color-muted-surface)] text-[var(--color-secondary)] border border-[var(--color-border)] transition";
-        statusDot.className = "w-2 h-2 mr-2 bg-[#D97757] rounded-full";
-        statusText.textContent = "Connecting...";
-      }
-    }
-
-    checkHealth();
-    setInterval(checkHealth, 12000);
 
     promptInput.addEventListener("input", function() {
       this.style.height = "auto";
@@ -1393,8 +1364,8 @@
         historyList.appendChild(li);
       });
       historyNote.textContent = auth
-        ? "Chats for " + (auth.name || auth.email) + " are saved in this browser."
-        : "Sign in to save your chats in this browser.";
+        ? "Chats for " + (auth.name || auth.email) + " are saved locally on this device."
+        : "Sign in to save your chats on this device.";
     }
 
     function openDrawer() {
