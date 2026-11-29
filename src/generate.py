@@ -72,8 +72,6 @@ def main(argv=None):
                           not args.no_knowledge, args.allow_generated)
         badge = f" {YELLOW}[Tool: {a.tool_used}]{RESET}" if a.tool_used else f" {DIM}[{a.source}]{RESET}"
         print(f"{BOLD}Tiny Brain{RESET}{badge}: {a.completion}")
-        if a.suggestions:
-            print(f"  {DIM}Related:{RESET} " + " | ".join(a.suggestions))
         return 0
 
     # Interactive Shell mode
@@ -144,8 +142,6 @@ def main(argv=None):
 
             print(f" {DIM}({final_answer.latency_ms:.1f}ms){RESET}")
 
-            if final_answer.suggestions:
-                print(f"  {DIM}Related topics:{RESET} " + f"{DIM} | {RESET}".join(final_answer.suggestions))
 
             # Update rolling context window (last 6 items = 3 turns)
             history.append({"role": "user", "content": prompt})

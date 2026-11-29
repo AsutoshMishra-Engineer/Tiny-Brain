@@ -40,7 +40,7 @@ from src.tokenizer import Tokenizer
 ROOT = Path(__file__).resolve().parent.parent
 FALLBACK_ANSWER = (
     "I am in a developing stage, so I do not have a verified answer for this specific problem yet. "
-    "Later I will try to solve this correctly. Please try rephrasing your question or check the related topics below."
+    "Later I will try to solve this correctly. Please try rephrasing your question."
 )
 
 
@@ -490,8 +490,7 @@ class Engine:
                     f"#### 3. Complexity Guarantee\n"
                     f"- **Time Complexity**: `{time_c}` (optimal bound)\n"
                     f"- **Space Complexity**: `{space_c}` (memory footprint)\n\n"
-                    f"```python\n{code_snippet.strip()}\n```\n\n"
-                    f"> *Tip: You can ask to **\"simplify\"** for a beginner version or ask **\"convert to Java / C++\"** anytime.*"
+                    f"```python\n{code_snippet.strip()}\n```\n"
                 )
                 yield step_ans
                 lat = round((time.perf_counter() - t0) * 1000, 2)

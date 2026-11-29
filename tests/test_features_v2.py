@@ -29,7 +29,7 @@ def test_multi_code_backup_solutions():
     assert "Approach 1: Optimal / Standard Method" in res
     assert "Approach 2: Alternative / Beginner-Friendly Method" in res
     assert "Example Walkthrough" in res
-    assert "simplify" in res.lower()
+    assert "Reply with" not in res  # no suggested-prompt footer; answers stay plain
 
 
 def test_synthesize_simplification():

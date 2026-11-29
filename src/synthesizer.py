@@ -109,8 +109,7 @@ def format_solution(
     if trace:
         res += f"- **Step-by-Step Execution**: {trace}\n"
     res += (
-        f"- **Result (Output)**: `{example_out}`\n\n"
-        f"> *Need an even simpler breakdown?* Reply with **\"simplify\"** or ask for another language anytime for an ultra-simple beginner breakdown with another code.\n"
+        f"- **Result (Output)**: `{example_out}`\n"
     )
     return res
 

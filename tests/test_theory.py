@@ -104,6 +104,12 @@ def test_simplify_after_code_still_goes_to_code():
     assert ans.source == "simplifier"
 
 
+def test_answers_have_no_suggested_prompt_footer():
+    for key in THEORY_TOPICS:
+        for text in (synthesize_theory(key), synthesize_theory_simple(key)):
+            assert "Reply" not in text and "Still stuck" not in text and "Not clear?" not in text, key
+
+
 def test_code_requests_are_not_theory():
     assert detect_coding_topic("write binary search in python") == "binary_search"
     ans = engine.answer("write an mqtt client in python")

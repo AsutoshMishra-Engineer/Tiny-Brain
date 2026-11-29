@@ -1129,8 +1129,7 @@ def synthesize_theory(key: str) -> Optional[str]:
     return (
         f"### {topic['title']}\n"
         f"**{topic['category']}**\n\n"
-        f"{topic['detailed'].strip()}\n\n"
-        f"> *Not clear?* Reply **\"explain simpler\"** and I will explain it again in plain, everyday words.\n"
+        f"{topic['detailed'].strip()}\n"
     )
 
 
@@ -1140,6 +1139,5 @@ def synthesize_theory_simple(key: str) -> Optional[str]:
         return None
     return (
         f"### {topic['title']}: Simple Explanation\n\n"
-        f"{topic['simple'].strip()}\n\n"
-        f"> *Still stuck?* Tell me which part is confusing (for example a word or a step) and I will go through just that part.\n"
+        f"{topic['simple'].strip()}\n"
     )
