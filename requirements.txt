@@ -1,6 +1,12 @@
+# Core Runtime & Language Engine
 torch
 fastapi
 uvicorn
+pydantic
 requests
 tqdm
 matplotlib
+
+# Development, Testing & Verification
+pytest
+httpx

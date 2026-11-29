@@ -32,7 +32,7 @@ def print_banner(engine: Engine):
     status = "Online" if engine.model_loaded else "Degraded (Knowledge-Only)"
     
     print(f"\n{CORAL}{BOLD}╔════════════════════════════════════════════════════════════════╗{RESET}")
-    print(f"{CORAL}{BOLD}║         🧠 TINY BRAIN 2.0 — AUTONOMOUS AGENT SHELL             ║{RESET}")
+    print(f"{CORAL}{BOLD}║           TINY BRAIN 2.0 - AUTONOMOUS AGENT SHELL              ║{RESET}")
     print(f"{CORAL}{BOLD}╚════════════════════════════════════════════════════════════════╝{RESET}")
     print(f" {DIM}• Parameters:{RESET} {BOLD}{n_params:,}{RESET}  {DIM}• Knowledge:{RESET} {BOLD}{n_pairs:,} Q&A pairs{RESET}  {DIM}• Status:{RESET} {GREEN}{status}{RESET}")
     print(f" {DIM}• Zero External APIs  • Commands: {BOLD}/clear{RESET}{DIM}, {BOLD}/status{RESET}{DIM}, {BOLD}/help{RESET}{DIM}, {BOLD}exit{RESET}\n")
@@ -97,7 +97,7 @@ def main(argv=None):
 
         if cmd == "/clear":
             history.clear()
-            print(f"{GREEN}✓ Conversation context cleared.{RESET}\n")
+            print(f"{GREEN}[OK] Conversation context cleared.{RESET}\n")
             continue
 
         if cmd == "/status":
@@ -140,7 +140,7 @@ def main(argv=None):
                     "system": "System Diagnostics",
                 }
                 tool_name = tool_names.get(final_answer.tool_used, final_answer.tool_used.capitalize())
-                print(f"\r{CORAL}{BOLD}Tiny Brain{RESET} {YELLOW}⚡ [Tool: {tool_name}]{RESET} > {final_answer.completion}", end="")
+                print(f"\r{CORAL}{BOLD}Tiny Brain{RESET} {YELLOW}[Tool: {tool_name}]{RESET} > {final_answer.completion}", end="")
 
             print(f" {DIM}({final_answer.latency_ms:.1f}ms){RESET}")
 

@@ -32,14 +32,14 @@ def format_solution(
 ) -> str:
     """Standardizes every programming response into clean Markdown with approach, complexity, code box, and example."""
     return (
-        f"### 💡 Intuition & Approach: {title}\n"
+        f"### Intuition & Approach: {title}\n"
         f"{approach}\n\n"
         f"- **Time Complexity**: `{time_comp}`\n"
         f"- **Space Complexity**: `{space_comp}`\n\n"
         f"```{lang}\n"
         f"{code.strip()}\n"
         f"```\n\n"
-        f"### 🔍 Example Walkthrough\n"
+        f"### Example Walkthrough\n"
         f"- **Input**: `{example_in}`\n"
         f"- **Output**: `{example_out}`\n"
     )

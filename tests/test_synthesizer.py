@@ -57,10 +57,10 @@ def test_code_synthesis_multi_language(prompt, expected_lang_marker):
     assert expected_lang_marker in code
     assert "```" in code
     # Check that universal structured sections are always present
-    assert "### 💡 Intuition & Approach" in code
+    assert "### Intuition & Approach" in code
     assert "- **Time Complexity**:" in code
     assert "- **Space Complexity**:" in code
-    assert "### 🔍 Example Walkthrough" in code
+    assert "### Example Walkthrough" in code
 
 
 @pytest.mark.parametrize("prompt, expected_phrase", [
@@ -90,13 +90,13 @@ def test_engine_integration_synthesizer_routing():
     assert ans_go.source == "synthesizer"
     assert "func reverseString" in ans_go.completion
     assert ans_go.tool_used is None
-    assert "### 💡 Intuition & Approach" in ans_go.completion
+    assert "### Intuition & Approach" in ans_go.completion
     assert "- **Time Complexity**:" in ans_go.completion
 
     ans_three_sum = engine.answer("three sum in python")
     assert ans_three_sum.source == "synthesizer"
     assert "three_sum" in ans_three_sum.completion
-    assert "### 💡 Intuition & Approach" in ans_three_sum.completion
+    assert "### Intuition & Approach" in ans_three_sum.completion
 
     # 2. Queries in the curated corpus return knowledge
     ans_rust = engine.answer("write a rust function for binary search")
