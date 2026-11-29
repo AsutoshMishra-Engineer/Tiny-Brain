@@ -550,6 +550,897 @@ class SinglyLinkedList {
     return sum === n;
 }"""
         }
+    },
+    "bst_implementation": {
+        "title": "Binary Search Tree (Insert, Search, Inorder Traversal)",
+        "approach": "Keep every left subtree smaller and every right subtree larger than its node. Insert and search walk down one branch per level, and an inorder traversal (left, node, right) returns the keys in sorted order.",
+        "time": "O(h) per insert/search (O(log n) balanced, O(n) skewed); O(n) inorder",
+        "space": "O(n) for the nodes, O(h) for the traversal stack",
+        "in": "insert 50, 30, 70, 20, 40, 60, 80; then search 60 and 65",
+        "out": "inorder = [20, 30, 40, 50, 60, 70, 80], search(60) = True, search(65) = False",
+        "code": {
+            "python": """class TreeNode:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+
+class BST:
+    def __init__(self):
+        self.root = None
+
+    def insert(self, key):
+        if self.root is None:
+            self.root = TreeNode(key)
+            return
+        node = self.root
+        while True:
+            if key < node.key:
+                if node.left is None:
+                    node.left = TreeNode(key)
+                    return
+                node = node.left
+            elif key > node.key:
+                if node.right is None:
+                    node.right = TreeNode(key)
+                    return
+                node = node.right
+            else:
+                return  # duplicate keys are ignored
+
+    def search(self, key):
+        node = self.root
+        while node is not None:
+            if key == node.key:
+                return True
+            node = node.left if key < node.key else node.right
+        return False
+
+    def inorder(self):
+        result, stack, node = [], [], self.root
+        while stack or node:
+            while node:
+                stack.append(node)
+                node = node.left
+            node = stack.pop()
+            result.append(node.key)
+            node = node.right
+        return result
+
+
+tree = BST()
+for value in [50, 30, 70, 20, 40, 60, 80]:
+    tree.insert(value)
+print(tree.inorder())   # [20, 30, 40, 50, 60, 70, 80]
+print(tree.search(60))  # True
+print(tree.search(65))  # False""",
+            "javascript": """class TreeNode {
+    constructor(key) {
+        this.key = key;
+        this.left = null;
+        this.right = null;
+    }
+}
+
+class BST {
+    constructor() {
+        this.root = null;
+    }
+
+    insert(key) {
+        if (this.root === null) {
+            this.root = new TreeNode(key);
+            return;
+        }
+        let node = this.root;
+        while (true) {
+            if (key < node.key) {
+                if (node.left === null) { node.left = new TreeNode(key); return; }
+                node = node.left;
+            } else if (key > node.key) {
+                if (node.right === null) { node.right = new TreeNode(key); return; }
+                node = node.right;
+            } else {
+                return; // duplicate keys are ignored
+            }
+        }
+    }
+
+    search(key) {
+        let node = this.root;
+        while (node !== null) {
+            if (key === node.key) return true;
+            node = key < node.key ? node.left : node.right;
+        }
+        return false;
+    }
+
+    inorder() {
+        const result = [];
+        const stack = [];
+        let node = this.root;
+        while (stack.length > 0 || node !== null) {
+            while (node !== null) {
+                stack.push(node);
+                node = node.left;
+            }
+            node = stack.pop();
+            result.push(node.key);
+            node = node.right;
+        }
+        return result;
+    }
+}
+
+const tree = new BST();
+[50, 30, 70, 20, 40, 60, 80].forEach((value) => tree.insert(value));
+console.log(tree.inorder());   // [20, 30, 40, 50, 60, 70, 80]
+console.log(tree.search(60));  // true
+console.log(tree.search(65));  // false"""
+        }
+    },
+
+    "height_of_tree": {
+        "title": "Maximum Depth / Height of a Binary Tree",
+        "approach": "Recursive DFS: an empty tree has height 0, and any other node has height 1 + max(height(left), height(right)).",
+        "time": "O(n)",
+        "space": "O(h) recursion stack (O(log n) balanced, O(n) skewed)",
+        "in": "Tree: 3 with children 9 and 20; 20 has children 15 and 7",
+        "out": "3 (the longest path is 3 -> 20 -> 15)",
+        "code": {
+            "python": """class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+
+def max_depth(root):
+    if root is None:
+        return 0
+    return 1 + max(max_depth(root.left), max_depth(root.right))
+
+
+root = TreeNode(3, TreeNode(9), TreeNode(20, TreeNode(15), TreeNode(7)))
+print(max_depth(root))  # 3""",
+            "javascript": """class TreeNode {
+    constructor(val, left = null, right = null) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+}
+
+function maxDepth(root) {
+    if (root === null) return 0;
+    return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
+}
+
+const root = new TreeNode(3, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7)));
+console.log(maxDepth(root)); // 3"""
+        }
+    },
+
+    "infix_to_postfix": {
+        "title": "Infix to Postfix Conversion (Operator Stack)",
+        "approach": "Scan tokens left to right: operands go straight to the output, '(' is pushed, ')' pops operators until the matching '(', and an operator first pops every stacked operator with higher precedence (or equal precedence when left-associative). Pop whatever remains at the end.",
+        "time": "O(n)",
+        "space": "O(n)",
+        "in": "expression = 'A + B * (C - D) / E'",
+        "out": "'A B C D - * E / +'",
+        "code": {
+            "python": """import re
+
+PRECEDENCE = {"+": 1, "-": 1, "*": 2, "/": 2, "^": 3}
+RIGHT_ASSOCIATIVE = {"^"}
+
+
+def infix_to_postfix(expression):
+    tokens = re.findall(r"[A-Za-z0-9]+|[-+*/^()]", expression)
+    output, stack = [], []
+    for token in tokens:
+        if token.isalnum():
+            output.append(token)
+        elif token == "(":
+            stack.append(token)
+        elif token == ")":
+            while stack and stack[-1] != "(":
+                output.append(stack.pop())
+            if not stack:
+                raise ValueError("Mismatched parentheses")
+            stack.pop()  # discard the "("
+        else:
+            while stack and stack[-1] != "(":
+                top = stack[-1]
+                higher = PRECEDENCE[top] > PRECEDENCE[token]
+                equal_left = PRECEDENCE[top] == PRECEDENCE[token] and token not in RIGHT_ASSOCIATIVE
+                if not (higher or equal_left):
+                    break
+                output.append(stack.pop())
+            stack.append(token)
+    while stack:
+        top = stack.pop()
+        if top == "(":
+            raise ValueError("Mismatched parentheses")
+        output.append(top)
+    return " ".join(output)
+
+
+print(infix_to_postfix("A + B * (C - D) / E"))  # A B C D - * E / +
+print(infix_to_postfix("2 ^ 3 ^ 2"))            # 2 3 2 ^ ^""",
+            "javascript": """const PRECEDENCE = { "+": 1, "-": 1, "*": 2, "/": 2, "^": 3 };
+const RIGHT_ASSOCIATIVE = new Set(["^"]);
+
+function infixToPostfix(expression) {
+    const tokens = expression.match(/[A-Za-z0-9]+|[-+*/^()]/g) || [];
+    const output = [];
+    const stack = [];
+    for (const token of tokens) {
+        if (/^[A-Za-z0-9]+$/.test(token)) {
+            output.push(token);
+        } else if (token === "(") {
+            stack.push(token);
+        } else if (token === ")") {
+            while (stack.length && stack[stack.length - 1] !== "(") output.push(stack.pop());
+            if (!stack.length) throw new Error("Mismatched parentheses");
+            stack.pop(); // discard the "("
+        } else {
+            while (stack.length && stack[stack.length - 1] !== "(") {
+                const top = stack[stack.length - 1];
+                const higher = PRECEDENCE[top] > PRECEDENCE[token];
+                const equalLeft = PRECEDENCE[top] === PRECEDENCE[token] && !RIGHT_ASSOCIATIVE.has(token);
+                if (!(higher || equalLeft)) break;
+                output.push(stack.pop());
+            }
+            stack.push(token);
+        }
+    }
+    while (stack.length) {
+        const top = stack.pop();
+        if (top === "(") throw new Error("Mismatched parentheses");
+        output.push(top);
+    }
+    return output.join(" ");
+}
+
+console.log(infixToPostfix("A + B * (C - D) / E")); // A B C D - * E / +
+console.log(infixToPostfix("2 ^ 3 ^ 2"));           // 2 3 2 ^ ^"""
+        }
+    },
+
+    "evaluate_postfix": {
+        "title": "Postfix Expression Evaluation (Operand Stack)",
+        "approach": "Read space-separated tokens left to right. Push numbers onto a stack; for an operator, pop the right operand then the left operand, apply the operator, and push the result. A valid expression leaves exactly one value.",
+        "time": "O(n)",
+        "space": "O(n)",
+        "in": "expression = '2 3 1 * + 9 -'",
+        "out": "-4 (2 + 3 * 1 - 9)",
+        "code": {
+            "python": """import operator
+
+OPERATORS = {
+    "+": operator.add,
+    "-": operator.sub,
+    "*": operator.mul,
+    "/": operator.truediv,
+    "^": operator.pow,
+}
+
+
+def evaluate_postfix(expression):
+    stack = []
+    for token in expression.split():
+        if token in OPERATORS:
+            if len(stack) < 2:
+                raise ValueError("Malformed expression: not enough operands")
+            right = stack.pop()
+            left = stack.pop()
+            if token == "/" and right == 0:
+                raise ZeroDivisionError("Division by zero")
+            stack.append(OPERATORS[token](left, right))
+        else:
+            number = float(token)
+            stack.append(int(number) if number.is_integer() else number)
+    if len(stack) != 1:
+        raise ValueError("Malformed expression: leftover operands")
+    result = stack[0]
+    return int(result) if isinstance(result, float) and result.is_integer() else result
+
+
+print(evaluate_postfix("2 3 1 * + 9 -"))  # -4
+print(evaluate_postfix("5 1 2 + 4 * + 3 -"))  # 14""",
+            "javascript": """const OPERATORS = {
+    "+": (a, b) => a + b,
+    "-": (a, b) => a - b,
+    "*": (a, b) => a * b,
+    "/": (a, b) => a / b,
+    "^": (a, b) => a ** b,
+};
+
+function evaluatePostfix(expression) {
+    const stack = [];
+    for (const token of expression.trim().split(/ +/)) {
+        if (token in OPERATORS) {
+            if (stack.length < 2) throw new Error("Malformed expression: not enough operands");
+            const right = stack.pop();
+            const left = stack.pop();
+            if (token === "/" && right === 0) throw new Error("Division by zero");
+            stack.push(OPERATORS[token](left, right));
+        } else {
+            const number = Number(token);
+            if (Number.isNaN(number)) throw new Error("Invalid token: " + token);
+            stack.push(number);
+        }
+    }
+    if (stack.length !== 1) throw new Error("Malformed expression: leftover operands");
+    return stack[0];
+}
+
+console.log(evaluatePostfix("2 3 1 * + 9 -"));     // -4
+console.log(evaluatePostfix("5 1 2 + 4 * + 3 -")); // 14"""
+        }
+    },
+
+    "doubly_linked_list": {
+        "title": "Doubly Linked List (prev/next Pointers, Insert, Delete)",
+        "approach": "Each node stores prev and next pointers, and the list tracks both head and tail. Appending or prepending relinks O(1) pointers, and deleting a node connects its prev and next neighbours directly, updating head or tail when the node is at an end.",
+        "time": "O(1) append/prepend, O(n) delete by value (O(1) once the node is found)",
+        "space": "O(n)",
+        "in": "append 10, 20, 30; prepend 5; delete 20",
+        "out": "forward = [5, 10, 30], backward = [30, 10, 5]",
+        "code": {
+            "python": """class Node:
+    def __init__(self, data):
+        self.data = data
+        self.prev = None
+        self.next = None
+
+
+class DoublyLinkedList:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.size = 0
+
+    def append(self, data):
+        node = Node(data)
+        if self.tail is None:
+            self.head = self.tail = node
+        else:
+            node.prev = self.tail
+            self.tail.next = node
+            self.tail = node
+        self.size += 1
+
+    def prepend(self, data):
+        node = Node(data)
+        if self.head is None:
+            self.head = self.tail = node
+        else:
+            node.next = self.head
+            self.head.prev = node
+            self.head = node
+        self.size += 1
+
+    def delete(self, data):
+        node = self.head
+        while node is not None and node.data != data:
+            node = node.next
+        if node is None:
+            return False
+        if node.prev is not None:
+            node.prev.next = node.next
+        else:
+            self.head = node.next
+        if node.next is not None:
+            node.next.prev = node.prev
+        else:
+            self.tail = node.prev
+        self.size -= 1
+        return True
+
+    def forward(self):
+        items, node = [], self.head
+        while node:
+            items.append(node.data)
+            node = node.next
+        return items
+
+    def backward(self):
+        items, node = [], self.tail
+        while node:
+            items.append(node.data)
+            node = node.prev
+        return items
+
+
+dll = DoublyLinkedList()
+for value in [10, 20, 30]:
+    dll.append(value)
+dll.prepend(5)
+dll.delete(20)
+print(dll.forward())   # [5, 10, 30]
+print(dll.backward())  # [30, 10, 5]""",
+            "javascript": """class Node {
+    constructor(data) {
+        this.data = data;
+        this.prev = null;
+        this.next = null;
+    }
+}
+
+class DoublyLinkedList {
+    constructor() {
+        this.head = null;
+        this.tail = null;
+        this.size = 0;
+    }
+
+    append(data) {
+        const node = new Node(data);
+        if (this.tail === null) {
+            this.head = this.tail = node;
+        } else {
+            node.prev = this.tail;
+            this.tail.next = node;
+            this.tail = node;
+        }
+        this.size++;
+    }
+
+    prepend(data) {
+        const node = new Node(data);
+        if (this.head === null) {
+            this.head = this.tail = node;
+        } else {
+            node.next = this.head;
+            this.head.prev = node;
+            this.head = node;
+        }
+        this.size++;
+    }
+
+    delete(data) {
+        let node = this.head;
+        while (node !== null && node.data !== data) node = node.next;
+        if (node === null) return false;
+        if (node.prev !== null) node.prev.next = node.next;
+        else this.head = node.next;
+        if (node.next !== null) node.next.prev = node.prev;
+        else this.tail = node.prev;
+        this.size--;
+        return true;
+    }
+
+    forward() {
+        const items = [];
+        for (let node = this.head; node !== null; node = node.next) items.push(node.data);
+        return items;
+    }
+
+    backward() {
+        const items = [];
+        for (let node = this.tail; node !== null; node = node.prev) items.push(node.data);
+        return items;
+    }
+}
+
+const dll = new DoublyLinkedList();
+[10, 20, 30].forEach((value) => dll.append(value));
+dll.prepend(5);
+dll.delete(20);
+console.log(dll.forward());  // [5, 10, 30]
+console.log(dll.backward()); // [30, 10, 5]"""
+        }
+    },
+
+    "circular_queue": {
+        "title": "Circular Queue (Fixed-Size Array, Modulo Pointers)",
+        "approach": "Store items in a fixed-size array with a front index and a count. The rear slot is (front + count) % capacity, and dequeue advances front with (front + 1) % capacity, so freed slots at the start are reused without shifting elements.",
+        "time": "O(1) enqueue, dequeue and peek",
+        "space": "O(capacity)",
+        "in": "capacity = 3; enqueue 1, 2, 3, 4; dequeue; enqueue 4",
+        "out": "enqueue(4) first returns False (full), dequeue() = 1, final queue = [2, 3, 4]",
+        "code": {
+            "python": """class CircularQueue:
+    def __init__(self, capacity):
+        if capacity <= 0:
+            raise ValueError("capacity must be positive")
+        self.items = [None] * capacity
+        self.capacity = capacity
+        self.front = 0
+        self.count = 0
+
+    def is_empty(self):
+        return self.count == 0
+
+    def is_full(self):
+        return self.count == self.capacity
+
+    def enqueue(self, value):
+        if self.is_full():
+            return False
+        rear = (self.front + self.count) % self.capacity
+        self.items[rear] = value
+        self.count += 1
+        return True
+
+    def dequeue(self):
+        if self.is_empty():
+            return None
+        value = self.items[self.front]
+        self.items[self.front] = None
+        self.front = (self.front + 1) % self.capacity
+        self.count -= 1
+        return value
+
+    def peek(self):
+        return None if self.is_empty() else self.items[self.front]
+
+    def to_list(self):
+        return [self.items[(self.front + i) % self.capacity] for i in range(self.count)]
+
+
+q = CircularQueue(3)
+print([q.enqueue(v) for v in [1, 2, 3, 4]])  # [True, True, True, False]
+print(q.dequeue())                           # 1
+print(q.enqueue(4))                          # True (reuses the freed slot)
+print(q.to_list())                           # [2, 3, 4]""",
+            "javascript": """class CircularQueue {
+    constructor(capacity) {
+        if (capacity <= 0) throw new Error("capacity must be positive");
+        this.items = new Array(capacity).fill(null);
+        this.capacity = capacity;
+        this.front = 0;
+        this.count = 0;
+    }
+
+    isEmpty() { return this.count === 0; }
+    isFull() { return this.count === this.capacity; }
+
+    enqueue(value) {
+        if (this.isFull()) return false;
+        const rear = (this.front + this.count) % this.capacity;
+        this.items[rear] = value;
+        this.count++;
+        return true;
+    }
+
+    dequeue() {
+        if (this.isEmpty()) return null;
+        const value = this.items[this.front];
+        this.items[this.front] = null;
+        this.front = (this.front + 1) % this.capacity;
+        this.count--;
+        return value;
+    }
+
+    peek() { return this.isEmpty() ? null : this.items[this.front]; }
+
+    toList() {
+        const out = [];
+        for (let i = 0; i < this.count; i++) out.push(this.items[(this.front + i) % this.capacity]);
+        return out;
+    }
+}
+
+const q = new CircularQueue(3);
+console.log([1, 2, 3, 4].map((v) => q.enqueue(v))); // [true, true, true, false]
+console.log(q.dequeue());                           // 1
+console.log(q.enqueue(4));                          // true (reuses the freed slot)
+console.log(q.toList());                            // [2, 3, 4]"""
+        }
+    },
+
+    "kth_smallest_largest": {
+        "title": "K-th Smallest and K-th Largest Element (QuickSelect)",
+        "approach": "QuickSelect partitions around a random pivot like quicksort but keeps only the side that contains the target index. The k-th smallest sits at sorted index k - 1 and the k-th largest at index n - k.",
+        "time": "O(n) average, O(n^2) worst case",
+        "space": "O(n) for the working copy (O(1) extra beyond it)",
+        "in": "nums = [7, 10, 4, 3, 20, 15], k = 3",
+        "out": "3rd smallest = 7, 3rd largest = 10",
+        "code": {
+            "python": """import random
+
+
+def quickselect(nums, index):
+    arr = list(nums)  # work on a copy so the caller's list is unchanged
+    left, right = 0, len(arr) - 1
+    while True:
+        if left == right:
+            return arr[left]
+        pivot_index = random.randint(left, right)
+        arr[pivot_index], arr[right] = arr[right], arr[pivot_index]
+        pivot = arr[right]
+        store = left
+        for i in range(left, right):
+            if arr[i] < pivot:
+                arr[store], arr[i] = arr[i], arr[store]
+                store += 1
+        arr[store], arr[right] = arr[right], arr[store]
+        if store == index:
+            return arr[store]
+        if store < index:
+            left = store + 1
+        else:
+            right = store - 1
+
+
+def kth_smallest(nums, k):
+    if not 1 <= k <= len(nums):
+        raise ValueError("k must be between 1 and len(nums)")
+    return quickselect(nums, k - 1)
+
+
+def kth_largest(nums, k):
+    if not 1 <= k <= len(nums):
+        raise ValueError("k must be between 1 and len(nums)")
+    return quickselect(nums, len(nums) - k)
+
+
+nums = [7, 10, 4, 3, 20, 15]
+print(kth_smallest(nums, 3))  # 7
+print(kth_largest(nums, 3))   # 10""",
+            "javascript": """function quickselect(nums, index) {
+    const arr = [...nums]; // work on a copy so the caller's array is unchanged
+    let left = 0;
+    let right = arr.length - 1;
+    while (true) {
+        if (left === right) return arr[left];
+        const pivotIndex = left + Math.floor(Math.random() * (right - left + 1));
+        [arr[pivotIndex], arr[right]] = [arr[right], arr[pivotIndex]];
+        const pivot = arr[right];
+        let store = left;
+        for (let i = left; i < right; i++) {
+            if (arr[i] < pivot) {
+                [arr[store], arr[i]] = [arr[i], arr[store]];
+                store++;
+            }
+        }
+        [arr[store], arr[right]] = [arr[right], arr[store]];
+        if (store === index) return arr[store];
+        if (store < index) left = store + 1;
+        else right = store - 1;
+    }
+}
+
+function kthSmallest(nums, k) {
+    if (k < 1 || k > nums.length) throw new Error("k must be between 1 and nums.length");
+    return quickselect(nums, k - 1);
+}
+
+function kthLargest(nums, k) {
+    if (k < 1 || k > nums.length) throw new Error("k must be between 1 and nums.length");
+    return quickselect(nums, nums.length - k);
+}
+
+const nums = [7, 10, 4, 3, 20, 15];
+console.log(kthSmallest(nums, 3)); // 7
+console.log(kthLargest(nums, 3));  // 10"""
+        }
+    },
+
+    "longest_common_subsequence": {
+        "title": "Longest Common Subsequence (2D DP Table)",
+        "approach": "Fill a (m + 1) x (n + 1) table where dp[i][j] is the LCS length of the first i characters of text1 and the first j of text2. Matching characters extend the diagonal (dp[i-1][j-1] + 1); otherwise take max(dp[i-1][j], dp[i][j-1]). Walk back from dp[m][n] to rebuild the subsequence.",
+        "time": "O(m * n)",
+        "space": "O(m * n)",
+        "in": "text1 = 'abcde', text2 = 'ace'",
+        "out": "length = 3, subsequence = 'ace'",
+        "code": {
+            "python": """def longest_common_subsequence(text1, text2):
+    m, n = len(text1), len(text2)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if text1[i - 1] == text2[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+
+    # Walk back through the table to rebuild one LCS
+    chars, i, j = [], m, n
+    while i > 0 and j > 0:
+        if text1[i - 1] == text2[j - 1]:
+            chars.append(text1[i - 1])
+            i -= 1
+            j -= 1
+        elif dp[i - 1][j] >= dp[i][j - 1]:
+            i -= 1
+        else:
+            j -= 1
+    return dp[m][n], "".join(reversed(chars))
+
+
+print(longest_common_subsequence("abcde", "ace"))  # (3, 'ace')
+print(longest_common_subsequence("abc", "def"))    # (0, '')""",
+            "javascript": """function longestCommonSubsequence(text1, text2) {
+    const m = text1.length;
+    const n = text2.length;
+    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+    for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+            if (text1[i - 1] === text2[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;
+            else dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+        }
+    }
+
+    // Walk back through the table to rebuild one LCS
+    const chars = [];
+    let i = m;
+    let j = n;
+    while (i > 0 && j > 0) {
+        if (text1[i - 1] === text2[j - 1]) {
+            chars.push(text1[i - 1]);
+            i--;
+            j--;
+        } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+            i--;
+        } else {
+            j--;
+        }
+    }
+    return { length: dp[m][n], subsequence: chars.reverse().join("") };
+}
+
+console.log(longestCommonSubsequence("abcde", "ace")); // { length: 3, subsequence: 'ace' }
+console.log(longestCommonSubsequence("abc", "def"));   // { length: 0, subsequence: '' }"""
+        }
+    },
+
+    "knapsack_01": {
+        "title": "0/1 Knapsack (Dynamic Programming)",
+        "approach": "Build a table where dp[i][w] is the best value using the first i items with capacity w. For each item either skip it (dp[i-1][w]) or take it once if it fits (dp[i-1][w - weight] + value). Trace back from dp[n][capacity] to list the chosen items.",
+        "time": "O(n * W) where W is the capacity",
+        "space": "O(n * W)",
+        "in": "weights = [1, 3, 4, 5], values = [1, 4, 5, 7], capacity = 7",
+        "out": "max value = 9 using items at indices [1, 2] (weights 3 + 4)",
+        "code": {
+            "python": """def knapsack_01(weights, values, capacity):
+    if len(weights) != len(values):
+        raise ValueError("weights and values must have the same length")
+    if capacity < 0:
+        raise ValueError("capacity must be non-negative")
+    n = len(weights)
+    dp = [[0] * (capacity + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        weight, value = weights[i - 1], values[i - 1]
+        for w in range(capacity + 1):
+            dp[i][w] = dp[i - 1][w]  # skip item i - 1
+            if weight <= w:
+                dp[i][w] = max(dp[i][w], dp[i - 1][w - weight] + value)  # take it once
+
+    # Trace back to find which items were taken
+    chosen, w = [], capacity
+    for i in range(n, 0, -1):
+        if dp[i][w] != dp[i - 1][w]:
+            chosen.append(i - 1)
+            w -= weights[i - 1]
+    return dp[n][capacity], sorted(chosen)
+
+
+print(knapsack_01([1, 3, 4, 5], [1, 4, 5, 7], 7))  # (9, [1, 2])""",
+            "javascript": """function knapsack01(weights, values, capacity) {
+    if (weights.length !== values.length) throw new Error("weights and values must have the same length");
+    if (capacity < 0) throw new Error("capacity must be non-negative");
+    const n = weights.length;
+    const dp = Array.from({ length: n + 1 }, () => new Array(capacity + 1).fill(0));
+    for (let i = 1; i <= n; i++) {
+        const weight = weights[i - 1];
+        const value = values[i - 1];
+        for (let w = 0; w <= capacity; w++) {
+            dp[i][w] = dp[i - 1][w]; // skip item i - 1
+            if (weight <= w) dp[i][w] = Math.max(dp[i][w], dp[i - 1][w - weight] + value); // take it once
+        }
+    }
+
+    // Trace back to find which items were taken
+    const chosen = [];
+    let w = capacity;
+    for (let i = n; i > 0; i--) {
+        if (dp[i][w] !== dp[i - 1][w]) {
+            chosen.push(i - 1);
+            w -= weights[i - 1];
+        }
+    }
+    return { maxValue: dp[n][capacity], items: chosen.reverse() };
+}
+
+console.log(knapsack01([1, 3, 4, 5], [1, 4, 5, 7], 7)); // { maxValue: 9, items: [1, 2] }"""
+        }
+    },
+
+    "matrix_multiplication": {
+        "title": "Matrix Multiplication (with Dimension Validation)",
+        "approach": "An R1 x C1 matrix A can multiply a R2 x C2 matrix B only when C1 == R2, and the result is R1 x C2. Validate that both matrices are non-empty and rectangular, then compute C[i][j] = sum(A[i][k] * B[k][j]) over k.",
+        "time": "O(R1 * C1 * C2)",
+        "space": "O(R1 * C2) for the result",
+        "in": "A = [[1, 2, 3], [4, 5, 6]] (2 x 3), B = [[7, 8], [9, 10], [11, 12]] (3 x 2)",
+        "out": "[[58, 64], [139, 154]] (2 x 2)",
+        "code": {
+            "python": """def shape(matrix, name):
+    if not matrix or not matrix[0]:
+        raise ValueError(f"{name} must be a non-empty matrix")
+    cols = len(matrix[0])
+    if any(len(row) != cols for row in matrix):
+        raise ValueError(f"{name} has rows of different lengths")
+    return len(matrix), cols
+
+
+def multiply_matrices(A, B):
+    r1, c1 = shape(A, "A")
+    r2, c2 = shape(B, "B")
+    if c1 != r2:
+        raise ValueError(f"Cannot multiply {r1}x{c1} by {r2}x{c2}: columns of A must equal rows of B")
+    C = [[0] * c2 for _ in range(r1)]
+    for i in range(r1):
+        for k in range(c1):
+            a_ik = A[i][k]
+            for j in range(c2):
+                C[i][j] += a_ik * B[k][j]
+    return C
+
+
+A = [[1, 2, 3], [4, 5, 6]]
+B = [[7, 8], [9, 10], [11, 12]]
+print(multiply_matrices(A, B))  # [[58, 64], [139, 154]]""",
+            "javascript": """function shape(matrix, name) {
+    if (!Array.isArray(matrix) || matrix.length === 0 || matrix[0].length === 0) {
+        throw new Error(name + " must be a non-empty matrix");
+    }
+    const cols = matrix[0].length;
+    if (matrix.some((row) => row.length !== cols)) throw new Error(name + " has rows of different lengths");
+    return [matrix.length, cols];
+}
+
+function multiplyMatrices(A, B) {
+    const [r1, c1] = shape(A, "A");
+    const [r2, c2] = shape(B, "B");
+    if (c1 !== r2) {
+        throw new Error(`Cannot multiply ${r1}x${c1} by ${r2}x${c2}: columns of A must equal rows of B`);
+    }
+    const C = Array.from({ length: r1 }, () => new Array(c2).fill(0));
+    for (let i = 0; i < r1; i++) {
+        for (let k = 0; k < c1; k++) {
+            const aik = A[i][k];
+            for (let j = 0; j < c2; j++) C[i][j] += aik * B[k][j];
+        }
+    }
+    return C;
+}
+
+console.log(multiplyMatrices([[1, 2, 3], [4, 5, 6]], [[7, 8], [9, 10], [11, 12]])); // [[58, 64], [139, 154]]""",
+            "cpp": """#include <iostream>
+#include <stdexcept>
+#include <vector>
+
+using Matrix = std::vector<std::vector<int>>;
+
+Matrix multiply(const Matrix& A, const Matrix& B) {
+    if (A.empty() || B.empty() || A[0].empty() || B[0].empty()) {
+        throw std::invalid_argument("matrices must be non-empty");
+    }
+    size_t r1 = A.size(), c1 = A[0].size(), r2 = B.size(), c2 = B[0].size();
+    if (c1 != r2) throw std::invalid_argument("columns of A must equal rows of B");
+    Matrix C(r1, std::vector<int>(c2, 0));
+    for (size_t i = 0; i < r1; ++i)
+        for (size_t k = 0; k < c1; ++k)
+            for (size_t j = 0; j < c2; ++j)
+                C[i][j] += A[i][k] * B[k][j];
+    return C;
+}
+
+int main() {
+    Matrix A = {{1, 2, 3}, {4, 5, 6}};
+    Matrix B = {{7, 8}, {9, 10}, {11, 12}};
+    for (const auto& row : multiply(A, B)) {
+        for (int value : row) std::cout << value << " ";
+        std::cout << std::endl;
+    }
+    return 0;  // prints: 58 64 / 139 154
+}"""
+        }
     }
 }
 
@@ -1472,5 +2363,917 @@ def simple_perfect_number(n):
         if n % i == 0:
             divisors_sum += i
     return divisors_sum == n"""
+    },
+    "bst_implementation": {
+        "approach": "Recursive BST: insert and search call themselves on the left or right child, and inorder traversal recurses left, visits the node, then recurses right.",
+        "time": "O(h) per insert/search, O(n) inorder",
+        "space": "O(h) recursion stack",
+        "code": {
+            "python": """class TreeNode:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+
+def insert(root, key):
+    if root is None:
+        return TreeNode(key)
+    if key < root.key:
+        root.left = insert(root.left, key)
+    elif key > root.key:
+        root.right = insert(root.right, key)
+    return root
+
+
+def search(root, key):
+    if root is None:
+        return False
+    if key == root.key:
+        return True
+    return search(root.left, key) if key < root.key else search(root.right, key)
+
+
+def inorder(root, out=None):
+    if out is None:
+        out = []
+    if root is not None:
+        inorder(root.left, out)
+        out.append(root.key)
+        inorder(root.right, out)
+    return out
+
+
+root = None
+for value in [50, 30, 70, 20, 40, 60, 80]:
+    root = insert(root, value)
+print(inorder(root))     # [20, 30, 40, 50, 60, 70, 80]
+print(search(root, 60))  # True""",
+            "javascript": """class TreeNode {
+    constructor(key) {
+        this.key = key;
+        this.left = null;
+        this.right = null;
+    }
+}
+
+function insert(root, key) {
+    if (root === null) return new TreeNode(key);
+    if (key < root.key) root.left = insert(root.left, key);
+    else if (key > root.key) root.right = insert(root.right, key);
+    return root;
+}
+
+function search(root, key) {
+    if (root === null) return false;
+    if (key === root.key) return true;
+    return key < root.key ? search(root.left, key) : search(root.right, key);
+}
+
+function inorder(root, out = []) {
+    if (root !== null) {
+        inorder(root.left, out);
+        out.push(root.key);
+        inorder(root.right, out);
+    }
+    return out;
+}
+
+let root = null;
+[50, 30, 70, 20, 40, 60, 80].forEach((value) => { root = insert(root, value); });
+console.log(inorder(root));    // [20, 30, 40, 50, 60, 70, 80]
+console.log(search(root, 60)); // true"""
+        },
+        "simplified": """# Ultra-simple beginner binary search tree
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None   # smaller values go here
+        self.right = None  # bigger values go here
+
+
+def add(node, value):
+    # Step 1: Empty spot found, put the new value here
+    if node is None:
+        return Node(value)
+    # Step 2: Smaller values go left, bigger values go right
+    if value < node.value:
+        node.left = add(node.left, value)
+    else:
+        node.right = add(node.right, value)
+    return node
+
+
+def find(node, value):
+    # Step 3: Walk down the tree until we hit the value or an empty spot
+    while node is not None:
+        if value == node.value:
+            return True
+        if value < node.value:
+            node = node.left
+        else:
+            node = node.right
+    return False
+
+
+def print_sorted(node):
+    # Step 4: Left side first, then this node, then the right side
+    if node is not None:
+        print_sorted(node.left)
+        print(node.value)
+        print_sorted(node.right)
+
+
+root = None
+for number in [50, 30, 70, 20, 40]:
+    root = add(root, number)
+print_sorted(root)     # 20 30 40 50 70
+print(find(root, 40))  # True"""
+    },
+
+    "height_of_tree": {
+        "approach": "Iterative BFS: process the tree one level at a time with a queue and count how many levels there are.",
+        "time": "O(n)",
+        "space": "O(w) where w is the widest level",
+        "code": {
+            "python": """from collections import deque
+
+
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+
+def max_depth_bfs(root):
+    if root is None:
+        return 0
+    queue = deque([root])
+    depth = 0
+    while queue:
+        depth += 1
+        for _ in range(len(queue)):  # everything currently queued is one level
+            node = queue.popleft()
+            if node.left:
+                queue.append(node.left)
+            if node.right:
+                queue.append(node.right)
+    return depth
+
+
+root = TreeNode(3, TreeNode(9), TreeNode(20, TreeNode(15), TreeNode(7)))
+print(max_depth_bfs(root))  # 3""",
+            "javascript": """class TreeNode {
+    constructor(val, left = null, right = null) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+}
+
+function maxDepthBfs(root) {
+    if (root === null) return 0;
+    let level = [root];
+    let depth = 0;
+    while (level.length > 0) {
+        depth++;
+        const next = [];
+        for (const node of level) {
+            if (node.left) next.push(node.left);
+            if (node.right) next.push(node.right);
+        }
+        level = next;
+    }
+    return depth;
+}
+
+const root = new TreeNode(3, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7)));
+console.log(maxDepthBfs(root)); // 3"""
+        },
+        "simplified": """# Ultra-simple beginner tree height
+class Node:
+    def __init__(self, value, left=None, right=None):
+        self.value = value
+        self.left = left
+        self.right = right
+
+
+def height(node):
+    # Step 1: An empty tree has height 0
+    if node is None:
+        return 0
+    # Step 2: Measure the left side and the right side
+    left_height = height(node.left)
+    right_height = height(node.right)
+    # Step 3: Take the taller side and add 1 for this node
+    if left_height > right_height:
+        return left_height + 1
+    return right_height + 1
+
+
+root = Node(3, Node(9), Node(20, Node(15), Node(7)))
+print(height(root))  # 3"""
+    },
+
+    "infix_to_postfix": {
+        "approach": "Recursive descent: parse expressions and terms by precedence level (expression = term {+|- term}, term = factor {*|/ factor}, factor = operand or (expression)) and emit each operator after its operands.",
+        "time": "O(n)",
+        "space": "O(n) for the output and recursion depth",
+        "code": {
+            "python": """import re
+
+
+def infix_to_postfix_rd(expression):
+    tokens = re.findall(r"[A-Za-z0-9]+|[-+*/()]", expression)
+    pos = 0
+    output = []
+
+    def peek():
+        return tokens[pos] if pos < len(tokens) else None
+
+    def take():
+        nonlocal pos
+        pos += 1
+        return tokens[pos - 1]
+
+    def factor():
+        token = take()
+        if token == "(":
+            parse_expression()
+            if peek() != ")":
+                raise ValueError("Missing closing parenthesis")
+            take()
+        else:
+            output.append(token)
+
+    def term():
+        factor()
+        while peek() in ("*", "/"):
+            op = take()
+            factor()
+            output.append(op)
+
+    def parse_expression():
+        term()
+        while peek() in ("+", "-"):
+            op = take()
+            term()
+            output.append(op)
+
+    parse_expression()
+    return " ".join(output)
+
+
+print(infix_to_postfix_rd("A + B * (C - D) / E"))  # A B C D - * E / +""",
+            "javascript": """function infixToPostfixRd(expression) {
+    const tokens = expression.match(/[A-Za-z0-9]+|[-+*/()]/g) || [];
+    let pos = 0;
+    const output = [];
+    const peek = () => (pos < tokens.length ? tokens[pos] : null);
+    const take = () => tokens[pos++];
+
+    function factor() {
+        const token = take();
+        if (token === "(") {
+            parseExpression();
+            if (peek() !== ")") throw new Error("Missing closing parenthesis");
+            take();
+        } else {
+            output.push(token);
+        }
+    }
+
+    function term() {
+        factor();
+        while (peek() === "*" || peek() === "/") {
+            const op = take();
+            factor();
+            output.push(op);
+        }
+    }
+
+    function parseExpression() {
+        term();
+        while (peek() === "+" || peek() === "-") {
+            const op = take();
+            term();
+            output.push(op);
+        }
+    }
+
+    parseExpression();
+    return output.join(" ");
+}
+
+console.log(infixToPostfixRd("A + B * (C - D) / E")); // A B C D - * E / +"""
+        },
+        "simplified": """# Ultra-simple beginner infix to postfix (single letters, + - * / and brackets)
+def simple_infix_to_postfix(expression):
+    priority = {"+": 1, "-": 1, "*": 2, "/": 2}
+    result = ""
+    stack = []
+    for ch in expression.replace(" ", ""):
+        if ch.isalnum():
+            # Step 1: Letters and digits go straight to the answer
+            result += ch
+        elif ch == "(":
+            # Step 2: Remember where a bracket starts
+            stack.append(ch)
+        elif ch == ")":
+            # Step 3: Pop operators until we reach the opening bracket
+            while stack[-1] != "(":
+                result += stack.pop()
+            stack.pop()
+        else:
+            # Step 4: Pop operators that are at least as important as this one
+            while stack and stack[-1] != "(" and priority[stack[-1]] >= priority[ch]:
+                result += stack.pop()
+            stack.append(ch)
+    # Step 5: Whatever is left on the stack goes to the end
+    while stack:
+        result += stack.pop()
+    return result
+
+
+print(simple_infix_to_postfix("A+B*(C-D)"))  # ABCD-*+"""
+    },
+
+    "evaluate_postfix": {
+        "approach": "Recursive evaluation from the right: the last token is the root operator, so evaluate its right operand subtree first, then its left operand subtree, consuming tokens backwards.",
+        "time": "O(n)",
+        "space": "O(n) recursion depth in the worst case",
+        "code": {
+            "python": """def evaluate_postfix_recursive(expression):
+    tokens = expression.split()
+
+    def evaluate():
+        if not tokens:
+            raise ValueError("Malformed expression: not enough operands")
+        token = tokens.pop()
+        if token in "+-*/" and len(token) == 1:
+            right = evaluate()
+            left = evaluate()
+            if token == "+":
+                return left + right
+            if token == "-":
+                return left - right
+            if token == "*":
+                return left * right
+            if right == 0:
+                raise ZeroDivisionError("Division by zero")
+            return left / right
+        return float(token)
+
+    result = evaluate()
+    if tokens:
+        raise ValueError("Malformed expression: leftover operands")
+    return int(result) if result.is_integer() else result
+
+
+print(evaluate_postfix_recursive("2 3 1 * + 9 -"))  # -4""",
+            "javascript": """function evaluatePostfixRecursive(expression) {
+    const tokens = expression.trim().split(/ +/);
+
+    function evaluate() {
+        if (tokens.length === 0) throw new Error("Malformed expression: not enough operands");
+        const token = tokens.pop();
+        if (["+", "-", "*", "/"].includes(token)) {
+            const right = evaluate();
+            const left = evaluate();
+            if (token === "+") return left + right;
+            if (token === "-") return left - right;
+            if (token === "*") return left * right;
+            if (right === 0) throw new Error("Division by zero");
+            return left / right;
+        }
+        return Number(token);
+    }
+
+    const result = evaluate();
+    if (tokens.length > 0) throw new Error("Malformed expression: leftover operands");
+    return result;
+}
+
+console.log(evaluatePostfixRecursive("2 3 1 * + 9 -")); // -4"""
+        },
+        "simplified": """# Ultra-simple beginner postfix evaluation
+def simple_evaluate_postfix(expression):
+    stack = []
+    for token in expression.split():
+        if token in ["+", "-", "*", "/"]:
+            # Step 1: Take the two most recent numbers (the right one comes off first)
+            right = stack.pop()
+            left = stack.pop()
+            # Step 2: Do the maths and put the answer back
+            if token == "+":
+                stack.append(left + right)
+            elif token == "-":
+                stack.append(left - right)
+            elif token == "*":
+                stack.append(left * right)
+            else:
+                stack.append(left / right)
+        else:
+            # Step 3: Numbers simply go on the stack
+            stack.append(int(token))
+    # Step 4: The last number left is the answer
+    return stack[0]
+
+
+print(simple_evaluate_postfix("2 3 1 * + 9 -"))  # -4"""
+    },
+
+    "doubly_linked_list": {
+        "approach": "Sentinel nodes: a dummy head and a dummy tail are always present, so every insert and delete is the same four-pointer splice with no special cases for an empty list or the ends.",
+        "time": "O(1) insert/delete at a known node, O(n) search",
+        "space": "O(n)",
+        "code": {
+            "python": """class Node:
+    def __init__(self, data=None):
+        self.data = data
+        self.prev = None
+        self.next = None
+
+
+class SentinelDLL:
+    def __init__(self):
+        self.head = Node()  # dummy head
+        self.tail = Node()  # dummy tail
+        self.head.next = self.tail
+        self.tail.prev = self.head
+
+    def _insert_between(self, data, before, after):
+        node = Node(data)
+        node.prev, node.next = before, after
+        before.next = node
+        after.prev = node
+        return node
+
+    def append(self, data):
+        return self._insert_between(data, self.tail.prev, self.tail)
+
+    def prepend(self, data):
+        return self._insert_between(data, self.head, self.head.next)
+
+    def delete(self, data):
+        node = self.head.next
+        while node is not self.tail:
+            if node.data == data:
+                node.prev.next = node.next
+                node.next.prev = node.prev
+                return True
+            node = node.next
+        return False
+
+    def to_list(self):
+        items, node = [], self.head.next
+        while node is not self.tail:
+            items.append(node.data)
+            node = node.next
+        return items
+
+
+dll = SentinelDLL()
+for value in [10, 20, 30]:
+    dll.append(value)
+dll.prepend(5)
+dll.delete(20)
+print(dll.to_list())  # [5, 10, 30]""",
+            "javascript": """class Node {
+    constructor(data = null) {
+        this.data = data;
+        this.prev = null;
+        this.next = null;
+    }
+}
+
+class SentinelDLL {
+    constructor() {
+        this.head = new Node(); // dummy head
+        this.tail = new Node(); // dummy tail
+        this.head.next = this.tail;
+        this.tail.prev = this.head;
+    }
+
+    insertBetween(data, before, after) {
+        const node = new Node(data);
+        node.prev = before;
+        node.next = after;
+        before.next = node;
+        after.prev = node;
+        return node;
+    }
+
+    append(data) { return this.insertBetween(data, this.tail.prev, this.tail); }
+    prepend(data) { return this.insertBetween(data, this.head, this.head.next); }
+
+    delete(data) {
+        for (let node = this.head.next; node !== this.tail; node = node.next) {
+            if (node.data === data) {
+                node.prev.next = node.next;
+                node.next.prev = node.prev;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    toList() {
+        const items = [];
+        for (let node = this.head.next; node !== this.tail; node = node.next) items.push(node.data);
+        return items;
+    }
+}
+
+const dll = new SentinelDLL();
+[10, 20, 30].forEach((value) => dll.append(value));
+dll.prepend(5);
+dll.delete(20);
+console.log(dll.toList()); // [5, 10, 30]"""
+        },
+        "simplified": """# Ultra-simple beginner doubly linked list
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.prev = None  # arrow to the node before
+        self.next = None  # arrow to the node after
+
+
+# Step 1: Make three nodes
+first = Node(10)
+second = Node(20)
+third = Node(30)
+
+# Step 2: Link them both ways
+first.next = second
+second.prev = first
+second.next = third
+third.prev = second
+
+# Step 3: Delete the middle node by connecting its neighbours to each other
+second.prev.next = second.next
+second.next.prev = second.prev
+
+# Step 4: Walk forward from the first node
+node = first
+while node is not None:
+    print(node.value)  # 10 then 30
+    node = node.next"""
+    },
+
+    "circular_queue": {
+        "approach": "Front and rear pointers with one spare slot: allocate capacity + 1 cells, treat front == rear as empty and (rear + 1) % size == front as full, so no separate count is needed.",
+        "time": "O(1) enqueue and dequeue",
+        "space": "O(capacity)",
+        "code": {
+            "python": """class CircularQueueTwoPointers:
+    def __init__(self, capacity):
+        self.size = capacity + 1  # one slot stays empty to tell full from empty
+        self.items = [None] * self.size
+        self.front = 0
+        self.rear = 0
+
+    def is_empty(self):
+        return self.front == self.rear
+
+    def is_full(self):
+        return (self.rear + 1) % self.size == self.front
+
+    def enqueue(self, value):
+        if self.is_full():
+            return False
+        self.items[self.rear] = value
+        self.rear = (self.rear + 1) % self.size
+        return True
+
+    def dequeue(self):
+        if self.is_empty():
+            return None
+        value = self.items[self.front]
+        self.front = (self.front + 1) % self.size
+        return value
+
+
+q = CircularQueueTwoPointers(3)
+print([q.enqueue(v) for v in [1, 2, 3, 4]])  # [True, True, True, False]
+print(q.dequeue(), q.enqueue(4))             # 1 True""",
+            "javascript": """class CircularQueueTwoPointers {
+    constructor(capacity) {
+        this.size = capacity + 1; // one slot stays empty to tell full from empty
+        this.items = new Array(this.size).fill(null);
+        this.front = 0;
+        this.rear = 0;
+    }
+
+    isEmpty() { return this.front === this.rear; }
+    isFull() { return (this.rear + 1) % this.size === this.front; }
+
+    enqueue(value) {
+        if (this.isFull()) return false;
+        this.items[this.rear] = value;
+        this.rear = (this.rear + 1) % this.size;
+        return true;
+    }
+
+    dequeue() {
+        if (this.isEmpty()) return null;
+        const value = this.items[this.front];
+        this.front = (this.front + 1) % this.size;
+        return value;
+    }
+}
+
+const q = new CircularQueueTwoPointers(3);
+console.log([1, 2, 3, 4].map((v) => q.enqueue(v))); // [true, true, true, false]
+console.log(q.dequeue(), q.enqueue(4));             // 1 true"""
+        },
+        "simplified": """# Ultra-simple beginner circular queue
+size = 3
+slots = [None, None, None]
+front = 0   # where we take items out
+count = 0   # how many items are inside
+
+
+def add(value):
+    global count
+    if count == size:
+        print("Queue is full")
+        return
+    # Step 1: The next free slot wraps around with %
+    rear = (front + count) % size
+    slots[rear] = value
+    count += 1
+
+
+def remove():
+    global front, count
+    if count == 0:
+        print("Queue is empty")
+        return None
+    # Step 2: Take the front item and move front forward (wrapping around)
+    value = slots[front]
+    front = (front + 1) % size
+    count -= 1
+    return value
+
+
+add(1)
+add(2)
+add(3)
+add(4)          # Queue is full
+print(remove()) # 1
+add(4)          # fits in the slot that 1 left behind"""
+    },
+
+    "kth_smallest_largest": {
+        "approach": "Heap: heapq.nsmallest/nlargest (or a size-k heap) keeps only k candidates, so the k-th smallest is the largest of the k smallest and the k-th largest is the smallest of the k largest.",
+        "time": "O(n log k)",
+        "space": "O(k)",
+        "code": {
+            "python": """import heapq
+
+
+def kth_smallest_heap(nums, k):
+    if not 1 <= k <= len(nums):
+        raise ValueError("k must be between 1 and len(nums)")
+    return heapq.nsmallest(k, nums)[-1]
+
+
+def kth_largest_heap(nums, k):
+    if not 1 <= k <= len(nums):
+        raise ValueError("k must be between 1 and len(nums)")
+    heap = []
+    for value in nums:
+        heapq.heappush(heap, value)
+        if len(heap) > k:
+            heapq.heappop(heap)  # drop the smallest, keep the k largest
+    return heap[0]
+
+
+nums = [7, 10, 4, 3, 20, 15]
+print(kth_smallest_heap(nums, 3))  # 7
+print(kth_largest_heap(nums, 3))   # 10""",
+            "javascript": """// Minimal binary min-heap (no external packages)
+class MinHeap {
+    constructor() { this.data = []; }
+    size() { return this.data.length; }
+    peek() { return this.data[0]; }
+    push(value) {
+        const a = this.data;
+        a.push(value);
+        let i = a.length - 1;
+        while (i > 0) {
+            const parent = (i - 1) >> 1;
+            if (a[parent] <= a[i]) break;
+            [a[parent], a[i]] = [a[i], a[parent]];
+            i = parent;
+        }
+    }
+    pop() {
+        const a = this.data;
+        const top = a[0];
+        const last = a.pop();
+        if (a.length > 0) {
+            a[0] = last;
+            let i = 0;
+            while (true) {
+                const l = 2 * i + 1;
+                const r = l + 1;
+                let smallest = i;
+                if (l < a.length && a[l] < a[smallest]) smallest = l;
+                if (r < a.length && a[r] < a[smallest]) smallest = r;
+                if (smallest === i) break;
+                [a[smallest], a[i]] = [a[i], a[smallest]];
+                i = smallest;
+            }
+        }
+        return top;
+    }
+}
+
+function kthLargestHeap(nums, k) {
+    if (k < 1 || k > nums.length) throw new Error("k must be between 1 and nums.length");
+    const heap = new MinHeap();
+    for (const value of nums) {
+        heap.push(value);
+        if (heap.size() > k) heap.pop(); // drop the smallest, keep the k largest
+    }
+    return heap.peek();
+}
+
+function kthSmallestHeap(nums, k) {
+    // The k-th smallest is the k-th largest of the negated values
+    return -kthLargestHeap(nums.map((v) => -v), k);
+}
+
+const nums = [7, 10, 4, 3, 20, 15];
+console.log(kthSmallestHeap(nums, 3)); // 7
+console.log(kthLargestHeap(nums, 3));  // 10"""
+        },
+        "simplified": """# Ultra-simple beginner k-th smallest and largest
+def simple_kth(numbers, k):
+    # Step 1: Sort a copy from smallest to largest
+    ordered = sorted(numbers)
+    # Step 2: k-th smallest is at position k - 1 (lists start at 0)
+    kth_smallest = ordered[k - 1]
+    # Step 3: k-th largest is k places from the end
+    kth_largest = ordered[-k]
+    return kth_smallest, kth_largest
+
+
+print(simple_kth([7, 10, 4, 3, 20, 15], 3))  # (7, 10)"""
+    },
+
+    "longest_common_subsequence": {
+        "approach": "Space-optimized DP: row i only depends on row i - 1, so keep two rows of length n + 1 and swap them, which cuts the extra memory to O(min(m, n)).",
+        "time": "O(m * n)",
+        "space": "O(n)",
+        "code": {
+            "python": """def lcs_length(text1, text2):
+    if len(text2) > len(text1):
+        text1, text2 = text2, text1  # keep the shorter string in the row
+    previous = [0] * (len(text2) + 1)
+    for ch1 in text1:
+        current = [0] * (len(text2) + 1)
+        for j, ch2 in enumerate(text2, start=1):
+            if ch1 == ch2:
+                current[j] = previous[j - 1] + 1
+            else:
+                current[j] = max(previous[j], current[j - 1])
+        previous = current
+    return previous[-1]
+
+
+print(lcs_length("abcde", "ace"))  # 3""",
+            "javascript": """function lcsLength(text1, text2) {
+    if (text2.length > text1.length) [text1, text2] = [text2, text1]; // shorter string in the row
+    let previous = new Array(text2.length + 1).fill(0);
+    for (const ch1 of text1) {
+        const current = new Array(text2.length + 1).fill(0);
+        for (let j = 1; j <= text2.length; j++) {
+            if (ch1 === text2[j - 1]) current[j] = previous[j - 1] + 1;
+            else current[j] = Math.max(previous[j], current[j - 1]);
+        }
+        previous = current;
+    }
+    return previous[text2.length];
+}
+
+console.log(lcsLength("abcde", "ace")); // 3"""
+        },
+        "simplified": """# Ultra-simple beginner longest common subsequence
+def simple_lcs(a, b):
+    # Step 1: Make a grid of zeros with one extra row and column
+    rows = len(a) + 1
+    cols = len(b) + 1
+    grid = []
+    for _ in range(rows):
+        grid.append([0] * cols)
+
+    # Step 2: Fill the grid one cell at a time
+    for i in range(1, rows):
+        for j in range(1, cols):
+            if a[i - 1] == b[j - 1]:
+                # Same letter: one more than the diagonal cell
+                grid[i][j] = grid[i - 1][j - 1] + 1
+            else:
+                # Different letters: copy the bigger neighbour (above or left)
+                grid[i][j] = max(grid[i - 1][j], grid[i][j - 1])
+
+    # Step 3: The bottom-right cell holds the answer
+    return grid[rows - 1][cols - 1]
+
+
+print(simple_lcs("abcde", "ace"))  # 3"""
+    },
+
+    "knapsack_01": {
+        "approach": "1D DP array: keep a single row dp[w] and loop the capacity from high to low for each item, so every item is counted at most once.",
+        "time": "O(n * W)",
+        "space": "O(W)",
+        "code": {
+            "python": """def knapsack_01_1d(weights, values, capacity):
+    dp = [0] * (capacity + 1)
+    for weight, value in zip(weights, values):
+        for w in range(capacity, weight - 1, -1):  # go backwards so each item is used once
+            dp[w] = max(dp[w], dp[w - weight] + value)
+    return dp[capacity]
+
+
+print(knapsack_01_1d([1, 3, 4, 5], [1, 4, 5, 7], 7))  # 9""",
+            "javascript": """function knapsack01OneRow(weights, values, capacity) {
+    const dp = new Array(capacity + 1).fill(0);
+    for (let i = 0; i < weights.length; i++) {
+        for (let w = capacity; w >= weights[i]; w--) { // go backwards so each item is used once
+            dp[w] = Math.max(dp[w], dp[w - weights[i]] + values[i]);
+        }
+    }
+    return dp[capacity];
+}
+
+console.log(knapsack01OneRow([1, 3, 4, 5], [1, 4, 5, 7], 7)); // 9"""
+        },
+        "simplified": """# Ultra-simple beginner 0/1 knapsack (try every choice with recursion)
+def simple_knapsack(weights, values, capacity, index=0):
+    # Step 1: No items left or no space left means no more value
+    if index == len(weights) or capacity == 0:
+        return 0
+    # Step 2: Option A, skip this item
+    skip = simple_knapsack(weights, values, capacity, index + 1)
+    # Step 3: Option B, take this item if it fits
+    take = 0
+    if weights[index] <= capacity:
+        take = values[index] + simple_knapsack(weights, values, capacity - weights[index], index + 1)
+    # Step 4: Keep the better option
+    return max(skip, take)
+
+
+print(simple_knapsack([1, 3, 4, 5], [1, 4, 5, 7], 7))  # 9"""
+    },
+
+    "matrix_multiplication": {
+        "approach": "Transpose and dot product: zip(*B) gives the columns of B, so each result cell is the sum of a row of A multiplied element-wise with a column of B.",
+        "time": "O(R1 * C1 * C2)",
+        "space": "O(R1 * C2) plus O(C1 * C2) for the transposed copy",
+        "code": {
+            "python": """def multiply_matrices_zip(A, B):
+    if not A or not B or len(A[0]) != len(B):
+        raise ValueError("columns of A must equal rows of B")
+    columns = list(zip(*B))
+    return [[sum(a * b for a, b in zip(row, col)) for col in columns] for row in A]
+
+
+print(multiply_matrices_zip([[1, 2, 3], [4, 5, 6]], [[7, 8], [9, 10], [11, 12]]))  # [[58, 64], [139, 154]]""",
+            "javascript": """function multiplyMatricesMap(A, B) {
+    if (!A.length || !B.length || A[0].length !== B.length) {
+        throw new Error("columns of A must equal rows of B");
+    }
+    const columns = B[0].map((_, j) => B.map((row) => row[j]));
+    return A.map((row) => columns.map((col) => row.reduce((sum, a, k) => sum + a * col[k], 0)));
+}
+
+console.log(multiplyMatricesMap([[1, 2, 3], [4, 5, 6]], [[7, 8], [9, 10], [11, 12]])); // [[58, 64], [139, 154]]"""
+        },
+        "simplified": """# Ultra-simple beginner matrix multiplication
+def simple_matrix_multiply(a, b):
+    # Step 1: Check the sizes fit (columns of a must equal rows of b)
+    if len(a[0]) != len(b):
+        return "Cannot multiply: columns of the first matrix must equal rows of the second"
+
+    # Step 2: Make an empty answer grid filled with zeros
+    answer = []
+    for i in range(len(a)):
+        answer.append([0] * len(b[0]))
+
+    # Step 3: Each cell = row of a times column of b, added up
+    for i in range(len(a)):
+        for j in range(len(b[0])):
+            for k in range(len(b)):
+                answer[i][j] += a[i][k] * b[k][j]
+    return answer
+
+
+print(simple_matrix_multiply([[1, 2], [3, 4]], [[5, 6], [7, 8]]))  # [[19, 22], [43, 50]]"""
     }
 }

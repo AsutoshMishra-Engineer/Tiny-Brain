@@ -2761,6 +2761,30 @@ def synthesize_code(query: str) -> Optional[str]:
 def detect_coding_topic(query: str) -> Optional[str]:
     """Predicts and identifies the algorithm topic from prompt keywords."""
     q = query.lower()
+    # Batch 2 data structures: checked first because "binary search tree" contains "binary search"
+    # and "circular queue implementation" contains "queue implementation".
+    if re.search(r"\b(?:binary\s+search\s+trees?|bsts?)\b", q):
+        return "bst_implementation"
+    if re.search(r"\b(?:(?:height|depth)\s+of\s+(?:a\s+|the\s+)?(?:binary\s+)?tree|max(?:imum)?\s+depth|"
+                 r"tree\s+(?:height|depth))\b", q):
+        return "height_of_tree"
+    if re.search(r"\binfix\b[\w\s]*\bpostfix\b", q):
+        return "infix_to_postfix"
+    if re.search(r"\b(?:(?:evaluat\w*|calculat\w*|comput\w*|solv\w*)\s+(?:a\s+|the\s+)?postfix|"
+                 r"postfix\s+(?:expression\s+)?(?:evaluation|evaluator|calculator)|reverse\s+polish|rpn)\b", q):
+        return "evaluate_postfix"
+    if re.search(r"\bdoubly\s+linked\s+lists?\b", q):
+        return "doubly_linked_list"
+    if re.search(r"\b(?:circular\s+(?:queue|buffer)|ring\s+buffer)\b", q):
+        return "circular_queue"
+    if re.search(r"\b(?:k-?th|k\s+th)\s+(?:smallest|largest|biggest|minimum|maximum)\b|\bquick\s*select\b", q):
+        return "kth_smallest_largest"
+    if re.search(r"\b(?:longest\s+common\s+subsequence|lcs)\b", q):
+        return "longest_common_subsequence"
+    if re.search(r"\bknapsack\b", q) and not re.search(r"\b(?:fractional|unbounded)\b", q):
+        return "knapsack_01"
+    if re.search(r"\b(?:matri(?:x|ces)\s+multipl\w*|multiply(?:ing)?\s+(?:two\s+)?matri(?:x|ces))\b", q):
+        return "matrix_multiplication"
     if re.search(r"\bbinary\s+search\b", q):
         return "binary_search"
     if re.search(r"\btwo\s+sum\b", q) and not re.search(r"\bthree\s+sum|3sum\b", q):
