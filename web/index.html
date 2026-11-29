@@ -533,7 +533,7 @@
     let serverSupportsSessions = true;  // turned off if an older server rejects session_id
 
     // Tool badge labels for answers produced by a deterministic tool instead of the knowledge base.
-    const TOOL_LABELS = { calc: "Calculator", convert: "Unit Converter", datetime: "Date & Time", system: "System status", ai: "Neural AI", converter: "Language Converter", explainer: "Logic Explainer" };
+    const TOOL_LABELS = { calc: "Calculator", convert: "Unit Converter", datetime: "Date & Time", system: "System status", ai: "Neural AI", converter: "Language Converter", explainer: "Logic Explainer", theory: "Core Theory", theory_simple: "Simplified Concept" };
 
     function stopTyping() {
       if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
@@ -778,7 +778,7 @@
     // Small pill at the top of the answer card, e.g. "Tool: Calculator", shown when the server
     // reports tool_used. The name is set with textContent, so unexpected values cannot inject HTML.
     function renderToolBadge(msgDiv, toolUsed) {
-      if (!toolUsed) return;
+      if (!toolUsed || msgDiv.querySelector(".tool-badge")) return; // called twice per answer; draw once
       const bubble = msgDiv.querySelector(".msg-text").parentElement;
       const badge = document.createElement("div");
       badge.className = "tool-badge inline-flex items-center gap-1.5 mb-2 px-2.5 py-0.5 rounded-full text-[11px] font-sans font-medium tracking-wide bg-[var(--color-muted-surface)] border border-[var(--color-border)] text-[var(--color-secondary)]";
@@ -834,6 +834,26 @@
 
     function renderCodeActionChips(container, text, data) {
       if (!container || !text) return;
+      // Theory answers (electrical, IoT, logical reasoning) get one shortcut: ask again more simply.
+      if (data && data.source === "theory") {
+        if (data.tool_used !== "theory") return;
+        const simpler = document.createElement("button");
+        simpler.type = "button";
+        simpler.className = "inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-[8px] text-[11.5px] font-sans font-medium bg-[var(--color-muted-surface)] hover:bg-[var(--color-border)]/50 text-[var(--color-primary)] border border-[var(--color-border)] transition";
+        simpler.innerHTML = '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg><span>Explain Simpler</span>';
+        simpler.title = "explain simpler";
+        simpler.addEventListener("click", () => {
+          if (busy) return;
+          promptInput.value = "explain simpler";
+          sendMessage("explain simpler");
+        });
+        const theoryWrap = document.createElement("div");
+        theoryWrap.className = "mt-2.5 flex flex-wrap gap-1.5 code-action-chips";
+        theoryWrap.setAttribute("aria-label", "Explanation shortcuts");
+        theoryWrap.appendChild(simpler);
+        container.appendChild(theoryWrap);
+        return;
+      }
       const hasCode = text.includes("```") || (data && (data.source === "synthesizer" || data.source === "ai_fallback" || data.tool_used === "simplifier" || data.tool_used === "converter" || data.tool_used === "explainer"));
       if (!hasCode) return;
 

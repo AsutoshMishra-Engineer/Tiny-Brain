@@ -23,7 +23,18 @@ from src.synthesizer import (
     LANG_ALIASES,
     SOLUTIONS,
 )
+from src.theory import (
+    detect_theory_answer,
+    detect_theory_topic,
+    is_simpler_request,
+    synthesize_theory,
+    synthesize_theory_simple,
+)
 from src.model import TinyBrain
+
+# A question that asks for code goes to the code paths, not the theory explainer.
+CODE_REQUEST = re.compile(r"\b(?:code|coding\s+in|program|programs|script|python|javascript|java|c\+\+|cpp|"
+                          r"implement|sketch)\b", re.I)
 from src.tokenizer import Tokenizer
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -371,6 +382,33 @@ class Engine:
             yield ans
             lat = round((time.perf_counter() - t0) * 1000, 2)
             yield Answer(ans, "greeting", 0, None, [], tool_used="greeting", latency_ms=lat, resolved_prompt=question)
+            return
+
+        # 0b2. Theory "explain simpler" follow-up: if the latest topic in the conversation is a
+        # theory topic (electrical, IoT, logical reasoning), answer with its simple version.
+        # A coding topic found first is left to the code simplifier below.
+        if history and is_simpler_request(raw_question):
+            theory_topic = None
+            for turn in reversed(history):
+                content = turn.get("content", "")
+                theory_topic = detect_theory_answer(content) or detect_theory_topic(content)
+                if theory_topic or detect_coding_topic(content):
+                    break
+            if theory_topic:
+                ans = synthesize_theory_simple(theory_topic)
+                yield ans
+                lat = round((time.perf_counter() - t0) * 1000, 2)
+                yield Answer(ans, "theory", 0, None, [], tool_used="theory_simple", latency_ms=lat, resolved_prompt=question)
+                return
+
+        # 0b3. Theory explainer: detailed answers for electrical, electronics, IoT and logical reasoning.
+        # Requests for code ("MQTT client in Python") are left to the code paths.
+        theory_topic = detect_theory_topic(raw_question)
+        if theory_topic and not detect_coding_topic(raw_question) and not CODE_REQUEST.search(raw_question):
+            ans = synthesize_theory(theory_topic)
+            yield ans
+            lat = round((time.perf_counter() - t0) * 1000, 2)
+            yield Answer(ans, "theory", 0, None, [], tool_used="theory", latency_ms=lat, resolved_prompt=question)
             return
 
         # 0c. Code Simplification Handler
