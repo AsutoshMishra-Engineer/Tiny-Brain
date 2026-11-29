@@ -2761,6 +2761,26 @@ def synthesize_code(query: str) -> Optional[str]:
 def detect_coding_topic(query: str) -> Optional[str]:
     """Predicts and identifies the algorithm topic from prompt keywords."""
     q = query.lower()
+    # Batch 4 practical engineering topics: specific phrases, checked before the generic algorithm keywords.
+    if re.search(r"\b(?:web\s*scrap\w*|scrap(?:e|es|ing|er|ers)\b(?:\s+\w+){0,3}\s+(?:web\s*sites?|web\s*pages?|pages?|html|urls?|data)|"
+                 r"http\s+(?:get|post)|(?:get|post)\s+requests?|requests\s+library|fetch\s+api|"
+                 r"(?:make|send)\s+(?:an?\s+)?(?:http|api)\s+(?:request|call)s?)\b", q):
+        return "web_scraper"
+    if re.search(r"\b(?:hash(?:ing)?\s+(?:a\s+|the\s+|user\s+)?passwords?|passwords?\s+hash\w*|pbkdf2|bcrypt|scrypt|argon2|"
+                 r"(?:store|storing|save|saving)\s+passwords?\s+(?:securely|safely)|secure\s+passwords?\s+storage|"
+                 r"salt(?:ed|ing)?\s+(?:and\s+hash(?:ed|ing)?\s+)?passwords?|verify\s+(?:a\s+)?(?:hashed\s+)?passwords?)\b", q):
+        return "password_hashing"
+    if re.search(r"\b(?:asyncio|async\s*/\s*await|async\s+await|promise\.(?:all|allsettled|race)|promise\s+all|"
+                 r"run\s+(?:\w+\s+)?(?:tasks|requests|functions|jobs)\s+(?:concurrently|in\s+parallel|at\s+the\s+same\s+time)|"
+                 r"concurrent\s+(?:tasks|requests|async)|asynchronous\s+(?:tasks|programming|execution|code))\b", q):
+        return "async_concurrency"
+    if re.search(r"\b(?:argparse|parseargs|sys\.argv|process\.argv|command[\s-]+line\s+(?:arguments?|args|flags|options|parser|parsing)|"
+                 r"cli\s+(?:arguments?|args|flags|options|parser|parsing)|parse\s+(?:command[\s-]+line\s+|cli\s+)?(?:arguments|args|argv|flags))\b", q):
+        return "cli_arg_parser"
+    if re.search(r"\bsingletons?\b", q):
+        return "singleton_pattern"
+    if re.search(r"\bfactory\b", q):
+        return "factory_pattern"
     # Batch 2 data structures: checked first because "binary search tree" contains "binary search"
     # and "circular queue implementation" contains "queue implementation".
     if re.search(r"\b(?:binary\s+search\s+trees?|bsts?)\b", q):

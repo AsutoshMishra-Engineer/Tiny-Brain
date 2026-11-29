@@ -1678,6 +1678,542 @@ function withdraw(balance, amount) {
     return balance - amount;
 }"""
         }
+    },
+    "web_scraper": {
+        "title": "Web Scraper & HTTP GET/POST with Error Handling",
+        "approach": "Send requests with a timeout and a descriptive User-Agent, allow only http/https URLs, retry network errors and 5xx responses with exponential backoff, and fail fast on 4xx. Parse the HTML with a real parser (html.parser) instead of string slicing. Respect robots.txt and the site's terms, and keep request rates low.",
+        "time": "O(n) in the size of the response body (plus network latency)",
+        "space": "O(n) for the downloaded page",
+        "in": "scrape('https://example.com') and post_json('https://httpbin.org/post', {'name': 'Ada'})",
+        "out": "{'status': 200, 'title': 'Example Domain', 'links': ['https://www.iana.org/domains/example']} and the JSON echo of the POST",
+        "code": {
+            "python": """import json
+import time
+from html.parser import HTMLParser
+from urllib.error import HTTPError, URLError
+from urllib.parse import urljoin, urlparse
+from urllib.request import Request, urlopen
+
+USER_AGENT = "TinyBrainsBot/1.0 (+https://example.com/contact)"
+
+
+class TitleAndLinkParser(HTMLParser):
+    def __init__(self, base_url):
+        super().__init__()
+        self.base_url = base_url
+        self.title = ""
+        self.links = []
+        self._in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "title":
+            self._in_title = True
+        elif tag == "a":
+            href = dict(attrs).get("href")
+            if href:
+                self.links.append(urljoin(self.base_url, href))  # make relative links absolute
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data.strip()
+
+
+def http_request(url, method="GET", payload=None, timeout=10, retries=2):
+    if urlparse(url).scheme not in ("http", "https"):
+        raise ValueError("Only http and https URLs are allowed")
+    headers = {"User-Agent": USER_AGENT, "Accept": "text/html,application/json"}
+    body = None
+    if payload is not None:
+        body = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    for attempt in range(retries + 1):
+        try:
+            request = Request(url, data=body, headers=headers, method=method)
+            with urlopen(request, timeout=timeout) as response:
+                charset = response.headers.get_content_charset() or "utf-8"
+                return response.status, response.read().decode(charset, errors="replace")
+        except HTTPError as err:
+            if err.code < 500 or attempt == retries:  # 4xx errors will not fix themselves
+                raise RuntimeError(f"HTTP {err.code} from {url}") from err
+        except (URLError, TimeoutError) as err:
+            if attempt == retries:
+                raise RuntimeError(f"Network error for {url}: {err}") from err
+        time.sleep(2 ** attempt)  # back off: 1s, 2s, ...
+
+
+def scrape(url):
+    status, html = http_request(url)
+    parser = TitleAndLinkParser(url)
+    parser.feed(html)
+    return {"status": status, "title": parser.title, "links": parser.links}
+
+
+def post_json(url, data):
+    status, text = http_request(url, method="POST", payload=data)
+    return status, json.loads(text)
+
+
+if __name__ == "__main__":
+    try:
+        print(scrape("https://example.com"))
+        print(post_json("https://httpbin.org/post", {"name": "Ada"}))
+    except (RuntimeError, ValueError) as err:
+        print("Request failed:", err)""",
+            "javascript": """// Node 18+ and browsers: fetch is built in, no packages needed.
+const USER_AGENT = "TinyBrainsBot/1.0 (+https://example.com/contact)";
+
+async function httpRequest(url, { method = "GET", body, timeoutMs = 10000, retries = 2 } = {}) {
+    const { protocol } = new URL(url);
+    if (protocol !== "http:" && protocol !== "https:") throw new Error("Only http and https URLs are allowed");
+    const headers = { "User-Agent": USER_AGENT, Accept: "text/html,application/json" };
+    if (body !== undefined) headers["Content-Type"] = "application/json";
+
+    for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+            const response = await fetch(url, {
+                method,
+                headers,
+                body: body === undefined ? undefined : JSON.stringify(body),
+                signal: AbortSignal.timeout(timeoutMs), // abort slow requests
+            });
+            if (response.ok) return { status: response.status, text: await response.text() };
+            if (response.status < 500 || attempt === retries) {
+                throw new Error(`HTTP ${response.status} from ${url}`); // 4xx will not fix itself
+            }
+        } catch (err) {
+            if (err.message.startsWith("HTTP 4") || attempt === retries) throw err;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** attempt)); // back off
+    }
+}
+
+async function scrape(url) {
+    const { status, text } = await httpRequest(url);
+    const titleMatch = text.match(new RegExp("<title[^>]*>([^<]*)</title>", "i"));
+    const links = [...text.matchAll(new RegExp('<a[^>]+href="([^"]+)"', "gi"))].map((m) => new URL(m[1], url).href);
+    return { status, title: titleMatch ? titleMatch[1].trim() : "", links };
+}
+
+async function postJson(url, data) {
+    const { status, text } = await httpRequest(url, { method: "POST", body: data });
+    return { status, json: JSON.parse(text) };
+}
+
+(async () => {
+    try {
+        console.log(await scrape("https://example.com"));
+        console.log(await postJson("https://httpbin.org/post", { name: "Ada" }));
+    } catch (err) {
+        console.error("Request failed:", err.message);
+    }
+})();"""
+        }
+    },
+
+    "password_hashing": {
+        "title": "Secure Password Hashing & Verification (PBKDF2-HMAC-SHA256)",
+        "approach": "Never store plain passwords or a bare SHA-256 digest, because plain SHA-256 is fast enough to brute-force. Use a slow key-derivation function such as PBKDF2-HMAC-SHA256 with a random 16-byte salt per user and a high iteration count (600,000 is current OWASP guidance), store algorithm$iterations$salt$hash, and compare hashes in constant time.",
+        "time": "O(iterations) per hash or verify (deliberately slow, about 0.2-0.5 s)",
+        "space": "O(1)",
+        "in": "stored = hash_password('correct horse battery staple'); verify with the right and a wrong password",
+        "out": "stored looks like 'pbkdf2_sha256$600000$<salt hex>$<hash hex>'; verify(right) = True, verify(wrong) = False",
+        "code": {
+            "python": """import hashlib
+import hmac
+import secrets
+
+ALGORITHM = "pbkdf2_sha256"
+ITERATIONS = 600_000  # OWASP guidance for PBKDF2-HMAC-SHA256
+SALT_BYTES = 16
+
+
+def hash_password(password: str, iterations: int = ITERATIONS) -> str:
+    if not password:
+        raise ValueError("password must not be empty")
+    salt = secrets.token_bytes(SALT_BYTES)  # a new random salt for every password
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, iterations)
+    return f"{ALGORITHM}${iterations}${salt.hex()}${digest.hex()}"
+
+
+def verify_password(password: str, stored: str) -> bool:
+    try:
+        algorithm, iterations, salt_hex, hash_hex = stored.split("$")
+        salt = bytes.fromhex(salt_hex)
+        expected = bytes.fromhex(hash_hex)
+        rounds = int(iterations)
+    except ValueError:
+        return False  # malformed record
+    if algorithm != ALGORITHM:
+        return False
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, rounds)
+    return hmac.compare_digest(digest, expected)  # constant-time comparison
+
+
+stored = hash_password("correct horse battery staple")
+print(stored[:30] + "...")
+print(verify_password("correct horse battery staple", stored))  # True
+print(verify_password("wrong password", stored))                # False""",
+            "javascript": """// Node.js built-in crypto module, no packages needed.
+const crypto = require("crypto");
+const { promisify } = require("util");
+const pbkdf2 = promisify(crypto.pbkdf2); // async, so the event loop is not blocked
+
+const ALGORITHM = "pbkdf2_sha256";
+const ITERATIONS = 600000; // OWASP guidance for PBKDF2-HMAC-SHA256
+const KEY_LENGTH = 32;
+
+async function hashPassword(password, iterations = ITERATIONS) {
+    if (!password) throw new Error("password must not be empty");
+    const salt = crypto.randomBytes(16); // a new random salt for every password
+    const digest = await pbkdf2(password, salt, iterations, KEY_LENGTH, "sha256");
+    return `${ALGORITHM}$${iterations}$${salt.toString("hex")}$${digest.toString("hex")}`;
+}
+
+async function verifyPassword(password, stored) {
+    const parts = stored.split("$");
+    if (parts.length !== 4 || parts[0] !== ALGORITHM) return false;
+    const [, iterations, saltHex, hashHex] = parts;
+    const expected = Buffer.from(hashHex, "hex");
+    if (expected.length !== KEY_LENGTH) return false;
+    const digest = await pbkdf2(password, Buffer.from(saltHex, "hex"), Number(iterations), KEY_LENGTH, "sha256");
+    return crypto.timingSafeEqual(digest, expected); // constant-time comparison
+}
+
+(async () => {
+    const stored = await hashPassword("correct horse battery staple");
+    console.log(stored.slice(0, 30) + "...");
+    console.log(await verifyPassword("correct horse battery staple", stored)); // true
+    console.log(await verifyPassword("wrong password", stored));               // false
+})();"""
+        }
+    },
+
+    "async_concurrency": {
+        "title": "Asynchronous Concurrency (asyncio.gather & Promise.all)",
+        "approach": "Start every I/O-bound task at once and await them together, so the total wait is roughly the slowest task instead of the sum. Cap how many run at the same time with a semaphore, give each task a timeout, and collect failures (return_exceptions=True, or a per-task catch) so one error does not hide the other results.",
+        "time": "O(n) tasks; wall-clock about max(delay) * ceil(n / limit) instead of sum(delay)",
+        "space": "O(n) for the pending tasks and results",
+        "in": "jobs = [(1, 0.3), (2, 0.2), (3, 0.1), (4, 0.3)] (task id, seconds); task 3 fails; limit = 3",
+        "out": "tasks 1, 2 and 4 succeed, task 3 reports its error, total time about 0.4 s instead of 0.9 s run one by one",
+        "code": {
+            "python": """import asyncio
+import time
+
+
+async def fetch_data(task_id: int, delay: float) -> str:
+    await asyncio.sleep(delay)  # stands in for a network or database call
+    if task_id == 3:
+        raise ValueError(f"task {task_id} failed")
+    return f"task {task_id} finished after {delay}s"
+
+
+async def run_all(jobs, limit=3, timeout=5.0):
+    semaphore = asyncio.Semaphore(limit)  # at most `limit` tasks run at the same time
+
+    async def guarded(task_id, delay):
+        async with semaphore:
+            return await asyncio.wait_for(fetch_data(task_id, delay), timeout)
+
+    # return_exceptions=True keeps going when one task fails and returns the error in its slot
+    return await asyncio.gather(*(guarded(t, d) for t, d in jobs), return_exceptions=True)
+
+
+start = time.perf_counter()
+results = asyncio.run(run_all([(1, 0.3), (2, 0.2), (3, 0.1), (4, 0.3)]))
+for result in results:
+    print("error:" if isinstance(result, Exception) else "ok:", result)
+print(f"total {time.perf_counter() - start:.1f}s")  # about 0.4s""",
+            "javascript": """const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function fetchData(taskId, delayMs) {
+    await sleep(delayMs); // stands in for a network or database call
+    if (taskId === 3) throw new Error(`task ${taskId} failed`);
+    return `task ${taskId} finished after ${delayMs}ms`;
+}
+
+function withTimeout(promise, ms) {
+    let timer;
+    const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("timed out")), ms); });
+    return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+async function runAll(jobs, limit = 3, timeoutMs = 5000) {
+    let active = 0;
+    const waiting = [];
+    const acquire = () => (active < limit ? (active++, Promise.resolve()) : new Promise((r) => waiting.push(r)));
+    const release = () => (waiting.length ? waiting.shift()() : active--);
+
+    // Each task catches its own error, so Promise.all never rejects early.
+    return Promise.all(jobs.map(async ([taskId, delayMs]) => {
+        await acquire();
+        try {
+            return { ok: true, value: await withTimeout(fetchData(taskId, delayMs), timeoutMs) };
+        } catch (err) {
+            return { ok: false, error: err.message };
+        } finally {
+            release();
+        }
+    }));
+}
+
+(async () => {
+    const start = Date.now();
+    const results = await runAll([[1, 300], [2, 200], [3, 100], [4, 300]]);
+    results.forEach((r) => console.log(r.ok ? "ok:" : "error:", r.ok ? r.value : r.error));
+    console.log(`total ${((Date.now() - start) / 1000).toFixed(1)}s`); // about 0.4s
+})();"""
+        }
+    },
+
+    "cli_arg_parser": {
+        "title": "Command-Line Argument Parsing (Flags & Help Menu)",
+        "approach": "Declare every positional argument and flag once, with its type, default, allowed choices and help text, and let the parser validate input, print usage errors and generate --help automatically. Keep parsing in a main(argv) function so it can be tested without a real terminal.",
+        "time": "O(a) where a is the number of arguments",
+        "space": "O(a)",
+        "in": "python greet.py Ada --times 2 --greeting hi --upper",
+        "out": "HI, ADA! printed twice; --help prints the usage and every flag; --times abc exits with an error message",
+        "code": {
+            "python": """import argparse
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(prog="greet", description="Greet someone from the command line.")
+    parser.add_argument("name", help="who to greet")
+    parser.add_argument("-n", "--times", type=int, default=1, help="how many times to greet (default: 1)")
+    parser.add_argument("-g", "--greeting", choices=["hello", "hi", "hey"], default="hello",
+                        help="which greeting to use (default: hello)")
+    parser.add_argument("-u", "--upper", action="store_true", help="print the greeting in capitals")
+    parser.add_argument("--version", action="version", version="%(prog)s 1.0")
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
+    args = parser.parse_args(argv)  # argv=None reads sys.argv[1:]
+    if args.times < 1:
+        parser.error("--times must be at least 1")  # prints usage and exits with code 2
+    message = f"{args.greeting.capitalize()}, {args.name}!"
+    if args.upper:
+        message = message.upper()
+    for _ in range(args.times):
+        print(message)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+# Try it:
+#   python greet.py Ada --times 2 --greeting hi --upper   ->  HI, ADA! (twice)
+#   python greet.py --help                                ->  usage and all flags""",
+            "javascript": """// Node 18.3+: util.parseArgs is built in, no packages needed.
+const { parseArgs } = require("util");
+
+const HELP = `Usage: node greet.js <name> [options]
+
+Options:
+  -n, --times <count>     how many times to greet (default: 1)
+  -g, --greeting <word>   hello | hi | hey (default: hello)
+  -u, --upper             print the greeting in capitals
+  -h, --help              show this help`;
+
+function main(argv = process.argv.slice(2)) {
+    let parsed;
+    try {
+        parsed = parseArgs({
+            args: argv,
+            allowPositionals: true,
+            options: {
+                times: { type: "string", short: "n", default: "1" },
+                greeting: { type: "string", short: "g", default: "hello" },
+                upper: { type: "boolean", short: "u", default: false },
+                help: { type: "boolean", short: "h", default: false },
+            },
+        });
+    } catch (err) {
+        console.error(err.message + "\\n\\n" + HELP); // unknown flag or missing value
+        return 2;
+    }
+    const { values, positionals } = parsed;
+    if (values.help) { console.log(HELP); return 0; }
+    const times = Number(values.times);
+    if (positionals.length !== 1 || !Number.isInteger(times) || times < 1 ||
+        !["hello", "hi", "hey"].includes(values.greeting)) {
+        console.error(HELP);
+        return 2;
+    }
+    let message = `${values.greeting[0].toUpperCase()}${values.greeting.slice(1)}, ${positionals[0]}!`;
+    if (values.upper) message = message.toUpperCase();
+    for (let i = 0; i < times; i++) console.log(message);
+    return 0;
+}
+
+process.exitCode = main();
+// node greet.js Ada --times 2 --greeting hi --upper  ->  HI, ADA! (twice)"""
+        }
+    },
+
+    "singleton_pattern": {
+        "title": "Singleton Design Pattern (Thread-Safe)",
+        "approach": "Keep one shared instance on the class and hand it out on every construction. In Python, threads could race on the first creation, so use double-checked locking: check without the lock, then check again inside a threading.Lock before creating. JavaScript runs one thread per event loop, so a private static field is enough.",
+        "time": "O(1) per access (the lock is only taken until the instance exists)",
+        "space": "O(1)",
+        "in": "create AppConfig() from 10 threads at once, then change a setting through one reference",
+        "out": "all 10 references are the same object (1 unique id), and the change is visible everywhere",
+        "code": {
+            "python": """import threading
+
+
+class AppConfig:
+    _instance = None
+    _lock = threading.Lock()
+
+    def __new__(cls):
+        if cls._instance is None:              # fast path: no locking once created
+            with cls._lock:
+                if cls._instance is None:      # second check: another thread may have won the race
+                    instance = super().__new__(cls)
+                    instance.settings = {"debug": False, "theme": "light"}
+                    cls._instance = instance
+        return cls._instance
+
+
+instances = []
+threads = [threading.Thread(target=lambda: instances.append(AppConfig())) for _ in range(10)]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+
+print(len({id(obj) for obj in instances}))  # 1
+AppConfig().settings["debug"] = True
+print(instances[0].settings["debug"])       # True""",
+            "javascript": """class AppConfig {
+    static #instance = null; // private: cannot be replaced from outside
+
+    constructor() {
+        if (AppConfig.#instance) return AppConfig.#instance; // reuse the existing object
+        this.settings = { debug: false, theme: "light" };
+        AppConfig.#instance = this;
+    }
+
+    static getInstance() {
+        return AppConfig.#instance ?? new AppConfig();
+    }
+}
+
+const a = new AppConfig();
+const b = AppConfig.getInstance();
+console.log(a === b);          // true
+b.settings.debug = true;
+console.log(a.settings.debug); // true"""
+        }
+    },
+
+    "factory_pattern": {
+        "title": "Factory Method Design Pattern (Polymorphic Objects)",
+        "approach": "Define a common interface (an abstract base class), implement it in several concrete classes, and let a factory map a name to the right class. Callers only depend on the interface, and new types are added by registering a class instead of editing if/elif chains.",
+        "time": "O(1) per object creation (dictionary lookup)",
+        "space": "O(k) for the registry of k product types",
+        "in": "NotifierFactory.create('sms').send('Your code is 4821')",
+        "out": "'SMS: Your code is 4821'; create('fax') raises ValueError listing the valid kinds",
+        "code": {
+            "python": """from abc import ABC, abstractmethod
+
+
+class Notifier(ABC):
+    @abstractmethod
+    def send(self, message: str) -> str:
+        ...
+
+
+class NotifierFactory:
+    _registry = {}
+
+    @classmethod
+    def register(cls, kind):
+        def decorator(notifier_class):
+            cls._registry[kind] = notifier_class
+            return notifier_class
+        return decorator
+
+    @classmethod
+    def create(cls, kind: str, **options) -> Notifier:
+        notifier_class = cls._registry.get(kind.lower())
+        if notifier_class is None:
+            valid = ", ".join(sorted(cls._registry))
+            raise ValueError(f"Unknown notifier '{kind}'. Choose from: {valid}")
+        return notifier_class(**options)
+
+
+@NotifierFactory.register("email")
+class EmailNotifier(Notifier):
+    def send(self, message):
+        return f"Email: {message}"
+
+
+@NotifierFactory.register("sms")
+class SmsNotifier(Notifier):
+    def send(self, message):
+        return f"SMS: {message}"
+
+
+@NotifierFactory.register("push")
+class PushNotifier(Notifier):
+    def send(self, message):
+        return f"Push: {message}"
+
+
+for kind in ["email", "sms", "push"]:
+    print(NotifierFactory.create(kind).send("Your code is 4821"))
+try:
+    NotifierFactory.create("fax")
+except ValueError as err:
+    print(err)  # Unknown notifier 'fax'. Choose from: email, push, sms""",
+            "javascript": """class Notifier {
+    send(message) {
+        throw new Error("send() must be implemented by a subclass");
+    }
+}
+
+class EmailNotifier extends Notifier { send(message) { return `Email: ${message}`; } }
+class SmsNotifier extends Notifier { send(message) { return `SMS: ${message}`; } }
+class PushNotifier extends Notifier { send(message) { return `Push: ${message}`; } }
+
+class NotifierFactory {
+    static #registry = new Map();
+
+    static register(kind, NotifierClass) {
+        NotifierFactory.#registry.set(kind, NotifierClass);
+    }
+
+    static create(kind, options = {}) {
+        const NotifierClass = NotifierFactory.#registry.get(kind.toLowerCase());
+        if (!NotifierClass) {
+            const valid = [...NotifierFactory.#registry.keys()].sort().join(", ");
+            throw new Error(`Unknown notifier '${kind}'. Choose from: ${valid}`);
+        }
+        return new NotifierClass(options);
+    }
+}
+
+NotifierFactory.register("email", EmailNotifier);
+NotifierFactory.register("sms", SmsNotifier);
+NotifierFactory.register("push", PushNotifier);
+
+for (const kind of ["email", "sms", "push"]) {
+    console.log(NotifierFactory.create(kind).send("Your code is 4821"));
+}
+try {
+    NotifierFactory.create("fax");
+} catch (err) {
+    console.log(err.message); // Unknown notifier 'fax'. Choose from: email, push, sms
+}"""
+        }
     }
 }
 
@@ -3652,5 +4188,485 @@ def simple_safe_divide(a, b):
         return a / b
     except ZeroDivisionError:
         return "Error: Cannot divide by zero!"""
+    },
+    "web_scraper": {
+        "approach": "Use the requests library in Python (pip install requests, free and open source) with a Session, a timeout and raise_for_status(); in Node use the built-in https module with callbacks. Both read the page title with plain string search, which is easier to follow than a parser.",
+        "time": "O(n) in the response size",
+        "space": "O(n)",
+        "code": {
+            "python": """import requests  # pip install requests
+
+session = requests.Session()
+session.headers["User-Agent"] = "TinyBrainsBot/1.0 (+https://example.com/contact)"
+
+
+def get_title(url):
+    try:
+        response = session.get(url, timeout=10)
+        response.raise_for_status()  # turns 4xx/5xx into an exception
+    except requests.RequestException as err:
+        return f"Request failed: {err}"
+    html = response.text
+    start = html.find("<title>")
+    end = html.find("</title>")
+    if start == -1 or end == -1:
+        return "(no title)"
+    return html[start + len("<title>"):end].strip()
+
+
+def post_json(url, data):
+    try:
+        response = session.post(url, json=data, timeout=10)  # json= sets the Content-Type header
+        response.raise_for_status()
+        return response.json()
+    except requests.RequestException as err:
+        return {"error": str(err)}
+
+
+if __name__ == "__main__":
+    print(get_title("https://example.com"))                     # Example Domain
+    print(post_json("https://httpbin.org/post", {"name": "Ada"}))""",
+            "javascript": """// Node built-in https module (callback style), no packages needed.
+const https = require("https");
+
+function getPage(url) {
+    return new Promise((resolve, reject) => {
+        const request = https.get(url, { headers: { "User-Agent": "TinyBrainsBot/1.0" }, timeout: 10000 }, (res) => {
+            if (res.statusCode < 200 || res.statusCode >= 300) {
+                res.resume(); // discard the body
+                reject(new Error(`HTTP ${res.statusCode}`));
+                return;
+            }
+            let html = "";
+            res.setEncoding("utf8");
+            res.on("data", (chunk) => { html += chunk; });
+            res.on("end", () => resolve(html));
+        });
+        request.on("timeout", () => request.destroy(new Error("timed out")));
+        request.on("error", reject);
+    });
+}
+
+getPage("https://example.com")
+    .then((html) => {
+        const start = html.indexOf("<title>");
+        const end = html.indexOf("</title>");
+        console.log(start === -1 ? "(no title)" : html.slice(start + 7, end).trim()); // Example Domain
+    })
+    .catch((err) => console.error("Request failed:", err.message));"""
+        },
+        "simplified": """# Ultra-simple beginner web page download (standard library only)
+from urllib.request import urlopen
+
+
+def get_page_title(url):
+    try:
+        # Step 1: Download the page (give up after 10 seconds)
+        with urlopen(url, timeout=10) as response:
+            html = response.read().decode("utf-8", errors="replace")
+    except Exception as error:
+        # Step 2: Network problems should not crash the program
+        return "Could not download: " + str(error)
+    # Step 3: Find the text between <title> and </title>
+    start = html.find("<title>") + len("<title>")
+    end = html.find("</title>")
+    return html[start:end].strip()
+
+
+print(get_page_title("https://example.com"))  # Example Domain"""
+    },
+
+    "password_hashing": {
+        "approach": "scrypt key derivation (memory-hard, so GPU attacks cost more) from the standard library: hashlib.scrypt in Python and crypto.scrypt in Node, with a random salt and a constant-time compare.",
+        "time": "O(N * r) per hash for cost parameter N = 2^14, r = 8",
+        "space": "O(N * r), about 16 MB per hash by design",
+        "code": {
+            "python": """import hashlib
+import hmac
+import secrets
+
+N, R, P = 2 ** 14, 8, 1  # cost, block size, parallelism
+
+
+def hash_password(password: str) -> str:
+    salt = secrets.token_bytes(16)
+    digest = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=N, r=R, p=P, dklen=32)
+    return f"scrypt${N}${R}${P}${salt.hex()}${digest.hex()}"
+
+
+def verify_password(password: str, stored: str) -> bool:
+    try:
+        name, n, r, p, salt_hex, hash_hex = stored.split("$")
+        digest = hashlib.scrypt(password.encode("utf-8"), salt=bytes.fromhex(salt_hex),
+                                n=int(n), r=int(r), p=int(p), dklen=32)
+    except ValueError:
+        return False
+    return name == "scrypt" and hmac.compare_digest(digest.hex(), hash_hex)
+
+
+stored = hash_password("correct horse battery staple")
+print(verify_password("correct horse battery staple", stored))  # True
+print(verify_password("wrong password", stored))                # False""",
+            "javascript": """const crypto = require("crypto");
+const { promisify } = require("util");
+const scrypt = promisify(crypto.scrypt);
+
+const N = 16384, R = 8, P = 1; // cost, block size, parallelism
+
+async function hashPassword(password) {
+    const salt = crypto.randomBytes(16);
+    const digest = await scrypt(password, salt, 32, { N, r: R, p: P });
+    return `scrypt$${N}$${R}$${P}$${salt.toString("hex")}$${digest.toString("hex")}`;
+}
+
+async function verifyPassword(password, stored) {
+    const [name, n, r, p, saltHex, hashHex] = stored.split("$");
+    if (name !== "scrypt" || !hashHex) return false;
+    const expected = Buffer.from(hashHex, "hex");
+    const digest = await scrypt(password, Buffer.from(saltHex, "hex"), expected.length,
+                                { N: Number(n), r: Number(r), p: Number(p) });
+    return crypto.timingSafeEqual(digest, expected);
+}
+
+(async () => {
+    const stored = await hashPassword("correct horse battery staple");
+    console.log(await verifyPassword("correct horse battery staple", stored)); // true
+    console.log(await verifyPassword("wrong password", stored));               // false
+})();"""
+        },
+        "simplified": """# Ultra-simple beginner password hashing (standard library only)
+import hashlib
+import hmac
+import os
+
+
+def make_hash(password):
+    # Step 1: A random salt makes identical passwords produce different hashes
+    salt = os.urandom(16)
+    # Step 2: PBKDF2 runs SHA-256 many times on purpose, so guessing is slow
+    hashed = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 600000)
+    # Step 3: Save the salt together with the hash
+    return salt, hashed
+
+
+def check_password(password, salt, saved_hash):
+    # Step 4: Repeat the same steps with the saved salt and compare safely
+    new_hash = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 600000)
+    return hmac.compare_digest(new_hash, saved_hash)
+
+
+salt, saved = make_hash("secret123")
+print(check_password("secret123", salt, saved))  # True
+print(check_password("guess", salt, saved))      # False
+# Never store the plain password or a single plain SHA-256 of it."""
+    },
+
+    "async_concurrency": {
+        "approach": "Handle results as soon as each task finishes: asyncio.as_completed in Python and Promise.allSettled in JavaScript, which reports every success and failure without needing per-task try/catch.",
+        "time": "O(n) tasks; wall-clock about max(delay)",
+        "space": "O(n)",
+        "code": {
+            "python": """import asyncio
+
+
+async def fetch_data(task_id, delay):
+    await asyncio.sleep(delay)
+    if task_id == 3:
+        raise ValueError(f"task {task_id} failed")
+    return f"task {task_id} finished after {delay}s"
+
+
+async def main():
+    jobs = [(1, 0.3), (2, 0.2), (3, 0.1), (4, 0.3)]
+    tasks = [asyncio.create_task(fetch_data(t, d)) for t, d in jobs]
+    for next_done in asyncio.as_completed(tasks):  # yields in finishing order
+        try:
+            print("ok:", await next_done)
+        except ValueError as err:
+            print("error:", err)
+
+
+asyncio.run(main())  # task 3 error first, then task 2, then tasks 1 and 4""",
+            "javascript": """const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function fetchData(taskId, delayMs) {
+    await sleep(delayMs);
+    if (taskId === 3) throw new Error(`task ${taskId} failed`);
+    return `task ${taskId} finished after ${delayMs}ms`;
+}
+
+(async () => {
+    const jobs = [[1, 300], [2, 200], [3, 100], [4, 300]];
+    const results = await Promise.allSettled(jobs.map(([id, ms]) => fetchData(id, ms)));
+    for (const r of results) {
+        console.log(r.status === "fulfilled" ? `ok: ${r.value}` : `error: ${r.reason.message}`);
+    }
+})();"""
+        },
+        "simplified": """# Ultra-simple beginner async example
+import asyncio
+
+
+async def cook(dish, seconds):
+    print("Start", dish)
+    await asyncio.sleep(seconds)  # waiting here lets other tasks run
+    print("Done", dish)
+    return dish
+
+
+async def main():
+    # Both dishes cook at the same time, so this takes 2 seconds, not 3
+    results = await asyncio.gather(cook("rice", 2), cook("tea", 1))
+    print(results)  # ['rice', 'tea']
+
+
+asyncio.run(main())"""
+    },
+
+    "cli_arg_parser": {
+        "approach": "Manual parsing of sys.argv / process.argv: walk the list once, treat words starting with '-' as flags, read the next item for flags that take a value, and print your own help text. This shows what argparse does behind the scenes.",
+        "time": "O(a)",
+        "space": "O(a)",
+        "code": {
+            "python": """import sys
+
+HELP = '''Usage: python greet.py <name> [--times N] [--upper] [--help]
+  --times N   how many times to greet (default: 1)
+  --upper     print the greeting in capitals'''
+
+
+def parse(argv):
+    options = {"name": None, "times": 1, "upper": False}
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg in ("-h", "--help"):
+            print(HELP)
+            sys.exit(0)
+        elif arg in ("-n", "--times"):
+            if i + 1 >= len(argv) or not argv[i + 1].isdigit():
+                sys.exit("error: --times needs a whole number")
+            options["times"] = int(argv[i + 1])
+            i += 1  # skip the value we just read
+        elif arg in ("-u", "--upper"):
+            options["upper"] = True
+        elif arg.startswith("-"):
+            sys.exit(f"error: unknown option {arg}")
+        else:
+            options["name"] = arg
+        i += 1
+    if options["name"] is None:
+        sys.exit("error: a name is required")
+    return options
+
+
+if __name__ == "__main__":
+    opts = parse(sys.argv[1:])
+    message = f"Hello, {opts['name']}!"
+    for _ in range(opts["times"]):
+        print(message.upper() if opts["upper"] else message)""",
+            "javascript": """const HELP = "Usage: node greet.js <name> [--times N] [--upper] [--help]";
+
+function parse(argv) {
+    const options = { name: null, times: 1, upper: false };
+    for (let i = 0; i < argv.length; i++) {
+        const arg = argv[i];
+        if (arg === "-h" || arg === "--help") {
+            console.log(HELP);
+            process.exit(0);
+        } else if (arg === "-n" || arg === "--times") {
+            const value = Number(argv[++i]); // read the next item as the value
+            if (!Number.isInteger(value) || value < 1) throw new Error("--times needs a whole number");
+            options.times = value;
+        } else if (arg === "-u" || arg === "--upper") {
+            options.upper = true;
+        } else if (arg.startsWith("-")) {
+            throw new Error(`unknown option ${arg}`);
+        } else {
+            options.name = arg;
+        }
+    }
+    if (!options.name) throw new Error("a name is required");
+    return options;
+}
+
+try {
+    const opts = parse(process.argv.slice(2));
+    const message = `Hello, ${opts.name}!`;
+    for (let i = 0; i < opts.times; i++) console.log(opts.upper ? message.toUpperCase() : message);
+} catch (err) {
+    console.error(`error: ${err.message}`);
+    console.error(HELP);
+    process.exitCode = 2;
+}"""
+        },
+        "simplified": """# Ultra-simple beginner command-line arguments
+import sys
+
+# sys.argv is a list: [script name, first argument, second argument, ...]
+# Run it like:  python hello.py Ada
+if len(sys.argv) < 2:
+    print("Please give a name, for example: python hello.py Ada")
+else:
+    name = sys.argv[1]
+    print("Hello,", name)"""
+    },
+
+    "singleton_pattern": {
+        "approach": "Python: a metaclass that keeps one instance per class behind a lock, so any class can become a singleton by adding metaclass=SingletonMeta. JavaScript: an ES module or closure that creates one frozen object, because modules are evaluated only once and cached.",
+        "time": "O(1) per access",
+        "space": "O(1) per singleton class",
+        "code": {
+            "python": """import threading
+
+
+class SingletonMeta(type):
+    _instances = {}
+    _lock = threading.Lock()
+
+    def __call__(cls, *args, **kwargs):
+        with cls._lock:
+            if cls not in cls._instances:
+                cls._instances[cls] = super().__call__(*args, **kwargs)
+        return cls._instances[cls]
+
+
+class Database(metaclass=SingletonMeta):
+    def __init__(self, url="sqlite:///app.db"):
+        self.url = url  # runs only once, on first creation
+
+
+first = Database()
+second = Database("postgres://ignored")
+print(first is second)  # True
+print(second.url)       # sqlite:///app.db""",
+            "javascript": """// config.js -- an ES module is evaluated once and then cached by the runtime,
+// so every file that imports it gets this same object.
+const config = (() => {
+    const settings = { debug: false, theme: "light" };
+    return Object.freeze({
+        get: (key) => settings[key],
+        set: (key, value) => { settings[key] = value; },
+    });
+})();
+
+// export default config;   // in a real module file
+
+const a = config;
+const b = config;
+a.set("debug", true);
+console.log(a === b, b.get("debug")); // true true"""
+        },
+        "simplified": """# Ultra-simple beginner singleton
+class Settings:
+    _only_one = None  # the single shared object lives here
+
+    @staticmethod
+    def get():
+        # Step 1: Create the object the first time only
+        if Settings._only_one is None:
+            Settings._only_one = Settings()
+            Settings._only_one.theme = "light"
+        # Step 2: Every later call returns the same object
+        return Settings._only_one
+
+
+a = Settings.get()
+b = Settings.get()
+b.theme = "dark"
+print(a is b)   # True
+print(a.theme)  # dark"""
+    },
+
+    "factory_pattern": {
+        "approach": "Classic Factory Method (GoF): an abstract creator class declares create_notifier(), each subclass overrides it to build its own product, and shared logic in the base class works with whatever product the subclass returns.",
+        "time": "O(1) per creation",
+        "space": "O(1)",
+        "code": {
+            "python": """from abc import ABC, abstractmethod
+
+
+class Notifier(ABC):
+    @abstractmethod
+    def send(self, message): ...
+
+
+class EmailNotifier(Notifier):
+    def send(self, message):
+        return f"Email: {message}"
+
+
+class SmsNotifier(Notifier):
+    def send(self, message):
+        return f"SMS: {message}"
+
+
+class AlertService(ABC):
+    @abstractmethod
+    def create_notifier(self) -> Notifier:  # the factory method
+        ...
+
+    def alert(self, message):
+        notifier = self.create_notifier()  # base class does not know the concrete type
+        return notifier.send(message.upper())
+
+
+class EmailAlertService(AlertService):
+    def create_notifier(self):
+        return EmailNotifier()
+
+
+class SmsAlertService(AlertService):
+    def create_notifier(self):
+        return SmsNotifier()
+
+
+for service in [EmailAlertService(), SmsAlertService()]:
+    print(service.alert("server down"))
+# Email: SERVER DOWN
+# SMS: SERVER DOWN""",
+            "javascript": """class EmailNotifier { send(message) { return `Email: ${message}`; } }
+class SmsNotifier { send(message) { return `SMS: ${message}`; } }
+
+class AlertService {
+    createNotifier() { // the factory method
+        throw new Error("createNotifier() must be implemented by a subclass");
+    }
+    alert(message) {
+        return this.createNotifier().send(message.toUpperCase());
+    }
+}
+
+class EmailAlertService extends AlertService { createNotifier() { return new EmailNotifier(); } }
+class SmsAlertService extends AlertService { createNotifier() { return new SmsNotifier(); } }
+
+for (const service of [new EmailAlertService(), new SmsAlertService()]) {
+    console.log(service.alert("server down"));
+}
+// Email: SERVER DOWN
+// SMS: SERVER DOWN"""
+        },
+        "simplified": """# Ultra-simple beginner factory
+class Dog:
+    def speak(self):
+        return "Woof"
+
+
+class Cat:
+    def speak(self):
+        return "Meow"
+
+
+def make_animal(kind):
+    # The factory decides which class to build, so callers never pick classes themselves
+    if kind == "dog":
+        return Dog()
+    if kind == "cat":
+        return Cat()
+    raise ValueError("Unknown animal: " + kind)
+
+
+for kind in ["dog", "cat"]:
+    print(make_animal(kind).speak())  # Woof, then Meow"""
     }
 }
