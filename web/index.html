@@ -1232,4 +1232,30 @@
       messages.forEach((el) => {
         const isUser = el.closest(".justify-end") !== null;
         const role = isUser ? "You" : "Tiny Brains";
-   
+        const text = el.textContent.trim();
+        if (text) {
+          md += `### ${role}\n\n${text}\n\n---\n\n`;
+          count++;
+        }
+      });
+      if (count === 0) return;
+      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `tiny-brains-chat-${sessionId || "session"}.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (!authModal.hidden) closeAuth(); else closeDrawer();
+    });
+
+    renderUserArea();
+    loadConversations();
+  </script>
+</body>
+</html>
