@@ -812,6 +812,664 @@ find /var/log -type f -size +100M -exec ls -lh {} + 2>/dev/null || true
 # 3. Safe log rotation / cleanup older than 14 days
 find /var/log -name "*.log" -type f -mtime +14 -delete"""
         }
+    },
+    "simple_calculator": {
+        "title": "Simple Calculator CLI Application",
+        "approach": "Accept two numeric inputs and an arithmetic operator (+, -, *, /). Execute the corresponding operation with defensive error handling for division by zero and invalid operators.",
+        "time": "O(1)",
+        "space": "O(1)",
+        "in": "a = 20, op = '/', b = 4",
+        "out": "5.0",
+        "code": {
+            "python": """def calculate(a: float, op: str, b: float) -> float:
+    if op == '+':
+        return a + b
+    elif op == '-':
+        return a - b
+    elif op == '*':
+        return a * b
+    elif op == '/':
+        if b == 0:
+            raise ZeroDivisionError("Cannot divide by zero.")
+        return a / b
+    raise ValueError(f"Unsupported operator: {op}")
+
+def main():
+    try:
+        a = float(input("Enter first number: "))
+        op = input("Enter operator (+, -, *, /): ").strip()
+        b = float(input("Enter second number: "))
+        result = calculate(a, op, b)
+        print(f"Result: {a} {op} {b} = {result}")
+    except (ValueError, ZeroDivisionError) as err:
+        print(f"Error: {err}")
+
+if __name__ == "__main__":
+    main()""",
+            "javascript": """function calculate(a, op, b) {
+  switch (op) {
+    case '+': return a + b;
+    case '-': return a - b;
+    case '*': return a * b;
+    case '/':
+      if (b === 0) throw new Error("Cannot divide by zero.");
+      return a / b;
+    default:
+      throw new Error(`Unsupported operator: ${op}`);
+  }
+}
+
+// Example usage:
+console.log("15 + 4 =", calculate(15, '+', 4));
+console.log("20 / 4 =", calculate(20, '/', 4));""",
+            "cpp": """#include <iostream>
+#include <stdexcept>
+
+double calculate(double a, char op, double b) {
+    switch (op) {
+        case '+': return a + b;
+        case '-': return a - b;
+        case '*': return a * b;
+        case '/':
+            if (b == 0.0) throw std::runtime_error("Cannot divide by zero.");
+            return a / b;
+        default:
+            throw std::invalid_argument("Unsupported operator");
+    }
+}
+
+int main() {
+    double a = 20.0, b = 4.0;
+    char op = '/';
+    std::cout << a << " " << op << " " << b << " = " << calculate(a, op, b) << std::endl;
+    return 0;
+}""",
+            "java": """public class SimpleCalculator {
+    public static double calculate(double a, char op, double b) {
+        switch (op) {
+            case '+': return a + b;
+            case '-': return a - b;
+            case '*': return a * b;
+            case '/':
+                if (b == 0.0) throw new ArithmeticException("Cannot divide by zero.");
+                return a / b;
+            default:
+                throw new IllegalArgumentException("Unsupported operator: " + op);
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println("20 / 4 = " + calculate(20.0, '/', 4.0));
+    }
+}""",
+            "c": """#include <stdio.h>
+
+double calculate(double a, char op, double b, int *err) {
+    *err = 0;
+    switch (op) {
+        case '+': return a + b;
+        case '-': return a - b;
+        case '*': return a * b;
+        case '/':
+            if (b == 0.0) { *err = 1; return 0.0; }
+            return a / b;
+        default:
+            *err = 2; return 0.0;
+    }
+}
+
+int main(void) {
+    int err = 0;
+    double res = calculate(24.0, '/', 6.0, &err);
+    if (!err) printf("Result: 24.0 / 6.0 = %.2f\\n", res);
+    return 0;
+}""",
+            "go": """package main
+
+import (
+	"errors"
+	"fmt"
+)
+
+func calculate(a float64, op string, b float64) (float64, error) {
+	switch op {
+	case "+":
+		return a + b, nil
+	case "-":
+		return a - b, nil
+	case "*":
+		return a * b, nil
+	case "/":
+		if b == 0 {
+			return 0, errors.New("cannot divide by zero")
+		}
+		return a / b, nil
+	default:
+		return 0, fmt.Errorf("unsupported operator: %s", op)
+	}
+}
+
+func main() {
+	res, err := calculate(12.0, "*", 5.0)
+	if err == nil {
+		fmt.Printf("12.0 * 5.0 = %.2f\\n", res)
+	}
+}""",
+            "rust": """fn calculate(a: f64, op: char, b: f64) -> Result<f64, String> {
+    match op {
+        '+' => Ok(a + b),
+        '-' => Ok(a - b),
+        '*' => Ok(a * b),
+        '/' => {
+            if b == 0.0 {
+                Err("Cannot divide by zero.".to_string())
+            } else {
+                Ok(a / b)
+            }
+        }
+        _ => Err(format!("Unsupported operator: {}", op)),
+    }
+}
+
+fn main() {
+    match calculate(50.0, '/', 5.0) {
+        Ok(val) => println!("Result: {}", val),
+        Err(e) => eprintln!("Error: {}", e),
+    }
+}"""
+        }
+    },
+    "fibonacci": {
+        "title": "Fibonacci Sequence Generator",
+        "approach": "Iterate from 2 up to N keeping track of the previous two numbers (a, b) in O(N) time and O(1) space, avoiding exponential recursion.",
+        "time": "O(N)",
+        "space": "O(1)",
+        "in": "n = 10",
+        "out": "55 (10th Fibonacci number)",
+        "code": {
+            "python": """def fibonacci(n: int) -> int:
+    if n <= 0:
+        return 0
+    if n == 1:
+        return 1
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b
+
+def fibonacci_series(n: int) -> list[int]:
+    if n <= 0:
+        return []
+    series = [0, 1]
+    while len(series) < n:
+        series.append(series[-1] + series[-2])
+    return series[:n]
+
+print("10th Fibonacci:", fibonacci(10))
+print("First 10 terms:", fibonacci_series(10))""",
+            "javascript": """function fibonacci(n) {
+  if (n <= 0) return 0;
+  if (n === 1) return 1;
+  let a = 0, b = 1;
+  for (let i = 2; i <= n; i++) {
+    const next = a + b;
+    a = b;
+    b = next;
+  }
+  return b;
+}
+
+console.log("10th Fibonacci:", fibonacci(10));""",
+            "cpp": """#include <iostream>
+
+long long fibonacci(int n) {
+    if (n <= 0) return 0;
+    if (n == 1) return 1;
+    long long a = 0, b = 1;
+    for (int i = 2; i <= n; ++i) {
+        long long next = a + b;
+        a = b;
+        b = next;
+    }
+    return b;
+}
+
+int main() {
+    std::cout << "10th Fibonacci: " << fibonacci(10) << std::endl;
+    return 0;
+}""",
+            "java": """public class Fibonacci {
+    public static long fibonacci(int n) {
+        if (n <= 0) return 0;
+        if (n == 1) return 1;
+        long a = 0, b = 1;
+        for (int i = 2; i <= n; i++) {
+            long next = a + b;
+            a = b;
+            b = next;
+        }
+        return b;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("10th Fibonacci: " + fibonacci(10));
+    }
+}""",
+            "go": """package main
+
+import "fmt"
+
+func fibonacci(n int) int64 {
+	if n <= 0 {
+		return 0
+	}
+	if n == 1 {
+		return 1
+	}
+	var a, b int64 = 0, 1
+	for i := 2; i <= n; i++ {
+		a, b = b, a+b
+	}
+	return b
+}
+
+func main() {
+	fmt.Println("10th Fibonacci:", fibonacci(10))
+}""",
+            "rust": """fn fibonacci(n: u32) -> u64 {
+    if n == 0 { return 0; }
+    if n == 1 { return 1; }
+    let mut a: u64 = 0;
+    let mut b: u64 = 1;
+    for _ in 2..=n {
+        let next = a + b;
+        a = b;
+        b = next;
+    }
+    b
+}
+
+fn main() {
+    println!("10th Fibonacci: {}", fibonacci(10));
+}"""
+        }
+    },
+    "palindrome": {
+        "title": "Palindrome Verification (String & Number)",
+        "approach": "Use two pointers moving inward from both ends to verify character symmetry in O(N) time and O(1) space.",
+        "time": "O(N)",
+        "space": "O(1)",
+        "in": "s = 'A man, a plan, a canal: Panama'",
+        "out": "True",
+        "code": {
+            "python": """def is_palindrome(s: str) -> bool:
+    left, right = 0, len(s) - 1
+    while left < right:
+        while left < right and not s[left].isalnum():
+            left += 1
+        while left < right and not s[right].isalnum():
+            right -= 1
+        if s[left].lower() != s[right].lower():
+            return False
+        left += 1
+        right -= 1
+    return True
+
+print(is_palindrome("racecar"))  # True
+print(is_palindrome("hello"))    # False""",
+            "javascript": """function isPalindrome(s) {
+  let left = 0, right = s.length - 1;
+  while (left < right) {
+    while (left < right && !/[a-zA-Z0-9]/.test(s[left])) left++;
+    while (left < right && !/[a-zA-Z0-9]/.test(s[right])) right--;
+    if (s[left].toLowerCase() !== s[right].toLowerCase()) return false;
+    left++;
+    right--;
+  }
+  return true;
+}
+
+console.log(isPalindrome("racecar")); // true""",
+            "cpp": """#include <iostream>
+#include <string>
+#include <cctype>
+
+bool isPalindrome(const std::string& s) {
+    int left = 0, right = static_cast<int>(s.size()) - 1;
+    while (left < right) {
+        while (left < right && !std::isalnum(s[left])) left++;
+        while (left < right && !std::isalnum(s[right])) right--;
+        if (std::tolower(s[left]) != std::tolower(s[right])) return false;
+        left++;
+        right--;
+    }
+    return true;
+}
+
+int main() {
+    std::cout << std::boolalpha << isPalindrome("racecar") << std::endl;
+    return 0;
+}""",
+            "java": """public class PalindromeChecker {
+    public static boolean isPalindrome(String s) {
+        int left = 0, right = s.length() - 1;
+        while (left < right) {
+            while (left < right && !Character.isLetterOrDigit(s.charAt(left))) left++;
+            while (left < right && !Character.isLetterOrDigit(s.charAt(right))) right--;
+            if (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPalindrome("racecar")); // true
+    }
+}""",
+            "go": """package main
+
+import (
+	"fmt"
+	"strings"
+	"unicode"
+)
+
+func isPalindrome(s string) bool {
+	runes := []rune(s)
+	left, right := 0, len(runes)-1
+	for left < right {
+		for left < right && !unicode.IsLetter(runes[left]) && !unicode.IsDigit(runes[left]) {
+			left++
+		}
+		for left < right && !unicode.IsLetter(runes[right]) && !unicode.IsDigit(runes[right]) {
+			right--
+		}
+		if unicode.ToLower(runes[left]) != unicode.ToLower(runes[right]) {
+			return false
+		}
+		left++
+		right--
+	}
+	return true
+}
+
+func main() {
+	fmt.Println(isPalindrome("racecar")) // true
+}"""
+        }
+    },
+    "factorial": {
+        "title": "Factorial Calculation",
+        "approach": "Iterate from 1 up to N multiplying accumulator in O(N) time and O(1) space, with guard case 0! = 1.",
+        "time": "O(N)",
+        "space": "O(1)",
+        "in": "n = 5",
+        "out": "120",
+        "code": {
+            "python": """def factorial(n: int) -> int:
+    if n < 0:
+        raise ValueError("Factorial is not defined for negative numbers.")
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+print("5! =", factorial(5))   # 120
+print("0! =", factorial(0))   # 1""",
+            "javascript": """function factorial(n) {
+  if (n < 0) throw new Error("Negative numbers not supported.");
+  let result = 1;
+  for (let i = 2; i <= n; i++) result *= i;
+  return result;
+}
+
+console.log("5! =", factorial(5)); // 120""",
+            "cpp": """#include <iostream>
+
+long long factorial(int n) {
+    if (n < 0) return -1;
+    long long result = 1;
+    for (int i = 2; i <= n; ++i) result *= i;
+    return result;
+}
+
+int main() {
+    std::cout << "5! = " << factorial(5) << std::endl;
+    return 0;
+}""",
+            "java": """public class Factorial {
+    public static long factorial(int n) {
+        if (n < 0) throw new IllegalArgumentException("Negative input not allowed");
+        long result = 1;
+        for (int i = 2; i <= n; i++) result *= i;
+        return result;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("5! = " + factorial(5));
+    }
+}""",
+            "go": """package main
+
+import "fmt"
+
+func factorial(n int) int64 {
+	if n < 0 {
+		return -1
+	}
+	var res int64 = 1
+	for i := 2; i <= n; i++ {
+		res *= int64(i)
+	}
+	return res
+}
+
+func main() {
+	fmt.Println("5! =", factorial(5))
+}"""
+        }
+    },
+    "prime_checker": {
+        "title": "Prime Number Verification",
+        "approach": "Trial division test up to sqrt(N). If no integer divides N up to its square root, N has no divisors and is prime.",
+        "time": "O(sqrt(N))",
+        "space": "O(1)",
+        "in": "n = 29",
+        "out": "True",
+        "code": {
+            "python": """import math
+
+def is_prime(n: int) -> bool:
+    if n <= 1:
+        return False
+    if n <= 3:
+        return True
+    if n % 2 == 0 or n % 3 == 0:
+        return False
+    i = 5
+    while i * i <= n:
+        if n % i == 0 or n % (i + 2) == 0:
+            return False
+        i += 6
+    return True
+
+print("Is 29 prime?", is_prime(29)) # True
+print("Is 30 prime?", is_prime(30)) # False""",
+            "javascript": """function isPrime(n) {
+  if (n <= 1) return false;
+  if (n <= 3) return true;
+  if (n % 2 === 0 || n % 3 === 0) return false;
+  for (let i = 5; i * i <= n; i += 6) {
+    if (n % i === 0 || n % (i + 2) === 0) return false;
+  }
+  return true;
+}
+
+console.log("Is 29 prime?", isPrime(29)); // true""",
+            "cpp": """#include <iostream>
+
+bool isPrime(int n) {
+    if (n <= 1) return false;
+    if (n <= 3) return true;
+    if (n % 2 == 0 || n % 3 == 0) return false;
+    for (int i = 5; i * i <= n; i += 6) {
+        if (n % i == 0 || n % (i + 2) == 0) return false;
+    }
+    return true;
+}
+
+int main() {
+    std::cout << "Is 29 prime? " << (isPrime(29) ? "true" : "false") << std::endl;
+    return 0;
+}""",
+            "java": """public class PrimeChecker {
+    public static boolean isPrime(int n) {
+        if (n <= 1) return false;
+        if (n <= 3) return true;
+        if (n % 2 == 0 || n % 3 == 0) return false;
+        for (int i = 5; i * i <= n; i += 6) {
+            if (n % i == 0 || n % (i + 2) == 0) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Is 29 prime? " + isPrime(29));
+    }
+}""",
+            "go": """package main
+
+import "fmt"
+
+func isPrime(n int) bool {
+	if n <= 1 {
+		return false
+	}
+	if n <= 3 {
+		return true
+	}
+	if n%2 == 0 || n%3 == 0 {
+		return false
+	}
+	for i := 5; i*i <= n; i += 6 {
+		if n%i == 0 || n%(i+2) == 0 {
+			return false
+		}
+	}
+	return true
+}
+
+func main() {
+	fmt.Println("Is 29 prime?", isPrime(29))
+}"""
+        }
+    },
+    "valid_parentheses": {
+        "title": "Valid Parentheses (Bracket Matching)",
+        "approach": "Use a stack to track open brackets. For every closing bracket, ensure it matches the top of the stack and pop. If stack is empty at end, string is valid.",
+        "time": "O(N)",
+        "space": "O(N)",
+        "in": "s = '()[]{}'",
+        "out": "True",
+        "code": {
+            "python": """def is_valid(s: str) -> bool:
+    stack = []
+    mapping = {')': '(', '}': '{', ']': '['}
+    for char in s:
+        if char in mapping:
+            top = stack.pop() if stack else '#'
+            if mapping[char] != top:
+                return False
+        else:
+            stack.append(char)
+    return not stack
+
+print(is_valid("()[]{}"))  # True
+print(is_valid("(]"))      # False""",
+            "javascript": """function isValid(s) {
+  const stack = [];
+  const map = { ')': '(', '}': '{', ']': '[' };
+  for (const c of s) {
+    if (map[c]) {
+      if (stack.pop() !== map[c]) return false;
+    } else {
+      stack.push(c);
+    }
+  }
+  return stack.length === 0;
+}
+
+console.log(isValid("()[]{}")); // true""",
+            "cpp": """#include <iostream>
+#include <stack>
+#include <unordered_map>
+#include <string>
+
+bool isValid(const std::string& s) {
+    std::stack<char> st;
+    std::unordered_map<char, char> map = {{')', '('}, {'}', '{'}, {']', '['}};
+    for (char c : s) {
+        if (map.count(c)) {
+            if (st.empty() || st.top() != map[c]) return false;
+            st.pop();
+        } else {
+            st.push(c);
+        }
+    }
+    return st.empty();
+}
+
+int main() {
+    std::cout << std::boolalpha << isValid("()[]{}") << std::endl;
+    return 0;
+}""",
+            "java": """import java.util.*;
+
+public class ValidParentheses {
+    public static boolean isValid(String s) {
+        Deque<Character> stack = new ArrayDeque<>();
+        Map<Character, Character> map = Map.of(')', '(', '}', '{', ']', '[');
+        for (char c : s.toCharArray()) {
+            if (map.containsKey(c)) {
+                if (stack.isEmpty() || stack.pop() != map.get(c)) return false;
+            } else {
+                stack.push(c);
+            }
+        }
+        return stack.isEmpty();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isValid("()[]{}")); // true
+    }
+}""",
+            "go": """package main
+
+import "fmt"
+
+func isValid(s string) bool {
+	stack := []rune{}
+	pairs := map[rune]rune{')': '(', '}': '{', ']': '['}
+	for _, ch := range s {
+		if open, isClose := pairs[ch]; isClose {
+			if len(stack) == 0 || stack[len(stack)-1] != open {
+				return false
+			}
+			stack = stack[:len(stack)-1]
+		} else {
+			stack = append(stack, ch)
+		}
+	}
+	return len(stack) == 0
+}
+
+func main() {
+	fmt.Println(isValid("()[]{}")) // true
+}"""
+        }
     }
 }
 
@@ -920,6 +1578,18 @@ def synthesize_code(query: str) -> Optional[str]:
     elif re.search(r"\b(?:bash|shell)\b", q) and re.search(r"\b(?:script|automation|disk|log|cleanup)\b", q):
         topic = "bash_automation"
         lang = "bash"
+    elif re.search(r"\b(?:calculator|arithmetic\s+calculator|calc\s+program|simple\s+calculator)\b", q):
+        topic = "simple_calculator"
+    elif re.search(r"\b(?:fibonacci|fib\s+series|fibonacci\s+number)\b", q):
+        topic = "fibonacci"
+    elif re.search(r"\b(?:palindrome|check\s+palindrome|is\s+palindrome)\b", q):
+        topic = "palindrome"
+    elif re.search(r"\b(?:factorial|find\s+factorial)\b", q):
+        topic = "factorial"
+    elif re.search(r"\b(?:prime\s+number|check\s+prime|is\s+prime|sieve\s+of\s+eratosthenes)\b", q):
+        topic = "prime_checker"
+    elif re.search(r"\b(?:valid\s+parenthes(?:es|is)|balanced\s+brackets|matching\s+brackets)\b", q):
+        topic = "valid_parentheses"
 
     if not topic or topic not in SOLUTIONS:
         return None

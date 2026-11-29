@@ -50,6 +50,14 @@ def test_language_detection():
     ("dijkstra algorithm in python", "def dijkstra"),
     ("sql query with dense_rank window", "DENSE_RANK()"),
     ("bash script for disk alert", "DISK_USAGE"),
+    ("write a simple calculator in python", "def calculate"),
+    ("simple calculator in cpp", "calculate(double a, char op, double b)"),
+    ("simple calculator in javascript", "function calculate"),
+    ("calculator program in java", "public class SimpleCalculator"),
+    ("fibonacci series in python", "def fibonacci"),
+    ("factorial in javascript", "function factorial"),
+    ("valid parentheses in python", "def is_valid"),
+    ("check prime number in cpp", "bool isPrime"),
 ])
 def test_code_synthesis_multi_language(prompt, expected_lang_marker):
     code = synthesize_code(prompt)
