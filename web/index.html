@@ -303,7 +303,6 @@
           <p class="font-serif text-[17px] leading-[26px] text-[var(--color-primary)]">
             Hello! I am Tiny Brains. How can I help you today?
           </p>
-          <div class="starter-pills"></div>
         </div>
       </div>
 
@@ -537,51 +536,6 @@
       if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
     }
 
-    // ---------- Topic quick-starter pills (landing screen) ----------
-    const ICON_PATHS = {
-      ai: "M9 3v2m6-2v2M9 19v2m6-2v2M3 9h2m-2 6h2m14-6h2m-2 6h2M7 7h10v10H7z M10 10h4v4h-4z",
-      cloud: "M7 18a4 4 0 01-.6-7.96A5.5 5.5 0 0117 9.5a3.5 3.5 0 01.5 6.97V18H7z",
-      terminal: "M4 5h16v14H4z M8 10l2.5 2L8 14 M13 14h3",
-      tree: "M12 4v4m0 0l-5 5m5-5l5 5M7 13v3m10-3v3 M10 2h4v2h-4z M5 16h4v3H5z M15 16h4v3h-4z",
-      database: "M4 6c0-1.1 3.6-2 8-2s8 .9 8 2-3.6 2-8 2-8-.9-8-2z M4 6v12c0 1.1 3.6 2 8 2s8-.9 8-2V6 M4 12c0 1.1 3.6 2 8 2s8-.9 8-2",
-      code: "M9 8l-4 4 4 4 M15 8l4 4-4 4",
-    };
-    const STARTERS = [
-      { label: "AI & Transformers", icon: "ai", prompt: "What is LoRA?" },
-      { label: "Cloud & DevOps", icon: "cloud", prompt: "Docker vs VM" },
-      { label: "Linux & CLI", icon: "terminal", prompt: "What does grep -r do?" },
-      { label: "Data Structures", icon: "tree", prompt: "List vs tuple" },
-      { label: "SQL & Databases", icon: "database", prompt: "What is 3NF?" },
-      { label: "Python Basics", icon: "code", prompt: "Hello World in Python" },
-    ];
-
-    function renderStarters() {
-      const host = chatBox.querySelector(".starter-pills");
-      if (!host) return;
-      host.innerHTML = "";
-      const label = document.createElement("p");
-      label.className = "mt-4 mb-2 text-[12px] font-sans text-[var(--color-secondary)]";
-      label.textContent = "Try a topic:";
-      host.appendChild(label);
-      const wrap = document.createElement("div");
-      wrap.className = "flex flex-wrap gap-2";
-      STARTERS.forEach((s) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "starter-pill inline-flex items-center gap-1.5 text-[13px] font-sans px-3 py-1.5 rounded-full bg-[var(--color-muted-surface)] hover:bg-[var(--color-border)]/50 border border-[var(--color-border)] text-[var(--color-primary)] transition";
-        btn.title = s.prompt;
-        btn.innerHTML = `<svg class="w-3.5 h-3.5 text-[var(--color-tertiary)] shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON_PATHS[s.icon]}"/></svg><span></span>`;
-        btn.querySelector("span").textContent = s.label;
-        btn.addEventListener("click", () => sendMessage(s.prompt));
-        wrap.appendChild(btn);
-      });
-      host.appendChild(wrap);
-    }
-
-    function hideStarters() {
-      chatBox.querySelectorAll(".starter-pills").forEach((el) => el.remove());
-    }
-
     // ---------- Code formatting inside answers ----------
     const COPY_ICON = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>';
 
@@ -652,8 +606,8 @@
       snippets.forEach((s) => container.appendChild(makeCodeBlock(s, guessLang(s))));
     }
 
-    // Clears the screen and shows the welcome card. withStarters adds the topic pills.
-    function resetChat(welcome, withStarters) {
+    // Clears the screen and shows the welcome card.
+    function resetChat(welcome) {
       stopTyping();
       busy = false;
       sendBtn.disabled = false;
@@ -663,18 +617,16 @@
           <div class="bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
             <p class="text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
             <p class="welcome-text font-serif text-[17px] leading-[26px] text-[var(--color-primary)]"></p>
-            <div class="starter-pills"></div>
           </div>
         </div>
       `;
       chatBox.querySelector(".welcome-text").textContent = welcome;
-      if (withStarters) renderStarters(); else hideStarters();
     }
 
     // Clear starts a fresh conversation; earlier ones stay in the history drawer.
     clearBtn.addEventListener("click", () => startNewChat("Conversation cleared. How can I help you today?"));
 
-    renderStarters();
+
 
     function appendMessage(role, text) {
       const isUser = role === "user";
@@ -865,7 +817,6 @@
       sendBtn.disabled = true;
       stopTyping();
 
-      hideStarters();
       clearFollowUps();
       appendMessage("user", prompt);
       promptInput.value = "";
@@ -1316,7 +1267,7 @@
       const conv = conversations.find((c) => c.id === id);
       if (!conv) return;
       sessionId = conv.id;
-      resetChat("Continuing an earlier conversation. Ask a follow-up any time.", false);
+      resetChat("Continuing an earlier conversation. Ask a follow-up any time.");
       let lastAnswer = null;
       conv.messages.forEach((m) => {
         if (m.role === "user") appendMessage("user", m.text);
@@ -1337,7 +1288,7 @@
       const defaultGreeting = auth && auth.name
         ? `${timeGreet}, ${auth.name}! I am Tiny Brains. How can I help you today?`
         : `${timeGreet}! I am Tiny Brains. How can I help you today?`;
-      resetChat(welcome || defaultGreeting, true);
+      resetChat(welcome || defaultGreeting);
       renderHistory();
     }
 
