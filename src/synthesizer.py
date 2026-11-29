@@ -2879,6 +2879,16 @@ def detect_coding_topic(query: str) -> Optional[str]:
         return "sum_of_digits"
     if re.search(r"\b(?:perfect\s+number|check\s+perfect\s+number|is\s+perfect\s+number)\b", q):
         return "perfect_number"
+    if re.search(r"\b(?:file\s+handling|read\s+(?:and\s+write\s+)?file|write\s+to\s+file|read\s+json|read\s+csv)\b", q):
+        return "file_handling"
+    if re.search(r"\b(?:sqlite|database\s+crud|connect\s+(?:to\s+)?database|sqlite3\s+crud|sqlite3)\b", q):
+        return "sqlite_crud"
+    if re.search(r"\b(?:rest\s+api|api\s+endpoint|fastapi|flask\s+app|create\s+api)\b", q):
+        return "rest_api_endpoint"
+    if re.search(r"\b(?:regex\s+validation|validate\s+email|email\s+validator|phone\s+regex|regex\s+pattern)\b", q):
+        return "regex_validator"
+    if re.search(r"\b(?:custom\s+exception|custom\s+error|exception\s+handling|try\s+except|handle\s+errors)\b", q):
+        return "custom_exception"
     return None
 
 

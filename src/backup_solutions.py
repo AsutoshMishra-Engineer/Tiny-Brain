@@ -1441,6 +1441,243 @@ int main() {
     return 0;  // prints: 58 64 / 139 154
 }"""
         }
+    },
+
+    "file_handling": {
+        "title": "File Handling (Read, Write & Append)",
+        "approach": "Use Python context manager ('with open(...)') ensuring automatic closing of file descriptors and safe UTF-8 reading and writing.",
+        "time": "O(n) where n is file size",
+        "space": "O(n) buffer",
+        "in": "filename = 'demo.txt', text = 'Hello, Tiny Brains!'",
+        "out": "Content written and verified: 'Hello, Tiny Brains!'",
+        "code": {
+            "python": """def file_operations(filepath, content):
+    # 1. Write text to file
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write(content)
+
+    # 2. Append additional text
+    with open(filepath, "a", encoding="utf-8") as f:
+        f.write("\\nAppended second line.")
+
+    # 3. Read back line-by-line safely
+    lines = []
+    with open(filepath, "r", encoding="utf-8") as f:
+        for line in f:
+            lines.append(line.rstrip())
+
+    return lines""",
+            "javascript": """import { promises as fs } from 'fs';
+
+async function fileOperations(filepath, content) {
+    // 1. Write to file
+    await fs.writeFile(filepath, content, 'utf8');
+
+    // 2. Append line
+    await fs.appendFile(filepath, '\\nAppended second line.', 'utf8');
+
+    // 3. Read content back
+    const data = await fs.readFile(filepath, 'utf8');
+    return data.split('\\n');
+}"""
+        }
+    },
+
+    "sqlite_crud": {
+        "title": "SQLite Database CRUD Operations",
+        "approach": "Execute Create, Read, Update, Delete queries using parameterized SQL (?) with connection transactions preventing SQL injection.",
+        "time": "O(1) indexed lookups, O(n) table scans",
+        "space": "O(1) disk-backed",
+        "in": "User(id=1, name='Alice', email='alice@example.com')",
+        "out": "User created, retrieved, updated, and deleted cleanly",
+        "code": {
+            "python": """import sqlite3
+
+def run_sqlite_crud():
+    # Connect to in-memory database
+    conn = sqlite3.connect(":memory:")
+    cursor = conn.cursor()
+
+    # 1. Create Table
+    cursor.execute('''CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, email TEXT)''')
+
+    # 2. Create (Insert)
+    cursor.execute("INSERT INTO users (name, email) VALUES (?, ?)", ("Alice", "alice@test.com"))
+    conn.commit()
+
+    # 3. Read (Select)
+    cursor.execute("SELECT id, name, email FROM users WHERE name = ?", ("Alice",))
+    user = cursor.fetchone()
+
+    # 4. Update
+    cursor.execute("UPDATE users SET email = ? WHERE id = ?", ("alice_new@test.com", user[0]))
+    conn.commit()
+
+    # 5. Delete
+    cursor.execute("DELETE FROM users WHERE id = ?", (user[0],))
+    conn.commit()
+
+    conn.close()
+    return user""",
+            "javascript": """// Using sqlite3 / better-sqlite3 in Node.js
+const sqlite3 = require('sqlite3').verbose();
+
+function runSqliteCRUD() {
+    const db = new sqlite3.Database(':memory:');
+    db.serialize(() => {
+        db.run('CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, email TEXT)');
+        const stmt = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)');
+        stmt.run('Alice', 'alice@test.com');
+        stmt.finalize();
+
+        db.each('SELECT id, name, email FROM users', (err, row) => {
+            console.log(row.id + ': ' + row.name + ' (' + row.email + ')');
+        });
+    });
+    db.close();
+}"""
+        }
+    },
+
+    "rest_api_endpoint": {
+        "title": "REST API Endpoint Implementation",
+        "approach": "Create standard HTTP routes (GET, POST, PUT, DELETE) handling JSON request bodies and returning structured status codes.",
+        "time": "O(1) route dispatch",
+        "space": "O(k) payload buffer",
+        "in": "POST /items {'name': 'Notebook', 'price': 4.99}",
+        "out": "201 Created -> {'id': 1, 'name': 'Notebook', 'price': 4.99}",
+        "code": {
+            "python": """from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from typing import Dict
+
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str
+    price: float
+
+items_db: Dict[int, Item] = {}
+
+@app.get("/items")
+def get_all_items():
+    return items_db
+
+@app.post("/items", status_code=201)
+def create_item(item: Item):
+    item_id = len(items_db) + 1
+    items_db[item_id] = item
+    return {"id": item_id, "item": item}
+
+@app.get("/items/{item_id}")
+def get_item(item_id: int):
+    if item_id not in items_db:
+        raise HTTPException(status_code=404, detail="Item not found")
+    return items_db[item_id]""",
+            "javascript": """const express = require('express');
+const app = express();
+app.use(express.json());
+
+const items = {};
+let nextId = 1;
+
+app.get('/items', (req, res) => res.json(items));
+
+app.post('/items', (req, res) => {
+    const { name, price } = req.body;
+    const id = nextId++;
+    items[id] = { id, name, price };
+    res.status(201).json(items[id]);
+});
+
+app.get('/items/:id', (req, res) => {
+    const item = items[req.params.id];
+    if (!item) return res.status(404).json({ error: 'Item not found' });
+    res.json(item);
+});"""
+        }
+    },
+
+    "regex_validator": {
+        "title": "Regular Expression Validators (Email, Phone, URL)",
+        "approach": "Use compiled regular expressions to validate common data input formats including standard email, phone number, and web URL.",
+        "time": "O(n) where n is string length",
+        "space": "O(1)",
+        "in": "email = 'dev@tinybrain.ai', phone = '+1-800-555-0199', url = 'https://tinybrain.ai'",
+        "out": "{'email': True, 'phone': True, 'url': True}",
+        "code": {
+            "python": """import re
+
+EMAIL_REGEX = re.compile(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")
+PHONE_REGEX = re.compile(r"^\\+?[0-9]{1,4}?[-.\\s]?\\(?\\d{1,3}?\\)?[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,9}$")
+URL_REGEX = re.compile(r"^(https?://)?([a-zA-Z0-9.-]+(\\.[a-zA-Z]{2,}))(:\\d+)?(/.*)?$")
+
+def validate_inputs(email: str, phone: str, url: str) -> dict:
+    return {
+        "email_valid": bool(EMAIL_REGEX.match(email.strip())),
+        "phone_valid": bool(PHONE_REGEX.match(phone.strip())),
+        "url_valid": bool(URL_REGEX.match(url.strip())),
+    }""",
+            "javascript": """const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;
+const PHONE_RE = /^\\+?[0-9]{1,4}?[-.\\s]?\\(?\\d{1,3}?\\)?[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,9}$/;
+const URL_RE = /^(https?:\\/\\/)?([a-zA-Z0-9.-]+(\\.[a-zA-Z]{2,}))(:\\d+)?(\\/.*)?$/;
+
+function validateInputs(email, phone, url) {
+    return {
+        emailValid: EMAIL_RE.test(email.trim()),
+        phoneValid: PHONE_RE.test(phone.trim()),
+        urlValid: URL_RE.test(url.trim()),
+    };
+}"""
+        }
+    },
+
+    "custom_exception": {
+        "title": "Custom Exception & Error Handling",
+        "approach": "Subclass the base Exception class to create domain-specific error hierarchies with contextual error codes and message parameters.",
+        "time": "O(1)",
+        "space": "O(1)",
+        "in": "Bank account withdraw with insufficient balance",
+        "out": "Catches InsufficientFundsError and reports clean failure",
+        "code": {
+            "python": """class BankAccountError(Exception):
+    '''Base exception for banking operations.'''
+    pass
+
+class InsufficientFundsError(BankAccountError):
+    def __init__(self, requested: float, balance: float):
+        super().__init__(f"Cannot withdraw ${requested:.2f}; available balance is ${balance:.2f}.")
+        self.requested = requested
+        self.balance = balance
+
+def withdraw(balance: float, amount: float) -> float:
+    if amount <= 0:
+        raise ValueError("Withdrawal amount must be positive.")
+    if amount > balance:
+        raise InsufficientFundsError(amount, balance)
+    return balance - amount""",
+            "javascript": """class BankAccountError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = "BankAccountError";
+    }
+}
+
+class InsufficientFundsError extends BankAccountError {
+    constructor(requested, balance) {
+        super(`Cannot withdraw $${requested}; balance is $${balance}.`);
+        this.name = "InsufficientFundsError";
+        this.requested = requested;
+        this.balance = balance;
+    }
+}
+
+function withdraw(balance, amount) {
+    if (amount <= 0) throw new Error("Amount must be positive.");
+    if (amount > balance) throw new InsufficientFundsError(amount, balance);
+    return balance - amount;
+}"""
+        }
     }
 }
 
@@ -3275,5 +3512,145 @@ def simple_matrix_multiply(a, b):
 
 
 print(simple_matrix_multiply([[1, 2], [3, 4]], [[5, 6], [7, 8]]))  # [[19, 22], [43, 50]]"""
+    },
+
+    "file_handling": {
+        "approach": "JSON structured data persistence using python's built-in json module with indent formatting.",
+        "time": "O(n)",
+        "space": "O(n)",
+        "code": {
+            "python": """import json
+
+def json_file_operations(filepath, data_dict):
+    # Save structured JSON
+    with open(filepath, "w", encoding="utf-8") as f:
+        json.dump(data_dict, f, indent=2)
+
+    # Load structured JSON back
+    with open(filepath, "r", encoding="utf-8") as f:
+        loaded = json.load(f)
+
+    return loaded"""
+        },
+        "simplified": """# Ultra-simple beginner file read and write
+def simple_write_and_read(filename, text):
+    # Step 1: Write text to a file
+    with open(filename, "w") as file:
+        file.write(text)
+
+    # Step 2: Read it back
+    with open(filename, "r") as file:
+        content = file.read()
+
+    return content"""
+    },
+
+    "sqlite_crud": {
+        "approach": "SQLite connection context manager for automatic commit and rollback transaction management.",
+        "time": "O(1) lookups",
+        "space": "O(1)",
+        "code": {
+            "python": """import sqlite3
+
+def safe_sqlite_transaction(db_path, user_name, user_email):
+    with sqlite3.connect(db_path) as conn:
+        cursor = conn.cursor()
+        cursor.execute("INSERT INTO users (name, email) VALUES (?, ?)", (user_name, user_email))
+        # Automatically committed on block exit, rolled back on exception
+        return cursor.lastrowid"""
+        },
+        "simplified": """# Ultra-simple beginner SQLite
+import sqlite3
+
+# 1. Connect
+conn = sqlite3.connect("test.db")
+c = conn.cursor()
+
+# 2. Run query
+c.execute("CREATE TABLE IF NOT EXISTS notes (text TEXT)")
+c.execute("INSERT INTO notes VALUES ('my first note')")
+conn.commit()
+
+# 3. Read
+c.execute("SELECT * FROM notes")
+print(c.fetchall())
+conn.close()"""
+    },
+
+    "rest_api_endpoint": {
+        "approach": "Flask micro-framework REST API implementation with route decorators and jsonify responses.",
+        "time": "O(1) dispatch",
+        "space": "O(k)",
+        "code": {
+            "python": """from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+todos = {}
+
+@app.route("/todos", methods=["GET"])
+def get_todos():
+    return jsonify(todos)
+
+@app.route("/todos", methods=["POST"])
+def add_todo():
+    data = request.get_json() or {}
+    new_id = len(todos) + 1
+    todos[new_id] = data.get("title", "Untitled")
+    return jsonify({"id": new_id, "title": todos[new_id]}), 201"""
+        },
+        "simplified": """# Ultra-simple beginner REST API concept using Python dictionary
+endpoints = {
+    "GET /hello": lambda: {"message": "Hello World!"},
+    "GET /time": lambda: {"time": "12:00 PM"}
+}
+
+def simulate_request(route):
+    handler = endpoints.get(route)
+    return handler() if handler else {"error": "404 Not Found"}"""
+    },
+
+    "regex_validator": {
+        "approach": "Granular format validation returning specific diagnostic error messages on failure.",
+        "time": "O(n)",
+        "space": "O(1)",
+        "code": {
+            "python": """import re
+
+def validate_email_detailed(email: str):
+    if not email or "@" not in email:
+        return False, "Missing @ symbol."
+    if not re.match(r"^[^@]+@[^@]+\\.[^@]+$", email):
+        return False, "Invalid email domain structure."
+    return True, "Valid email." """
+        },
+        "simplified": """# Ultra-simple beginner email check
+def simple_is_email(text):
+    # Check basic email rules
+    return "@" in text and "." in text and not text.startswith("@")"""
+    },
+
+    "custom_exception": {
+        "approach": "Full try-except-else-finally pattern for comprehensive error recovery and resource cleanup.",
+        "time": "O(1)",
+        "space": "O(1)",
+        "code": {
+            "python": """def safe_divide_and_cleanup(a, b):
+    result = None
+    try:
+        result = a / b
+    except ZeroDivisionError as err:
+        print(f"Handled error: {err}")
+    else:
+        print("Division completed successfully.")
+    finally:
+        print("Cleanup operations executed.")
+    return result"""
+        },
+        "simplified": """# Ultra-simple beginner error handling
+def simple_safe_divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return "Error: Cannot divide by zero!"""
     }
 }
