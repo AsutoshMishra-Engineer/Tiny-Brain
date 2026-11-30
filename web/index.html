@@ -188,6 +188,18 @@
     .tb-history-del { opacity: 0; color: var(--color-secondary); padding: 2px; border-radius: 6px; }
     li:hover .tb-history-del, .tb-history-del:focus-visible { opacity: 1; }
     .tb-history-del:hover { color: var(--color-tertiary); }
+    .tb-bucket-chip {
+      display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .6rem;
+      border-radius: 8px; font-size: 12px; font-weight: 500; cursor: pointer;
+      border: 1px solid var(--color-border); background: var(--color-card-bg); color: var(--color-secondary);
+      transition: all .15s ease;
+    }
+    .tb-bucket-chip:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .tb-bucket-chip[aria-selected="true"] {
+      background: var(--color-primary); color: var(--color-neutral); border-color: var(--color-primary);
+    }
+    .tb-bucket-del { opacity: .6; margin-left: .2rem; font-size: 14px; line-height: 1; border-radius: 4px; padding: 0 2px; }
+    .tb-bucket-del:hover { opacity: 1; color: #ff5555; background: rgba(255, 85, 85, .15); }
     .tb-modal-wrap { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 1rem; }
     .tb-modal-wrap[hidden], .tb-overlay[hidden] { display: none; }
     .tb-modal {
@@ -341,15 +353,26 @@
   <div id="history-overlay" class="tb-overlay" hidden></div>
   <aside id="history-drawer" class="tb-drawer" aria-label="Chat history" aria-hidden="true">
     <div class="flex items-center justify-between px-4 pt-4 pb-3 border-b border-[var(--color-border)]">
-      <h2 class="font-serif text-[17px] font-medium text-[var(--color-primary)]">Chats</h2>
+      <h2 class="font-serif text-[17px] font-medium text-[var(--color-primary)]">Chats & Buckets</h2>
       <button id="history-close" type="button" class="tb-icon-btn" aria-label="Close chat history">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <div class="px-4 py-3">
+    <!-- Buckets / Folders (Max 8) -->
+    <div class="px-4 py-3 border-b border-[var(--color-border)] bg-[var(--color-muted-surface)]/40">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-sans font-medium uppercase tracking-wider text-[var(--color-secondary)]">Buckets <span id="bucket-count">(1/8)</span></span>
+        <button id="new-bucket-btn" type="button" class="text-[12px] font-medium text-[var(--color-accent)] hover:underline flex items-center gap-1" title="Create a new bucket (Max 8)">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New Bucket</span>
+        </button>
+      </div>
+      <div id="bucket-chips" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto custom-scrollbar"></div>
+    </div>
+    <div class="px-4 py-2.5">
       <button id="new-chat-btn" type="button" class="tb-primary-btn w-full">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        <span>New Chat</span>
+        <span id="new-chat-btn-label">New Chat</span>
       </button>
     </div>
     <ul id="history-list" class="flex-1 overflow-y-auto custom-scrollbar px-2 pb-3 space-y-0.5"></ul>
@@ -1208,15 +1231,121 @@
     });
 
     // =====================================================================
-    // Chat history: stored in this browser, one list per account (or guest).
-    // Each conversation id doubles as the server session_id for follow-up questions.
+    // Chat history & Buckets: stored in this browser, one list per account (or guest).
+    // Maximum 8 buckets per user. Each bucket groups related conversations.
     // =====================================================================
     const MAX_CONVERSATIONS = 50;
     const MAX_MESSAGES = 100;
+    const MAX_BUCKETS = 8;
     let conversations = [];
+    let buckets = [];
+    let activeBucketId = "default";
 
     function historyKey() { return "tb_history:" + (auth ? auth.email : "guest"); }
+    function bucketsKey() { return "tb_buckets:" + (auth ? auth.email : "guest"); }
+
+    function loadBuckets() {
+      const list = readJSON(bucketsKey(), null);
+      if (Array.isArray(list) && list.length > 0) {
+        buckets = list.slice(0, MAX_BUCKETS);
+      } else {
+        buckets = [{ id: "default", name: "General", createdAt: Date.now() }];
+        writeJSON(bucketsKey(), buckets);
+      }
+      if (!buckets.some((b) => b.id === activeBucketId)) {
+        activeBucketId = buckets[0].id;
+      }
+      renderBuckets();
+    }
+
+    function renderBuckets() {
+      const container = document.getElementById("bucket-chips");
+      const countEl = document.getElementById("bucket-count");
+      if (!container) return;
+      container.innerHTML = "";
+      if (countEl) countEl.textContent = `(${buckets.length}/${MAX_BUCKETS})`;
+
+      buckets.forEach((b) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "tb-bucket-chip";
+        chip.setAttribute("aria-selected", String(b.id === activeBucketId));
+        
+        const label = document.createElement("span");
+        label.textContent = b.name || "Bucket";
+        chip.appendChild(label);
+
+        if (b.id !== "default" || buckets.length > 1) {
+          const del = document.createElement("span");
+          del.className = "tb-bucket-del";
+          del.innerHTML = "&times;";
+          del.title = "Delete this bucket";
+          del.addEventListener("click", (e) => {
+            e.stopPropagation();
+            deleteBucket(b.id);
+          });
+          chip.appendChild(del);
+        }
+
+        chip.addEventListener("click", () => {
+          if (activeBucketId !== b.id) {
+            activeBucketId = b.id;
+            renderBuckets();
+            renderHistory();
+          }
+        });
+        container.appendChild(chip);
+      });
+
+      const btnLabel = document.getElementById("new-chat-btn-label");
+      const activeB = buckets.find((b) => b.id === activeBucketId);
+      if (btnLabel && activeB) {
+        btnLabel.textContent = `New Chat in ${activeB.name.slice(0, 14)}`;
+      }
+    }
+
+    function createNewBucket() {
+      if (buckets.length >= MAX_BUCKETS) {
+        alert("Maximum limit reached (8 buckets). Please delete an existing bucket to create a new one.");
+        return;
+      }
+      const name = prompt(`Enter name for new bucket (Max ${MAX_BUCKETS} buckets allowed):`);
+      if (!name || !name.trim()) return;
+      const cleanName = name.trim().slice(0, 20);
+      const newId = "b_" + Date.now();
+      buckets.push({ id: newId, name: cleanName, createdAt: Date.now() });
+      writeJSON(bucketsKey(), buckets);
+      activeBucketId = newId;
+      renderBuckets();
+      startNewChat();
+      renderHistory();
+    }
+
+    function deleteBucket(bId) {
+      if (buckets.length <= 1) {
+        alert("You must have at least one bucket.");
+        return;
+      }
+      const b = buckets.find((x) => x.id === bId);
+      const bName = b ? b.name : "this bucket";
+      if (!confirm(`Delete bucket "${bName}" and all of its chats?`)) return;
+
+      buckets = buckets.filter((x) => x.id !== bId);
+      writeJSON(bucketsKey(), buckets);
+
+      conversations = conversations.filter((c) => (c.bucketId || "default") !== bId);
+      persistConversations();
+
+      if (activeBucketId === bId) {
+        activeBucketId = buckets[0].id;
+        startNewChat();
+      }
+      renderBuckets();
+      renderHistory();
+    }
+
     function loadConversations() {
+      loadBuckets();
       const list = readJSON(historyKey(), []);
       conversations = Array.isArray(list) ? list.filter((c) => c && typeof c.id === "string" && Array.isArray(c.messages)) : [];
       renderHistory();
@@ -1249,8 +1378,10 @@
     function saveTurn(prompt, text, data) {
       let conv = conversations.find((c) => c.id === sessionId);
       if (!conv) {
-        conv = { id: sessionId, title: titleFrom(prompt), createdAt: Date.now(), updatedAt: Date.now(), messages: [] };
+        conv = { id: sessionId, bucketId: activeBucketId, title: titleFrom(prompt), createdAt: Date.now(), updatedAt: Date.now(), messages: [] };
         conversations.unshift(conv);
+      } else if (!conv.bucketId) {
+        conv.bucketId = activeBucketId;
       }
       conv.messages.push({ role: "user", text: prompt });
       conv.messages.push({
@@ -1294,6 +1425,10 @@
     function openConversation(id) {
       const conv = conversations.find((c) => c.id === id);
       if (!conv) return;
+      if (conv.bucketId && conv.bucketId !== activeBucketId) {
+        activeBucketId = conv.bucketId;
+        renderBuckets();
+      }
       sessionId = conv.id;
       resetChat("Continuing an earlier conversation. Ask a follow-up any time.");
       conv.messages.forEach((m) => {
@@ -1339,13 +1474,17 @@
 
     function renderHistory() {
       historyList.innerHTML = "";
-      if (!conversations.length) {
+      const bucketConvs = conversations.filter((c) => (c.bucketId || "default") === activeBucketId);
+      const activeB = buckets.find((b) => b.id === activeBucketId);
+      const bTitle = activeB ? activeB.name : "Active Bucket";
+
+      if (!bucketConvs.length) {
         const empty = document.createElement("li");
         empty.className = "px-3 py-6 text-center text-[13px] font-sans text-[var(--color-secondary)]";
-        empty.textContent = "No conversations yet. Ask something to get started.";
+        empty.textContent = `No conversations in "${bTitle}" yet. Click 'New Chat' to get started.`;
         historyList.appendChild(empty);
       }
-      conversations.forEach((c) => {
+      bucketConvs.forEach((c) => {
         const li = document.createElement("li");
         li.className = "flex items-center gap-1";
         const btn = document.createElement("button");
@@ -1371,8 +1510,8 @@
         historyList.appendChild(li);
       });
       historyNote.textContent = auth
-        ? "Chats for " + (auth.name || auth.email) + " are saved locally on this device."
-        : "Sign in to save your chats on this device.";
+        ? `Bucket: ${bTitle} • Chats saved locally on this device.`
+        : `Bucket: ${bTitle} • Sign in to save your chats on this device.`;
     }
 
     function openDrawer() {
@@ -1396,6 +1535,8 @@
     document.getElementById("history-close").addEventListener("click", closeDrawer);
     overlay.addEventListener("click", closeDrawer);
     document.getElementById("new-chat-btn").addEventListener("click", () => { startNewChat(); closeDrawer(); promptInput.focus(); });
+    const newBucketBtn = document.getElementById("new-bucket-btn");
+    if (newBucketBtn) newBucketBtn.addEventListener("click", createNewBucket);
     document.getElementById("export-chat-btn").addEventListener("click", () => {
       const messages = chatBox.querySelectorAll(".msg-text");
       if (!messages || messages.length === 0) return;
@@ -1424,16 +1565,20 @@
     const clearDataBtn = document.getElementById("clear-data-btn");
     if (clearDataBtn) {
       clearDataBtn.addEventListener("click", () => {
-        if (confirm("Delete all chat history? Your account registration and login will remain safe.")) {
+        if (confirm("Delete all buckets and chat history? Your account registration and login will remain safe.")) {
           try {
-            // Delete only chat history keys (keeps tb_auth and tb_users completely intact)
+            // Delete only chat history and bucket keys (keeps tb_auth and tb_users completely intact)
             Object.keys(localStorage).forEach((k) => {
-              if (k.startsWith("tb_history:") || k === "tb_conversations") {
+              if (k.startsWith("tb_history:") || k.startsWith("tb_buckets:") || k === "tb_conversations") {
                 localStorage.removeItem(k);
               }
             });
+            buckets = [{ id: "default", name: "General", createdAt: Date.now() }];
+            activeBucketId = "default";
+            writeJSON(bucketsKey(), buckets);
             conversations = [];
             startNewChat();
+            renderBuckets();
             renderHistory();
           } catch (e) {}
         }
