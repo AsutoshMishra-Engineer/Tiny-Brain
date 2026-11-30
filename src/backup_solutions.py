@@ -2751,6 +2751,430 @@ def consumer():
     task = safe_queue.get()
     print("Got:", task)
     safe_queue.task_done()"""
+    },
+    "subsets_backtracking": {
+        "title": "Subsets / Power Set (Backtracking)",
+        "approach": "Generate all possible subsets (the power set) of a collection using backtracking. At each decision step, we can either include or exclude the current element, recursing down both decision branches. This explores all 2^n possible combinations systematically.",
+        "time": "O(2^n) total subsets generated",
+        "space": "O(n) auxiliary recursion stack space",
+        "in": "nums = [1, 2, 3]",
+        "out": "[[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]]",
+        "code": {
+            "python": """def subsets(nums):
+    result = []
+
+    def backtrack(start, current_subset):
+        result.append(list(current_subset))
+        for i in range(start, len(nums)):
+            current_subset.append(nums[i])
+            backtrack(i + 1, current_subset)
+            current_subset.pop()
+
+    backtrack(0, [])
+    return result
+
+
+if __name__ == "__main__":
+    print("Subsets of [1, 2, 3]:", subsets([1, 2, 3]))""",
+            "javascript": """function subsets(nums) {
+    const result = [];
+
+    function backtrack(start, currentSubset) {
+        result.push([...currentSubset]);
+        for (let i = start; i < nums.length; i++) {
+            currentSubset.push(nums[i]);
+            backtrack(i + 1, currentSubset);
+            currentSubset.pop();
+        }
+    }
+
+    backtrack(0, []);
+    return result;
+}
+
+console.log(subsets([1, 2, 3]));"""
+        },
+        "simplified": """# Simple iterative power set generation
+def simple_subsets(nums):
+    res = [[]]
+    for num in nums:
+        res += [curr + [num] for curr in res]
+    return res"""
+    },
+    "edit_distance": {
+        "title": "Edit Distance (Levenshtein Distance)",
+        "approach": "Compute the minimum operations (insert, delete, replace) required to convert word1 to word2 using a 2D dynamic programming table dp[i][j]. If word1[i-1] == word2[j-1], dp[i][j] = dp[i-1][j-1]. Otherwise, dp[i][j] = 1 + min(insert, delete, replace).",
+        "time": "O(m * n) where m and n are string lengths",
+        "space": "O(m * n) for the DP table",
+        "in": "word1 = 'horse', word2 = 'ros'",
+        "out": "3 (horse -> rorse -> rose -> ros)",
+        "code": {
+            "python": """def min_distance(word1, word2):
+    m, n = len(word1), len(word2)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+
+    for i in range(m + 1):
+        dp[i][0] = i
+    for j in range(n + 1):
+        dp[0][j] = j
+
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if word1[i - 1] == word2[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1]
+            else:
+                dp[i][j] = 1 + min(
+                    dp[i - 1][j],      # Deletion
+                    dp[i][j - 1],      # Insertion
+                    dp[i - 1][j - 1]   # Replacement
+                )
+
+    return dp[m][n]
+
+
+if __name__ == "__main__":
+    print("Edit distance 'horse' -> 'ros':", min_distance("horse", "ros"))  # 3""",
+            "javascript": """function minDistance(word1, word2) {
+    const m = word1.length, n = word2.length;
+    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+
+    for (let i = 0; i <= m; i++) dp[i][0] = i;
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+    for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+            if (word1[i - 1] === word2[j - 1]) {
+                dp[i][j] = dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = 1 + Math.min(
+                    dp[i - 1][j],
+                    dp[i][j - 1],
+                    dp[i - 1][j - 1]
+                );
+            }
+        }
+    }
+
+    return dp[m][n];
+}
+
+console.log(minDistance("horse", "ros")); // 3"""
+        },
+        "simplified": """# Space-optimized Edit Distance using single 1D row
+def simple_edit_distance(w1, w2):
+    prev = list(range(len(w2) + 1))
+    for i, c1 in enumerate(w1):
+        curr = [i + 1] + [0] * len(w2)
+        for j, c2 in enumerate(w2):
+            curr[j + 1] = prev[j] if c1 == c2 else 1 + min(prev[j], prev[j + 1], curr[j])
+        prev = curr
+    return prev[-1]"""
+    },
+    "binary_tree_diameter": {
+        "title": "Diameter of Binary Tree",
+        "approach": "The diameter is the length of the longest path between any two nodes. For each node, the longest path passing through it is the sum of its left subtree height and right subtree height. Use post-order DFS to calculate heights while maintaining a global maximum diameter.",
+        "time": "O(N) visiting each tree node once",
+        "space": "O(H) recursion stack where H is tree height",
+        "in": "root = [1, 2, 3, 4, 5]",
+        "out": "3 (path [4, 2, 1, 3] or [5, 2, 1, 3] has 3 edges)",
+        "code": {
+            "python": """class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+
+def diameter_of_binary_tree(root):
+    max_diameter = 0
+
+    def height(node):
+        nonlocal max_diameter
+        if not node:
+            return 0
+        left_h = height(node.left)
+        right_h = height(node.right)
+        max_diameter = max(max_diameter, left_h + right_h)
+        return 1 + max(left_h, right_h)
+
+    height(root)
+    return max_diameter
+
+
+if __name__ == "__main__":
+    # Tree: 1 -> left 2 (children 4, 5), right 3
+    tree = TreeNode(1, TreeNode(2, TreeNode(4), TreeNode(5)), TreeNode(3))
+    print("Tree diameter:", diameter_of_binary_tree(tree))  # 3""",
+            "javascript": """function diameterOfBinaryTree(root) {
+    let maxDiameter = 0;
+
+    function height(node) {
+        if (!node) return 0;
+        const leftH = height(node.left);
+        const rightH = height(node.right);
+        maxDiameter = Math.max(maxDiameter, leftH + rightH);
+        return 1 + Math.max(leftH, rightH);
+    }
+
+    height(root);
+    return maxDiameter;
+}
+
+const tree = {
+    val: 1,
+    left: { val: 2, left: { val: 4 }, right: { val: 5 } },
+    right: { val: 3 }
+};
+console.log(diameterOfBinaryTree(tree)); // 3"""
+        },
+        "simplified": """# Simplified helper returning (height, diameter)
+def diameter_helper(node):
+    if not node: return 0, 0
+    lh, ld = diameter_helper(node.left)
+    rh, rd = diameter_helper(node.right)
+    return 1 + max(lh, rh), max(ld, rd, lh + rh)"""
+    },
+    "lowest_common_ancestor": {
+        "title": "Lowest Common Ancestor (LCA) in Binary Tree",
+        "approach": "Traverse recursively from the root. If the current node is null or matches either target node p or q, return the current node. Recurse on left and right subtrees. If both left and right return non-null, the current node is their lowest common ancestor. If only one subtree returns non-null, propagate that result upward.",
+        "time": "O(N) where N is the number of nodes in the binary tree",
+        "space": "O(H) call stack space where H is tree height",
+        "in": "root = [3, 5, 1, 6, 2, 0, 8], p = 5, q = 1",
+        "out": "3 (node with value 3 is the ancestor of both 5 and 1)",
+        "code": {
+            "python": """class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+
+def lowest_common_ancestor(root, p, q):
+    # Base cases: null node or matched one of the targets
+    if not root or root.val == p or root.val == q:
+        return root
+
+    left = lowest_common_ancestor(root.left, p, q)
+    right = lowest_common_ancestor(root.right, p, q)
+
+    # If targets are found in both left and right subtrees, root is LCA
+    if left and right:
+        return root
+
+    # Otherwise return the non-null branch
+    return left or right
+
+
+if __name__ == "__main__":
+    # Tree: 3 -> left 5 (children 6, 2), right 1 (children 0, 8)
+    tree = TreeNode(3,
+        TreeNode(5, TreeNode(6), TreeNode(2)),
+        TreeNode(1, TreeNode(0), TreeNode(8))
+    )
+    ans1 = lowest_common_ancestor(tree, 5, 1)
+    print("LCA of 5 and 1:", ans1.val)  # 3
+    ans2 = lowest_common_ancestor(tree, 5, 2)
+    print("LCA of 5 and 2:", ans2.val)  # 5""",
+            "javascript": """function lowestCommonAncestor(root, p, q) {
+    if (!root || root.val === p || root.val === q) return root;
+
+    const left = lowestCommonAncestor(root.left, p, q);
+    const right = lowestCommonAncestor(root.right, p, q);
+
+    if (left && right) return root;
+    return left || right;
+}
+
+const tree = {
+    val: 3,
+    left: { val: 5, left: { val: 6 }, right: { val: 2 } },
+    right: { val: 1, left: { val: 0 }, right: { val: 8 } }
+};
+console.log(lowestCommonAncestor(tree, 5, 1).val); // 3
+console.log(lowestCommonAncestor(tree, 5, 2).val); // 5"""
+        },
+        "simplified": """# LCA for Binary Search Tree (BST) using BST ordering property
+def lca_bst(root, p, q):
+    curr = root
+    while curr:
+        if p < curr.val and q < curr.val:
+            curr = curr.left
+        elif p > curr.val and q > curr.val:
+            curr = curr.right
+        else:
+            return curr"""
+    },
+    "topological_sort": {
+        "title": "Topological Sort (Kahn's BFS Algorithm)",
+        "approach": "Compute in-degrees for every node and construct adjacency lists. Enqueue all nodes with in-degree 0 into a FIFO queue. Dequeue each node, append it to the topological order, and decrement in-degrees of its neighbors. When a neighbor's in-degree drops to 0, enqueue it. If the resulting order contains all nodes, a valid DAG topological sort is achieved; otherwise a cycle exists.",
+        "time": "O(V + E) where V is vertices and E is directed edges",
+        "space": "O(V + E) for adjacency list, in-degree array, and queue",
+        "in": "num_courses = 4, prerequisites = [[1, 0], [2, 0], [3, 1], [3, 2]]",
+        "out": "[0, 1, 2, 3] (or [0, 2, 1, 3])",
+        "code": {
+            "python": """from collections import deque, defaultdict
+
+
+def topological_sort(num_courses, prerequisites):
+    adj = defaultdict(list)
+    indegree = [0] * num_courses
+
+    # Build graph: [dest, src] means edge src -> dest
+    for dest, src in prerequisites:
+        adj[src].append(dest)
+        indegree[dest] += 1
+
+    # Start with nodes that have no prerequisites
+    queue = deque([i for i in range(num_courses) if indegree[i] == 0])
+    order = []
+
+    while queue:
+        node = queue.popleft()
+        order.append(node)
+        for neighbor in adj[node]:
+            indegree[neighbor] -= 1
+            if indegree[neighbor] == 0:
+                queue.append(neighbor)
+
+    # If processed count != total, there is a cycle
+    return order if len(order) == num_courses else []
+
+
+if __name__ == "__main__":
+    prereqs = [[1, 0], [2, 0], [3, 1], [3, 2]]
+    print("Course order:", topological_sort(4, prereqs))  # [0, 1, 2, 3]
+    cycle = [[1, 0], [0, 1]]
+    print("With cycle:", topological_sort(2, cycle))     # [] (impossible)""",
+            "javascript": """function topologicalSort(numCourses, prerequisites) {
+    const adj = Array.from({ length: numCourses }, () => []);
+    const indegree = new Array(numCourses).fill(0);
+
+    for (const [dest, src] of prerequisites) {
+        adj[src].push(dest);
+        indegree[dest]++;
+    }
+
+    const queue = [];
+    for (let i = 0; i < numCourses; i++) {
+        if (indegree[i] === 0) queue.push(i);
+    }
+
+    const order = [];
+    while (queue.length > 0) {
+        const u = queue.shift();
+        order.push(u);
+        for (const v of adj[u]) {
+            indegree[v]--;
+            if (indegree[v] === 0) queue.push(v);
+        }
+    }
+
+    return order.length === numCourses ? order : [];
+}
+
+console.log(topologicalSort(4, [[1, 0], [2, 0], [3, 1], [3, 2]])); // [0, 1, 2, 3]"""
+        },
+        "simplified": """# DFS topological sort with cycle detection
+def topo_sort_dfs(graph):
+    visited = {}  # 0=unvisited, 1=visiting, 2=visited
+    order = []
+    def dfs(node):
+        if visited.get(node) == 1: return False  # cycle detected
+        if visited.get(node) == 2: return True
+        visited[node] = 1
+        for nxt in graph.get(node, []):
+            if not dfs(nxt): return False
+        visited[node] = 2
+        order.append(node)
+        return True
+    for node in graph:
+        if node not in visited:
+            if not dfs(node): return []
+    return order[::-1]"""
+    },
+    "ttl_cache": {
+        "title": "In-Memory TTL (Time-To-Live) Cache",
+        "approach": "Store (value, expiration_timestamp) pairs in a hash map. On get(key), check if current timestamp exceeds expiration; if expired, lazily delete the key and return null. On set(key, value, ttl), compute expiration timestamp = current_time + ttl. Periodic or lazy purge prevents memory bloat.",
+        "time": "O(1) time for get and set operations",
+        "space": "O(N) space where N is the number of active cached items",
+        "in": "cache = TTLCache(default_ttl=5); cache.set('auth', 'token123', ttl=1); sleep(1.5); cache.get('auth')",
+        "out": "None (key expired and purged)",
+        "code": {
+            "python": """import time
+
+
+class TTLCache:
+    def __init__(self, default_ttl_sec=60):
+        self.cache = {}
+        self.default_ttl = default_ttl_sec
+
+    def set(self, key, value, ttl_sec=None):
+        ttl = ttl_sec if ttl_sec is not None else self.default_ttl
+        expiry = time.time() + ttl
+        self.cache[key] = (value, expiry)
+
+    def get(self, key):
+        if key not in self.cache:
+            return None
+        value, expiry = self.cache[key]
+        if time.time() > expiry:
+            del self.cache[key]  # Lazy eviction on read
+            return None
+        return value
+
+    def purge_expired(self):
+        now = time.time()
+        expired_keys = [k for k, (_, exp) in self.cache.items() if now > exp]
+        for k in expired_keys:
+            del self.cache[k]
+        return len(expired_keys)
+
+
+if __name__ == "__main__":
+    cache = TTLCache(default_ttl_sec=2)
+    cache.set("session_1", "active_user", ttl_sec=0.1)
+    print("Immediate get:", cache.get("session_1"))  # active_user
+    time.sleep(0.15)
+    print("After expiry:", cache.get("session_1"))   # None""",
+            "javascript": """class TTLCache {
+    constructor(defaultTtlSec = 60) {
+        this.cache = new Map();
+        this.defaultTtlMs = defaultTtlSec * 1000;
+    }
+
+    set(key, value, ttlSec) {
+        const ttlMs = ttlSec !== undefined ? ttlSec * 1000 : this.defaultTtlMs;
+        const expiry = Date.now() + ttlMs;
+        this.cache.set(key, { value, expiry });
+    }
+
+    get(key) {
+        if (!this.cache.has(key)) return null;
+        const entry = this.cache.get(key);
+        if (Date.now() > entry.expiry) {
+            this.cache.delete(key);
+            return null;
+        }
+        return entry.value;
+    }
+}
+
+const cache = new TTLCache(2);
+cache.set("user", "Ada", 0.1);
+console.log(cache.get("user")); // Ada
+setTimeout(() => console.log(cache.get("user")), 150); // null"""
+        },
+        "simplified": """import time
+
+# Minimalist TTL cache in 10 lines
+class QuickTTL:
+    def __init__(self): self.d = {}
+    def set(self, k, v, ttl=60): self.d[k] = (v, time.time() + ttl)
+    def get(self, k):
+        if k in self.d and time.time() <= self.d[k][1]:
+            return self.d[k][0]
+        self.d.pop(k, None)
+        return None"""
     }
 }
 

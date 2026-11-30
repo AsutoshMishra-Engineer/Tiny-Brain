@@ -2793,6 +2793,19 @@ def detect_coding_topic(query: str) -> Optional[str]:
         return "rate_limiter"
     if re.search(r"\b(?:producer\s+consumer(?:\s+problem|\s+queue)?|bounded\s+buffer(?:\s+problem)?)\b", q):
         return "producer_consumer"
+    # Batch 6 essential algorithms & advanced data structures
+    if re.search(r"\b(?:subsets?|power\s*sets?|all\s+subsets)\b", q):
+        return "subsets_backtracking"
+    if re.search(r"\b(?:edit\s+distance|levenshtein(?:\s+distance)?)\b", q):
+        return "edit_distance"
+    if re.search(r"\b(?:diameter\s+of\s+(?:a\s+|the\s+)?(?:binary\s+)?tree|tree\s+diameter)\b", q):
+        return "binary_tree_diameter"
+    if re.search(r"\b(?:lowest\s+common\s+ancestor|lca)\b", q):
+        return "lowest_common_ancestor"
+    if re.search(r"\b(?:topological\s+sort(?:ing)?|topo\s*sort|kahn(?:'s)?\s+algorithm|course\s+schedule\b[\w\s]*\bprerequisites)\b", q):
+        return "topological_sort"
+    if re.search(r"\b(?:ttl\s*cache|time\s*to\s*live\s*cache|cache\s+with\s+expiry|in[\s-]memory\s+cache)\b", q):
+        return "ttl_cache"
     # Batch 2 data structures: checked first because "binary search tree" contains "binary search"
     # and "circular queue implementation" contains "queue implementation".
     if re.search(r"\b(?:binary\s+search\s+trees?|bsts?)\b", q):

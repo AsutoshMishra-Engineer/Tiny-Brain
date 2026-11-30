@@ -162,6 +162,12 @@ def test_batch_4_and_batch_5_topics_routing():
         ("find top k frequent elements in list", "top_k_frequent"),
         ("how to build a token bucket rate limiter", "rate_limiter"),
         ("thread-safe producer consumer queue bounded buffer", "producer_consumer"),
+        ("how to generate all subsets with backtracking", "subsets_backtracking"),
+        ("find edit distance between two strings", "edit_distance"),
+        ("find diameter of binary tree", "binary_tree_diameter"),
+        ("lowest common ancestor of binary tree", "lowest_common_ancestor"),
+        ("topological sort using kahns algorithm", "topological_sort"),
+        ("in-memory ttl cache with expiry", "ttl_cache"),
     ]
 
     for q, expected in topics:

@@ -1,0 +1,99 @@
+# Batch 36: Computer Science, Systems & Algorithmic Lexicon
+# Curated from verified definitions via Wikimedia REST API ($0, zero API keys).
+# 100% printable ASCII, 2-3 structured sentences, zero collisions.
+
+Human: What is a Turing machine in theoretical computer science?
+Tiny Brain: A Turing machine is a mathematical model of computation describing an abstract machine that manipulates symbols on a strip of tape according to a table of rules. Despite the model's simplicity, it is capable of implementing any computer algorithm.
+
+Human: What is a finite-state machine in computation?
+Tiny Brain: In theoretical computer science, a finite-state machine (FSM) or finite-state automaton, finite automaton, or simply a state machine, is a mathematical model of computation. It is an abstract machine that can be in exactly one of a finite number of states at any given time. The FSM can change from one state to another in response to some inputs; the change from one state to another is called a transition.
+
+Human: What is an abstract syntax tree in compilers?
+Tiny Brain: An abstract syntax tree (AST) is a data structure used in computer science to represent the structure of a program or code snippet. It is a tree representation of the abstract syntactic structure of text written in a formal language. Each node of the tree denotes a construct occurring in the text.
+
+Human: What is lexical analysis in compiler design?
+Tiny Brain: Lexical tokenization is conversion of a text into meaningful lexical tokens belonging to categories defined by a "lexer" program. In case of a natural language, those categories include nouns, verbs, adjectives, punctuations etc. In case of a programming language, the categories include identifiers, operators, grouping symbols, data types and language keywords.
+
+Human: What is just-in-time compilation in virtual machines?
+Tiny Brain: Just-in-time (JIT) compilation is compilation of computer code during execution of a program at run time rather than before execution. This may consist of source code translation but is more commonly bytecode translation to machine code, which is then executed directly. A system implementing a JIT compiler typically continuously analyses the code being executed and identifies parts of the code where the speedup gained from compilation or recompilation would outweigh the overhead of compiling that code.
+
+Human: What is bytecode in programming languages?
+Tiny Brain: Bytecode is an instruction set designed for efficient execution by a software interpreter. Unlike human-readable source code, bytecodes are compact numeric codes, constants, and references that encode the result of compiler parsing and performing semantic analysis of things like type, scope, and nesting depths of program objects.
+
+Human: What is a deterministic finite automaton?
+Tiny Brain: In the theory of computation, a branch of theoretical computer science, a deterministic finite automaton (DFA) is a finite-state machine that accepts or rejects a given string of symbols, by running through a state sequence uniquely determined by the string. Deterministic refers to the uniqueness of the computation run. It is also known as a deterministic finite acceptor (DFA), deterministic finite-state machine (DFSM), or deterministic finite-state automaton (DFSA).
+
+Human: What is an instruction set architecture in CPU design?
+Tiny Brain: An instruction set architecture (ISA) is an abstract model that defines the programmable interface of the CPU of a computer, defining how software interacts with hardware. A device that interprets instructions described by an ISA is an implementation of that ISA. Generally, the same ISA is used for a family of related CPU devices.
+
+Human: What is the Von Neumann architecture in computers?
+Tiny Brain: The von Neumann architecture-also known as the von Neumann model or Princeton architecture-is a computer architecture based on the First Draft of a Report on the EDVAC, written by John von Neumann in 1945, describing designs by John Mauchly and J. Presper Eckert at the University of Pennsylvania's Moore School of Electrical Engineering. The document describes a design architecture for an electronic digital computer made of "organs" that were later understood to have these components:A central arithmetic unit to perform arithmetic operations; A central control unit to sequence operations performed by the machine; Memory that stores data and instructions; An "outside recording medium" to store input to and output from the machine; Input and output mechanisms to transfer data between the memory and the outside recording medium.
+
+Human: What is memory-mapped IO in computer systems?
+Tiny Brain: Memory-mapped I/O (MMIO) and port-mapped I/O (PMIO) are two complementary methods of performing input/output (I/O) between the central processing unit (CPU) and peripheral devices in a computer. An alternative approach is using dedicated I/O processors, commonly known as channels on mainframe computers, which execute their own instructions.
+
+Human: What is cache coherence in multiprocessor systems?
+Tiny Brain: In computer architecture, cache coherence is the uniformity of shared resource data that is stored in multiple local caches. In a cache coherent system, if multiple clients have a cached copy of the same region of a shared memory resource, all copies are the same. Without cache coherence, a change made to the region by one client may not be seen by others, and errors can result when the data used by different clients is mismatched.
+
+Human: What is a translation lookaside buffer TLB in operating systems?
+Tiny Brain: In computing and processor design, a translation lookaside buffer (TLB) is a memory cache that stores the recent translations of virtual memory addresses to physical memory addresses. It is used to reduce the time taken to access a user memory location. It can be called an address-translation cache.
+
+Human: What is demand paging in virtual memory systems?
+Tiny Brain: In computer operating systems, demand paging is a method of virtual memory management. In a system that uses demand paging, the operating system copies a disk page into physical memory only when an attempt is made to access it and that page is not already in memory. It follows that a process begins execution with none of its pages in physical memory, and triggers many page faults until most of its working set of pages are present in physical memory.
+
+Human: What is copy-on-write in computer memory management?
+Tiny Brain: Copy-on-write (COW), also called implicit sharing or shadowing, is a resource-management technique used in programming to manage shared data efficiently. Instead of copying data right away when multiple programs use it, the same data is shared between programs until one tries to modify it. If no changes are made, no private copy is created, saving resources.
+
+Human: What is a remote procedure call RPC in networking?
+Tiny Brain: In distributed computing, a remote procedure call (RPC) is an action in which a computer program causes a procedure (subroutine) to execute in a different address space of the current process, which is written as if it were a normal (local) procedure call, without the programmer explicitly writing the details for the remote interaction. That is, the programmer writes essentially the same code whether the subroutine is local to the executing program, or remote. This is a form of server interaction, typically implemented via a request-response message passing system.
+
+Human: What is service-oriented architecture in software design?
+Tiny Brain: In software engineering, service-oriented architecture (SOA) is an architectural style that focuses on discrete services instead of a monolithic design. SOA is a good choice for system integration. By consequence, it is also applied in the field of software design where services are provided to the other components by application components, through a communication protocol over a network.
+
+Human: What is CQRS Command Query Responsibility Segregation?
+Tiny Brain: In modern enterprise systems, increasing architectural complexity has introduced significant challenges related to scalability, maintainability, and runtime performance. Implementations of Command Query Responsibility Segregation (CQRS) and event-driven designs frequently integrate core business logic with cross-cutting concerns such as logging, retry policies, and audit propagation. This combination can lead to tightly coupled components, reducing modularity and complicating long-term evolution.
+
+Human: How does consistent hashing minimize key remapping across distributed cache clusters?
+Tiny Brain: In computer science, consistent hashing is a special hashing technique such that when a cluster is resized, only K/N keys need to be remapped on average where K is the number of keys and N is the number of slots. Consistent hashing evenly distributes cache keys across shards, even if some of the shards crash or become unavailable. In contrast, in traditional modular hashing, a change in node count causes nearly all keys to be remapped across the cluster.
+
+Human: What is a Bloom filter in probabilistic data structures?
+Tiny Brain: In computing, a Bloom filter is a space-efficient probabilistic data structure, conceived by Burton Howard Bloom in 1970, that is used to test whether an element is a member of a set. False positive matches are possible, but false negatives are not - in other words, a query returns either "possibly in set" or "definitely not in set". Elements can be added to the set, but not removed; the more items added, the larger the probability of false positives.
+
+Human: What is a skip list in computer data structures?
+Tiny Brain: In computer science, a skip list is a probabilistic data structure that allows O(log n) average complexity for search as well as insertion within an ordered sequence of elements. It achieves the fast search features of a sorted array while maintaining a linked list structure that allows fast dynamic insertions. Fast search is made possible by maintaining a hierarchy of linked subsequences where higher levels skip over elements to accelerate traversal.
+
+Human: What is a disjoint-set union find data structure?
+Tiny Brain: In computer science, a disjoint-set data structure, also called a union-find data structure or merge-find set, is a data structure that stores a collection of disjoint (non-overlapping) sets. Equivalently, it stores a partition of a set into disjoint subsets. It provides operations for adding new sets, merging sets, and finding a representative member of a set.
+
+Human: What is a segment tree in range query algorithms?
+Tiny Brain: In computer science, the segment tree is a data structure used for finding the result of some associative function on a contiguous sub-array in just O(log n) time. Commonly, the data structure is used for summation, product, maximum or minimum.
+
+Human: What is a Fenwick tree binary indexed tree?
+Tiny Brain: A Fenwick tree or binary indexed tree (BIT) is a data structure that stores an array of values and can efficiently compute prefix sums of the values and update the values. It also supports an efficient rank-search operation for finding the longest prefix whose sum is no more than a specified value. Its primary use is operating on the cumulative distribution function of a statistical frequency table which is updated often.
+
+Human: What is a radix tree in computer indexing?
+Tiny Brain: In computer science, a radix tree is a data structure that represents a space-optimized trie in which each node that is the only child is merged with its parent. The number of children of every internal node is at most the radix r of the radix tree, where r = 2x for some integer x  1. Unlike regular trees, edges can be labeled with sequences of elements as well as single elements.
+
+Human: What is a suffix tree in string processing?
+Tiny Brain: In computer science, a suffix tree is a compressed trie containing all the suffixes of the given text as their keys and positions in the text as their values. Suffix trees allow particularly fast implementations of many important string operations.
+
+Human: What is graph coloring in discrete mathematics?
+Tiny Brain: In graph theory, graph coloring is a methodic assignment of labels traditionally called "colors" to elements of a graph. The assignment is subject to certain constraints, such as that no two adjacent elements have the same color. Graph coloring is a special case of graph labeling.
+
+Human: What is the PageRank algorithm in search engines?
+Tiny Brain: PageRank (PR) is an algorithm used by Google Search to rank web pages in their search engine results. It is named after both the term "web page" and co-founder Larry Page. PageRank is a way of measuring the importance of website pages.
+
+Human: What is the A star search algorithm in pathfinding?
+Tiny Brain: A* is a graph traversal and pathfinding algorithm that is used in many fields of computer science due to its completeness, optimality, and optimal efficiency. Given a weighted graph, a source node and a goal node, the algorithm finds the shortest path from source to goal.
+
+Human: What is a Monte Carlo randomized algorithm?
+Tiny Brain: In computing, a Monte Carlo algorithm is a randomized algorithm whose output may be incorrect with a certain probability. Two examples of such algorithms are the Karger-Stein algorithm and the Monte Carlo algorithm for minimum feedback arc set.
+
+Human: What is a Las Vegas randomized algorithm?
+Tiny Brain: In computing, a Las Vegas algorithm is a randomized algorithm that always gives correct results; that is, it always produces the correct result or it informs about the failure. However, the runtime of a Las Vegas algorithm differs depending on the input. The usual definition of a Las Vegas algorithm includes the restriction that the expected runtime be finite, where the expectation is carried out over the space of random information, or entropy, used in the algorithm.
+
+Human: What is the halting problem in computability theory?
+Tiny Brain: In computability theory, the halting problem is the decision problem of, given an arbitrary computer program and an input, determining whether said program will eventually finish running and halt, or will continue to run forever. Alan Turing proved in 1937 that the halting problem is undecidable, meaning that no general algorithm exists that can correctly solve the problem for all possible program-input pairs. The problem comes up often in discussions of computability since it demonstrates that some functions are mathematically definable but not computable.
+
+Human: What is write-ahead logging WAL in database transactions?
+Tiny Brain: In computer science, write-ahead logging (WAL) is a family of techniques for providing atomicity and durability in database systems. It forms an essential conceptual foundation in modern computer science and engineering.
