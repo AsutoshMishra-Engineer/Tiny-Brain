@@ -32,6 +32,7 @@ from src.theory import (
     synthesize_theory_why,
 )
 from src.reasoning import CODE_WHY, is_why_request
+from src.math_solver import solve_math_question
 from src.model import TinyBrain
 from src.tokenizer import Tokenizer
 
@@ -558,6 +559,14 @@ class Engine:
                 lat = round((time.perf_counter() - t0) * 1000, 2)
                 yield Answer(step_ans, "synthesizer", 0, None, [], tool_used="explainer", latency_ms=lat, resolved_prompt=question)
                 return
+
+        # 0c. Deterministic Agent Tools: Symbolic Mathematical Reasoning
+        math_ans = solve_math_question(raw_question)
+        if math_ans is not None:
+            yield math_ans
+            lat = round((time.perf_counter() - t0) * 1000, 2)
+            yield Answer(math_ans, "tool", 0, None, [], tool_used="math", latency_ms=lat, resolved_prompt=question)
+            return
 
         # 1. Deterministic Agent Tools: Safe Math Evaluation
         val = safe_math_eval(raw_question)
