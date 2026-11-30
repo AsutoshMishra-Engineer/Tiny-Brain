@@ -148,6 +148,8 @@ class SessionStore:
             return False
 
 
+# Turns of the current chat passed to the engine, so follow-ups stay on topic until the user ends the chat.
+CHAT_CONTEXT_TURNS = 8
 DATA_DIR = ROOT / "data"
 session_store = SessionStore(DATA_DIR / "sessions.json")
 
@@ -241,7 +243,7 @@ def generate_text(req: GenerateRequest, request: Request):
     check_rate_limit(request)
     hist = req.history
     if req.session_id:
-        hist = session_store.get_history(req.session_id, max_turns=3)
+        hist = session_store.get_history(req.session_id, max_turns=CHAT_CONTEXT_TURNS)
     try:
         a = engine.answer(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
                           req.allow_generated, history=hist, user_name=req.user_name)
@@ -259,7 +261,7 @@ def stream_text(req: GenerateRequest, request: Request):
     check_rate_limit(request)
     hist = req.history
     if req.session_id:
-        hist = session_store.get_history(req.session_id, max_turns=3)
+        hist = session_store.get_history(req.session_id, max_turns=CHAT_CONTEXT_TURNS)
 
     def events():
         try:

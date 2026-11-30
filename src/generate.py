@@ -146,8 +146,8 @@ def main(argv=None):
             # Update rolling context window (last 6 items = 3 turns)
             history.append({"role": "user", "content": prompt})
             history.append({"role": "assistant", "content": final_answer.completion})
-            if len(history) > 6:
-                history = history[-6:]
+            if len(history) > 16:  # 8 turns: enough for a follow-up chain to keep its topic
+                history = history[-16:]
 
         print()
 

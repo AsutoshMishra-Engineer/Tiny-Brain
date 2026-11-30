@@ -1,0 +1,165 @@
+# Tests for conversation chaining: follow-ups stay on the current topic until the user ends the chat.
+from pathlib import Path
+
+import pytest
+
+from src.conversation import (
+    Context,
+    build_context,
+    extract_subject,
+    is_follow_up,
+    is_terminate,
+    resolve,
+    since_last_reset,
+)
+from src.inference import TERMINATE_ANSWER, Engine
+from src.synthesizer import synthesize_code
+from src.theory import synthesize_theory
+
+engine = Engine(corpus_dir=Path("data/corpus"), checkpoint_path=Path("checkpoints/best_model.pt"))
+
+
+def chat(messages):
+    """Run messages through the engine as one chat; returns the list of answers."""
+    history, answers = [], []
+    for m in messages:
+        a = engine.answer(m, history=history[-16:])
+        answers.append(a)
+        history += [{"role": "user", "content": m}, {"role": "assistant", "content": a.completion}]
+    return answers
+
+
+# ---------------------------------------------------------------- ending a chat
+
+@pytest.mark.parametrize("text", ["end chat", "End the chat.", "new topic", "change the topic", "start over",
+                                  "that's all", "thats it for now", "I'm done", "bye", "Goodbye", "see you later",
+                                  "thank you, that's all", "stop", "reset the conversation", "new chat please",
+                                  "end task", "let's move on"])
+def test_terminate_phrases(text):
+    assert is_terminate(text)
+
+
+@pytest.mark.parametrize("text", ["how do I stop a thread in java", "what is a new chat app", "thank you",
+                                  "explain the end to end principle", "done callbacks in javascript", "thanks"])
+def test_not_terminate(text):
+    assert not is_terminate(text)
+
+
+def test_since_last_reset_keeps_only_the_current_topic():
+    h = [{"role": "user", "content": "What is TCP?"}, {"role": "assistant", "content": "..."},
+         {"role": "user", "content": "end chat"}, {"role": "assistant", "content": TERMINATE_ANSWER},
+         {"role": "user", "content": "What is Docker?"}, {"role": "assistant", "content": "..."}]
+    assert [t["content"] for t in since_last_reset(h)] == ["What is Docker?", "..."]
+
+
+# ---------------------------------------------------------------- resolving follow-ups
+
+def test_extract_subject():
+    assert extract_subject("What is TCP?") == "TCP"
+    assert extract_subject("explain the CAP theorem") == "the CAP theorem"
+    assert extract_subject("binary search in python") == "binary search"
+    assert extract_subject("How does a transistor work?") == "transistor"
+    assert extract_subject("What are the advantages of TCP?") == "TCP"
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("what are its advantages?", "What are the advantages of TCP?"),
+    ("advantages", "What are the advantages of TCP?"),
+    ("and disadvantages?", "What are the disadvantages of TCP?"),
+    ("give me a real world example", "Give an example of TCP."),
+    ("how is it different from UDP?", "What is the difference between TCP and UDP?"),
+    ("tcp vs udp", "tcp vs udp"),
+    ("compare it with UDP", "What is the difference between TCP and UDP?"),
+    ("how does it work?", "How does TCP work?"),
+    ("who invented it?", "Who invented TCP?"),
+    ("its history", "What is the history of TCP?"),
+    ("tell me more", "Explain TCP in more detail."),
+    ("what if a packet is lost?", "In TCP: what if a packet is lost?"),
+    ("what about UDP?", "What is UDP?"),
+])
+def test_resolve_follow_ups(text, expected):
+    assert resolve(text, Context(subject="TCP")).question == expected
+
+
+def test_what_about_carries_the_aspect_over():
+    ctx = Context(subject="TCP", intent="advantages")
+    assert resolve("what about UDP?", ctx).question == "What are the advantages of UDP?"
+
+
+def test_standalone_questions_are_not_follow_ups():
+    for q in ["What is UDP?", "what are the advantages of python?", "binary search in python",
+              "explain the master theorem"]:
+        assert not is_follow_up(q), q
+        assert not resolve(q, Context(subject="TCP")).is_follow_up, q
+
+
+def test_context_follows_the_chain_and_new_questions_switch_topic():
+    h = [{"role": "user", "content": "What is TCP?"}, {"role": "assistant", "content": "TCP is ..."},
+         {"role": "user", "content": "what are its advantages?"}, {"role": "assistant", "content": "..."},
+         {"role": "user", "content": "explain simpler"}, {"role": "assistant", "content": "..."}]
+    assert build_context(h).subject == "TCP"
+    h += [{"role": "user", "content": "What is Docker?"}, {"role": "assistant", "content": "Docker ..."}]
+    assert build_context(h).subject == "Docker"
+    h += [{"role": "user", "content": "end chat"}, {"role": "assistant", "content": TERMINATE_ANSWER}]
+    assert build_context(h) is None
+
+
+def test_topic_survives_a_short_history_window():
+    # The question that started the topic is gone, but the generated answer heading names it.
+    h = [{"role": "assistant", "content": "### Binary Search: Complexity\n\n- **Time Complexity**: `O(log n)`"}]
+    ctx = build_context(h)
+    assert ctx.kind == "code" and ctx.key == "binary_search"
+
+
+# ---------------------------------------------------------------- the engine end to end
+
+def test_engine_chain_with_curated_answers():
+    a = chat(["What is TCP?", "how is it different from UDP?", "end chat", "what are its advantages?"])
+    assert a[1].source == "knowledge" and a[1].matched_question == "What is the difference between TCP and UDP?"
+    assert a[2].source == "command" and a[2].completion.startswith("Task ended")
+    assert a[3].source == "context" and "no topic yet" in a[3].completion  # the old topic is gone
+
+
+def test_engine_aspect_follow_up_never_gets_the_wrong_curated_answer():
+    a = chat(["What is Docker?", "advantages"])
+    assert a[1].resolved_prompt == "What are the advantages of Docker?"
+    # The plain "What is Docker?" answer does not answer "advantages", so it is not reused.
+    assert a[1].matched_question != "What is Docker?"
+
+
+def test_engine_theory_follow_ups_answer_from_the_topic():
+    a = chat(["What is Ohm's law?", "give an example", "what is the formula?", "why?", "explain simpler"])
+    assert a[1].source == "context" and a[1].completion.startswith("### Ohm's Law: Worked Example")
+    assert a[2].completion.startswith("### Ohm's Law: Formula") and "V = I x R" in a[2].completion
+    assert a[3].source == "reasoning" and a[3].completion.startswith("### Why It Works: Ohm's Law")
+    assert a[4].completion.startswith("### Ohm's Law: Simple Explanation")
+
+
+def test_engine_code_follow_ups():
+    a = chat(["binary search in python", "in java", "what is its time complexity?", "show me another approach"])
+    assert a[1].tool_used == "converter" and "```java" in a[1].completion
+    assert a[2].completion.startswith("### Binary Search: Complexity") and "O(log n)" in a[2].completion
+    assert a[3].completion.startswith("### Binary Search: Another Approach")
+    # Stays in the language the user switched to, or says plainly that it is not available there.
+    assert "```java" in a[3].completion or "not available in Java" in a[3].completion
+
+
+def test_engine_follow_up_does_not_repeat_the_same_answer():
+    first = synthesize_code("binary search in python")
+    history = [{"role": "user", "content": "binary search in python"}, {"role": "assistant", "content": first}]
+    a = engine.answer("what if the array is not sorted?", history=history)
+    assert a.resolved_prompt == "In binary search: what if the array is not sorted?"
+    assert a.completion != first
+
+
+def test_engine_tell_me_more_after_a_theory_answer_is_not_a_repeat():
+    history = [{"role": "user", "content": "explain the CAP theorem"},
+               {"role": "assistant", "content": synthesize_theory("cap_theorem")}]
+    a = engine.answer("tell me more", history=history)
+    assert a.completion.strip() != synthesize_theory("cap_theorem").strip()
+    assert a.resolved_prompt == "Explain the CAP theorem in more detail."
+
+
+def test_greeting_and_plain_questions_still_work_without_history():
+    assert engine.answer("What is TCP?").source == "knowledge"
+    assert engine.answer("advantages").source == "context"  # no topic: asks which topic

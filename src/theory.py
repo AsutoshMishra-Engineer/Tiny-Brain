@@ -1110,10 +1110,11 @@ def detect_theory_topic(text: str) -> Optional[str]:
 
 def detect_theory_answer(text: str) -> Optional[str]:
     """Recognises an answer this module produced (it starts with '### <title>'), so follow-ups find their topic."""
-    first = (text or "").lstrip().split("\n", 1)[0]
+    first = (text or "").lstrip().split("\n", 1)[0].strip()
     for key, topic in THEORY_TOPICS.items():
-        if first in (f"### {topic['title']}", f"### {topic['title']}: Simple Explanation",
-                     f"### Why It Works: {topic['title']}"):
+        title = topic["title"]
+        # Also "### <title>: <section>" headings from conversation follow-ups (src/conversation.py).
+        if first in (f"### {title}", f"### Why It Works: {title}") or first.startswith(f"### {title}: "):
             return key
     return None
 

@@ -837,14 +837,9 @@
       const extras = aiMsgDiv.querySelector(".msg-extra");
       const done = () => { busy = false; sendBtn.disabled = false; promptInput.focus(); };
 
-      // Topic discipline: end current chat or start new chat command
-      if (/^(?:end\s+(?:chat|task)|finish\s+(?:task|chat)|reset\s+(?:task|chat)|stop\s+task|new\s+chat)\b/i.test(prompt)) {
-        textContainer.textContent = "Task ended. This chat session is closed. I have cleared the conversational context. You can ask your new topic below or click '+ New Chat'.";
-        sessionId = newSessionId();
-        renderHistory();
-        done();
-        return;
-      }
+      // Conversation chain: every message continues the current topic until the user ends the chat
+      // ("end chat", "new topic", "that's all", "bye", ...). The server recognises those phrases.
+      const chatContext = recentChatContext();
 
       try {
         const response = await postGenerate(prompt);
@@ -856,7 +851,9 @@
         if (data.source === "fallback") {
           textContainer.textContent = "Searching for the best answer...";
           try {
-            const aiFallbackBody = { prompt: prompt };
+            // Send the follow-up as the full question the server resolved ("advantages?" becomes
+            // "What are the advantages of Docker?") together with the recent turns of this chat.
+            const aiFallbackBody = { prompt: data.resolved_prompt || prompt, history: chatContext };
             if (auth && auth.name) aiFallbackBody.user_name = auth.name;
             const aiRes = await fetch(AI_FALLBACK_URL, {
               method: "POST",
@@ -885,6 +882,8 @@
 
         const text = data.completion || "No output generated.";
         saveTurn(prompt, text, data);
+        // "end chat" and similar: the next message starts a new conversation with a fresh topic.
+        if (data.source === "command") { sessionId = newSessionId(); renderHistory(); }
         renderToolBadge(aiMsgDiv, data.tool_used);
         textContainer.textContent = "";
 
@@ -1231,6 +1230,16 @@
     function titleFrom(prompt) {
       const t = prompt.replace(/\s+/g, " ").trim();
       return t.length > 48 ? t.slice(0, 45).trimEnd() + "..." : t;
+    }
+
+    // The latest turns of the current chat, for the AI fallback, so it can read follow-ups in context.
+    function recentChatContext() {
+      const conv = conversations.find((c) => c.id === sessionId);
+      if (!conv || !Array.isArray(conv.messages)) return [];
+      return conv.messages.slice(-12).map((m) => ({
+        role: m.role === "user" ? "user" : "assistant",
+        content: String(m.text || "").slice(0, 1200),
+      }));
     }
 
     function saveTurn(prompt, text, data) {

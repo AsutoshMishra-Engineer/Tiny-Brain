@@ -30,7 +30,7 @@ async function handleAIFallback(request, env) {
   }
 
   try {
-    const { prompt, user_name } = await request.json();
+    const { prompt, user_name, history } = await request.json();
 
     if (!prompt || typeof prompt !== "string" || prompt.trim().length === 0) {
       return new Response(
@@ -40,6 +40,14 @@ async function handleAIFallback(request, env) {
     }
 
     const cleanPrompt = prompt.trim().slice(0, 800);
+    // Earlier turns of the same chat (at most 12 messages, each trimmed), so follow-up questions
+    // are answered in the context of the current topic. Only user/assistant text is accepted.
+    const priorTurns = Array.isArray(history)
+      ? history
+          .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
+          .slice(-12)
+          .map((m) => ({ role: m.role, content: m.content.trim().slice(0, 1200) }))
+      : [];
 
     // Build a focused system prompt for an engineering assistant
     const systemPrompt = [
@@ -51,7 +59,8 @@ async function handleAIFallback(request, env) {
       "4. For greetings or casual messages: respond warmly and briefly as a helpful assistant.",
       "5. Keep answers concise and practical. Do not write essays.",
       "6. If you are not confident in an answer, say so honestly.",
-      user_name ? `7. The user's name is ${user_name}. Use it naturally when appropriate.` : "",
+      "7. Earlier messages of this chat are included. Treat short follow-up questions as being about the current topic of the conversation.",
+      user_name ? `8. The user's name is ${user_name}. Use it naturally when appropriate.` : "",
     ].filter(Boolean).join("\n");
 
     let completion = "";
@@ -61,6 +70,7 @@ async function handleAIFallback(request, env) {
       const response = await env.AI.run("@cf/qwen/qwen2.5-coder-32b-instruct", {
         messages: [
           { role: "system", content: systemPrompt },
+          ...priorTurns,
           { role: "user", content: cleanPrompt },
         ],
         max_tokens: 1024,
@@ -72,6 +82,7 @@ async function handleAIFallback(request, env) {
       const fallbackResponse = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
         messages: [
           { role: "system", content: systemPrompt },
+          ...priorTurns,
           { role: "user", content: cleanPrompt },
         ],
         max_tokens: 1024,

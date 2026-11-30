@@ -20,6 +20,7 @@ from src.synthesizer import (
     synthesize_simplification,
     detect_coding_topic,
     synthesize_code,
+    synthesize_code_for_topic,
     LANG_ALIASES,
     SOLUTIONS,
 )
@@ -33,6 +34,18 @@ from src.theory import (
 )
 from src.reasoning import CODE_WHY, is_why_request
 from src.math_solver import solve_math_question
+from src.conversation import (
+    NO_TOPIC_ANSWER,
+    answer_follow_up,
+    needs_topic,
+    build_context,
+    curated_answer_fits,
+    detect_code_answer,
+    is_follow_up,
+    is_terminate,
+    resolve,
+    since_last_reset,
+)
 from src.model import TinyBrain
 from src.tokenizer import Tokenizer
 
@@ -40,21 +53,7 @@ from src.tokenizer import Tokenizer
 CODE_REQUEST = re.compile(r"\b(?:code|coding\s+in|program|programs|script|python|javascript|java|cpp|"
                           r"implement|sketch)\b|\bc\+\+", re.I)  # "c++" ends in "+", so \b cannot follow it
 
-# Headings that start every generated code answer, mapped back to the topic key.
-_CODE_ANSWER_HEADINGS = ("### Intuition & Approach: ", "### Simplified Beginner Version: ",
-                         "### Step-by-Step Logic Walkthrough: ", "### Why It Works: ")
-
-
-def detect_code_answer(text: str) -> Optional[str]:
-    """Topic key of a generated code answer, recognised by its first heading line."""
-    first = (text or "").lstrip().split("\n", 1)[0].strip()
-    for prefix in _CODE_ANSWER_HEADINGS:
-        if first.startswith(prefix):
-            title = first[len(prefix):].strip()
-            for key, entry in SOLUTIONS.items():
-                if entry.get("title") == title:
-                    return key
-    return None
+TERMINATE_ANSWER = "Task ended. Your next question will start a fresh topic."
 
 
 def find_last_topic(history: Optional[List[dict]]) -> Tuple[Optional[str], Optional[str]]:
@@ -74,7 +73,7 @@ def find_last_topic(history: Optional[List[dict]]) -> Tuple[Optional[str], Optio
             if key and key in CODE_WHY:
                 return "code", key
             continue
-        if is_why_request(content) or is_simpler_request(content):
+        if is_why_request(content) or is_simpler_request(content) or is_follow_up(content):
             continue  # a follow-up of its own; the topic is further back
         key = detect_coding_topic(content)
         if key and key in CODE_WHY:
@@ -408,14 +407,30 @@ class Engine:
     def _run(self, prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history=None, user_name=None) -> Iterator[object]:
         t0 = time.perf_counter()
         raw_question = strip_role_prefixes(prompt)
-        question = resolve_context(raw_question, history)
+        # Conversation chain: everything since the last "end chat" is one topic. A follow-up such as
+        # "advantages?" or "how is it different from UDP?" becomes a full question about that topic.
+        history = since_last_reset(history)
+        ctx = build_context(history) if history else None
+        follow = resolve(raw_question, ctx)
+        question = follow.question if follow.is_follow_up else raw_question
 
-        # 0a. Conversational Session & Task Commands
-        if re.match(r"^(?:end\s+(?:chat|task)|finish\s+(?:task|chat)|reset\s+(?:task|chat)|stop\s+task|new\s+chat)\b", raw_question.strip().lower()):
-            ans = "Task ended. I have closed this conversation context. You can start a fresh topic or click '+ New Chat' anytime!"
+        # 0a. Conversational Session & Task Commands: end the chain.
+        if is_terminate(raw_question):
+            ans = TERMINATE_ANSWER
+            if re.match(r"^(?:bye|goodbye|good\s+bye|see\s+you)", raw_question.strip(), re.I):
+                ans = "Goodbye! " + ans
             yield ans
             lat = round((time.perf_counter() - t0) * 1000, 2)
             yield Answer(ans, "command", 0, None, [], tool_used="command", latency_ms=lat, resolved_prompt=question)
+            return
+
+        # A follow-up such as "what are its advantages?" when the chat has no topic yet (for example
+        # right after "end chat"): ask for the topic instead of guessing.
+        if needs_topic(raw_question, ctx):
+            yield NO_TOPIC_ANSWER
+            lat = round((time.perf_counter() - t0) * 1000, 2)
+            yield Answer(NO_TOPIC_ANSWER, "context", 0, None, [], tool_used="context", latency_ms=lat,
+                         resolved_prompt=question)
             return
 
         # 0b. Personalized User Greeting (Formal vs Casual Adaptability & Real-Time Aware)
@@ -464,10 +479,25 @@ class Engine:
                 yield Answer(ans, "theory", 0, None, [], tool_used="theory_simple", latency_ms=lat, resolved_prompt=question)
                 return
 
+        # 0b2b. Conversation follow-up about a known theory or code topic: answer from the matching
+        # section of that topic (its worked example, formula, complexity, another approach, ...).
+        if follow.is_follow_up:
+            ans = answer_follow_up(follow, ctx)
+            if ans:
+                yield ans
+                lat = round((time.perf_counter() - t0) * 1000, 2)
+                yield Answer(ans, "context", 0, None, [], tool_used="context", latency_ms=lat, resolved_prompt=question)
+                return
+        # A follow-up must not just repeat the full answer about the topic it is following up on.
+        repeat_key = ctx.key if (follow.is_follow_up and ctx and follow.intent not in ("about", "language", "meta")) else None
+
         # 0b3. Theory explainer: detailed answers for electrical, electronics, IoT and logical reasoning.
         # Requests for code ("MQTT client in Python") are left to the code paths.
-        theory_topic = detect_theory_topic(raw_question)
-        if theory_topic and not detect_coding_topic(raw_question) and not CODE_REQUEST.search(raw_question):
+        theory_q = question if follow.is_follow_up else raw_question
+        theory_topic = detect_theory_topic(theory_q)
+        if theory_topic == repeat_key:
+            theory_topic = None
+        if theory_topic and not detect_coding_topic(theory_q) and not CODE_REQUEST.search(theory_q):
             ans = synthesize_theory(theory_topic)
             yield ans
             lat = round((time.perf_counter() - t0) * 1000, 2)
@@ -511,7 +541,7 @@ class Engine:
                             break
 
                 if last_topic:
-                    conv_ans = synthesize_code(f"{last_topic} in {target_lang}")
+                    conv_ans = synthesize_code_for_topic(last_topic, target_lang)
                     if conv_ans:
                         yield conv_ans
                         lat = round((time.perf_counter() - t0) * 1000, 2)
@@ -606,7 +636,10 @@ class Engine:
 
         # 3. Knowledge Base Curated Retrieval
         if use_knowledge:
-            match = self.knowledge.find(question)
+            # "tell me more" and "what if ..." follow-ups need a fresh answer, not a curated one again.
+            match = None if follow.intent in ("more", "what_if") else self.knowledge.find(question)
+            if match and not curated_answer_fits(follow, match.question, match.answer):
+                match = None  # e.g. "advantages of Docker?" must not get the plain "What is Docker?" answer
             if match:
                 yield match.answer
                 lat = round((time.perf_counter() - t0) * 1000, 2)
@@ -615,6 +648,8 @@ class Engine:
 
         # 4. Intelligent Code & Humane Persona Synthesizer
         synth_res = synthesize_response(question)
+        if synth_res and repeat_key and detect_coding_topic(question) == repeat_key:
+            synth_res = None  # do not repeat the same code answer for a follow-up such as "what if ..."
         if synth_res:
             ans_text, category = synth_res
             yield ans_text

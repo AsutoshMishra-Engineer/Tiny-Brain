@@ -2942,8 +2942,14 @@ def synthesize_code(query: str) -> Optional[str]:
     topic = detect_coding_topic(query)
     if not topic or topic not in SOLUTIONS:
         return None
+    return synthesize_code_for_topic(topic, _detect_lang(query))
 
-    lang = _detect_lang(query)
+
+def synthesize_code_for_topic(topic: str, lang: str = "python") -> Optional[str]:
+    """The formatted solution for a known topic key, in the requested language when available."""
+    if topic not in SOLUTIONS:
+        return None
+    lang = LANG_ALIASES.get((lang or "python").lower(), (lang or "python").lower())
     if topic == "sql_window_functions":
         lang = "sql"
     elif topic == "bash_automation":
