@@ -4,6 +4,8 @@
 import re
 from typing import Optional
 
+from src.reasoning import REASONING_TOPICS, THEORY_WHY
+
 THEORY_TOPICS = {
     # ------------------------------------------------------------------
     # Basic Electrical & Electronics
@@ -1008,7 +1010,7 @@ For the famous two-guards puzzle, ask either guard "What would the other guard s
         "title": "Find the Heavier Ball with a Balance (9 Balls, 2 Weighings)",
         "category": "Logical Reasoning",
         "patterns": [r"\b(?:odd|heavy|heavier|lighter|fake|counterfeit|defective)\s+(?:ball|coin)s?\b",
-                     r"\b(?:8|9|eight|nine|12|twelve)\s+(?:balls|coins)\b", r"\bbalance\s+(?:scale\s+)?(?:puzzle|problem)\b",
+                     r"\b(?:8|9|eight|nine)\s+(?:balls|coins)\b", r"\bbalance\s+(?:scale\s+)?(?:puzzle|problem)\b",
                      r"\bminimum\s+(?:number\s+of\s+)?weighings?\b"],
         "detailed": """Nine balls look identical, but one is slightly heavier. Using a balance scale only twice, find the heavy ball.
 
@@ -1076,6 +1078,12 @@ Example: 1 January 2024 is a Monday. What day is 1 March 2024?
     },
 }
 
+# Reasoning topics (src/reasoning.py) go first so their specific patterns, such as "12 coins",
+# win over the broader ones here. Every topic then gets its "why" proof.
+THEORY_TOPICS = {**REASONING_TOPICS, **THEORY_TOPICS}
+for _key, _why in THEORY_WHY.items():
+    THEORY_TOPICS[_key]["why"] = _why
+
 
 def _normalize(text: str) -> str:
     """Lowercase, drop apostrophes ("ohm's" -> "ohms"), and turn other punctuation into spaces."""
@@ -1093,6 +1101,8 @@ def detect_theory_topic(text: str) -> Optional[str]:
     if not q:
         return None
     for key, topic in THEORY_TOPICS.items():
+        if any(re.search(p, q) for p in topic.get("exclude", ())):
+            continue
         if any(re.search(p, q) for p in topic["patterns"]):
             return key
     return None
@@ -1102,7 +1112,8 @@ def detect_theory_answer(text: str) -> Optional[str]:
     """Recognises an answer this module produced (it starts with '### <title>'), so follow-ups find their topic."""
     first = (text or "").lstrip().split("\n", 1)[0]
     for key, topic in THEORY_TOPICS.items():
-        if first == f"### {topic['title']}" or first == f"### {topic['title']}: Simple Explanation":
+        if first in (f"### {topic['title']}", f"### {topic['title']}: Simple Explanation",
+                     f"### Why It Works: {topic['title']}"):
             return key
     return None
 
@@ -1141,3 +1152,11 @@ def synthesize_theory_simple(key: str) -> Optional[str]:
         f"### {topic['title']}: Simple Explanation\n\n"
         f"{topic['simple'].strip()}\n"
     )
+
+
+def synthesize_theory_why(key: str) -> Optional[str]:
+    """The proof or logical argument behind a theory answer, for "why?" follow-ups."""
+    topic = THEORY_TOPICS.get(key)
+    if not topic or not topic.get("why"):
+        return None
+    return f"### Why It Works: {topic['title']}\n\n{topic['why'].strip()}\n"

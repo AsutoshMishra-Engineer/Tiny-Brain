@@ -10,7 +10,7 @@ import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Iterator, List, Optional
+from typing import Iterator, List, Optional, Tuple
 
 import torch
 
@@ -29,13 +29,60 @@ from src.theory import (
     is_simpler_request,
     synthesize_theory,
     synthesize_theory_simple,
+    synthesize_theory_why,
 )
+from src.reasoning import CODE_WHY, is_why_request
 from src.model import TinyBrain
+from src.tokenizer import Tokenizer
 
 # A question that asks for code goes to the code paths, not the theory explainer.
-CODE_REQUEST = re.compile(r"\b(?:code|coding\s+in|program|programs|script|python|javascript|java|c\+\+|cpp|"
-                          r"implement|sketch)\b", re.I)
-from src.tokenizer import Tokenizer
+CODE_REQUEST = re.compile(r"\b(?:code|coding\s+in|program|programs|script|python|javascript|java|cpp|"
+                          r"implement|sketch)\b|\bc\+\+", re.I)  # "c++" ends in "+", so \b cannot follow it
+
+# Headings that start every generated code answer, mapped back to the topic key.
+_CODE_ANSWER_HEADINGS = ("### Intuition & Approach: ", "### Simplified Beginner Version: ",
+                         "### Step-by-Step Logic Walkthrough: ", "### Why It Works: ")
+
+
+def detect_code_answer(text: str) -> Optional[str]:
+    """Topic key of a generated code answer, recognised by its first heading line."""
+    first = (text or "").lstrip().split("\n", 1)[0].strip()
+    for prefix in _CODE_ANSWER_HEADINGS:
+        if first.startswith(prefix):
+            title = first[len(prefix):].strip()
+            for key, entry in SOLUTIONS.items():
+                if entry.get("title") == title:
+                    return key
+    return None
+
+
+def find_last_topic(history: Optional[List[dict]]) -> Tuple[Optional[str], Optional[str]]:
+    """The most recent theory or coding topic in the conversation, as ("theory" | "code", key).
+
+    Assistant answers are recognised by their headings. The search stops at the most recent user
+    question that has no recognisable topic, so "why?" is never answered about an older topic.
+    """
+    for turn in reversed(history or []):
+        content = turn.get("content", "") or ""
+        role = turn.get("role")
+        if role != "user":
+            key = detect_theory_answer(content)
+            if key:
+                return "theory", key
+            key = detect_code_answer(content)
+            if key and key in CODE_WHY:
+                return "code", key
+            continue
+        if is_why_request(content) or is_simpler_request(content):
+            continue  # a follow-up of its own; the topic is further back
+        key = detect_coding_topic(content)
+        if key and key in CODE_WHY:
+            return "code", key
+        key = detect_theory_topic(content)
+        if key:
+            return "theory", key
+        return None, None
+    return None, None
 
 ROOT = Path(__file__).resolve().parent.parent
 FALLBACK_ANSWER = (
@@ -382,6 +429,21 @@ class Engine:
             yield ans
             lat = round((time.perf_counter() - t0) * 1000, 2)
             yield Answer(ans, "greeting", 0, None, [], tool_used="greeting", latency_ms=lat, resolved_prompt=question)
+            return
+
+        # 0b1. "Why?" follow-up: the invariant or proof behind the previous coding or theory answer.
+        if history and is_why_request(raw_question):
+            kind, key = find_last_topic(history)
+            if kind == "theory":
+                ans = synthesize_theory_why(key)
+            elif kind == "code":
+                ans = f"### Why It Works: {SOLUTIONS[key]['title']}\n\n{CODE_WHY[key].strip()}\n"
+            else:
+                ans = ("I can explain the reasoning behind the coding and theory answers I generate, "
+                       "but I do not have a worked proof for the previous answer yet.")
+            yield ans
+            lat = round((time.perf_counter() - t0) * 1000, 2)
+            yield Answer(ans, "reasoning", 0, None, [], tool_used="why", latency_ms=lat, resolved_prompt=question)
             return
 
         # 0b2. Theory "explain simpler" follow-up: if the latest topic in the conversation is a
