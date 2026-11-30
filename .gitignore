@@ -15,17 +15,32 @@ checkpoints/*.tmp
 checkpoints/latest_model.pt
 *.pt.tmp
 
-# Environment variables & secrets
+# Environment variables, credentials & secrets
 .env
-.env.local
+.env.*
+.dev.vars
+*.secret
+*.token
+*.key
+*.pem
+*.pfx
+*.p12
+credentials.json
+service_account.json
 *.log
 
-# Cloudflare Tunnel Binary
+# Binaries & Executables
 cloudflared.exe
 *.exe
 
-# Cloudflare Wrangler cache
+# Cloudflare Wrangler cache & local states
 .wrangler/
+
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # OS generated files
 .DS_Store

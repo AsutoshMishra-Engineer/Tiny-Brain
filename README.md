@@ -193,6 +193,21 @@ venv\Scripts\python.exe -m pytest -q
 
 ---
 
-## License
+## Security & Token Protection
 
-MIT License. Free and open source for educational and commercial use.
+Tiny Brains strictly separates secrets and deployment credentials from the codebase.
+- **No Embedded Credentials**: No API keys, Cloudflare tokens, or database credentials are kept in this repository.
+- **Account Isolation**: Cloning or inspecting this repository does not give access to the author's Cloudflare account or AI quotas.
+- For complete details on secret isolation and vulnerability reporting, see [SECURITY.md](SECURITY.md).
+
+---
+
+## License & Intellectual Property Protection
+
+Copyright (c) 2026 **Asutosh Mishra**. All Rights Reserved.
+
+This project is licensed under the **Tiny Brains Source-Available & Evaluation License (v1.0)**.
+- **Permitted**: Anyone is free to read, inspect, audit, benchmark, and run the software locally for personal educational and evaluation purposes.
+- **Prohibited**: Commercial exploitation, unauthorized SaaS hosting, redistribution, rebranding, and code piracy without express written authorization are strictly forbidden.
+
+See [LICENSE](LICENSE) for the full legal terms.

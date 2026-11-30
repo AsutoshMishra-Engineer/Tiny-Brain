@@ -1,0 +1,43 @@
+# Tiny Brains Source-Available & Evaluation License (Version 1.0)
+
+Copyright (c) 2026 Asutosh Mishra. All Rights Reserved.
+
+---
+
+### 1. Purpose & Scope
+This software, including its neural network architecture, algorithm synthesizer catalog, domain theory explainer, conversational engine, training corpus, and web interface (collectively referred to as the "Software"), is proprietary intellectual property created by Asutosh Mishra.
+
+This License is granted to the public strictly to allow any individual to **read, inspect, audit, benchmark, and evaluate** the Software for non-commercial educational and academic evaluation purposes.
+
+---
+
+### 2. Permitted Uses (What You CAN Do)
+Subject to the terms and conditions of this License, you are granted a non-exclusive, non-transferable, royalty-free license to:
+1. **Public Inspection & Code Review**: View, read, and examine the complete source code on GitHub.
+2. **Personal & Educational Evaluation**: Clone and run the Software locally on your own personal device solely for private educational, learning, and academic research purposes.
+3. **Academic Citation**: Reference and cite the architectural findings or benchmark results in academic papers, student project reviews, or portfolio reviews, provided full attribution is given to the author (Asutosh Mishra).
+
+---
+
+### 3. Prohibited Uses (What You CANNOT Do - Anti-Piracy Restrictions)
+Except as expressly authorized under Section 2, all other rights are reserved by the Copyright Holder. You are strictly PROHIBITED from:
+1. **No Commercial Use or Exploitation**: You may NOT sell, resell, lease, sublicense, or monetize the Software or any portion thereof, either directly or as part of a product, service, course, or dataset.
+2. **No Unauthorized Hosted Service / SaaS**: You may NOT deploy, host, or execute this Software (or any derivative or modified version) as a public or commercial online service, web application, API, or software-as-a-service (SaaS) platform without prior written consent from the author.
+3. **No Plagiarism or Rebranding (Anti-Piracy)**: You may NOT remove, alter, or obscure any copyright notices, author credits, trademarks, or disclaimers. You may NOT present, rebrand, or submit this project or its synthesized algorithms as your own original work.
+4. **No Bulk Redistribution or Mirroring**: You may NOT re-host, mirror, or publish standalone compiled distributions, binary packages, or derived source forks on package registries (such as PyPI, npm) or competing repositories without express attribution and written consent.
+5. **No Model Weight Extraction for Commercial Training**: You may NOT harvest, scrape, or extract the proprietary curated corpus files or model weights to train or fine-tune commercial closed-source language models.
+
+---
+
+### 4. Enforcement & Intellectual Property Protection
+Any unauthorized copying, distribution, commercial hosting, or plagiarism of this Software constitutes copyright infringement and a breach of this License. The Copyright Holder reserves all rights under international copyright treaties (including the Berne Convention and DMCA) to issue immediate takedown notices, request domain blocking, and seek civil damages against infringing parties.
+
+---
+
+### 5. Disclaimer of Warranty
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+---
+
+For licensing inquiries, commercial permissions, or collaborative requests, contact the repository owner via official GitHub channels:
+https://github.com/AsutoshMishra-Engineer/Tiny-Brain
