@@ -113,7 +113,7 @@ def load_existing_corpus_questions(corpus_dir: Path = CORPUS_DIR) -> Set[str]:
     seen = set()
     if not corpus_dir.exists():
         return seen
-    for p in corpus_dir.glob("*.txt"):
+    for p in sorted(corpus_dir.rglob("*.txt"), key=lambda p: p.as_posix()):
         for line in p.read_text(encoding="utf-8").splitlines():
             line = line.strip()
             if line.startswith("Human: "):

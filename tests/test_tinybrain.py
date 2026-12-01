@@ -130,8 +130,10 @@ def test_old_checkpoint_with_mask_buffer_loads(small_model):
 
 
 # ---------------------------------------------------------------- dataset
-def test_training_text_fills_placeholders_and_drops_comments():
-    text = load_training_text(CORPUS, {"params": "123", "layers": 4, "heads": 6, "d_model": 1, "block_size": 2})
+def test_training_text_fills_placeholders_and_drops_comments(tmp_path):
+    sample = tmp_path / "sample.txt"
+    sample.write_text("# comment line\nHuman: test\nTiny Brain: Loaded {params} items.\n", encoding="utf-8")
+    text = load_training_text(tmp_path, {"params": "123", "layers": 4, "heads": 6, "d_model": 1, "block_size": 2})
     assert "{params}" not in text and "123" in text
     assert not any(line.startswith("#") for line in text.splitlines())
 
@@ -243,7 +245,7 @@ def test_corpus_quality():
         sentences = [s.strip() for s in re.split(r"[.!?]+", t) if s.strip()]
         return len(sentences)
 
-    for p in sorted(CORPUS.glob("*.txt")):
+    for p in sorted(CORPUS.rglob("*.txt"), key=lambda x: x.as_posix()):
         lines = p.read_text(encoding="utf-8").splitlines()
         for ln, line in enumerate(lines, 1):
             for ch in line:
@@ -277,9 +279,19 @@ def test_corpus_quality():
             assert 1 <= sc <= 3, f"{p.name}:{ln} sentence count {sc} not in [1, 3]: {a[:60]}"
 
 
-def test_placeholders_are_filled(kb):
-    assert "1,000" in kb.find("how many parameters do you have").answer
-    assert "{" not in kb.find("what is tiny brain").answer
+def test_placeholders_are_filled(tmp_path):
+    sub = tmp_path / "branch"
+    sub.mkdir()
+    (sub / "test.txt").write_text("Human: test size\nTiny Brain: Configured with {params} items.\n", encoding="utf-8")
+    local_kb = KnowledgeBase.from_directory(tmp_path, facts={"params": "1,000"})
+    assert "1,000" in local_kb.find("test size").answer
+
+
+def test_identity_does_not_leak_internal_details(kb):
+    for q in ["what is tiny brain", "how were you made", "what contents made you", "how do i train you"]:
+        ans = kb.find(q).answer.lower()
+        for forbidden in ["pytorch", "data/corpus", "checkpoints", "uvicorn", "src.train"]:
+            assert forbidden not in ans, f"{q!r} leaked {forbidden!r}"
 
 
 def test_suggestions_for_near_misses(kb):

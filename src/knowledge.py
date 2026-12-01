@@ -289,11 +289,12 @@ def parse_corpus_text(text: str, source: str = "") -> List[QAPair]:
 
 
 def load_corpus_files(corpus_dir: Path) -> List[Tuple[str, str]]:
-    """Return (filename, text) for every .txt file in corpus_dir, sorted by name."""
+    """Return (filename, text) for every .txt file in corpus_dir and its subfolders, sorted deterministically."""
     corpus_dir = Path(corpus_dir)
     if corpus_dir.is_file():
         return [(corpus_dir.name, corpus_dir.read_text(encoding="utf-8"))]
-    return [(p.name, p.read_text(encoding="utf-8")) for p in sorted(corpus_dir.glob("*.txt"))]
+    files = sorted(corpus_dir.rglob("*.txt"), key=lambda p: p.as_posix())
+    return [(p.relative_to(corpus_dir).as_posix(), p.read_text(encoding="utf-8")) for p in files]
 
 
 class KnowledgeBase:
