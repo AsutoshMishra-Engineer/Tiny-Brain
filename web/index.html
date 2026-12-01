@@ -231,6 +231,29 @@
     .tb-auth-msg { font-size: 12.5px; line-height: 1.45; padding: .5rem .7rem; border-radius: 8px; color: #B4472A; background: rgba(217, 119, 87, .12); }
     html.dark .tb-auth-msg { color: #F0A58A; }
     .tb-auth-msg.ok { color: var(--color-primary); background: var(--color-muted-surface); }
+    @keyframes tb-rainbow-pulse {
+      0%, 100% { opacity: 0.25; transform: scale(0.82); }
+      50% { opacity: 1; transform: scale(1.22); }
+    }
+    .tb-rainbow-loader {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 2px;
+    }
+    .tb-rainbow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      animation: tb-rainbow-pulse 1.15s infinite ease-in-out;
+    }
+    .tb-rainbow-dot:nth-child(1) { background: #FF3B30; animation-delay: 0.00s; box-shadow: 0 0 6px rgba(255,59,48,.5); }
+    .tb-rainbow-dot:nth-child(2) { background: #FF9500; animation-delay: 0.12s; box-shadow: 0 0 6px rgba(255,149,0,.5); }
+    .tb-rainbow-dot:nth-child(3) { background: #FFCC00; animation-delay: 0.24s; box-shadow: 0 0 6px rgba(255,204,0,.5); }
+    .tb-rainbow-dot:nth-child(4) { background: #34C759; animation-delay: 0.36s; box-shadow: 0 0 6px rgba(52,199,89,.5); }
+    .tb-rainbow-dot:nth-child(5) { background: #00C7BE; animation-delay: 0.48s; box-shadow: 0 0 6px rgba(0,199,190,.5); }
+    .tb-rainbow-dot:nth-child(6) { background: #007AFF; animation-delay: 0.60s; box-shadow: 0 0 6px rgba(0,122,255,.5); }
+    .tb-rainbow-dot:nth-child(7) { background: #AF52DE; animation-delay: 0.72s; box-shadow: 0 0 6px rgba(175,82,222,.5); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-[#D97757]/20 selection:text-[var(--color-primary)]">
@@ -728,8 +751,7 @@
           <div class="font-serif text-[16.5px] leading-[25px] whitespace-pre-wrap msg-text"></div>
           <div class="msg-extra"></div>
           ${!isUser ? `
-            <div class="mt-2.5 pt-2 border-t border-[var(--color-border)] flex items-center justify-between text-xs font-sans text-[var(--color-secondary)]">
-              <span class="text-[11px] opacity-70">1.82M Transformer</span>
+            <div class="mt-2.5 pt-2 border-t border-[var(--color-border)] flex items-center justify-end text-xs font-sans text-[var(--color-secondary)]">
               <div class="flex items-center space-x-1 sm:space-x-1.5">
                 <button type="button" class="voice-btn hover:text-[var(--color-primary)] transition flex items-center space-x-1 px-1.5 py-0.5 rounded-[6px] hover:bg-[var(--color-muted-surface)]" title="Read aloud">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -901,9 +923,10 @@
       promptInput.value = "";
       promptInput.style.height = "auto";
 
-      const aiMsgDiv = appendMessage("assistant", "Thinking...");
+      const aiMsgDiv = appendMessage("assistant", "");
       aiMsgDiv.dataset.userPrompt = prompt;
       const textContainer = aiMsgDiv.querySelector(".msg-text");
+      textContainer.innerHTML = '<div class="tb-rainbow-loader" role="status" aria-label="Thinking"><span class="tb-rainbow-dot"></span><span class="tb-rainbow-dot"></span><span class="tb-rainbow-dot"></span><span class="tb-rainbow-dot"></span><span class="tb-rainbow-dot"></span><span class="tb-rainbow-dot"></span><span class="tb-rainbow-dot"></span></div>';
       const extras = aiMsgDiv.querySelector(".msg-extra");
       const done = () => { busy = false; sendBtn.disabled = false; promptInput.focus(); };
 
@@ -920,7 +943,6 @@
 
         // If the local engine could not answer, transparently call AI fallback
         if (data.source === "fallback") {
-          textContainer.textContent = "Searching for the best answer...";
           try {
             // Send the follow-up as the full question the server resolved ("advantages?" becomes
             // "What are the advantages of Docker?") together with the active research chain turns.

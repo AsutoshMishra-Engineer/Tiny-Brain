@@ -3,6 +3,8 @@ torch
 fastapi
 uvicorn
 pydantic
+sympy
+rapidfuzz
 requests
 tqdm
 matplotlib

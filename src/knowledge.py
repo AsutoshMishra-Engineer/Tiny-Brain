@@ -11,6 +11,32 @@ from typing import Dict, List, Optional, Tuple
 
 from src.tokenizer import normalize_text as _to_ascii
 
+# Optional fuzzy matching for typos ("binary serch", "pythn list"). Without rapidfuzz installed the
+# knowledge base works exactly as before; the fuzzy rescue step is simply skipped.
+try:
+    from rapidfuzz import fuzz, process
+    HAVE_RAPIDFUZZ = True
+except ImportError:  # pragma: no cover - depends on the environment
+    fuzz = process = None
+    HAVE_RAPIDFUZZ = False
+
+FUZZY_WORD_CUTOFF = 82       # fuzz.ratio for correcting one misspelled word to a corpus word
+FUZZY_QUESTION_CUTOFF = 88   # fuzz.token_sort_ratio between whole (core) questions
+_FUZZY_LEAD = re.compile(
+    r"^(?:(?:what|who|how|why|when|where|which)\s+(?:is|are|was|were|do|does|did|can|should|to)\s+"
+    r"(?:you\s+|i\s+|we\s+)?|explain\s+|define\s+|describe\s+|tell\s+me\s+about\s+)(?:an?\s+|the\s+)?")
+_CODE_REQUEST_WORDS = {"write", "implement", "code", "program", "function", "script", "snippet", "generate"}
+# Misspelled question words. They are short and very common, so they are fixed from a fixed list
+# instead of by fuzzy scoring (which would also "correct" real short words).
+_LEAD_TYPOS = {"waht": "what", "wat": "what", "wht": "what", "whta": "what", "hwat": "what",
+               "hwo": "how", "hw": "how", "dose": "does", "deos": "does", "doe": "does",
+               "expalin": "explain", "explian": "explain", "exlain": "explain", "defien": "define"}
+
+
+def _fuzzy_core(norm: str) -> str:
+    """'what is an eigenvalue' -> 'eigenvalue': drops the question lead so typos dominate the score."""
+    return _FUZZY_LEAD.sub("", norm).strip()
+
 HUMAN_PREFIX = "Human:"
 BOT_PREFIX = "Tiny Brain:"
 
@@ -312,6 +338,16 @@ class KnowledgeBase:
                     split = " ".join(parts).lower()
                     if len(joined) >= 3 and joined != split:
                         self.compounds[joined] = split
+        # Question "cores" for whole-question fuzzy matching (first pair wins for duplicates).
+        self._fuzzy_cores: List[str] = []
+        self._fuzzy_idx: List[int] = []
+        seen_cores = set()
+        for i, p in enumerate(pairs):
+            core = _fuzzy_core(normalize_query(p.question))
+            if len(core.split()) >= 2 and core not in seen_cores:
+                seen_cores.add(core)
+                self._fuzzy_cores.append(core)
+                self._fuzzy_idx.append(i)
 
     @classmethod
     def from_directory(cls, corpus_dir, facts=None, **kwargs) -> "KnowledgeBase":
@@ -459,9 +495,88 @@ class KnowledgeBase:
                     ):
                         return self._match(c_idx, c_score)
 
+        fuzzy = self._fuzzy_find(rest, text)
+        if fuzzy:
+            return fuzzy
+
         words = set(rest.split())
         if words & THANKS_WORDS and words <= THANKS_WORDS | {"you", "so", "much", "a", "lot", "very"}:
             return self._match(self.exact["thanks"], 1.0) if "thanks" in self.exact else None
+        return None
+
+    def _confident(self, query: str, text: str) -> Optional[Match]:
+        """The same acceptance rule as the main TF-IDF path, applied to a corrected query."""
+        ranked = self.rank(query, k=5)
+        if not ranked:
+            return None
+        n_tokens = len(tokenize(query))
+        score, idx = ranked[0]
+        second = ranked[1][0] if len(ranked) > 1 else 0.0
+        if not self._is_compatible(text, idx):
+            return None
+        cov = self._coverage(query, idx)
+        if (score >= self.threshold and cov >= self.min_coverage) or (
+                1 <= n_tokens <= 3 and cov >= 1.0 and score >= 0.35
+                and (score - second >= 0.10 or score >= 1.5 * second)):
+            return self._match(idx, score)
+        return None
+
+    def _fuzzy_find(self, rest: str, text: str) -> Optional[Match]:
+        """Typo rescue with rapidfuzz, used only when TF-IDF found no confident match.
+
+        1. Correct each unknown word (5+ letters) to its closest corpus word if the match is strong
+           (fuzz.ratio >= FUZZY_WORD_CUTOFF) and unambiguous, then re-apply the normal acceptance rule.
+        2. Otherwise compare the whole question, without its "what is" lead, with every corpus
+           question using fuzz.token_sort_ratio >= FUZZY_QUESTION_CUTOFF.
+        Greetings, very short messages and code-writing requests are never fuzzy-matched.
+        """
+        if not HAVE_RAPIDFUZZ:
+            return None
+        norm = normalize_query(rest)
+        words = norm.split()
+        if not words or set(words) & _CODE_REQUEST_WORDS:
+            return None
+        if set(words) <= GREETING_WORDS | THANKS_WORDS | STOP_WORDS:
+            return None
+
+        # 0. Misspelled question words: "waht is binary search" -> "what is binary search".
+        if any(w in _LEAD_TYPOS for w in words):
+            words = [_LEAD_TYPOS.get(w, w) for w in words]
+            norm = " ".join(words)
+            rest = norm
+            if norm in self.exact:
+                return self._match(self.exact[norm], 1.0)
+            m = self._confident(rest, text)
+            if m:
+                return m
+
+        # 1. Word-level correction.
+        tokens = tokenize(rest)
+        vocab = list(self.idf.keys())
+        corrected, changed = [], False
+        for t in tokens:
+            if t not in self.idf and len(t) >= 5 and t.isalpha():
+                best = process.extract(t, vocab, scorer=fuzz.ratio, limit=2, score_cutoff=FUZZY_WORD_CUTOFF)
+                if best and (len(best) == 1 or best[0][1] - best[1][1] >= 3):
+                    corrected.append(best[0][0])
+                    changed = True
+                    continue
+            corrected.append(t)
+        if changed:
+            m = self._confident(" ".join(corrected), text)
+            if m:
+                return m
+
+        # 2. Whole-question match on the question core.
+        core = _fuzzy_core(norm)
+        if len(core) < 8 or len(core.split()) < 2 or not self._fuzzy_cores:
+            return None
+        hit = process.extractOne(core, self._fuzzy_cores, scorer=fuzz.token_sort_ratio,
+                                 score_cutoff=FUZZY_QUESTION_CUTOFF)
+        if hit:
+            idx = self._fuzzy_idx[hit[2]]
+            if self._is_compatible(text, idx):
+                return self._match(idx, round(hit[1] / 100.0, 3))
         return None
 
     def suggest(self, text: str, k: int = 3) -> List[str]:
