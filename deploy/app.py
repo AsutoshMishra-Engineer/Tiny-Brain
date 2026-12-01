@@ -225,7 +225,12 @@ def _response(req: GenerateRequest, a: Answer) -> GenerateResponse:
 
 
 # ---------- routes ----------
-@app.get("/health")
+@app.api_route("/ping", methods=["GET", "HEAD"])
+def ping():
+    return {"status": "ok"}
+
+
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health_check():
     return {
         "status": "online" if engine.model_loaded else "degraded",
