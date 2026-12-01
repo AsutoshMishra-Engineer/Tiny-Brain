@@ -36,8 +36,10 @@ from src.reasoning import CODE_WHY, is_why_request
 from src.math_solver import solve_math_question
 from src.conversation import (
     NO_TOPIC_ANSWER,
+    RESEARCH_INTENTS,
     answer_follow_up,
     needs_topic,
+    resolve_context,
     build_context,
     curated_answer_fits,
     detect_code_answer,
@@ -53,7 +55,7 @@ from src.tokenizer import Tokenizer
 CODE_REQUEST = re.compile(r"\b(?:code|coding\s+in|program|programs|script|python|javascript|java|cpp|"
                           r"implement|sketch)\b|\bc\+\+", re.I)  # "c++" ends in "+", so \b cannot follow it
 
-TERMINATE_ANSWER = "Task ended. Your next question will start a fresh topic."
+TERMINATE_ANSWER = "Yes, ask me what you want! I have cleared the previous topic so we can start fresh."
 
 
 def find_last_topic(history: Optional[List[dict]]) -> Tuple[Optional[str], Optional[str]]:
@@ -291,28 +293,6 @@ def get_datetime_answer(prompt: str) -> Optional[str]:
     return None
 
 
-def resolve_context(prompt: str, history: Optional[List[dict]] = None) -> str:
-    """Resolve ambiguous pronouns using the subject of the previous conversational turn."""
-    if not history:
-        return prompt
-    words = set(re.findall(r"[a-zA-Z0-9]+", prompt.lower()))
-    if not (words & PRONOUNS):
-        return prompt
-    last_user = ""
-    for turn in reversed(history):
-        if turn.get("role") == "user":
-            last_user = turn.get("content", "")
-            break
-    if not last_user:
-        return prompt
-    subj = re.sub(r"^(?:what|how|why|who|when|where|explain|describe|tell me about)\s+(?:is|are|was|were|do|does|did|a|an|the)\s+",
-                  "", last_user.strip(), flags=re.I)
-    subj = re.sub(r"[^a-zA-Z0-9\s].*$", "", subj).strip()
-    if not subj:
-        return prompt
-    return re.sub(r"\b(?:it|this|that|they|its)\b", subj, prompt, flags=re.I)
-
-
 def _path_from_env(var: str, default: Path) -> Path:
     value = os.getenv(var)
     if not value:
@@ -414,14 +394,13 @@ class Engine:
         follow = resolve(raw_question, ctx)
         question = follow.question if follow.is_follow_up else raw_question
 
-        # 0a. Conversational Session & Task Commands: end the chain.
+        # 0a. Conversational Session & Task Commands: end the chain ("end chat", "drop it", "bye", ...).
         if is_terminate(raw_question):
             ans = TERMINATE_ANSWER
-            if re.match(r"^(?:bye|goodbye|good\s+bye|see\s+you)", raw_question.strip(), re.I):
-                ans = "Goodbye! " + ans
             yield ans
             lat = round((time.perf_counter() - t0) * 1000, 2)
-            yield Answer(ans, "command", 0, None, [], tool_used="command", latency_ms=lat, resolved_prompt=question)
+            yield Answer(ans, "command", 0, None, [], tool_used="command", latency_ms=lat,
+                         resolved_prompt=raw_question)
             return
 
         # A follow-up such as "what are its advantages?" when the chat has no topic yet (for example
@@ -495,7 +474,10 @@ class Engine:
         # Requests for code ("MQTT client in Python") are left to the code paths.
         theory_q = question if follow.is_follow_up else raw_question
         theory_topic = detect_theory_topic(theory_q)
-        if theory_topic == repeat_key:
+        # Research follow-ups ("summarize", "compare them", "latest developments") span the whole
+        # chain, so a single topic's stock answer is not a fit for them.
+        chain_wide = follow.intent in RESEARCH_INTENTS
+        if theory_topic == repeat_key or chain_wide:
             theory_topic = None
         if theory_topic and not detect_coding_topic(theory_q) and not CODE_REQUEST.search(theory_q):
             ans = synthesize_theory(theory_topic)
@@ -637,7 +619,9 @@ class Engine:
         # 3. Knowledge Base Curated Retrieval
         if use_knowledge:
             # "tell me more" and "what if ..." follow-ups need a fresh answer, not a curated one again.
-            match = None if follow.intent in ("more", "what_if") else self.knowledge.find(question)
+            # Curated "difference between" answers do fit "compare them" / "how are they related?".
+            skip_kb = follow.intent in ("more", "what_if") or (chain_wide and follow.intent not in ("compare_chain", "relate"))
+            match = None if skip_kb else self.knowledge.find(question)
             if match and not curated_answer_fits(follow, match.question, match.answer):
                 match = None  # e.g. "advantages of Docker?" must not get the plain "What is Docker?" answer
             if match:
@@ -648,7 +632,7 @@ class Engine:
 
         # 4. Intelligent Code & Humane Persona Synthesizer
         synth_res = synthesize_response(question)
-        if synth_res and repeat_key and detect_coding_topic(question) == repeat_key:
+        if synth_res and (chain_wide or (repeat_key and detect_coding_topic(question) == repeat_key)):
             synth_res = None  # do not repeat the same code answer for a follow-up such as "what if ..."
         if synth_res:
             ans_text, category = synth_res

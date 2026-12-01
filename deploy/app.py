@@ -241,8 +241,10 @@ def health_check():
 @app.post("/generate", response_model=GenerateResponse)
 def generate_text(req: GenerateRequest, request: Request):
     check_rate_limit(request)
+    # Prefer client-supplied history (carries bucket anchor context & restored older chats),
+    # falling back to server session_store for stateless/API callers using session_id alone.
     hist = req.history
-    if req.session_id:
+    if not hist and req.session_id:
         hist = session_store.get_history(req.session_id, max_turns=CHAT_CONTEXT_TURNS)
     try:
         a = engine.answer(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
@@ -260,7 +262,7 @@ def stream_text(req: GenerateRequest, request: Request):
     """Server-sent events: 'data: {"text": ...}' chunks, then 'data: {"done": true, ...metadata}'."""
     check_rate_limit(request)
     hist = req.history
-    if req.session_id:
+    if not hist and req.session_id:
         hist = session_store.get_history(req.session_id, max_turns=CHAT_CONTEXT_TURNS)
 
     def events():

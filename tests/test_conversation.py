@@ -10,6 +10,7 @@ from src.conversation import (
     is_follow_up,
     is_terminate,
     resolve,
+    resolve_context,
     since_last_reset,
 )
 from src.inference import TERMINATE_ANSWER, Engine
@@ -34,13 +35,17 @@ def chat(messages):
 @pytest.mark.parametrize("text", ["end chat", "End the chat.", "new topic", "change the topic", "start over",
                                   "that's all", "thats it for now", "I'm done", "bye", "Goodbye", "see you later",
                                   "thank you, that's all", "stop", "reset the conversation", "new chat please",
-                                  "end task", "let's move on"])
+                                  "end task", "let's move on",
+                                  "drop the chat", "drop this chat", "drop it", "drop this topic", "drop the topic",
+                                  "leave this topic", "leave it", "skip this topic", "fresh topic", "okay bye",
+                                  "Drop it!", "ok, bye"])
 def test_terminate_phrases(text):
     assert is_terminate(text)
 
 
 @pytest.mark.parametrize("text", ["how do I stop a thread in java", "what is a new chat app", "thank you",
-                                  "explain the end to end principle", "done callbacks in javascript", "thanks"])
+                                  "explain the end to end principle", "done callbacks in javascript", "thanks",
+                                  "drop table users", "leave it to me", "skip list in python", "how to drop a column"])
 def test_not_terminate(text):
     assert not is_terminate(text)
 
@@ -116,7 +121,7 @@ def test_topic_survives_a_short_history_window():
 def test_engine_chain_with_curated_answers():
     a = chat(["What is TCP?", "how is it different from UDP?", "end chat", "what are its advantages?"])
     assert a[1].source == "knowledge" and a[1].matched_question == "What is the difference between TCP and UDP?"
-    assert a[2].source == "command" and a[2].completion.startswith("Task ended")
+    assert a[2].source == "command" and a[2].completion.startswith("Yes, ask me what you want!")
     assert a[3].source == "context" and "no topic yet" in a[3].completion  # the old topic is gone
 
 
@@ -163,3 +168,89 @@ def test_engine_tell_me_more_after_a_theory_answer_is_not_a_repeat():
 def test_greeting_and_plain_questions_still_work_without_history():
     assert engine.answer("What is TCP?").source == "knowledge"
     assert engine.answer("advantages").source == "context"  # no topic: asks which topic
+
+
+# ---------------------------------------------------------------- casual topic drops and the reply
+
+@pytest.mark.parametrize("drop", ["drop the chat", "drop it", "bye"])
+def test_drop_phrases_reply_and_reset(drop):
+    a = chat(["What is TCP?", "how is it different from UDP?", drop, "what are its advantages?"])
+    assert a[2].source == "command" and a[2].tool_used == "command"
+    assert a[2].completion == "Yes, ask me what you want! I have cleared the previous topic so we can start fresh."
+    assert a[2].completion.startswith("Yes, ask me what you want!")
+    # The old topic is gone: the follow-up has nothing to attach to.
+    assert a[3].source == "context" and "no topic yet" in a[3].completion
+    assert "TCP" not in (a[3].resolved_prompt or "")
+
+
+@pytest.mark.parametrize("drop", ["drop the chat", "leave this topic", "skip this topic", "okay bye", "fresh topic"])
+def test_since_last_reset_stops_at_every_drop_phrase(drop):
+    h = [{"role": "user", "content": "What is TCP?"}, {"role": "assistant", "content": "..."},
+         {"role": "user", "content": drop}, {"role": "assistant", "content": TERMINATE_ANSWER},
+         {"role": "user", "content": "What is Docker?"}, {"role": "assistant", "content": "Docker ..."}]
+    assert [t["content"] for t in since_last_reset(h)] == ["What is Docker?", "Docker ..."]
+
+
+def test_history_ending_with_a_reset_makes_the_next_message_a_fresh_root():
+    h = [{"role": "user", "content": "What is TCP?"}, {"role": "assistant", "content": "TCP ..."},
+         {"role": "user", "content": "drop it"}]
+    assert build_context(h) is None
+    assert resolve_context("what are its advantages?", h) == "what are its advantages?"
+    h += [{"role": "assistant", "content": TERMINATE_ANSWER},
+          {"role": "user", "content": "What is Docker?"}, {"role": "assistant", "content": "Docker ..."}]
+    ctx = build_context(h)
+    assert ctx.subject == "Docker" and ctx.anchor == "Docker"
+
+
+# ---------------------------------------------------------------- research anchor chaining
+
+def _research_history():
+    return [{"role": "user", "content": "What is TCP?"}, {"role": "assistant", "content": "TCP is ..."},
+            {"role": "user", "content": "what are its advantages?"}, {"role": "assistant", "content": "..."},
+            {"role": "user", "content": "what about UDP?"}, {"role": "assistant", "content": "UDP is ..."}]
+
+
+def test_chain_tracks_the_anchor_and_the_latest_sub_topic():
+    ctx = build_context(_research_history())
+    assert ctx.anchor == "TCP"          # the root question of the chain
+    assert ctx.subject == "UDP"         # the latest sub-topic
+    h = _research_history() + [{"role": "user", "content": "What is QUIC?"}, {"role": "assistant", "content": "QUIC ..."}]
+    ctx = build_context(h)
+    assert ctx.anchor == "TCP" and ctx.subject == "QUIC"
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("summarize", "Summarize the key points of TCP, including UDP."),
+    ("give me a summary of the whole discussion", "Summarize the key points of TCP, including UDP."),
+    ("compare them", "What is the difference between TCP and UDP?"),
+    ("how are they related?", "How is UDP related to TCP?"),
+    ("latest developments", "What are the latest developments in UDP? (in the context of TCP)"),
+    ("dig deeper", "What are the key points of UDP and why do they matter? (in the context of TCP)"),
+    ("its disadvantages?", "What are the disadvantages of UDP?"),  # narrow follow-ups use the latest sub-topic
+])
+def test_broad_follow_ups_stay_connected_to_the_chain(text, expected):
+    assert resolve_context(text, _research_history()) == expected
+
+
+def test_single_topic_chain_summary_uses_the_anchor():
+    h = [{"role": "user", "content": "What is TCP?"}, {"role": "assistant", "content": "TCP is ..."},
+         {"role": "user", "content": "how does it work?"}, {"role": "assistant", "content": "..."}]
+    assert resolve_context("summarize", h) == "Summarize the key points of TCP."
+
+
+def test_engine_research_chain_stays_anchored_until_drop():
+    a = chat(["What is TCP?", "what about UDP?", "compare them", "summarize", "drop the chat", "summarize"])
+    assert a[2].resolved_prompt == "What is the difference between TCP and UDP?"
+    assert a[2].source == "knowledge" and a[2].matched_question == "What is the difference between TCP and UDP?"
+    assert a[3].resolved_prompt == "Summarize the key points of TCP, including UDP."
+    assert a[3].completion != a[0].completion  # not the stock "What is TCP?" answer again
+    assert a[4].completion.startswith("Yes, ask me what you want!")
+    assert a[5].source == "context" and "no topic yet" in a[5].completion
+
+
+def test_engine_research_chain_resets_on_bye():
+    a = chat(["explain the CAP theorem", "give me a real world example", "summarize", "bye", "what about PACELC?"])
+    assert a[2].source == "context" and a[2].completion.startswith("### CAP Theorem: Summary")
+    assert a[3].source == "command"
+    # After the reset, "what about PACELC?" is a fresh root question, not tied to the CAP chain.
+    assert a[4].resolved_prompt == "What is PACELC?"

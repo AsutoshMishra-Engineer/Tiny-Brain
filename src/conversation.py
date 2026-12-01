@@ -17,8 +17,10 @@ from src.theory import THEORY_TOPICS, detect_theory_answer, detect_theory_topic,
 
 _END = r"(?:\s+(?:please|now|thanks|thank\s+you))*\s*[.!?]*\s*$"
 TERMINATE = re.compile(
-    r"^(?:ok(?:ay)?\s*,?\s*|please\s+)?(?:"
+    r"^(?:ok(?:ay)?\s*,?\s*|please\s+|(?:just|let'?s|lets)\s+)?(?:"
     r"(?:end|finish|close|stop|reset|clear|exit|quit)\s+(?:the\s+|this\s+|my\s+)?(?:chat|task|conversation|topic|session|context)"
+    # Casual topic drops: "drop the chat", "drop it", "leave this topic", "leave it", "skip this topic".
+    r"|(?:drop|leave|skip|forget|scrap)\s+(?:it|this|that|(?:the\s+|this\s+|that\s+)?(?:chat|topic|conversation|subject|one))"
     r"|(?:new|another|different|fresh)\s+(?:chat|topic|conversation|subject)"
     r"|(?:change|switch)\s+(?:the\s+)?(?:topic|subject)"
     r"|(?:let'?s\s+|lets\s+)?(?:start\s+(?:over|fresh|again)|move\s+on|talk\s+about\s+something\s+else)"
@@ -26,6 +28,7 @@ TERMINATE = re.compile(
     r"|(?:i'?m|i\s+am)\s+(?:done|finished)"
     r"|(?:thanks?|thank\s+you)(?:\s+(?:so\s+much|a\s+lot))?\s*,?\s*(?:that'?s\s+all|bye|goodbye|i'?m\s+done)"
     r"|bye|bye\s+bye|goodbye|good\s+bye|goodbye\s+for\s+now|see\s+you(?:\s+later)?|stop|done|exit|quit|reset"
+    r"|(?:ok(?:ay)?|alright|thanks?|thank\s+you)\s*,?\s*(?:bye|goodbye)"
     r")" + _END,
     re.I,
 )
@@ -133,6 +136,33 @@ _META = re.compile(r"\b(?:simplif\w*|simpler|step\s+by\s+step|line\s+by\s+line|w
                    r"don'?t\s+understand|not\s+clear|confused)\b", re.I)
 _WHAT_IF = re.compile(r"^(?:(?:and|but|so)\s+)?(?:what\s+(?:if|happens\s+(?:if|when))|what\s+would\s+happen\s+if|suppose|assume)\b", re.I)
 _PRONOUN = re.compile(r"\b(?:it|its|this|that|they|them|these|those)\b", re.I)
+
+# Broad research follow-ups about the whole chain. They are resolved against the root question
+# (the anchor) as well as the latest sub-topic, so a long research chat keeps its thread.
+_RLEAD = r"^(?:(?:and|also|so|ok|okay|now|alright|finally)\s*,?\s+)*(?:(?:can|could)\s+you\s+|please\s+)?"
+_REND = r"(?:\s+please)?\s*[.!?]*\s*$"
+_RESEARCH = [
+    ("summary", re.compile(_RLEAD + r"(?:summar(?:y|ize|ise)|give\s+(?:me\s+)?a\s+(?:summary|recap|overview)|recap|overview|"
+                           r"sum\s+(?:it|this|everything)\s+up|wrap\s+(?:it\s+)?up)"
+                           r"(?:\s+(?:of\s+)?(?:it|this|everything|it\s+all|all\s+of\s+(?:it|this)|"
+                           r"the\s+(?:whole\s+)?(?:topic|discussion|chat|conversation)))?" + _REND, re.I)),
+    ("compare_chain", re.compile(_RLEAD + r"compare\s+(?:them|both|the\s+two|these)(?:\s+(?:together|for\s+me))?" + _REND, re.I)),
+    ("relate", re.compile(_RLEAD + r"how\s+(?:is|are|does|do)\s+(?:it|this|that|they|these|both|the\s+two)\s+"
+                          r"(?:relate[ds]?|connect(?:ed|s)?|link(?:ed|s)?)(?:\s+(?:to|with)\s+(?:each\s+other|one\s+another))?" + _REND, re.I)),
+    ("latest", re.compile(_RLEAD + r"(?:what\s+(?:are|is)\s+(?:the\s+)?)?(?:latest|recent|current|new(?:est)?)\s+"
+                          r"(?:developments?|research|trends?|advances?|updates?)(?:\s+(?:in|on)\s+(?:it|this|that|them))?" + _REND, re.I)),
+    ("research", re.compile(_RLEAD + r"(?:research(?:\s+(?:it|this|that|more|further))?|dig\s+deeper|deep\s+dive|"
+                            r"(?:what\s+are\s+the\s+)?(?:key|main)\s+(?:points|takeaways|ideas)|the\s+big\s+picture|"
+                            r"why\s+does\s+(?:it|this|that)\s+matter|(?:what\s+are\s+the\s+)?open\s+(?:problems|questions))" + _REND, re.I)),
+]
+RESEARCH_INTENTS = {name for name, _ in _RESEARCH}
+
+
+def _research_match(text: str) -> Optional[str]:
+    for name, rx in _RESEARCH:
+        if rx.match(text):
+            return name
+    return None
 _OWN_SUBJECT_HINT = re.compile(r"\b(?:what|who|how|why|explain|define|describe|tell\s+me\s+about)\b", re.I)
 
 # Aspect intents that carry over to a new subject in "what about X?" ("advantages of TCP" -> "what about UDP?").
@@ -172,6 +202,7 @@ class Context:
     intent: Optional[str] = None      # intent of the latest follow-up
     lang: str = "python"              # language of the latest code answer
     last_answer: str = ""             # the latest assistant reply
+    anchor: str = ""                  # subject of the root question of this chain (since the last reset)
 
 
 @dataclass
@@ -240,7 +271,7 @@ def is_follow_up(text: str) -> bool:
     t = (text or "").strip()
     if not t:
         return False
-    if _LANG_SWITCH.match(t) or is_meta_request(t):
+    if _LANG_SWITCH.match(t) or is_meta_request(t) or _research_match(t):
         return True
     if any(rx.match(t) for _, rx, _ in _ASPECT_RES) or _DIFFERENCE.match(t) or _ABOUT.match(t) or _WHAT_IF.match(t):
         return True
@@ -266,6 +297,22 @@ def resolve(text: str, ctx: Optional[Context]) -> Resolution:
     m = _LANG_SWITCH.match(t)
     if m:
         return Resolution(f"{s} {t}", True, "language", s)
+
+    research = _research_match(t)
+    if research:
+        a = ctx.anchor or s
+        same = a.lower() == s.lower()
+        if research == "summary":
+            q = f"Summarize the key points of {a}." if same else f"Summarize the key points of {a}, including {s}."
+        elif research == "compare_chain":
+            q = f"Compare {a} in more detail." if same else f"What is the difference between {a} and {s}?"
+        elif research == "relate":
+            q = f"How do the parts of {a} relate to each other?" if same else f"How is {s} related to {a}?"
+        elif research == "latest":
+            q = f"What are the latest developments in {s}?" + ("" if same else f" (in the context of {a})")
+        else:
+            q = f"What are the key points of {s} and why do they matter?" + ("" if same else f" (in the context of {a})")
+        return Resolution(q, True, research, s, "" if same else a)
 
     m = _DIFFERENCE.match(t)
     if m:
@@ -313,14 +360,15 @@ def build_context(history: Optional[List[dict]]) -> Optional[Context]:
             res = resolve(content, ctx)
             if ctx is None and res.intent == "about":
                 kind, key = _topic_of(res.question)
-                ctx = Context(subject=res.subject, kind=kind, key=key, intent="about")
+                ctx = Context(subject=res.subject, kind=kind, key=key, intent="about", anchor=res.subject)
                 continue
             if ctx is None and is_follow_up(content):
                 continue  # its subject is older than the history window; an answer heading may still give it
             if res.is_follow_up and ctx:
                 if res.intent in ("about",) or (res.intent in _CARRY_OVER and res.other):
                     kind, key = _topic_of(res.question)
-                    ctx = Context(subject=res.subject, kind=kind, key=key, intent=res.intent, lang=ctx.lang)
+                    ctx = Context(subject=res.subject, kind=kind, key=key, intent=res.intent, lang=ctx.lang,
+                                  anchor=ctx.anchor or ctx.subject)
                 else:
                     ctx.intent = res.intent
                 continue
@@ -330,18 +378,23 @@ def build_context(history: Optional[List[dict]]) -> Optional[Context]:
             if not subject:
                 continue
             kind, key = _topic_of(content)
-            ctx = Context(subject=subject, kind=kind, key=key, lang=ctx.lang if ctx else "python")
+            # A new question inside the chain becomes the latest sub-topic; the root question stays
+            # the anchor until the user ends the chat.
+            ctx = Context(subject=subject, kind=kind, key=key, lang=ctx.lang if ctx else "python",
+                          anchor=(ctx.anchor or ctx.subject) if ctx else subject)
         else:
             if ctx is None:
                 # The question that started the topic fell out of the history window: recover the
                 # topic from a generated answer's heading, such as "### Binary Search: Complexity".
                 key = detect_theory_answer(content)
                 if key:
-                    ctx = Context(subject=THEORY_TOPICS[key]["title"], kind="theory", key=key)
+                    title = THEORY_TOPICS[key]["title"]
+                    ctx = Context(subject=title, kind="theory", key=key, anchor=title)
                 else:
                     key = detect_code_answer(content)
                     if key:
-                        ctx = Context(subject=SOLUTIONS[key]["title"], kind="code", key=key)
+                        title = SOLUTIONS[key]["title"]
+                        ctx = Context(subject=title, kind="code", key=key, anchor=title)
                 if ctx is None:
                     continue
             ctx.last_answer = content
@@ -355,6 +408,18 @@ def build_context(history: Optional[List[dict]]) -> Optional[Context]:
             if m:
                 ctx.lang = m.group(1).lower()
     return ctx
+
+
+def resolve_context(prompt: str, history: Optional[List[dict]] = None) -> str:
+    """The question to answer for `prompt` in this chat.
+
+    Follow-ups are rewritten against the active chain (its root question and latest sub-topic).
+    If the history ends with "end chat" / "drop it" / "bye", the prompt starts a fresh root topic
+    and is returned unchanged.
+    """
+    ctx = build_context(history) if history else None
+    res = resolve(prompt, ctx)
+    return res.question if res.is_follow_up else (prompt or "").strip()
 
 
 # ---------------------------------------------------------------- answering from known topics
@@ -382,6 +447,8 @@ def _theory_follow_up(res: Resolution, ctx: Context) -> Optional[str]:
     topic = THEORY_TOPICS.get(ctx.key or "")
     if not topic:
         return None
+    if res.intent == "summary" and not res.other:  # the chain stayed on this one topic
+        return f"### {topic['title']}: Summary\n\n{topic['simple'].strip()}\n"
     if res.intent == "more":
         detailed = f"### {topic['title']}\n**{topic['category']}**\n\n{topic['detailed'].strip()}\n"
         return None if ctx.last_answer.strip() == detailed.strip() else detailed
@@ -442,6 +509,8 @@ def needs_topic(text: str, ctx: Optional[Context]) -> bool:
     # Only messages that cannot mean anything on their own: an aspect that points back with a
     # pronoun ("what are its advantages?") or a bare fragment ("advantages", "tell me more").
     # "what is time complexity" is a real question and is answered normally.
+    if _research_match(t):
+        return True  # "summarize", "compare them", "how are they related?" need a chain to work on
     aspect = any(rx.match(t) for _, rx, _ in _ASPECT_RES) or bool(_DIFFERENCE.match(t))
     return aspect and (bool(_PRONOUN.search(t)) or len(re.findall(r"[a-z0-9']+", t.lower())) <= 3)
 

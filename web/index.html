@@ -821,10 +821,11 @@
       bubble.insertBefore(badge, bubble.firstChild);
     }
 
-    async function postGenerate(prompt) {
+    async function postGenerate(prompt, chatContext) {
       const body = { prompt: prompt };
       if (serverSupportsSessions) body.session_id = sessionId;
       if (auth && auth.name) body.user_name = auth.name;
+      if (Array.isArray(chatContext) && chatContext.length > 0) body.history = chatContext;
       let response = await fetch(`${BACKEND_URL}/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -850,6 +851,48 @@
     async function sendMessage(prompt) {
       prompt = (prompt || "").trim();
       if (!prompt || busy) return;
+
+      // Check if user wants to shift back to an older chat by text (e.g. "chat with older chat about X")
+      const switchCmd = parseOlderChatSwitch(prompt);
+      if (switchCmd) {
+        const target = findOlderConversation(switchCmd.query);
+        if (!target) {
+          busy = true;
+          sendBtn.disabled = true;
+          appendMessage("user", prompt);
+          promptInput.value = "";
+          promptInput.style.height = "auto";
+          const notice = switchCmd.query
+            ? `I could not find an earlier saved chat matching "${switchCmd.query}". You can open any saved chat from the Chats & Buckets drawer.`
+            : "There is no older saved chat to switch back to yet. Ask any question to start one!";
+          appendMessage("assistant", notice);
+          busy = false;
+          sendBtn.disabled = false;
+          promptInput.focus();
+          return;
+        }
+        // Switch UI to that older conversation (restoring its bucket, session, and full message thread)
+        openConversation(target.id);
+        const targetBucket = buckets.find((b) => b.id === (target.bucketId || "default"));
+        const bName = targetBucket ? targetBucket.name : "General";
+        bucketResetFlags[activeBucketId] = false;
+
+        if (switchCmd.followUp) {
+          // User both switched and asked a follow-up in one sentence ("go back to older chat about X and ...")
+          prompt = switchCmd.followUp;
+        } else {
+          appendMessage("user", prompt);
+          promptInput.value = "";
+          promptInput.style.height = "auto";
+          appendMessage(
+            "assistant",
+            `Shifted back to your earlier chat: "${target.title || "Untitled chat"}" (Bucket: "${bName}"). I have restored the context — ask your follow-up question now!`
+          );
+          promptInput.focus();
+          return;
+        }
+      }
+
       busy = true;
       sendBtn.disabled = true;
       stopTyping();
@@ -864,12 +907,13 @@
       const extras = aiMsgDiv.querySelector(".msg-extra");
       const done = () => { busy = false; sendBtn.disabled = false; promptInput.focus(); };
 
-      // Conversation chain: every message continues the current topic until the user ends the chat
-      // ("end chat", "new topic", "that's all", "bye", ...). The server recognises those phrases.
+      // Conversation & Bucket research chain: connects follow-ups to the active chat's first
+      // anchor question and active bucket context until the user says "bye" / "drop the chat".
       const chatContext = recentChatContext();
+      const activeB = buckets.find((b) => b.id === activeBucketId);
 
       try {
-        const response = await postGenerate(prompt);
+        const response = await postGenerate(prompt, chatContext);
         if (response.status === 429) throw new Error("You are sending messages too quickly. Please wait a minute.");
         if (!response.ok) throw new Error("The server could not answer that. Please try again.");
         let data = await response.json();
@@ -879,8 +923,12 @@
           textContainer.textContent = "Searching for the best answer...";
           try {
             // Send the follow-up as the full question the server resolved ("advantages?" becomes
-            // "What are the advantages of Docker?") together with the recent turns of this chat.
-            const aiFallbackBody = { prompt: data.resolved_prompt || prompt, history: chatContext };
+            // "What are the advantages of Docker?") together with the active research chain turns.
+            const aiFallbackBody = {
+              prompt: data.resolved_prompt || prompt,
+              history: chatContext,
+              bucket_name: activeB ? activeB.name : "General",
+            };
             if (auth && auth.name) aiFallbackBody.user_name = auth.name;
             const aiRes = await fetch(AI_FALLBACK_URL, {
               method: "POST",
@@ -909,8 +957,15 @@
 
         const text = data.completion || "No output generated.";
         saveTurn(prompt, text, data);
-        // "end chat" and similar: the next message starts a new conversation with a fresh topic.
-        if (data.source === "command") { sessionId = newSessionId(); renderHistory(); }
+        if (data.source === "command") {
+          // User dropped/ended the topic ("bye", "drop the chat", "new topic"):
+          // Stay inside the active bucket, mark a clean reset boundary, and start fresh on next turn.
+          bucketResetFlags[activeBucketId] = true;
+          sessionId = newSessionId();
+          renderHistory();
+        } else {
+          bucketResetFlags[activeBucketId] = false;
+        }
         renderToolBadge(aiMsgDiv, data.tool_used);
         textContainer.textContent = "";
 
@@ -1240,6 +1295,7 @@
     let conversations = [];
     let buckets = [];
     let activeBucketId = "default";
+    let bucketResetFlags = {};
 
     function historyKey() { return "tb_history:" + (auth ? auth.email : "guest"); }
     function bucketsKey() { return "tb_buckets:" + (auth ? auth.email : "guest"); }
@@ -1365,14 +1421,111 @@
       return t.length > 48 ? t.slice(0, 45).trimEnd() + "..." : t;
     }
 
-    // The latest turns of the current chat, for the AI fallback, so it can read follow-ups in context.
-    function recentChatContext() {
-      const conv = conversations.find((c) => c.id === sessionId);
-      if (!conv || !Array.isArray(conv.messages)) return [];
-      return conv.messages.slice(-12).map((m) => ({
+    function _toTurns(msgs) {
+      return msgs.map((m) => ({
         role: m.role === "user" ? "user" : "assistant",
         content: String(m.text || "").slice(0, 1200),
       }));
+    }
+
+    function _turnsAfterCommandReset(msgs) {
+      if (!Array.isArray(msgs) || !msgs.length) return [];
+      for (let i = msgs.length - 1; i >= 0; i--) {
+        if (msgs[i].role === "assistant" && msgs[i].data && msgs[i].data.source === "command") {
+          return msgs.slice(i + 1);
+        }
+      }
+      return msgs;
+    }
+
+    function _withResearchAnchor(activeMsgs) {
+      if (!activeMsgs.length) return [];
+      // Always keep the first research question & answer pair anchored when chat grows long
+      if (activeMsgs.length <= 14) return _toTurns(activeMsgs);
+      const anchor = activeMsgs.slice(0, 2);
+      const tail = activeMsgs.slice(-12);
+      return _toTurns([...anchor, ...tail]);
+    }
+
+    // Builds context anchored to the first question in the active chat (or active bucket's
+    // ongoing research chain if starting a new chat in the same bucket) until dropped/ended.
+    function recentChatContext() {
+      const conv = conversations.find((c) => c.id === sessionId);
+      if (conv && Array.isArray(conv.messages) && conv.messages.length > 0) {
+        const afterReset = _turnsAfterCommandReset(conv.messages);
+        if (afterReset.length > 0) {
+          return _withResearchAnchor(afterReset);
+        }
+        return [];
+      }
+
+      // If starting a fresh chat inside a bucket and the user hasn't dropped the topic ("bye" / "drop the chat"),
+      // carry forward the research anchor & recent turns from the latest active chat in this bucket.
+      if (bucketResetFlags[activeBucketId]) return [];
+      const bucketConvs = conversations.filter(
+        (c) => (c.bucketId || "default") === activeBucketId && c.id !== sessionId && Array.isArray(c.messages) && c.messages.length > 0
+      );
+      if (!bucketConvs.length) return [];
+      const latestConv = bucketConvs[0];
+      const latestTail = latestConv.messages[latestConv.messages.length - 1];
+      if (latestTail && latestTail.data && latestTail.data.source === "command") {
+        return [];
+      }
+      const activeMsgs = _turnsAfterCommandReset(latestConv.messages);
+      if (!activeMsgs.length) return [];
+      if (activeMsgs.length <= 10) return _toTurns(activeMsgs);
+      return _toTurns([...activeMsgs.slice(0, 2), ...activeMsgs.slice(-8)]);
+    }
+
+    // Detects natural phrases asking to shift back to an older chat:
+    // e.g. "chat with older chat about physics", "go back to my previous chat on arrays and give an example"
+    function parseOlderChatSwitch(prompt) {
+      const s = (prompt || "").trim();
+      const m = s.match(
+        /^(?:please\s+|let'?s\s+|i\s+want\s+to\s+|can\s+we\s+|we\s+)?(?:(?:go|switch|shift|jump|return|move)\s+(?:back\s+)?to|(?:chat|talk|continue|resume|open)\s+(?:with\s+|on\s+|in\s+|from\s+)?)(?:the\s+|my\s+)?(?:old(?:er)?|previous|earlier|last)\s+(?:chat|chats|conversation|ones?|topic|session)(?:\s*(?:[:\-]|about|on|regarding|for|called|named)\s*(.+))?$/i
+      );
+      if (!m) return null;
+      let rest = (m[1] || "").trim();
+      let followUp = "";
+      const andMatch = rest.match(/^(.+?)\s+and\s+(.+)$/i);
+      if (andMatch) {
+        rest = andMatch[1].trim();
+        followUp = andMatch[2].trim();
+      }
+      return { query: rest.replace(/[?.!]+$/, "").trim(), followUp };
+    }
+
+    function findOlderConversation(query) {
+      const others = conversations.filter((c) => c.id !== sessionId && Array.isArray(c.messages) && c.messages.length > 0);
+      if (!others.length) return null;
+
+      // Prioritize current bucket if no query, or score across all buckets with active-bucket boost
+      if (!query) {
+        return others.find((c) => (c.bucketId || "default") === activeBucketId) || others[0];
+      }
+
+      const words = query.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
+      let best = null;
+      let bestScore = 0;
+
+      others.forEach((c) => {
+        const title = (c.title || "").toLowerCase();
+        const body = c.messages.map((m) => String(m.text || "")).join(" ").toLowerCase();
+        let score = 0;
+        words.forEach((w) => {
+          if (title.includes(w)) score += 3;
+          if (body.includes(w)) score += 1;
+        });
+        if (score > 0 && (c.bucketId || "default") === activeBucketId) {
+          score += 1;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          best = c;
+        }
+      });
+
+      return best;
     }
 
     function saveTurn(prompt, text, data) {
@@ -1444,9 +1597,18 @@
     function startNewChat(welcome) {
       sessionId = newSessionId();
       const timeGreet = getTimeGreeting();
-      const defaultGreeting = auth && auth.name
+      const activeB = buckets.find((b) => b.id === activeBucketId);
+      const bName = activeB ? activeB.name : "General";
+      let defaultGreeting = auth && auth.name
         ? `${timeGreet}, ${auth.name}! I am Tiny Brains. How can I help you today?`
         : `${timeGreet}! I am Tiny Brains. How can I help you today?`;
+      if (!welcome && !bucketResetFlags[activeBucketId]) {
+        const anchorCtx = recentChatContext();
+        if (anchorCtx.length > 0 && anchorCtx[0].role === "user") {
+          const preview = anchorCtx[0].content.slice(0, 60);
+          defaultGreeting = `Ready in bucket "${bName}" (connected to: "${preview}${anchorCtx[0].content.length > 60 ? "..." : ""}"). Ask your follow-up, or say "bye" / "drop the chat" for a new topic.`;
+        }
+      }
       resetChat(welcome || defaultGreeting);
       renderHistory();
     }

@@ -56,10 +56,10 @@ def test_inference_simplification_routing():
 
 def test_inference_topic_end_command():
     ans = engine.answer("end task")
-    assert "Task ended" in ans.completion
+    assert ans.completion.startswith("Yes, ask me what you want!")
 
     ans2 = engine.answer("new chat")
-    assert "Task ended" in ans2.completion
+    assert ans2.completion.startswith("Yes, ask me what you want!")
 
 
 def test_inference_personalized_greeting():

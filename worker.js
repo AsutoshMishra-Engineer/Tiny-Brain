@@ -30,7 +30,7 @@ async function handleAIFallback(request, env) {
   }
 
   try {
-    const { prompt, user_name, history } = await request.json();
+    const { prompt, user_name, history, bucket_name } = await request.json();
 
     if (!prompt || typeof prompt !== "string" || prompt.trim().length === 0) {
       return new Response(
@@ -40,17 +40,18 @@ async function handleAIFallback(request, env) {
     }
 
     const cleanPrompt = prompt.trim().slice(0, 800);
-    // Earlier turns of the same chat (at most 12 messages, each trimmed), so follow-up questions
-    // are answered in the context of the current topic. Only user/assistant text is accepted.
+    const cleanBucket = typeof bucket_name === "string" ? bucket_name.trim().slice(0, 40) : "";
+    // Earlier turns of the active research chain (at most 16 messages, each trimmed), so follow-up
+    // and cross-chat bucket questions stay anchored to the user's research topic.
     const priorTurns = Array.isArray(history)
       ? history
           .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
-          .slice(-12)
+          .slice(-16)
           .map((m) => ({ role: m.role, content: m.content.trim().slice(0, 1200) }))
       : [];
 
     // Build a focused system prompt for an engineering assistant
-    const systemPrompt = [
+    const rules = [
       "You are Tiny Brains, a focused programming and engineering assistant built for students.",
       "Rules you must always follow:",
       "1. Answer in clear, plain English. No emojis.",
@@ -59,9 +60,15 @@ async function handleAIFallback(request, env) {
       "4. For greetings or casual messages: respond warmly and briefly as a helpful assistant.",
       "5. Keep answers concise and practical. Do not write essays.",
       "6. If you are not confident in an answer, say so honestly.",
-      "7. Earlier messages of this chat are included. Treat short follow-up questions as being about the current topic of the conversation.",
-      user_name ? `8. The user's name is ${user_name}. Use it naturally when appropriate.` : "",
-    ].filter(Boolean).join("\n");
+      "7. Earlier messages of this research chain are included. Connect your answer to the user's first question and active topic unless they shifted topics.",
+    ];
+    if (cleanBucket) {
+      rules.push(`8. Active project bucket: "${cleanBucket}". Keep explanations relevant to this research bucket.`);
+    }
+    if (user_name) {
+      rules.push(`${cleanBucket ? 9 : 8}. The user's name is ${user_name}. Use it naturally when appropriate.`);
+    }
+    const systemPrompt = rules.join("\n");
 
     let completion = "";
     let modelUsed = "qwen2.5-coder-32b";
