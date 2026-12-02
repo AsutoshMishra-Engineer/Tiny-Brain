@@ -1,0 +1,197 @@
+// Pure helpers for worker.js: entity extraction, country scoping, fact guardrails, a small
+// Wikipedia summary cache and the completion post-processor. No Cloudflare APIs here, so the
+// logic can be unit-tested with plain Node (tests/worker_lib.test.mjs).
+
+// ---------------------------------------------------------------- Wikipedia entity extraction
+
+const LEAD_RE = /^(?:please\s+)?(?:can you\s+|could you\s+)?(?:tell(?:\s+me)?(?:\s+about)?|give(?:\s+me)?|list(?:\s+out)?|name|show(?:\s+me)?|explain|describe|summari[sz]e|what\s+(?:is|are|was|were)|who\s+(?:is|was|are)|write(?:\s+about)?)\s+/i;
+const COUNT_LEAD_RE = /^(?:(?:all\s+)?(?:the\s+)?\d+\s+)?(?:things?|facts?|points?|lines?|details?|info(?:rmation)?)\s+(?:about|on|for|regarding)\s+/i;
+
+export function cleanWikiSearchTerm(text) {
+  let q = String(text || "")
+    .replace(/\b(?:this|our)\s+country\b/gi, "India")
+    .replace(/\bthimgs\b/gi, "things")
+    .trim();
+  q = q.replace(LEAD_RE, "").replace(COUNT_LEAD_RE, "").replace(/^(?:about|on|regarding)\s+/i, "")
+    .replace(/[?.!]+$/, "").trim();
+  return q.slice(0, 100);
+}
+
+const ENTITY_ALIASES = {
+  usa: "United States", "u.s.a": "United States", "u.s": "United States", us: "United States",
+  america: "United States", "united states of america": "United States", uk: "United Kingdom",
+  "u.k": "United Kingdom", uae: "United Arab Emirates", prc: "China", ussr: "Soviet Union",
+};
+
+function tidyEntity(raw) {
+  let e = String(raw || "")
+    .replace(/^(?:the|a|an)\s+/i, "")
+    .replace(/[?.!,;:]+$/g, "")
+    .replace(/\s+(?:in\s+detail|briefly|simply|please|now)$/i, "")
+    .trim();
+  const alias = ENTITY_ALIASES[e.toLowerCase().replace(/\.$/, "")];
+  if (alias) e = alias;
+  return e.length >= 2 && e.length <= 60 ? e : "";
+}
+
+function splitAnd(text) {
+  return String(text).split(/\s*,\s*(?:and\s+)?|\s+and\s+|\s*&\s*/i).map(tidyEntity).filter(Boolean);
+}
+
+/** Up to `max` Wikipedia search terms for a question; comparisons and "X and Y" give several. */
+export function extractEntities(prompt, max = 3) {
+  const term = cleanWikiSearchTerm(prompt);
+  if (!term) return [];
+  const uniq = (list) => {
+    const seen = new Set();
+    return list.filter((x) => { const k = x.toLowerCase(); if (!x || seen.has(k)) return false; seen.add(k); return true; }).slice(0, max);
+  };
+  let m = term.match(/^(?:the\s+)?(?:differences?|similarit(?:y|ies)|comparison)\s+(?:between|of)\s+(.+)$/i);
+  if (m) return uniq(splitAnd(m[1]));
+  m = term.match(/^compare\s+(.+?)\s+(?:and|with|to|vs\.?|versus)\s+(.+)$/i);
+  if (m) return uniq([tidyEntity(m[1]), ...splitAnd(m[2])]);
+  m = term.match(/^(.+?)\s+(?:vs\.?|versus)\s+(.+)$/i);
+  if (m) return uniq([tidyEntity(m[1]), ...splitAnd(m[2])]);
+  // "states and cities of China and USA", "population of India, China and Japan"
+  m = term.match(/^(.+?)\s+(?:of|in|for|across|between)\s+(.+\s+(?:and|&)\s+.+)$/i);
+  if (m) {
+    const parts = splitAnd(m[2]);
+    if (parts.length >= 2 && parts.every((p) => p.split(/\s+/).length <= 4)) return uniq(parts);
+  }
+  // "China and USA", "India, Japan and Korea"
+  if (/\s+(?:and|&)\s+|,/.test(term) && term.split(/\s+/).length <= 8) {
+    const parts = splitAnd(term);
+    if (parts.length >= 2 && parts.every((p) => p.split(/\s+/).length <= 4)) return uniq(parts);
+  }
+  return uniq([term.replace(/^(?:the|a|an)\s+/i, "")]);
+}
+
+// ---------------------------------------------------------------- Wikipedia summary cache
+
+export const WIKI_CACHE_MAX = 150;
+export const WIKI_CACHE_TTL_MS = 30 * 60 * 1000;
+
+/** Small LRU-ish cache: Map keeps insertion order, so the first key is the oldest. */
+export class SummaryCache {
+  constructor(max = WIKI_CACHE_MAX, ttlMs = WIKI_CACHE_TTL_MS) {
+    this.max = max;
+    this.ttlMs = ttlMs;
+    this.map = new Map();
+  }
+  get(key, now = Date.now()) {
+    const k = String(key || "").toLowerCase();
+    const hit = this.map.get(k);
+    if (!hit) return undefined;
+    if (now - hit.at > this.ttlMs) { this.map.delete(k); return undefined; }
+    this.map.delete(k); // refresh recency
+    this.map.set(k, hit);
+    return hit.value;
+  }
+  set(key, value, now = Date.now()) {
+    const k = String(key || "").toLowerCase();
+    this.map.delete(k);
+    this.map.set(k, { value, at: now });
+    while (this.map.size > this.max) this.map.delete(this.map.keys().next().value);
+  }
+  get size() { return this.map.size; }
+}
+
+// ---------------------------------------------------------------- country scoping
+
+const COUNTRY_NAMES = [
+  "United States", "United Kingdom", "United Arab Emirates", "Saudi Arabia", "South Korea", "North Korea",
+  "South Africa", "New Zealand", "Sri Lanka", "China", "Japan", "Russia", "Germany", "France", "Italy", "Spain",
+  "Canada", "Australia", "Brazil", "Mexico", "Argentina", "Pakistan", "Bangladesh", "Nepal", "Bhutan",
+  "Myanmar", "Afghanistan", "Iran", "Iraq", "Israel", "Turkey", "Egypt", "Nigeria", "Kenya", "Indonesia",
+  "Malaysia", "Singapore", "Thailand", "Vietnam", "Philippines", "Ukraine", "Poland", "Netherlands", "Sweden",
+  "Norway", "Switzerland", "Portugal", "Greece", "Qatar", "Oman", "Kuwait", "Maldives", "Taiwan", "Korea",
+  "England", "Europe",
+];
+const COUNTRY_RE = new RegExp(
+  "\\b(?:" + COUNTRY_NAMES.map((c) => c.replace(/ /g, "\\s+")).join("|") +
+  "|usa|u\\.s\\.a?\\.?|us(?=\\s+(?:states?|cities|president|government|economy|army|dollar))|uk|uae|america|american|chinese|japanese|british|russian|german|french)\\b",
+  "i"
+);
+const INDIA_RE = /\b(?:india|indian|bharat|gov(?:ernment)?\s+of\s+india|goi|rupees?|inr|delhi|mumbai|kolkata|chennai|bengaluru)\b/i;
+
+/** "india" (default), or "foreign" when the user asks only about other countries. */
+export function countryScope(prompt) {
+  const t = String(prompt || "");
+  if (INDIA_RE.test(t)) return "india";
+  return COUNTRY_RE.test(t) ? "foreign" : "india";
+}
+
+export const INDIA_FIRST_RULE =
+  "2. INDIA-FIRST & GOVERNMENT OF INDIA STANDARD: When the question concerns India, or does not name a country, answer from the Indian context and follow Government of India (GoI) laws, ministries, helplines and official .gov.in / .nic.in portals, with INR, metric units and IST as defaults. Never cite US defaults or US-only resources (no 911, 988, FDA, CDC, IRS, FBI, SEC, US law, USD) unless the user asks about another country.";
+
+export const FOREIGN_SCOPE_RULE =
+  "2. COUNTRY SCOPE: The user is asking specifically about another country or countries. Answer only for the countries asked, using their own official facts and units. Do NOT add an India section, Indian helplines or INR conversions unless the user asks for a comparison with India.";
+
+const ADMIN_RE = /\b(?:states?|union\s+territor(?:y|ies)|provinces?|autonomous\s+regions?|municipalit(?:y|ies)|sars?|special\s+administrative|districts?|counties|cities|capitals?|regions?|administrative|divisions?|how\s+many)\b/i;
+
+export const FACT_GUARDRAILS =
+  "FACT GUARDRAILS (current administrative facts, never contradict): India has exactly 28 States and 8 Union Territories since 2019; Jammu and Kashmir and Ladakh are Union Territories, NOT states. " +
+  "China has 22 mainland provinces (the PRC also claims Taiwan as a 23rd), 5 Autonomous Regions (Guangxi, Inner Mongolia, Ningxia, Tibet/Xizang, Xinjiang), 4 Municipalities (Beijing, Shanghai, Tianjin, Chongqing) and 2 Special Administrative Regions (Hong Kong, Macau). " +
+  "The USA has 50 States plus Washington, D.C., a federal district that is not a state.";
+
+/** The guardrail line is added only when the question touches administrative or geographic facts. */
+export function needsFactGuardrails(prompt) {
+  const t = String(prompt || "");
+  return ADMIN_RE.test(t) || /\b(?:india|china|usa|united\s+states|america)\b/i.test(t);
+}
+
+// ---------------------------------------------------------------- prompt efficiency
+
+const REFERENCE_RE = /\b(?:it|its|this|that|these|those|them|they|their|previous|above|earlier|same|again|continue|more|also|another|else|last\s+(?:answer|one)|you\s+said|follow[\s-]?up)\b/i;
+const STANDALONE_RE = /^(?:what|who|where|when|which|how\s+(?:many|much|big|old|far|tall|long)|list|name|give|tell|show|explain|describe|define|write|summari[sz]e|compare|difference|states|cities|capital|population|history)\b/i;
+
+/** True for a self-contained encyclopedic/list question: earlier turns would only add tokens and drift. */
+export function isStandaloneQuery(prompt) {
+  const t = String(prompt || "").trim();
+  if (t.split(/\s+/).length < 3) return false;
+  if (REFERENCE_RE.test(t)) return false;
+  return STANDALONE_RE.test(t) || /\b(?:states|cities|provinces|countries|capitals|facts|list)\b/i.test(t);
+}
+
+/** Lower temperature for facts; a little more freedom for code. */
+export function pickTemperature(codingAsk) {
+  return codingAsk ? 0.25 : 0.15;
+}
+
+// ---------------------------------------------------------------- completion post-processor
+
+export function cleanEdgeCompletion(text) {
+  let out = String(text || "").replace(/\r\n?/g, "\n").trim();
+  if (!out) return out;
+
+  // 1. Robotic openers, even when the model ignores the prompt rules.
+  out = out
+    .replace(/^As an?\s+(?:AI|artificial intelligence)(?:\s+(?:language\s+)?model)?[^.!,\n]*[.!,]\s*/i, "")
+    .replace(/^(?:Certainly|Sure|Absolutely|Of course|Great question|Good question)\b[^\n.!:]{0,240}?[.!:]+\s*/i, "")
+    .replace(/^(?:Here\s+(?:is|are|'s)|Below\s+(?:is|are))\b[^\n:]{0,240}:\s*/i, "");
+
+  // 2. A section title glued after a sentence and straight onto "1.": "...Uttarakhand.Major cities in China:1. Beijing"
+  out = out.replace(/([.!?)])[ \t]*([A-Z][^.!?:\n]{1,80}:)[ \t]*\n?[ \t]*(1\.\s*)/g, "$1\n\n$2\n$3");
+  // 3. "Title:1. First" or "Title: 1. First" -> title on its own line.
+  out = out.replace(/:[ \t]*(1\.[ \t]+|1\.(?=[A-Z*]))/g, ":\n$1");
+
+  // 4. Crushed numbered items.
+  //    After punctuation: "First.2. Second" / "First:2. Second".
+  out = out.replace(/([.:!?)\]])[ \t]*(\d{1,3}\.)[ \t]+(?=[A-Z*\["'(])/g, "$1\n$2 ");
+  //    Straight after a word: "Uttar Pradesh2. Bihar". A letter before the digits and a space or
+  //    capital after the dot keeps decimals, versions and dates ("3.10", "Python 3.12", "15.08") intact.
+  //    It only splits when item N-1 already appeared, so "COVID19. The" or "Windows10. Then" stay.
+  out = out.replace(/([A-Za-z\)])(\d{1,3})\.(?:[ \t]+|(?=[A-Z]))(?=[A-Z*\["'(])/g, (m, pre, num, offset, whole) => {
+    const n = parseInt(num, 10);
+    const before = whole.slice(0, offset);
+    return n >= 2 && new RegExp("(?:^|[^\\d.])" + (n - 1) + "\\.\\s").test(before) ? `${pre}\n${num}. ` : m;
+  });
+
+  // 5. Every list title that leads into "1." gets a blank line before it.
+  out = out.replace(/([^\n])\n([^\n]{1,100}:)\n(1\.\s)/g, "$1\n\n$2\n$3");
+
+  // 6. Tidy whitespace.
+  out = out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  if (out && /^[a-z]/.test(out)) out = out[0].toUpperCase() + out.slice(1);
+  return out;
+}

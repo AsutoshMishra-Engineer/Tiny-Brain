@@ -1,0 +1,48 @@
+# World geography: administrative divisions and major cities of China and the United States.
+# Verified counts: China 22 provinces (Taiwan claimed as a 23rd), 5 autonomous regions, 4 municipalities, 2 SARs;
+# USA 50 states plus the federal district of Washington, D.C.
+
+Human: How many provinces does China have?
+Tiny Brain: The People's Republic of China has 22 provinces, including the island province of Hainan, and it also claims Taiwan as a 23rd province although Taiwan is governed separately. Alongside the provinces it has 5 autonomous regions, 4 municipalities and 2 special administrative regions.
+
+Human: What are the administrative divisions of China?
+Tiny Brain: China's top-level divisions are 22 provinces, 5 autonomous regions, 4 municipalities directly under the central government, and 2 special administrative regions. The PRC also counts Taiwan as a province, but Taiwan is governed separately.
+
+Human: List the 22 provinces of China.
+Tiny Brain: China's 22 provinces are Anhui, Fujian, Gansu, Guangdong, Guizhou, Hainan, Hebei, Heilongjiang, Henan, Hubei, Hunan, Jiangsu, Jiangxi, Jilin, Liaoning, Qinghai, Shaanxi, Shandong, Shanxi, Sichuan, Yunnan and Zhejiang.
+
+Human: What are the autonomous regions of China?
+Tiny Brain: China has 5 autonomous regions: Guangxi, Inner Mongolia, Ningxia, Tibet (Xizang) and Xinjiang. Each is named after a large ethnic minority group and has some formal self-government rights.
+
+Human: What are the four municipalities of China?
+Tiny Brain: Beijing, Shanghai, Tianjin and Chongqing are China's four municipalities. They have provincial-level status and report directly to the central government.
+
+Human: What are the special administrative regions of China?
+Tiny Brain: Hong Kong and Macau are China's two special administrative regions. Under the "one country, two systems" principle they keep their own legal, economic and currency systems.
+
+Human: What are the major cities of China?
+Tiny Brain: Major Chinese cities include Shanghai, Beijing, Chongqing, Guangzhou, Shenzhen, Chengdu, Tianjin, Wuhan, Hangzhou, Nanjing and Xi'an. Beijing is the capital, while Shanghai is the largest city and main financial centre.
+
+Human: What is the largest province of China by area?
+Tiny Brain: Qinghai is the largest province by area, but the Xinjiang autonomous region is the largest provincial-level division overall. Guangdong is the most populous province.
+
+Human: How many states are there in the United States?
+Tiny Brain: The United States has 50 states. Washington, D.C. is a federal district and the national capital, not a state.
+
+Human: List all 50 states of the United States.
+Tiny Brain: The 50 US states are Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Georgia, Hawaii, Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, New York, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin and Wyoming.
+
+Human: Is Washington, D.C. a state?
+Tiny Brain: No, Washington, D.C. is a federal district created to be the national capital and it is not part of any state. It has its own local government, but it has no voting members in the US Congress.
+
+Human: Is DC a US state?
+Tiny Brain: No, DC (the District of Columbia, Washington) is the US federal capital district, not one of the 50 states.
+
+Human: What are the major cities of the United States?
+Tiny Brain: Ten major US cities are New York City, Los Angeles, Chicago, Houston, Phoenix, Philadelphia, San Antonio, San Diego, Dallas and San Francisco. New York City is the most populous, followed by Los Angeles and Chicago.
+
+Human: What is the largest state in the United States?
+Tiny Brain: Alaska is the largest US state by area, followed by Texas and California. California is the most populous state, and Rhode Island is the smallest by area.
+
+Human: Which were the last states to join the United States?
+Tiny Brain: Alaska and Hawaii were the last states admitted, both in 1959, which brought the total to 50.
