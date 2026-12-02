@@ -7,6 +7,14 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Serve Google Search Console verification with exact HTTP 200 (avoids asset 307 pretty-URL redirect)
+    if (url.pathname === "/googlebd0bc9ca3513fd3d.html") {
+      return new Response("google-site-verification: googlebd0bc9ca3513fd3d.html", {
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+      });
+    }
+
     // Handle AI fallback endpoint
     if (url.pathname === "/ai-fallback" && request.method === "POST") {
       return handleAIFallback(request, env);
