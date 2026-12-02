@@ -1,0 +1,122 @@
+# Graph, dynamic programming and string algorithms: shortest paths, union-find, range-query trees,
+# tries, string matching, monotonic structures, bitmask DP and topological sort applications.
+
+Human: When should you use Floyd-Warshall instead of running Dijkstra from every node?
+Tiny Brain: Use Floyd-Warshall when the graph is small and dense, or has negative edges but no negative cycles, because its O(V^3) triple loop is short and simple. For large sparse graphs with non-negative weights, running Dijkstra from each node is faster, at about O(V E log V).
+
+Human: How does Bellman-Ford detect a negative cycle?
+Tiny Brain: After relaxing every edge V - 1 times, all shortest paths are final if no negative cycle exists. If one more pass can still shorten any distance, some cycle keeps lowering the cost forever, so a negative cycle is reachable.
+
+Human: Why does Bellman-Ford relax all edges exactly V - 1 times?
+Tiny Brain: A shortest path without cycles uses at most V - 1 edges, and each full pass fixes at least one more edge of every shortest path. After V - 1 passes every such path is complete.
+
+Human: What is the time complexity of Dijkstra with a binary heap versus an array?
+Tiny Brain: With a binary heap it runs in O((V + E) log V), which is best for sparse graphs. With a plain array it runs in O(V^2), which can actually be faster for very dense graphs where E is close to V^2.
+
+Human: How do you find the shortest path in a graph whose edge weights are only 0 or 1?
+Tiny Brain: Use 0-1 BFS with a double-ended queue: push a neighbour to the front when the edge costs 0 and to the back when it costs 1. This keeps the deque sorted by distance and runs in O(V + E), faster than Dijkstra.
+
+Human: How do you reconstruct the actual shortest path, not just its length?
+Tiny Brain: Store a parent pointer for each node whenever its distance improves during relaxation. At the end, walk the parent pointers back from the target to the source and reverse the list.
+
+Human: What does path compression do in union-find?
+Tiny Brain: During find, every node on the path to the root is pointed straight at the root. Later finds on those nodes take one step, which keeps the trees almost flat.
+
+Human: Why combine union by rank with path compression?
+Tiny Brain: Union by rank always attaches the shorter tree under the taller one, so trees stay shallow from the start, and path compression flattens whatever height remains. Together they make each operation run in nearly constant amortized time, bounded by the inverse Ackermann function.
+
+Human: How do you detect a cycle in an undirected graph with union-find?
+Tiny Brain: Process the edges one by one and check whether both endpoints already have the same root. If they do, the edge connects two nodes that are already linked, so it closes a cycle; otherwise union their sets.
+
+Human: How does Kruskal's algorithm use union-find?
+Tiny Brain: Kruskal sorts the edges by weight and adds each edge to the spanning tree only if its endpoints are in different sets, then unions those sets. Union-find answers the "already connected?" question in nearly constant time, so the sort dominates at O(E log E).
+
+Human: How do you count connected components with union-find?
+Tiny Brain: Start with a count equal to the number of nodes and decrement it every time a union joins two different sets. After processing all edges, the count is the number of components.
+
+Human: When should you use a Fenwick tree instead of a segment tree?
+Tiny Brain: Use a Fenwick tree for prefix sums with point updates, because it is shorter to write and uses only n + 1 cells. Use a segment tree when you need operations a Fenwick tree cannot do easily, such as range minimum, range assignment or lazy range updates.
+
+Human: How does a Fenwick tree compute a prefix sum?
+Tiny Brain: Each cell i stores the sum of a block whose length is the lowest set bit of i. A prefix query adds cells while repeatedly removing the lowest set bit with i -= i & -i, so it visits about log n cells.
+
+Human: What is lazy propagation in a segment tree?
+Tiny Brain: Lazy propagation lets a range update mark whole segments with a pending change instead of updating every element. The pending change is pushed down to the children only when a later query or update needs them, so range updates stay O(log n).
+
+Human: How much memory does a segment tree need?
+Tiny Brain: An array-based segment tree is usually allocated with 4n cells, which is always enough for n elements. An iterative bottom-up version can use exactly 2n cells.
+
+Human: How do you answer range minimum queries on an array that never changes?
+Tiny Brain: Build a sparse table where entry [k][i] stores the minimum of the 2^k elements starting at i, in O(n log n) time. Any range is covered by two overlapping blocks, so each query takes O(1).
+
+Human: How do you count inversions in an array efficiently?
+Tiny Brain: Use merge sort and, while merging, add the number of remaining left-half elements every time a right-half element is placed first. A Fenwick tree over compressed values gives the same O(n log n) result.
+
+Human: How does a trie support autocomplete?
+Tiny Brain: Walk down the trie along the characters of the typed prefix, then collect every word in the subtree below that node. Storing a count or top suggestions at each node makes the most popular completions quick to return.
+
+Human: What are the memory costs of a trie?
+Tiny Brain: Each node may hold a child pointer per letter, so a trie of many short distinct words can use far more memory than a hash set. Storing children in a small map or using a compressed radix tree cuts memory sharply.
+
+Human: How do you find the maximum XOR of two numbers using a trie?
+Tiny Brain: Insert every number into a binary trie bit by bit from the most significant bit. For each number, walk down choosing the opposite bit whenever possible, which builds the largest XOR partner in O(32) steps.
+
+Human: How does the KMP failure function work?
+Tiny Brain: For each position in the pattern, the failure function stores the length of the longest proper prefix that is also a suffix ending there. On a mismatch, KMP jumps to that length instead of restarting, so the text pointer never moves backwards.
+
+Human: Why is KMP O(n + m)?
+Tiny Brain: Building the failure table takes O(m) for a pattern of length m, and the search moves the text pointer forward n times in total. Each fallback shortens the current match, so the total number of fallbacks is also bounded by n.
+
+Human: How does Rabin-Karp use a rolling hash?
+Tiny Brain: It computes a hash of the pattern and of each text window, updating the window hash in O(1) by removing the leftmost character and adding the next one. Only windows whose hash equals the pattern's hash are compared character by character.
+
+Human: How do you reduce false matches in Rabin-Karp?
+Tiny Brain: Use a large prime modulus and a random base, or keep two independent hashes and accept a window only when both match. Always confirm a hash match with a direct string comparison so collisions never cause wrong answers.
+
+Human: When is the Z-algorithm useful?
+Tiny Brain: The Z-array stores, for each position, the length of the longest substring starting there that matches a prefix of the string. Running it on pattern + separator + text finds every occurrence of the pattern in linear time, and it is often simpler to code than KMP.
+
+Human: How do you find the longest palindromic substring in linear time?
+Tiny Brain: Manacher's algorithm reuses the palindrome lengths already found around a mirror centre, so each centre starts with a known minimum radius. Every expansion moves the right boundary forward, which gives O(n) time.
+
+Human: How does a monotonic queue find the maximum of every sliding window?
+Tiny Brain: Keep a deque of indices whose values are decreasing, dropping smaller values from the back before adding a new index and dropping the front once it leaves the window. The front is always the current window's maximum, and every index enters and leaves once, so the whole scan is O(n).
+
+Human: How do you solve the largest rectangle in a histogram?
+Tiny Brain: Scan the bars with a stack of increasing heights; when a shorter bar arrives, pop taller bars and compute each popped bar's rectangle using the current index as its right edge. Every bar is pushed and popped once, so it runs in O(n).
+
+Human: What is the trick for recognizing monotonic stack problems?
+Tiny Brain: Look for questions about the next or previous greater or smaller element, spans, or the nearest blocking element on each side. These can be solved by keeping a stack whose values stay sorted and popping elements once they can never be the answer again.
+
+Human: How does bitmask DP solve the travelling salesman problem?
+Tiny Brain: The state dp[mask][i] is the cheapest path that visits exactly the cities in mask and ends at city i, extended by adding one unvisited city at a time. There are 2^n x n states with n transitions each, so it runs in O(2^n n^2), practical up to about 20 cities.
+
+Human: How do you iterate over all subsets of a bitmask?
+Tiny Brain: Use sub = mask, then repeat sub = (sub - 1) & mask until it reaches zero, which visits every subset of mask in decreasing order. Looping this over every mask visits 3^n pairs in total, which is the cost of many subset DP problems.
+
+Human: When is bitmask DP a good fit?
+Tiny Brain: Use it when the problem needs to remember which items from a small set have been used, typically 20 or fewer, such as assignments, visiting cities or covering requirements. Each item becomes one bit, so the set of choices fits in a single integer.
+
+Human: Why does cycle detection in a directed graph need three DFS colours instead of a visited flag?
+Tiny Brain: A plain visited flag cannot tell a node on the current path from one finished earlier through another branch, and only the first case is a cycle. With white, grey and black colours, reaching a grey node means a back edge, so a cycle exists; Kahn's algorithm leaving nodes unprocessed also proves a cycle.
+
+Human: How does topological sort schedule build or task dependencies?
+Tiny Brain: Each task is a node and each "must come before" rule is an edge, so a topological order is a valid sequence for running the tasks. Processing nodes in waves of in-degree zero also shows which tasks can run in parallel at each step.
+
+Human: How do you find the longest path in a directed acyclic graph?
+Tiny Brain: Process nodes in topological order and relax each outgoing edge with dist[v] = max(dist[v], dist[u] + w). Because the order guarantees every predecessor is finished first, this runs in O(V + E), unlike the general longest path problem.
+
+Human: How do you find the lexicographically smallest topological order?
+Tiny Brain: Use Kahn's algorithm with a min-heap instead of a plain queue, always taking the smallest node whose in-degree is zero. This costs O((V + E) log V).
+
+Human: What are strongly connected components and how do you find them?
+Tiny Brain: A strongly connected component is a largest group of nodes where every node can reach every other. Tarjan's or Kosaraju's algorithm finds all of them in O(V + E) with depth-first search.
+
+Human: How do you find bridges in a graph?
+Tiny Brain: Run DFS and record each node's discovery time and the lowest discovery time reachable from its subtree through a back edge. An edge from u to child v is a bridge when low[v] > disc[u], meaning v's subtree cannot reach u or above without that edge.
+
+Human: How do you check whether a graph is bipartite?
+Tiny Brain: Colour the start node, then use BFS or DFS to give every neighbour the opposite colour. If an edge ever connects two nodes of the same colour, the graph has an odd cycle and is not bipartite.
+
+Human: How do you choose the right shortest path algorithm for a problem?
+Tiny Brain: Use BFS for unweighted graphs, 0-1 BFS for weights of 0 and 1, Dijkstra for non-negative weights, Bellman-Ford for negative weights or cycle detection, and Floyd-Warshall for all pairs on small graphs. In a directed acyclic graph, relaxing edges in topological order is the fastest choice and even handles negative weights.

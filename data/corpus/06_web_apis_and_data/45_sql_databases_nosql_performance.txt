@@ -1,0 +1,121 @@
+# Batch 45: SQL Tuning, Indexing Internals, NoSQL & Data Engineering
+
+Human: How does the leftmost prefix rule work for composite SQL indexes?
+Tiny Brain: A composite B-tree index on `(col_a, col_b, col_c)` sorts rows first by `col_a`, then `col_b`, then `col_c`. Queries filtering by `col_a` alone or `(col_a, col_b)` use the index efficiently, while filtering only by `col_b` generally cannot skip straight to matches.
+
+Human: Why does wrapping an indexed SQL column in a function disable the index?
+Tiny Brain: Calling `WHERE YEAR(created_at) = 2025` or `LOWER(email) = ...` forces the database to transform every single row before comparing, bypassing the pre-sorted B-tree. Rewriting the query as a direct range condition (`created_at >= '2025-01-01'`) keeps the predicate sargable and fast.
+
+Human: What is the N+1 query problem in ORM frameworks and how do you fix it?
+Tiny Brain: The N+1 problem happens when fetching a list of N parent rows takes 1 query, and iterating over each parent lazily fires N extra queries to load its child records. Fixing it with `JOIN` fetching, `SELECT ... WHERE parent_id IN (...)` batching, or ORM eager loading collapses N+1 round trips into 1 or 2 queries.
+
+Human: When should you choose a partial index in PostgreSQL?
+Tiny Brain: A partial index indexes only rows matching a specific `WHERE` filter, such as active orders or pending jobs (`WHERE status = 'pending'`). Because it excludes completed historical rows, the index stays tiny, fits comfortably in RAM, and speeds up both writes and reads.
+
+Human: Why does `SELECT *` hurt query performance and index-only scans?
+Tiny Brain: Selecting every column forces extra disk I/O and network bandwidth for unneeded columns, and prevents the planner from using an index-only scan when a few columns would fit directly inside the index. Listing only needed columns shrinks latency and memory overhead.
+
+Human: What is PostgreSQL VACUUM and autovacuum?
+Tiny Brain: Under MVCC, PostgreSQL keeps old row versions on disk after updates or deletes so concurrent transactions still see consistent snapshots. `VACUUM` reclaims dead tuple space and updates visibility maps, preventing table bloat and transaction ID wraparound.
+
+Human: What is a materialized view vs a normal SQL view?
+Tiny Brain: A normal SQL view stores only the query definition and re-runs the underlying `SELECT` on every access. A materialized view precomputes and saves the query results physically on disk for fast reads, requiring periodic refreshes when source tables change.
+
+Human: What is the difference between `DELETE`, `TRUNCATE`, and `DROP` in SQL?
+Tiny Brain: `DELETE` removes matching rows one by one with full transaction logging and triggers, allowing a `WHERE` filter and rollback. `TRUNCATE` quickly deallocates all table data pages at once, while `DROP` deletes both the data and the entire table schema definition.
+
+Human: What is the difference between `UNION` and `UNION ALL` in SQL?
+Tiny Brain: `UNION` combines two result sets and sorts or hashes them to eliminate duplicate rows, which adds extra CPU and memory cost. `UNION ALL` simply appends all rows from both queries directly without deduplication, running significantly faster when duplicates do not exist or are acceptable.
+
+Human: How do `EXISTS` and `IN` behave differently in SQL subqueries?
+Tiny Brain: `EXISTS` stops scanning the subquery immediately as soon as it finds a single matching row (short-circuiting), and handles `NULL` safely. `IN` evaluates the inner list of values and can return unexpected empty results with `NOT IN` whenever the subquery list contains a `NULL`.
+
+Human: When does PostgreSQL materialize a CTE versus inlining it?
+Tiny Brain: Modern PostgreSQL inlines non-recursive `WITH` CTEs into the main query plan automatically unless referenced multiple times or marked `AS MATERIALIZED`. Inlining lets outer `WHERE` filters push straight down onto underlying table indexes.
+
+Human: What is a recursive CTE and when is it useful?
+Tiny Brain: A recursive CTE combines a non-recursive anchor query with a self-referencing recursive step via `UNION ALL`. It queries variable-depth structures such as org charts, category trees, and dependency graphs directly in SQL.
+
+Human: What is pessimistic locking (`SELECT FOR UPDATE`) versus optimistic locking?
+Tiny Brain: Pessimistic locking acquires an exclusive database row lock while reading so no concurrent transaction can modify the row until commit. Optimistic locking reads without locking and checks a version counter during `UPDATE`, retrying if another writer changed it first.
+
+Human: What causes a database deadlock and how do you avoid it?
+Tiny Brain: A deadlock happens when Transaction A locks row 1 and waits for row 2 while Transaction B holds row 2 and waits for row 1. Consistently acquiring row locks in the same canonical order (such as ascending ID) and keeping transactions short prevents circular waits.
+
+Human: What is a hash index vs a B-tree index in databases?
+Tiny Brain: A B-tree index keeps keys sorted, supporting both equality (`=`) and range queries (`<`, `>`, `BETWEEN`, `ORDER BY`). A hash index computes a direct bucket hash in `O(1)` average time for exact `=` lookups, but cannot accelerate range scans or sorting.
+
+Human: What is a GIN (Generalized Inverted Index) in PostgreSQL?
+Tiny Brain: A GIN index maps individual elements (words, array items, or JSONB keys) to lists of rows containing them. It makes full-text search, array overlap checks, and deep JSON document queries orders of magnitude faster than sequential scans.
+
+Human: Why is `UUIDv4` bad for primary key B-tree index performance compared to `UUIDv7`?
+Tiny Brain: Random `UUIDv4` values insert new rows into scattered pages across the entire B-tree, causing frequent page splits and cache misses. Time-ordered `UUIDv7` values append sequentially at the right edge of the B-tree, preserving locality and high insert throughput.
+
+Human: What is connection pooling (such as PgBouncer) and why do databases need it?
+Tiny Brain: Opening a database connection creates heavy OS process or memory state plus a TLS handshake on the server. A connection pool reuses a small, fixed pool of open connections across thousands of short-lived web requests, preventing RAM exhaustion.
+
+Human: When should you choose JSONB in PostgreSQL instead of MongoDB?
+Tiny Brain: PostgreSQL `JSONB` is ideal when most of your data fits relational tables with strict foreign keys and joins, while a few attributes have flexible schemas. A dedicated document store like MongoDB helps mainly when every entity is deeply nested, schema-free, and requires built-in horizontal auto-sharding.
+
+Human: What are Redis Sorted Sets (`ZSET`) commonly used for?
+Tiny Brain: A Redis Sorted Set stores unique members ordered by a floating-point score using a skip list and hash table. Updating scores and fetching top-N ranges run in `O(log N)` time, making it the standard tool for real-time leaderboards, priority queues, and sliding-window rate limiters.
+
+Human: How does Redis HyperLogLog count millions of unique items using only 12 KB?
+Tiny Brain: HyperLogLog hashes incoming elements and tracks the maximum number of leading zero bits seen across fixed buckets to estimate cardinality probabilistically. It counts billions of unique visitors with under 1 percent error while using a constant ~12 KB of memory.
+
+Human: What is Redis persistence RDB snapshots versus AOF (Append-Only File)?
+Tiny Brain: RDB saves periodic point-in-time binary snapshots of memory, offering fast restarts at the risk of losing recent minutes on a crash. AOF logs every write command sequentially to disk, offering strong durability down to one second when combined with background rewriting.
+
+Human: What is cache stampede (thundering herd) in distributed caching?
+Tiny Brain: A cache stampede occurs when a popular cached key expires and thousands of concurrent requests miss simultaneously, hammering the primary database with identical expensive queries. Locking per key (single-flight), probabilistic early refresh, or serving stale-while-revalidate avoids the spike.
+
+Human: What is row-oriented storage vs columnar storage (such as Parquet)?
+Tiny Brain: Row-oriented databases store all fields of one record contiguously, making single-row OLTP reads and updates fast. Columnar formats like Parquet store each column together across millions of rows, delivering extreme compression and vectorized speed for OLAP analytics reading only a few columns.
+
+Human: What is Apache Parquet predicate pushdown?
+Tiny Brain: Parquet stores min/max statistics for each column inside small row-group footers. When a query filters by date or region, the engine inspects those stats first and skips reading entire megabytes of irrelevant blocks straight from disk or S3.
+
+Human: What is CDC (Change Data Capture) in data pipelines?
+Tiny Brain: Change Data Capture reads a database's write-ahead log (WAL or binlog) directly to stream every row insert, update, and delete downstream in near real time. Unlike polling tables with `SELECT` timestamps, CDC captures hard deletes reliably with minimal query load on the primary database.
+
+Human: Why do analytical data warehouses use star schemas or denormalized tables?
+Tiny Brain: Normalized third-normal-form tables eliminate duplicate storage during frequent OLTP writes, but require costly multi-table joins during analytics. Star schemas pre-join related attributes into a wide fact table plus compact dimension tables so massive `GROUP BY` queries scan quickly.
+
+Human: What is idempotency in data engineering ETL pipelines?
+Tiny Brain: An idempotent pipeline produces the exact same final table state whether it runs once or is retried multiple times after a partial failure. Replacing a target date partition atomically or using deterministic `MERGE` upserts prevents duplicate rows during retries.
+
+Human: What is a surrogate key vs a natural key in database design?
+Tiny Brain: A natural key uses a real-world business value like an email or SSN, which causes cascading pain if the user ever changes it. A surrogate key is a meaningless generated ID (auto-increment or UUID) that stays immutable for clean foreign-key relationships.
+
+Human: What is SQL window `ROWS BETWEEN` vs `RANGE BETWEEN` framing?
+Tiny Brain: `ROWS BETWEEN` counts a strict physical number of rows before and after the current row (e.g., last 3 rows). `RANGE BETWEEN` includes all peer rows whose `ORDER BY` sort value falls within a logical interval (such as the last 7 days), treating tied timestamps together.
+
+Human: What is zero-downtime database schema migration (expand-and-contract)?
+Tiny Brain: Instead of dropping or renaming a live column in one lock-heavy command, expand-and-contract first adds the new column while writing to both columns, backfills historical rows in batches, switches application reads, and finally drops the legacy column. Both old and new code versions keep running safely during rolling deploys.
+
+Human: What is read-your-own-writes consistency with database read replicas?
+Tiny Brain: When a user updates their profile on the primary database and immediately reloads from an async read replica, replication lag may still show the stale value. Routing that user's own reads briefly to the primary (or checking replication log positions) preserves read-your-writes consistency.
+
+Human: What is DynamoDB or Cassandra partition key cardinality and hot partitions?
+Tiny Brain: Distributed NoSQL databases hash the partition key to choose which node stores a row. Choosing a low-cardinality key (like country or status) sends disproportionate traffic to one shard, creating a hot partition bottleneck while neighboring nodes sit idle.
+
+Human: What are Cassandra SSTables and LSM-tree compaction?
+Tiny Brain: Writes in an LSM-tree append sequentially into an in-memory memtable and flush as immutable sorted files called SSTables for fast write throughput. Background compaction merges overlapping SSTables periodically, removing deleted tombstones and keeping read latency bounded.
+
+Human: Why do LSM-tree databases handle tombstones carefully during deletes?
+Tiny Brain: Because SSTables are immutable, deleting a key writes a special tombstone marker rather than erasing bytes immediately. Accumulating millions of tombstones slows range scans dramatically until compaction merges away the deleted entries after the grace period.
+
+Human: What is query plan regression and stale database statistics?
+Tiny Brain: SQL query planners pick join orders and indexes using table histograms collected in the background. When massive bulk loads change data distributions before statistics refresh, the planner can switch abruptly from a fast index scan to a slow nested-loop scan.
+
+Human: What is PostgreSQL Advisory Locks and when are they useful?
+Tiny Brain: Advisory locks are lightweight, application-defined mutex locks held in PostgreSQL memory rather than attached to specific table rows. Distributed cron workers use them to ensure only one server instance runs a scheduled job at a time without creating separate coordination tables.
+
+Human: What is SQL injection and why does string interpolation fail even with escaping?
+Tiny Brain: Concatenating user strings into SQL mixes executable commands and untrusted data inside the same parser stream, where subtle encoding or quote edge cases can escape sanitization. Parameterized queries (`?` or `$1`) send parameters strictly out-of-band as bound values that are never parsed as SQL syntax.
+
+Human: What is the difference between vertical partitioning and horizontal partitioning?
+Tiny Brain: Vertical partitioning splits a wide table's columns across separate tables (moving large blobs out of hot user profiles). Horizontal partitioning (or sharding) splits rows across separate partitions or servers by date range or key hash.
+
+Human: What is a write-ahead log (WAL) checkpoint?
+Tiny Brain: While transactions run fast by logging changes sequentially to the WAL and updating dirty pages in RAM, a checkpoint flushes all dirty buffers safely onto main data files and trims old WAL segments. This bounds crash-recovery replay time if power suddenly drops.

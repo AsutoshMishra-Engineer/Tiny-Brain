@@ -1,0 +1,122 @@
+# Design patterns, SOLID tradeoffs, testing strategy and mocking pitfalls, memory management models,
+# and Git bisect, rebase and cherry-pick workflows.
+
+Human: When should you use the Strategy pattern instead of if-else branches?
+Tiny Brain: Use Strategy when the same task has several interchangeable algorithms that change independently or grow over time, such as payment methods or pricing rules. For two or three fixed cases that rarely change, a simple if statement is clearer than extra classes.
+
+Human: How do you implement the Strategy pattern with functions?
+Tiny Brain: In languages with first-class functions, a strategy can just be a function passed in or picked from a dictionary, such as a map from a discount type to the function that computes it. This keeps the flexibility of the pattern without defining an interface and one class per strategy.
+
+Human: What are common pitfalls of the Observer pattern?
+Tiny Brain: Observers that are never unsubscribed keep objects alive and cause memory leaks, and long chains of notifications make the flow hard to trace and debug. Exceptions thrown by one observer can also stop the others from being notified unless each call is isolated.
+
+Human: What is the difference between the Observer pattern and publish-subscribe?
+Tiny Brain: In Observer, the subject keeps a list of its observers and calls them directly, usually inside one process. In publish-subscribe, publishers and subscribers do not know each other and communicate through a broker or event bus, often across services.
+
+Human: When should you use a factory instead of calling a constructor directly?
+Tiny Brain: Use a factory when the exact class to create depends on input or configuration, or when creation needs setup steps that callers should not repeat. If there is only one concrete class and construction is simple, calling the constructor is clearer.
+
+Human: How does the Decorator pattern differ from inheritance?
+Tiny Brain: Inheritance fixes extra behaviour at compile time for every object of the subclass, while a decorator wraps a single object at runtime and can be stacked with others. Decorators avoid an explosion of subclasses such as LoggedCachedRetryingClient.
+
+Human: What is the difference between constructor injection and setter injection?
+Tiny Brain: Constructor injection passes required dependencies when the object is created, so it is never in a half-built state and its dependencies are obvious. Setter injection suits optional dependencies, but it lets the object exist without them, so constructor injection is the usual default.
+
+Human: Do you need a dependency injection framework to use dependency injection?
+Tiny Brain: No, passing dependencies into constructors by hand at the program's entry point is already dependency injection. A framework only helps when the object graph becomes large enough that wiring it by hand is tedious.
+
+Human: What problem does CQRS solve and what does it cost?
+Tiny Brain: CQRS separates the write model from one or more read models, so each can be shaped and scaled for its own job, such as a normalized write store and fast denormalized views for queries. The cost is more moving parts and read views that lag behind writes, so it only pays off for complex or heavily read domains.
+
+Human: When is CQRS overkill?
+Tiny Brain: For simple create-read-update-delete applications where reads and writes use the same shape of data, CQRS just doubles the code and adds eventual consistency. Start with one model and split reads out only when they become a measurable bottleneck.
+
+Human: Can following SOLID too strictly make code worse?
+Tiny Brain: Yes, splitting every class and adding interfaces for every dependency can create many tiny files and layers of indirection that are harder to read than the original code. Apply the principles where change actually happens, and keep simple code simple.
+
+Human: What is the tradeoff between the Open/Closed Principle and simplicity?
+Tiny Brain: Designing extension points up front lets new behaviour be added without editing existing code, but guessing future changes wrongly leaves unused abstractions behind. A practical rule is to add the abstraction the second or third time the same kind of change is needed.
+
+Human: What is a common violation of the Liskov Substitution Principle?
+Tiny Brain: A subclass that throws an error for a method its parent supports, such as a read-only list whose add method fails, breaks code written against the parent. If a subtype cannot honour the parent's promises, it should not inherit from it.
+
+Human: What is the difference between unit, integration and end-to-end tests?
+Tiny Brain: Unit tests check one small piece of logic in isolation and run in milliseconds, integration tests check that real components such as the code and a database work together, and end-to-end tests drive the whole system like a user. Most suites have many unit tests, fewer integration tests and a small number of end-to-end tests.
+
+Human: What is contract testing?
+Tiny Brain: Contract testing checks that a service provider and its consumers agree on the requests and responses between them, without running both systems together. The consumer records its expectations as a contract, and the provider's tests verify it can still meet them.
+
+Human: When should you use contract tests instead of end-to-end tests?
+Tiny Brain: Use contract tests to catch breaking API changes between independently deployed services, because they run fast and point straight at the broken interaction. Keep a few end-to-end tests for the most important user journeys.
+
+Human: What are the pitfalls of mocking too much?
+Tiny Brain: Tests that mock every collaborator check how the code calls its dependencies rather than what it produces, so they break on harmless refactors and still pass when the real integration is broken. Mock only slow or external boundaries such as networks, clocks and payment providers, and use real objects for the rest.
+
+Human: Why should you not mock types you do not own?
+Tiny Brain: A mock of a third-party library encodes your guess about how the library behaves, which may be wrong or change in a new version. Wrap the library in a small adapter of your own, mock that adapter in unit tests, and test the adapter against the real library.
+
+Human: What is the difference between a fake and a mock?
+Tiny Brain: A fake is a simple working implementation, such as an in-memory repository, that behaves like the real thing. A mock is pre-programmed with expectations and checks how it was called, so fakes usually lead to sturdier tests.
+
+Human: What makes a test flaky and how do you fix it?
+Tiny Brain: Flaky tests pass or fail randomly, usually because of timing, shared state between tests, test order, real network calls or the current date. Fix them by controlling time and randomness, waiting for conditions instead of sleeping, and giving each test its own isolated data.
+
+Human: What is the ice cream cone anti-pattern in testing?
+Tiny Brain: It is an upside-down testing pyramid: many slow manual or end-to-end tests on top and very few unit tests underneath. Such suites are slow and flaky, so the fix is to move checks of individual logic down into fast unit tests.
+
+Human: What does code coverage tell you and what does it miss?
+Tiny Brain: Coverage shows which lines ran during tests, which reveals untested code. It does not show whether the tests check the right results, so high coverage with weak assertions can still miss bugs.
+
+Human: What is test-driven development in practice?
+Tiny Brain: Write a small failing test for the next behaviour, write just enough code to make it pass, then refactor while the tests stay green. The short red, green, refactor cycle keeps the design testable and catches mistakes within minutes.
+
+Human: How does a tracing garbage collector decide what to free?
+Tiny Brain: It starts from roots such as global variables and the current stack, marks every object reachable from them, and frees everything that was not marked. Because reachability is what counts, it also collects groups of objects that only point to each other.
+
+Human: What is a generational garbage collector?
+Tiny Brain: It splits the heap into a young area for new objects and an old area for long-lived ones, because most objects die soon after being created. Collecting the small young area often is cheap, while the old area is collected rarely.
+
+Human: What are the pros and cons of reference counting?
+Tiny Brain: Reference counting frees an object the moment its last reference disappears, so memory is released predictably without long pauses. It costs a counter update on every assignment and cannot free reference cycles on its own, which is why Python adds a separate cycle collector.
+
+Human: How do you avoid memory leaks from reference cycles?
+Tiny Brain: Break one link of the cycle with a weak reference, which does not keep its target alive, such as a child holding a weak reference to its parent. In languages with a cycle collector, cycles are freed eventually, but weak references free them sooner and more predictably.
+
+Human: How does RAII manage resources in C++?
+Tiny Brain: RAII ties a resource to an object's lifetime: the constructor acquires it and the destructor releases it. Because destructors run automatically when the object goes out of scope, even when an exception is thrown, files, locks and memory are never left open.
+
+Human: What is the difference between unique_ptr and shared_ptr in C++?
+Tiny Brain: A unique_ptr has exactly one owner and frees its object when that owner goes away, with no counting overhead. A shared_ptr keeps a reference count so several owners can share the object, at the cost of atomic counter updates and the risk of cycles.
+
+Human: How does Rust manage memory without a garbage collector?
+Tiny Brain: Rust's ownership rules give every value one owner and free it when the owner goes out of scope, and the borrow checker verifies at compile time that references never outlive the data. This gives RAII-style automatic cleanup with no garbage collector pauses.
+
+Human: How do you find the commit that introduced a bug with git bisect?
+Tiny Brain: Run git bisect start, mark a commit with the bug as bad and an older working commit as good, and Git checks out the commit halfway between them. Test it and mark it good or bad, repeating until Git names the first bad commit, then finish with git bisect reset.
+
+Human: How do you automate git bisect with a test script?
+Tiny Brain: Run git bisect run followed by a command that exits with 0 when the commit is good and a non-zero code when it is bad. Git then tests each midpoint by itself and reports the first bad commit, which takes about log2 of the number of commits in between.
+
+Human: When should you not rebase a branch?
+Tiny Brain: Do not rebase commits that others have already pulled, because rebasing rewrites their history and forces everyone to repair their copies. Rebasing your own local or private feature branch before sharing it is safe.
+
+Human: How do you resolve conflicts during a rebase?
+Tiny Brain: Git stops at the commit that conflicts, so fix the files, stage them with git add and continue with git rebase --continue. If it goes wrong, git rebase --abort returns the branch to exactly how it was before the rebase started.
+
+Human: How do you clean up messy commits before opening a pull request?
+Tiny Brain: Run an interactive rebase on your branch and mark small fix-up commits as squash or fixup so they merge into the commit they belong to, rewording messages where needed. Do this before others review the branch, so you do not rewrite history they depend on.
+
+Human: When should you use git cherry-pick?
+Tiny Brain: Use cherry-pick to copy one specific commit to another branch, such as applying a bug fix to a release branch without merging everything else. Overusing it creates duplicate commits with different IDs, so merging is better when you want a whole branch.
+
+Human: How do you undo a commit that was already pushed?
+Tiny Brain: Use git revert on the commit, which adds a new commit that reverses its changes and keeps the shared history intact. Avoid git reset with a force push on shared branches, because it erases history other people may already have.
+
+Human: How do you recover a commit you lost after a reset or rebase?
+Tiny Brain: Run git reflog, which lists every position HEAD has recently pointed to, including commits no branch refers to anymore. Find the lost commit's ID there and restore it with git branch or git reset.
+
+Human: What is the difference between git merge --squash and a normal merge?
+Tiny Brain: A normal merge keeps every commit of the branch plus a merge commit, while a squash merge combines all the branch's changes into one new commit on the target branch. Squashing gives a tidy history but loses the individual commits.
+
+Human: What makes a good commit message?
+Tiny Brain: Use a short summary line in the imperative mood, such as "Fix rounding in invoice totals", followed by a blank line and a body that explains why the change was needed. Small commits with one purpose each make reviews, reverts and git bisect much easier.

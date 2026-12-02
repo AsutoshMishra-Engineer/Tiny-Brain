@@ -1,0 +1,121 @@
+# Batch 46: Python Internals, Concurrency, Memory & Clean Engineering
+
+Human: How does `__slots__` reduce memory usage in Python classes?
+Tiny Brain: By default, Python stores every instance's attributes in a per-object `__dict__` hash table, which consumes extra heap memory and pointer indirection. Defining `__slots__` replaces the dynamic dictionary with a compact fixed-size array on the class, cutting RAM usage sharply when creating millions of small objects.
+
+Human: What is the difference between `functools.lru_cache` and `functools.cache` in Python?
+Tiny Brain: `@lru_cache(maxsize=N)` stores up to N recent results and evicts the least recently used entry when full, bounding memory cleanly. `@cache` (added in Python 3.9) is an unbounded cache equivalent to `lru_cache(maxsize=None)`, offering slightly faster lookups when total unique inputs are known to be small.
+
+Human: What does `yield from` do in Python generators?
+Tiny Brain: `yield from subgen` delegates iteration directly from an outer generator to an inner generator or iterable without writing an explicit `for x in subgen: yield x` loop. It also automatically forwards `.send()`, `.throw()`, and `.close()` signals straight into the sub-generator.
+
+Human: How does a Python generator expression differ from a list comprehension?
+Tiny Brain: A list comprehension builds and allocates the entire list of results in memory upfront (`[x*x for x in data]`). A generator expression produces one value lazily on demand (`(x*x for x in data)`), using `O(1)` memory even when streaming gigabytes of data.
+
+Human: When should you choose `asyncio`, `threading`, or `multiprocessing` in Python?
+Tiny Brain: Use `asyncio` when managing thousands of concurrent network I/O tasks with async libraries, and `threading` for blocking I/O libraries like standard database drivers. Use `multiprocessing` (or C extensions) for CPU-bound math or image processing so tasks run across multiple CPU cores without GIL contention.
+
+Human: How do Python context managers (`with` statement) guarantee cleanup?
+Tiny Brain: A context manager implements `__enter__` (setup) and `__exit__` (teardown) methods (or uses `@contextmanager`). Python guarantees `__exit__` runs automatically whenever the `with` block finishes or raises an exception, ensuring files, sockets, and locks never leak.
+
+Human: What is a Python descriptor and how does `@property` use it?
+Tiny Brain: A descriptor is any object defining `__get__`, `__set__`, or `__delete__` hooks to intercept attribute access on a class. Built-in `@property`, `@classmethod`, and `@staticmethod` are implemented directly as descriptors under the hood.
+
+Human: How does Python's garbage collector handle cyclic references beyond reference counting?
+Tiny Brain: CPython frees most objects the moment their reference count hits zero, which happens deterministically and immediately. To reclaim reference cycles (such as two objects referencing each other), a cyclic generational garbage collector periodically scans container objects across three age generations and breaks unreachable loops.
+
+Human: What are weak references (`weakref`) in Python and when are they needed?
+Tiny Brain: A weak reference points to an object without increasing its reference count, allowing the garbage collector to reclaim the target if no strong references remain. Caches and observer registries use `WeakKeyDictionary` or `WeakValueDictionary` so cached observers never leak memory.
+
+Human: What is the mutable default argument pitfall in Python functions?
+Tiny Brain: Writing `def add(item, items=[])` creates that list once at function definition time rather than on each call, causing every call to share and mutate the exact same list. The safe pattern is `items=None`, then initializing `items = [] if items is None else items` inside the body.
+
+Human: Why is `+=` different from `+` on Python lists versus tuples?
+Tiny Brain: On a mutable list, `a += [1]` invokes `__iadd__` to mutate the existing list in place without allocating a new object, affecting any aliases pointing to it. On an immutable tuple, `t += (1,)` creates and rebinds a brand-new tuple object.
+
+Human: What is Python's `dataclasses` module and why prefer `frozen=True` for value objects?
+Tiny Brain: `@dataclass` auto-generates boilerplate `__init__`, `__repr__`, and `__eq__` methods from type annotations cleanly. Passing `frozen=True` prevents accidental mutation and auto-generates `__hash__` so instances can safely serve as dictionary keys or set elements.
+
+Human: What is `Protocol` in Python `typing` (structural subtyping)?
+Tiny Brain: Unlike nominal inheritance (ABC), a `typing.Protocol` defines duck-typed interfaces checked statically by type checkers such as mypy or pyright. Any class implementing the required methods satisfies the protocol without having to inherit from it explicitly.
+
+Human: What is `ParamSpec` and `TypeVar` in Python generics?
+Tiny Brain: `TypeVar` preserves input-to-output type relationships in generic containers and functions (e.g., mapping `list[T] -> T`). `ParamSpec` captures the full parameter signature of a wrapped callable so decorators preserve exact IDE autocomplete and type checking on the decorated function.
+
+Human: Why does `isinstance(True, int)` return `True` in Python?
+Tiny Brain: In Python, `bool` is a direct subclass of `int`, where `False == 0` and `True == 1`. Because of this, checking `type(x) is bool` or putting `bool` before `int` in conditional type checks avoids treating booleans unintentionally as integers.
+
+Human: How do identity checks with `is` differ from equality comparisons in Python?
+Tiny Brain: The `==` operator compares equivalence by invoking `__eq__`, whereas `is` checks whether two names point to the exact same object address in memory. Always use `is None` for `None` checks, and `==` when comparing strings or numbers.
+
+Human: What is late binding in Python closures inside loops?
+Tiny Brain: Creating lambdas inside a `for i in range(5)` loop captures the variable name `i` by reference rather than its value at each iteration, so every lambda returns `4` when invoked later. Binding a default argument (`lambda i=i: i`) snapshots the current value cleanly per iteration.
+
+Human: What does `functools.wraps` do inside a Python decorator?
+Tiny Brain: Without `@functools.wraps(func)`, a wrapper function overwrites the original function's `__name__`, `__doc__`, and signature metadata, breaking debugging and FastAPI/Sphinx introspection. `@wraps` copies metadata cleanly onto the wrapper.
+
+Human: Why is `"".join(parts)` faster than building strings with `+=` in a loop?
+Tiny Brain: Because Python strings are immutable, repeated `s += piece` inside a loop can copy accumulated characters repeatedly into new strings (`O(N^2)` in worst cases). `"".join(parts)` computes the final length in one pass and allocates the target string exactly once (`O(N)`).
+
+Human: What is Python's Method Resolution Order (MRO) and C3 linearization?
+Tiny Brain: MRO determines the exact left-to-right, depth-first-with-merge order Python searches parent classes when resolving methods in multiple inheritance. C3 linearization preserves subclass precedence and monotonicity so `super()` calls every base class predictably once in diamond hierarchies.
+
+Human: How does `collections.deque` achieve `O(1)` appends and pops at both ends?
+Tiny Brain: While Python's `list` is a contiguous dynamic array (`O(N)` to pop from index 0), `deque` is implemented in C as a doubly linked list of fixed-size memory blocks. Appending or popping from either left or right runs in constant `O(1)` time, ideal for BFS queues and sliding windows.
+
+Human: What is `bisect` in Python's standard library?
+Tiny Brain: The `bisect` module performs binary search (`bisect_left`, `bisect_right`) in `O(log N)` time on already-sorted Python lists without writing manual index loops. It is great for percentile lookups, time-series timestamps, and interval tables.
+
+Human: What is `heapq` in Python and how do you simulate a max-heap cleanly?
+Tiny Brain: Python's `heapq` implements a binary min-heap in-place on a regular list, returning the smallest item in `O(log N)`. To build a max-heap for numbers, negate keys when pushing (`-val`) and negate again when popping, or wrap objects with a custom `__lt__`.
+
+Human: What is `collections.defaultdict` vs `dict.setdefault`?
+Tiny Brain: `defaultdict(factory)` invokes the factory only when a missing key is actually accessed, keeping grouping loops concise without creating throwaway default objects every iteration. `dict.setdefault(key, [])` always allocates the fallback list argument on every call even when the key already exists.
+
+Human: What is `contextvars` in Python and why is `threading.local` unsafe in `asyncio`?
+Tiny Brain: Many `asyncio` coroutines multiplex concurrently inside a single OS thread, so `threading.local()` leaks request state across unrelated users. `contextvars.ContextVar` scopes values per async task automatically, safely isolating request IDs and DB sessions in FastAPI.
+
+Human: Why should you avoid bare `except:` clauses in Python?
+Tiny Brain: A bare `except:` catches `KeyboardInterrupt`, `SystemExit`, and `MemoryError` along with normal application bugs, making processes impossible to stop cleanly with Ctrl+C and hiding typos. Catch specific exceptions (or `except Exception:` at top-level boundaries) instead.
+
+Human: How does `except ValueError as e` differ from `raise NewError(...) from e`?
+Tiny Brain: Using `raise NewError(...) from e` explicitly chains the original low-level cause in `__cause__` so stack traces preserve both the high-level domain failure and the exact underlying root bug. Raising without `from e` can obscure why the original failure happened.
+
+Human: What is Python bytecode caching (`__pycache__` / `.pyc`)?
+Tiny Brain: When importing a module, CPython compiles the `.py` source into platform-independent bytecode instructions and caches them in `__pycache__` with a timestamp or hash check. Subsequent imports load the compiled `.pyc` directly, skipping parsing unless the source file changed.
+
+Human: How does `asyncio.gather` compare to `asyncio.TaskGroup` (Python 3.11+)?
+Tiny Brain: `asyncio.gather()` runs tasks concurrently and raises the first failure without automatically cancelling sibling tasks unless configured manually. `asyncio.TaskGroup` uses structured concurrency so if any child task raises an exception, all remaining siblings cancel cleanly before exiting the `async with` block.
+
+Human: What is an `asyncio` event loop block and how do blocking calls stall FastAPI?
+Tiny Brain: An `asyncio` event loop runs coroutines cooperatively on a single thread; calling a synchronous `time.sleep()` or blocking `requests.get()` freezes every concurrent user on that worker until it returns. Offloading blocking sync functions via `asyncio.to_thread()` or using `async def` with `httpx` keeps the loop responsive.
+
+Human: What is Pydantic `ConfigDict(extra="forbid")` in FastAPI?
+Tiny Brain: By default, Pydantic models silently ignore unknown extra JSON keys sent in HTTP requests. Setting `extra="forbid"` rejects payloads containing unexpected fields with HTTP `422`, catching client typos and tightening API input validation.
+
+Human: What is monkeypatching vs `unittest.mock.patch` in `pytest`?
+Tiny Brain: Both replace real functions or attributes temporarily during tests (such as network APIs or clocks). `pytest`'s `monkeypatch` fixture is concise for setting env vars (`setenv`) and simple attributes and automatically restores everything after each test finishes.
+
+Human: What is `pytest` fixture scoping (`function`, `module`, `session`)?
+Tiny Brain: Fixture scope controls how often setup runs: `function` (default) creates a clean instance per test, `module` shares one setup across all tests in a file, and `session` shares expensive immutable setup (like loading read-only corpora) once across the entire test run.
+
+Human: What is `__all__` in a Python module?
+Tiny Brain: `__all__` is a list of public symbol names exported when someone runs `from module import *` and helps linters or docs highlight intended public APIs. Keeping helper functions prefixed with `_` signals internal implementation details.
+
+Human: What is structural pattern matching (`match` / `case`) in Python 3.10+?
+Tiny Brain: `match` / `case` inspects both the shape and contents of nested dictionaries, tuples, lists, and dataclasses in one clean block, binding matched subfields directly into local variables with optional `if` guards.
+
+Human: What is `pathlib.Path` compared to `os.path`?
+Tiny Brain: `pathlib.Path` represents filesystem paths as cross-platform objects with composable `/` operators (`root / "data" / "file.txt"`) and built-in `.read_text()`, `.rglob()`, and `.mkdir()` helpers, eliminating messy string concatenation across Windows and Linux.
+
+Human: What is `itertools.islice` and `itertools.groupby` in Python?
+Tiny Brain: `itertools.islice` slices any lazy iterator or file stream by index without converting it into a list in RAM. `itertools.groupby` groups consecutive equal keys in `O(1)` extra space, requiring the input stream to be sorted by that key first.
+
+Human: What is `mmap` in Python for reading huge files?
+Tiny Brain: `mmap` maps a file directly into virtual memory so the OS pages chunks on demand and lets Python search or slice multi-gigabyte files without loading the entire file into heap RAM at once.
+
+Human: What is `typing.Literal` and `typing.TypedDict`?
+Tiny Brain: `Literal["python", "cpp"]` restricts a string or integer parameter statically to exact allowed constants, while `TypedDict` lets type checkers verify exact key names and value types inside plain Python dictionaries without runtime overhead.
+
+Human: How does `subprocess.run(..., check=True, shell=False)` protect CLI wrappers?
+Tiny Brain: Passing arguments as a list with `shell=False` invokes the OS executable directly rather than passing strings through `/bin/sh` or `cmd.exe`, eliminating shell injection vulnerabilities, while `check=True` raises immediately on non-zero exit codes.

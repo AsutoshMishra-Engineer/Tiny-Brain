@@ -3175,6 +3175,352 @@ class QuickTTL:
             return self.d[k][0]
         self.d.pop(k, None)
         return None"""
+    },
+    # ------------------------------------------------------------------
+    # Batch 7: Graph, Interval, Backtracking & Tree Data Structures
+    # ------------------------------------------------------------------
+    "union_find_dsu": {
+        "title": "Disjoint Set Union (Union-Find with Path Compression)",
+        "approach": "Track connected components using parent pointers, compressing paths on find and attaching the shorter tree under the taller tree by rank.",
+        "time": "O(alpha(N)) amortized per operation",
+        "space": "O(N)",
+        "in": "n = 5, edges = [[0, 1], [1, 2], [3, 4]]",
+        "out": "connected(0, 2) = True, connected(0, 4) = False",
+        "code": {
+            "python": """class DisjointSet:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.rank = [0] * n
+
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])  # Path compression
+        return self.parent[x]
+
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra == rb:
+            return False
+        if self.rank[ra] < self.rank[rb]:
+            ra, rb = rb, ra
+        self.parent[rb] = ra
+        if self.rank[ra] == self.rank[rb]:
+            self.rank[ra] += 1
+        return True
+
+
+dsu = DisjointSet(5)
+dsu.union(0, 1)
+dsu.union(1, 2)
+print(dsu.find(0) == dsu.find(2))  # True
+print(dsu.find(0) == dsu.find(4))  # False""",
+            "javascript": """class DisjointSet {
+    constructor(n) {
+        this.parent = Array.from({ length: n }, (_, i) => i);
+        this.rank = new Array(n).fill(0);
+    }
+    find(x) {
+        if (this.parent[x] !== x) {
+            this.parent[x] = this.find(this.parent[x]);
+        }
+        return this.parent[x];
+    }
+    union(a, b) {
+        let ra = this.find(a), rb = this.find(b);
+        if (ra === rb) return false;
+        if (this.rank[ra] < this.rank[rb]) [ra, rb] = [rb, ra];
+        this.parent[rb] = ra;
+        if (this.rank[ra] === this.rank[rb]) this.rank[ra]++;
+        return true;
+    }
+}
+
+const dsu = new DisjointSet(5);
+dsu.union(0, 1);
+dsu.union(1, 2);
+console.log(dsu.find(0) === dsu.find(2));"""
+        },
+        "simplified": """# Simple Union-Find without rank (still fast for small graphs)
+parent = list(range(5))
+
+def find(x):
+    while parent[x] != x:
+        x = parent[x]
+    return x
+
+def union(a, b):
+    parent[find(a)] = find(b)"""
+    },
+    "n_queens": {
+        "title": "N-Queens Backtracking Solver",
+        "approach": "Place one queen per row while tracking occupied columns, main diagonals (r - c), and anti-diagonals (r + c) in sets for O(1) conflict checks.",
+        "time": "O(N!)",
+        "space": "O(N)",
+        "in": "n = 4",
+        "out": "2 valid board configurations",
+        "code": {
+            "python": """def solve_n_queens(n):
+    results = []
+    cols = set()
+    pos_diag = set()  # r + c
+    neg_diag = set()  # r - c
+    board = [["."] * n for _ in range(n)]
+
+    def backtrack(r):
+        if r == n:
+            results.append(["".join(row) for row in board])
+            return
+        for c in range(n):
+            if c in cols or (r + c) in pos_diag or (r - c) in neg_diag:
+                continue
+            cols.add(c)
+            pos_diag.add(r + c)
+            neg_diag.add(r - c)
+            board[r][c] = "Q"
+            backtrack(r + 1)
+            board[r][c] = "."
+            cols.remove(c)
+            pos_diag.remove(r + c)
+            neg_diag.remove(r - c)
+
+    backtrack(0)
+    return results
+
+
+print(len(solve_n_queens(4)))  # 2""",
+            "javascript": """function solveNQueens(n) {
+    const res = [], cols = new Set(), pos = new Set(), neg = new Set();
+    const board = Array.from({ length: n }, () => new Array(n).fill("."));
+
+    function backtrack(r) {
+        if (r === n) {
+            res.push(board.map((row) => row.join("")));
+            return;
+        }
+        for (let c = 0; c < n; c++) {
+            if (cols.has(c) || pos.has(r + c) || neg.has(r - c)) continue;
+            cols.add(c); pos.add(r + c); neg.add(r - c);
+            board[r][c] = "Q";
+            backtrack(r + 1);
+            board[r][c] = ".";
+            cols.delete(c); pos.delete(r + c); neg.delete(r - c);
+        }
+    }
+    backtrack(0);
+    return res;
+}
+
+console.log(solveNQueens(4).length); // 2"""
+        },
+        "simplified": """# Place 1 queen per row safely by checking earlier rows
+def can_place(queens, row, col):
+    for r, c in enumerate(queens):
+        if c == col or abs(r - row) == abs(c - col):
+            return False
+    return True"""
+    },
+    "merge_intervals": {
+        "title": "Merge Overlapping Intervals",
+        "approach": "Sort intervals by start time, then sweep linearly: extend the last merged interval's end if overlapping, otherwise append a new interval.",
+        "time": "O(N log N)",
+        "space": "O(N)",
+        "in": "intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]",
+        "out": "[[1, 6], [8, 10], [15, 18]]",
+        "code": {
+            "python": """def merge_intervals(intervals):
+    if not intervals:
+        return []
+    intervals.sort(key=lambda pair: pair[0])
+    merged = [list(intervals[0])]
+    for start, end in intervals[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    return merged
+
+
+print(merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]))""",
+            "javascript": """function mergeIntervals(intervals) {
+    if (!intervals.length) return [];
+    intervals.sort((a, b) => a[0] - b[0]);
+    const merged = [[...intervals[0]]];
+    for (let i = 1; i < intervals.length; i++) {
+        const [start, end] = intervals[i];
+        const last = merged[merged.length - 1];
+        if (start <= last[1]) last[1] = Math.max(last[1], end);
+        else merged.push([start, end]);
+    }
+    return merged;
+}
+
+console.log(mergeIntervals([[1, 3], [2, 6], [8, 10], [15, 18]]));"""
+        },
+        "simplified": """# Step 1: Sort ranges by start. Step 2: Merge whenever next_start <= prev_end."""
+    },
+    "course_schedule_cycle": {
+        "title": "Directed Graph Cycle Detection (3-Color DFS)",
+        "approach": "Track each vertex state as 0 (unvisited), 1 (visiting in current DFS stack), or 2 (fully verified safe). Seeing state 1 confirms a back-edge cycle.",
+        "time": "O(V + E)",
+        "space": "O(V + E)",
+        "in": "numCourses = 2, prerequisites = [[1, 0], [0, 1]]",
+        "out": "False (cycle detected)",
+        "code": {
+            "python": """def can_finish(num_courses, prerequisites):
+    adj = [[] for _ in range(num_courses)]
+    for dest, src in prerequisites:
+        adj[src].append(dest)
+
+    state = [0] * num_courses  # 0=unvisited, 1=visiting, 2=safe
+
+    def has_cycle(node):
+        if state[node] == 1:
+            return True
+        if state[node] == 2:
+            return False
+        state[node] = 1
+        for nxt in adj[node]:
+            if has_cycle(nxt):
+                return True
+        state[node] = 2
+        return False
+
+    return not any(has_cycle(i) for i in range(num_courses))
+
+
+print(can_finish(2, [[1, 0]]))          # True
+print(can_finish(2, [[1, 0], [0, 1]]))  # False""",
+            "javascript": """function canFinish(numCourses, prerequisites) {
+    const adj = Array.from({ length: numCourses }, () => []);
+    for (const [d, s] of prerequisites) adj[s].push(d);
+    const state = new Array(numCourses).fill(0);
+
+    function hasCycle(u) {
+        if (state[u] === 1) return true;
+        if (state[u] === 2) return false;
+        state[u] = 1;
+        for (const v of adj[u]) if (hasCycle(v)) return true;
+        state[u] = 2;
+        return false;
+    }
+    for (let i = 0; i < numCourses; i++) if (hasCycle(i)) return false;
+    return true;
+}
+
+console.log(canFinish(2, [[1, 0]]));"""
+        },
+        "simplified": """# 3 colors: 0 = fresh, 1 = on active path, 2 = finished safe. Re-entering 1 means cycle."""
+    },
+    "segment_tree": {
+        "title": "Segment Tree (Range Sum Query & Point Update)",
+        "approach": "Store subtree sums in a flat 2N binary tree array so both range sum queries and single-element updates execute iteratively in O(log N).",
+        "time": "O(N) build, O(log N) query/update",
+        "space": "O(N)",
+        "in": "nums = [2, 5, 1, 4, 9, 3], query(1, 5)",
+        "out": "19 (5 + 1 + 4 + 9)",
+        "code": {
+            "python": """class SegmentTree:
+    def __init__(self, nums):
+        self.n = len(nums)
+        self.tree = [0] * (2 * self.n)
+        for i in range(self.n):
+            self.tree[self.n + i] = nums[i]
+        for i in range(self.n - 1, 0, -1):
+            self.tree[i] = self.tree[2 * i] + self.tree[2 * i + 1]
+
+    def update(self, index, value):
+        pos = self.n + index
+        self.tree[pos] = value
+        while pos > 1:
+            pos //= 2
+            self.tree[pos] = self.tree[2 * pos] + self.tree[2 * pos + 1]
+
+    def query_sum(self, left, right):  # Sum of [left, right)
+        res = 0
+        left += self.n
+        right += self.n
+        while left < right:
+            if left & 1:
+                res += self.tree[left]
+                left += 1
+            if right & 1:
+                right -= 1
+                res += self.tree[right]
+            left //= 2
+            right //= 2
+        return res
+
+
+st = SegmentTree([2, 5, 1, 4, 9, 3])
+print(st.query_sum(1, 5))  # 19""",
+            "javascript": """class SegmentTree {
+    constructor(nums) {
+        this.n = nums.length;
+        this.tree = new Array(2 * this.n).fill(0);
+        for (let i = 0; i < this.n; i++) this.tree[this.n + i] = nums[i];
+        for (let i = this.n - 1; i > 0; i--) this.tree[i] = this.tree[2 * i] + this.tree[2 * i + 1];
+    }
+    update(idx, val) {
+        let p = this.n + idx;
+        this.tree[p] = val;
+        while (p > 1) { p >>= 1; this.tree[p] = this.tree[2 * p] + this.tree[2 * p + 1]; }
+    }
+    querySum(l, r) {
+        let res = 0;
+        for (l += this.n, r += this.n; l < r; l >>= 1, r >>= 1) {
+            if (l & 1) res += this.tree[l++];
+            if (r & 1) res += this.tree[--r];
+        }
+        return res;
+    }
+}"""
+        },
+        "simplified": """# Store leaf array at indices n..2n-1, parents at i // 2 holding sum of children."""
+    },
+    "floyd_warshall": {
+        "title": "Floyd-Warshall All-Pairs Shortest Paths",
+        "approach": "Iteratively allow each vertex k as an intermediate stop and relax dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]).",
+        "time": "O(V^3)",
+        "space": "O(V^2)",
+        "in": "4 vertices weighted directed graph",
+        "out": "All-pairs shortest distance matrix",
+        "code": {
+            "python": """def floyd_warshall(n, edges):
+    INF = float("inf")
+    dist = [[INF] * n for _ in range(n)]
+    for i in range(n):
+        dist[i][i] = 0
+    for u, v, w in edges:
+        dist[u][v] = min(dist[u][v], w)
+
+    for k in range(n):
+        for i in range(n):
+            if dist[i][k] == INF:
+                continue
+            for j in range(n):
+                if dist[i][k] + dist[k][j] < dist[i][j]:
+                    dist[i][j] = dist[i][k] + dist[k][j]
+    return dist
+
+
+print(floyd_warshall(3, [(0, 1, 4), (1, 2, 2), (0, 2, 9)])[0][2])  # 6""",
+            "javascript": """function floydWarshall(n, edges) {
+    const INF = Infinity;
+    const dist = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 0 : INF)));
+    for (const [u, v, w] of edges) dist[u][v] = Math.min(dist[u][v], w);
+    for (let k = 0; k < n; k++) {
+        for (let i = 0; i < n; i++) {
+            for (let j = 0; j < n; j++) {
+                dist[i][j] = Math.min(dist[i][j], dist[i][k] + dist[k][j]);
+            }
+        }
+    }
+    return dist;
+}
+
+console.log(floydWarshall(3, [[0, 1, 4], [1, 2, 2], [0, 2, 9]])[0][2]); // 6"""
+        },
+        "simplified": """# Try every midpoint k between i and j: if i->k->j beats i->j, update."""
     }
 }
 

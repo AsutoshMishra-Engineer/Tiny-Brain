@@ -329,6 +329,13 @@ class KnowledgeBase:
         self._words_by_len: Dict[int, List[str]] = defaultdict(list)
         for w in self.idf.keys():
             self._words_by_len[len(w)].append(w)
+        # Words that appear on their own somewhere in the corpus. A joined compound that is also such
+        # a word (code like "c.lock" makes "clock", "sub-array" makes "subarray") is not rewritten,
+        # because the plain word is already a valid term.
+        plain_words = set()
+        for p in pairs:
+            for text in (p.question, p.answer):
+                plain_words.update(re.findall(r"(?<![\w./-])[a-z0-9]+(?![\w/-]|\.\w)", text.lower()))
         self.compounds: Dict[str, str] = {}
         for p in pairs:
             for text in (p.question, p.answer):
@@ -337,7 +344,7 @@ class KnowledgeBase:
                     parts = re.split(r"[\/\.-]", raw)
                     joined = "".join(parts).lower()
                     split = " ".join(parts).lower()
-                    if len(joined) >= 3 and joined != split:
+                    if len(joined) >= 3 and joined != split and joined not in plain_words:
                         self.compounds[joined] = split
         # Question "cores" for whole-question fuzzy matching (first pair wins for duplicates).
         self._fuzzy_cores: List[str] = []
@@ -433,6 +440,10 @@ class KnowledgeBase:
                 return self._match(self.exact[code_norm_q], 1.0)
             question = code_norm
             norm = code_norm_q
+
+        # An exact question wins before any compound rewriting ("clock" must not become "c lock").
+        if norm in self.exact:
+            return self._match(self.exact[norm], 1.0)
 
         # Expand joined hyphenated/slash/dot compounds (e.g. "semisupervised" -> "semi supervised")
         words = norm.split()

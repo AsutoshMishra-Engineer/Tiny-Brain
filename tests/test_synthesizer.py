@@ -3,6 +3,7 @@
 from pathlib import Path
 import pytest
 from src.synthesizer import (
+    detect_coding_topic,
     synthesize_code,
     synthesize_persona,
     synthesize_response,
@@ -176,3 +177,19 @@ def test_batch_4_and_batch_5_topics_routing():
         code = synthesize_code(q)
         assert code is not None, f"Synthesis returned None for '{q}'"
         assert "```" in code, f"Missing code block in synthesis for '{q}'"
+
+
+def test_batch_7_graph_interval_tree_solutions():
+    queries = [
+        ("union find disjoint set in python", "union_find_dsu"),
+        ("n queens backtracking solver in javascript", "n_queens"),
+        ("merge overlapping intervals in python", "merge_intervals"),
+        ("cycle detection in directed graph", "course_schedule_cycle"),
+        ("segment tree range sum query", "segment_tree"),
+        ("floyd warshall all pairs shortest path", "floyd_warshall"),
+    ]
+    for q, expected in queries:
+        topic = detect_coding_topic(q)
+        assert topic == expected, f"Failed detection for '{q}': got {topic}, expected {expected}"
+        code = synthesize_code(q)
+        assert code is not None and "```" in code, f"Synthesis failed for '{q}'"

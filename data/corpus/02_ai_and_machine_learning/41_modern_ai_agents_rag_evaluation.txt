@@ -1,0 +1,121 @@
+# Batch 41: Modern AI Systems, Retrieval, Agents & Evaluation
+
+Human: Why does HNSW outperform brute-force search in vector databases?
+Tiny Brain: Flat brute-force search compares a query vector against every stored embedding in `O(N)` time, which stalls on millions of records. HNSW builds a multi-layer navigable small-world graph that hops across coarse long-range links down to fine neighbors in roughly `O(log N)` time.
+
+Human: What is the difference between cosine similarity and dot product in vector search?
+Tiny Brain: Cosine similarity divides the dot product by both vector lengths so it measures only the angle between embeddings, ignoring magnitude. Dot product includes vector length, and when all vectors are L2-normalized to unit length, both metrics produce the exact same ranking.
+
+Human: What is hybrid search combining BM25 and dense vector embeddings?
+Tiny Brain: Dense vectors capture semantic meaning even when words differ, while BM25 excels at exact keyword, product-ID, and error-code matches. Hybrid search runs both retrievers in parallel and fuses their scores (often using Reciprocal Rank Fusion) for higher recall.
+
+Human: What is Reciprocal Rank Fusion (RRF) in search ranking?
+Tiny Brain: Reciprocal Rank Fusion combines ranked result lists from different retrieval systems (such as keyword BM25 and vector search) without needing score calibration. It sums `1 / (k + rank)` across lists so items ranking well across multiple retrievers rise to the top.
+
+Human: What is a cross-encoder reranker and why run it after bi-encoder retrieval?
+Tiny Brain: A bi-encoder embeds queries and documents separately for fast vector lookup over millions of chunks, sacrificing cross-word attention. A cross-encoder scores only the top 20 to 50 candidates by attending jointly across query and document tokens together, sharply boosting precision.
+
+Human: What is the Lost-in-the-Middle phenomenon in long-context language models?
+Tiny Brain: Studies show language models recall relevant facts best when placed at the very beginning or very end of a long prompt, while missing details buried in the middle. Placing top reranked evidence near the edges of the context window improves answer accuracy.
+
+Human: What is HyDE (Hypothetical Document Embeddings) in retrieval?
+Tiny Brain: Instead of embedding a short user question directly to search a knowledge base, HyDE prompts a model to draft a hypothetical answer paragraph first and embeds that draft. Because an answer looks structurally closer to stored documents than a question does, retrieval matches often improve.
+
+Human: What is contextual retrieval chunking in RAG pipelines?
+Tiny Brain: Splitting documents into isolated paragraphs often loses which company, section, or date a chunk refers to. Contextual retrieval prepends a short document-level summary header to every chunk before indexing so both keyword and vector search preserve full context.
+
+Human: What is semantic chunking compared to fixed-size token chunking?
+Tiny Brain: Fixed-size chunking cuts text blindly every N tokens, frequently slicing explanations or tables in half. Semantic chunking groups adjacent sentences while embedding similarity stays high and splits only where the topic genuinely shifts.
+
+Human: What is the ReAct pattern for AI agents?
+Tiny Brain: ReAct interleaves explicit Reasoning traces (Think) with external tool Actions and real Observations in a loop. Grounding each step on actual tool outputs rather than guessing reduces hallucinations on multi-step tasks.
+
+Human: What is function calling (tool calling) in modern AI systems?
+Tiny Brain: Function calling configures a model to output structured JSON arguments matching a declared tool schema instead of free-form prose when it needs external data or exact math. The host application executes the tool safely and returns the real result for the final reply.
+
+Human: What is the difference between a workflow and an autonomous AI agent?
+Tiny Brain: A workflow follows a fixed, predictable code graph of steps and prompts chosen by the developer at design time. An autonomous agent lets the language model decide dynamically which tools to invoke, in what order, and when the goal is finished.
+
+Human: What is guardrailing and schema enforcement in structured LLM outputs?
+Tiny Brain: Structured output enforcement restricts token sampling at decoding time (constrained decoding) so the generated text is guaranteed to match a valid JSON schema or regex. This prevents broken JSON parsers and runtime crashes in downstream applications.
+
+Human: What is PagedAttention and how does it improve LLM serving throughput?
+Tiny Brain: Traditional serving pre-allocates huge contiguous memory slabs for each request's maximum sequence length, wasting over half of GPU memory to fragmentation. PagedAttention splits the KV cache into fixed-size virtual pages (like OS virtual memory), allowing much larger batch sizes.
+
+Human: What is continuous batching in language model inference servers?
+Tiny Brain: Static batching forces fast short requests to sit idle until the longest request in the batch finishes generating. Continuous batching swaps finished sequences out at every single token step and inserts new waiting requests immediately, multiplying throughput.
+
+Human: What is speculative decoding and why does it preserve exact output quality?
+Tiny Brain: Speculative decoding uses a tiny fast draft model to guess several upcoming tokens, then verifies all of them in a single parallel forward pass of the large target model. Rejection sampling guarantees the final token distribution matches the large model mathematically while cutting latency.
+
+Human: What is flash attention and why does it speed up long sequences?
+Tiny Brain: Standard self-attention writes huge `N x N` attention matrices back and forth to slow GPU main memory. FlashAttention tiles queries, keys, and values inside ultra-fast on-chip SRAM using online softmax, avoiding intermediate matrix allocation and cutting memory from quadratic to linear.
+
+Human: What is RoPE (Rotary Position Embedding)?
+Tiny Brain: Rotary Position Embedding encodes token order by rotating query and key vectors in 2D pairs by angles proportional to their positions. Because rotation angles depend only on relative distance between two tokens, RoPE generalizes smoothly across longer contexts.
+
+Human: What is Grouped-Query Attention (GQA)?
+Tiny Brain: Standard Multi-Head Attention keeps separate Key and Value heads for every Query head, making the KV cache huge during long generation. Grouped-Query Attention shares each Key-Value head across a small group of Query heads, shrinking memory bandwidth while keeping accuracy close to full attention.
+
+Human: What is Mixture of Experts (MoE) in sparse neural networks?
+Tiny Brain: A Mixture of Experts model replaces each large dense feed-forward layer with many smaller specialized expert sub-networks plus a lightweight router. For every token, only the top-k experts (such as 2 out of 8) execute, giving massive knowledge capacity at a fraction of the compute cost.
+
+Human: What is Direct Preference Optimization (DPO) compared to RLHF?
+Tiny Brain: Classic RLHF trains a separate reward model and uses complex PPO reinforcement learning to align a language model with human preferences. DPO derives a closed-form loss directly on chosen-versus-rejected answer pairs, aligning models cleanly without needing a reward model or RL loop.
+
+Human: What is supervised fine-tuning (SFT) vs preference alignment?
+Tiny Brain: Supervised fine-tuning teaches a base model how to follow instructions and conversation formats using clean input-output demonstrations. Preference alignment then refines tone, honesty, and refusal boundaries by contrasting preferred answers against flawed ones.
+
+Human: What is catastrophic forgetting during fine-tuning and how do you avoid it?
+Tiny Brain: Fine-tuning on a narrow new dataset can overwrite weights needed for earlier skills, causing performance on general tasks to collapse. Mixing a fraction of original replay data, using low learning rates, or freezing base weights with LoRA adapters prevents forgetting.
+
+Human: What is synthetic data distillation in model training?
+Tiny Brain: Synthetic distillation uses a strong teacher model (or programmatic verifier like a compiler and math solver) to generate verified reasoning traces and worked examples for training a smaller student model. Filtering traces against objective ground-truth tests ensures high dataset quality.
+
+Human: What is RAG faithfulness versus answer relevance in evaluation?
+Tiny Brain: Faithfulness checks whether every claim in the generated answer is strictly supported by the retrieved context without fabricating facts. Answer relevance measures whether the reply actually answers the user's question directly instead of drifting off-topic.
+
+Human: What is LLM-as-a-Judge evaluation and what bias should you watch out for?
+Tiny Brain: LLM-as-a-Judge prompts a strong verifier model with a clear rubric to score outputs automatically when exact string matching fails. Judges exhibit position bias (favoring the first option) and verbosity bias (favoring longer replies), so evaluations should randomize order and swap positions.
+
+Human: What is perplexity in language model evaluation?
+Tiny Brain: Perplexity (`exp(cross_entropy_loss)`) measures how surprised a language model is when predicting the next token on held-out text. Lower perplexity means better next-token prediction, though it measures text fluency rather than factual correctness or tool reasoning.
+
+Human: What is semantic caching for AI endpoints?
+Tiny Brain: Unlike exact string caching, semantic caching compares incoming queries against prior questions using vector similarity. When a new user asks essentially the same question with slightly different wording, the cached answer returns instantly at zero inference cost.
+
+Human: What is prompt injection and how do you defend AI agents against it?
+Tiny Brain: Prompt injection embeds malicious instructions inside user inputs or retrieved web documents to trick an AI agent into ignoring system rules or calling unintended tools. Defenses include separating untrusted data from instructions, enforcing strict tool parameter schemas, and requiring confirmation for state-changing actions.
+
+Human: What is indirect prompt injection in RAG and web-browsing agents?
+Tiny Brain: Indirect prompt injection hides adversarial commands inside an external webpage, email, or PDF that an AI agent fetches during retrieval. Because the agent reads untrusted external text into its context window, strict permission boundaries and tool-call sandboxing are essential.
+
+Human: What is temperature versus top-p (nucleus) sampling in text generation?
+Tiny Brain: Temperature rescales token probabilities before sampling, with 0 picking the single most likely token deterministically and higher values increasing diversity. Top-p sampling dynamically trims the vocabulary to the smallest set of top tokens whose cumulative probability reaches `p` (such as `0.9`), cutting absurd tail choices.
+
+Human: What is top-k sampling and why combine it with temperature?
+Tiny Brain: Top-k sampling restricts next-token choices strictly to the `k` highest-scoring candidates at each step, blocking low-probability gibberish. Lowering temperature sharpens confidence inside those top `k` tokens while higher temperature keeps phrasing varied.
+
+Human: What is beam search versus greedy decoding?
+Tiny Brain: Greedy decoding picks only the single highest-probability token at each step, which is fast (`O(1)` beams) but can miss better overall sentences. Beam search tracks the top `B` partial sequences in parallel at each step to find sequences with higher total joint probability.
+
+Human: What is the difference between embedding models and generative models?
+Tiny Brain: Embedding models map text into compact fixed-length numerical vectors optimized so similar meanings cluster close together for search and clustering. Generative models predict the next token autoregressively to produce coherent replies, explanations, and code.
+
+Human: What is cross-entropy loss in classification and language modeling?
+Tiny Brain: Cross-entropy loss measures the negative log-probability assigned by the model to the true target class or next token. Confident wrong predictions receive a sharp logarithmic penalty, driving gradients to calibrate probabilities accurately.
+
+Human: What is label smoothing and why use it when training classifiers?
+Tiny Brain: Instead of training on hard targets of `1.0` and `0.0`, label smoothing assigns `1 - eps` to the true class and spreads `eps` across other classes. This prevents overconfident logits, acts as regularization, and improves calibration.
+
+Human: What is gradient accumulation during neural network training?
+Tiny Brain: Gradient accumulation runs multiple small forward and backward micro-batches and adds their gradients together before calling a single optimizer step. This lets you simulate a large effective batch size even on a small GPU with limited VRAM.
+
+Human: What is mixed-precision training (FP16 / BF16) with loss scaling?
+Tiny Brain: Mixed-precision stores master weights in FP32 for stability while executing heavy matrix multiplications in 16-bit floating point (`FP16` or `BF16`) for 2x+ speed and half the activation memory. BF16 keeps the wide exponent range of FP32, avoiding the underflow loss scaling needed by FP16.
+
+Human: What is cosine annealing learning rate schedule with warmup?
+Tiny Brain: Warmup ramps the learning rate smoothly from zero over the initial steps so random gradients do not destabilize early attention weights. Cosine annealing then decays the learning rate along a smooth cosine curve down near zero, allowing parameters to settle cleanly into narrow loss minima.
+
+Human: What is model weight pruning versus knowledge distillation?
+Tiny Brain: Pruning deletes near-zero weights or redundant attention heads from an already trained network to shrink its footprint. Knowledge distillation trains a smaller architecture from scratch to mimic the rich probability outputs and reasoning patterns of a larger teacher model.

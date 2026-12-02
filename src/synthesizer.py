@@ -2806,6 +2806,19 @@ def detect_coding_topic(query: str) -> Optional[str]:
         return "topological_sort"
     if re.search(r"\b(?:ttl\s*cache|time\s*to\s*live\s*cache|cache\s+with\s+expiry|in[\s-]memory\s+cache)\b", q):
         return "ttl_cache"
+    # Batch 7: Graph, Interval, Backtracking & Segment Tree topics
+    if re.search(r"\b(?:union[\s-]+find|disjoint\s+set(?:\s+union)?|dsu)\b", q):
+        return "union_find_dsu"
+    if re.search(r"\bn[\s-]*queens?\b", q):
+        return "n_queens"
+    if re.search(r"\bmerge\s+(?:overlapping\s+)?intervals?\b", q):
+        return "merge_intervals"
+    if re.search(r"\b(?:cycle\s+detection\s+in\s+(?:a\s+)?directed\s+graph|detect\s+(?:a\s+)?cycle\s+in\s+(?:a\s+)?directed\s+graph|3[\s-]*color\s+dfs|course\s+schedule\s+cycle)\b", q):
+        return "course_schedule_cycle"
+    if re.search(r"\bsegment\s+trees?\b", q):
+        return "segment_tree"
+    if re.search(r"\bfloyd[\s-]+warshall\b", q):
+        return "floyd_warshall"
     # Batch 2 data structures: checked first because "binary search tree" contains "binary search"
     # and "circular queue implementation" contains "queue implementation".
     if re.search(r"\b(?:binary\s+search\s+trees?|bsts?)\b", q):

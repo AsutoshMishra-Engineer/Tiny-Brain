@@ -1,0 +1,121 @@
+# Containers, Kubernetes, TLS and PKI, OAuth2 and OIDC security, database internals, DNS and CDN routing.
+
+Human: Which Linux namespaces does a container use?
+Tiny Brain: A container usually gets its own PID, network, mount, UTS (hostname), IPC and user namespaces, and often a cgroup namespace. Each namespace gives the process a private view of one kind of resource, so it sees its own processes, network interfaces and filesystem.
+
+Human: What do cgroups control in a container?
+Tiny Brain: Control groups limit and account for how much CPU, memory, disk I/O and number of processes a group of processes may use. When a container exceeds its memory limit, the kernel's out-of-memory killer stops a process inside it instead of slowing down the whole host.
+
+Human: Is a container a lightweight virtual machine?
+Tiny Brain: No, a container is a normal process on the host kernel that namespaces and cgroups isolate, while a virtual machine runs its own kernel on emulated hardware. That is why containers start in milliseconds, but a kernel bug can affect every container on the host.
+
+Human: How does OverlayFS build a container filesystem?
+Tiny Brain: OverlayFS stacks the read-only image layers as lower directories and adds one writable upper directory for the container. Reads look through the layers from top to bottom, and the first write to a file copies it up into the writable layer.
+
+Human: Why do changes inside a container disappear when it is removed?
+Tiny Brain: Changes are stored in the container's writable top layer, which is deleted together with the container. Data that must survive belongs in a volume or bind mount, which lives outside that layer.
+
+Human: Why should containers not run as root?
+Tiny Brain: Root inside a container is root on the host kernel unless user namespaces remap it, so a container escape would give an attacker full control of the host. Running as an unprivileged user and dropping Linux capabilities limits the damage of any compromise.
+
+Human: How does the Kubernetes scheduler choose a node for a pod?
+Tiny Brain: First it filters out nodes that cannot run the pod, for example because of too little free CPU or memory, taints, or node selectors. Then it scores the remaining nodes on factors such as resource balance and affinity rules and binds the pod to the highest-scoring node.
+
+Human: What is the difference between taints and node affinity in Kubernetes?
+Tiny Brain: A taint on a node repels pods unless they carry a matching toleration, so it keeps general workloads off special nodes. Node affinity is set on the pod and attracts it to nodes with matching labels.
+
+Human: What happens when a liveness probe fails?
+Tiny Brain: After the configured number of failures, the kubelet kills the container and restarts it according to the pod's restart policy. Use liveness probes only to detect a stuck process, because restarting does not fix a missing dependency.
+
+Human: What happens when a readiness probe fails?
+Tiny Brain: The pod stays running, but it is removed from its Service endpoints, so it stops receiving traffic until the probe passes again. This protects users during startup or while a dependency is temporarily down.
+
+Human: What is a startup probe used for?
+Tiny Brain: A startup probe gives a slow-starting application time to boot before liveness checks begin. Without it, a long startup could fail the liveness probe and cause an endless restart loop.
+
+Human: What does CrashLoopBackOff mean in Kubernetes?
+Tiny Brain: The container keeps crashing right after starting, so Kubernetes waits longer and longer before each restart. The cause is usually in the container logs, such as a bad configuration, a missing secret or a failing liveness probe.
+
+Human: How does a rolling update avoid downtime in Kubernetes?
+Tiny Brain: The Deployment replaces old pods a few at a time, controlled by maxSurge and maxUnavailable, and only sends traffic to new pods once their readiness probe passes. If the new pods never become ready, the rollout stops and can be rolled back.
+
+Human: What is a PodDisruptionBudget?
+Tiny Brain: A PodDisruptionBudget sets how many pods of an application must stay available during voluntary disruptions such as node drains and upgrades. It stops maintenance from taking down too many replicas at once.
+
+Human: How does the TLS 1.3 handshake differ from TLS 1.2?
+Tiny Brain: TLS 1.3 completes the handshake in one round trip instead of two, because the client sends its key share in the first message. It also removes old, weak options such as RSA key exchange and static keys, so every connection uses forward-secret ephemeral keys.
+
+Human: What is forward secrecy?
+Tiny Brain: Forward secrecy means each session uses temporary keys that are thrown away afterwards, so stealing the server's long-term private key later cannot decrypt recorded past traffic. TLS 1.3 requires it by always using ephemeral Diffie-Hellman key exchange.
+
+Human: What is TLS 0-RTT and what is its risk?
+Tiny Brain: 0-RTT lets a returning client send data in its very first message, saving a round trip. That early data can be replayed by an attacker, so it should only carry requests that are safe to repeat, such as simple reads.
+
+Human: How does a certificate chain of trust work?
+Tiny Brain: The server's certificate is signed by an intermediate certificate authority, which is signed by a root authority already trusted by the operating system or browser. The client verifies each signature up the chain, along with names and expiry dates, until it reaches a trusted root.
+
+Human: Why do servers need to send intermediate certificates?
+Tiny Brain: Clients trust roots but often do not have the intermediate certificates, so the server must send them to complete the chain. A missing intermediate causes errors on some devices even though the site works in some browsers.
+
+Human: How are TLS certificates revoked?
+Tiny Brain: A certificate authority publishes revoked certificates through revocation lists and the OCSP status protocol, and OCSP stapling lets the server attach a fresh signed status to its handshake. Because revocation checking is unreliable in practice, short-lived certificates that expire quickly are increasingly preferred.
+
+Human: What is mutual TLS?
+Tiny Brain: In mutual TLS both sides present certificates, so the server also verifies the client's identity. It is common for service-to-service traffic inside a cluster, where each service gets its own certificate.
+
+Human: What is the difference between an ID token and an access token?
+Tiny Brain: An ID token is an OpenID Connect JWT that tells the client who the user is, and it is meant for the client itself. An access token is presented to an API to prove what the caller may do, so APIs should never accept an ID token as an access token.
+
+Human: Why should JWT access tokens be short-lived?
+Tiny Brain: A JWT stays valid until it expires even if the user logs out or is blocked, because servers check it without a database lookup. Lifetimes of a few minutes, paired with a refresh token that can be revoked, keep the damage window small.
+
+Human: Which claims must an API check in a JWT?
+Tiny Brain: Verify the signature with an expected algorithm, then check the issuer, the audience, the expiry and not-before times, and the scopes the endpoint needs. Skipping the audience check lets a token issued for one service be used against another.
+
+Human: Where should a web app store tokens?
+Tiny Brain: Store refresh tokens in HttpOnly, Secure, SameSite cookies, which page scripts cannot read, rather than in localStorage, which any injected script can read. Keep access tokens in memory where possible and protect cookie-based requests against CSRF.
+
+Human: When should you use the OAuth client credentials flow?
+Tiny Brain: Use it for machine-to-machine calls with no user involved, such as a backend job calling another service. The client authenticates with its own secret or certificate and receives an access token for its own permissions.
+
+Human: How does a B+ tree index answer a range query?
+Tiny Brain: The database descends the tree to the first matching key, then reads the linked leaf pages in order until the range ends. Because all data sits in leaves linked side by side, a range scan costs one tree descent plus sequential leaf reads.
+
+Human: Why do B+ trees stay shallow?
+Tiny Brain: Each node fills a whole disk page and holds hundreds of keys, so the tree branches hundreds of ways at every level. A tree of depth three or four can index millions or billions of rows, so a lookup needs only a few page reads.
+
+Human: How does MVCC let readers avoid blocking writers?
+Tiny Brain: A write creates a new version of the row instead of overwriting it, and each transaction reads the versions that were committed when its snapshot started. Readers see a consistent snapshot without locks, while writers only block other writers of the same row.
+
+Human: Why does MVCC need vacuum or garbage collection?
+Tiny Brain: Old row versions stay on disk after updates and deletes until no running transaction can still see them. A cleanup process such as vacuum removes these dead versions, and if it falls behind, tables bloat and queries slow down.
+
+Human: How does a write-ahead log help crash recovery?
+Tiny Brain: Every change is written to the log and flushed to disk before the modified data pages, so after a crash the database replays committed log records and undoes unfinished ones. Data pages can then be written lazily in large batches, which is faster than writing every page on each commit.
+
+Human: What is a checkpoint in a database?
+Tiny Brain: A checkpoint flushes all modified data pages to disk and records how far the write-ahead log has been applied. Recovery only needs to replay the log from the last checkpoint, which keeps restart time short.
+
+Human: What is a dirty read?
+Tiny Brain: A dirty read happens when a transaction reads data written by another transaction that has not committed yet. If that writer rolls back, the reader acted on data that never really existed; the Read Committed level prevents this.
+
+Human: What is a phantom read?
+Tiny Brain: A phantom read happens when a transaction runs the same range query twice and sees new rows the second time, because another transaction inserted matching rows in between. Serializable isolation, or range locks, prevents phantoms.
+
+Human: What is write skew?
+Tiny Brain: Write skew happens when two transactions read the same data, each makes a decision from it, and each updates different rows, together breaking a rule that both checked. Snapshot isolation allows it, so rules such as "at least one doctor on call" need Serializable isolation or explicit row locks.
+
+Human: What is DNS TTL and how does it affect changes?
+Tiny Brain: The time to live tells resolvers how many seconds they may cache a DNS answer. Lowering it some time before a migration lets clients pick up the new address quickly, while long values reduce lookup traffic.
+
+Human: What is the difference between a recursive resolver and an authoritative name server?
+Tiny Brain: A recursive resolver looks up names on behalf of clients, asking the root, top-level domain and authoritative servers in turn and caching the answers. An authoritative name server holds the actual records for a domain and gives the final answer.
+
+Human: What is anycast routing?
+Tiny Brain: With anycast, many servers in different locations announce the same IP address, and internet routing sends each user to the nearest one in network terms. It spreads load, lowers latency and absorbs attacks, and it is widely used for DNS and content delivery.
+
+Human: How does a CDN decide which edge server handles a request?
+Tiny Brain: Most CDNs route users to a nearby edge location through anycast or through DNS answers based on the resolver's location, and the edge serves cached content or fetches it from the origin. Choosing by real network latency and edge health matters more than distance on a map.
+
+Human: How do you invalidate content cached in a CDN?
+Tiny Brain: Either send a purge request for specific paths, or put a version or hash in each asset's file name so a new release uses new URLs. Versioned file names are more reliable, because the old cached copies simply stop being requested.

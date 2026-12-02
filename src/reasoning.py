@@ -860,6 +860,29 @@ CODE_WHY = {
 - On get(key), if current_time > expiry, the entry is lazily deleted and treated as a cache miss, ensuring stale data is never returned.
 - On put(key, val, ttl), existing entries are overwritten with the refreshed expiry.
 - **Complexity**: dictionary lookups, inserts, and lazy deletions run in O(1) average time and O(N) space.""",
+    "union_find_dsu": """- **Representative invariant**: every element follows parent pointers up to the unique root representative of its connected component (parent[root] == root).
+- **Path compression**: linking every visited node along find(x) directly to the root flattens tree depth near 1.
+- **Union by rank**: always attaching the shorter tree under the taller root keeps maximum height logarithmic before compression.
+- **Complexity**: combined path compression and union by rank give O(alpha(N)) amortized time per operation (practically O(1)) and O(N) space.""",
+    "n_queens": """- **Backtracking invariant**: row r always receives exactly one queen, so row conflicts are structurally impossible.
+- Every diagonal has constant (r + c) for anti-diagonals and constant (r - c) for main diagonals, allowing O(1) set checks for columns and both diagonals before placement.
+- Removing the queen and set entries after recursion restores exact state cleanly for the next column candidate.
+- **Complexity**: worst-case O(N!) pruning invalid branches early, with O(N) auxiliary set and stack space.""",
+    "merge_intervals": """- **Sorting invariant**: once sorted by start coordinate, any interval that can merge with the active merged block MUST immediately follow it with next_start <= current_end.
+- No later interval with start > current_end can ever overlap the current block because all subsequent intervals have even larger start times.
+- Extending current_end = max(current_end, next_end) absorbs enclosed or overlapping spans in one sweep.
+- **Complexity**: O(N log N) dominated by sorting, followed by an O(N) linear merge pass.""",
+    "course_schedule_cycle": """- **3-color DFS invariant**: state 1 marks nodes currently on the active recursion call stack (ancestors of the current node), while state 2 marks nodes whose entire reachable subgraph has been proven cycle-free.
+- Reaching a node in state 1 proves a back-edge to an ancestor on the current DFS path, which exists if and only if a directed cycle exists.
+- Skipping state 2 nodes avoids redundant work across converging paths.
+- **Complexity**: each vertex and directed edge is explored at most once, giving O(V + E) time and O(V + E) space.""",
+    "segment_tree": """- **Binary tree invariant**: placing leaves at indices n..2n-1 makes parent i hold the exact sum of children 2*i and 2*i + 1 recursively up to root 1.
+- Any contiguous range [left, right) partitions into at most 2 * log2(N) disjoint tree nodes: when left is odd or right is odd, only that boundary node's value is added before stepping inward and halving pointers up a level.
+- **Complexity**: O(N) build time and space, with O(log N) iterative point updates and range queries.""",
+    "floyd_warshall": """- **DP invariant**: after outer iteration k, dist[i][j] equals the minimum weight path from i to j using ONLY intermediate vertices from {0, 1, ..., k}.
+- Either the shortest path from i to j using {0..k} avoids vertex k (already dist[i][j]) or visits k (splitting into two subpaths i->k and k->j over {0..k-1}).
+- Taking min(dist[i][j], dist[i][k] + dist[k][j]) covers both choices.
+- **Complexity**: three nested loops over V vertices take O(V^3) time and O(V^2) space.""",
 }
 
 
