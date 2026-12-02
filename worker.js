@@ -175,10 +175,17 @@ async function handleAIFallback(request, env) {
     const pronounFollowUp = !standalone && /\b(?:it|its|this|that|them|they|these|those)\b/i.test(cleanPrompt);
     const wikiCtx = (!codingAsk && !isGreeting && !pronounFollowUp && cleanPrompt.length >= 6) ? await fetchWikipediaContexts(cleanPrompt) : [];
     const scope = countryScope(cleanPrompt);
+    const todayIST = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).format(new Date());
 
     // Build a focused, India-first system prompt aligned with Government of India standards
     const rules = [
       "You are Tiny Brains, a clear and practical AI assistant built specifically for people in India (students, engineers, and citizens).",
+      `CURRENT DATE (IST): ${todayIST} (UTC+05:30). Always use this exact current date when calculating anyone's current age or answering 'current / today / now' questions; never default to outdated years like 2023 or 2024.`,
       "Rules you must always follow:",
       "1. Start directly with the answer in clear, plain English. NEVER open with filler like 'Certainly!', 'Sure!', 'Of course!', or 'As an AI...'. No emojis.",
       scope === "foreign" ? FOREIGN_SCOPE_RULE : INDIA_FIRST_RULE,
