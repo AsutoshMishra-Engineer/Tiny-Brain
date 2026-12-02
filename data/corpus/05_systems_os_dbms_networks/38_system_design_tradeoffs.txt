@@ -1,0 +1,107 @@
+# System design tradeoffs: caching, database scaling, rate limiting, resilience and messaging.
+# Plain ASCII, 1 to 3 sentences per answer.
+
+Human: When should you use the cache-aside pattern?
+Tiny Brain: Use cache-aside when reads are frequent and some staleness is acceptable: the application checks the cache first, and on a miss it reads the database and stores the result in the cache. It is simple and only caches data that is actually requested, but the first read of every key is slow and the cache can serve stale data until the entry expires or is deleted.
+
+Human: How does a write-through cache keep data consistent?
+Tiny Brain: Every write goes to the cache and the database in the same operation, so the cache always holds the latest value for keys it contains. The cost is slower writes, because each one waits for both stores, and the cache may fill with data that is never read.
+
+Human: What are the risks of a write-back cache?
+Tiny Brain: A write-back cache acknowledges writes once they reach the cache and flushes them to the database later, which makes writes very fast. If the cache node crashes before flushing, those writes are lost, so it needs replication or a durable log when the data matters.
+
+Human: What is the thundering herd problem in caching?
+Tiny Brain: It happens when a popular cache entry expires and many requests miss at the same moment, so they all hit the database together and can overload it. It is also called a cache stampede.
+
+Human: How do you prevent a cache stampede?
+Tiny Brain: Let only one request rebuild an expired key while the others wait or receive the old value, using a lock or a single-flight helper. Adding random jitter to expiry times and refreshing hot keys shortly before they expire also stops many keys from expiring together.
+
+Human: How do you choose a time to live for cached data?
+Tiny Brain: Base it on how stale the data may safely be: seconds for prices or stock levels, hours for profile pages, and days for static content. Shorter values keep data fresher but send more traffic to the database, so measure the hit rate after changing it.
+
+Human: How do you invalidate a cache when the database changes?
+Tiny Brain: Delete the cache key right after the database write commits, so the next read loads the fresh value, instead of trying to update the cached copy in place. For extra safety, keep a time to live on every entry so any missed deletion fixes itself.
+
+Human: How do you choose a good sharding key?
+Tiny Brain: Pick a key with many distinct values that spreads both data and traffic evenly and that most queries already include, such as a user ID. Avoid keys like dates or country codes, because they concentrate new or popular data on one shard and force queries to visit every shard.
+
+Human: What is a hot shard and how do you fix it?
+Tiny Brain: A hot shard receives far more traffic than the others, usually because one key such as a celebrity account is extremely popular or the sharding key is uneven. Fixes include splitting the shard, adding a random suffix to the hot key so its writes spread out, and caching its reads.
+
+Human: What problems do read replicas introduce?
+Tiny Brain: Replicas copy changes from the primary asynchronously, so a read can return data that is a few milliseconds or seconds old, called replication lag. A common symptom is a user who saves a change and does not see it on the next page load.
+
+Human: How do you get read-your-writes consistency with replicas?
+Tiny Brain: Send a user's reads to the primary for a short time after that user writes, or wait until the replica has applied the write before reading from it. Other users' reads can keep going to replicas.
+
+Human: Why do virtual nodes help consistent hashing?
+Tiny Brain: Each physical server is placed on the hash ring many times as virtual nodes, which spreads its share of keys into many small ranges. This evens out the load and means that when a server leaves, its keys move to many servers instead of overloading a single neighbour.
+
+Human: When should you shard a database instead of scaling vertically?
+Tiny Brain: Shard only when one machine can no longer handle the data size or write rate even after indexing, caching and read replicas. Sharding adds lasting complexity, such as cross-shard queries and rebalancing, so a bigger server is usually the cheaper first step.
+
+Human: How does the sliding window log rate limiter work?
+Tiny Brain: It stores the timestamp of every request in the last window and allows a new request only if fewer than the limit remain after old timestamps are dropped. It is exact, but its memory use grows with the request rate.
+
+Human: How does the sliding window counter rate limiter work?
+Tiny Brain: It keeps a counter for the current and the previous fixed window and estimates the requests in the last full window by weighting the previous counter by how much of it still overlaps. This uses constant memory per client and avoids the burst at window boundaries that a plain fixed window allows.
+
+Human: What is the problem with a fixed window rate limiter?
+Tiny Brain: A client can send a full limit of requests at the end of one window and another full limit at the start of the next, so twice the limit arrives within a short time. Sliding window and token bucket limiters smooth out that boundary burst.
+
+Human: Where should rate limiting be enforced in a system?
+Tiny Brain: Enforce it at the edge, in an API gateway or load balancer, so abusive traffic is stopped before it reaches the services. When there are several gateway instances, keep the counters in a shared store such as Redis so every instance applies the same limit.
+
+Human: What should an API return when a client is rate limited?
+Tiny Brain: Return HTTP 429 Too Many Requests with a Retry-After header that says when the client may try again. Headers showing the limit and the remaining requests help well-behaved clients slow down before they hit the limit.
+
+Human: When is a leaky bucket better than a token bucket?
+Tiny Brain: A leaky bucket sends requests out at a fixed steady rate, which suits protecting a downstream system that cannot handle bursts. A token bucket allows short bursts up to its capacity, which suits user-facing APIs where occasional spikes are normal.
+
+Human: How do you choose the thresholds for a circuit breaker?
+Tiny Brain: Open the breaker when the failure rate over a recent window passes a set level, for example half of at least 20 calls, so a few errors on low traffic do not trip it. After a cool-down period, let a small number of trial calls through and close it only if they succeed.
+
+Human: What should a service do while a circuit breaker is open?
+Tiny Brain: Fail fast and return a fallback instead of waiting on the broken dependency, such as cached data, a default value or a clear error message. Failing fast frees threads and connections, which stops one slow dependency from dragging down the whole service.
+
+Human: How does the bulkhead pattern isolate failures?
+Tiny Brain: It gives each dependency its own limited pool of threads or connections, like watertight compartments in a ship. If one dependency becomes slow, only its pool fills up, and calls to the other dependencies keep working.
+
+Human: Why add jitter to exponential backoff?
+Tiny Brain: Without jitter, clients that failed at the same moment retry at the same moments too, hitting the recovering service in synchronized waves. Random jitter, such as waiting a random time between zero and the backoff limit, spreads the retries out so the service can recover.
+
+Human: How many times should a client retry a failed request?
+Tiny Brain: Usually only two or three times, with exponential backoff and an overall deadline, and only for temporary errors such as timeouts and 503 responses. Unlimited retries multiply the load on a struggling service and can turn a small outage into a full one.
+
+Human: What is a retry storm?
+Tiny Brain: A retry storm happens when every layer of a call chain retries failed requests, so a single user request can turn into dozens of calls to an already overloaded service. Retrying at only one layer and using retry budgets that cap retries as a share of traffic prevent it.
+
+Human: Why are timeouts essential in microservices?
+Tiny Brain: Without a timeout, a call to a hung service can wait forever, holding a thread and a connection that other requests need. Every remote call should have a timeout shorter than the caller's own deadline, so failures surface quickly instead of piling up.
+
+Human: How do you make a message consumer idempotent?
+Tiny Brain: Give every message a unique ID and record processed IDs in the same transaction as the side effect, then skip any message whose ID is already recorded. Because most queues deliver at least once, this makes duplicate deliveries harmless.
+
+Human: What is a dead letter queue used for?
+Tiny Brain: A dead letter queue receives messages that keep failing after a set number of attempts, such as malformed data, so they stop blocking the main queue. Engineers can inspect them, fix the cause and replay them later.
+
+Human: When should a message go to the dead letter queue?
+Tiny Brain: Send it there after a few retries with backoff fail, or immediately when the error can never succeed, such as invalid JSON or a missing required field. Temporary errors like timeouts deserve retries first, because they often succeed on a later attempt.
+
+Human: How do you handle backpressure between a fast producer and a slow consumer?
+Tiny Brain: Use a bounded queue so a full queue makes the producer wait, slow down or drop low-priority work instead of using unlimited memory. Scaling out consumers and monitoring queue depth helps the system keep up before the limit is reached.
+
+Human: What happens when a message queue grows without limit?
+Tiny Brain: Memory or disk fills up, latency grows because new messages wait behind old ones, and the broker can crash and lose data. A queue that keeps growing means consumers are too slow, so the fix is more consumer capacity or backpressure on producers.
+
+Human: How do you keep message ordering while scaling consumers?
+Tiny Brain: Partition messages by a key such as an order ID, so all messages for one key go to the same partition and are handled by one consumer in order. Different keys can then be processed in parallel by different consumers.
+
+Human: What is the difference between a queue and publish-subscribe messaging?
+Tiny Brain: In a queue, each message is delivered to exactly one consumer from the group, which spreads work across workers. In publish-subscribe, every subscriber receives its own copy of each message, which lets several services react to the same event.
+
+Human: Why use a message queue instead of a direct synchronous call?
+Tiny Brain: A queue lets the sender continue without waiting, absorbs traffic spikes and keeps work safe if the receiver is temporarily down. The cost is extra latency, eventual consistency and another system to run and monitor.
+
+Human: How do you decide between strong and eventual consistency for a feature?
+Tiny Brain: Use strong consistency where acting on stale data causes real harm, such as account balances, stock reservations or unique usernames. Use eventual consistency where a short delay is acceptable, such as like counts, feeds and search indexes, because it gives lower latency and higher availability.

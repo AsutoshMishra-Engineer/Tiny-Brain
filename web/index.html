@@ -895,9 +895,18 @@
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
+    let lastSentAt = 0;
+
     async function sendMessage(prompt) {
       prompt = (prompt || "").trim();
       if (!prompt || busy) return;
+      if (prompt.length > 1000) {
+        appendMessage("assistant", "Message is too long (maximum 1,000 characters). Please shorten your question and try again.");
+        return;
+      }
+      const nowMs = Date.now();
+      if (nowMs - lastSentAt < 1200) return;
+      lastSentAt = nowMs;
 
       // Check if user wants to shift back to an older chat by text (e.g. "chat with older chat about X")
       const switchCmd = parseOlderChatSwitch(prompt);
@@ -982,7 +991,16 @@
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(aiFallbackBody),
             });
-            if (aiRes.ok) {
+            if (aiRes.status === 429) {
+              data = {
+                completion: "You are sending too many requests right now. Please wait a minute before asking another question.",
+                source: "rate_limited",
+                tool_used: "system",
+                suggestions: [],
+                matched_question: null,
+                tokens_generated: 0,
+              };
+            } else if (aiRes.ok) {
               const aiData = await aiRes.json();
               if (aiData.completion && aiData.source === "ai_fallback") {
                 data = {
@@ -1257,6 +1275,16 @@
       if (userMenu.hidden) openUserMenu(); else closeUserMenu(true);
     });
 
+    async function hashPassword(email, password) {
+      try {
+        const data = new TextEncoder().encode("tb_v1:" + email.toLowerCase() + ":" + password);
+        const buf = await crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      } catch (e) {
+        return "";
+      }
+    }
+
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = authEmail.value.trim().toLowerCase();
@@ -1270,6 +1298,7 @@
       authSubmit.disabled = true;
       showAuthMessage("");
       try {
+        const pwHash = await hashPassword(email, password);
         let data = null;
         try {
           data = await authRequest(authMode === "signin" ? "/auth/signin" : "/auth/signup", { email, password, name });
@@ -1278,7 +1307,7 @@
           const users = readJSON("tb_users", {});
           if (authMode === "signup") {
             const userName = name || email.split("@")[0];
-            users[email] = { name: userName, password: password, createdAt: Date.now() };
+            users[email] = { name: userName, passwordHash: pwHash, createdAt: Date.now() };
             writeJSON("tb_users", users);
             data = {
               token: "tok_local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
@@ -1286,7 +1315,11 @@
             };
           } else {
             const existing = users[email];
-            if (existing && existing.password === password) {
+            const matches = existing && (
+              (pwHash && existing.passwordHash === pwHash) ||
+              (existing.password && existing.password === password)
+            );
+            if (matches) {
               data = {
                 token: "tok_local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
                 user: { email: email, name: existing.name || email.split("@")[0] }
@@ -1304,7 +1337,7 @@
           const userEmail = (data.user && typeof data.user.email === "string") ? data.user.email : email;
           const userName = (data.user && typeof data.user.name === "string") ? data.user.name : (name || email.split("@")[0]);
           const users = readJSON("tb_users", {});
-          users[userEmail] = { name: userName, password: password, createdAt: Date.now() };
+          users[userEmail] = { name: userName, passwordHash: pwHash, createdAt: Date.now() };
           writeJSON("tb_users", users);
 
           closeAuth();

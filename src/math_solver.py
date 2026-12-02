@@ -18,6 +18,73 @@ except ImportError:
     _TRANS = None
 
 
+# ---------------------------------------------------------------- input complexity guard
+# SymPy evaluates integer powers and factorials eagerly, so "2^999999" or "10^20^20" can freeze the
+# CPU. Every solver checks its raw input with _is_safe_math_input() before calling parse_expr().
+MAX_MATH_INPUT_CHARS = 160
+MAX_EXPONENT = 20
+MAX_INTEGER_DIGITS = 8
+MAX_NESTING_DEPTH = 6
+UNSAFE_MATH_MESSAGE = (
+    "That expression is too large for me to solve safely. Please keep it under "
+    f"{MAX_MATH_INPUT_CHARS} characters, with exponents up to {MAX_EXPONENT}, numbers up to "
+    f"{MAX_INTEGER_DIGITS} digits, and at most {MAX_NESTING_DEPTH} levels of brackets."
+)
+_POWER_OP = re.compile(r"\^|\*\*")
+
+
+def _exponent_operand(s: str, start: int):
+    """(exponent text, index after it) for the exponent written right after a power operator."""
+    i = start
+    while i < len(s) and s[i] == " ":
+        i += 1
+    if i < len(s) and s[i] in "([{":
+        depth = 0
+        for j in range(i, len(s)):
+            if s[j] in "([{":
+                depth += 1
+            elif s[j] in ")]}":
+                depth -= 1
+                if depth == 0:
+                    return s[i:j + 1], j + 1
+        return s[i:], len(s)
+    m = re.match(r"[+-]?[\w.]*", s[i:])
+    return m.group(0), i + m.end()
+
+
+def _is_safe_math_input(expr_str: Optional[str]) -> bool:
+    """False for inputs that could make SymPy run for a very long time. Pure string checks, no SymPy."""
+    if expr_str is None:
+        return True
+    s = str(expr_str)
+    if len(s) > MAX_MATH_INPUT_CHARS:
+        return False
+    if any(ch in s for ch in ("_", "'", '"', ";", "\\", "[", "]", "{", "}")):
+        return False
+    if re.search(r"\d{%d,}" % (MAX_INTEGER_DIGITS + 1), s):
+        return False
+    depth = 0
+    for ch in s:
+        if ch in "([{":
+            depth += 1
+            if depth > MAX_NESTING_DEPTH:
+                return False
+        elif ch in ")]}":
+            depth = max(0, depth - 1)
+    for m in _POWER_OP.finditer(s):
+        exponent, end = _exponent_operand(s, m.end())
+        if _POWER_OP.search(exponent):
+            return False  # a power inside an exponent: 2^(9^9)
+        if any(int(n) > MAX_EXPONENT for n in re.findall(r"\d+", exponent)):
+            return False
+        if _POWER_OP.match(s[end:].lstrip(" ")):
+            return False  # chained power without brackets: "10^20^20" is 10^(20^20)
+    for m in re.finditer(r"(\d+)\s*!", s):  # factorials are evaluated eagerly too
+        if int(m.group(1)) > MAX_EXPONENT:
+            return False
+    return True
+
+
 def _clean_str(expr) -> str:
     """Format sympy expression to clean readable mathematical string."""
     s = str(expr).replace("**", "^")
@@ -30,6 +97,8 @@ def solve_differentiation(expr_raw: str, var_raw: Optional[str] = None) -> Optio
     """Computes derivative of an expression with step-by-step reasoning."""
     if not _SYMPY_AVAILABLE:
         return None
+    if not (_is_safe_math_input(expr_raw) and _is_safe_math_input(var_raw)):
+        return UNSAFE_MATH_MESSAGE
     try:
         expr_clean = expr_raw.strip().rstrip("?")
         expr_clean = re.sub(r"\s+with\s+respect\s+to\s+[a-zA-Z]$", "", expr_clean, flags=re.I).strip()
@@ -94,6 +163,8 @@ def solve_integration(expr_raw: str, var_raw: Optional[str] = None, lower_raw: O
     """Computes indefinite or definite integral with step-by-step reasoning."""
     if not _SYMPY_AVAILABLE:
         return None
+    if not all(_is_safe_math_input(x) for x in (expr_raw, var_raw, lower_raw, upper_raw)):
+        return UNSAFE_MATH_MESSAGE
     try:
         expr_clean = expr_raw.strip().rstrip("?")
         expr_clean = re.sub(r"\s*d[a-zA-Z]$", "", expr_clean).strip()
@@ -166,6 +237,8 @@ def solve_equation(eq_raw: str, var_raw: Optional[str] = None) -> Optional[str]:
     """Solves algebraic equations (linear, quadratic, polynomial) with step-by-step reasoning."""
     if not _SYMPY_AVAILABLE:
         return None
+    if not (_is_safe_math_input(eq_raw) and _is_safe_math_input(var_raw)):
+        return UNSAFE_MATH_MESSAGE
     try:
         s = eq_raw.strip().rstrip("?")
         if "=" in s:
@@ -261,6 +334,8 @@ def solve_limit(expr_raw: str, var_raw: str, to_raw: str) -> Optional[str]:
     """Computes limit with step-by-step reasoning."""
     if not _SYMPY_AVAILABLE:
         return None
+    if not all(_is_safe_math_input(x) for x in (expr_raw, var_raw, to_raw)):
+        return UNSAFE_MATH_MESSAGE
     try:
         expr = parse_expr(expr_raw.strip(), transformations=_TRANS)
         var = sp.Symbol(var_raw.strip())
@@ -333,6 +408,12 @@ def solve_math_question(query: str) -> Optional[str]:
     if re.search(r"\b(?:python|javascript|cpp|c\+\+|code|function|class|method|algo|algorithm)\b", q, re.I):
         return None
         
+    # Oversized math commands are refused before any routing reaches SymPy.
+    if len(q) > MAX_MATH_INPUT_CHARS and re.match(
+            r"^(?:find\s+(?:the\s+)?)?(?:integral|integrate|integrating|integration|derivative|differentiate|"
+            r"differentiation|diff|d/d[a-zA-Z]|limit|solve|roots?\s+of)\b", q, re.I):
+        return UNSAFE_MATH_MESSAGE
+
     # 1. Definite Integration: "integrate x^2 from 0 to 2" or "integral of 3x^2 dx from 1 to 3"
     m_def_int = re.search(r"(?:integral|integrate|integrating|integration)\s+(?:of\s+)?(.+?)\s+from\s+(.+?)\s+to\s+(.+)$", q, re.I)
     if m_def_int:

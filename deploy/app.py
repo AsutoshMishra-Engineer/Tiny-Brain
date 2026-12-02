@@ -57,11 +57,17 @@ app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=Fals
 
 
 # ---------- simple per-IP rate limit ----------
-RATE_LIMIT = int(os.getenv("RATE_LIMIT_PER_MINUTE", "60"))
+RATE_LIMIT = int(os.getenv("RATE_LIMIT_PER_MINUTE", "25"))
 TRUST_PROXY = os.getenv("TRUST_PROXY", "1") == "1"  # default 1 behind Render/Cloudflare
+MAX_TRACKED_IPS = 5000
 _hits: dict = defaultdict(deque)
 _hits_lock = threading.Lock()
+
+
 class SessionStore:
+    MAX_SESSIONS = 200
+    MAX_MESSAGES_PER_SESSION = 40
+
     def __init__(self, persistence_file: Optional[Path] = None):
         self.file = persistence_file
         self.lock = threading.Lock()
@@ -71,9 +77,22 @@ class SessionStore:
     def load(self):
         if self.file and self.file.exists():
             try:
-                self.conversations = json.loads(self.file.read_text(encoding="utf-8"))
+                data = json.loads(self.file.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    self.conversations = data
+                    self._prune_locked()
             except Exception:
                 self.conversations = {}
+
+    def _prune_locked(self):
+        if len(self.conversations) > self.MAX_SESSIONS:
+            # Keep only the newest MAX_SESSIONS by updated_at to prevent memory/disk exhaustion
+            ordered = sorted(
+                self.conversations.items(),
+                key=lambda item: item[1].get("updated_at", 0),
+                reverse=True,
+            )[: self.MAX_SESSIONS]
+            self.conversations = dict(ordered)
 
     def save(self):
         if self.file:
@@ -98,9 +117,11 @@ class SessionStore:
                     "messages": [],
                 }
             c = self.conversations[session_id]
-            c["messages"].append({"role": "user", "content": prompt, "timestamp": now})
-            c["messages"].append({"role": "assistant", "content": completion, "timestamp": now})
+            c["messages"].append({"role": "user", "content": prompt[:MAX_PROMPT_CHARS], "timestamp": now})
+            c["messages"].append({"role": "assistant", "content": completion[:4000], "timestamp": now})
+            c["messages"] = c["messages"][-self.MAX_MESSAGES_PER_SESSION:]
             c["updated_at"] = now
+            self._prune_locked()
             self.save()
             return [{"role": m["role"], "content": m["content"]} for m in c["messages"][-6:]]
 
@@ -164,6 +185,10 @@ def check_rate_limit(request: Optional[Request]) -> None:
         ip = forwarded.split(",")[-1].strip() or ip
     now = time.monotonic()
     with _hits_lock:
+        if len(_hits) > MAX_TRACKED_IPS:
+            stale = [k for k, dq in _hits.items() if not dq or now - dq[-1] > 60]
+            for k in stale:
+                del _hits[k]
         q = _hits[ip]
         while q and now - q[0] > 60:
             q.popleft()
