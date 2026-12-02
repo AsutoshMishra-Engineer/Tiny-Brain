@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tiny-brain.working-ai.workers.dev/sitemap.xml
