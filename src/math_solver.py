@@ -3,19 +3,32 @@
 import re
 from typing import Optional
 
-try:
-    import sympy as sp
-    from sympy.parsing.sympy_parser import (
-        convert_xor,
-        implicit_multiplication_application,
-        parse_expr,
-        standard_transformations,
-    )
-    _SYMPY_AVAILABLE = True
-    _TRANS = standard_transformations + (implicit_multiplication_application, convert_xor)
-except ImportError:
-    _SYMPY_AVAILABLE = False
-    _TRANS = None
+sp = None
+parse_expr = None
+_TRANS = None
+_SYMPY_AVAILABLE: Optional[bool] = None
+
+
+def _ensure_sympy() -> bool:
+    """Lazy-load SymPy only when symbolic calculus or equation solving is actually requested."""
+    global sp, parse_expr, _TRANS, _SYMPY_AVAILABLE
+    if _SYMPY_AVAILABLE is not None:
+        return _SYMPY_AVAILABLE
+    try:
+        import sympy as _sp
+        from sympy.parsing.sympy_parser import (
+            convert_xor,
+            implicit_multiplication_application,
+            parse_expr as _parse_expr,
+            standard_transformations,
+        )
+        sp = _sp
+        parse_expr = _parse_expr
+        _TRANS = standard_transformations + (implicit_multiplication_application, convert_xor)
+        _SYMPY_AVAILABLE = True
+    except ImportError:
+        _SYMPY_AVAILABLE = False
+    return _SYMPY_AVAILABLE
 
 
 # ---------------------------------------------------------------- input complexity guard
@@ -95,10 +108,10 @@ def _clean_str(expr) -> str:
 
 def solve_differentiation(expr_raw: str, var_raw: Optional[str] = None) -> Optional[str]:
     """Computes derivative of an expression with step-by-step reasoning."""
-    if not _SYMPY_AVAILABLE:
-        return None
     if not (_is_safe_math_input(expr_raw) and _is_safe_math_input(var_raw)):
         return UNSAFE_MATH_MESSAGE
+    if not _ensure_sympy():
+        return None
     try:
         expr_clean = expr_raw.strip().rstrip("?")
         expr_clean = re.sub(r"\s+with\s+respect\s+to\s+[a-zA-Z]$", "", expr_clean, flags=re.I).strip()
@@ -161,10 +174,10 @@ def solve_differentiation(expr_raw: str, var_raw: Optional[str] = None) -> Optio
 
 def solve_integration(expr_raw: str, var_raw: Optional[str] = None, lower_raw: Optional[str] = None, upper_raw: Optional[str] = None) -> Optional[str]:
     """Computes indefinite or definite integral with step-by-step reasoning."""
-    if not _SYMPY_AVAILABLE:
-        return None
     if not all(_is_safe_math_input(x) for x in (expr_raw, var_raw, lower_raw, upper_raw)):
         return UNSAFE_MATH_MESSAGE
+    if not _ensure_sympy():
+        return None
     try:
         expr_clean = expr_raw.strip().rstrip("?")
         expr_clean = re.sub(r"\s*d[a-zA-Z]$", "", expr_clean).strip()
@@ -235,10 +248,10 @@ def solve_integration(expr_raw: str, var_raw: Optional[str] = None, lower_raw: O
 
 def solve_equation(eq_raw: str, var_raw: Optional[str] = None) -> Optional[str]:
     """Solves algebraic equations (linear, quadratic, polynomial) with step-by-step reasoning."""
-    if not _SYMPY_AVAILABLE:
-        return None
     if not (_is_safe_math_input(eq_raw) and _is_safe_math_input(var_raw)):
         return UNSAFE_MATH_MESSAGE
+    if not _ensure_sympy():
+        return None
     try:
         s = eq_raw.strip().rstrip("?")
         if "=" in s:
@@ -332,10 +345,10 @@ def solve_equation(eq_raw: str, var_raw: Optional[str] = None) -> Optional[str]:
 
 def solve_limit(expr_raw: str, var_raw: str, to_raw: str) -> Optional[str]:
     """Computes limit with step-by-step reasoning."""
-    if not _SYMPY_AVAILABLE:
-        return None
     if not all(_is_safe_math_input(x) for x in (expr_raw, var_raw, to_raw)):
         return UNSAFE_MATH_MESSAGE
+    if not _ensure_sympy():
+        return None
     try:
         expr = parse_expr(expr_raw.strip(), transformations=_TRANS)
         var = sp.Symbol(var_raw.strip())
@@ -395,7 +408,7 @@ def solve_math_question(query: str) -> Optional[str]:
     Recognizes derivatives, integrals, algebraic equations, and limits.
     Returns None for non-mathematical queries or when parsing fails.
     """
-    if not query or not _SYMPY_AVAILABLE:
+    if not query:
         return None
         
     q = query.strip()

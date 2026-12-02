@@ -48,12 +48,56 @@ from src.conversation import (
     resolve,
     since_last_reset,
 )
+from src.formatter import format_clean_response
 from src.model import TinyBrain
 from src.tokenizer import Tokenizer
 
 # A question that asks for code goes to the code paths, not the theory explainer.
 CODE_REQUEST = re.compile(r"\b(?:code|coding\s+in|program|programs|script|python|javascript|java|cpp|"
                           r"implement|sketch)\b|\bc\+\+", re.I)  # "c++" ends in "+", so \b cannot follow it
+
+STATUS_ANSWER = ("Tiny Brains is online and ready. Ask any question in coding, mathematics, physics, "
+                 "chemistry, or system design.")
+
+# Copied maths and typography -> plain ASCII, so "2x − 4 = 0" or "x²" reach the solvers intact.
+_UNICODE_MAP = {
+    "\u00d7": "*", "\u22c5": "*", "\u00b7": "*", "\u2217": "*",          # multiplication signs
+    "\u00f7": "/", "\u2215": "/", "\u2044": "/",                          # division signs
+    "\u2212": "-", "\u2013": "-", "\u2014": "-", "\u2010": "-", "\u2011": "-",  # minus and dashes
+    "\u03c0": "pi", "\u221e": "infinity", "\u221a": "sqrt",
+    "\u2264": "<=", "\u2265": ">=", "\u2260": "!=", "\u2248": "~=", "\u2192": "->",
+    "\u201c": '"', "\u201d": '"', "\u201e": '"', "\u2018": "'", "\u2019": "'", "\u201a": "'", "\u2032": "'",
+    "\u2026": "...", "\u00a0": " ", "\u2009": " ", "\u202f": " ", "\u3000": " ",
+    "\u200b": "", "\u200c": "", "\u200d": "", "\ufeff": "",                # zero-width characters
+}
+_SUPERSCRIPTS = {"\u2070": "0", "\u00b9": "1", "\u00b2": "2", "\u00b3": "3", "\u2074": "4", "\u2075": "5",
+                 "\u2076": "6", "\u2077": "7", "\u2078": "8", "\u2079": "9", "\u207b": "-", "\u207f": "n"}
+_SUPERSCRIPT_RUN = re.compile("[" + "".join(_SUPERSCRIPTS) + "]+")
+_UNICODE_RE = re.compile("|".join(re.escape(k) for k in _UNICODE_MAP))
+
+
+def _normalize_user_input(text: str) -> str:
+    """Clean ASCII from copied text: maths symbols, smart quotes, superscripts and odd spaces.
+
+    Runs of spaces and tabs are collapsed outside fenced code blocks; newlines, and everything
+    inside ``` fences, are kept exactly as written.
+    """
+    if not text:
+        return text
+    t = _SUPERSCRIPT_RUN.sub(lambda m: "^" + "".join(_SUPERSCRIPTS[c] for c in m.group(0)), text)
+    t = _UNICODE_RE.sub(lambda m: _UNICODE_MAP[m.group(0)], t)
+    t = t.replace("\r\n", "\n").replace("\r", "\n")
+    out, in_code = [], False
+    for line in t.split("\n"):
+        fence = line.lstrip().startswith("```") and line.count("```") % 2 == 1
+        if in_code:
+            out.append(line)
+        else:
+            out.append(re.sub(r"[ \t]+", " ", line).strip())
+        if fence:
+            in_code = not in_code
+    return "\n".join(out).strip()
+
 
 TERMINATE_ANSWER = "Yes, ask me what you want! I have cleared the previous topic so we can start fresh."
 
@@ -385,8 +429,37 @@ class Engine:
         return self._run(prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history, user_name)
 
     def _run(self, prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history=None, user_name=None) -> Iterator[object]:
+        """Runs the answer pipeline and passes every deterministic reply through the formatter.
+
+        Deterministic paths yield their whole answer as one chunk followed by the Answer, so the
+        chunk is held back and replaced by the formatted text. The neural model streams many
+        chunks; those are passed through live and its output is not reformatted.
+        """
+        held: List[str] = []
+        streaming = False
+        for item in self._run_raw(prompt, max_tokens, temperature, top_k, use_knowledge,
+                                  allow_generated, history, user_name):
+            if not isinstance(item, Answer):
+                if streaming:
+                    yield item
+                elif held:  # a second chunk before the Answer: this is a live model stream
+                    streaming = True
+                    yield from held
+                    held.clear()
+                    yield item
+                else:
+                    held.append(item)
+                continue
+            if streaming or item.source == "model":
+                yield from held
+            else:
+                item.completion = format_clean_response(item.completion, item.source, item.tool_used)
+                yield item.completion
+            yield item
+
+    def _run_raw(self, prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history=None, user_name=None) -> Iterator[object]:
         t0 = time.perf_counter()
-        raw_question = strip_role_prefixes(prompt)
+        raw_question = _normalize_user_input(strip_role_prefixes(prompt))
         # Conversation chain: everything since the last "end chat" is one topic. A follow-up such as
         # "advantages?" or "how is it different from UDP?" becomes a full question about that topic.
         history = since_last_reset(history)
@@ -608,9 +681,8 @@ class Engine:
 
         # 4. Deterministic Agent Tools: System Diagnostics
         if re.match(r"^(?:system\s+(?:status|info)|model\s+stats|engine\s+status|parameters?\s+count)$", raw_question.strip().lower()):
-            n_params = self.info.get("parameters", 1820000)
-            n_pairs = len(self.knowledge.pairs)
-            ans = f"Tiny Brain Engine Status: Online. Active parameters: {n_params:,}. Knowledge base: {n_pairs:,} verified Q&A pairs across 20 topic files. Device: CPU."
+            # Privacy: never reveal parameter counts, file counts, hardware or internal architecture.
+            ans = STATUS_ANSWER
             yield ans
             lat = round((time.perf_counter() - t0) * 1000, 2)
             yield Answer(ans, "tool", 0, None, [], tool_used="system", latency_ms=lat, resolved_prompt=question)

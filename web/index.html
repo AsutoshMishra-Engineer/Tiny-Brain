@@ -42,20 +42,97 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
   <script>
-    // Prevent theme flash before DOM paints
+    // Prevent theme flash before DOM paints + compute global Color of the Day
     (function() {
       const savedTheme = localStorage.getItem("theme");
       const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
         document.documentElement.classList.add("dark");
       }
+
+      // 35 distinct curated editorial accent colors: [Name, LightModeHex, DarkModeHex]
+      const DAILY_COLORS = [
+        ["Terracotta", "#C85A32", "#E5825E"],
+        ["Cobalt Blue", "#2563EB", "#60A5FA"],
+        ["Emerald", "#059669", "#34D399"],
+        ["Royal Plum", "#7C3AED", "#A78BFA"],
+        ["Crimson", "#DC2626", "#F87171"],
+        ["Deep Teal", "#0D9488", "#2DD4BF"],
+        ["Burnt Amber", "#D97706", "#FBBF24"],
+        ["Magenta Rose", "#DB2777", "#F472B6"],
+        ["Indigo", "#4F46E5", "#818CF8"],
+        ["Forest Pine", "#15803D", "#4ADE80"],
+        ["Ocean Cyan", "#0284C7", "#38BDF8"],
+        ["Coral", "#EA580C", "#FB923C"],
+        ["Violet", "#9333EA", "#C084FC"],
+        ["Ruby", "#BE123C", "#FB7185"],
+        ["Jade", "#047857", "#10B981"],
+        ["Bronze Gold", "#B45309", "#F59E0B"],
+        ["Sapphire", "#1D4ED8", "#3B82F6"],
+        ["Orchid", "#A21CAF", "#E879F9"],
+        ["Rust", "#B91C1C", "#EF4444"],
+        ["Turquoise", "#0E7490", "#22D3EE"],
+        ["Olive Moss", "#4D7C0F", "#A3E635"],
+        ["Berry", "#9D174D", "#F43F5E"],
+        ["Slate Blue", "#334155", "#94A3B8"],
+        ["Saffron", "#CA8A04", "#FACC15"],
+        ["Electric Violet", "#6D28D9", "#8B5CF6"],
+        ["Seafoam", "#0F766E", "#14B8A6"],
+        ["Tangerine", "#C2410C", "#F97316"],
+        ["Steel Azure", "#0369A1", "#0EA5E9"],
+        ["Mulberry", "#86198F", "#D946EF"],
+        ["Sage", "#166534", "#22C55E"],
+        ["Garnet", "#9F1239", "#FDA4AF"],
+        ["Marigold", "#A16207", "#EAB308"],
+        ["Periwinkle", "#4338CA", "#6366F1"],
+        ["Cinnamon", "#9A3412", "#FDBA74"],
+        ["Cerulean", "#1E40AF", "#60A5FA"]
+      ];
+
+      // Hash string to 32-bit unsigned integer (FNV-1a + Murmur-style avalanche)
+      function hashSeed(str) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        h ^= h >>> 16;
+        h = Math.imul(h, 0x85ebca6b);
+        h ^= h >>> 13;
+        h = Math.imul(h, 0xc2b2ae35);
+        return (h ^ (h >>> 16)) >>> 0;
+      }
+
+      // Deterministic PRNG (Mulberry32) so every user gets the exact same unpredictable shuffle per month
+      function mulberry32(a) {
+        return function() {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const now = new Date();
+      const ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+      const rng = mulberry32(hashSeed("TB_DAILY_PALETTE_V1:" + ym));
+      const deck = DAILY_COLORS.slice();
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        const tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+      }
+      // 35 colors shuffled once per month, indexed by day-1 (0..30): guaranteed 0 repeats in a month
+      const picked = deck[(now.getDate() - 1) % deck.length];
+      window.__TB_DAILY_COLOR__ = { name: picked[0], light: picked[1], dark: picked[2] };
+      document.documentElement.style.setProperty("--color-daily-light", picked[1]);
+      document.documentElement.style.setProperty("--color-daily-dark", picked[2]);
     })();
   </script>
   <style>
     :root {
       --color-primary: #141413;
       --color-secondary: #5E5D59;
-      --color-tertiary: #D97757;
+      --color-tertiary: var(--color-daily-light, #D97757);
       --color-neutral: #FAF9F5;
       --color-surface: #FFFFFF;
       --color-muted-surface: #F3F1EA;
@@ -69,7 +146,7 @@
     html.dark {
       --color-primary: #F3F1EA;
       --color-secondary: #A09E97;
-      --color-tertiary: #E08264;
+      --color-tertiary: var(--color-daily-dark, #E08264);
       --color-neutral: #171715;
       --color-surface: #1E1E1B;
       --color-muted-surface: #272724;
@@ -178,14 +255,14 @@
       font-size: 13px; color: var(--color-primary); transition: background-color .15s ease, color .15s ease;
     }
     .tb-menu-item:hover, .tb-menu-item:focus-visible { background: var(--color-muted-surface); outline: none; }
-    .tb-menu-item:focus-visible { box-shadow: inset 0 0 0 2px #D97757; }
+    .tb-menu-item:focus-visible { box-shadow: inset 0 0 0 2px var(--color-tertiary); }
     .tb-menu-danger:hover, .tb-menu-danger:focus-visible { color: #C2553A; }
     html.dark .tb-menu-danger:hover, html.dark .tb-menu-danger:focus-visible { color: #F0A58A; }
     .tb-menu-sep { height: 1px; margin: .3rem .2rem; background: var(--color-border); }
     .tb-soon { font-size: 10px; padding: 1px 6px; border-radius: 9999px; color: var(--color-secondary); border: 1px solid var(--color-border); }
     .tb-icon-btn:focus-visible, .tb-user-pill:focus-visible, .tb-link:focus-visible,
     .tb-tab:focus-visible, .tb-primary-btn:focus-visible, .tb-history-item:focus-visible {
-      outline: 2px solid #D97757; outline-offset: 2px;
+      outline: 2px solid var(--color-tertiary); outline-offset: 2px;
     }
 
     /* Overlay, drawer, and modal */
@@ -234,7 +311,7 @@
     }
     .tb-tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 12px; background: var(--color-muted-surface); border: 1px solid var(--color-border); }
     .tb-tab { padding: .45rem; border-radius: 9px; font-size: 13px; font-weight: 500; color: var(--color-secondary); transition: background-color .15s ease, color .15s ease; }
-    .tb-tab[aria-selected="true"] { background: var(--color-surface); color: var(--color-primary); box-shadow: inset 0 -2px 0 #D97757, var(--color-card-shadow); }
+    .tb-tab[aria-selected="true"] { background: var(--color-surface); color: var(--color-primary); box-shadow: inset 0 -2px 0 var(--color-tertiary), var(--color-card-shadow); }
     html.dark .tb-tab[aria-selected="true"] { background: #34332F; }
     .tb-label { display: block; margin-bottom: .3rem; font-size: 12px; font-weight: 500; color: var(--color-secondary); }
     .tb-input {
@@ -243,7 +320,7 @@
       transition: border-color .15s ease, box-shadow .15s ease;
     }
     .tb-input::placeholder { color: var(--color-secondary); opacity: .6; }
-    .tb-input:focus { outline: none; border-color: #D97757; box-shadow: 0 0 0 3px rgba(217, 119, 87, .25); }
+    .tb-input:focus { outline: none; border-color: var(--color-tertiary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-tertiary) 25%, transparent); }
     .tb-primary-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
       padding: .6rem 1rem; border-radius: 10px; font-size: 14px; font-weight: 500;
@@ -256,32 +333,19 @@
     .tb-auth-msg { font-size: 12.5px; line-height: 1.45; padding: .5rem .7rem; border-radius: 8px; color: #B4472A; background: rgba(217, 119, 87, .12); }
     html.dark .tb-auth-msg { color: #F0A58A; }
     .tb-auth-msg.ok { color: var(--color-primary); background: var(--color-muted-surface); }
-    @keyframes tb-rainbow-pulse {
-      0%, 100% { opacity: 0.25; transform: scale(0.82); }
-      50% { opacity: 1; transform: scale(1.22); }
+    .tb-starter-chip {
+      font-size: 12.5px; padding: .35rem .75rem; border-radius: 9999px;
+      border: 1px solid var(--color-border); background: var(--color-surface);
+      color: var(--color-secondary); transition: border-color .15s ease, color .15s ease, background-color .15s ease;
+      cursor: pointer; text-align: left;
     }
-    .tb-rainbow-loader {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 2px;
+    .tb-starter-chip:hover {
+      border-color: var(--color-tertiary); color: var(--color-tertiary);
+      background: var(--color-muted-surface);
     }
-    .tb-rainbow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      animation: tb-rainbow-pulse 1.15s infinite ease-in-out;
-    }
-    .tb-rainbow-dot:nth-child(1) { background: #FF3B30; animation-delay: 0.00s; box-shadow: 0 0 6px rgba(255,59,48,.5); }
-    .tb-rainbow-dot:nth-child(2) { background: #FF9500; animation-delay: 0.12s; box-shadow: 0 0 6px rgba(255,149,0,.5); }
-    .tb-rainbow-dot:nth-child(3) { background: #FFCC00; animation-delay: 0.24s; box-shadow: 0 0 6px rgba(255,204,0,.5); }
-    .tb-rainbow-dot:nth-child(4) { background: #34C759; animation-delay: 0.36s; box-shadow: 0 0 6px rgba(52,199,89,.5); }
-    .tb-rainbow-dot:nth-child(5) { background: #00C7BE; animation-delay: 0.48s; box-shadow: 0 0 6px rgba(0,199,190,.5); }
-    .tb-rainbow-dot:nth-child(6) { background: #007AFF; animation-delay: 0.60s; box-shadow: 0 0 6px rgba(0,122,255,.5); }
-    .tb-rainbow-dot:nth-child(7) { background: #AF52DE; animation-delay: 0.72s; box-shadow: 0 0 6px rgba(175,82,222,.5); }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-[#D97757]/20 selection:text-[var(--color-primary)]">
+<body class="min-h-screen flex flex-col justify-between selection:bg-[var(--color-tertiary)]/20 selection:text-[var(--color-primary)]">
   
   <!-- Claude Editorial Header -->
   <header class="border-b border-[var(--color-border)] bg-[var(--color-neutral)]/90 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-8 py-3.5 flex items-center justify-between transition-colors">
@@ -293,7 +357,10 @@
       <img src="/logo.png" alt="Tiny Brains Logo" class="w-10 h-10 rounded-[10px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5">
       <div>
         <h1 class="font-serif text-lg font-medium leading-none text-[var(--color-primary)] tracking-tight">Tiny Brains</h1>
-        <p class="text-xs text-[var(--color-secondary)] font-sans mt-0.5">Daily A.I.</p>
+        <p class="text-xs text-[var(--color-secondary)] font-sans mt-0.5 flex items-center gap-1.5">
+          <span>Daily A.I.</span>
+          <span id="daily-color-dot" class="inline-block w-2 h-2 rounded-full bg-[var(--color-tertiary)]" title="Color of the Day"></span>
+        </p>
       </div>
     </div>
     
@@ -352,9 +419,15 @@
         <img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 mt-0.5">
         <div class="bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
           <p class="text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
-          <p class="font-serif text-[17px] leading-[26px] text-[var(--color-primary)]">
+          <p class="welcome-text font-serif text-[17px] leading-[26px] text-[var(--color-primary)]">
             Hello! I am Tiny Brains. How can I help you today?
           </p>
+          <div class="starter-chips flex flex-wrap gap-2 mt-3.5">
+            <button type="button" class="tb-starter-chip">Write binary search in Python</button>
+            <button type="button" class="tb-starter-chip">Solve x^2 - 5x + 6 = 0</button>
+            <button type="button" class="tb-starter-chip">Derivative of sin(x) * cos(x)</button>
+            <button type="button" class="tb-starter-chip">Explain CAP Theorem simply</button>
+          </div>
         </div>
       </div>
 
@@ -410,7 +483,7 @@
     <div class="px-4 py-3 border-b border-[var(--color-border)] bg-[var(--color-muted-surface)]/40">
       <div class="flex items-center justify-between mb-2">
         <span class="text-[11px] font-sans font-medium uppercase tracking-wider text-[var(--color-secondary)]">Buckets <span id="bucket-count">(1/8)</span></span>
-        <button id="new-bucket-btn" type="button" class="text-[12px] font-medium text-[var(--color-accent)] hover:underline flex items-center gap-1" title="Create a new bucket (Max 8)">
+        <button id="new-bucket-btn" type="button" class="text-[12px] font-medium text-[var(--color-tertiary)] hover:underline flex items-center gap-1" title="Create a new bucket (Max 8)">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
           <span>New Bucket</span>
         </button>
@@ -529,7 +602,7 @@
 
       recognition.onstart = () => {
         isListening = true;
-        micBtn.classList.add("text-[#D97757]", "animate-pulse");
+        micBtn.classList.add("text-[var(--color-tertiary)]", "animate-pulse");
         micBtn.setAttribute("title", "Listening... (Click to stop)");
       };
 
@@ -553,7 +626,7 @@
 
       function stopListening() {
         isListening = false;
-        micBtn.classList.remove("text-[#D97757]", "animate-pulse");
+        micBtn.classList.remove("text-[var(--color-tertiary)]", "animate-pulse");
         micBtn.setAttribute("title", "Voice Dictation");
       }
 
@@ -743,7 +816,15 @@
       snippets.forEach((s) => container.appendChild(makeCodeBlock(s, guessLang(s))));
     }
 
-    // Clears the screen and shows the welcome card.
+    // Clears the screen and shows the welcome card with clickable starter suggestions.
+    function wireStarterChips(root) {
+      root.querySelectorAll(".tb-starter-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          if (!busy) sendMessage(chip.textContent);
+        });
+      });
+    }
+
     function resetChat(welcome) {
       stopTyping();
       busy = false;
@@ -754,10 +835,17 @@
           <div class="bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
             <p class="text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
             <p class="welcome-text font-serif text-[17px] leading-[26px] text-[var(--color-primary)]"></p>
+            <div class="starter-chips flex flex-wrap gap-2 mt-3.5">
+              <button type="button" class="tb-starter-chip">Write binary search in Python</button>
+              <button type="button" class="tb-starter-chip">Solve x^2 - 5x + 6 = 0</button>
+              <button type="button" class="tb-starter-chip">Derivative of sin(x) * cos(x)</button>
+              <button type="button" class="tb-starter-chip">Explain CAP Theorem simply</button>
+            </div>
           </div>
         </div>
       `;
       chatBox.querySelector(".welcome-text").textContent = welcome;
+      wireStarterChips(chatBox);
     }
 
     // Clear starts a fresh conversation; earlier ones stay in the history drawer.
@@ -792,9 +880,6 @@
                 </button>
               </div>
             </div>
-            <p class="mt-2 pt-1 border-t border-[var(--color-border)]/60 text-[11px] font-sans text-[var(--color-secondary)]/80 select-none tracking-normal">
-              AI systems can make mistakes. Please verify critical code and technical results independently.
-            </p>
           ` : ''}
         </div>
         ${isUser ? '<div class="w-8 h-8 rounded-[8px] bg-[var(--color-muted-surface)] border border-[var(--color-border)] flex items-center justify-center text-xs font-sans font-medium text-[var(--color-secondary)] shrink-0 mt-0.5">You</div>' : ''}
@@ -853,19 +938,9 @@
       return msgDiv;
     }
 
-    // Small pill at the top of the answer card, e.g. "Tool: Calculator", shown when the server
-    // reports tool_used. The name is set with textContent, so unexpected values cannot inject HTML.
+    // Kept quiet so assistant cards stay clean without internal plumbing badges.
     function renderToolBadge(msgDiv, toolUsed) {
-      if (!toolUsed || msgDiv.querySelector(".tool-badge")) return; // called twice per answer; draw once
-      const bubble = msgDiv.querySelector(".msg-text").parentElement;
-      const badge = document.createElement("div");
-      badge.className = "tool-badge inline-flex items-center gap-1.5 mb-2 px-2.5 py-0.5 rounded-full text-[11px] font-sans font-medium tracking-wide bg-[var(--color-muted-surface)] border border-[var(--color-border)] text-[var(--color-secondary)]";
-      badge.setAttribute("role", "note");
-      badge.innerHTML = '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg><span class="tool-badge-label"></span>';
-      const label = TOOL_LABELS[toolUsed] || String(toolUsed);
-      badge.querySelector(".tool-badge-label").textContent = "Tool: " + label;
-      badge.title = "Answered by a built-in tool, not the knowledge base";
-      bubble.insertBefore(badge, bubble.firstChild);
+      return;
     }
 
     async function postGenerate(prompt, chatContext) {
@@ -957,10 +1032,9 @@
       promptInput.value = "";
       promptInput.style.height = "auto";
 
-      const aiMsgDiv = appendMessage("assistant", "");
+      const aiMsgDiv = appendMessage("assistant", "Thinking...");
       aiMsgDiv.dataset.userPrompt = prompt;
       const textContainer = aiMsgDiv.querySelector(".msg-text");
-      textContainer.innerHTML = '<div class="tb-rainbow-loader" role="status" aria-label="Thinking"><span class="tb-rainbow-dot"></span><span class="tb-rainbow-dot"></span><span class="tb-rainbow-dot"></span><span class="tb-rainbow-dot"></span><span class="tb-rainbow-dot"></span><span class="tb-rainbow-dot"></span><span class="tb-rainbow-dot"></span></div>';
       const extras = aiMsgDiv.querySelector(".msg-extra");
       const done = () => { busy = false; sendBtn.disabled = false; promptInput.focus(); };
 
@@ -1831,11 +1905,13 @@
       if (!authModal.hidden) closeAuth(); else closeDrawer();
     });
 
+    const dailyDot = document.getElementById("daily-color-dot");
+    if (dailyDot && window.__TB_DAILY_COLOR__) {
+      dailyDot.title = "Today's Color: " + window.__TB_DAILY_COLOR__.name;
+    }
+    wireStarterChips(chatBox);
     renderUserArea();
     loadConversations();
-    if (!auth) {
-      openAuth("signup");
-    }
   </script>
 </body>
 </html>
