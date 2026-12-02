@@ -1,24 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Tiny Brains - Free AI Assistant for Coding, Math &amp; Engineering</title>
-  <meta name="description" content="Tiny Brains is a fast, free AI assistant for students and engineers. Solve calculus and algebra step by step, learn algorithms, physics, chemistry, and system design cleanly.">
-  <meta name="keywords" content="Tiny Brains, Daily AI, free AI assistant, coding AI, math solver, calculus solver, engineering AI, algorithms, physics, chemistry">
+  <meta name="geo.region" content="IN">
+  <meta name="geo.country" content="India">
+  <title>Tiny Brains - Free AI Assistant for India (Coding, Math, Science &amp; Civic Info)</title>
+  <meta name="description" content="Tiny Brains is a fast, free AI assistant built for Indian students, engineers, and citizens. Get coding help, step-by-step math, science, Government of India portals, and helpline info.">
+  <meta name="keywords" content="Tiny Brains, Daily AI, India AI assistant, coding AI, math solver, JEE NEET GATE UPSC study AI, Government of India helplines, algorithms, physics, chemistry">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://tiny-brain.working-ai.workers.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Tiny Brains - Free AI Assistant for Coding, Math &amp; Engineering">
-  <meta property="og:description" content="Fast, free AI assistant for coding, step-by-step math solving, physics, chemistry, and computer science concepts.">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Tiny Brains - Free AI Assistant for India">
+  <meta property="og:description" content="Fast, free AI assistant for Indian students and engineers: coding, calculus, science, and Government of India civic guidance.">
   <meta property="og:url" content="https://tiny-brain.working-ai.workers.dev/">
   <meta property="og:image" content="https://tiny-brain.working-ai.workers.dev/logo.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Tiny Brains - Free AI Assistant">
-  <meta name="twitter:description" content="Free AI assistant for coding, calculus, engineering, and science.">
+  <meta name="twitter:title" content="Tiny Brains - Free AI Assistant for India">
+  <meta name="twitter:description" content="Free AI assistant tailored for India: coding, step-by-step math, science, and Government of India standards.">
   <meta name="twitter:image" content="https://tiny-brain.working-ai.workers.dev/logo.png">
   <script type="application/ld+json">
   {
@@ -28,8 +31,10 @@
     "url": "https://tiny-brain.working-ai.workers.dev/",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web",
+    "inLanguage": "en-IN",
+    "countryOfOrigin": "IN",
     "isAccessibleForFree": true,
-    "description": "Free AI assistant for programming, step-by-step mathematics, physics, chemistry, and engineering."
+    "description": "Free AI assistant tailored for Indian students, engineers, and citizens covering programming, step-by-step math, science, and Government of India civic information."
   }
   </script>
   <link rel="icon" type="image/png" href="/logo.png">
@@ -344,11 +349,13 @@
       background: var(--color-muted-surface);
     }
   </style>
+  <!-- Master theme (docs/DESIGN.md). Bump ?v= when theme.css changes. -->
+  <link rel="stylesheet" href="/theme.css?v=3">
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-[var(--color-tertiary)]/20 selection:text-[var(--color-primary)]">
   
   <!-- Claude Editorial Header -->
-  <header class="border-b border-[var(--color-border)] bg-[var(--color-neutral)]/90 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-8 py-3.5 flex items-center justify-between transition-colors">
+  <header class="tb-header border-b border-[var(--color-border)] bg-[var(--color-neutral)]/90 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-8 py-3.5 flex items-center justify-between transition-colors">
     <div class="flex items-center space-x-3">
       <!-- Chat History Toggle -->
       <button id="history-btn" type="button" title="Chat history" aria-label="Open chat history" aria-controls="history-drawer" aria-expanded="false" class="tb-icon-btn">
@@ -409,24 +416,24 @@
   </header>
 
   <!-- Editorial Main Chat Canvas -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8 flex flex-col justify-between overflow-hidden">
+  <main class="tb-main flex-1 max-w-3xl w-full mx-auto px-4 py-8 flex flex-col justify-between overflow-hidden">
     
     <!-- Messages Scroll Area -->
     <div id="chat-box" class="flex-1 overflow-y-auto space-y-6 pb-6 custom-scrollbar pr-1">
       
       <!-- Editorial Welcome Card -->
-      <div class="flex items-start space-x-3.5">
-        <img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 mt-0.5">
-        <div class="bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
-          <p class="text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
+      <div class="tb-msg tb-msg-ai flex items-start space-x-3.5">
+        <img src="/logo.png" alt="Tiny Brains" class="tb-avatar w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 mt-0.5">
+        <div class="tb-bubble bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
+          <p class="tb-msg-name text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
           <p class="welcome-text font-serif text-[17px] leading-[26px] text-[var(--color-primary)]">
             Hello! I am Tiny Brains. How can I help you today?
           </p>
           <div class="starter-chips flex flex-wrap gap-2 mt-3.5">
             <button type="button" class="tb-starter-chip">Write binary search in Python</button>
             <button type="button" class="tb-starter-chip">Solve x^2 - 5x + 6 = 0</button>
-            <button type="button" class="tb-starter-chip">Derivative of sin(x) * cos(x)</button>
-            <button type="button" class="tb-starter-chip">Explain CAP Theorem simply</button>
+            <button type="button" class="tb-starter-chip">India emergency helpline numbers</button>
+            <button type="button" class="tb-starter-chip">Fundamental Rights in India</button>
           </div>
         </div>
       </div>
@@ -435,11 +442,11 @@
 
     <!-- Input Section -->
     <div class="pt-3">
-      <form id="chat-form" class="relative flex items-center bg-[var(--color-input-bg)] border border-[var(--color-border)] focus-within:border-[var(--color-primary)] rounded-[14px] p-2 transition shadow-[var(--color-card-shadow)]">
+      <form id="chat-form" class="tb-composer relative flex items-center bg-[var(--color-input-bg)] border border-[var(--color-border)] focus-within:border-[var(--color-primary)] rounded-[14px] p-2 transition shadow-[var(--color-card-shadow)]">
         <textarea 
           id="prompt-input" 
           rows="1"
-          placeholder="Message Tiny Brains... (Press Enter to send)"
+          placeholder="Message Tiny Brains..."
           class="flex-1 bg-transparent px-3.5 py-2 font-serif text-[16px] text-[var(--color-primary)] placeholder-[var(--color-secondary)]/60 focus:outline-none resize-none max-h-32"
           required
         ></textarea>
@@ -448,7 +455,7 @@
           type="button" 
           id="mic-btn" 
           title="Voice Dictation"
-          class="text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-muted-surface)] w-9 h-9 rounded-[10px] flex items-center justify-center transition shrink-0 mr-1"
+          class="tb-mic text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-muted-surface)] w-9 h-9 rounded-[10px] flex items-center justify-center transition shrink-0 mr-1"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m8 0h-8m4-18a3 3 0 00-3 3v5a3 3 0 006 0V6a3 3 0 00-3-3z"/></svg>
         </button>
@@ -457,13 +464,13 @@
           type="submit" 
           id="send-btn" 
           title="Send Message"
-          class="bg-[var(--color-primary)] hover:bg-[var(--color-tertiary)] text-[var(--color-neutral)] w-9 h-9 rounded-[10px] flex items-center justify-center transition disabled:opacity-30 disabled:hover:bg-[var(--color-primary)] shrink-0 mr-0.5"
+          class="tb-send bg-[var(--color-primary)] hover:bg-[var(--color-tertiary)] text-[var(--color-neutral)] w-9 h-9 rounded-[10px] flex items-center justify-center transition disabled:opacity-30 disabled:hover:bg-[var(--color-primary)] shrink-0 mr-0.5"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
       </form>
       
-      <div class="text-center mt-2.5 px-2 text-[11.5px] font-sans text-[var(--color-secondary)]/80">
+      <div class="tb-disclaimer text-center mt-2.5 px-2 text-[11.5px] font-sans text-[var(--color-secondary)]/80">
         Tiny Brains can make mistakes. Please verify critical code and technical details independently.
       </div>
     </div>
@@ -536,7 +543,7 @@
         </div>
         <div>
           <label for="auth-email" class="tb-label">Email</label>
-          <input id="auth-email" type="email" autocomplete="email" required class="tb-input" placeholder="you@example.com">
+          <input id="auth-email" type="email" autocomplete="email" required class="tb-input" placeholder="you@example.in">
         </div>
         <div>
           <label for="auth-password" class="tb-label">Password</label>
@@ -556,6 +563,13 @@
     const AI_FALLBACK_URL = isLocalhost ? "https://tiny-brain.working-ai.workers.dev/ai-fallback" : "/ai-fallback";
 
     const chatBox = document.getElementById("chat-box");
+    (function () {
+      const header = document.querySelector(".tb-header");
+      if (!header) return;
+      const mark = () => header.classList.toggle("tb-scrolled", chatBox.scrollTop > 4 || window.scrollY > 4);
+      chatBox.addEventListener("scroll", mark, { passive: true });
+      window.addEventListener("scroll", mark, { passive: true });
+    })();
     const chatForm = document.getElementById("chat-form");
     const promptInput = document.getElementById("prompt-input");
     const sendBtn = document.getElementById("send-btn");
@@ -597,7 +611,7 @@
       const recognition = new SpeechRec();
       recognition.continuous = false;
       recognition.interimResults = true;
-      recognition.lang = "en-US";
+      recognition.lang = "en-IN";
       let isListening = false;
 
       recognition.onstart = () => {
@@ -830,16 +844,16 @@
       busy = false;
       sendBtn.disabled = false;
       chatBox.innerHTML = `
-        <div class="flex items-start space-x-3.5">
-          <img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 mt-0.5">
-          <div class="bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
-            <p class="text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
+        <div class="tb-msg tb-msg-ai flex items-start space-x-3.5">
+          <img src="/logo.png" alt="Tiny Brains" class="tb-avatar w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 mt-0.5">
+          <div class="tb-bubble bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
+            <p class="tb-msg-name text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
             <p class="welcome-text font-serif text-[17px] leading-[26px] text-[var(--color-primary)]"></p>
             <div class="starter-chips flex flex-wrap gap-2 mt-3.5">
               <button type="button" class="tb-starter-chip">Write binary search in Python</button>
               <button type="button" class="tb-starter-chip">Solve x^2 - 5x + 6 = 0</button>
-              <button type="button" class="tb-starter-chip">Derivative of sin(x) * cos(x)</button>
-              <button type="button" class="tb-starter-chip">Explain CAP Theorem simply</button>
+              <button type="button" class="tb-starter-chip">India emergency helpline numbers</button>
+              <button type="button" class="tb-starter-chip">Fundamental Rights in India</button>
             </div>
           </div>
         </div>
@@ -856,15 +870,15 @@
     function appendMessage(role, text) {
       const isUser = role === "user";
       const msgDiv = document.createElement("div");
-      msgDiv.className = `flex items-start space-x-3.5 ${isUser ? "justify-end" : ""}`;
+      msgDiv.className = `tb-msg ${isUser ? "tb-msg-user" : "tb-msg-ai"} flex items-start space-x-3.5 ${isUser ? "justify-end" : ""}`;
       msgDiv.innerHTML = `
-        ${!isUser ? '<img src="/logo.png" alt="Tiny Brains" class="w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 mt-0.5">' : ''}
-        <div class="${isUser ? "bg-[var(--color-user-bubble)] border border-[var(--color-border)] rounded-[24px] rounded-tr-sm text-[var(--color-primary)]" : "bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm text-[var(--color-primary)] shadow-[var(--color-card-shadow)]"} p-4 sm:p-5 max-w-xl">
-          <p class="text-[12px] font-sans font-medium ${isUser ? "text-[var(--color-secondary)]" : "text-[var(--color-tertiary)]"} mb-1 tracking-wide">${isUser ? "You" : "Tiny Brains"}</p>
+        ${!isUser ? '<img src="/logo.png" alt="Tiny Brains" class="tb-avatar w-8 h-8 rounded-[8px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 mt-0.5">' : ''}
+        <div class="tb-bubble ${isUser ? "bg-[var(--color-user-bubble)] border border-[var(--color-border)] rounded-[24px] rounded-tr-sm text-[var(--color-primary)]" : "bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm text-[var(--color-primary)] shadow-[var(--color-card-shadow)]"} p-4 sm:p-5 max-w-xl">
+          <p class="tb-msg-name text-[12px] font-sans font-medium ${isUser ? "text-[var(--color-secondary)]" : "text-[var(--color-tertiary)]"} mb-1 tracking-wide">${isUser ? "You" : "Tiny Brains"}</p>
           <div class="font-serif text-[16.5px] leading-[25px] whitespace-pre-wrap msg-text"></div>
           <div class="msg-extra"></div>
           ${!isUser ? `
-            <div class="mt-2.5 pt-2 border-t border-[var(--color-border)] flex items-center justify-end text-xs font-sans text-[var(--color-secondary)]">
+            <div class="tb-msg-actions mt-2.5 pt-2 border-t border-[var(--color-border)] flex items-center justify-end text-xs font-sans text-[var(--color-secondary)]">
               <div class="flex items-center space-x-1 sm:space-x-1.5">
                 <button type="button" class="voice-btn hover:text-[var(--color-primary)] transition flex items-center space-x-1 px-1.5 py-0.5 rounded-[6px] hover:bg-[var(--color-muted-surface)]" title="Read aloud">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -882,7 +896,7 @@
             </div>
           ` : ''}
         </div>
-        ${isUser ? '<div class="w-8 h-8 rounded-[8px] bg-[var(--color-muted-surface)] border border-[var(--color-border)] flex items-center justify-center text-xs font-sans font-medium text-[var(--color-secondary)] shrink-0 mt-0.5">You</div>' : ''}
+        ${isUser ? '<div class="tb-avatar w-8 h-8 rounded-[8px] bg-[var(--color-muted-surface)] border border-[var(--color-border)] flex items-center justify-center text-xs font-sans font-medium text-[var(--color-secondary)] shrink-0 mt-0.5">You</div>' : ''}
       `;
       msgDiv.querySelector(".msg-text").textContent = text;
       
@@ -922,6 +936,7 @@
             .replace(/```[\s\S]*?```/g, "Code block omitted.")
             .replace(/`([^`]+)`/g, "$1");
           const utter = new SpeechSynthesisUtterance(textToSpeak);
+          utter.lang = "en-IN";
           utter.rate = 1.0;
           utter.pitch = 1.0;
           utter.onend = () => { label.textContent = "Speak"; };
@@ -1778,7 +1793,7 @@
       if (days <= 0) return "Today";
       if (days === 1) return "Yesterday";
       if (days < 7) return days + " days ago";
-      return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      return new Date(ts).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
     }
 
     // ---------- Drawer ----------
@@ -1856,7 +1871,7 @@
     document.getElementById("export-chat-btn").addEventListener("click", () => {
       const messages = chatBox.querySelectorAll(".msg-text");
       if (!messages || messages.length === 0) return;
-      let md = `# Tiny Brains Chat Export\n*Exported on ${new Date().toLocaleString()}*\n\n---\n\n`;
+      let md = `# Tiny Brains Chat Export\n*Exported on ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST*\n\n---\n\n`;
       let count = 0;
       messages.forEach((el) => {
         const isUser = el.closest(".justify-end") !== null;

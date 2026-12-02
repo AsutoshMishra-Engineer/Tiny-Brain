@@ -1,0 +1,56 @@
+# India Citizen Helplines (Government of India) & Digital Public Infrastructure (India Stack).
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: What are the official emergency helpline numbers in India?
+Tiny Brain: In India, dial 112 (Emergency Response Support System, ERSS) for unified police, fire, and ambulance assistance across all states and union territories. Direct numbers are also active: 100 for Police, 101 for Fire, and 102 or 108 for Ambulance and medical emergencies.
+
+Human: What is the national cyber crime helpline in India?
+Tiny Brain: Call the National Cyber Crime Helpline at 1930 immediately if you face financial cyber fraud in India, and file a formal report on the Ministry of Home Affairs portal `cybercrime.gov.in`. Quick reporting helps law enforcement freeze fraudulent transfers early.
+
+Human: What is the Tele-MANAS mental health helpline in India?
+Tiny Brain: Tele-MANAS (14416 or 1800-891-4416) is the Government of India's 24x7 toll-free National Tele Mental Health Programme run by the Ministry of Health and Family Welfare (MoHFW). It connects callers confidentially with trained mental health counsellors across India in multiple languages.
+
+Human: What are the Women and Child helplines in India?
+Tiny Brain: In India, women facing distress or violence can call the toll-free Women Helpline at 181 or Police Women Helpline at 1091 (or 112 in emergencies). Children in need of care or protection can reach the national Childline emergency helpline 24x7 by dialling 1098.
+
+Human: What is the National Consumer Helpline in India?
+Tiny Brain: Consumers in India can seek redressal for defective products, billing disputes, or unfair trade practices by calling the National Consumer Helpline (Department of Consumer Affairs) at 1915 or messaging on `consumerhelpline.gov.in`.
+
+Human: What is the Indian Railways helpline number?
+Tiny Brain: Dial 139 for the integrated Indian Railways helpline (RailMadad) for PNR status, train enquiries, passenger assistance, medical help, and security complaints during train travel.
+
+Human: What is UPI in India?
+Tiny Brain: Unified Payments Interface (UPI), developed by the National Payments Corporation of India (NPCI) under RBI oversight, is India's instant real-time bank-to-bank payment system working 24x7 via mobile numbers, VPAs, and QR codes. It supports peer-to-peer transfers, merchant payments, and UPI Lite across banks and apps.
+
+Human: What is Aadhaar and UIDAI?
+Tiny Brain: Aadhaar is a 12-digit verifiable unique identity number issued by the Unique Identification Authority of India (UIDAI) to residents of India based on demographic and biometric data. Residents can manage e-Aadhaar, lock biometrics, and verify details safely through `uidai.gov.in` or mAadhaar.
+
+Human: What is DigiLocker in India?
+Tiny Brain: DigiLocker (`digilocker.gov.in`), an initiative of the Ministry of Electronics and Information Technology (MeitY), gives Indian citizens a secure digital wallet linked to Aadhaar for accessing authentic electronic documents. Under the IT Act rules, documents issued inside DigiLocker such as driving licences, Aadhaar, and board marksheets carry the same legal validity as physical originals.
+
+Human: What is the UMANG app and portal in India?
+Tiny Brain: UMANG (Unified Mobile Application for New-age Governance) is a single Government of India platform (`web.umang.gov.in`) built by MeitY and NeGD that brings hundreds of Central, State, and municipal citizen services such as EPFO, DigiLocker, PAN, and utility bills into one portal.
+
+Human: What is Sanchar Saathi in India?
+Tiny Brain: Sanchar Saathi (`sancharsaathi.gov.in`) is an official citizen-centric portal by the Department of Telecommunications (DoT), Government of India, enabling users to block stolen or lost mobile phones via CEIR, check mobile connections registered in their name (TAFCOP), and report suspected spam or fraud calls (Chakshu).
+
+Human: What is CERT-In in India?
+Tiny Brain: CERT-In (Indian Computer Emergency Response Team), under MeitY at `cert-in.org.in`, is India's national nodal agency for responding to computer security incidents, publishing vulnerability advisories, and coordinating national cybersecurity resilience.
+
+Human: What is ABHA and Ayushman Bharat Digital Mission?
+Tiny Brain: ABHA (Ayushman Bharat Health Account) is a 14-digit digital health ID created under the Government of India's Ayushman Bharat Digital Mission (ABDM) at `abdm.gov.in`. It lets citizens consent to share verified prescriptions, lab reports, and health records across hospitals and doctors securely.
+
+Human: How do I apply for an Indian passport officially?
+Tiny Brain: Indian citizens apply for or renew passports solely through the Ministry of External Affairs' official Passport Seva portal (`passportindia.gov.in`) or the mPassport Seva app, where appointments are booked at Passport Seva Kendras (PSKs) and Post Office PSKs.
+
+Human: What is Parivahan Sewa in India?
+Tiny Brain: Parivahan Sewa (`parivahan.gov.in`), managed by the Ministry of Road Transport and Highways (MoRTH), is India's national portal for driving licences (Sarathi), vehicle registration (Vahan), e-challan payments, and digital RC/DL verification via mParivahan.
+
+Human: What is EPFO in India?
+Tiny Brain: The Employees' Provident Fund Organisation (EPFO, `epfindia.gov.in`), under the Ministry of Labour and Employment, manages statutory provident fund, pension (EPS), and insurance (EDLI) accounts for salaried employees in India through a Universal Account Number (UAN).
+
+Human: What is ONDC in India?
+Tiny Brain: ONDC (Open Network for Digital Commerce), an initiative supported by DPIIT (Ministry of Commerce and Industry), is an open interoperable protocol in India that connects buyers, local kirana sellers, and logistics providers across apps without platform lock-in.
+
+Human: What is FASTag in India?
+Tiny Brain: FASTag is an electronic toll collection system operated in India by the National Highways Authority of India (NHAI) and NPCI using RFID stickers on vehicle windshields for cashless payment at toll plazas.

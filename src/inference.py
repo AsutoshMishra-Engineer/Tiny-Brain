@@ -8,7 +8,7 @@ import re
 import threading
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Iterator, List, Optional, Tuple
 
@@ -137,9 +137,12 @@ FALLBACK_ANSWER = (
 )
 
 
+IST_TZ = timezone(timedelta(hours=5, minutes=30), "IST")
+
+
 def get_time_greeting() -> str:
-    """Returns real-time greeting based on current local hour."""
-    hour = datetime.now().hour
+    """Returns real-time greeting based on current Indian Standard Time (IST, UTC+05:30)."""
+    hour = datetime.now(IST_TZ).hour
     if 5 <= hour < 12:
         return "Good morning"
     elif 12 <= hour < 17:
@@ -305,7 +308,7 @@ def convert_units(prompt: str) -> Optional[str]:
 
 
 def get_datetime_answer(prompt: str) -> Optional[str]:
-    """Deterministic, real-time clock, weekday, date, and timezone query resolver."""
+    """Deterministic, real-time clock, weekday, date, and timezone query resolver (defaults to IST)."""
     s = prompt.strip().lower()
     s = re.sub(r"[?!.,]+$", "", s).strip()
 
@@ -314,25 +317,30 @@ def get_datetime_answer(prompt: str) -> Optional[str]:
         return None
 
     now_utc = datetime.now(timezone.utc)
-    now_local = datetime.now()
+    now_ist = datetime.now(IST_TZ)
 
     # Specific: Day of week
     if re.match(r"^(?:what\s+(?:day\s+(?:is\s+it|is\s+today)|is\s+today(?:'s)?\s+day)|today(?:'s)?\s+day)$", s):
-        return f"Today is {now_local.strftime('%A')}, {now_local.strftime('%B %d, %Y')}."
+        return f"Today is {now_ist.strftime('%A')}, {now_ist.strftime('%d %B %Y')} (IST)."
 
     # Specific: Year
     if re.match(r"^(?:what\s+year\s+is\s+(?:it|this)|current\s+year|which\s+year\s+is\s+(?:it|this))$", s):
-        return f"The current year is {now_local.year}."
+        return f"The current year is {now_ist.year}."
 
     # Specific: UTC time
     if re.search(r"\b(?:in\s+utc|utc\s+time)\b", s):
-        return f"Current UTC time: {now_utc.strftime('%H:%M:%S')} on {now_utc.strftime('%A, %B %d, %Y')}."
+        return f"Current UTC time: {now_utc.strftime('%H:%M:%S')} on {now_utc.strftime('%A, %d %B %Y')}."
 
-    # General: Current time or date
-    if re.match(r"^(?:what(?:\s+is|\s*'s)?\s+(?:the\s+)?(?:current\s+)?(?:time|date)|what\s+time\s+is\s+it|current\s+(?:time|date)|time\s+now|date\s+today|today(?:'s)?\s+date)$", s):
-        time_str = now_local.strftime("%I:%M %p").lstrip("0")
-        date_str = now_local.strftime("%A, %B %d, %Y")
-        return f"Current time is {time_str} ({date_str}, local time)."
+    # General or India/IST time & date
+    if re.match(
+        r"^(?:what(?:\s+is|\s*'s)?\s+(?:the\s+)?(?:current\s+)?(?:indian\s+|ist\s+)?(?:time|date)(?:\s+in\s+(?:india|ist))?"
+        r"|what\s+time\s+is\s+it(?:\s+in\s+(?:india|ist))?|current\s+(?:indian\s+|ist\s+)?(?:time|date)(?:\s+in\s+(?:india|ist))?"
+        r"|time\s+now|date\s+today|today(?:'s)?\s+date|(?:time|date)\s+in\s+(?:india|ist)|ist\s+time)$",
+        s,
+    ):
+        time_str = now_ist.strftime("%I:%M %p").lstrip("0")
+        date_str = now_ist.strftime("%A, %d %B %Y")
+        return f"Current time in India is {time_str} IST ({date_str}, UTC+05:30)."
 
     return None
 

@@ -385,3 +385,25 @@ def test_auth_user_endpoint_guest_mode(client):
     r = client.get("/auth/user").json()
     assert "mode" in r and r["mode"] == "guest"
     assert "supabase_configured" in r
+
+
+# ---------------------------------------------------------------- India-specific knowledge & IST
+@pytest.mark.parametrize("prompt, expected", [
+    ("India emergency helpline numbers", "112"),
+    ("national cyber crime helpline in India", "1930"),
+    ("Tele-MANAS mental health helpline in India", "14416"),
+    ("Fundamental Rights in India", "Part III"),
+    ("What is Bharatiya Nyaya Sanhita", "BNS"),
+    ("What is UPI in India", "NPCI"),
+    ("What is ISRO", "Bengaluru"),
+])
+def test_india_corpus_retrieval(client, prompt, expected):
+    r = ask(client, prompt)
+    assert r["source"] == "knowledge", f"{prompt!r} did not hit knowledge base: {r}"
+    assert expected in r["completion"], f"{prompt!r} -> {r['completion']!r}, expected {expected!r}"
+
+
+def test_datetime_tool_defaults_to_ist(client):
+    r = ask(client, "what time is it in india")
+    assert r["tool_used"] == "datetime"
+    assert "IST" in r["completion"] and "UTC+05:30" in r["completion"]

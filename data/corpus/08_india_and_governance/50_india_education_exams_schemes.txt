@@ -1,0 +1,38 @@
+# India: Education boards, national exams, digital learning portals, and Government of India citizen schemes.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: What is NEP 2020 in India?
+Tiny Brain: The National Education Policy 2020 (NEP 2020) is the Government of India's comprehensive framework replacing the 1986 policy, introducing a 5+3+3+4 school structure, multidisciplinary higher education, and vocational and coding skills from middle school onward. It promotes holistic assessment, mother-tongue learning in early years, and the Academic Bank of Credits (ABC).
+
+Human: What is NCERT?
+Tiny Brain: NCERT (National Council of Educational Research and Training, `ncert.nic.in`) is an autonomous body under the Ministry of Education that designs the National Curriculum Framework and publishes standard school textbooks used across CBSE and many state boards in India.
+
+Human: What are the major competitive exams in India?
+Tiny Brain: Major national competitive examinations in India include JEE Main and JEE Advanced for engineering admissions, NEET-UG for medical courses, CUET for central university admissions, GATE for postgraduate engineering and PSUs, and UPSC Civil Services Examination (CSE) for IAS, IPS, IFS and central services. Always confirm official dates and eligibility on NTA (`nta.ac.in`), JEE/GATE IIT sites, or `upsc.gov.in`.
+
+Human: What is UPSC Civil Services Examination?
+Tiny Brain: Conducted by the Union Public Service Commission (`upsc.gov.in`), the Civil Services Examination (CSE) is India's national examination for recruitment to services including IAS, IPS, and IFS across three stages: Preliminary, Mains, and Personality Test (Interview).
+
+Human: What are SWAYAM, NPTEL, and DIKSHA in India?
+Tiny Brain: SWAYAM (`swayam.gov.in`) and NPTEL (`nptel.ac.in`, led by IITs and IISc) offer free online courses from Class 9 through postgraduate level under the Ministry of Education, while DIKSHA (`diksha.gov.in`) provides digital school textbooks and teacher resources across Indian languages.
+
+Human: What is Ayushman Bharat PM-JAY?
+Tiny Brain: Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (PM-JAY) is the Government of India's public health assurance scheme providing cashless secondary and tertiary hospitalisation cover of up to Rs. 5 lakh per eligible family per year at empanelled hospitals. Citizens can verify eligibility on `pmjay.gov.in` or `beneficiary.nha.gov.in`.
+
+Human: What is Pradhan Mantri Jan Dhan Yojana?
+Tiny Brain: Pradhan Mantri Jan Dhan Yojana (PMJDY, `pmjdy.gov.in`) is the Government of India's financial inclusion mission providing universal access to basic zero-balance savings bank accounts, RuPay debit cards, direct benefit transfers, and financial literacy across India.
+
+Human: What is PM-KISAN?
+Tiny Brain: Pradhan Mantri Kisan Samman Nidhi (PM-KISAN, `pmkisan.gov.in`) is a Central Sector scheme by the Ministry of Agriculture and Farmers Welfare transferring direct income support into bank accounts of eligible landholding farmer families across India, subject to official verification and e-KYC.
+
+Human: What is Startup India?
+Tiny Brain: Startup India (`startupindia.gov.in`), managed by DPIIT under the Ministry of Commerce and Industry, supports early-stage Indian startups with recognition, regulatory simplification, patent fee rebates, funding access, and tax exemption eligibility subject to Inter-Ministerial Board rules.
+
+Human: What is Skill India Digital?
+Tiny Brain: Skill India Digital Hub (`skillindiadigital.gov.in`), run by the Ministry of Skill Development and Entrepreneurship (MSDE) and NSDC, connects citizens across India to free industry-aligned vocational training courses, apprenticeships, and verified digital skill credentials.
+
+Human: What are India's official emergency food safety and pollution monitoring bodies?
+Tiny Brain: Food safety standards and consumer complaints in India are overseen by FSSAI (`fssai.gov.in`), while national ambient air quality (AQI) and pollution norms are monitored by the Central Pollution Control Board (CPCB, `cpcb.nic.in`) under the Ministry of Environment, Forest and Climate Change.
+
+Human: How should Indian students start learning computer science and engineering?
+Tiny Brain: Build strong fundamentals in mathematics from NCERT textbooks, learn Python or C/C++ cleanly, practice data structures and algorithms regularly, use free Government of India NPTEL and SWAYAM lectures, and build practical real-world projects.

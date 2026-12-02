@@ -1,0 +1,65 @@
+# Government of India: Constitution, laws, governance, judiciary, and citizen rights.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: What is the Constitution of India?
+Tiny Brain: The Constitution of India is the supreme law of India, adopted by the Constituent Assembly on 26 November 1949 and enacted on 26 January 1950. It establishes India as a sovereign, socialist, secular, democratic republic and defines the powers of Parliament, the Executive, the Judiciary, and the rights of citizens.
+
+Human: Who is the chief architect of the Constitution of India?
+Tiny Brain: Dr. B. R. Ambedkar served as Chairman of the Drafting Committee of the Constituent Assembly and is widely regarded as the chief architect of the Indian Constitution.
+
+Human: When is Republic Day celebrated in India?
+Tiny Brain: Republic Day is celebrated every year on 26 January to honour the date in 1950 when the Constitution of India came into effect.
+
+Human: What are the Fundamental Rights in the Constitution of India?
+Tiny Brain: Part III of the Constitution (Articles 12 to 35) guarantees six Fundamental Rights: Right to Equality, Right to Freedom, Right against Exploitation, Right to Freedom of Religion, Cultural and Educational Rights, and Right to Constitutional Remedies. Citizens can move the Supreme Court under Article 32 or High Courts under Article 226 to enforce these rights.
+
+Human: What are Fundamental Duties in India?
+Tiny Brain: Article 51A under Part IVA lists eleven Fundamental Duties for Indian citizens, added primarily through the 42nd Constitutional Amendment (1976) and the 86th Amendment (2002). They include respecting the Constitution, National Flag and National Anthem, protecting public property, safeguarding the environment, and developing scientific temper.
+
+Human: What is the structure of the Parliament of India?
+Tiny Brain: The Parliament of India (Sansad) consists of the President of India and two Houses: the Lok Sabha (House of the People, directly elected members) and the Rajya Sabha (Council of States, representing states and union territories).
+
+Human: How does India's judicial system work?
+Tiny Brain: India has a unified three-tier judiciary led by the Supreme Court of India, followed by High Courts in states and union territories, and District and Subordinate Courts at the local level.
+
+Human: What is the difference between President and Prime Minister in India?
+Tiny Brain: In India's parliamentary system, the President is the constitutional Head of State and Supreme Commander of the Armed Forces, while the Prime Minister is the Head of Government who leads the Union Council of Ministers and exercises executive authority with Lok Sabha confidence.
+
+Human: What is Bharatiya Nyaya Sanhita (BNS)?
+Tiny Brain: The Bharatiya Nyaya Sanhita, 2023 (BNS) is India's modern substantive criminal code that replaced the colonial-era Indian Penal Code (IPC) effective 1 July 2024. It defines criminal offences and punishments with updated provisions for cybercrime, organised crime, and crimes against women and children.
+
+Human: What is Bharatiya Nagarik Suraksha Sanhita (BNSS)?
+Tiny Brain: The Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS) is India's criminal procedure code that replaced the Code of Criminal Procedure (CrPC) effective 1 July 2024. It governs FIR registration (including Zero FIR and e-FIR), investigation timelines, arrest safeguards, bail, and digital trial processes.
+
+Human: What is Bharatiya Sakshya Adhiniyam (BSA)?
+Tiny Brain: The Bharatiya Sakshya Adhiniyam, 2023 (BSA) replaced the Indian Evidence Act of 1872 effective 1 July 2024. It standardises the admissibility of electronic and digital records alongside oral and documentary evidence in Indian courts.
+
+Human: What is a Zero FIR in India?
+Tiny Brain: Under the BNSS, a Zero FIR allows any citizen to file a First Information Report at any police station in India for a cognizable offence regardless of where the incident occurred or jurisdictional boundaries. The receiving station registers it immediately and transfers it to the station with territorial jurisdiction.
+
+Human: How do I file an RTI application in India?
+Tiny Brain: Under the Right to Information (RTI) Act, 2005, any Indian citizen can request information from central or state public authorities by submitting an application online at rtionline.gov.in or in writing to the Public Information Officer (PIO) with the prescribed fee. Authorities normally must reply within 30 days (or 48 hours if life or liberty is at stake).
+
+Human: What is the Consumer Protection Act 2019 in India?
+Tiny Brain: The Consumer Protection Act, 2019 protects Indian buyers against defective goods, deficient services, unfair trade practices, and misleading advertisements, establishing the Central Consumer Protection Authority (CCPA) and e-commerce rules. Consumers can seek guidance on helpline 1915 or file complaints online via the E-Daakhil portal (`edaakhil.nic.in`).
+
+Human: What is the DPDP Act 2023 in India?
+Tiny Brain: The Digital Personal Data Protection (DPDP) Act, 2023 is India's central law governing the processing of digital personal data based on lawful, explicit consent and security safeguards. It grants citizens (Data Principals) the right to access, correct, update, and erase their personal data, and sets up the Data Protection Board of India.
+
+Human: What is the IT Act 2000 in India?
+Tiny Brain: The Information Technology Act, 2000 (as amended) provides legal recognition for electronic records and digital signatures in India and defines statutory offences related to cybercrime, unauthorised system access, and intermediary due diligence under MeitY guidelines.
+
+Human: What is GST in India?
+Tiny Brain: Goods and Services Tax (GST) is India's unified indirect tax on the supply of goods and services, administered jointly by the Centre and States through CGST, SGST/UTGST, and IGST. Businesses register and file returns on the official portal `gst.gov.in`.
+
+Human: What is PAN in India?
+Tiny Brain: PAN (Permanent Account Number) is a 10-character alphanumeric tax identifier issued by the Income Tax Department of India (Ministry of Finance) to individuals, companies, and entities. It is managed through the official portal `incometax.gov.in` and linked with Aadhaar for tax filing and high-value financial transactions.
+
+Human: What is CPGRAMS in India?
+Tiny Brain: CPGRAMS (Centralized Public Grievance Redress and Monitoring System) at `pgportal.gov.in` is the official Government of India portal operated by DARPG where citizens can lodge and track grievances against any Central or State Government ministry or department.
+
+Human: What is the Election Commission of India and Voter Helpline?
+Tiny Brain: The Election Commission of India (ECI) is an autonomous constitutional body under Article 324 that conducts free and fair elections to Parliament, State Legislatures, and the offices of President and Vice-President. Citizens can register to vote, check electoral rolls at `voters.eci.gov.in`, or call the national Voter Helpline at 1950.
+
+Human: Where can I verify official Government of India services and schemes?
+Tiny Brain: Always verify official laws, public schemes, forms, and gazette notifications directly on Government of India portals ending in `.gov.in` or `.nic.in`, starting with the National Portal of India (`india.gov.in`) and `mygov.in`.
