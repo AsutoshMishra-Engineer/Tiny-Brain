@@ -107,3 +107,25 @@ def test_knowledge_base_works_without_rapidfuzz(without_rapidfuzz):
 def test_exact_and_clean_questions_are_unchanged():
     for q in ["What is Docker?", "What is recursion?", "hello", "What is the capital of Brazil?"]:
         assert kb.find(q).question.lower().rstrip("?") == q.lower().rstrip("?")
+
+
+# ---------------------------------------------------------------- every curated question finds itself
+
+def test_every_corpus_question_matches_its_own_answer():
+    # Guards against compound-word collisions: code such as "c.lock" once turned "clock" into
+    # "c lock" and broke "What is a Lamport clock?".
+    from src.knowledge import normalize_query
+    misses = [(p.source, p.question) for p in kb.pairs
+              if (m := kb.find(p.question)) is None or normalize_query(m.question) != normalize_query(p.question)]
+    assert misses == []
+
+
+@pytest.mark.parametrize("query,expected", [
+    ("what is a lamport clock", "What is a Lamport clock?"),
+    ("clock speed", "What does CPU clock speed mean?"),
+    ("max product subarray", "How do you find the maximum product subarray?"),
+    ("what is semisupervised learning", "What is semi-supervised learning?"),  # joined compounds still expand
+    ("what is tcpip", "What is the TCP/IP model?"),
+])
+def test_plain_words_are_not_split_as_compounds(query, expected):
+    assert kb.find(query).question == expected
