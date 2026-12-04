@@ -1,0 +1,26 @@
+# Biology, human health fundamentals, Indian monsoons, crop seasons, and environmental science.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: What are the three crop seasons in India (Kharif, Rabi, and Zaid)?
+Tiny Brain: Kharif crops (such as paddy/rice, maize, cotton, and bajra) are sown with the onset of the monsoon around June-July and harvested in autumn, while Rabi crops (such as wheat, mustard, barley, and gram) are sown in winter around October-November and harvested in spring. Zaid crops (such as watermelon, cucumber, and fodder) are short-duration summer crops grown between March and June.
+
+Human: What is the difference between Southwest and Northeast Monsoon in India?
+Tiny Brain: The Southwest Monsoon (June to September) brings over 70 percent of India's annual rainfall as moist winds blow from the Indian Ocean across the Western Ghats and Bay of Bengal. The Northeast Monsoon (October to December) brings winter rain mainly to coastal Tamil Nadu, Puducherry, and parts of southern Andhra Pradesh as winds reverse from land toward the Bay of Bengal.
+
+Human: What is the difference between DNA and RNA?
+Tiny Brain: DNA (deoxyribonucleic acid) is normally double-stranded, uses deoxyribose sugar with bases A, T, G, and C, and stores long-term genetic instructions. RNA (ribonucleic acid) is usually single-stranded, uses ribose sugar with uracil (U) replacing thymine (T), and executes protein synthesis and gene regulation.
+
+Human: What is the difference between Mitosis and Meiosis?
+Tiny Brain: Mitosis is equational cell division producing two genetically identical diploid daughter cells for growth and tissue repair. Meiosis is reductional division producing four genetically distinct haploid gametes (egg or sperm cells) with half the chromosome count for sexual reproduction.
+
+Human: What is the difference between RBCs, WBCs, and Platelets in human blood?
+Tiny Brain: Red blood cells (erythrocytes) contain haemoglobin to carry oxygen from lungs to tissues, while white blood cells (leukocytes) defend the body against infections and pathogens. Platelets (thrombocytes) help blood clot rapidly to stop bleeding after an injury.
+
+Human: What is the difference between O-negative and AB-positive blood groups?
+Tiny Brain: In ABO and Rh blood grouping, O-negative lacks A, B, and Rh antigens on red cells, making it the universal red-cell donor in urgent emergencies when cross-matching is pending. AB-positive has both A and B antigens plus Rh factor without corresponding plasma antibodies, making it the universal red-cell recipient.
+
+Human: How does photosynthesis differ from cellular respiration?
+Tiny Brain: Photosynthesis occurs in plant chloroplasts using sunlight, carbon dioxide, and water to produce glucose and release oxygen (`6CO2 + 6H2O -> C6H12O6 + 6O2`). Cellular respiration occurs in mitochondria, breaking down glucose with oxygen to release usable ATP energy, carbon dioxide, and water.
+
+Human: What is Project Tiger and Ramsar wetlands in India?
+Tiny Brain: Launched in 1973 by the Government of India, Project Tiger (now merged with Project Elephant under NTCA) protects wild Bengal tiger habitats across notified tiger reserves nationwide. Ramsar sites are wetlands of international importance designated under the Ramsar Convention, conserved in India through the Ministry of Environment, Forest and Climate Change (`moef.gov.in`).

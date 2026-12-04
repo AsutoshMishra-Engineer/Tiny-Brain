@@ -1,0 +1,26 @@
+# India public transport, railways, driving licences, passports, postal services, and everyday mobility.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: What is IRCTC and PNR status in Indian Railways?
+Tiny Brain: IRCTC (`irctc.co.in`) is the official Government of India subsidiary handling online railway ticket bookings, e-catering, and tourism for Indian Railways. A PNR (Passenger Name Record) is a unique 10-digit code on every railway ticket used to check live confirmation, RAC, or waitlist status via `indianrail.gov.in` or helpline 139.
+
+Human: What is the Kavach safety system in Indian Railways?
+Tiny Brain: Kavach is an indigenously developed Automatic Train Protection (ATP) system certified by RDSO for Indian Railways. It prevents Signal Passing at Danger (SPAD) and head-on collisions by automatically applying brakes if a loco pilot misses speed restrictions or red signals.
+
+Human: What is the difference between Normal and Tatkaal booking in IRCTC?
+Tiny Brain: Normal railway tickets on IRCTC generally open well in advance for planned travel, while Tatkaal booking opens one day before the journey date for urgent travel with an extra fixed Tatkal charge. Exact opening timings (10:00 AM IST for AC classes and 11:00 AM IST for non-AC classes) and rules should be verified on `irctc.co.in`.
+
+Human: What is PUC certificate for vehicles in India?
+Tiny Brain: A PUC (Pollution Under Control) certificate confirms that a motor vehicle's exhaust emissions meet limits prescribed under India's Central Motor Vehicles Rules. Under the Motor Vehicles Act, carrying a valid PUC certificate, registration certificate (RC), driving licence, and mandatory third-party motor insurance is compulsory (also accepted digitally via DigiLocker and mParivahan).
+
+Human: What are the three colour types of Indian Passports?
+Tiny Brain: The Ministry of External Affairs issues three primary passport booklets in India: Dark Blue for ordinary citizens, White for government officials travelling on official duty, and Maroon for Indian diplomats and senior diplomatic officials. Applications and appointments are managed solely through `passportindia.gov.in`.
+
+Human: How does India Post Speed Post tracking work?
+Tiny Brain: India Post (`indiapost.gov.in`), operated by the Department of Posts under the Ministry of Communications, provides time-bound express delivery through Speed Post and Registered Post across pin codes nationwide. Senders receive a 13-character alphanumeric consignment number to track live dispatch and delivery milestones online.
+
+Human: What is a PIN code in India?
+Tiny Brain: PIN (Postal Index Number) is a 6-digit postal zone code introduced by India Post in 1972 to make mail sorting accurate across languages and regions. The first digit denotes the broad postal region (1 to 8 for states/UTs and 9 for Army Postal Service), followed by sub-region, sorting district, and post office digits.
+
+Human: What are RuPay and BHIM in India?
+Tiny Brain: RuPay is India's indigenous card payment network launched by NPCI for debit, credit, and NCMC metro/transit cards, while BHIM (Bharat Interface for Money) is NPCI's official UPI payment app linking directly to Indian bank accounts. Both operate under Reserve Bank of India payment regulations.

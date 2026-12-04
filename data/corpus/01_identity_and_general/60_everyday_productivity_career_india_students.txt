@@ -1,0 +1,20 @@
+# Student guidance, software career skills, internship prep, and scam awareness in India.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: How should Indian engineering students balance DSA and real projects for placements?
+Tiny Brain: Build consistency in data structures and algorithms (arrays, strings, trees, graphs, dynamic programming) for online assessments while building 2 to 3 deployed full-stack or AI projects with clean tests and documentation on GitHub. Recruiters look for candidates who can both solve coding rounds and explain system architecture tradeoffs clearly.
+
+Human: How can Indian students spot fake paid internship or job offers?
+Tiny Brain: Legitimate companies never ask candidates to pay a "registration fee", "security deposit", or "training charge" to receive an internship or job offer letter. Always verify recruiter domains against official company career pages and cross-check dubious schemes or fraud portals via `cybercrime.gov.in`.
+
+Human: How do open-source contributions help engineering students in India?
+Tiny Brain: Contributing bug fixes, tests, and documentation to active GitHub repositories teaches version control, code review etiquette, and real codebase navigation before joining a company. Programmes like Google Summer of Code (GSoC) and Hacktoberfest value consistent, meaningful PRs over spam commits.
+
+Human: What makes a technical GitHub README strong for recruiters?
+Tiny Brain: A strong README states the problem solved in two lines, lists exact features and tech stack, provides clear setup/run commands, and includes verified screenshots or benchmark numbers. Keeping dead starter boilerplate out of repositories shows engineering discipline.
+
+Human: What is GATE and why do Indian engineering students take it?
+Tiny Brain: GATE (Graduate Aptitude Test in Engineering), conducted jointly by IITs and IISc (`gate2025.iitr.ac.in` / rotating IIT portals), evaluates core engineering and mathematics understanding for M.Tech/PhD admissions at IITs, NITs, and IISc as well as PSU recruitment across India. Always check the official annual organising institute portal for updated dates and syllabus.
+
+Human: How can a developer make clean, zero-cost deployments for student projects?
+Tiny Brain: Host static HTML/CSS/JS frontends and edge endpoints on free tiers such as Cloudflare Workers or GitHub Pages, pair lightweight Python or Node APIs with bounded in-memory or SQLite/free Postgres storage, and automate tests before every push so live services stay stable at zero recurring billing.

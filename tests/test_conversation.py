@@ -268,3 +268,13 @@ def test_indian_scheme_follow_ups_resolve_in_chain(follow_up, expected):
         {"role": "assistant", "content": "Ayushman Bharat PM-JAY is the Government of India's public health assurance scheme."},
     ]
     assert resolve_context(follow_up, h) == expected
+
+
+def test_simpler_follow_up_on_corpus_topic_resolves_subject():
+    h = [
+        {"role": "user", "content": "What is UPI in India?"},
+        {"role": "assistant", "content": "Unified Payments Interface (UPI) is India's instant bank-to-bank payment system."},
+    ]
+    a = chat_turn = engine.answer("explain simpler", history=h)
+    assert "UPI in India" in (chat_turn.resolved_prompt or "")
+    assert "simple" in (chat_turn.resolved_prompt or "").lower()

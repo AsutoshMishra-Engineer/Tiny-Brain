@@ -1,0 +1,26 @@
+# Modern DevOps, Git workflows, Docker, Linux debugging, HTTP codes, and SQL performance.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: How does git cherry-pick differ from git merge?
+Tiny Brain: `git cherry-pick <commit>` applies a single chosen commit from another branch onto your current branch as a new commit, ideal for urgent hotfixes. `git merge` integrates an entire branch's commit history together rather than picking one isolated commit.
+
+Human: What is the difference between git revert and git reset?
+Tiny Brain: `git revert` creates a new commit that safely undoes the changes of an earlier commit without altering existing history, making it ideal for shared branches. `git reset` moves the branch pointer backwards (and optionally modifies staging or working files), which should only be used on unpushed local commits.
+
+Human: How do Docker multi-stage builds reduce image size?
+Tiny Brain: A multi-stage Dockerfile compiles dependencies in a full build image (first `FROM ... AS builder`) and copies only the compiled binaries or static assets into a minimal runtime image such as Alpine or distroless. This drops final image sizes dramatically and removes compilers and build secrets from production containers.
+
+Human: What is the difference between HTTP 401 and HTTP 403?
+Tiny Brain: HTTP 401 Unauthorized means the client has not provided valid authentication credentials (missing or expired login/token), whereas HTTP 403 Forbidden means the server verified who the client is, but the user does not have permission for that action or resource.
+
+Human: What do HTTP 429, 502, 503, and 504 status codes mean?
+Tiny Brain: HTTP 429 Too Many Requests means the client triggered rate limiting, 502 Bad Gateway means a reverse proxy received an invalid response from an upstream server, 503 Service Unavailable means the server is overloaded or in maintenance, and 504 Gateway Timeout means the upstream service took too long to respond.
+
+Human: How does SQL composite index column order affect query speed?
+Tiny Brain: A composite B-tree index `(col_a, col_b)` obeys the leftmost prefix rule: queries filtering on `col_a` alone or both `col_a` and `col_b` can traverse the index efficiently, while queries filtering only on `col_b` typically fall back to a slower scan. Put equality columns before range columns (`col_a = ? AND col_b > ?`).
+
+Human: What do curl -I, -v, and -X flags do when debugging APIs?
+Tiny Brain: `curl -I` sends a HEAD request to inspect HTTP response headers cleanly without downloading the body, `-v` prints verbose TLS handshake, request headers, and response details for debugging, and `-X` specifies the HTTP method such as POST, PUT, or DELETE.
+
+Human: What does a systemd service file do in Linux?
+Tiny Brain: A systemd unit file (typically stored in `/etc/systemd/system/app.service`) defines how Linux starts, restarts on crash (`Restart=always`), passes environment files, and logs output to `journalctl` for background daemons and API servers. Manage it with `systemctl start`, `enable`, `status`, and `restart`.

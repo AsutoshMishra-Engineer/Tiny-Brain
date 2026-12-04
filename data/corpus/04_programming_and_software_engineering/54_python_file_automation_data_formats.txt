@@ -1,0 +1,32 @@
+# Python file handling, automation, CSV, JSON, Markdown, Office documents, and CLI scripting.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: How does Python pathlib simplify file and folder operations?
+Tiny Brain: The standard-library `pathlib.Path` represents filesystem paths as objects instead of raw strings, allowing clean path joining with `/` and cross-platform support across Windows, Linux, and macOS. Methods like `.read_text()`, `.write_text()`, `.mkdir(parents=True, exist_ok=True)`, and `.rglob("*.py")` replace verbose `os.path` calls.
+
+Human: Why should you open files with a Python `with` context manager?
+Tiny Brain: Using `with open(path, encoding="utf-8") as f:` guarantees the file descriptor is automatically flushed and closed even if an exception occurs inside the block. Forgetting to close write handles can truncate buffers or trigger file-lock errors on Windows.
+
+Human: How do you read and write CSV files safely in Python?
+Tiny Brain: Use Python's built-in `csv` module (`csv.DictReader` and `csv.DictWriter`) with `newline=""` and `encoding="utf-8"` so commas, quotes, and embedded newlines inside fields are escaped properly. Avoid naive `.split(",")` parsing because quoted values such as `"Mumbai, India"` break column alignment.
+
+Human: How do you read and write JSON files in Python?
+Tiny Brain: Use `json.load(f)` and `json.dump(data, f, indent=2, ensure_ascii=False)` from the standard library to serialise Python dictionaries and lists cleanly. Use `json.loads()` and `json.dumps()` when converting between JSON strings and Python objects in memory.
+
+Human: What is the difference between JSON, CSV, and Markdown files?
+Tiny Brain: CSV stores flat tabular rows and columns ideal for spreadsheets, while JSON stores nested key-value objects and arrays widely used in APIs and configs. Markdown (`.md`) stores human-readable formatted prose, headings, lists, and code fences that convert cleanly into HTML, Word, or PDF documents.
+
+Human: How can Python generate Excel `.xlsx` spreadsheets and Word `.docx` files?
+Tiny Brain: In Python scripts, `openpyxl` or `pandas.DataFrame.to_excel()` creates `.xlsx` workbooks with formatted sheets and formulas, while `python-docx` builds `.docx` Word documents with headings, paragraphs, and tables. For zero-dependency tabular export in standard Python, `csv` writes spreadsheet-ready `.csv` files directly.
+
+Human: How can Python create PDF documents programmatically?
+Tiny Brain: Python libraries such as `reportlab` draw structured text, tables, and vector graphics directly into PDF pages, while `pypdf` merges, splits, or extracts text from existing PDFs. For HTML-styled reports, tools like WeasyPrint render CSS layouts cleanly to PDF.
+
+Human: What is a virtual environment (`venv`) in Python and why use it?
+Tiny Brain: A Python virtual environment isolates a project's interpreter and installed packages (`pip install`) inside a local folder such as `venv/` so library versions from one project never conflict with another or break system Python. Create one with `python -m venv venv` and activate it before installing dependencies.
+
+Human: How do Python regular expressions (`re`) help clean messy text?
+Tiny Brain: The `re` module lets scripts match, extract, and replace patterns using functions like `re.search`, `re.findall`, and `re.sub`. Always use raw strings (`r"\d+\.\s+"`) so backslashes are not interpreted twice, and compile repeated patterns with `re.compile()` for speed.
+
+Human: How should a Python CLI script handle command-line arguments cleanly?
+Tiny Brain: Use the standard-library `argparse.ArgumentParser` to define flags, positional parameters, defaults, types, and automatic `--help` usage output. Pair it with `if __name__ == "__main__":` so functions remain importable without executing CLI logic prematurely.

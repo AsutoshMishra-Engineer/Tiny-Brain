@@ -247,6 +247,88 @@ export function bucketRule(bucketName) {
     : "";
 }
 
+// ---------------------------------------------------------------- simple mode and file requests
+
+/** Extra rule for "Simple mode": short, jargon-free answers with everyday Indian examples. */
+export function simpleModeRule(simple) {
+  return simple === true
+    ? "SIMPLE MODE (requested by the user): explain like a friendly teacher to a beginner. Use short sentences, everyday words and one familiar Indian-life analogy (such as cricket, trains, UPI payments or a kirana shop); explain any technical term the first time it appears; prefer 3-6 clear bullets; keep it under about 180 words unless the user asks for more."
+    : "";
+}
+
+const CODE_FILE_LANGS = [
+  [/\b(?:python|py)\b/i, "python", "py"], [/\b(?:javascript|js|node(?:\.?js)?)\b/i, "javascript", "js"],
+  [/\b(?:typescript|ts)\b/i, "typescript", "ts"], [/\btsx\b/i, "tsx", "tsx"], [/\bjsx\b/i, "jsx", "jsx"],
+  [/\bjava\b/i, "java", "java"], [/\b(?:kotlin|kt)\b/i, "kotlin", "kt"], [/\b(?:scala)\b/i, "scala", "scala"],
+  [/\b(?:c\+\+|cpp)/i, "cpp", "cpp"], [/\b(?:c#|csharp)\b/i, "csharp", "cs"],
+  [/\b(?:golang|go)\b/i, "go", "go"], [/\b(?:rust|rs)\b/i, "rust", "rs"],
+  [/\bswift\b/i, "swift", "swift"], [/\bdart\b/i, "dart", "dart"], [/\b(?:ruby|rb)\b/i, "ruby", "rb"], [/\bphp\b/i, "php", "php"],
+  [/\bsql\b/i, "sql", "sql"], [/\bhtml\b/i, "html", "html"], [/\bcss\b/i, "css", "css"], [/\bscss\b/i, "scss", "scss"],
+  [/\b(?:xml)\b/i, "xml", "xml"], [/\bsvg\b/i, "svg", "svg"],
+  [/\b(?:powershell|ps1)\b/i, "powershell", "ps1"], [/\b(?:batch|bat)\b/i, "batch", "bat"],
+  [/\b(?:bash|shell|sh)\b/i, "bash", "sh"], [/\bjson\b/i, "json", "json"], [/\bya?ml\b/i, "yaml", "yml"],
+  [/\btoml\b/i, "toml", "toml"], [/\b(?:latex|tex)\b/i, "latex", "tex"], [/\bc\b/i, "c", "c"],
+];
+const DOC_FORMATS = [
+  [/\bpdf\b/i, "pdf"], [/\b(?:word|docx?)\b/i, "docx"], [/\b(?:excel|xlsx|xls|spreadsheet|sheet)\b/i, "xlsx"],
+  [/\bcsv\b/i, "csv"], [/\b(?:markdown|md)\b/i, "md"],
+];
+const FILE_VERB_RE = /\b(?:make|create|generate|write|give|build|convert|export|save|download|prepare|turn|put|produce|draft)\b/i;
+const FILE_NOUN_RE = /\b(?:file|files|document|doc|sheet|spreadsheet|workbook|script|program|module|format|version)\b/i;
+const QUESTION_LEAD_RE = /^(?:what|why|how\s+(?:does|do|is|are)|when|who|explain|define|describe|difference)\b/i;
+const FILENAME_RE = /\b[\w-]+\.(py|js|mjs|ts|tsx|jsx|java|kt|scala|cpp|c|h|cs|go|rs|swift|dart|rb|php|sql|html|css|scss|xml|svg|sh|ps1|bat|json|ya?ml|toml|tex|pdf|docx?|xlsx|csv|md)\b/i;
+
+/**
+ * What kind of file the user wants, or null:
+ *   { kind: "code", lang, ext }     -> one complete fenced code block
+ *   { kind: "table", format, ext }  -> Markdown table (Excel / CSV)
+ *   { kind: "document", format, ext } -> headings, bullets and paragraphs (PDF / Word / Markdown)
+ */
+export function detectFileRequest(prompt) {
+  const t = String(prompt || "").trim();
+  if (!t) return null;
+  const named = t.match(FILENAME_RE);
+  const verb = FILE_VERB_RE.test(t);
+  const asks = verb || named || (FILE_NOUN_RE.test(t) && !QUESTION_LEAD_RE.test(t));
+  if (!asks) return null;
+  if (QUESTION_LEAD_RE.test(t) && !verb && !named) return null;
+
+  const ext = named ? named[1].toLowerCase().replace("yaml", "yml").replace(/^doc$/, "docx") : "";
+  const docFromExt = { pdf: "pdf", docx: "docx", xlsx: "xlsx", csv: "csv", md: "md" }[ext];
+  const docFormat = docFromExt || (FILE_NOUN_RE.test(t) || /\b(?:convert|export|turn)\b/i.test(t) || /\bin\s+\w+\s+format\b/i.test(t)
+    || /\b(?:as|into|to|in)\s+(?:an?\s+)?(?:pdf|word|docx?|excel|xlsx|csv|markdown|md|spreadsheet)\b/i.test(t)
+    ? (DOC_FORMATS.find(([re]) => re.test(t)) || [])[1] : undefined);
+  if (docFormat) {
+    return docFormat === "xlsx" || docFormat === "csv"
+      ? { kind: "table", format: docFormat, ext: docFormat }
+      : { kind: "document", format: docFormat, ext: docFormat };
+  }
+  const codeFromExt = CODE_FILE_LANGS.find(([, , e]) => e === ext);
+  if (codeFromExt) return { kind: "code", lang: codeFromExt[1], ext: codeFromExt[2] };
+  if (/\b(?:file|script|program)\b/i.test(t)) {
+    const lang = CODE_FILE_LANGS.find(([re]) => re.test(t));
+    if (lang) return { kind: "code", lang: lang[1], ext: lang[2] };
+  }
+  return null;
+}
+
+/** Always-on rule: Tiny Brains packages answers into files itself, so it never refuses to "make a file". */
+export const FILE_ALWAYS_RULE =
+  "FILES: The Tiny Brains app turns your answer into downloadable files (code files, PDF, Word, Excel, CSV, Markdown). Never say you cannot create, attach or convert a file; give the content and the app packages it.";
+
+/** Specific output shape for a detected file request. */
+export function fileRequestRule(prompt) {
+  const req = detectFileRequest(prompt);
+  if (!req) return "";
+  if (req.kind === "code") {
+    return `FILE REQUEST (.${req.ext}): Reply with one short sentence, then the COMPLETE runnable code in a single fenced block that starts with \`\`\`${req.lang}. Include imports and a small usage example; no placeholders and no second code block.`;
+  }
+  if (req.kind === "table") {
+    return `FILE REQUEST (.${req.ext}): Put the data in one clean Markdown table (header row, | separators, no merged cells, one value per cell, units in the header). Add at most one short line before the table and nothing after it.`;
+  }
+  return `FILE REQUEST (.${req.ext}): Write export-ready content: a "# Title" heading, "##" section headings, short paragraphs and "-" bullet lists. No chatty preamble and no closing remarks.`;
+}
+
 /** Lower temperature for facts; a little more freedom for code. */
 export function pickTemperature(codingAsk) {
   return codingAsk ? 0.25 : 0.15;

@@ -627,6 +627,15 @@ class Engine:
                     yield Answer(simp_ans, "simplifier", 0, None, [], tool_used="simplifier", latency_ms=lat, resolved_prompt=question)
                     return
 
+        # 0c2. General "explain simpler" fallback for corpus/custom topics: resolve the active
+        # chain subject into an explicit beginner-friendly question for downstream AI fallback.
+        if history and ctx and ctx.subject and is_simpler_request(raw_question) and not allow_generated:
+            simple_q = f"Explain {ctx.subject} in simple, everyday words for a beginner."
+            yield FALLBACK_ANSWER
+            lat = round((time.perf_counter() - t0) * 1000, 2)
+            yield Answer(FALLBACK_ANSWER, "fallback", 0, None, [], None, latency_ms=lat, resolved_prompt=simple_q)
+            return
+
         # 0d. Language Conversion & Transliteration Follow-Up
         m_lang = re.search(r"\b(?:convert\s+to|switch\s+to|translate\s+to|show\s+in|write\s+(?:it\s+)?in|in)\s+([a-zA-Z\+#]+)\b", raw_question.strip().lower())
         if m_lang and not detect_coding_topic(raw_question):

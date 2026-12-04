@@ -1,0 +1,26 @@
+# Digital literacy, cyber safety, and step-by-step official citizen workflows in India.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: What should you do immediately after a UPI or online banking fraud in India?
+Tiny Brain: Call the National Cyber Crime Helpline at 1930 immediately (ideally within the golden hour) and file a detailed complaint with transaction IDs and screenshots on `cybercrime.gov.in`. Also inform your bank's fraud desk immediately so the fraudulent beneficiary account can be flagged and frozen early.
+
+Human: How can you block a lost or stolen mobile phone in India via Sanchar Saathi?
+Tiny Brain: First file a lost-device report/FIR with local police, obtain a replacement SIM on the same number, and then submit the phone's 15-digit IMEI blocking request on the Government of India's Sanchar Saathi portal (`sancharsaathi.gov.in`) under CEIR (`ceir.gov.in`). This blocks the handset across all Indian telecom networks.
+
+Human: How can I check how many SIM cards are issued on my Aadhaar ID in India?
+Tiny Brain: Visit the TAFCOP service inside the Department of Telecommunications portal `sancharsaathi.gov.in`, enter your active 10-digit mobile number and OTP, and inspect all mobile connections registered under your identity. Unknown or unused numbers can be reported directly from the portal for disconnection.
+
+Human: How can citizens spot fake OTP and KYC update scams in India?
+Tiny Brain: Banks, RBI, UIDAI, and government portals never ask for your UPI PIN, ATM CVV, net-banking password, or OTP over phone calls, SMS links, or screen-sharing apps. Always type official `.gov.in` or bank URLs directly into your browser instead of clicking shortened links asking for urgent "KYC update" or "refund claim".
+
+Human: How do I verify the authenticity of a DigiLocker PDF or certificate?
+Tiny Brain: Official documents fetched inside DigiLocker (`digilocker.gov.in`) carry a cryptographic QR code and digital signature issued under the IT Act 2000. Verifiers can scan the QR code with the official DigiLocker QR scanner or upload/verify the document directly via `digilocker.gov.in/verify`.
+
+Human: How do I file a complaint on the National Consumer Helpline in India?
+Tiny Brain: Call toll-free helpline 1915, register on `consumerhelpline.gov.in`, or use the UMANG app with your invoice, seller details, and grievance summary before escalating unresolved disputes formally on `edaakhil.nic.in`.
+
+Human: What is the Chakshu portal on Sanchar Saathi?
+Tiny Brain: Chakshu is a Government of India facility on `sancharsaathi.gov.in` where citizens can report suspected fraud calls, SMS, or WhatsApp messages pretending to be KYC notices, bank alerts, electricity disconnection threats, or digital-arrest scams so DoT can disconnect the offending numbers.
+
+Human: What is digital arrest scam and what is the official India rule?
+Tiny Brain: Law enforcement agencies such as CBI, Police, ED, or RBI never place citizens under "digital arrest" over WhatsApp/Skype video calls or demand money to "clear your name". If threatened by callers impersonating police or customs officials, disconnect immediately, do not transfer money, and report on `1930` or `cybercrime.gov.in`.

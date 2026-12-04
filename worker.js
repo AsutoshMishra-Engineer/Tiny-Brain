@@ -6,7 +6,7 @@
 import {
   FACT_GUARDRAILS, FOREIGN_SCOPE_RULE, INDIA_FIRST_RULE, SummaryCache, cleanEdgeCompletion,
   bucketRule, countryScope, extractEntities, isStandaloneQuery, needsFactGuardrails, pickTemperature,
-  selectPriorTurns,
+  selectPriorTurns, FILE_ALWAYS_RULE, fileRequestRule, simpleModeRule,
 } from "./worker_lib.js";
 
 const ALLOWED_ORIGINS = new Set([
@@ -146,7 +146,7 @@ async function handleAIFallback(request, env) {
   }
 
   try {
-    const { prompt, user_name, history, bucket_name } = await request.json();
+    const { prompt, user_name, history, bucket_name, simple_mode } = await request.json();
 
     if (!prompt || typeof prompt !== "string" || prompt.trim().length === 0) {
       return new Response(
@@ -199,6 +199,9 @@ async function handleAIFallback(request, env) {
       rules.push(`LIVE REFERENCE (Wikipedia - "${ctx.title}"): ${ctx.extract}`);
     }
     rules.push(bucketRule(cleanBucket));
+    rules.push(FILE_ALWAYS_RULE);
+    rules.push(fileRequestRule(cleanPrompt));
+    rules.push(simpleModeRule(simple_mode === true));
     if (user_name) {
       rules.push(`12. The user's name is ${user_name}. Do not begin every reply with their name; use it only naturally when greeting.`);
     }

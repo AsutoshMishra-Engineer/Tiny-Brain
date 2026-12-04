@@ -5,7 +5,42 @@ import assert from "node:assert/strict";
 import {
   SummaryCache, bucketRule, cleanEdgeCompletion, countryScope, extractEntities, isStandaloneQuery,
   mentionedCountries, needsFactGuardrails, pickTemperature, resolveOfficeTitle, selectPriorTurns, FACT_GUARDRAILS,
+  detectFileRequest, fileRequestRule, simpleModeRule, FILE_ALWAYS_RULE,
 } from "../worker_lib.js";
+
+// ---------------------------------------------------------------- file requests and simple mode
+test("file request detection: code files", () => {
+  assert.deepEqual(detectFileRequest("make a python file for binary search"), { kind: "code", lang: "python", ext: "py" });
+  assert.deepEqual(detectFileRequest("write a javascript script to sort an array"), { kind: "code", lang: "javascript", ext: "js" });
+  assert.deepEqual(detectFileRequest("create binary_search.py"), { kind: "code", lang: "python", ext: "py" });
+  assert.deepEqual(detectFileRequest("give me an sql file to create a users table"), { kind: "code", lang: "sql", ext: "sql" });
+});
+test("file request detection: tables and documents", () => {
+  assert.deepEqual(detectFileRequest("make excel sheet of Indian states and capitals"), { kind: "table", format: "xlsx", ext: "xlsx" });
+  assert.deepEqual(detectFileRequest("export this as csv"), { kind: "table", format: "csv", ext: "csv" });
+  assert.deepEqual(detectFileRequest("convert to pdf"), { kind: "document", format: "pdf", ext: "pdf" });
+  assert.deepEqual(detectFileRequest("word file of my study notes"), { kind: "document", format: "docx", ext: "docx" });
+  assert.deepEqual(detectFileRequest("save it as markdown"), { kind: "document", format: "md", ext: "md" });
+});
+test("file request detection: ordinary questions are not file requests", () => {
+  for (const q of ["what is a pdf file", "how does excel work", "explain python lists", "write binary search in python",
+                   "difference between word and excel", "what is a csv", ""]) {
+    assert.equal(detectFileRequest(q), null, q);
+  }
+});
+test("file request rules", () => {
+  assert.ok(fileRequestRule("make a python file for fibonacci").includes("```python"));
+  assert.ok(fileRequestRule("make excel sheet of marks").includes("Markdown table"));
+  assert.ok(fileRequestRule("convert to word document").includes("# Title"));
+  assert.equal(fileRequestRule("what is recursion"), "");
+  assert.ok(/Never say you cannot create/.test(FILE_ALWAYS_RULE));
+});
+test("simple mode rule", () => {
+  assert.ok(simpleModeRule(true).startsWith("SIMPLE MODE"));
+  assert.ok(simpleModeRule(true).includes("Indian"));
+  assert.equal(simpleModeRule(false), "");
+  assert.equal(simpleModeRule("true"), "");   // only a real boolean switches it on
+});
 
 // ---------------------------------------------------------------- entities
 test("comparison entities", () => {
@@ -183,4 +218,14 @@ test("worker.js end to end: chain, shift, cache, scope, temperature", async () =
   // Coding keeps a slightly higher temperature.
   await ask("write a python function to reverse a list", [], "Python & DSA");
   assert.equal(seen.input.temperature, 0.25);
+  assert.ok(seen.input.messages[0].content.includes("FILES:"), "always-on file rule");
+  assert.ok(!seen.input.messages[0].content.includes("SIMPLE MODE"), "simple mode is off by default");
+
+  // Simple mode and a file request reach the system prompt.
+  const req = new Request("https://tiny-brain.working-ai.workers.dev/ai-fallback", {
+    method: "POST", headers: { Origin: "https://tiny-brain.working-ai.workers.dev", "CF-Connecting-IP": "10.0.1.1" },
+    body: JSON.stringify({ prompt: "make excel sheet of Indian states and capitals", bucket_name: "Geo", simple_mode: true }) });
+  await worker.fetch(req, env);
+  const sys3 = seen.input.messages[0].content;
+  assert.ok(sys3.includes("SIMPLE MODE") && sys3.includes("FILE REQUEST (.xlsx)"));
 });

@@ -1,0 +1,38 @@
+# Physics and Chemistry core formulas and laws for Indian board exams (CBSE/NCERT), JEE, and NEET.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: What are the three kinematic equations of uniformly accelerated motion?
+Tiny Brain: For constant acceleration `a` starting from initial velocity `u` over time `t` and displacement `s`: `v = u + at`, `s = ut + 0.5 * a * t^2`, and `v^2 = u^2 + 2as`. These apply strictly when acceleration remains constant in magnitude and direction.
+
+Human: What is Newton's Second Law of Motion and linear momentum?
+Tiny Brain: Linear momentum is `p = mv`, and Newton's Second Law states that net external force equals the rate of change of momentum (`F = dp/dt`, reducing to `F = ma` for constant mass). In SI units, force is measured in newtons (N), where `1 N = 1 kg * m/s^2`.
+
+Human: What is the Work-Energy Theorem in mechanics?
+Tiny Brain: The Work-Energy Theorem states that the net work done by all forces acting on a particle equals the change in its kinetic energy (`W_net = delta K = 0.5*m*v^2 - 0.5*m*u^2`). It holds true for both constant and variable forces, even in non-inertial frames when pseudo-force work is included.
+
+Human: What is the First Law of Thermodynamics and its IUPAC sign convention?
+Tiny Brain: The First Law expresses energy conservation: `delta U = Q + W` under IUPAC convention (or `Q = delta U + W` in physics textbooks where `W` is work done by the system). Under IUPAC rules used in NCERT Chemistry, heat absorbed (`Q > 0`) and work done on the system (`W > 0`) increase internal energy `delta U`.
+
+Human: What is the Ideal Gas Equation?
+Tiny Brain: The ideal gas law relates pressure `P`, volume `V`, moles `n`, and absolute temperature `T` (in kelvin) via `PV = nRT`, where `R = 8.314 J/(mol*K)`. Real gases approach ideal behaviour closely at high temperature and low pressure.
+
+Human: What is Snell's Law of Refraction and refractive index?
+Tiny Brain: Snell's Law states `n1 * sin(i) = n2 * sin(r)`, where `i` is the angle of incidence, `r` is the angle of refraction, and `n = c / v` is the absolute refractive index of a medium. When light travels from a denser to a rarer medium beyond the critical angle, total internal reflection occurs.
+
+Human: What is the Mirror Formula and Lens Formula in ray optics?
+Tiny Brain: For spherical mirrors under the New Cartesian Sign Convention, `1/f = 1/v + 1/u` with magnification `m = -v/u`. For thin lenses, the formula is `1/f = 1/v - 1/u` with magnification `m = v/u`, and lens power in dioptres is `P = 1/f(m)`.
+
+Human: What is Faraday's Law of Electromagnetic Induction and Lenz's Law?
+Tiny Brain: Faraday's Law states that the magnitude of induced EMF in a closed loop equals the time rate of change of magnetic flux (`|e| = N * |d(Phi)/dt|`). Lenz's Law gives the negative sign (`e = -d(Phi)/dt`), meaning the induced current opposes the change in flux that produced it, conserving energy.
+
+Human: What is the Nernst Equation in electrochemistry?
+Tiny Brain: The Nernst Equation calculates electrode or cell potential under non-standard conditions: at 298 K, `E_cell = E0_cell - (0.0591 / n) * log10(Q)`, where `n` is the moles of electrons transferred and `Q` is the reaction quotient. At equilibrium `E_cell = 0`, relating standard potential directly to the equilibrium constant.
+
+Human: What is pH and how is it related to pOH at 298 K?
+Tiny Brain: pH measures hydrogen ion activity as `pH = -log10[H+]` and pOH equals `-log10[OH-]`. In pure water or dilute aqueous solutions at 298 K (25 degrees C), `pH + pOH = 14`, with neutral water having `pH = 7`.
+
+Human: What is Raoult's Law in Chemistry solutions?
+Tiny Brain: Raoult's Law states that for a solution of volatile liquids, the partial vapour pressure of each component is directly proportional to its mole fraction in the solution (`p1 = p1_0 * x1`). Ideal solutions obey Raoult's Law over the entire range of concentration with `delta H_mix = 0` and `delta V_mix = 0`.
+
+Human: What is the difference between SN1 and SN2 organic reactions?
+Tiny Brain: SN1 is a two-step unimolecular nucleophilic substitution (`rate = k[R-X]`) passing through a planar carbocation intermediate, favouring tertiary substrates and racemisation. SN2 is a concerted one-step bimolecular mechanism (`rate = k[R-X][Nu]`) with backside attack and Walden inversion, fastest for primary substrates.
