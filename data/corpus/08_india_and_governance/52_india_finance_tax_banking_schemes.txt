@@ -1,0 +1,38 @@
+# India: Personal finance, RBI policy tools, taxation, banking, stock market, and welfare schemes.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: What is the difference between UPI, NEFT, RTGS, and IMPS in India?
+Tiny Brain: UPI handles instant 24x7 QR and VPA mobile transfers across banks, while IMPS provides instant 24x7 transfers using account number and IFSC. NEFT processes electronic transfers 24x7 in half-hourly batches without a minimum limit, whereas RTGS settles high-value transfers of Rs. 2 lakh and above in real time under RBI rules.
+
+Human: What is IFSC code in Indian banking?
+Tiny Brain: IFSC (Indian Financial System Code) is an 11-character alphanumeric code assigned by the Reserve Bank of India (RBI) to uniquely identify every bank branch participating in electronic payment networks like NEFT, RTGS, and IMPS. The first four characters denote the bank, the fifth character is zero, and the last six identify the branch.
+
+Human: What is the difference between Repo Rate and Reverse Repo Rate in India?
+Tiny Brain: Repo Rate is the interest rate at which the Reserve Bank of India (RBI) lends short-term funds to commercial banks against government securities to manage liquidity and inflation. Reverse Repo / SDF is the rate at which the RBI absorbs excess liquidity from banks overnight.
+
+Human: What are Sensex and Nifty 50 in India?
+Tiny Brain: Sensex (BSE SENSEX) is the benchmark index tracking 30 major companies listed on the Bombay Stock Exchange, while Nifty 50 is the flagship index tracking 50 leading Indian companies on the National Stock Exchange (NSE). Both indices operate under SEBI regulation.
+
+Human: What is the difference between Old and New Income Tax Regime in India?
+Tiny Brain: Under India's Income Tax Act (managed via `incometax.gov.in`), the New Tax Regime offers lower concessional slab rates with simpler compliance and fewer deductions, whereas the Old Regime retains traditional deductions and exemptions such as Section 80C, 80D, and HRA. Taxpayers should verify current Union Budget slab rates and standard deduction limits directly on `incometax.gov.in` each financial year.
+
+Human: What are PPF, EPF, and NPS in India?
+Tiny Brain: PPF (Public Provident Fund) is a voluntary 15-year Government of India backed long-term savings account with tax benefits, while EPF (Employees' Provident Fund) is a mandatory retirement scheme for eligible salaried workers administered by EPFO. NPS (National Pension System), regulated by PFRDA, is a contributory market-linked retirement pension scheme open to Indian citizens.
+
+Human: What is Sukanya Samriddhi Yojana in India?
+Tiny Brain: Sukanya Samriddhi Yojana (SSY) is a Government of India small savings scheme under the Beti Bachao Beti Padhao campaign for the higher education and marriage expenses of a girl child, opened in post offices or authorised banks before age 10. Current interest rates are notified quarterly by the Ministry of Finance and listed at `indiapost.gov.in`.
+
+Human: What is Atal Pension Yojana in India?
+Tiny Brain: Atal Pension Yojana (APY) is a Government of India guaranteed pension scheme regulated by PFRDA targeting citizens in the unorganised sector aged 18 to 40, providing fixed monthly pension options after age 60 subject to regular contributions. Subscribers can view guidelines through `npscra.nsdl.co.in` or their bank.
+
+Human: What is PM Surya Ghar Muft Bijli Yojana?
+Tiny Brain: PM Surya Ghar: Muft Bijli Yojana is a Government of India rooftop solar initiative by the Ministry of New and Renewable Energy (MNRE) offering subsidised residential rooftop solar installations and up to 300 units of free electricity per month depending on system capacity. Households apply and check approved vendors officially at `pmsuryaghar.gov.in`.
+
+Human: What is Udyam Registration for MSMEs in India?
+Tiny Brain: Udyam Registration (`udyamregistration.gov.in`) is the free, paperless online registration portal by the Ministry of Micro, Small and Medium Enterprises (MSME), Government of India, providing enterprises with a permanent Udyam Number and access to priority sector credit, government tenders, and MSME benefits.
+
+Human: What is DICGC deposit insurance in Indian banks?
+Tiny Brain: The Deposit Insurance and Credit Guarantee Corporation (DICGC), a wholly owned subsidiary of the RBI, insures bank deposits in India up to Rs. 5 lakh per depositor per bank covering principal and interest together in case a registered bank fails.
+
+Human: What is Aadhaar e-KYC and Masked Aadhaar?
+Tiny Brain: Masked Aadhaar lets Indian residents mask the first eight digits of their 12-digit Aadhaar number on downloaded e-Aadhaar copies from `myaadhaar.uidai.gov.in` while keeping the last four digits visible for safer identity verification without exposing the full number unnecessarily.

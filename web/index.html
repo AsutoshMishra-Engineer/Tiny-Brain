@@ -338,28 +338,18 @@
     .tb-auth-msg { font-size: 12.5px; line-height: 1.45; padding: .5rem .7rem; border-radius: 8px; color: #B4472A; background: rgba(217, 119, 87, .12); }
     html.dark .tb-auth-msg { color: #F0A58A; }
     .tb-auth-msg.ok { color: var(--color-primary); background: var(--color-muted-surface); }
-    .tb-starter-chip {
-      font-size: 12.5px; padding: .35rem .75rem; border-radius: 9999px;
-      border: 1px solid var(--color-border); background: var(--color-surface);
-      color: var(--color-secondary); transition: border-color .15s ease, color .15s ease, background-color .15s ease;
-      cursor: pointer; text-align: left;
-    }
-    .tb-starter-chip:hover {
-      border-color: var(--color-tertiary); color: var(--color-tertiary);
-      background: var(--color-muted-surface);
-    }
   </style>
   <!-- Master theme (docs/DESIGN.md). Bump ?v= when theme.css changes. -->
-  <link rel="stylesheet" href="/theme.css?v=3">
+  <link rel="stylesheet" href="/theme.css?v=5">
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-[var(--color-tertiary)]/20 selection:text-[var(--color-primary)]">
+<body class="tb-app h-screen flex flex-col overflow-hidden selection:bg-[var(--color-tertiary)]/20 selection:text-[var(--color-primary)]">
   
   <!-- Claude Editorial Header -->
   <header class="tb-header border-b border-[var(--color-border)] bg-[var(--color-neutral)]/90 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-8 py-3.5 flex items-center justify-between transition-colors">
     <div class="flex items-center space-x-3">
       <!-- Chat History Toggle -->
-      <button id="history-btn" type="button" title="Chat history" aria-label="Open chat history" aria-controls="history-drawer" aria-expanded="false" class="tb-icon-btn">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+      <button id="history-btn" type="button" title="Chats & buckets" aria-label="Open chats and buckets" aria-controls="history-drawer" aria-expanded="false" class="tb-icon-btn">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
       </button>
       <img src="/logo.png" alt="Tiny Brains Logo" class="w-10 h-10 rounded-[10px] shrink-0 object-contain border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5">
       <div>
@@ -415,11 +405,51 @@
     </div>
   </header>
 
+  <div class="tb-workspace flex-1 min-h-0 flex overflow-hidden">
+  <!-- Chats & Buckets: docked sidebar on desktop (>= 960px), slide-out drawer on phones -->
+  <div id="history-overlay" class="tb-overlay" hidden></div>
+  <aside id="history-drawer" class="tb-drawer" aria-label="Chat history" aria-hidden="true">
+    <div class="flex items-center justify-between px-4 pt-4 pb-3 border-b border-[var(--color-border)]">
+      <h2 class="font-serif text-[17px] font-medium text-[var(--color-primary)]">Chats & Buckets</h2>
+      <button id="history-close" type="button" class="tb-icon-btn" aria-label="Close chat history">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <!-- Buckets / Folders (Max 8) -->
+    <div class="px-4 py-3 border-b border-[var(--color-border)] bg-[var(--color-muted-surface)]/40">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-sans font-medium uppercase tracking-wider text-[var(--color-secondary)]">Buckets <span id="bucket-count">(1/8)</span></span>
+        <button id="new-bucket-btn" type="button" class="text-[12px] font-medium text-[var(--color-tertiary)] hover:underline flex items-center gap-1" title="Create a new bucket (Max 8)">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New Bucket</span>
+        </button>
+      </div>
+      <div id="bucket-chips" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto custom-scrollbar"></div>
+    </div>
+    <div class="px-4 py-2.5">
+      <button id="new-chat-btn" type="button" class="tb-primary-btn w-full">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span id="new-chat-btn-label">New Chat</span>
+      </button>
+    </div>
+    <ul id="history-list" class="flex-1 min-h-0 overflow-y-auto custom-scrollbar px-2 pb-3 space-y-0.5"></ul>
+    <div class="px-3 py-2 border-t border-[var(--color-border)] flex items-center justify-between gap-2">
+      <button id="export-chat-btn" type="button" class="tb-link flex items-center gap-1.5 text-[12px] text-[var(--color-secondary)] hover:text-[var(--color-primary)]" title="Export this chat as a Markdown file">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Export</span>
+      </button>
+      <button id="clear-data-btn" type="button" class="tb-link flex items-center gap-1.5 text-[12px] text-red-500 hover:text-red-700 dark:hover:text-red-400" title="Delete all chat history (account details remain safe)">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+        <span>Clear All Chats</span>
+      </button>
+    </div>
+    <p id="history-note" class="px-4 py-2.5 border-t border-[var(--color-border)] text-[11px] font-sans text-[var(--color-secondary)]"></p>
+  </aside>
   <!-- Editorial Main Chat Canvas -->
-  <main class="tb-main flex-1 max-w-3xl w-full mx-auto px-4 py-8 flex flex-col justify-between overflow-hidden">
+  <main class="tb-main flex-1 min-h-0 min-w-0 max-w-3xl w-full mx-auto px-4 py-8 flex flex-col justify-between overflow-hidden">
     
     <!-- Messages Scroll Area -->
-    <div id="chat-box" class="flex-1 overflow-y-auto space-y-6 pb-6 custom-scrollbar pr-1">
+    <div id="chat-box" class="flex-1 min-h-0 overflow-y-auto space-y-6 pb-6 custom-scrollbar pr-1">
       
       <!-- Editorial Welcome Card -->
       <div class="tb-msg tb-msg-ai flex items-start space-x-3.5">
@@ -427,14 +457,8 @@
         <div class="tb-bubble bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
           <p class="tb-msg-name text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
           <p class="welcome-text font-serif text-[17px] leading-[26px] text-[var(--color-primary)]">
-            Hello! I am Tiny Brains. How can I help you today?
+            Hello! Welcome to Tiny Brains. How can I help you today?
           </p>
-          <div class="starter-chips flex flex-wrap gap-2 mt-3.5">
-            <button type="button" class="tb-starter-chip">Write binary search in Python</button>
-            <button type="button" class="tb-starter-chip">Solve x^2 - 5x + 6 = 0</button>
-            <button type="button" class="tb-starter-chip">India emergency helpline numbers</button>
-            <button type="button" class="tb-starter-chip">Fundamental Rights in India</button>
-          </div>
         </div>
       </div>
 
@@ -442,6 +466,12 @@
 
     <!-- Input Section -->
     <div class="pt-3">
+      <div class="tb-bucket-bar">
+        <button id="active-bucket-pill" type="button" class="tb-bucket-pill" aria-haspopup="dialog">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span id="active-bucket-label">Create Bucket First</span>
+        </button>
+      </div>
       <form id="chat-form" class="tb-composer relative flex items-center bg-[var(--color-input-bg)] border border-[var(--color-border)] focus-within:border-[var(--color-primary)] rounded-[14px] p-2 transition shadow-[var(--color-card-shadow)]">
         <textarea 
           id="prompt-input" 
@@ -476,46 +506,8 @@
     </div>
 
   </main>
+  </div>
 
-  <!-- Slide-out Chat History Drawer -->
-  <div id="history-overlay" class="tb-overlay" hidden></div>
-  <aside id="history-drawer" class="tb-drawer" aria-label="Chat history" aria-hidden="true">
-    <div class="flex items-center justify-between px-4 pt-4 pb-3 border-b border-[var(--color-border)]">
-      <h2 class="font-serif text-[17px] font-medium text-[var(--color-primary)]">Chats & Buckets</h2>
-      <button id="history-close" type="button" class="tb-icon-btn" aria-label="Close chat history">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <!-- Buckets / Folders (Max 8) -->
-    <div class="px-4 py-3 border-b border-[var(--color-border)] bg-[var(--color-muted-surface)]/40">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-[11px] font-sans font-medium uppercase tracking-wider text-[var(--color-secondary)]">Buckets <span id="bucket-count">(1/8)</span></span>
-        <button id="new-bucket-btn" type="button" class="text-[12px] font-medium text-[var(--color-tertiary)] hover:underline flex items-center gap-1" title="Create a new bucket (Max 8)">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-          <span>New Bucket</span>
-        </button>
-      </div>
-      <div id="bucket-chips" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto custom-scrollbar"></div>
-    </div>
-    <div class="px-4 py-2.5">
-      <button id="new-chat-btn" type="button" class="tb-primary-btn w-full">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        <span id="new-chat-btn-label">New Chat</span>
-      </button>
-    </div>
-    <ul id="history-list" class="flex-1 overflow-y-auto custom-scrollbar px-2 pb-3 space-y-0.5"></ul>
-    <div class="px-3 py-2 border-t border-[var(--color-border)] flex items-center justify-between gap-2">
-      <button id="export-chat-btn" type="button" class="tb-link flex items-center gap-1.5 text-[12px] text-[var(--color-secondary)] hover:text-[var(--color-primary)]" title="Export this chat as a Markdown file">
-        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>Export</span>
-      </button>
-      <button id="clear-data-btn" type="button" class="tb-link flex items-center gap-1.5 text-[12px] text-red-500 hover:text-red-700 dark:hover:text-red-400" title="Delete all chat history (account details remain safe)">
-        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
-        <span>Clear All Chats</span>
-      </button>
-    </div>
-    <p id="history-note" class="px-4 py-2.5 border-t border-[var(--color-border)] text-[11px] font-sans text-[var(--color-secondary)]"></p>
-  </aside>
 
   <!-- Auth Modal: Sign In / Sign Up -->
   <div id="auth-modal" class="tb-modal-wrap" hidden>
@@ -551,6 +543,36 @@
         </div>
         <p id="auth-error" class="tb-auth-msg hidden" role="alert"></p>
         <button id="auth-submit" type="submit" class="tb-primary-btn w-full">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bucket Modal: a named bucket is required before chatting -->
+  <div id="bucket-modal" class="tb-modal-wrap" hidden>
+    <div class="tb-overlay tb-overlay-show" data-close="bucket"></div>
+    <div class="tb-modal" role="dialog" aria-modal="true" aria-labelledby="bucket-title" aria-describedby="bucket-desc">
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <h2 id="bucket-title" class="font-serif text-[22px] font-medium text-[var(--color-primary)] leading-tight">Create a bucket</h2>
+          <p id="bucket-desc" class="text-[13px] font-sans text-[var(--color-secondary)] mt-1">Buckets keep each subject's chats together, so follow-up questions stay on topic.</p>
+        </div>
+        <button type="button" class="tb-icon-btn" data-close="bucket" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <form id="bucket-form" class="space-y-3.5" novalidate>
+        <div>
+          <label for="bucket-name-input" class="tb-label">Bucket name</label>
+          <input id="bucket-name-input" type="text" class="tb-input" minlength="2" maxlength="24" required autocomplete="off" placeholder="e.g. Python &amp; DSA">
+        </div>
+        <div class="tb-suggest-row" role="group" aria-label="Suggested bucket names">
+          <button type="button" class="tb-suggest-pill">Python &amp; DSA</button>
+          <button type="button" class="tb-suggest-pill">Indian Governance</button>
+          <button type="button" class="tb-suggest-pill">Math Study</button>
+          <button type="button" class="tb-suggest-pill">Backend Project</button>
+        </div>
+        <p id="bucket-error" class="tb-auth-msg hidden" role="alert"></p>
+        <button id="bucket-submit" type="submit" class="tb-primary-btn w-full">Create Bucket &amp; Start</button>
       </form>
     </div>
   </div>
@@ -841,15 +863,7 @@
       snippets.forEach((s) => container.appendChild(makeCodeBlock(s, guessLang(s))));
     }
 
-    // Clears the screen and shows the welcome card with clickable starter suggestions.
-    function wireStarterChips(root) {
-      root.querySelectorAll(".tb-starter-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          if (!busy) sendMessage(chip.textContent);
-        });
-      });
-    }
-
+    // Clears the screen and shows only the welcome greeting.
     function resetChat(welcome) {
       stopTyping();
       busy = false;
@@ -860,17 +874,10 @@
           <div class="tb-bubble bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
             <p class="tb-msg-name text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
             <p class="welcome-text font-serif text-[17px] leading-[26px] text-[var(--color-primary)]"></p>
-            <div class="starter-chips flex flex-wrap gap-2 mt-3.5">
-              <button type="button" class="tb-starter-chip">Write binary search in Python</button>
-              <button type="button" class="tb-starter-chip">Solve x^2 - 5x + 6 = 0</button>
-              <button type="button" class="tb-starter-chip">India emergency helpline numbers</button>
-              <button type="button" class="tb-starter-chip">Fundamental Rights in India</button>
-            </div>
           </div>
         </div>
       `;
       chatBox.querySelector(".welcome-text").textContent = welcome;
-      wireStarterChips(chatBox);
     }
 
     // Clear starts a fresh conversation; earlier ones stay in the history drawer.
@@ -1005,6 +1012,12 @@
         appendMessage("assistant", "Message is too long (maximum 1,000 characters). Please shorten your question and try again.");
         return;
       }
+      // A named bucket is required before chatting: keep the prompt and ask for a bucket first.
+      if (!activeBucketId || !buckets.length || !buckets.some((b) => b.id === activeBucketId)) {
+        pendingDraftPrompt = prompt;
+        openBucketModal();
+        return;
+      }
       const nowMs = Date.now();
       if (nowMs - lastSentAt < 1200) return;
       lastSentAt = nowMs;
@@ -1031,7 +1044,7 @@
         // Switch UI to that older conversation (restoring its bucket, session, and full message thread)
         openConversation(target.id);
         const targetBucket = buckets.find((b) => b.id === (target.bucketId || "default"));
-        const bName = targetBucket ? targetBucket.name : "General";
+        const bName = targetBucket ? targetBucket.name : "this bucket";
         bucketResetFlags[activeBucketId] = false;
 
         if (switchCmd.followUp) {
@@ -1083,7 +1096,7 @@
             const aiFallbackBody = {
               prompt: data.resolved_prompt || prompt,
               history: chatContext,
-              bucket_name: activeB ? activeB.name : "General",
+              bucket_name: activeB.name,
             };
             if (auth && auth.name) aiFallbackBody.user_name = auth.name;
             const aiRes = await fetch(AI_FALLBACK_URL, {
@@ -1305,7 +1318,7 @@
       if ((auth ? auth.email : null) !== previous) {
         loadConversations();
         const timeGreet = getTimeGreeting();
-        startNewChat(auth ? `${timeGreet}, ${auth.name || "there"}! I am Tiny Brains. How can I help you today?` : "Please create an account or sign in to continue.");
+        startNewChat(auth ? `${timeGreet}, ${auth.name || "there"}! Welcome to Tiny Brains. How can I help you today?` : "Hello! Welcome to Tiny Brains. How can I help you today?");
       }
     }
 
@@ -1474,7 +1487,8 @@
     const MAX_BUCKETS = 8;
     let conversations = [];
     let buckets = [];
-    let activeBucketId = "default";
+    let activeBucketId = null;
+    let pendingDraftPrompt = "";  // prompt typed before any bucket existed; sent once one is created
     let bucketResetFlags = {};
 
     function historyKey() { return "tb_history:" + (auth ? auth.email : "guest"); }
@@ -1482,14 +1496,11 @@
 
     function loadBuckets() {
       const list = readJSON(bucketsKey(), null);
-      if (Array.isArray(list) && list.length > 0) {
-        buckets = list.slice(0, MAX_BUCKETS);
-      } else {
-        buckets = [{ id: "default", name: "General", createdAt: Date.now() }];
-        writeJSON(bucketsKey(), buckets);
-      }
+      buckets = Array.isArray(list)
+        ? list.filter((b) => b && typeof b.id === "string" && typeof b.name === "string").slice(0, MAX_BUCKETS)
+        : [];
       if (!buckets.some((b) => b.id === activeBucketId)) {
-        activeBucketId = buckets[0].id;
+        activeBucketId = buckets.length ? buckets[0].id : null;
       }
       renderBuckets();
     }
@@ -1511,7 +1522,7 @@
         label.textContent = b.name || "Bucket";
         chip.appendChild(label);
 
-        if (b.id !== "default" || buckets.length > 1) {
+        {
           const del = document.createElement("span");
           del.className = "tb-bucket-del";
           del.innerHTML = "&times;";
@@ -1524,44 +1535,108 @@
         }
 
         chip.addEventListener("click", () => {
-          if (activeBucketId !== b.id) {
-            activeBucketId = b.id;
-            renderBuckets();
-            renderHistory();
-          }
+          if (activeBucketId !== b.id) switchBucket(b.id);
         });
         container.appendChild(chip);
       });
 
       const btnLabel = document.getElementById("new-chat-btn-label");
       const activeB = buckets.find((b) => b.id === activeBucketId);
-      if (btnLabel && activeB) {
-        btnLabel.textContent = `New Chat in ${activeB.name.slice(0, 14)}`;
+      if (btnLabel) {
+        btnLabel.textContent = activeB ? `New Chat in ${activeB.name.slice(0, 14)}` : "New Chat";
       }
+      renderBucketPill();
     }
 
-    function createNewBucket() {
+    // Composer pill: "Bucket: <Name>" opens the drawer, "Create Bucket First" opens the bucket modal.
+    function renderBucketPill() {
+      const pill = document.getElementById("active-bucket-pill");
+      const label = document.getElementById("active-bucket-label");
+      if (!pill || !label) return;
+      const activeB = buckets.find((b) => b.id === activeBucketId);
+      label.textContent = activeB ? `Bucket: ${activeB.name}` : "Create Bucket First";
+      pill.classList.toggle("tb-bucket-pill-empty", !activeB);
+      pill.title = activeB ? "Open this bucket's chats" : "Create a named bucket to start chatting";
+    }
+
+    // Switching buckets always changes the open thread too, so two buckets never share a session.
+    function switchBucket(bId) {
+      activeBucketId = bId;
+      renderBuckets();
+      const latest = conversations
+        .filter((c) => (c.bucketId || "default") === bId && Array.isArray(c.messages) && c.messages.length > 0)
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0];
+      if (latest) openConversation(latest.id);
+      else startNewChat();
+    }
+
+    // ---------- Bucket modal ----------
+    const bucketModal = document.getElementById("bucket-modal");
+    const bucketForm = document.getElementById("bucket-form");
+    const bucketInput = document.getElementById("bucket-name-input");
+    const bucketError = document.getElementById("bucket-error");
+    let bucketReturnFocus = null;
+
+    function openBucketModal() {
       if (buckets.length >= MAX_BUCKETS) {
-        alert("Maximum limit reached (8 buckets). Please delete an existing bucket to create a new one.");
+        alert(`Maximum limit reached (${MAX_BUCKETS} buckets). Please delete an existing bucket to create a new one.`);
         return;
       }
-      const name = prompt(`Enter name for new bucket (Max ${MAX_BUCKETS} buckets allowed):`);
-      if (!name || !name.trim()) return;
-      const cleanName = name.trim().slice(0, 20);
+      bucketReturnFocus = document.activeElement;
+      closeDrawer();
+      bucketError.classList.add("hidden");
+      bucketInput.value = "";
+      bucketModal.hidden = false;
+      setTimeout(() => bucketInput.focus(), 30);
+    }
+    function closeBucketModal() {
+      if (bucketModal.hidden) return;
+      bucketModal.hidden = true;
+      if (bucketReturnFocus && typeof bucketReturnFocus.focus === "function") bucketReturnFocus.focus();
+    }
+    function createNewBucket() { openBucketModal(); }
+
+    function submitBucket(rawName) {
+      const name = String(rawName || "").replace(/\s+/g, " ").trim();
+      if (name.length < 2 || name.length > 24) {
+        bucketError.textContent = "Please enter a bucket name between 2 and 24 characters.";
+        bucketError.classList.remove("hidden");
+        bucketInput.focus();
+        return;
+      }
+      if (buckets.some((x) => x.name.toLowerCase() === name.toLowerCase())) {
+        bucketError.textContent = `A bucket named "${name}" already exists. Choose another name.`;
+        bucketError.classList.remove("hidden");
+        bucketInput.focus();
+        return;
+      }
       const newId = "b_" + Date.now();
-      buckets.push({ id: newId, name: cleanName, createdAt: Date.now() });
+      buckets.push({ id: newId, name, createdAt: Date.now() });
       writeJSON(bucketsKey(), buckets);
       activeBucketId = newId;
+      bucketReturnFocus = promptInput;
+      closeBucketModal();
       renderBuckets();
       startNewChat();
-      renderHistory();
+      const draft = pendingDraftPrompt;
+      pendingDraftPrompt = "";
+      if (draft) {
+        lastSentAt = 0;
+        sendMessage(draft);
+      }
     }
 
+    bucketForm.addEventListener("submit", (e) => { e.preventDefault(); submitBucket(bucketInput.value); });
+    bucketModal.querySelectorAll(".tb-suggest-pill").forEach((pill) => {
+      pill.addEventListener("click", () => { bucketInput.value = pill.textContent; submitBucket(pill.textContent); });
+    });
+    bucketModal.querySelectorAll('[data-close="bucket"]').forEach((el) => el.addEventListener("click", closeBucketModal));
+    document.getElementById("active-bucket-pill").addEventListener("click", () => {
+      if (buckets.some((b) => b.id === activeBucketId)) openDrawer();
+      else openBucketModal();
+    });
+
     function deleteBucket(bId) {
-      if (buckets.length <= 1) {
-        alert("You must have at least one bucket.");
-        return;
-      }
       const b = buckets.find((x) => x.id === bId);
       const bName = b ? b.name : "this bucket";
       if (!confirm(`Delete bucket "${bName}" and all of its chats?`)) return;
@@ -1572,12 +1647,17 @@
       conversations = conversations.filter((c) => (c.bucketId || "default") !== bId);
       persistConversations();
 
-      if (activeBucketId === bId) {
-        activeBucketId = buckets[0].id;
+      if (!buckets.length) {
+        buckets = [];
+        activeBucketId = null;
+        renderBuckets();
         startNewChat();
+      } else if (activeBucketId === bId) {
+        switchBucket(buckets[0].id);
+      } else {
+        renderBuckets();
+        renderHistory();
       }
-      renderBuckets();
-      renderHistory();
     }
 
     function loadConversations() {
@@ -1778,11 +1858,13 @@
       sessionId = newSessionId();
       const timeGreet = getTimeGreeting();
       const activeB = buckets.find((b) => b.id === activeBucketId);
-      const bName = activeB ? activeB.name : "General";
+      const bName = activeB ? activeB.name : "";
       let defaultGreeting = auth && auth.name
-        ? `${timeGreet}, ${auth.name}! I am Tiny Brains. How can I help you today?`
-        : `${timeGreet}! I am Tiny Brains. How can I help you today?`;
-      if (!welcome && !bucketResetFlags[activeBucketId]) {
+        ? `${timeGreet}, ${auth.name}! Welcome to Tiny Brains. How can I help you today?`
+        : "Hello! Welcome to Tiny Brains. How can I help you today?";
+      if (!activeB && !welcome) {
+        defaultGreeting += " Create a named bucket first, so your chats on each subject stay together.";
+      } else if (!welcome && !bucketResetFlags[activeBucketId]) {
         const anchorCtx = recentChatContext();
         if (anchorCtx.length > 0 && anchorCtx[0].role === "user") {
           const preview = anchorCtx[0].content.slice(0, 60);
@@ -1816,9 +1898,18 @@
 
     function renderHistory() {
       historyList.innerHTML = "";
-      const bucketConvs = conversations.filter((c) => (c.bucketId || "default") === activeBucketId);
       const activeB = buckets.find((b) => b.id === activeBucketId);
-      const bTitle = activeB ? activeB.name : "Active Bucket";
+      const bucketConvs = activeB ? conversations.filter((c) => (c.bucketId || "default") === activeBucketId) : [];
+      const bTitle = activeB ? activeB.name : "";
+
+      if (!activeB) {
+        const empty = document.createElement("li");
+        empty.className = "px-3 py-6 text-center text-[13px] font-sans text-[var(--color-secondary)]";
+        empty.textContent = "Create a named bucket above to start saving your chat chains.";
+        historyList.appendChild(empty);
+        historyNote.textContent = "Create a bucket first to start chatting.";
+        return;
+      }
 
       if (!bucketConvs.length) {
         const empty = document.createElement("li");
@@ -1856,7 +1947,26 @@
         : `Bucket: ${bTitle} • Sign in to save your chats on this device.`;
     }
 
+    const desktopQuery = window.matchMedia("(min-width: 960px)");
+    const isDesktopLayout = () => desktopQuery.matches;
+
+    // Desktop: the sidebar is part of the layout and never closes. Phones: slide-out drawer.
+    function syncDrawerMode() {
+      if (isDesktopLayout()) {
+        drawer.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "false");
+        overlay.classList.remove("tb-overlay-show");
+        overlay.hidden = true;
+        historyBtn.setAttribute("aria-expanded", "true");
+      } else {
+        const open = drawer.classList.contains("open");
+        drawer.setAttribute("aria-hidden", String(!open));
+        historyBtn.setAttribute("aria-expanded", String(open));
+      }
+    }
+
     function openDrawer() {
+      if (isDesktopLayout()) { document.getElementById("new-chat-btn").focus(); return; }
       overlay.hidden = false;
       requestAnimationFrame(() => overlay.classList.add("tb-overlay-show"));
       drawer.classList.add("open");
@@ -1865,6 +1975,7 @@
       document.getElementById("new-chat-btn").focus();
     }
     function closeDrawer() {
+      if (isDesktopLayout()) return;  // the docked sidebar stays open on desktop
       if (!drawer.classList.contains("open")) return;
       drawer.classList.remove("open");
       drawer.setAttribute("aria-hidden", "true");
@@ -1874,6 +1985,9 @@
     }
 
     historyBtn.addEventListener("click", () => (drawer.classList.contains("open") ? closeDrawer() : openDrawer()));
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", syncDrawerMode);
+    else if (desktopQuery.addListener) desktopQuery.addListener(syncDrawerMode);
+    syncDrawerMode();
     document.getElementById("history-close").addEventListener("click", closeDrawer);
     overlay.addEventListener("click", closeDrawer);
     document.getElementById("new-chat-btn").addEventListener("click", () => { startNewChat(); closeDrawer(); promptInput.focus(); });
@@ -1915,9 +2029,10 @@
                 localStorage.removeItem(k);
               }
             });
-            buckets = [{ id: "default", name: "General", createdAt: Date.now() }];
-            activeBucketId = "default";
-            writeJSON(bucketsKey(), buckets);
+            buckets = [];
+            activeBucketId = null;
+            bucketResetFlags = {};
+            pendingDraftPrompt = "";
             conversations = [];
             startNewChat();
             renderBuckets();
@@ -1928,16 +2043,16 @@
     }
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
-      if (!authModal.hidden) closeAuth(); else closeDrawer();
+      if (!bucketModal.hidden) closeBucketModal(); else if (!authModal.hidden) closeAuth(); else closeDrawer();
     });
 
     const dailyDot = document.getElementById("daily-color-dot");
     if (dailyDot && window.__TB_DAILY_COLOR__) {
       dailyDot.title = "Today's Color: " + window.__TB_DAILY_COLOR__.name;
     }
-    wireStarterChips(chatBox);
     renderUserArea();
     loadConversations();
+    startNewChat();
   </script>
 </body>
 </html>

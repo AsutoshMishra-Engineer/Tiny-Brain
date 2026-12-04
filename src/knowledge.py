@@ -108,6 +108,16 @@ ALIASES = {
     "vm": "virtual machine", "vms": "virtual machine",
     "hpa": "horizontal pod autoscaler", "3nf": "third normal form 3nf",
     "monolith": "monolithic",
+    # India & Governance
+    "goi": "government of india", "rti": "right to information", "upi": "unified payments interface",
+    "ist": "indian standard time", "isro": "indian space research organisation",
+    "rbi": "reserve bank of india", "sebi": "securities and exchange board of india",
+    "gst": "goods and services tax", "dpdp": "digital personal data protection",
+    "uidai": "unique identification authority of india",
+    "epfo": "employees provident fund organisation",
+    "ncert": "national council of educational research and training",
+    "upsc": "union public service commission", "nep": "national education policy",
+    "lac": "lakh", "lacs": "lakh",
     # General & Queries
     "usa": "united states", "uk": "united kingdom", "pm": "prime minister",
     "avoid": "prevent", "stop": "prevent", "made": "built", "created": "built",
@@ -147,6 +157,10 @@ PHRASE_ALIASES = {
     "study for exams": "prepare for exams",
     "transformer model": "transformer",
     "capital city": "capital",
+    "mental health helpline": "tele manas mental health helpline",
+    "cyber crime helpline": "national cyber crime helpline",
+    "emergency numbers in india": "official emergency helpline numbers in india",
+    "emergency number india": "official emergency helpline numbers in india",
 }
 
 

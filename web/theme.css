@@ -79,7 +79,10 @@ body {
 
 /* ---------------------------------------------------------------- header */
 /* App shell: header on top, the conversation scrolls, the composer stays pinned at the bottom. */
-body { height: 100vh; height: 100dvh; overflow: hidden; }
+html { height: 100%; overflow: hidden; }
+body { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; overscroll-behavior: none; }
+body .tb-workspace { min-height: 0; }
+body #chat-box { overscroll-behavior: contain; }
 body .tb-main { min-height: 0; }
 body #chat-box { min-height: 0; }
 
@@ -223,22 +226,6 @@ body .tb-msg-actions button {
 body .tb-msg-actions button:hover { background: var(--color-muted-surface); color: var(--color-primary); }
 .tool-badge { border-radius: var(--radius-full); background: var(--color-surface); }
 
-/* ---------------------------------------------------------------- suggestion chips */
-.tb-starter-chip {
-  height: 34px;
-  padding: 0 14px;
-  border-radius: var(--radius-full);
-  font-size: 13px;
-  color: var(--color-primary);
-  background: var(--color-surface);
-  border-color: var(--color-border);
-}
-.tb-starter-chip:hover {
-  color: var(--color-primary);
-  border-color: var(--color-border-strong);
-  background: var(--color-muted-surface);
-}
-
 /* ---------------------------------------------------------------- composer */
 body .tb-composer {
   border-radius: 26px;
@@ -336,4 +323,45 @@ body .tb-composer textarea:focus-visible { outline: none; }
   body .tb-msg-actions .voice-label,
   body .tb-msg-actions .regen-label,
   body .tb-msg-actions .copy-label { display: none; }
+}
+
+/* ---------------------------------------------------------------- buckets: indicator pill and modal */
+.tb-bucket-bar { display: flex; justify-content: flex-start; margin: 0 4px 8px; }
+.tb-bucket-pill {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  height: 30px; padding: 0 12px; border-radius: var(--radius-full);
+  font-family: var(--font-sans); font-size: 12.5px; font-weight: 500;
+  color: var(--color-secondary); background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: border-color .15s var(--ease), color .15s var(--ease), background-color .15s var(--ease);
+}
+.tb-bucket-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-bucket-pill:hover { color: var(--color-primary); border-color: var(--color-border-strong); background: var(--color-muted-surface); }
+.tb-bucket-pill-empty { color: var(--color-primary); border-style: dashed; border-color: var(--color-border-strong); }
+.tb-suggest-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tb-suggest-pill {
+  height: 32px; padding: 0 12px; border-radius: var(--radius-full);
+  font-family: var(--font-sans); font-size: 13px; color: var(--color-primary);
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  transition: border-color .15s var(--ease), background-color .15s var(--ease);
+}
+.tb-suggest-pill:hover { border-color: var(--color-border-strong); background: var(--color-muted-surface); }
+#bucket-modal .tb-modal { max-width: 420px; }
+/* ---------------------------------------------------------------- docked sidebar (desktop and tablet) */
+@media (min-width: 960px) {
+  body .tb-drawer {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    width: 272px;
+    flex-shrink: 0;
+    height: auto;
+    transform: none;
+    visibility: visible;
+    box-shadow: none;
+    border-right: 1px solid var(--color-border);
+    background: var(--color-neutral);
+    transition: none;
+  }
+  #history-btn, #history-close, #history-overlay { display: none !important; }
 }

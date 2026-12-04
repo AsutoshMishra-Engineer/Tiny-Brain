@@ -407,3 +407,16 @@ def test_datetime_tool_defaults_to_ist(client):
     r = ask(client, "what time is it in india")
     assert r["tool_used"] == "datetime"
     assert "IST" in r["completion"] and "UTC+05:30" in r["completion"]
+
+
+@pytest.mark.parametrize("prompt, expected", [
+    ("5 quintal in kg", "500"),
+    ("2 tonnes to kg", "2,000"),
+    ("1 crore in lakhs", "100"),
+    ("10 million to crore", "1"),
+    ("1 hectare in sqm", "10,000"),
+    ("10% of 2 lakh", "20000"),
+])
+def test_indian_units_and_numbering(client, prompt, expected):
+    r = ask(client, prompt)
+    assert expected in r["completion"], f"{prompt!r} -> {r['completion']!r}, expected {expected!r}"

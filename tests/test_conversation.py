@@ -254,3 +254,17 @@ def test_engine_research_chain_resets_on_bye():
     assert a[3].source == "command"
     # After the reset, "what about PACELC?" is a fresh root question, not tied to the CAP chain.
     assert a[4].resolved_prompt == "What is PACELC?"
+
+
+@pytest.mark.parametrize("follow_up,expected", [
+    ("how to apply?", "How do I apply for Ayushman Bharat PM-JAY?"),
+    ("eligibility criteria?", "Who is eligible for Ayushman Bharat PM-JAY?"),
+    ("key features?", "What are the key features of Ayushman Bharat PM-JAY?"),
+    ("official portal?", "What is the official portal or helpline for Ayushman Bharat PM-JAY?"),
+])
+def test_indian_scheme_follow_ups_resolve_in_chain(follow_up, expected):
+    h = [
+        {"role": "user", "content": "What is Ayushman Bharat PM-JAY?"},
+        {"role": "assistant", "content": "Ayushman Bharat PM-JAY is the Government of India's public health assurance scheme."},
+    ]
+    assert resolve_context(follow_up, h) == expected

@@ -1,0 +1,32 @@
+# Modern backend engineering, distributed systems, cloud security, and web protocol patterns.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: What is idempotency in APIs?
+Tiny Brain: An API operation is idempotent if making the exact same request multiple times produces the same server state as making it once. Payment and order APIs enforce idempotency using a unique `Idempotency-Key` header so client retries after timeouts never create duplicate charges.
+
+Human: What is rate limiting and how do Token Bucket and Sliding Window differ?
+Tiny Brain: Rate limiting caps how many requests a client can send within a time window to stop spam, brute-force logins, and resource exhaustion. Token Bucket allows controlled short traffic bursts up to bucket capacity while refilling steadily, whereas Sliding Window Log/Counter enforces smoother strict limits across rolling intervals without boundary spikes.
+
+Human: What is the difference between database sharding and partitioning?
+Tiny Brain: Partitioning splits a large database table into smaller segments (by date range or hash) within the same database instance to speed up queries and maintenance. Sharding distributes those partitions horizontally across multiple independent database servers so both storage and write throughput scale beyond one machine.
+
+Human: What is the difference between WebSockets, SSE, and Long Polling?
+Tiny Brain: Long Polling repeatedly opens HTTP requests that stay open until the server has new data, whereas Server-Sent Events (SSE) keep a single lightweight one-way HTTP stream from server to browser for live updates. WebSockets upgrade HTTP into a full-duplex persistent TCP connection allowing both client and server to push messages simultaneously.
+
+Human: What is Cache-Aside vs Write-Through caching?
+Tiny Brain: In Cache-Aside (lazy loading), the application checks Redis or in-memory cache first, queries the database on a miss, and writes the result into cache with a TTL. In Write-Through caching, every application write updates the cache and primary database synchronously together so reads stay consistent at the cost of slightly higher write latency.
+
+Human: How do HMAC webhook signatures secure webhooks?
+Tiny Brain: When sending a webhook event, the producer computes an HMAC-SHA256 digest of the raw timestamp and request body using a shared secret and attaches it in a signature header. The receiver recomputes the HMAC using a constant-time comparison and checks the timestamp window to prevent payload tampering and replay attacks.
+
+Human: What is OAuth 2.0 PKCE and why is it used?
+Tiny Brain: PKCE (Proof Key for Code Exchange) strengthens OAuth 2.0 authorization code flows by hashing a random client-generated `code_verifier` into a `code_challenge` during login. Even if an attacker intercepts the redirect authorization code on mobile or browser apps, they cannot exchange it for tokens without the original verifier.
+
+Human: What happens during a DNS lookup?
+Tiny Brain: First the OS checks local browser/hosts caches, then asks a recursive DNS resolver which queries root nameservers, Top-Level Domain nameservers (such as `.in` or `.com`), and finally the domain's authoritative nameserver to return the target IP address. The resolved IP is cached according to its DNS TTL record.
+
+Human: What makes TLS 1.3 faster and safer than TLS 1.2?
+Tiny Brain: TLS 1.3 cuts handshake latency down to a single round trip (1-RTT) and supports encrypted session resumption while removing weak legacy algorithms such as RSA key exchange, SHA-1, RC4, and CBC ciphers. Every TLS 1.3 handshake enforces forward secrecy via ephemeral Diffie-Hellman (ECDHE).
+
+Human: What is graceful shutdown in backend servers?
+Tiny Brain: Graceful shutdown intercepts termination signals (such as SIGTERM), stops accepting new incoming requests, waits for in-flight HTTP or database transactions to finish cleanly up to a timeout, and closes connection pools before exiting. It prevents dropped user responses and corrupted writes during rolling cloud deployments.

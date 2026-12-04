@@ -200,10 +200,30 @@ def _eval_ast_node(node):
     raise ValueError("Unsupported or unsafe math expression")
 
 
+def _expand_indian_number_words(s: str) -> str:
+    """Convert inline '2.5 lakh' or '3 crore' inside arithmetic into plain numbers."""
+    mults = {
+        "thousand": 1_000, "thousands": 1_000,
+        "lakh": 100_000, "lakhs": 100_000, "lac": 100_000, "lacs": 100_000,
+        "million": 1_000_000, "millions": 1_000_000,
+        "crore": 10_000_000, "crores": 10_000_000,
+    }
+    def _rep(m):
+        val = float(m.group(1)) * mults[m.group(2).lower()]
+        return str(int(val)) if val.is_integer() else str(val)
+    return re.sub(
+        r"\b(\d+(?:\.\d+)?)\s*(thousands?|lakhs?|lacs?|millions?|crores?)\b",
+        _rep,
+        s,
+        flags=re.I,
+    )
+
+
 def safe_math_eval(expr_str: str) -> Optional[float | int]:
     """Safe pure-Python math evaluation without eval() or arbitrary code execution."""
     s = expr_str.strip().lower()
     s = re.sub(r"^(?:calc|calculate|evaluate|eval|what is|compute)\s+", "", s).strip()
+    s = _expand_indian_number_words(s)
     pct = re.match(r"^(\d+(?:\.\d+)?)\s*(?:%|percent)\s+of\s+(\d+(?:\.\d+)?)$", s)
     if pct:
         v = float(pct.group(1)) * float(pct.group(2)) / 100.0
@@ -247,8 +267,26 @@ MASS_UNITS = {
     "g": 1.0, "gram": 1.0, "grams": 1.0,
     "kg": 1000.0, "kilogram": 1000.0, "kilograms": 1000.0,
     "mg": 0.001, "milligram": 0.001, "milligrams": 0.001,
+    "quintal": 100000.0, "quintals": 100000.0,
+    "tonne": 1000000.0, "tonnes": 1000000.0,
     "lb": 453.59237, "lbs": 453.59237, "pound": 453.59237, "pounds": 453.59237,
     "oz": 28.349523, "ounce": 28.349523, "ounces": 28.349523,
+}
+
+AREA_UNITS = {
+    "sqm": 1.0, "sqmeter": 1.0, "sqmeters": 1.0, "sqmetre": 1.0, "sqmetres": 1.0,
+    "sqft": 0.09290304, "sqfoot": 0.09290304, "sqfeet": 0.09290304,
+    "sqkm": 1000000.0,
+    "acre": 4046.8564224, "acres": 4046.8564224,
+    "hectare": 10000.0, "hectares": 10000.0, "ha": 10000.0,
+}
+
+NUMBERING_UNITS = {
+    "thousand": 1000.0, "thousands": 1000.0, "k": 1000.0,
+    "lakh": 100000.0, "lakhs": 100000.0, "lac": 100000.0, "lacs": 100000.0,
+    "million": 1000000.0, "millions": 1000000.0,
+    "crore": 10000000.0, "crores": 10000000.0, "cr": 10000000.0,
+    "billion": 1000000000.0, "billions": 1000000000.0,
 }
 
 TIME_UNITS = {
@@ -260,8 +298,9 @@ TIME_UNITS = {
 
 
 def convert_units(prompt: str) -> Optional[str]:
-    """Safe pure-Python unit converter across length, digital storage, mass, time, and temperature."""
+    """Safe pure-Python unit converter across length, area, digital storage, mass, time, numbering, and temperature."""
     s = prompt.strip().lower().rstrip("?!.")
+    s = re.sub(r"\bsq\.?\s+(ft|foot|feet|m|meter|meters|metre|metres|km)\b", r"sq\1", s)
     m = re.match(r"^(?:convert\s+)?(\d+(?:\.\d+)?)\s*([a-zA-Z]+)\s+(?:to|in|into)\s+([a-zA-Z]+)$", s)
     if not m:
         return None
@@ -293,7 +332,7 @@ def convert_units(prompt: str) -> Optional[str]:
         return f"{val:g} K = {res:.2f} degrees C"
 
     # Standard linear table conversions
-    for table in (LENGTH_UNITS, STORAGE_UNITS, MASS_UNITS, TIME_UNITS):
+    for table in (LENGTH_UNITS, AREA_UNITS, STORAGE_UNITS, MASS_UNITS, NUMBERING_UNITS, TIME_UNITS):
         if u1 in table and u2 in table:
             res = val * table[u1] / table[u2]
             if abs(res - round(res)) < 1e-9:

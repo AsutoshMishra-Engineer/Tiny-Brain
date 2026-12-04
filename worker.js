@@ -5,7 +5,8 @@
 
 import {
   FACT_GUARDRAILS, FOREIGN_SCOPE_RULE, INDIA_FIRST_RULE, SummaryCache, cleanEdgeCompletion,
-  countryScope, extractEntities, isStandaloneQuery, needsFactGuardrails, pickTemperature,
+  bucketRule, countryScope, extractEntities, isStandaloneQuery, needsFactGuardrails, pickTemperature,
+  selectPriorTurns,
 } from "./worker_lib.js";
 
 const ALLOWED_ORIGINS = new Set([
@@ -158,16 +159,10 @@ async function handleAIFallback(request, env) {
     // Treat ambiguous "this country" / "our country" explicitly as India unless another country is named
     const cleanPrompt = rawClean.replace(/\b(?:this|our)\s+country\b/gi, "India");
     const cleanBucket = typeof bucket_name === "string" ? bucket_name.trim().slice(0, 40) : "";
-    // Earlier turns of the active research chain (at most 16 messages, each trimmed), so follow-up
-    // and cross-chat bucket questions stay anchored to the user's research topic.
-    // A self-contained encyclopedic or list question gets no earlier turns: fewer tokens, no topic drift.
+    // Earlier turns of the bucket's research chain: a compact chain (first 2 anchor turns + last 6),
+    // dropped only when the question explicitly shifts to an unrelated country/topic.
     const standalone = isStandaloneQuery(cleanPrompt);
-    const priorTurns = !standalone && Array.isArray(history)
-      ? history
-          .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
-          .slice(-16)
-          .map((m) => ({ role: m.role, content: m.content.trim().slice(0, 1200) }))
-      : [];
+    const priorTurns = selectPriorTurns(cleanPrompt, history, cleanBucket);
 
     const codingAsk = isCodingQuery(cleanPrompt);
     const isGreeting = /^(?:hi|hello|hey|namaste|good\s+(?:morning|afternoon|evening)|thanks?|thank\s+you|bye|ok|okay)\b/i.test(cleanPrompt);
@@ -203,9 +198,7 @@ async function handleAIFallback(request, env) {
     for (const ctx of wikiCtx) {
       rules.push(`LIVE REFERENCE (Wikipedia - "${ctx.title}"): ${ctx.extract}`);
     }
-    if (cleanBucket) {
-      rules.push(`11. Active project bucket: "${cleanBucket}".`);
-    }
+    rules.push(bucketRule(cleanBucket));
     if (user_name) {
       rules.push(`12. The user's name is ${user_name}. Do not begin every reply with their name; use it only naturally when greeting.`);
     }

@@ -107,6 +107,16 @@ _ASPECTS = [
     ("install", r"how\s+(?:do|can|should)\s+(?:i|we|you)\s+(?:install|set\s+up|setup)\s+(?:it|this|that)|installation|"
                 r"how\s+to\s+(?:install|set\s+up|setup)(?:\s+it)?",
      "How do I install {S}?"),
+    ("apply", r"how\s+(?:do|can|should)\s+(?:i|we|you)\s+(?:apply|register|enroll|enrol)(?:\s+(?:for|in|to)\s+(?:it|this|that))?|"
+              r"how\s+to\s+(?:apply|register|enroll|enrol)(?:\s+(?:for|in)\s+(?:it|this|that))?|"
+              r"(?:application|registration)\s+(?:process|steps)",
+     "How do I apply for {S}?"),
+    ("eligibility", r"(?:who\s+is\s+)?eligib(?:le|ility)(?:\s+(?:criteria|rules))?(?:\s+for\s+(?:it|this|that))?",
+     "Who is eligible for {S}?"),
+    ("features", r"(?:key|main|important)\s+(?:features?|highlights?|points?)|features?",
+     "What are the key features of {S}?"),
+    ("portal", r"(?:official\s+)?(?:website|portal|link|helpline(?:\s+number)?)",
+     "What is the official portal or helpline for {S}?"),
     ("more", r"more|more\s+(?:details?|info(?:rmation)?)|details?|in\s+detail|elaborate|go\s+deeper|explain\s+(?:it\s+|this\s+)?(?:further|more|in\s+detail)|"
              r"continue|keep\s+going|what\s+else|anything\s+else",
      "Explain {S} in more detail."),
@@ -166,7 +176,7 @@ def _research_match(text: str) -> Optional[str]:
 _OWN_SUBJECT_HINT = re.compile(r"\b(?:what|who|how|why|explain|define|describe|tell\s+me\s+about)\b", re.I)
 
 # Aspect intents that carry over to a new subject in "what about X?" ("advantages of TCP" -> "what about UDP?").
-_CARRY_OVER = {"advantages", "disadvantages", "pros_cons", "limitations", "applications", "complexity", "history", "install"}
+_CARRY_OVER = {"advantages", "disadvantages", "pros_cons", "limitations", "applications", "complexity", "history", "install", "apply", "eligibility", "features", "portal"}
 
 # Words a curated (knowledge-base) answer must mention to count as answering an aspect question.
 ASPECT_WORDS = {

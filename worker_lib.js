@@ -38,10 +38,46 @@ function splitAnd(text) {
   return String(text).split(/\s*,\s*(?:and\s+)?|\s+and\s+|\s*&\s*/i).map(tidyEntity).filter(Boolean);
 }
 
+// Personal attributes asked about a person or office holder: "age of", "dob", "wife of", ...
+const ATTR = "(?:current\\s+)?(?:age|dob|d\\.o\\.b|date\\s+of\\s+birth|birth\\s*(?:day|date|place)|height|wife|husband|spouse|children|education|qualification|salary|net\\s+worth|full\\s+name|real\\s+name|biography|bio|party|tenure|term)";
+const ATTR_LEAD_RE = new RegExp("^(?:" + ATTR + ")(?:\\s*(?:,|and|&)\\s*" + ATTR + ")*\\s+(?:of|for)\\s+", "i");
+const ATTR_TAIL_RE = new RegExp("(?:\\s*(?:,|and|&|with|plus)\\s*(?:his\\s+|her\\s+|their\\s+|the\\s+)?" + ATTR + ")+\\s*$", "i");
+const OFFICE_ABBR = [
+  [/\bpm\b/gi, "Prime Minister"], [/\bcm\b/gi, "Chief Minister"], [/\bvp\b/gi, "Vice President"],
+  [/\bcji\b/gi, "Chief Justice of India"], [/\brbi\s+governor\b/gi, "Governor of the Reserve Bank of India"],
+];
+const OFFICE_RE = /^(?:the\s+)?(prime\s+minister|president|vice\s+president|chief\s+minister|governor|chief\s+justice|speaker|home\s+minister|finance\s+minister|defence\s+minister|external\s+affairs\s+minister)\s+of\s+(?:the\s+)?([a-z][a-z .&-]{1,40})$/i;
+const OFFICE_FLIP_RE = /^(?:the\s+)?([a-z][a-z .&-]{1,30}?)(?:'s|n)?\s+(prime\s+minister|president|vice\s+president|chief\s+minister|governor|chief\s+justice)$/i;
+
+const titleCase = (s) => s.toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase()).replace(/\bOf\b/g, "of").replace(/\bThe\b/g, "the");
+
+/** "age of pm of india and dob" -> "Prime Minister of India"; null when the term names no office. */
+export function resolveOfficeTitle(term) {
+  let t = String(term || "").trim().replace(/[?.!]+$/, "");
+  t = t.replace(ATTR_LEAD_RE, "").replace(ATTR_TAIL_RE, "").trim();
+  t = t.replace(/^(?:the\s+)?(?:current|present|incumbent|new)\s+/i, "");
+  for (const [re, full] of OFFICE_ABBR) t = t.replace(re, full);
+  let m = t.match(OFFICE_RE);
+  if (m) {
+    const place = tidyEntity(m[2]) || m[2];
+    if (/^(?:china|united states|india)$/i.test(place) || place.split(/\s+/).length <= 4) {
+      return `${titleCase(m[1])} of ${/united states/i.test(place) ? "the United States" : titleCase(place)}`;
+    }
+  }
+  m = t.match(OFFICE_FLIP_RE); // "india pm", "indian prime minister"
+  if (m) {
+    const place = m[1].replace(/^indian?$/i, "India");
+    return `${titleCase(m[2])} of ${titleCase(place)}`;
+  }
+  return null;
+}
+
 /** Up to `max` Wikipedia search terms for a question; comparisons and "X and Y" give several. */
 export function extractEntities(prompt, max = 3) {
   const term = cleanWikiSearchTerm(prompt);
   if (!term) return [];
+  const office = resolveOfficeTitle(term);
+  if (office) return [office];
   const uniq = (list) => {
     const seen = new Set();
     return list.filter((x) => { const k = x.toLowerCase(); if (!x || seen.has(k)) return false; seen.add(k); return true; }).slice(0, max);
@@ -151,6 +187,64 @@ export function isStandaloneQuery(prompt) {
   if (t.split(/\s+/).length < 3) return false;
   if (REFERENCE_RE.test(t)) return false;
   return STANDALONE_RE.test(t) || /\b(?:states|cities|provinces|countries|capitals|facts|list)\b/i.test(t);
+}
+
+const COUNTRY_GLOBAL_RE = new RegExp(COUNTRY_RE.source, "gi");
+const INDIA_GLOBAL_RE = new RegExp(INDIA_RE.source, "gi");
+const CANON = { usa: "united states", "u.s": "united states", "u.s.a": "united states", america: "united states",
+  american: "united states", us: "united states", uk: "united kingdom", british: "united kingdom", england: "united kingdom",
+  uae: "united arab emirates", chinese: "china", japanese: "japan", russian: "russia", german: "germany",
+  french: "france", indian: "india", bharat: "india", delhi: "india", mumbai: "india", kolkata: "india",
+  chennai: "india", bengaluru: "india", rupee: "india", rupees: "india", inr: "india", goi: "india" };
+
+/** Normalised country names mentioned in a text ("USA" and "American" both become "united states"). */
+export function mentionedCountries(text) {
+  const s = String(text || "");
+  const out = new Set();
+  for (const re of [COUNTRY_GLOBAL_RE, INDIA_GLOBAL_RE]) {
+    re.lastIndex = 0;
+    for (const m of s.matchAll(re)) {
+      const k = m[0].toLowerCase().replace(/\s+/g, " ").replace(/\.$/, "");
+      out.add(CANON[k] || (/government of india|gov of india/.test(k) ? "india" : k));
+    }
+  }
+  return out;
+}
+
+const CHAIN_HEAD = 2;
+const CHAIN_TAIL = 6;
+
+/**
+ * The earlier turns worth sending with this question.
+ * Same-bucket follow-ups keep a compact chain (first 2 anchor turns + last 6 turns), even when they
+ * start with "list..." or "explain..." and have no pronoun. The chain is dropped only for an explicit
+ * topic shift: the question names a country that neither the bucket name nor the chain mentions
+ * (for example a health/India chain followed by "states and cities of China and USA").
+ */
+export function selectPriorTurns(prompt, history, bucketName = "") {
+  const turns = Array.isArray(history)
+    ? history
+        .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
+        .map((m) => ({ role: m.role, content: m.content.trim().slice(0, 1200) }))
+    : [];
+  if (!turns.length) return [];
+  const chain = turns.length <= CHAIN_HEAD + CHAIN_TAIL ? turns : [...turns.slice(0, CHAIN_HEAD), ...turns.slice(-CHAIN_TAIL)];
+  if (REFERENCE_RE.test(String(prompt || ""))) return chain; // "it", "that", "more", ...: clearly a follow-up
+  const asked = mentionedCountries(prompt);
+  if (asked.size) {
+    const known = mentionedCountries(bucketName + " " + chain.map((m) => m.content).join(" "));
+    const fresh = [...asked].filter((c) => !known.has(c));
+    if (fresh.length) return [];
+  }
+  return chain;
+}
+
+/** System-prompt line that keeps same-bucket questions focused on the bucket's subject. */
+export function bucketRule(bucketName) {
+  const b = String(bucketName || "").replace(/["\n\r]/g, " ").trim().slice(0, 40);
+  return b
+    ? `ACTIVE BUCKET: "${b}". The user groups related chats in this bucket; treat questions as part of this bucket's subject and its earlier turns unless the user clearly changes topic.`
+    : "";
 }
 
 /** Lower temperature for facts; a little more freedom for code. */
