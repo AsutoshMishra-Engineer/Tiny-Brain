@@ -109,6 +109,8 @@
 
   function escapeXml(str) {
     return String(str || "")
+      // Characters XML 1.0 forbids would make Word and Excel reject the whole file as corrupt.
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -272,10 +274,32 @@
 
   function buildCsv(text) {
     const rows = parseRowsForTable(text);
-    return rows.map((r) => r.map((cell) => {
-      const s = String(cell ?? "");
-      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    }).join(",")).join("\n") + "\n";
+    return rows.map((r) => r.map((cell) => csvCell(cell)).join(",")).join("\n") + "\n";
+  }
+  // One CSV cell. A cell starting with = + - @ (or tab / carriage return) is run as a formula by
+  // Excel and Sheets, so a crafted answer could plant =HYPERLINK(...) or DDE payloads; prefixing
+  // a quote keeps it as text. Plain numbers such as -5 or -2.5 are left alone.
+  function csvCell(cell) {
+    const raw = String(cell ?? "");
+    const s = /^[=+\-@\t\r]/.test(raw) && !/^-?\d+(?:\.\d+)?$/.test(raw) ? "'" + raw : raw;
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+
+  // Shared line cleaner for Word & PDF prose: turns Markdown links and pipe table rows into clean text.
+  const MD_SEP_LINE = /^\|?(?:\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?$/;
+  function cleanExportProse(raw) {
+    const t = String(raw || "").trim();
+    if (!t) return "";
+    if (MD_SEP_LINE.test(t) || /^(?:---|\*\*\*|___)$/.test(t)) return null;
+    let out = t
+      .replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, "$1 ($2)")
+      .replace(/\*\*(.+?)\*\*/g, "$1")
+      .replace(/~~(.+?)~~/g, "$1")
+      .replace(/`([^`]+)`/g, "$1");
+    if (out.includes("|") && (out.startsWith("|") || out.split("|").length >= 3)) {
+      out = out.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()).filter(Boolean).join("  |  ");
+    }
+    return out;
   }
 
   // ---------------------------------------------------------------- Word (.docx) OOXML Builder
@@ -300,13 +324,13 @@
       if (ln.trim().startsWith("```")) { inCode = !inCode; continue; }
       if (!ln.trim()) { addPara("", { spaceAfter: 60 }); continue; }
       if (!inCode && /^#{1,4}\s+/.test(ln.trim())) {
-        const heading = ln.trim().replace(/^#{1,4}\s+/, "").replace(/\*\*/g, "");
+        const heading = cleanExportProse(ln.trim().replace(/^#{1,4}\s+/, "")) || "";
         addPara(heading, { bold: true, size: 26, spaceAfter: 120 });
       } else if (inCode) {
         addPara(ln, { mono: true, size: 20, spaceAfter: 40, color: "2D2B27" });
       } else {
-        const clean = ln.trim().replace(/^[-*]\s+/, "• ").replace(/\*\*(.+?)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1");
-        addPara(clean);
+        const clean = cleanExportProse(ln.trim().replace(/^[-*]\s+/, "• "));
+        if (clean !== null) addPara(clean);
       }
     }
 
@@ -414,12 +438,21 @@
   function wrapPdfLines(text, maxCols = 84) {
     const rawLines = String(text || "").replace(/\r\n?/g, "\n").split("\n");
     const out = [];
+    let inCode = false;
     for (const raw of rawLines) {
-      const cleaned = raw.replace(/\*\*(.+?)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1");
-      if (/^```/.test(cleaned.trim())) continue;
-      if (!cleaned.trim()) { out.push({ text: "", bold: false }); continue; }
-      const isHeading = /^#{1,4}\s+/.test(cleaned.trim());
-      const content = isHeading ? cleaned.trim().replace(/^#{1,4}\s+/, "") : cleaned;
+      if (/^```/.test(raw.trim())) { inCode = !inCode; continue; }
+      if (!raw.trim()) { out.push({ text: "", bold: false }); continue; }
+      if (inCode) {
+        const lineStr = raw.trimEnd();
+        for (let pos = 0; pos < lineStr.length; pos += maxCols) {
+          out.push({ text: lineStr.slice(pos, pos + maxCols), bold: false });
+        }
+        continue;
+      }
+      const isHeading = /^#{1,4}\s+/.test(raw.trim());
+      const stripped = isHeading ? raw.trim().replace(/^#{1,4}\s+/, "") : raw.trim().replace(/^[-*]\s+/, "* ");
+      const content = cleanExportProse(stripped);
+      if (content === null) continue;
       if (content.length <= maxCols) { out.push({ text: content, bold: isHeading }); continue; }
       const words = content.split(" ");
       let line = "";

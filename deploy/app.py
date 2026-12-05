@@ -7,15 +7,18 @@
 #   RATE_LIMIT_PER_MINUTE                     requests per client IP per minute, default 60 (0 = off)
 #   TRUST_PROXY                               1 = take client IP from X-Forwarded-For (only behind a proxy)
 
+import hmac
 import json
 import logging
 import os
 import re
 import threading
 import time
+import unicodedata
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
-from typing import Optional
+from pathlib import Path
+from typing import Literal, Optional
 
 import torch
 from fastapi import FastAPI, HTTPException, Request
@@ -31,6 +34,12 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 MAX_PROMPT_CHARS = 1000
 MAX_TOKENS = 400
+# The web UI sends at most 14 history turns of 1200 characters each (about 20 KB of JSON).
+MAX_HISTORY_TURNS = 40
+MAX_HISTORY_TURN_CHARS = 8000
+MAX_USER_NAME_CHARS = 40
+MAX_BODY_BYTES = 256 * 1024
+SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 engine: Optional[Engine] = None
 
 
@@ -54,6 +63,88 @@ DEFAULT_ORIGINS = "https://tiny-brain.working-ai.workers.dev,http://localhost:80
 origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", DEFAULT_ORIGINS).split(",") if o.strip()]
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=False,
                    allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["*"])
+
+
+# ---------- security headers and request body size limit ----------
+SECURITY_HEADERS = [
+    (b"x-content-type-options", b"nosniff"),
+    (b"x-frame-options", b"DENY"),
+    (b"referrer-policy", b"strict-origin-when-cross-origin"),
+    # Only directives that cannot break the UI's inline and CDN scripts: no framing, no plugins, no <base> hijack.
+    (b"content-security-policy", b"frame-ancestors 'none'; object-src 'none'; base-uri 'self'"),
+]
+
+
+class SecurityMiddleware:
+    """Adds security headers to every response and rejects request bodies over MAX_BODY_BYTES with 413,
+    so an oversized JSON body is never parsed into memory."""
+
+    def __init__(self, asgi_app):
+        self.app = asgi_app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        async def send_with_headers(message):
+            if message["type"] == "http.response.start":
+                headers = list(message.get("headers", []))
+                present = {k.lower() for k, _ in headers}
+                headers.extend((k, v) for k, v in SECURITY_HEADERS if k not in present)
+                message = {**message, "headers": headers}
+            await send(message)
+
+        if scope.get("method") in ("POST", "PUT", "PATCH", "DELETE"):
+            length = None
+            for k, v in scope.get("headers", []):
+                if k.lower() == b"content-length":
+                    length = v
+                    break
+            if length is not None:
+                try:
+                    too_big = int(length) > MAX_BODY_BYTES
+                except ValueError:
+                    too_big = True
+                if too_big:
+                    await self._reject(send_with_headers)
+                    return
+            else:
+                # No Content-Length (chunked upload): read with a cap, then replay the body.
+                body = b""
+                more = True
+                while more:
+                    message = await receive()
+                    if message["type"] == "http.disconnect":
+                        return
+                    body += message.get("body", b"")
+                    if len(body) > MAX_BODY_BYTES:
+                        await self._reject(send_with_headers)
+                        return
+                    more = message.get("more_body", False)
+                replayed = False
+
+                async def replay():
+                    nonlocal replayed
+                    if not replayed:
+                        replayed = True
+                        return {"type": "http.request", "body": body, "more_body": False}
+                    return await receive()
+
+                await self.app(scope, replay, send_with_headers)
+                return
+        await self.app(scope, receive, send_with_headers)
+
+    @staticmethod
+    async def _reject(send):
+        payload = json.dumps({"detail": "Request body too large."}).encode()
+        await send({"type": "http.response.start", "status": 413,
+                    "headers": [(b"content-type", b"application/json"),
+                                (b"content-length", str(len(payload)).encode())]})
+        await send({"type": "http.response.body", "body": payload})
+
+
+app.add_middleware(SecurityMiddleware)
 
 
 # ---------- simple per-IP rate limit ----------
@@ -98,7 +189,9 @@ class SessionStore:
         if self.file:
             try:
                 self.file.parent.mkdir(parents=True, exist_ok=True)
-                self.file.write_text(json.dumps(self.conversations), encoding="utf-8")
+                tmp = self.file.with_suffix(".tmp")
+                tmp.write_text(json.dumps(self.conversations), encoding="utf-8")
+                os.replace(tmp, self.file)
             except Exception:
                 pass
 
@@ -198,6 +291,15 @@ def check_rate_limit(request: Optional[Request]) -> None:
 
 
 # ---------- schemas ----------
+class HistoryTurn(BaseModel):
+    """One prior chat turn. Only user and assistant turns are accepted, so a client cannot inject
+    other roles, and each turn is size-limited."""
+    model_config = ConfigDict(extra="ignore")
+
+    role: Literal["user", "assistant"]
+    content: str = Field(..., max_length=MAX_HISTORY_TURN_CHARS)
+
+
 class GenerateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -208,9 +310,11 @@ class GenerateRequest(BaseModel):
     use_knowledge: bool = Field(default=True, description="Check the knowledge base before using the neural model")
     allow_generated: bool = Field(default=False, description="If no curated answer matches, return the neural model's "
                                                              "generated text instead of a fallback message")
-    history: list[dict] = Field(default_factory=list, description="Prior conversation turns for context")
+    history: list[HistoryTurn] = Field(default_factory=list, max_length=MAX_HISTORY_TURNS,
+                                       description="Prior conversation turns for context")
     session_id: Optional[str] = Field(default=None, description="Client session ID for conversational memory")
-    user_name: Optional[str] = Field(default=None, description="Name of the authenticated user")
+    user_name: Optional[str] = Field(default=None, max_length=200, description="Name of the authenticated user")
+    simple_mode: bool = Field(default=False, description="Return beginner-friendly simplified explanations when available")
 
     @field_validator("prompt")
     @classmethod
@@ -224,9 +328,26 @@ class GenerateRequest(BaseModel):
     def validate_session_id(cls, v: Optional[str]) -> Optional[str]:
         if v is None:
             return None
-        if not (1 <= len(v) <= 64) or not re.match(r"^[A-Za-z0-9_-]+$", v):
+        if not SESSION_ID_RE.match(v):
             raise ValueError("session_id must be 1 to 64 characters from [A-Za-z0-9_-]")
         return v
+
+    @field_validator("user_name")
+    @classmethod
+    def clean_user_name(cls, v: Optional[str]) -> Optional[str]:
+        # The name is echoed into greetings, so keep it to one short line of plain name characters:
+        # no newlines, markdown or markup that could reshape the answer.
+        if v is None:
+            return None
+        # Letters, digits and combining marks (the vowel signs of Hindi and other Indic scripts,
+        # so "Ashu" in Devanagari keeps its matras), plus space . ' -; everything else becomes a space.
+        cleaned = "".join(ch if (ch.isalnum() or unicodedata.category(ch).startswith("M") or ch in " .'-") else " "
+                          for ch in v)
+        cleaned = re.sub(r"\s+", " ", cleaned).strip()[:MAX_USER_NAME_CHARS].strip()
+        return cleaned or None
+
+    def history_dicts(self) -> list[dict]:
+        return [{"role": t.role, "content": t.content} for t in self.history]
 
 
 class GenerateResponse(BaseModel):
@@ -273,12 +394,13 @@ def generate_text(req: GenerateRequest, request: Request):
     check_rate_limit(request)
     # Prefer client-supplied history (carries bucket anchor context & restored older chats),
     # falling back to server session_store for stateless/API callers using session_id alone.
-    hist = req.history
+    hist = req.history_dicts()
     if not hist and req.session_id:
         hist = session_store.get_history(req.session_id, max_turns=CHAT_CONTEXT_TURNS)
     try:
         a = engine.answer(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
-                          req.allow_generated, history=hist, user_name=req.user_name)
+                          req.allow_generated, history=hist, user_name=req.user_name,
+                          simple_mode=req.simple_mode)
     except Exception:
         log.exception("generation failed")
         raise HTTPException(status_code=500, detail="Generation failed. Check the server log.")
@@ -291,7 +413,7 @@ def generate_text(req: GenerateRequest, request: Request):
 def stream_text(req: GenerateRequest, request: Request):
     """Server-sent events: 'data: {"text": ...}' chunks, then 'data: {"done": true, ...metadata}'."""
     check_rate_limit(request)
-    hist = req.history
+    hist = req.history_dicts()
     if not hist and req.session_id:
         hist = session_store.get_history(req.session_id, max_turns=CHAT_CONTEXT_TURNS)
 
@@ -299,7 +421,8 @@ def stream_text(req: GenerateRequest, request: Request):
         try:
             last_ans = None
             for item in engine.stream(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
-                                      req.allow_generated, history=hist, user_name=req.user_name):
+                                      req.allow_generated, history=hist, user_name=req.user_name,
+                                      simple_mode=req.simple_mode):
                 if isinstance(item, Answer):
                     last_ans = item
                     final = _response(req, item).model_dump()
@@ -317,15 +440,32 @@ def stream_text(req: GenerateRequest, request: Request):
 
 
 # ---------- conversation persistence routes ----------
+# A session ID is the only key to a conversation, so it works like a password: knowing it lets
+# you read that chat. The full list therefore must never be public, or anyone could read every
+# user's chats. Listing needs the ADMIN_TOKEN environment variable and a matching X-Admin-Token
+# header; without ADMIN_TOKEN set, listing is disabled.
+def require_admin(request: Request) -> None:
+    expected = os.getenv("ADMIN_TOKEN", "")
+    given = request.headers.get("x-admin-token", "")
+    if not expected or not hmac.compare_digest(given.encode(), expected.encode()):
+        raise HTTPException(status_code=403, detail="Listing conversations requires an admin token.")
+
+
+def require_session_id(session_id: str) -> None:
+    if not SESSION_ID_RE.match(session_id):
+        raise HTTPException(status_code=400, detail="Invalid session_id format")
+
+
 @app.get("/conversations")
-def list_conversations(limit: int = 30):
+def list_conversations(request: Request, limit: int = 30):
+    require_admin(request)
+    limit = max(1, min(limit, SessionStore.MAX_SESSIONS))
     return {"conversations": session_store.list_conversations(limit=limit)}
 
 
 @app.get("/conversations/{session_id}")
 def get_conversation(session_id: str):
-    if not (1 <= len(session_id) <= 64) or not re.match(r"^[A-Za-z0-9_-]+$", session_id):
-        raise HTTPException(status_code=400, detail="Invalid session_id format")
+    require_session_id(session_id)
     c = session_store.get_conversation(session_id)
     if not c:
         return {"id": session_id, "messages": [], "title": "New Conversation"}
@@ -334,6 +474,7 @@ def get_conversation(session_id: str):
 
 @app.delete("/conversations/{session_id}")
 def delete_conversation(session_id: str):
+    require_session_id(session_id)
     if not session_store.delete_conversation(session_id):
         raise HTTPException(status_code=404, detail="Conversation not found")
     return {"status": "deleted", "id": session_id}
@@ -341,44 +482,40 @@ def delete_conversation(session_id: str):
 
 @app.post("/conversations/{session_id}/clear")
 def clear_conversation(session_id: str):
+    require_session_id(session_id)
     session_store.clear_conversation(session_id)
     return {"status": "cleared", "id": session_id}
 
 
+# This server has no user database, so it cannot check passwords. The old handlers returned a
+# token for any email and any password, which let anyone "sign in" as anyone. They now answer
+# 501 Not Implemented; the web UI treats 501 as "accounts not configured" and uses its local
+# offline accounts, which do check the password.
+ACCOUNTS_NOT_CONFIGURED = "Accounts are not configured on this server."
+
+
+# Request shapes for a future real account backend (the web UI already enforces the same rules).
 class AuthSignupRequest(BaseModel):
     model_config = ConfigDict(extra="ignore")
-    email: str
-    password: str = Field(..., min_length=6)
-    name: Optional[str] = None
+    email: str = Field(..., max_length=254)
+    password: str = Field(..., min_length=6, max_length=256)
+    name: Optional[str] = Field(default=None, max_length=100)
 
 
 class AuthSigninRequest(BaseModel):
     model_config = ConfigDict(extra="ignore")
-    email: str
-    password: str = Field(..., min_length=6)
+    email: str = Field(..., max_length=254)
+    password: str = Field(..., min_length=6, max_length=256)
 
 
-@app.post("/auth/signup")
-def auth_signup(req: AuthSignupRequest):
-    display_name = req.name.strip() if req.name and req.name.strip() else req.email.split("@")[0]
-    token = f"tok_{int(time.time())}_{os.urandom(6).hex()}"
-    return {
-        "access_token": token,
-        "token": token,
-        "user": {"email": req.email.lower(), "name": display_name},
-        "message": "Account created successfully."
-    }
+@app.post("/auth/signup", status_code=501)
+def auth_signup():
+    raise HTTPException(status_code=501, detail=ACCOUNTS_NOT_CONFIGURED)
 
 
-@app.post("/auth/signin")
-def auth_signin(req: AuthSigninRequest):
-    display_name = req.email.split("@")[0]
-    token = f"tok_{int(time.time())}_{os.urandom(6).hex()}"
-    return {
-        "access_token": token,
-        "token": token,
-        "user": {"email": req.email.lower(), "name": display_name}
-    }
+@app.post("/auth/signin", status_code=501)
+def auth_signin():
+    raise HTTPException(status_code=501, detail=ACCOUNTS_NOT_CONFIGURED)
 
 
 @app.post("/auth/signout")

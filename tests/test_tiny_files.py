@@ -131,3 +131,20 @@ def test_pdf_generates_valid_multipage_pdf():
     # Verify recorded xref offset actually points to 'xref\n'
     m_off = int(text.split("startxref\n")[1].split("\n")[0])
     assert text[m_off:m_off + 5] == "xref\n"
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
+def test_docx_and_pdf_clean_tables_and_links():
+    raw = _run_tiny_files("""
+    const md = "## Portal Summary\\n| Name | Site |\\n| :--- | :--- |\\n| [UIDAI](https://uidai.gov.in) | Aadhaar |\\n---";
+    const docx = Array.from(TinyFiles.buildDocxBytes(md, "Guide"));
+    const pdf = Array.from(TinyFiles.buildPdfBytes(md, "Guide"));
+    console.log(JSON.stringify({ docx, pdf }));
+    """)
+    with zipfile.ZipFile(io.BytesIO(bytes(raw["docx"])), "r") as zf:
+        doc_xml = zf.read("word/document.xml").decode("utf-8")
+        assert "UIDAI (https://uidai.gov.in)" in doc_xml
+        assert ":---" not in doc_xml
+    pdf_txt = bytes(raw["pdf"]).decode("latin1")
+    assert "UIDAI \\(https://uidai.gov.in\\)" in pdf_txt
+    assert ":---" not in pdf_txt

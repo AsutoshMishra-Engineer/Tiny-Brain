@@ -1,0 +1,446 @@
+# India Economy, PSUs, Science/Defence/Medical Institutions, Revolutions, Banking, and National Missions.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: What are Maharatna, Navratna, and Miniratna PSUs in India?
+Tiny Brain: The Department of Public Enterprises (Ministry of Finance) classifies Central Public Sector Enterprises (CPSEs) into Maharatna, Navratna, and Miniratna categories based on turnover, net worth, profit track record, and global presence. Top tiers enjoy greater board autonomy for capital expenditure and joint ventures.
+
+Human: Give examples of Maharatna companies in India.
+Tiny Brain: Major Maharatna CPSEs in India include ONGC, Indian Oil (IOCL), NTPC, Coal India (CIL), SAIL, BHEL, GAIL, BPCL, HPCL, Power Grid Corporation (PGCIL), REC, PFC, and Oil India.
+
+Human: What is ONGC in India?
+Tiny Brain: Oil and Natural Gas Corporation (ONGC), headquartered in New Delhi under the Ministry of Petroleum and Natural Gas, is India's largest government-owned crude oil and natural gas exploration and production company.
+
+Human: What is NTPC in India?
+Tiny Brain: NTPC Limited (originally National Thermal Power Corporation), headquartered in New Delhi under the Ministry of Power, is India's largest electricity utility generating thermal, hydro, and fast-growing solar power nationwide.
+
+Human: What is Coal India Limited (CIL)?
+Tiny Brain: Coal India Limited (CIL), headquartered in Kolkata under the Ministry of Coal, is a Maharatna PSU and the world's largest state-owned coal producer supplying fuel across India's power and industrial sectors.
+
+Human: What is Power Grid Corporation of India (PGCIL)?
+Tiny Brain: Power Grid Corporation of India (POWERGRID), headquartered in Gurugram, is a Maharatna PSU managing India's unified interstate national electricity transmission grid ("One Nation, One Grid, One Frequency").
+
+Human: What is Hindustan Aeronautics Limited (HAL)?
+Tiny Brain: Hindustan Aeronautics Limited (HAL), headquartered in Bengaluru under the Ministry of Defence, designs, manufactures, and upgrades Indian military aircraft and helicopters including LCA Tejas, LCH Prachand, ALH Dhruv, and HTT-40 trainers.
+
+Human: What is Mazagon Dock, Cochin Shipyard, and Garden Reach Shipbuilders?
+Tiny Brain: Mazagon Dock Shipbuilders (Mumbai), Garden Reach Shipbuilders (Kolkata), Goa Shipyard, and Cochin Shipyard (Kochi, builder of INS Vikrant, India's first indigenously built aircraft carrier) are India's premier public-sector shipbuilding yards.
+
+Human: What is Defence Research and Development Organisation (DRDO) known for?
+Tiny Brain: DRDO (`drdo.gov.in`), formed in 1958 under the Ministry of Defence, develops indigenous Indian defence systems including the Agni, Prithvi, Akash, and BrahMos (Indo-Russian JV) missiles, Arjun tanks, Pinaka rockets, radars, and sonar.
+
+Human: What is CSIR in India and how many labs does it have?
+Tiny Brain: The Council of Scientific and Industrial Research (CSIR, `csir.res.in`), founded in 1942 under the Ministry of Science and Technology, runs 37 national laboratories across India driving research in pharmaceuticals, aerospace, chemicals, leather, glass, genomics, and engineering.
+
+Human: What is ICMR in India?
+Tiny Brain: The Indian Council of Medical Research (ICMR, `icmr.gov.in`), headquartered in New Delhi under the Ministry of Health and Family Welfare, is India's apex body for formulating, coordinating, and promoting biomedical and public health research.
+
+Human: What is National Institute of Virology (NIV) in India?
+Tiny Brain: ICMR-National Institute of Virology (NIV), located in Pune (Maharashtra), is India's apex viral-research laboratory housing Biosafety Level-4 (BSL-4) facilities for outbreak surveillance, diagnostic kits, and vaccine research.
+
+Human: What is Central Drugs Standard Control Organisation (CDSCO) in India?
+Tiny Brain: CDSCO (`cdsco.gov.in`), headed by the Drugs Controller General of India (DCGI) under MoHFW, is India's national regulatory authority approving new drugs, clinical trials, medical devices, cosmetics, and imported pharmaceuticals under the Drugs and Cosmetics Act.
+
+Human: What is Jan Aushadhi Kendra (PMBJP) in India?
+Tiny Brain: Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP, `janaushadhi.gov.in`), run by BPPI under the Department of Pharmaceuticals, provides quality unbranded generic medicines and surgical items at significantly lower prices through dedicated Jan Aushadhi Kendras nationwide.
+
+Human: What is Green Revolution in India and who led it?
+Tiny Brain: India's Green Revolution (late 1960s), pioneered scientifically in India by Dr. M. S. Swaminathan alongside Norman Borlaug's dwarf wheat seeds, introduced high-yielding wheat and rice varieties, irrigation, and fertilisers, turning India food-grain self-sufficient.
+
+Human: What are the Blue, Yellow, Pink, and Golden Revolutions in Indian agriculture?
+Tiny Brain: In Indian agricultural development, the Blue Revolution boosted fisheries and aquaculture, Yellow Revolution boosted oilseeds (such as mustard and groundnut), Pink Revolution covers onions/prawns/meat processing, and Golden Revolution boosted horticulture and honey production.
+
+Human: What is Minimum Support Price (MSP) in India?
+Tiny Brain: MSP (Minimum Support Price) is a floor price announced by the Government of India before sowing seasons (for over 20 mandated crops, recommended by CACP) to shield Indian farmers against sharp harvest-time price crashes.
+
+Human: What is e-NAM (National Agriculture Market) in India?
+Tiny Brain: e-NAM (`enam.gov.in`) is a pan-India electronic agricultural trading portal launched by the Ministry of Agriculture linking regulated APMC mandis online so farmers gain transparent price discovery and wider buyers.
+
+Human: What is NABARD in India?
+Tiny Brain: National Bank for Agriculture and Rural Development (NABARD, `nabard.org`), established in 1982 on the Shivaraman Committee's recommendation and headquartered in Mumbai, is India's apex development bank supporting agriculture, rural infrastructure (RIDF), cooperatives, and Self-Help Groups.
+
+Human: What is SIDBI in India?
+Tiny Brain: Small Industries Development Bank of India (SIDBI, `sidbi.in`), established in 1990 and headquartered in Lucknow, is India's principal financial institution promoting, financing, and developing MSMEs across India.
+
+Human: What is EXIM Bank of India?
+Tiny Brain: Export-Import Bank of India (India Exim Bank), established in 1982 and headquartered in Mumbai, finances and promotes India's international trade, overseas infrastructure lines of credit, and exporter competitiveness.
+
+Human: What is IRDAI in India?
+Tiny Brain: The Insurance Regulatory and Development Authority of India (IRDAI, `irdai.gov.in`), headquartered in Hyderabad, is the statutory regulator under the Insurance Act overseeing life, health, and motor insurance companies and protecting policyholders in India.
+
+Human: What is PFRDA in India?
+Tiny Brain: The Pension Fund Regulatory and Development Authority (PFRDA, `pfrda.org.in`), headquartered in New Delhi under the Ministry of Finance, regulates and promotes pension architecture across India including the National Pension System (NPS) and Atal Pension Yojana (APY).
+
+Human: What is TRAI in India?
+Tiny Brain: The Telecom Regulatory Authority of India (TRAI, `trai.gov.in`), established in 1997, is India's independent statutory telecom and broadcasting regulator overseeing tariff fairness, Mobile Number Portability (MNP), spectrum recommendations, and anti-spam DND rules.
+
+Human: What is Competition Commission of India (CCI)?
+Tiny Brain: Established under the Competition Act, 2002 (`cci.gov.in`), the Competition Commission of India (CCI) prevents anti-competitive cartels, abuse of market dominance, and harmful mergers to protect fair competition and Indian consumers.
+
+Human: What is NASSCOM vs MeitY Startup Hub?
+Tiny Brain: NASSCOM is India's non-profit industry association representing software, IT services, and BPO firms, whereas MeitY Startup Hub (`meitystartuphub.in`) is a Government of India initiative connecting deep-tech startups to incubators, grants, and SAMRIDH accelerators.
+
+Human: What is Reserve Bank of India's Digital Rupee (e-Rupee / CBDC)?
+Tiny Brain: The Digital Rupee (e-Rupee / Central Bank Digital Currency) is legal tender issued directly in digital token form by the Reserve Bank of India (RBI), piloted for wholesale interbank settlement and retail P2P/P2M payments via participating Indian banks.
+
+Human: What is Cash Reserve Ratio (CRR) and Statutory Liquidity Ratio (SLR) in India?
+Tiny Brain: Under RBI rules, CRR is the mandatory share of a bank's Net Demand and Time Liabilities (NDTL) kept purely in cash with the RBI earning no interest, while SLR is the share banks must hold internally in liquid cash, gold, or approved government securities.
+
+Human: What is Fiscal Deficit and Revenue Deficit in the Union Budget of India?
+Tiny Brain: In India's Union Budget, Fiscal Deficit is total government expenditure minus total receipts excluding borrowings (indicating total borrowing need), whereas Revenue Deficit is revenue expenditure minus revenue receipts (measuring day-to-day operational shortfall).
+
+Human: What is the difference between Direct Tax and Indirect Tax in India?
+Tiny Brain: Direct taxes like Personal Income Tax and Corporate Tax are paid directly by the earning person or company to the Central Government (`incometax.gov.in`), while indirect taxes like GST and Customs Duty are collected on goods and services and passed on through transactions.
+
+Human: What is TDS (Tax Deducted at Source) in India?
+Tiny Brain: TDS (Tax Deducted at Source) requires payers of salaries, interest, rent, or professional fees above specified thresholds in India to deduct a prescribed tax percentage upfront and deposit it against the recipient's PAN, verifiable in Form 26AS and AIS.
+
+Human: What is CIBIL / Credit Score in India?
+Tiny Brain: In India, RBI-licensed credit bureaus (TransUnion CIBIL, Experian, Equifax, CRIF High Mark) compute a 300-to-900 credit score reflecting repayment history and credit utilisation, helping banks evaluate home, education, and personal loan applications.
+
+Human: What is Mudra Loan (PMMY) in India?
+Tiny Brain: Pradhan Mantri Mudra Yojana (PMMY, `mudra.org.in`) facilitates collateral-free micro-enterprise credit through Indian banks and NBFCs for non-farm small businesses across tiered categories (Shishu, Kishor, Tarun, and Tarun Plus).
+
+Human: What is Stand-Up India Scheme?
+Tiny Brain: Stand-Up India (`standupmitra.in`), overseen by the Department of Financial Services and SIDBI, facilitates bank loans between Rs. 10 lakh and Rs. 1 crore to at least one Scheduled Caste/Scheduled Tribe borrower and one woman borrower per bank branch for setting up greenfield enterprises.
+
+Human: What is Production Linked Incentive (PLI) Scheme in India?
+Tiny Brain: The PLI (Production Linked Incentive) scheme provides graded financial incentives on incremental domestic sales across sectors such as mobile phones, electronics, semiconductors, solar PV, drones, pharmaceuticals, and EV batteries to boost manufacturing in India.
+
+Human: What is Make in India initiative?
+Tiny Brain: Launched in September 2014 by the Department for Promotion of Industry and Internal Trade (DPIIT), Make in India focuses on improving ease of doing business, building industrial corridors, modernising logistics, and scaling domestic manufacturing across strategic sectors.
+
+Human: What is India Semiconductor Mission (ISM)?
+Tiny Brain: India Semiconductor Mission (`ism.gov.in`), a specialised division within Digital India Corporation under MeitY, drives domestic semiconductor wafer fabs, OSAT/ATMP assembly plants, and chip design talent across India.
+
+Human: What is BHASHINI in India?
+Tiny Brain: BHASHINI (`bhashini.gov.in`, National Language Translation Mission under MeitY) builds open AI voice, speech-to-text, and translation datasets across all 22 scheduled Indian languages so citizens can access digital services in their native tongue.
+
+Human: What is ONGC vs GAIL vs Indian Oil difference?
+Tiny Brain: ONGC focuses primarily on upstream crude oil and natural gas exploration and drilling, Indian Oil (IOCL) leads downstream refining and petrol-pump fuel retail, and GAIL India leads natural gas pipeline transmission, LPG, and petrochemicals across India.
+
+Human: What is BharatNet in India?
+Tiny Brain: BharatNet (`bbnl.nic.in`), implemented under the Department of Telecommunications, is India's national rural optical-fibre infrastructure project connecting Gram Panchayats across the country with high-speed broadband.
+
+Human: What is PM-WANI Wi-Fi network in India?
+Tiny Brain: PM-WANI (Prime Minister's Wi-Fi Access Network Interface) is a DoT framework enabling small kirana shops and Public Data Offices (PDOs) across India to resell affordable public Wi-Fi broadband without heavy licensing hurdles.
+
+Human: What is Kisan Credit Card (KCC) in India?
+Tiny Brain: Introduced in 1998 via RBI and NABARD, the Kisan Credit Card (KCC) gives Indian farmers, dairy owners, and fishers timely short-term institutional credit at subsidised interest rates for seeds, fertilisers, equipment, and crop expenses.
+
+Human: What is Pradhan Mantri Fasal Bima Yojana (PMFBY)?
+Tiny Brain: PMFBY (`pmfby.gov.in`) is the Government of India's flagship crop insurance scheme protecting farmers against yield losses caused by unseasonal rain, hailstorms, droughts, and post-harvest cyclones at capped farmer premium shares.
+
+Human: What is MGNREGA (Mahatma Gandhi NREGA) in India?
+Tiny Brain: Enacted under the 2005 Act (`nrega.nic.in`), MGNREGA guarantees 100 days of unskilled wage employment per financial year to adult members of rural Indian households who volunteer for public-works asset creation such as water conservation and rural roads.
+
+Human: What is National Food Security Act (NFSA) and Ration Card in India?
+Tiny Brain: The National Food Security Act, 2013 legally entitles eligible priority and Antyodaya households across India to subsidised foodgrains via Fair Price Shops under the Targeted Public Distribution System, now portable nationwide through One Nation One Ration Card (ONORC).
+
+Human: What is PM GatiShakti National Master Plan?
+Tiny Brain: PM GatiShakti (`pmgatishakti.gov.in`) is a GIS-enabled multi-modal infrastructure planning portal uniting Indian ministries (Railways, Highways, Ports, Telecom, Energy) on one digital map to eliminate project delays and lower logistics costs.
+
+Human: What is GST Council in India and who heads it?
+Tiny Brain: Constituted under Article 279A of the Constitution, the GST Council is a federal body chaired by the Union Finance Minister with State Finance Ministers as members, deciding GST tax slabs, exemptions, and rules by consensus or three-fourths weighted majority.
+
+Human: What is Monetary Policy Committee (MPC) in India?
+Tiny Brain: Created under the amended RBI Act, 1934, the six-member Monetary Policy Committee (three from RBI led by the Governor, three appointed by the Government of India) sets India's benchmark Repo Rate every two months to keep CPI inflation within the mandated target band.
+
+Human: What is Headline Inflation (CPI) vs Wholesale Inflation (WPI) in India?
+Tiny Brain: CPI (Consumer Price Index, published monthly by NSO/MoSPI) measures retail price changes paid directly by Indian households for food, fuel, and services and guides RBI policy, whereas WPI (published by DPIIT) tracks bulk producer-level goods prices excluding services.
+
+Human: What is GDP vs GNP in Indian national accounts?
+Tiny Brain: Gross Domestic Product (GDP, compiled by MoSPI's NSO) measures the total value of final goods and services produced strictly within India's geographical borders, while GNP adjusts GDP for net factor income earned abroad by Indian residents minus foreign earnings remitted out.
+
+Human: What is NIFTY Next 50 vs SENSEX vs Bank Nifty?
+Tiny Brain: BSE SENSEX tracks 30 large BSE stocks, NIFTY 50 tracks the top 50 NSE companies, NIFTY Next 50 tracks the 51st-to-100th large-cap companies on NSE, and Bank Nifty tracks major liquid banking stocks on NSE.
+
+Human: What is ASBA in Indian IPO applications?
+Tiny Brain: ASBA (Application Supported by Blocked Amount), mandated by SEBI (`sebi.gov.in`), blocks IPO bid money safely inside an investor's own savings bank account (or via UPI mandate) and debits funds only to the extent shares are actually allotted.
+
+Human: What is Demat Account vs Trading Account in India?
+Tiny Brain: In India's stock markets, a Demat (Dematerialised) account held with NSDL or CDSL stores electronic shares and bonds safely, while a Trading account with a SEBI-registered broker places buy and sell orders on NSE or BSE.
+
+Human: What is Sovereign Gold Bond (SGB) vs Gold ETF in India?
+Tiny Brain: Sovereign Gold Bonds (issued in tranches by RBI on behalf of Government of India) track 24K gold prices in gram denominations with an added fixed annual interest coupon, whereas Gold ETFs are SEBI-regulated mutual-fund units traded live on stock exchanges backed by physical gold.
+
+Human: What is Form 16 vs Form 26AS vs AIS in Indian Income Tax?
+Tiny Brain: Form 16 is an employer-issued TDS salary certificate, Form 26AS lists consolidated tax credits/TDS against your PAN, and AIS (Annual Information Statement) on `incometax.gov.in` displays comprehensive interest, dividend, securities, and high-value transactions before ITR filing.
+
+Human: What is ITR-1 (Sahaj) vs ITR-2 vs ITR-3 vs ITR-4 in India?
+Tiny Brain: On `incometax.gov.in`, ITR-1 (Sahaj) is for resident individuals with salary/one house/interest income up to Rs. 50 lakh without capital gains, ITR-2 covers capital gains or multiple properties without business income, ITR-3 applies to active business/profession profits, and ITR-4 (Sugam) covers presumptive taxation.
+
+Human: What is Pradhan Mantri Awas Yojana (PMAY) in India?
+Tiny Brain: PMAY (Urban and Gramin, `pmaymis.gov.in` and `pmayg.nic.in`) is a Government of India mission offering central financial assistance and interest subsidies to help eligible economically weaker and low-income families construct or acquire pucca houses with basic amenities.
+
+Human: What is Swachh Bharat Mission (SBM) in India?
+Tiny Brain: Launched on 2 October 2014 under the Ministry of Housing and Urban Affairs (Urban) and Ministry of Jal Shakti (Gramin), Swachh Bharat Mission drives universal toilet access, Open Defecation Free (ODF/ODF+) sustainability, and scientific municipal solid-liquid waste management across India.
+
+Human: What is Mission LiFE launched by India?
+Tiny Brain: Mission LiFE (Lifestyle for Environment), introduced by India and supported globally with UNEP, encourages mindful everyday citizen actions (`missionlife-moefcc.nic.in`) such as saving water and electricity, reducing single-use plastics, and adopting sustainable mobility.
+
+Human: What is Smart Cities Mission in India?
+Tiny Brain: Launched by MoHUA (`smartcities.gov.in`), the Smart Cities Mission upgraded 100 selected Indian cities through Integrated Command and Control Centres (ICCC), smart traffic, urban sanitation, public spaces, and water metering.
+
+Human: What is AMRUT scheme in Indian cities?
+Tiny Brain: AMRUT (Atal Mission for Rejuvenation and Urban Transformation, `amrut.gov.in`) funds piped water supply, sewerage, septage management, urban parks, and stormwater drainage across hundreds of Indian cities and towns.
+
+Human: What is Atal Innovation Mission (AIM) in India?
+Tiny Brain: Set up under NITI Aayog (`aim.gov.in`), Atal Innovation Mission builds Atal Tinkering Labs (ATLs) with 3D printers, robotics, and IoT kits in Indian schools alongside Atal Incubation Centres (AICs) for college and deep-tech startups.
+
+Human: What is Smart India Hackathon (SIH)?
+Tiny Brain: Organised annually by the Ministry of Education's Innovation Cell (MIC) and AICTE (`sih.gov.in`), Smart India Hackathon challenges Indian college and school students nationwide to build software and hardware solutions for real problem statements submitted by GoI ministries and industry.
+
+Human: What is National Digital Library of India (NDLI)?
+Tiny Brain: Developed by IIT Kharagpur under the Ministry of Education (`ndl.iitkgp.ac.in`), the National Digital Library of India provides free unified access to millions of academic textbooks, thesis papers, audio lectures, and NCERT/exam preparation materials across Indian languages.
+
+Human: What is Shodhganga in Indian higher education?
+Tiny Brain: Maintained by INFLIBNET Centre (UGC, `shodhganga.inflibnet.ac.in`), Shodhganga is India's official open-access digital repository storing full-text doctoral (PhD) theses submitted to Indian universities.
+
+Human: What is National Testing Agency (NTA) in India?
+Tiny Brain: Established by the Ministry of Education (`nta.ac.in`), the National Testing Agency (NTA) is India's autonomous national examination body conducting transparent computer-based and OMR admissions tests including JEE Main, NEET-UG, CUET, UGC-NET, and CMAT.
+
+Human: What is NIRF Ranking in India?
+Tiny Brain: The National Institutional Ranking Framework (`nirfindia.org`), launched by the Ministry of Education, ranks Indian universities, engineering, medical, management, law, and pharmacy colleges annually on Teaching, Research, Graduation Outcomes, Inclusivity, and Perception.
+
+Human: What is NAAC accreditation in India?
+Tiny Brain: The National Assessment and Accreditation Council (NAAC, `naac.gov.in`), an autonomous body of UGC headquartered in Bengaluru, evaluates and grades Indian higher-education institutions (such as A++, A+, A) based on curriculum, research, infrastructure, and governance quality.
+
+Human: What is National Sports University and Khelo India?
+Tiny Brain: Khelo India (`kheloindia.gov.in`) by the Ministry of Youth Affairs and Sports spots grassroots athletes across India and funds sports academies and scholarships, complemented by the National Sports University established in Imphal, Manipur.
+
+Human: What is India's National Telemedicine Service eSanjeevani?
+Tiny Brain: eSanjeevani (`esanjeevani.mohfw.gov.in`), built by C-DAC Mohali for the Ministry of Health and Family Welfare, is the Government of India's free national telemedicine platform offering both doctor-to-doctor (Ayushman Arogya Mandir) and direct citizen-to-doctor video OPD consultations.
+
+Human: What is U-WIN portal for vaccination in India?
+Tiny Brain: Modeled on CoWIN by MoHFW, the U-WIN portal digitises India's Universal Immunisation Programme (UIP), tracking free routine vaccinations for pregnant mothers and children nationwide and issuing portable QR vaccination certificates.
+
+Human: What is PM Vishwakarma Scheme in India?
+Tiny Brain: Launched by the Ministry of MSME (`pmvishwakarma.gov.in`), PM Vishwakarma supports traditional Indian artisans and craftspeople across 18 trades (carpenters, blacksmiths, potters, goldsmiths, tailors, masons) with PM Vishwakarma recognition, toolkit incentives, skill training, and low-interest enterprise credit.
+
+Human: What is PM SVANidhi Scheme for street vendors in India?
+Tiny Brain: PM Street Vendor's AtmaNirbhar Nidhi (`pmsvanidhi.mohua.gov.in`) provides collateral-free working-capital micro-loans to urban street vendors in India, rewarding timely repayment and UPI digital transactions with interest subsidies and higher subsequent loan slabs.
+
+Human: What is National Logistics Policy (NLP) in India?
+Tiny Brain: Launched by the Department for Promotion of Industry and Internal Trade (`dpiit.gov.in`), India's National Logistics Policy integrates Unified Logistics Interface Platform (ULIP) and PM GatiShakti to cut freight turnaround times and bring India's logistics cost closer to global benchmarks.
+
+Human: What is ULIP (Unified Logistics Interface Platform) in India?
+Tiny Brain: Built under the National Logistics Policy, ULIP integrates real-time APIs across Indian ports (PCS), Indian Railways (FOIS), road transport (Vahan/FASTag), aviation cargo, and customs (ICEGATE) so shippers track multi-modal cargo on one portal.
+
+Human: What is ICEGATE in Indian Customs?
+Tiny Brain: ICEGATE (`icegate.gov.in`) is the official e-commerce and electronic data interchange portal of the Central Board of Indirect Taxes and Customs (CBIC), handling online Bills of Entry, Shipping Bills, duty payments, and customs clearances across Indian ports and airports.
+
+Human: What is Directorate General of Foreign Trade (DGFT) in India?
+Tiny Brain: DGFT (`dgft.gov.in`), under the Ministry of Commerce and Industry, formulates and implements India's Foreign Trade Policy, issues Importer-Exporter Codes (IEC), and administers export promotion schemes online.
+
+Human: What is APEDA and MPEDA in Indian agricultural exports?
+Tiny Brain: APEDA (`apeda.gov.in`) promotes India's exports of basmati rice, fruits, vegetables, dairy, and processed food, while MPEDA (`mpeda.gov.in`, headquartered in Kochi) promotes India's marine and seafood exports under the Ministry of Commerce and Industry.
+
+Human: What is Bureau of Energy Efficiency (BEE) Star Rating in India?
+Tiny Brain: Run by the Bureau of Energy Efficiency (`beeindia.gov.in`) under the Ministry of Power, the 1-to-5 Star Energy Label on air conditioners, refrigerators, fans, and motors helps Indian households compare electricity efficiency before purchasing appliances.
+
+Human: What is National Knowledge Network (NKN) in India?
+Tiny Brain: Operated by NIC under MeitY (`nkn.gov.in`), the National Knowledge Network connects over 1,700 Indian universities, IITs, IISc, CSIR/DRDO labs, and medical institutes over an ultra-high-speed optical backbone for collaborative research and virtual classrooms.
+
+Human: What is C-DAC in India?
+Tiny Brain: Centre for Development of Advanced Computing (C-DAC, `cdac.in`), headquartered in Pune under MeitY, built India's PARAM supercomputers, GIST Indian-language computing scripts, and national platforms including eSanjeevani and BOSS Linux.
+
+Human: What is PARAM Siddhi and AIRAWAT in Indian supercomputing?
+Tiny Brain: Built under India's National Supercomputing Mission (led by C-DAC and IISc), PARAM supercomputers such as PARAM Siddhi-AI and the AIRAWAT AI supercomputer installed at C-DAC Pune power climate modelling, drug discovery, and Indian-language AI research.
+
+Human: What is BOSS Linux (Bharat Operating System Solutions)?
+Tiny Brain: Developed by C-DAC in India, BOSS Linux is an open-source Debian-based desktop and server operating system customised with support for Indian regional scripts and government office security standards.
+
+Human: What is NIC (National Informatics Centre) in India?
+Tiny Brain: Established in 1976 under MeitY (`nic.in`), the National Informatics Centre (NIC) builds and hosts core e-Governance digital infrastructure for Central and State Governments, District Collectorates (`nic.in` / `gov.in`), eCourts, Parivahan, and eHospital.
+
+Human: What is eCourts Services in India?
+Tiny Brain: Managed by the Supreme Court's e-Committee and the Department of Justice (`ecourts.gov.in`), eCourts lets Indian citizens and lawyers search case status, daily cause lists, orders, and virtual-court traffic challans across District and High Courts nationwide.
+
+Human: What is NALSA and Legal Aid Helpline 15100 in India?
+Tiny Brain: Established under the Legal Services Authorities Act, 1987 (`nalsa.gov.in`), the National Legal Services Authority (NALSA) provides free legal aid and Lok Adalat dispute resolution to eligible weaker sections, women, children, SC/ST citizens, and low-income residents via helpline 15100.
+
+Human: What is Lok Adalat in India?
+Tiny Brain: Organised by Legal Services Authorities across India, Lok Adalats are alternative dispute resolution forums where pending or pre-litigation civil, compoundable criminal, motor-accident, and utility cases are settled amicably with zero court fees and binding final awards.
+
+Human: What is Gram Nyayalaya in India?
+Tiny Brain: Created under the Gram Nyayalayas Act, 2008, Gram Nyayalayas are mobile rural village courts established at intermediate panchayat headquarters to bring affordable civil and minor criminal justice close to rural Indian citizens.
+
+Human: What is e-Shram portal in India?
+Tiny Brain: Launched by the Ministry of Labour and Employment (`eshram.gov.in`), e-Shram is India's national database of unorganised workers (construction, gig, domestic, migrant, agricultural workers), issuing a 12-digit Universal Account Number (UAN) e-Shram card to connect workers with social security schemes.
+
+Human: What is Shram Suvidha Portal in India?
+Tiny Brain: Managed by the Ministry of Labour and Employment (`shramsuvidha.gov.in`), Shram Suvidha provides Indian employers a unified Labour Identification Number (LIN) and online EPFO/ESIC compliance inspection reporting.
+
+Human: What is ESIC (Employees State Insurance Corporation) in India?
+Tiny Brain: ESIC (`esic.gov.in`), under the Ministry of Labour and Employment, operates India's statutory social-security health and cash-benefit scheme for eligible salaried workers and their dependants at ESIC hospitals and dispensaries.
+
+Human: What is National Career Service (NCS) portal in India?
+Tiny Brain: Operated by the Ministry of Labour and Employment (`ncs.gov.in`), the National Career Service portal connects Indian job seekers, fresh graduates, employers, local service providers, and career counsellors for verified jobs and job-fair listings at zero fee.
+
+Human: What is India's Minimum Wages vs Code on Wages?
+Tiny Brain: Passed by Parliament in 2019, the Code on Wages subsumes four central labour laws (Minimum Wages Act, Payment of Wages Act, Payment of Bonus Act, Equal Remuneration Act) to unify timely wage rules, gender wage equality, and statutory floor wages across India.
+
+Human: What is FSSAI Eat Right India movement?
+Tiny Brain: Spearheaded by FSSAI (`eatrightindia.gov.in`), Eat Right India promotes safe food handling, hygiene ratings at street-food hubs, fortification of staples, and cutting excess trans fats, salt, and sugar across Indian diets.
+
+Human: What is Agmark vs ISI Mark vs FPO vs FSSAI Mark in India?
+Tiny Brain: In India, FSSAI mark certifies food-business hygiene registration, AGMARK certifies graded agricultural produce like honey, pulses, and spices, FPO mark certifies processed fruit products, and the BIS ISI mark certifies industrial/electrical product safety standards.
+
+Human: What is Hallmark (HUID) on gold jewellery in India?
+Tiny Brain: Administered by the Bureau of Indian Standards (BIS, `bis.gov.in`), mandatory gold hallmarking in India stamps jewellery with the BIS triangle logo, carat fineness (such as 22K916 or 18K750), and a unique 6-digit alphanumeric HUID code verifiable on the BIS Care app.
+
+Human: What is National Consumer Disputes Redressal Commission (NCDRC)?
+Tiny Brain: Established under the Consumer Protection Act (`ncdrc.nic.in`), NCDRC in New Delhi is India's apex quasi-judicial consumer commission hearing appeals and high-value consumer complaints above State and District Consumer Commissions.
+
+Human: What is Insolvency and Bankruptcy Code (IBC) in India?
+Tiny Brain: Enacted in 2016 and overseen by IBBI (`ibbi.gov.in`), the Insolvency and Bankruptcy Code (IBC) provides a time-bound legal framework through NCLT and NCLAT to resolve distressed corporate insolvencies cleanly and protect creditors.
+
+Human: What is NCLT and NCLAT in Indian corporate law?
+Tiny Brain: National Company Law Tribunal (NCLT) and its appellate body NCLAT (`nclat.nic.in`) are quasi-judicial bodies constituted under the Companies Act, 2013 handling corporate restructuring, mergers, oppression disputes, and IBC insolvency proceedings across India.
+
+Human: What is Ministry of Corporate Affairs (MCA) V3 portal?
+Tiny Brain: The Ministry of Corporate Affairs (`mca.gov.in`) regulates Indian companies and LLPs under the Companies Act, 2013 and LLP Act, 2008, providing digital incorporation (SPICe+), CIN lookup, and statutory annual compliance filings online.
+
+Human: What is DIN and CIN in Indian company law?
+Tiny Brain: Issued by the Ministry of Corporate Affairs (`mca.gov.in`), a DIN (Director Identification Number) uniquely identifies every company director in India, while a CIN (Corporate Identity Number) is a 21-digit code uniquely identifying every registered company.
+
+Human: What is MSME SAMADHAAN portal in India?
+Tiny Brain: Operated by the Ministry of MSME (`samadhaan.msme.gov.in`), MSME Samadhaan enables registered micro and small Indian enterprises to file online applications against delayed buyer payments beyond 45 days before Micro and Small Enterprise Facilitation Councils (MSEFC).
+
+Human: What is GeM (Government e-Marketplace) in India?
+Tiny Brain: Government e-Marketplace (`gem.gov.in`) is India's unified public procurement portal where Central and State Government departments and PSUs purchase goods and services transparently online, boosting startup and MSME sellers.
+
+Human: What is National Single Window System (NSWS) in India?
+Tiny Brain: Developed by DPIIT (`nsws.gov.in`), India's National Single Window System provides investors and businesses a single online hub to identify and apply for central ministry and state industrial clearances and registrations.
+
+Human: What is Invest India?
+Tiny Brain: Set up under the Department for Promotion of Industry and Internal Trade (`investindia.gov.in`), Invest India serves as the Government of India's national investment promotion and facilitation agency guiding domestic and global manufacturing projects across Indian states.
+
+Human: What is Pradhan Mantri Kaushal Vikas Yojana (PMKVY)?
+Tiny Brain: Implemented by NSDC under MSDE (`pmkvyofficial.org`), PMKVY trains Indian youth in short-term industry-aligned vocational skills and Recognition of Prior Learning (RPL) with standardised assessment and certification.
+
+Human: What is National Apprenticeship Promotion Scheme (NAPS) in India?
+Tiny Brain: Managed by MSDE (`apprenticeshipindia.gov.in`), NAPS promotes on-the-job industrial training by sharing stipend support with employers who train Indian youth under the Apprentices Act, 1961.
+
+Human: What is Rashtriya Gokul Mission in India?
+Tiny Brain: Operated by the Department of Animal Husbandry and Dairying (`dahd.nic.in`), Rashtriya Gokul Mission conserves and genetically upgrades indigenous Indian cattle breeds (such as Gir, Sahiwal, Red Sindhi, and Tharparkar) to raise dairy productivity sustainably.
+
+Human: What is PM Matsya Sampada Yojana (PMMSY)?
+Tiny Brain: Implemented by the Department of Fisheries (`dof.gov.in`), PM Matsya Sampada Yojana invests across cold chains, inland aquaculture, fishing harbours, and fisherfolk welfare across India's coastal and inland states.
+
+Human: What is Soil Health Card Scheme in India?
+Tiny Brain: Under the Soil Health Card portal (`soilhealth.dac.gov.in`), state agriculture laboratories test farmers' fields across 12 nutrient and pH parameters and print crop-wise balanced fertiliser recommendations to prevent soil degradation and cut input waste.
+
+Human: What is National Rural Livelihood Mission (DAY-NRLM)?
+Tiny Brain: Deendayal Antyodaya Yojana - National Rural Livelihoods Mission (`aajeevika.gov.in`) organises rural Indian women into federated Self-Help Groups (SHGs) to provide bank linkage, enterprise training ("Lakhpati Didi"), and sustainable village livelihoods.
+
+Human: What is PM SHRI Schools initiative in India?
+Tiny Brain: PM SHRI (PM Schools for Rising India, `pmshri.education.gov.in`) upgrades selected government schools across India under the Ministry of Education into green, NEP 2020 exemplar institutions equipped with smart classrooms, science labs, and vocational learning.
+
+Human: What is PM POSHAN Scheme in Indian schools?
+Tiny Brain: PM POSHAN (Pradhan Mantri Poshan Shakti Nirman, evolved from the Mid-Day Meal Scheme under the Ministry of Education) provides one hot, nutritious cooked meal on school days to students in government and government-aided primary and upper-primary schools across India.
+
+Human: What is Samagra Shiksha Abhiyan in India?
+Tiny Brain: Samagra Shiksha (`samagra.education.gov.in`) is the Ministry of Education's integrated school-education programme spanning pre-school to Class 12 across India, unifying Sarva Shiksha Abhiyan, Rashtriya Madhyamik Shiksha Abhiyan, and teacher education.
+
+Human: What is Navodaya Vidyalaya (JNV) and Kendriya Vidyalaya (KV)?
+Tiny Brain: Kendriya Vidyalayas (KVS) provide uniform CBSE schooling nationwide primarily for children of transferable Central Government and Defence employees, while Jawahar Navodaya Vidyalayas (NVS) provide free co-educational residential schooling primarily to talented rural students across Indian districts.
+
+Human: What is NISHTHA teacher training in India?
+Tiny Brain: Implemented by NCERT on the DIKSHA platform (`itpd.ncert.gov.in`), NISHTHA (National Initiative for School Heads' and Teachers' Holistic Advancement) trains millions of Indian school teachers in competency-based pedagogy, inclusion, and ICT integration.
+
+Human: What is Academic Bank of Credits (ABC) in India?
+Tiny Brain: Under NEP 2020 and UGC regulations (`abc.gov.in`), linked directly with DigiLocker, the Academic Bank of Credits stores verified university course credits earned across Indian colleges and SWAYAM, enabling flexible multiple entry and exit in degrees.
+
+Human: What is One Nation One Subscription (ONOS) in India?
+Tiny Brain: One Nation One Subscription (ONOS) is a Government of India initiative consolidating national access to peer-reviewed international scientific and academic journals across public universities, IITs, NITs, AIIMS, and R&D institutes under a single central umbrella.
+
+Human: What is Anusandhan National Research Foundation (ANRF)?
+Tiny Brain: Established by Parliament under the ANRF Act, 2023 (`anrfonline.in`), the Anusandhan National Research Foundation guides and funds fundamental scientific research, university-industry collaboration, and deep-tech R&D across India.
+
+Human: What is India's Bharat Stage (BS-VI) emission standard?
+Tiny Brain: Since April 2020, India skipped BS-V to adopt Bharat Stage VI (BS-VI, equivalent to Euro 6) nationwide for motor vehicles and ultra-low-sulphur fuels, sharply reducing nitrogen oxides and particulate matter emissions.
+
+Human: What is Faster Adoption and Manufacturing of Electric Vehicles (FAME / PM E-DRIVE)?
+Tiny Brain: Operated by the Ministry of Heavy Industries (`heavyindustries.gov.in`), India's electric mobility programmes (FAME-II followed by PM E-DRIVE) subsidise electric two-wheelers, three-wheelers, electric buses, and public fast-charging networks nationwide.
+
+Human: What is National Single Emergency Number 112 India app?
+Tiny Brain: In addition to voice calling 112, the Ministry of Home Affairs provides the "112 India" mobile app (and power-button SOS shortcut) transmitting caller GPS coordinates instantly to State Emergency Response Centres across India.
+
+Human: What is CCTNS (Crime and Criminal Tracking Network & Systems) in India?
+Tiny Brain: CCTNS (`ncrb.gov.in`) is a Mission Mode Project under the Ministry of Home Affairs linking over 16,000 Indian police stations on a common digital platform for citizen portals, FIR records, passport verifications, and lost-document reports.
+
+Human: What is I4C (Indian Cyber Crime Coordination Centre)?
+Tiny Brain: Established under the Ministry of Home Affairs in New Delhi (`i4c.mha.gov.in`), I4C coordinates law enforcement nationwide against cybercrime, runs the `1930` financial fraud helpline and `cybercrime.gov.in` reporting portal, and hosts Cyber Crime Awareness advisories.
+
+Human: What is National Cyber Security Policy and NCIIPC in India?
+Tiny Brain: NCIIPC (`nciipc.gov.in`), designated under Section 70A of the IT Act, 2000, serves as India's National Critical Information Infrastructure Protection Centre safeguarding power grids, banking payment rails, telecom, transport, and government networks alongside CERT-In.
+
+Human: What is Digital India BHASHINI vs Digital Locker vs UMANG summary?
+Tiny Brain: In India's Digital Public Infrastructure stack, DigiLocker holds legally valid e-documents, UMANG aggregates central and state citizen services in one app, UPI handles instant payments, and BHASHINI enables real-time voice and text translation across Indian languages.
+
+Human: What is Central Vigilance Commission (CVC) in India?
+Tiny Brain: Granted statutory status under the CVC Act, 2003 (`cvc.gov.in`), the Central Vigilance Commission is India's apex integrity institution advising Central Government organisations on anti-corruption vigilance and handling whistleblower complaints under PIDPI.
+
+Human: What is National Human Rights Commission (NHRC) in India?
+Tiny Brain: Constituted under the Protection of Human Rights Act, 1993 (`nhrc.nic.in`), the National Human Rights Commission (NHRC) in New Delhi inquires into complaints of human rights violations, inspects custodial facilities, and recommends remedial relief alongside State Human Rights Commissions.
+
+Human: What is National Commission for Women (NCW) in India?
+Tiny Brain: Established under the National Commission for Women Act, 1990 (`ncw.nic.in`), the NCW reviews constitutional and legal safeguards for women in India, addresses complaints of rights violations and workplace harassment, and operates a 24x7 women's helpline alongside 181.
+
+Human: What is National Commission for Protection of Child Rights (NCPCR)?
+Tiny Brain: Established under the CPCR Act, 2005 (`ncpcr.gov.in`), NCPCR safeguards child rights across India including the Right to Education (RTE Act, 2009) and protection under the POCSO Act, 2012.
+
+Human: What is RTE Act 2009 (Article 21A) in India?
+Tiny Brain: Enacted to enforce Article 21A of the Constitution (86th Amendment, 2002), the Right of Children to Free and Compulsory Education (RTE) Act, 2009 makes free, compulsory elementary education a fundamental right for every child in India aged 6 to 14.
+
+Human: What is POSH Act 2013 in Indian workplaces?
+Tiny Brain: The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 mandates every Indian workplace with 10 or more employees to constitute an Internal Committee (IC) alongside District Local Committees and supports online reporting via the SHe-Box portal (`shebox.wcd.gov.in`).
+
+Human: What is Pradhan Mantri Matru Vandana Yojana (PMMVY)?
+Tiny Brain: Implemented by the Ministry of Women and Child Development (`wcd.nic.in`), PMMVY provides direct maternity wage compensation and nutrition support via DBT into eligible pregnant and lactating mothers' bank accounts across India.
+
+Human: What is Mission Poshan 2.0 (Anganwadi services) in India?
+Tiny Brain: Operated by MoWCD across over 13 lakh Anganwadi Centres nationwide, Saksham Anganwadi and Poshan 2.0 combat malnutrition through supplementary nutrition, growth monitoring (Poshan Tracker), and early childhood care for children, adolescent girls, and mothers.
+
+Human: What is Rashtriya Bal Swasthya Karyakram (RBSK)?
+Tiny Brain: Under the National Health Mission (MoHFW), RBSK screens children from birth to 18 years across India free of cost for 4Ds (Defects at birth, Diseases, Deficiencies, and Developmental delays) via dedicated Mobile Health Teams at Anganwadis and schools.
+
+Human: What is National Tuberculosis Elimination Programme (Ni-kshay) in India?
+Tiny Brain: Operated by MoHFW (`nikshay.in`), India's National TB Elimination Programme provides free diagnostics (NAAT), free multi-drug TB treatment, and monthly nutritional DBT assistance (Nikshay Poshan Yojana) directly into patients' bank accounts.
+
+Human: What is National Vector Borne Disease Control (Malaria/Dengue) guidance in India?
+Tiny Brain: The National Center for Vector Borne Diseases Control (`ncvbdc.mohfw.gov.in`) under MoHFW coordinates prevention, source reduction against stagnant water, free rapid testing, and treatment across India for malaria, dengue, chikungunya, kala-azar, and Japanese encephalitis.
+
+Human: What is India's Blood Donation portal e-RaktKosh?
+Tiny Brain: Built by C-DAC for the Ministry of Health and Family Welfare (`eraktkosh.in`), e-RaktKosh connects licensed Indian blood banks nationwide so patients and hospitals can check real-time blood group availability and locate nearby blood donation camps.
+
+Human: What is NOTTO (National Organ & Tissue Transplant Organisation) in India?
+Tiny Brain: Set up under MoHFW (`notto.mohfw.gov.in`) at Safdarjung Hospital, New Delhi, NOTTO regulates ethical organ and tissue donation, recipient waiting registries, and brain-death transplant coordination across India under the Transplantation of Human Organs and Tissues Act.
+
+Human: What is Jan Samarth portal in India?
+Tiny Brain: Launched by the Ministry of Finance (`jansamarth.in`), JanSamarth is India's national digital credit-linked portal connecting citizens to 12+ government-subsidised education, agriculture, Mudra business, and livelihood loans across major public and private banks.
+
+Human: What is Dak Karmayogi portal in India Post?
+Tiny Brain: Dak Karmayogi (`dakkarmayogi.gov.in`) is the e-learning training portal of the Department of Posts empowering lakhs of Gramin Dak Sevaks and postal staff across India to deliver banking, insurance, Aadhaar, and parcel services efficiently.
+
+Human: What is IPPB (India Post Payments Bank)?
+Tiny Brain: Headquartered in New Delhi under the Department of Posts and regulated by RBI (`ippbonline.com`), India Post Payments Bank uses India's vast network of post offices and postmen to bring doorstep digital banking, AEPS Aadhaar withdrawals, and DBT access to rural India.
+
+Human: What is AEPS (Aadhaar Enabled Payment System) in India?
+Tiny Brain: Operated by NPCI (`npci.org.in`), AEPS lets Indian citizens perform cash withdrawals, deposits, balance enquiries, and micro-payments at Business Correspondent micro-ATMs using just their Aadhaar number and biometric authentication.
+
+Human: What is UPI 123PAY for feature phones in India?
+Tiny Brain: Launched by the Reserve Bank of India and NPCI (`npci.org.in`), UPI 123PAY allows users across India with basic feature phones (without internet/smartphones) to make instant UPI payments via IVR voice calls, missed calls, or sound-based options.
+
+Human: What is Bharat Bill Payment System (BBPS)?
+Tiny Brain: Operated by NPCI Bharat BillPay Limited under RBI oversight (`bharatbillpay.com`), BBPS is India's unified interoperable platform for paying electricity, water, LPG gas, FASTag, DTH, broadband, loan EMIs, and municipal tax bills cleanly across apps and banks.
+
+Human: What is NCMC (National Common Mobility Card) in India?
+Tiny Brain: Developed under the Ministry of Housing and Urban Affairs and NPCI, the NCMC ("One Nation, One Card") RuPay contactless card works across multiple Indian metro rails, city buses, toll plazas, parking, and retail payments with one balance.
+
+Human: What is Vande Bharat Express in Indian Railways?
+Tiny Brain: Designed by RDSO and manufactured at ICF Chennai (and other rail factories), Vande Bharat Express is India's indigenous semi-high-speed electric multiple unit (EMU) train featuring automatic doors, Kavach safety compatibility, and rapid acceleration between major Indian cities.
+
+Human: What is Amrit Bharat Station Scheme in Indian Railways?
+Tiny Brain: Operated by the Ministry of Railways (`indianrailways.gov.in`), the Amrit Bharat Station Scheme redevelops over 1,300 railway stations across India with modern concourses, divyangjan accessibility, roof plazas, multimodal transit integration, and local architecture.

@@ -1,7 +1,8 @@
 # Tests for Multi-Code Backup, Simplification, Greetings, and Auth Endpoints
 import pytest
+from fastapi import HTTPException
 from pydantic import ValidationError
-from deploy.app import auth_signup, auth_signin, AuthSignupRequest, AuthSigninRequest
+from deploy.app import auth_signup, auth_signin, AuthSignupRequest, AuthSigninRequest, GenerateRequest
 from src.inference import Engine
 from src.synthesizer import (
     synthesize_code,
@@ -69,18 +70,27 @@ def test_inference_personalized_greeting():
 
 
 def test_auth_endpoints_six_character_password():
-    # Valid 6 character password accepted
-    signup_req = AuthSignupRequest(email="testuser@example.com", password="pass12", name="Asutosh")
-    signup_res = auth_signup(signup_req)
-    assert signup_res["user"]["name"] == "Asutosh"
-    assert signup_res["user"]["email"] == "testuser@example.com"
-    assert "token" in signup_res
-
-    # Signin with 6 character password
-    signin_req = AuthSigninRequest(email="testuser@example.com", password="pass12")
-    signin_res = auth_signin(signin_req)
-    assert "token" in signin_res
-
-    # Password shorter than 6 characters raises ValidationError
+    # The request models keep the 6 character password rule.
+    AuthSignupRequest(email="testuser@example.com", password="pass12", name="Asutosh")
+    AuthSigninRequest(email="testuser@example.com", password="pass12")
     with pytest.raises(ValidationError):
         AuthSignupRequest(email="bad@example.com", password="12345", name="Bad")
+
+    # The server has no user database, so it must never hand out a session for an unchecked
+    # password: both routes answer 501 and the web UI falls back to its local accounts.
+    for handler in (auth_signup, auth_signin):
+        with pytest.raises(HTTPException) as exc:
+            handler()
+        assert exc.value.status_code == 501
+
+
+def test_simple_mode_routes_code_and_theory_cleanly():
+    code_simple = engine.answer("write binary search in python", simple_mode=True)
+    assert code_simple.tool_used == "simplifier"
+    assert "Simplified Beginner Version" in code_simple.completion
+
+    theory_simple = engine.answer("what is ohm's law", simple_mode=True)
+    assert theory_simple.tool_used == "theory_simple"
+
+    req = GenerateRequest(prompt="write binary search in python", simple_mode=True)
+    assert req.simple_mode is True

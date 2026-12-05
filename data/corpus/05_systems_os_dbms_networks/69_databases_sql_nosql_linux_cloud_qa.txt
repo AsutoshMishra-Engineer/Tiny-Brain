@@ -1,0 +1,388 @@
+# Databases (PostgreSQL, MySQL, Redis, MongoDB), storage engines, Linux commands and production DevOps.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: How do you read the output of EXPLAIN ANALYZE in PostgreSQL?
+Tiny Brain: Read the plan from the innermost, most indented node outward, since child nodes feed their parents. Compare estimated rows with actual rows on each node, because a big gap usually means stale statistics or a bad plan choice.
+Human: What is the difference between EXPLAIN and EXPLAIN ANALYZE in PostgreSQL?
+Tiny Brain: `EXPLAIN` only shows the plan the optimizer would choose with estimated costs. `EXPLAIN ANALYZE` actually runs the query and adds real timings and row counts, so wrap writes in a transaction you roll back.
+Human: What does the BUFFERS option add to EXPLAIN in PostgreSQL?
+Tiny Brain: `EXPLAIN (ANALYZE, BUFFERS)` shows how many pages each node read from shared buffers versus from disk. High read counts point to missing indexes or a cold cache.
+Human: Why would PostgreSQL choose a sequential scan even when an index exists?
+Tiny Brain: The planner picks a sequential scan when it expects to read a large fraction of the table, because random index lookups would cost more. Outdated statistics can also mislead it, so run `ANALYZE` on the table first.
+Human: What is an Index Only Scan in PostgreSQL?
+Tiny Brain: An Index Only Scan answers the query entirely from the index without visiting the table heap. It only works well when the visibility map marks most pages as all visible, which regular vacuuming maintains.
+Human: What does the cost number mean in a PostgreSQL query plan?
+Tiny Brain: Cost is an arbitrary unit based on settings like `seq_page_cost` and `cpu_tuple_cost`, shown as startup cost and total cost. It is only useful for comparing plans against each other, not as a time in milliseconds.
+Human: What is a Nested Loop join in a PostgreSQL plan?
+Tiny Brain: A Nested Loop join scans the inner side once for every row of the outer side. It is fast when the outer side is small and the inner side has an index on the join key.
+Human: When does PostgreSQL use a Hash Join?
+Tiny Brain: A Hash Join builds a hash table from the smaller input and probes it with rows from the larger one. The planner chooses it for equality joins on large unsorted inputs that fit in `work_mem`.
+Human: When does PostgreSQL use a Merge Join?
+Tiny Brain: A Merge Join walks two inputs that are already sorted on the join key, side by side. It shines when both sides come from indexes in key order or when the data is too large for a hash table.
+Human: What does work_mem control in PostgreSQL?
+Tiny Brain: `work_mem` is the memory each sort or hash operation may use before spilling to temporary files on disk. Raising it speeds up big sorts, but every operation in every connection can use that much, so raise it carefully.
+Human: What is shared_buffers in PostgreSQL?
+Tiny Brain: `shared_buffers` is the memory PostgreSQL uses to cache table and index pages. A common starting point is about 25 percent of system RAM, leaving the rest to the operating system page cache.
+Human: Why do table statistics matter for the PostgreSQL planner?
+Tiny Brain: The planner estimates row counts from statistics collected by `ANALYZE`, and every plan choice depends on those estimates. Stale statistics after big data changes often cause slow plans.
+Human: How do you find the slowest queries using pg_stat_statements?
+Tiny Brain: Enable the `pg_stat_statements` extension, then query it ordered by `total_exec_time` or `mean_exec_time`. It groups similar queries together, so you see which query shapes cost the most overall.
+Human: What does VACUUM do in PostgreSQL?
+Tiny Brain: `VACUUM` marks space from dead row versions as reusable and updates the visibility map. It does not normally shrink the file on disk, but it stops the table from growing without limit.
+Human: What is the difference between VACUUM and VACUUM FULL?
+Tiny Brain: Plain `VACUUM` runs alongside normal traffic and frees space for reuse inside the table. `VACUUM FULL` rewrites the whole table to return space to the OS, but it takes an exclusive lock that blocks reads and writes.
+Human: What does autovacuum do in PostgreSQL?
+Tiny Brain: Autovacuum is a background process that runs `VACUUM` and `ANALYZE` on tables once enough rows have changed. Turning it off is almost always a mistake, since tables then bloat and statistics go stale.
+Human: What is table bloat in PostgreSQL?
+Tiny Brain: Bloat is wasted space from dead row versions that have not been cleaned up or reused. It makes scans read more pages than needed and is usually caused by long transactions or autovacuum falling behind.
+Human: What is transaction ID wraparound in PostgreSQL?
+Tiny Brain: PostgreSQL uses 32-bit transaction IDs, so old rows must be frozen by vacuum before the counter wraps around. If freezing falls too far behind, the database stops accepting writes to protect data.
+Human: Why do long running transactions hurt PostgreSQL?
+Tiny Brain: An open transaction keeps an old snapshot alive, so vacuum cannot remove any row versions that snapshot might still see. This causes bloat across the database, even in tables the transaction never touched.
+Human: What does the WAL in PostgreSQL protect against?
+Tiny Brain: The write ahead log records every change before the data pages are written, so after a crash PostgreSQL replays the log to restore a consistent state. The same log stream also feeds replicas and point in time recovery.
+Human: What is a checkpoint in PostgreSQL?
+Tiny Brain: A checkpoint flushes all dirty pages to disk so older WAL is no longer needed for crash recovery. Frequent checkpoints cause I/O spikes, while rare ones make crash recovery take longer.
+Human: What is point in time recovery in PostgreSQL?
+Tiny Brain: Point in time recovery restores a base backup and then replays archived WAL up to a chosen moment. It lets you recover to just before an accidental `DELETE` or bad migration.
+Human: What is streaming replication in PostgreSQL?
+Tiny Brain: A standby server connects to the primary and continuously receives WAL records, replaying them to stay nearly in sync. Standbys can serve read only queries and be promoted if the primary fails.
+Human: How does synchronous replication differ from asynchronous replication in PostgreSQL?
+Tiny Brain: With synchronous replication the primary waits for a replica to confirm each commit, so no acknowledged data is lost on failover. Asynchronous replication is faster but can lose the last few transactions if the primary dies.
+Human: What is logical replication in PostgreSQL?
+Tiny Brain: Logical replication sends row level changes for selected tables instead of raw WAL bytes. It allows replicating between different major versions or into a different schema, which helps with upgrades.
+Human: How does MVCC let readers and writers avoid blocking each other?
+Tiny Brain: Each write creates a new row version while old versions stay visible to transactions that started earlier. Readers see a consistent snapshot without taking locks, so they never wait for writers.
+Human: What are xmin and xmax on a PostgreSQL row?
+Tiny Brain: `xmin` is the transaction ID that created a row version and `xmax` is the one that deleted or updated it. Visibility rules compare these with your snapshot to decide whether you can see the row.
+Human: What isolation level does PostgreSQL use by default?
+Tiny Brain: PostgreSQL defaults to Read Committed, where each statement sees data committed before that statement began. Use Repeatable Read or Serializable when a transaction needs one stable view across several statements.
+Human: What is a serialization failure in PostgreSQL?
+Tiny Brain: Under Serializable isolation, PostgreSQL aborts a transaction with error code 40001 if it detects a conflict that breaks serial order. The application should simply retry the whole transaction.
+Human: What is the default storage engine in MySQL?
+Tiny Brain: InnoDB is the default MySQL storage engine, offering transactions, row level locking, foreign keys and crash recovery. The older MyISAM engine lacks transactions and is rarely a good choice today.
+Human: What is a clustered index in InnoDB?
+Tiny Brain: InnoDB stores table rows inside the primary key B-tree, so the primary key order is the physical row order. Secondary indexes store the primary key value and look up the row through it.
+Human: Why should InnoDB primary keys be short and increasing?
+Tiny Brain: Every secondary index copies the primary key, so a long key inflates all indexes. Random keys like UUIDv4 also cause page splits on insert, while increasing keys append neatly at the end.
+Human: What is the redo log in InnoDB?
+Tiny Brain: The redo log is the InnoDB version of a write ahead log that records page changes for crash recovery. Changes are written there first, and the actual data pages are flushed later in the background.
+Human: What is the undo log in InnoDB used for?
+Tiny Brain: The undo log keeps old row versions so transactions can roll back and so consistent reads can see earlier data. It is how InnoDB implements MVCC.
+Human: What is a gap lock in MySQL?
+Tiny Brain: A gap lock locks the space between index records so other transactions cannot insert into that range. InnoDB uses it under Repeatable Read to prevent phantom rows.
+Human: How do you read EXPLAIN output in MySQL?
+Tiny Brain: Look at the `type` column, where `ALL` means a full table scan and `ref` or `range` mean index use. Also check `rows` for the estimated rows examined and `Extra` for warnings like `Using filesort` or `Using temporary`.
+Human: What does Using filesort mean in MySQL EXPLAIN?
+Tiny Brain: It means MySQL must sort rows itself because no index provides the requested order. Adding an index that matches the `ORDER BY` columns usually removes it.
+Human: What is the MySQL slow query log?
+Tiny Brain: The slow query log records statements that run longer than `long_query_time` seconds. Tools like `pt-query-digest` summarize it so you can see which queries to optimize first.
+Human: When is a covering index worth the extra storage?
+Tiny Brain: A covering index contains every column a query needs, so the database answers from the index alone without reading the table. It trades extra index size for fewer disk reads.
+Human: Why does column order matter in a composite index?
+Tiny Brain: A composite index is sorted by the first column, then the second, and so on, so it only helps queries that filter on a leftmost prefix. An index on (a, b) helps `WHERE a = 1` but not `WHERE b = 2` alone.
+Human: What is a partial index in PostgreSQL?
+Tiny Brain: A partial index only includes rows that match a `WHERE` condition, such as `WHERE status = 'active'`. It is smaller and faster when queries always target that subset.
+Human: What is an expression index?
+Tiny Brain: An expression index stores the result of a function, like `lower(email)`, instead of the raw column. Queries must use the same expression in their `WHERE` clause for the index to be used.
+Human: When is a GIN index useful in PostgreSQL?
+Tiny Brain: GIN indexes map each element inside a value to the rows containing it. They suit full text search, JSONB containment queries and array membership checks.
+Human: When is a BRIN index useful in PostgreSQL?
+Tiny Brain: BRIN stores only the minimum and maximum value per block range, so it is tiny. It works well on huge tables where the column correlates with physical order, such as an insert timestamp.
+Human: Why can too many indexes slow a database down?
+Tiny Brain: Every insert, update and delete must also update each index, which adds write cost and disk usage. Drop indexes that monitoring shows are never used.
+Human: Why does a function on a column prevent index use?
+Tiny Brain: An index on `created_at` stores raw values, so `WHERE date(created_at) = ...` cannot search it directly. Rewrite it as a range condition on the raw column or create an expression index.
+Human: What is keyset pagination and why is it faster than OFFSET?
+Tiny Brain: Keyset pagination fetches the next page with `WHERE id > last_seen_id ORDER BY id LIMIT 20`. `OFFSET` must still read and discard all skipped rows, so it gets slower with every page.
+Human: What is the N plus 1 query problem?
+Tiny Brain: It happens when code runs one query for a list and then one more query per item in that list. Fix it with a join, an `IN` query or the eager loading feature of your ORM.
+Human: What is connection pooling and why does PostgreSQL need it?
+Tiny Brain: Each PostgreSQL connection is a separate process using several megabytes of memory, so thousands of direct connections hurt performance. A pooler like PgBouncer lets many clients share a small set of real connections.
+Human: What is the difference between session and transaction pooling in PgBouncer?
+Tiny Brain: Session pooling gives a client one server connection until it disconnects. Transaction pooling returns the connection after each transaction, which scales better but breaks session features like `SET` and some prepared statements.
+Human: What is a deadlock in a database and how is it resolved?
+Tiny Brain: A deadlock occurs when two transactions each hold a lock the other needs. The database detects the cycle and aborts one transaction, so apps should retry and lock rows in a consistent order.
+Human: What does SELECT FOR UPDATE do?
+Tiny Brain: `SELECT ... FOR UPDATE` locks the selected rows so other transactions cannot modify them until you commit. It is used for safe read, modify and write sequences like reserving stock.
+Human: What does SKIP LOCKED do in SQL?
+Tiny Brain: `FOR UPDATE SKIP LOCKED` skips rows already locked by others instead of waiting. It lets several workers pull jobs from one queue table without blocking each other.
+Human: What is a CTE in SQL?
+Tiny Brain: A common table expression is a named subquery written with `WITH name AS (...)` before the main query. It makes long queries easier to read and allows recursive queries.
+Human: What is a recursive CTE used for?
+Tiny Brain: A recursive CTE repeatedly joins a query to its own previous results. It is used to walk trees and graphs, such as an employee hierarchy or category tree.
+Human: How does a SQL window function differ from GROUP BY?
+Tiny Brain: A window function computes a value across related rows without collapsing them, using `OVER (PARTITION BY ... ORDER BY ...)`. Examples include `ROW_NUMBER()`, `RANK()`, running totals and moving averages.
+Human: How do you get the top 3 rows per group in SQL?
+Tiny Brain: Use `ROW_NUMBER() OVER (PARTITION BY group_col ORDER BY score DESC)` in a subquery, then filter where that row number is 3 or less.
+Human: When do you filter with HAVING instead of WHERE?
+Tiny Brain: `WHERE` filters rows before grouping, while `HAVING` filters groups after aggregation. Use `HAVING COUNT(*) > 5` to keep only groups with more than five rows.
+Human: What is the difference between UNION and UNION ALL?
+Tiny Brain: `UNION` removes duplicate rows, which requires extra sorting or hashing. `UNION ALL` keeps every row and is faster when duplicates are impossible or acceptable.
+Human: Why is NOT IN dangerous with NULL values?
+Tiny Brain: If the subquery returns any NULL, `x NOT IN (...)` evaluates to unknown for every row and returns nothing. Use `NOT EXISTS` instead, which handles NULLs as expected.
+Human: What is the difference between COUNT(*) and COUNT(column)?
+Tiny Brain: `COUNT(*)` counts all rows, while `COUNT(column)` counts only rows where that column is not NULL.
+Human: How do you run a safe schema migration on a large table?
+Tiny Brain: Add new columns as nullable without defaults that rewrite the table, backfill data in small batches, then add constraints. Create indexes with `CREATE INDEX CONCURRENTLY` in PostgreSQL to avoid blocking writes.
+Human: What does CREATE INDEX CONCURRENTLY do?
+Tiny Brain: It builds an index without taking a lock that blocks writes, at the cost of a slower build. It cannot run inside a transaction block, and a failed build leaves an invalid index you must drop.
+Human: What is the expand and contract migration pattern?
+Tiny Brain: First expand the schema so old and new code both work, then deploy the new code, then contract by removing the old columns. This allows schema changes with zero downtime.
+Human: How does a B-tree index handle reads and writes?
+Tiny Brain: A B-tree keeps sorted keys in wide pages so a lookup touches only a few levels, giving fast point and range reads. Writes update pages in place, which causes random I/O on busy tables.
+Human: How does an LSM tree organize writes on disk?
+Tiny Brain: A log structured merge tree buffers writes in a sorted in memory table, then flushes it to immutable sorted files on disk. Background compaction merges those files, which makes writes very fast.
+Human: When should you choose an LSM tree over a B-tree?
+Tiny Brain: Choose an LSM engine for write heavy workloads like logs, metrics and event streams. Choose a B-tree for read heavy workloads with many range scans and predictable latency.
+Human: What is write amplification in storage engines?
+Tiny Brain: Write amplification is the ratio of bytes written to disk compared with bytes the application wrote. LSM compaction and B-tree page rewrites both cause it, and it shortens SSD life.
+Human: What is read amplification in an LSM tree?
+Tiny Brain: A read may have to check the memtable and several sorted files before finding a key. Bloom filters and compaction reduce how many files each read must touch.
+Human: What is compaction in an LSM storage engine?
+Tiny Brain: Compaction merges sorted files, discards overwritten and deleted keys, and keeps the number of files small. Leveled compaction favors reads while size tiered compaction favors writes.
+Human: What is a tombstone in an LSM database?
+Tiny Brain: A tombstone is a marker written to record that a key was deleted. The data disappears only when compaction merges the tombstone with older versions.
+Human: Which databases use LSM trees?
+Tiny Brain: RocksDB, LevelDB, Cassandra, ScyllaDB and HBase use LSM trees. PostgreSQL and InnoDB use B-trees instead.
+Human: What is a memtable?
+Tiny Brain: A memtable is the in memory sorted structure where an LSM engine collects new writes. When it fills up, it is flushed to disk as an immutable SSTable.
+Human: What is an SSTable?
+Tiny Brain: A sorted string table is an immutable file of key and value pairs stored in key order. It usually includes an index and a Bloom filter for quick lookups.
+Human: Which Redis data type should you use for a queue?
+Tiny Brain: Use a List with `LPUSH` and `BRPOP` for a simple queue. For durable queues with consumer groups and acknowledgements, use Redis Streams.
+Human: When should you use a Redis Hash?
+Tiny Brain: Use a Hash to store an object with fields, such as a user profile, under one key. You can read or update single fields with `HGET` and `HSET` without rewriting the whole object.
+Human: What is a Redis Sorted Set?
+Tiny Brain: A Sorted Set stores unique members each with a numeric score, kept ordered by score. It supports range queries by rank or score in logarithmic time.
+Human: How do you set an expiry on a Redis key?
+Tiny Brain: Use `SET key value EX 60` to set a value that expires in 60 seconds, or call `EXPIRE key 60` on an existing key. `TTL key` shows the remaining seconds.
+Human: What is the cache aside pattern with Redis?
+Tiny Brain: The app first checks Redis, and on a miss it reads the database and writes the result into Redis with a TTL. On updates it writes the database and deletes the cached key.
+Human: What is a cache stampede and how do you prevent it?
+Tiny Brain: A stampede happens when a popular key expires and many requests hit the database at once to rebuild it. Prevent it with a short lock so only one request rebuilds, or add random jitter to expiry times.
+Human: Why should you avoid the KEYS command in production Redis?
+Tiny Brain: `KEYS` scans the entire keyspace in one blocking call, freezing Redis on large datasets. Use `SCAN` instead, which iterates in small batches.
+Human: What is Redis pipelining?
+Tiny Brain: Pipelining sends many commands without waiting for each reply, then reads all replies together. It cuts network round trips and can multiply throughput.
+Human: How do Redis transactions work with MULTI and EXEC?
+Tiny Brain: Commands after `MULTI` are queued and then run together in order when `EXEC` is called, with no other client commands in between. There is no rollback, so a failing command does not undo the others.
+Human: Why use Lua scripts in Redis?
+Tiny Brain: A Lua script run with `EVAL` executes atomically on the server, so you can read and write several keys without race conditions. Keep scripts short because they block other commands while running.
+Human: What does maxmemory do in Redis?
+Tiny Brain: `maxmemory` caps how much RAM Redis may use. When the limit is reached, Redis evicts keys based on the configured policy, such as `allkeys-lru`, or rejects writes.
+Human: How do you design documents in MongoDB?
+Tiny Brain: Model documents around how the app reads data, embedding related data that is read together. Reference separate collections when related data grows without bound or is shared widely.
+Human: When should you embed versus reference in MongoDB?
+Tiny Brain: Embed when the child data is small, bounded and always loaded with the parent, like an address. Reference when the child list can grow large, like comments on a popular post.
+Human: What is the maximum document size in MongoDB?
+Tiny Brain: A single MongoDB document can be at most 16 MB. Larger files are stored with GridFS, which splits them into chunks.
+Human: What is the MongoDB aggregation pipeline?
+Tiny Brain: The aggregation pipeline passes documents through stages like `$match`, `$group`, `$sort` and `$lookup`. Put `$match` early so later stages handle fewer documents.
+Human: How do you check whether a MongoDB query uses an index?
+Tiny Brain: Run the query with `.explain("executionStats")` and look for `IXSCAN` instead of `COLLSCAN`. Also compare `totalDocsExamined` with `nReturned` to spot wasted reads.
+Human: What is a replica set in MongoDB?
+Tiny Brain: A replica set is a group of MongoDB servers holding the same data, with one primary taking writes and secondaries copying it. If the primary fails, the members elect a new one automatically.
+Human: What is a shard key in MongoDB?
+Tiny Brain: The shard key decides how documents are split across shards. A good key has high cardinality and spreads writes evenly, while a monotonically increasing key sends all inserts to one shard.
+Human: What is write concern in MongoDB?
+Tiny Brain: Write concern sets how many replica set members must confirm a write before it is acknowledged. `w: "majority"` protects against losing data on failover.
+Human: What is a TTL index in MongoDB?
+Tiny Brain: A TTL index deletes documents automatically a set number of seconds after a date field. It is handy for sessions, logs and temporary tokens.
+Human: Does MongoDB support multi document transactions?
+Tiny Brain: Yes, MongoDB supports ACID transactions across multiple documents on replica sets and sharded clusters since version 4.0 and 4.2. They cost more than single document writes, so good schema design should make them rare.
+Human: How do you search for a word in all files of a folder with grep?
+Tiny Brain: Run `grep -rn "word" folder/` to search recursively and show line numbers. Add `-i` to ignore case and `--include="*.py"` to limit file types.
+Human: How do you show lines around each grep match?
+Tiny Brain: Use `-A 3` for three lines after, `-B 3` for three lines before, or `-C 3` for both. This helps when reading log errors in context.
+Human: How do you invert a grep match?
+Tiny Brain: `grep -v pattern file` prints every line that does not match. Chain it like `grep ERROR app.log | grep -v timeout` to exclude noise.
+Human: How do you count matching lines with grep?
+Tiny Brain: `grep -c pattern file` prints the number of matching lines instead of the lines themselves.
+Human: How do you list only file names that contain a match?
+Tiny Brain: Use `grep -rl pattern dir/` to print each matching file once. Use `-L` to list files that do not match.
+Human: How do you print a specific column with awk?
+Tiny Brain: `awk '{print $2}' file` prints the second whitespace separated field of each line. Use `-F,` to split on commas, as in `awk -F, '{print $1}' data.csv`.
+Human: How do you filter rows by a numeric condition with awk?
+Tiny Brain: `awk '$3 > 100' file` prints only lines whose third field is greater than 100. You can combine conditions with `&&` and `||`.
+Human: How do you count occurrences of each value with awk?
+Tiny Brain: Use `awk '{count[$1]++} END {for (k in count) print k, count[k]}' file` to build a frequency table of the first column.
+Human: How do you replace text in a file with sed?
+Tiny Brain: `sed -i 's/old/new/g' file` replaces every occurrence in place. On macOS you need `sed -i '' 's/old/new/g' file` instead.
+Human: How do you delete lines matching a pattern with sed?
+Tiny Brain: `sed '/pattern/d' file` prints the file without the matching lines. Add `-i` to change the file in place.
+Human: How do you print a range of lines with sed?
+Tiny Brain: `sed -n '10,20p' file` prints lines 10 through 20 only.
+Human: How do you list open files of a process with lsof?
+Tiny Brain: Run `lsof -p PID` to see every file, socket and pipe that process holds open. It helps find leaked file descriptors.
+Human: How do you find deleted files still holding disk space?
+Tiny Brain: Run `lsof +L1` or `lsof | grep deleted` to find files removed from disk but still held open by a process. Restarting that process frees the space.
+Human: What does the ss command show?
+Tiny Brain: `ss` shows network sockets and is the modern replacement for `netstat`. `ss -tulpn` lists listening TCP and UDP ports with the owning processes.
+Human: How do you count TCP connections by state with ss?
+Tiny Brain: Run `ss -tan | awk '{print $1}' | sort | uniq -c` to count states like ESTAB and TIME-WAIT. A huge TIME-WAIT count suggests connections are not being reused.
+Human: How do you trace only file related system calls with strace?
+Tiny Brain: Use `strace -e trace=file command` to show only calls like `open` and `stat`. It quickly reveals which config file a program is trying to read.
+Human: How do you attach strace to a running process?
+Tiny Brain: Run `strace -p PID -f` to attach to a live process and follow its threads and children. Press Ctrl+C to detach without stopping the process.
+Human: What do the numbers in chmod 755 mean?
+Tiny Brain: Each digit sets permissions for owner, group and others, where read is 4, write is 2 and execute is 1. So 755 gives the owner full access and everyone else read and execute.
+Human: What does chmod 600 do?
+Tiny Brain: It gives the owner read and write access and removes all access for group and others. SSH private keys must use 600 or the SSH client refuses them.
+Human: How do you make a script executable in Linux?
+Tiny Brain: Run `chmod +x script.sh`, then start it with `./script.sh`. The first line should be a shebang such as `#!/bin/bash`.
+Human: What does chown do?
+Tiny Brain: `chown user:group file` changes the owner and group of a file. Add `-R` to apply it to a whole directory tree.
+Human: How do you read a crontab schedule line?
+Tiny Brain: The five fields are minute, hour, day of month, month and day of week, followed by the command. `30 2 * * 1` runs at 2:30 AM every Monday.
+Human: How do you edit your cron jobs?
+Tiny Brain: Run `crontab -e` to edit and `crontab -l` to list your jobs. Use full paths in commands because cron runs with a minimal environment.
+Human: Why does a cron job work manually but fail in cron?
+Tiny Brain: Cron uses a minimal `PATH` and no login shell variables, so commands or env vars you rely on may be missing. Use absolute paths and redirect output to a log file to see errors.
+Human: How do you run a cron job every 5 minutes?
+Tiny Brain: Use `*/5 * * * * /path/to/command` in your crontab.
+Human: How do you view logs for one service with journalctl?
+Tiny Brain: Run `journalctl -u nginx` to see logs for the nginx unit. Add `-f` to follow new lines live.
+Human: How do you see logs since the last boot with journalctl?
+Tiny Brain: `journalctl -b` shows logs since the current boot, and `journalctl -b -1` shows the previous boot. This helps investigate a crash or unexpected reboot.
+Human: How do you filter journalctl logs by time?
+Tiny Brain: Use `journalctl --since "1 hour ago"` or `--since "2024-01-01 10:00" --until "2024-01-01 11:00"`. Add `-p err` to show only errors.
+Human: How do you restart a service with systemctl?
+Tiny Brain: Run `sudo systemctl restart name`, and check it with `systemctl status name`. Use `systemctl enable name` to start it at boot.
+Human: How do you find what is filling up the disk?
+Tiny Brain: Run `df -h` to find the full filesystem, then `du -sh /path/* | sort -h` to find the largest folders. Old logs and Docker images are common culprits.
+Human: How do you find large files in Linux?
+Tiny Brain: Run `find / -type f -size +500M 2>/dev/null` to list files bigger than 500 MB.
+Human: What is the difference between tail -f and tail -F?
+Tiny Brain: Use `tail -f app.log` to stream new lines. `tail -F` keeps following even when the file is rotated.
+Human: What does xargs do?
+Tiny Brain: `xargs` turns lines from standard input into arguments for another command. For example `find . -name "*.log" | xargs rm` deletes all found log files.
+Human: How do you check memory usage in Linux?
+Tiny Brain: Run `free -h` for a summary and look at the available column, not free, since Linux uses spare RAM for cache. Use `top` or `htop` to see which processes use the most.
+Human: What does load average mean in Linux?
+Tiny Brain: Load average shows the average number of processes running or waiting over 1, 5 and 15 minutes. Compare it with your CPU core count, since a load of 4 on 4 cores means full use.
+Human: How do you kill a process that will not stop?
+Tiny Brain: First try `kill PID`, which sends SIGTERM so the process can clean up. If it ignores that, use `kill -9 PID` to force it with SIGKILL.
+Human: How do you keep a command running after closing SSH?
+Tiny Brain: Run it inside `tmux` or `screen` so you can detach and reattach later. You can also use `nohup command &`, though a systemd service is better for long running jobs.
+Human: How do you copy files to a remote server securely?
+Tiny Brain: Use `scp file user@host:/path/` for simple copies, or `rsync -avz src/ user@host:/dest/` to sync folders and skip unchanged files.
+Human: How do you create a compressed archive in Linux?
+Tiny Brain: Run `tar -czvf backup.tar.gz folder/` to create a gzip archive. Extract it with `tar -xzvf backup.tar.gz`.
+Human: How do you test if a remote port is open?
+Tiny Brain: Use `nc -zv host 443` or `curl -v telnet://host:443`. A refused connection means nothing is listening, while a timeout usually means a firewall.
+Human: What does the pipe symbol do in a Linux shell?
+Tiny Brain: The pipe `|` sends the output of one command as the input of the next. For example `ps aux | grep python` filters the process list.
+Human: What is the difference between > and >> in bash?
+Tiny Brain: `>` overwrites the target file with the command output, while `>>` appends to it. Use `2>&1` to send errors to the same place.
+Human: What does set -euo pipefail do in a bash script?
+Tiny Brain: It makes the script exit on any error, treat unset variables as errors and fail a pipeline if any command in it fails. This stops scripts from silently continuing after a problem.
+Human: How do you run a Docker container as a non root user?
+Tiny Brain: Create a user in the Dockerfile and switch to it with the `USER` instruction before `CMD`. This limits damage if an attacker breaks into the app.
+Human: Why should you pin Docker base image versions?
+Tiny Brain: Using `python:latest` can pull a different image tomorrow and break your build. Pin a specific tag or digest so builds are repeatable.
+Human: How do you order Dockerfile instructions for better caching?
+Tiny Brain: Copy dependency files like `requirements.txt` and install them before copying the rest of the source. Then code changes do not invalidate the cached dependency layer.
+Human: What is a Docker health check?
+Tiny Brain: A `HEALTHCHECK` instruction tells Docker how to test if the app inside is working, such as calling a health URL. The container is then marked healthy or unhealthy.
+Human: How do you view logs of a Docker container?
+Tiny Brain: Run `docker logs -f container_name` to follow its output. Apps in containers should log to stdout and stderr, not files.
+Human: How do you open a shell inside a running container?
+Tiny Brain: Run `docker exec -it container_name sh`, or use `bash` if the image has it. Use this for debugging only, never for permanent changes.
+Human: Why should containers be stateless?
+Tiny Brain: Containers can be replaced at any time, so anything written inside them may be lost. Store data in volumes, databases or object storage instead.
+Human: How do you scan Docker images for vulnerabilities?
+Tiny Brain: Use tools like Trivy, Grype or `docker scout` to check image packages against known CVEs. Run the scan in CI and fail builds on critical issues.
+Human: What is a distroless image?
+Tiny Brain: A distroless image contains only your app and its runtime, with no shell or package manager. It is smaller and gives attackers fewer tools.
+Human: What is a liveness probe in Kubernetes?
+Tiny Brain: A liveness probe checks whether a container is still working, and Kubernetes restarts it if the probe keeps failing. Keep it simple so a slow dependency does not trigger restart loops.
+Human: What is a readiness probe in Kubernetes?
+Tiny Brain: A readiness probe decides whether a pod should receive traffic. A failing pod is removed from the Service endpoints but not restarted.
+Human: What is a Vertical Pod Autoscaler (VPA) in Kubernetes?
+Tiny Brain: A Vertical Pod Autoscaler automatically adjusts CPU and memory resource requests and limits for containers based on observed historical usage. Unlike horizontal scaling, VPA resizes individual pods rather than changing replica count.
+Human: How does a PodDisruptionBudget protect an app during node upgrades?
+Tiny Brain: A PodDisruptionBudget limits how many pods of an app can be down during voluntary disruptions like node upgrades. It keeps enough replicas alive to serve traffic.
+Human: What is a Kubernetes namespace?
+Tiny Brain: A namespace is a virtual partition inside a cluster that groups resources for a team or environment. You can apply quotas and access rules per namespace.
+Human: What is a StatefulSet in Kubernetes?
+Tiny Brain: A StatefulSet runs pods with stable names and their own persistent volumes, started in order. It suits databases and other apps that need stable identity.
+Human: What is a DaemonSet in Kubernetes?
+Tiny Brain: A DaemonSet runs one copy of a pod on every node, or on selected nodes. It is used for log collectors, monitoring agents and network plugins.
+Human: What does OOMKilled mean in Kubernetes?
+Tiny Brain: The container used more memory than its limit, so the kernel killed it. Raise the memory limit or fix the memory leak.
+Human: What does ImagePullBackOff mean?
+Tiny Brain: Kubernetes cannot pull the container image and keeps retrying with growing delays. Check the image name and tag, and the registry credentials.
+Human: How do you debug a failing pod?
+Tiny Brain: Start with `kubectl describe pod NAME` to see events, then `kubectl logs NAME --previous` for logs of the crashed container. `kubectl get events` shows cluster wide problems.
+Human: How do you roll back a Kubernetes deployment?
+Tiny Brain: Run `kubectl rollout undo deployment/NAME` to return to the previous revision. `kubectl rollout history` lists earlier revisions.
+Human: What is Helm?
+Tiny Brain: Helm is a package manager for Kubernetes that bundles manifests into reusable charts with configurable values. It also tracks releases so you can upgrade and roll back.
+Human: What is GitOps?
+Tiny Brain: GitOps keeps the desired state of infrastructure in a Git repo and uses a tool like Argo CD or Flux to sync the cluster to it. Every change is a reviewed commit that is easy to audit and revert.
+Human: What is a blue green deployment?
+Tiny Brain: You run two identical environments, send traffic to blue, deploy the new version to green, then switch traffic over. Rolling back is just switching traffic back to blue.
+Human: What is a canary deployment?
+Tiny Brain: A canary release sends a small share of traffic to the new version first and watches error rates and latency. If metrics stay healthy, traffic shifts gradually to 100 percent.
+Human: What is a feature flag?
+Tiny Brain: A feature flag turns code paths on or off at runtime without a new deploy. It separates deploying code from releasing features and allows quick kill switches.
+Human: What stages should a CI pipeline have?
+Tiny Brain: A typical CI pipeline runs linting, unit tests, a build, security scans and then integration tests. Fast checks go first so developers get feedback quickly.
+Human: Does continuous deployment remove the manual release approval?
+Tiny Brain: Continuous delivery keeps every change ready to release but needs a manual approval to go live. Continuous deployment pushes every passing change to production automatically.
+Human: How do you speed up a slow CI pipeline?
+Tiny Brain: Cache dependencies, run independent jobs in parallel, and only run tests affected by the change. Also move slow end to end tests to a later stage.
+Human: What is a build artifact in CI/CD?
+Tiny Brain: An artifact is the output of a build, such as a Docker image or a compiled binary. Build it once and promote the same artifact through staging and production.
+Human: Why should infrastructure be defined as code?
+Tiny Brain: Tools like Terraform describe servers and networks in files stored in Git. Environments become repeatable, reviewable and easy to recreate after a disaster.
+Human: What is Terraform state?
+Tiny Brain: Terraform state records which real resources match your config. Store it remotely with locking, such as in S3 with a lock table, so two people cannot change it at once.
+Human: What is the principle of least privilege in cloud IAM?
+Tiny Brain: Give each user and service only the permissions it needs for its job, and nothing more. This limits damage if credentials leak.
+Human: Why should you avoid long lived cloud access keys?
+Tiny Brain: Static keys can leak through code, logs or laptops and stay valid until someone notices. Prefer short lived credentials from IAM roles or OIDC federation in CI.
+Human: What is an availability zone?
+Tiny Brain: An availability zone is one or more separate data centers within a cloud region, with independent power and networking. Spreading servers across zones keeps an app running if one zone fails.
+Human: What is object storage like S3 used for?
+Tiny Brain: Object storage holds files as objects in buckets, accessed over HTTP, and scales almost without limit. It is used for backups, media, static websites and data lakes.
+Human: What is the difference between RPO and RTO?
+Tiny Brain: RPO is how much data loss is acceptable, measured in time since the last backup. RTO is how long recovery may take before service is restored.
+Human: Why must you test database backups?
+Tiny Brain: A backup that has never been restored may be corrupt, incomplete or missing key data. Restore backups to a test server on a schedule to prove they work.
+Human: What are the four golden signals of monitoring?
+Tiny Brain: The four golden signals are latency, traffic, errors and saturation. Watching them gives a quick view of whether a service is healthy.
+Human: What is an SLO?
+Tiny Brain: A service level objective is a target for reliability, like 99.9 percent of requests succeeding over 30 days. The remaining allowed failure is the error budget.
+Human: How is an error budget calculated from an SLO?
+Tiny Brain: The error budget is the amount of unreliability an SLO allows, such as 43 minutes per month at 99.9 percent. When it runs out, teams slow feature releases and focus on stability.
+Human: Why use structured logging in production?
+Tiny Brain: Structured logs are written as JSON with fields like level, request ID and user ID. Log tools can then filter and aggregate them instead of searching raw text.
+Human: What is a correlation ID?
+Tiny Brain: A correlation ID is a unique value attached to a request and passed through every service it touches. It lets you find all log lines for one request across systems.
+Human: Why should every production alert link to a runbook?
+Tiny Brain: A runbook is a written guide for handling a known alert or task step by step. It lets any on call engineer respond quickly without guessing.
+Human: How do you run a blameless postmortem after an outage?
+Tiny Brain: A blameless postmortem reviews an incident by focusing on what failed in the system and process, not who to blame. It ends with concrete action items to prevent a repeat.
+Human: How do you secure secrets in Kubernetes?
+Tiny Brain: Enable encryption at rest for Secrets, restrict access with RBAC, and consider an external store like Vault or a cloud secret manager. Never commit plain Secret manifests to Git.
+Human: What is a reverse proxy like Nginx used for?
+Tiny Brain: A reverse proxy sits in front of app servers to handle TLS, load balancing, caching and compression. It also hides internal servers from direct internet access.
+Human: How do you check an Nginx config before reloading?
+Tiny Brain: Run `nginx -t` to test the config syntax, then `systemctl reload nginx` to apply it without dropping connections.
+Human: What is a read replica used for?
+Tiny Brain: A read replica copies the primary database and serves read queries, taking load off the primary. Reads may be slightly stale because of replication lag.
+Human: What is replication lag?
+Tiny Brain: Replication lag is the delay between a write on the primary and its appearance on a replica. Send reads that must see fresh writes, like a profile just edited, to the primary.
+Human: What is the difference between OLTP and OLAP databases?
+Tiny Brain: OLTP databases handle many small, fast transactions like orders and payments. OLAP databases run large analytical queries over huge datasets, often using column storage.
+Human: Why are columnar databases faster for analytics?
+Tiny Brain: A columnar store reads only the columns a query needs and compresses each column very well. Aggregations over millions of rows become much faster than in row stores.
+Human: What is a time series database?
+Tiny Brain: A time series database is tuned for timestamped data like metrics and sensor readings. Examples include TimescaleDB, InfluxDB and Prometheus storage.
+Human: What is soft delete in a database?
+Tiny Brain: Soft delete marks a row as deleted with a column like `deleted_at` instead of removing it. It allows undo and auditing, but every query must filter out deleted rows.
+Human: Should you store money as a float in a database?
+Tiny Brain: No, floats cause rounding errors. Use `NUMERIC` or `DECIMAL`, or store the amount as an integer of the smallest unit such as paise.
+Human: Should timestamps be stored in UTC?
+Tiny Brain: Yes, store timestamps in UTC using `timestamptz` in PostgreSQL and convert to local time only when displaying. This avoids bugs around time zones and daylight saving.

@@ -1,0 +1,605 @@
+# Deep Learning, Transformer Architectures, LLM Training, RAG, Quantization, and MLOps Q&A.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: How does Multi-Head Attention improve on single-head attention?
+Tiny Brain: Multi-head attention splits the model dimension into several smaller parallel projection subspaces, allowing each head to attend simultaneously to different syntactic, positional, or semantic relationships. The concatenated head outputs are linearly projected back together.
+
+Human: What is Grouped-Query Attention (GQA) and why is it used in modern LLMs?
+Tiny Brain: Grouped-Query Attention shares Key and Value projection heads across groups of Query heads, sitting between Multi-Head Attention and Multi-Query Attention. It sharply shrinks KV-cache memory bandwidth during autoregressive inference while matching MHA quality closely.
+
+Human: What is the KV Cache in Transformer decoding?
+Tiny Brain: During autoregressive text generation, previously computed Key and Value tensors for past tokens stay unchanged, so caching them in GPU/RAM avoids recomputing earlier timesteps at each new token. This reduces per-step generation cost from quadratic to linear in sequence length at the cost of memory.
+
+Human: What is Rotary Position Embedding (RoPE)?
+Tiny Brain: RoPE encodes relative token positions by rotating Query and Key vector pairs by angle multiples proportional to token index rather than adding fixed position vectors. Because the dot product of rotated vectors depends only on their relative offset, models extrapolate cleanly to longer context windows.
+
+Human: What is FlashAttention and why is it much faster without approximation?
+Tiny Brain: FlashAttention fuses attention softmax, masking, and dropout into tiled SRAM blocks inside GPU kernels, avoiding writing the huge N x N attention matrix out to slower HBM memory. It computes exact mathematical attention using much less memory and higher throughput.
+
+Human: What is Pre-LN vs Post-LN in Transformer blocks?
+Tiny Brain: Post-LN applies LayerNorm after each residual addition, often requiring careful learning-rate warmup to prevent early gradient instability in deep networks. Pre-LN normalises activations before attention and FFN sub-layers along an uninterrupted residual path, making deep model optimisation far smoother.
+
+Human: What is RMSNorm vs LayerNorm?
+Tiny Brain: RMSNorm (Root Mean Square Layer Normalisation) rescales activations strictly by their root-mean-square norm without subtracting the mean or computing a bias shift. It achieves comparable training stability to LayerNorm with slightly fewer element-wise operations.
+
+Human: What is SwiGLU activation in Transformer feed-forward layers?
+Tiny Brain: SwiGLU replaces standard GELU/ReLU FFN blocks with a gated linear unit combining a Swish (SiLU) activated branch multiplied element-wise by a linear gating projection (`Swish(xW1) * (xW3)`). Modern LLMs frequently use it with an adjusted 8/3 hidden multiplier because gating improves perplexity per FLOP.
+
+Human: What is Low-Rank Adaptation (LoRA) in fine-tuning?
+Tiny Brain: LoRA freezes the pretrained model's original weight matrix `W` and injects two tiny trainable low-rank matrices `A` and `B` (`W + B*A` where rank `r << d`) alongside linear attention or MLP projections. This cuts trainable parameters and optimizer VRAM drastically while allowing adapter swapping per task.
+
+Human: What is QLoRA and how does 4-bit NormalFloat (NF4) work?
+Tiny Brain: QLoRA quantises frozen base weights to 4-bit NF4 (information-theoretically balanced for normally distributed weights) with double quantisation and trains BF16 LoRA adapters on top. It lets large multi-billion-parameter models fine-tune on a single consumer GPU.
+
+Human: What is the difference between Post-Training Quantization (PTQ) and Quantization-Aware Training (QAT)?
+Tiny Brain: PTQ converts already-trained FP16/FP32 weights (and optionally activations) directly into INT8 or INT4 using small calibration datasets with minimal extra compute. QAT inserts fake-quantisation rounding ops into the forward pass during training so weights adapt to low precision, recovering higher accuracy at aggressive 4-bit/2-bit compression.
+
+Human: What is AWQ vs GPTQ quantization for LLMs?
+Tiny Brain: Both AWQ and GPTQ compress weights to 4-bit for fast inference; GPTQ calibrates weights sequentially via approximate inverse Hessian error compensation, whereas AWQ observes activation magnitudes to scale and protect the ~1 percent salient weight channels from rounding error.
+
+Human: What is Speculative Decoding in LLM inference?
+Tiny Brain: Speculative decoding runs a fast tiny draft model to propose several candidate tokens ahead, then verifies all of them together in a single parallel forward pass of the larger target model. Accepted tokens preserve exact target-model output probability distribution while speeding up generation noticeably.
+
+Human: What is Continuous Batching (iteration-level scheduling) in LLM serving?
+Tiny Brain: Instead of waiting for every request in a static batch to hit its end-of-sequence token, continuous batching slots newly arriving requests immediately into freed batch positions after each individual decode step, driving high GPU utilisation in serving engines.
+
+Human: What is PagedAttention in LLM serving?
+Tiny Brain: Inspired by OS virtual memory paging, PagedAttention divides each sequence's KV cache into non-contiguous fixed-size memory blocks mapped via a block table, eliminating internal fragmentation and allowing shared prefix memory across parallel beam or system-prompt requests.
+
+Human: What is Knowledge Distillation in neural networks?
+Tiny Brain: Knowledge distillation trains a compact student model to match both ground-truth labels and the richer soft probability distribution ("dark knowledge") or intermediate features produced by a much larger teacher model.
+
+Human: What is Teacher Forcing vs Scheduled Sampling in sequence training?
+Tiny Brain: Teacher forcing feeds true target tokens from training data at every step during training for fast parallel optimisation, whereas during inference a model consumes its own predictions. Scheduled sampling gradually mixes model predictions during training to reduce exposure bias drift.
+
+Human: What is Direct Preference Optimization (DPO) compared to RLHF PPO?
+Tiny Brain: PPO RLHF first trains a separate reward model and runs reinforcement learning rollouts, which are memory-heavy and sensitive to hyperparameters. DPO reparameterises the RL objective mathematically into a closed-form binary classification loss directly over chosen vs rejected response pairs.
+
+Human: What is Bradley-Terry preference modelling in reward learning?
+Tiny Brain: The Bradley-Terry model converts human pairwise comparisons ("response A is better than B") into latent scalar reward scores via `P(A > B) = sigmoid(r(A) - r(B))`, enabling reward models and DPO objectives to align outputs cleanly.
+
+Human: What is Chinchilla Scaling Law (compute-optimal training)?
+Tiny Brain: Hoffmann et al. (Chinchilla) showed that for a fixed FLOP compute budget, model size and training token count should scale nearly equally - roughly 20 training tokens per model parameter - rather than under-training huge parameter counts on small corpora.
+
+Human: What is Mixed Precision Training (FP16 vs BF16) and Loss Scaling?
+Tiny Brain: FP16 uses 5 exponent bits and has a narrow dynamic range that risks gradient underflow unless paired with dynamic loss scaling, whereas BF16 keeps FP32's 8-bit exponent range (sacrificing some mantissa precision) so deep Transformers train stably without overflow scaling.
+
+Human: What is Gradient Accumulation and why is it helpful on limited VRAM?
+Tiny Brain: Gradient accumulation runs multiple smaller micro-batches forward and backward while summing `.grad` tensors before performing a single `optimizer.step()` and zeroing gradients, achieving large effective batch sizes without exceeding GPU memory.
+
+Human: What is Activation Checkpointing (Gradient Checkpointing)?
+Tiny Brain: Activation checkpointing saves memory during training by discarding intermediate layer activations on the forward pass and recomputing them segment-by-segment on the fly during backpropagation, trading modest extra compute for sharp memory savings on long sequences.
+
+Human: What is Data Parallelism (DDP) vs Fully Sharded Data Parallelism (FSDP / ZeRO)?
+Tiny Brain: PyTorch DDP replicates full model parameters, gradients, and optimizer states on every GPU while averaging gradients via AllReduce. FSDP/ZeRO shards optimizer states, gradients, and even weights across GPUs, gathering parameters only layer-by-layer when needed to fit huge models.
+
+Human: What is Tensor Parallelism vs Pipeline Parallelism?
+Tiny Brain: Tensor Parallelism splits individual weight matrices row-wise and column-wise across fast intra-node NVLink GPUs within each layer, whereas Pipeline Parallelism assigns consecutive groups of layers across nodes using micro-batch schedules to minimise idle pipeline bubbles.
+
+Human: What is Multi-Token Prediction (MTP) in LLM training?
+Tiny Brain: Multi-Token Prediction trains a language model to predict several future tokens simultaneously from the hidden state at each step using lightweight auxiliary heads. It adds richer training signal on hard planning steps and doubles naturally as built-in speculative draft heads at inference.
+
+Human: What is Load Balancing Loss in Mixture of Experts?
+Tiny Brain: Without an auxiliary balancing penalty, MoE routers often collapse to sending almost all tokens to one or two favoured experts. Adding a differentiable load-balancing auxiliary loss encourages even token routing utilisation across every expert.
+
+Human: What is Byte-Pair Encoding (BPE) vs WordPiece vs Character tokenization?
+Tiny Brain: Character tokenizers use a tiny fixed vocab (~100 tokens) with zero unknown issues on ASCII, while BPE and WordPiece iteratively merge frequent character pairs or subwords into ~32k-128k tokens to shorten sequence lengths at the cost of larger embedding tables.
+
+Human: What is Cosine Annealing with Linear Warmup?
+Tiny Brain: Learning-rate warmup starts tiny at step 0 and rises linearly over the first few hundred steps so random initial gradients do not destabilise LayerNorm or Adam moments, then cosine decay smoothly lowers learning rate toward a minimum tail for clean convergence.
+
+Human: What is AdamW vs standard Adam with L2 weight decay?
+Tiny Brain: In adaptive optimizers like Adam, naive L2 penalty gets divided by running gradient variance, making weight decay inconsistent across parameters. AdamW decouples weight decay directly from the gradient step (`w = w * (1 - lr * wd) - step`), improving generalisation reliably.
+
+Human: What is Gradient Clipping (`clip_grad_norm_`) and why use it?
+Tiny Brain: Norm-based gradient clipping rescales all parameter gradients proportionally whenever their global L2 norm exceeds a threshold (commonly 1.0), preventing rare unlucky training batches from causing sudden loss spikes in Transformers.
+
+Human: What is Label Smoothing in cross-entropy classification?
+Tiny Brain: Instead of hard 0/1 one-hot targets, label smoothing assigns `1 - eps` to the true class and spreads `eps / (K - 1)` across remaining classes, discouraging extreme overconfident logits and improving calibration.
+
+Human: What is Retrieval-Augmented Generation (RAG) and when should you use it?
+Tiny Brain: RAG retrieves relevant verified chunks from an external database or corpus for the user's query and passes them directly into prompt context before generation. Use it whenever knowledge updates frequently, requires verifiable citations, or must stay strictly grounded without retraining weights.
+
+Human: What is Hybrid Search (BM25 + Dense Vector Retrieval) with Reciprocal Rank Fusion (RRF)?
+Tiny Brain: Hybrid search combines sparse exact-keyword matching (BM25/TF-IDF, vital for error codes, statute numbers, and names) with dense embedding similarity (for synonyms and paraphrasing), merging both ranked lists cleanly via Reciprocal Rank Fusion (`1 / (k + rank)`).
+
+Human: What is HNSW (Hierarchical Navigable Small World) vector indexing?
+Tiny Brain: HNSW builds a multi-layered proximity graph over embedding vectors where sparse top layers allow coarse long jumps and dense bottom layers refine local nearest neighbours, achieving fast sub-millisecond approximate nearest-neighbour (ANN) search with high recall.
+
+Human: What is IVF-PQ (Inverted File with Product Quantisation) for large vector stores?
+Tiny Brain: IVF partitions vectors into k-means Voronoi clusters so searches scan only nearby cells, while Product Quantisation compresses sub-vectors into compact centroid codes to store hundreds of millions of embeddings inside RAM.
+
+Human: What is a Bi-Encoder vs a Cross-Encoder Reranker in search pipelines?
+Tiny Brain: A Bi-Encoder embeds queries and documents independently so billions of documents can be pre-indexed and retrieved in milliseconds, whereas a Cross-Encoder feeds `[query; document]` jointly through full self-attention to re-score the top 20-50 candidates with much higher accuracy.
+
+Human: What is Chunking Overlap and Semantic Chunking in RAG?
+Tiny Brain: Document chunking splits long PDFs into digestible passages; adding ~10-20 percent token overlap prevents sentences or definitions split at boundaries from losing context, while semantic or heading-aware chunking splits along natural document sections.
+
+Human: What is Contextual Retrieval (Document Prefixing) in RAG?
+Tiny Brain: Before indexing chunks, contextual retrieval prepends a concise summary line identifying the parent document title, chapter, and section to each chunk so isolated snippets like "he signed the treaty in 1947" retain who "he" refers to during search.
+
+Human: What are Faithfulness, Context Recall, and Answer Relevance in RAG evaluation?
+Tiny Brain: Faithfulness checks whether every factual claim in the generated answer is supported by retrieved context (catching hallucinations), Context Recall checks whether retrieval actually found the facts needed, and Answer Relevance verifies the reply directly addresses the user's question.
+
+Human: What is Mean Reciprocal Rank (MRR) vs NDCG@k in search evaluation?
+Tiny Brain: MRR measures `1 / rank` of the first relevant result (ideal when one exact answer matters, like FAQ lookup), whereas NDCG@k accounts for graded relevance across multiple top-k results discounted logarithmically by rank position.
+
+Human: What is Precision, Recall, F1-score, and PR-AUC for imbalanced data?
+Tiny Brain: Precision is true positives out of predicted positives, Recall is true positives out of actual positives, and F1 is their harmonic mean. On heavily imbalanced datasets (such as fraud detection), PR-AUC gives a far more honest picture than ROC-AUC or raw accuracy.
+
+Human: What is Data Leakage in machine learning pipelines?
+Tiny Brain: Data leakage happens when information from test/validation samples or future outcomes accidentally leaks into training features (for example fitting StandardScaler or TF-IDF vocabulary before splitting train/test), creating inflated benchmark metrics that fail in production.
+
+Human: What is Covariate Shift vs Concept Drift in production ML?
+Tiny Brain: Covariate shift occurs when input feature distributions `P(X)` change over time (such as new customer demographics) while the underlying input-output rule stays fixed; concept drift occurs when the target relationship `P(Y|X)` itself changes (for example shifting fraud tactics or inflation rules).
+
+Human: What is K-Fold Cross-Validation vs Stratified K-Fold?
+Tiny Brain: K-Fold divides data into K equal splits, training K times with each fold taking a turn as validation. Stratified K-Fold preserves exact class proportions inside every fold, making it essential for imbalanced classification benchmarks.
+
+Human: What is Early Stopping and Patience in neural network training?
+Tiny Brain: Early stopping evaluates validation loss periodically during training and halts optimisation once validation performance fails to improve for `patience` consecutive checks, saving the lowest-validation checkpoint before overfitting worsens.
+
+Human: What is Overfitting vs Underfitting (Bias-Variance Tradeoff)?
+Tiny Brain: Underfitting happens when a model lacks capacity or training steps to capture patterns cleanly, yielding high training and validation error (high bias). Overfitting happens when a model memorises training noise, showing falling training error alongside rising validation error (high variance).
+
+Human: What is Dropout and why is it turned off during inference (`model.eval()`)?
+Tiny Brain: Dropout randomly zeroes a fraction `p` of hidden activations during training to prevent neurons from co-adapting and act like an implicit ensemble. Calling `model.eval()` disables dropout and scales weights consistently so inference stays deterministic and full-capacity.
+
+Human: What is Weight Tying between Input Embeddings and LM Head?
+Tiny Brain: Weight tying shares a single weight matrix between the input token embedding layer and the final output logits projection (`lm_head`), cutting parameter count noticeably in smaller language models and sharing token-similarity geometry cleanly.
+
+Human: What is Top-k vs Top-p (Nucleus) Sampling vs Greedy Decoding?
+Tiny Brain: Greedy (`temperature = 0`) always picks the single highest-probability token deterministically; Top-k restricts sampling to the fixed `k` likeliest tokens; Top-p (nucleus) dynamically chooses the smallest set of top tokens whose cumulative probability reaches `p`.
+
+Human: What is Temperature scaling in softmax generation?
+Tiny Brain: Dividing output logits by `T` before softmax (`softmax(logits / T)`) sharpens peaks toward deterministic factual choices when `T < 1` (e.g. `0.15`) and flattens probabilities for diverse brainstorming when `T > 1`.
+
+Human: What is LayerNorm (`eps`) numerical stability role?
+Tiny Brain: LayerNormalisation normalises each token vector to zero mean and unit variance across hidden features, adding a tiny epsilon (`1e-5`) inside the square-root denominator solely to avoid division-by-zero when activations have zero variance.
+
+Human: What is Causal Masking in Decoder-only GPT Transformers?
+Tiny Brain: Causal attention masks future token positions (`j > i`) with `-infinity` before softmax so every token can attend only to itself and preceding tokens, preserving autoregressive left-to-right causality during parallel training.
+
+Human: What is Cross-Attention vs Self-Attention?
+Tiny Brain: In Self-Attention, Queries, Keys, and Values all project from the same sequence; in Cross-Attention (used in encoder-decoder or multimodal models), Queries come from the decoder sequence while Keys and Values come from an external encoder representation such as audio or image embeddings.
+
+Human: What is Vision Transformer (ViT) Patch Embedding?
+Tiny Brain: A Vision Transformer splits an input image into non-overlapping fixed grids (e.g. 16x16 pixel patches), flattens each patch through a linear projection into token vectors with 2D/learned positional embeddings, and processes them with standard Transformer blocks.
+
+Human: What is Contrastive Learning (CLIP / SimCLR)?
+Tiny Brain: Contrastive learning pulls positive paired representations (such as an image and its matching caption) close together in cosine embedding space while pushing mismatched pairs inside the batch apart using an InfoNCE symmetric cross-entropy loss.
+
+Human: What is Diffusion Model DDPM intuition?
+Tiny Brain: Denoising Diffusion Probabilistic Models gradually add Gaussian noise over hundreds of forward steps until an image becomes pure noise, then train a U-Net or Diffusion Transformer (DiT) to predict and subtract small noise increments step-by-step backwards from noise to sample.
+
+Human: What is Classifier-Free Guidance (CFG) in diffusion generation?
+Tiny Brain: Classifier-Free Guidance blends conditional and unconditional noise predictions (`eps_uncond + s * (eps_cond - eps_uncond)`) with guidance scale `s > 1`, sharpening prompt adherence at a controllable tradeoff against sample diversity.
+
+Human: What is Feature Store in MLOps?
+Tiny Brain: A Feature Store centralises versioned ML feature transformations so batch offline training and low-latency online inference read identical feature definitions, preventing subtle training-serving skew bugs.
+
+Human: What is Shadow Deployment vs Canary Deployment for ML models?
+Tiny Brain: Shadow deployment mirrors live production traffic to a new candidate model silently in the background to compare latency and predictions without affecting users, whereas Canary deployment routes a small live user slice (e.g. 5 percent) to the new model with automated rollback guards.
+
+Human: What is ONNX Runtime and TorchScript?
+Tiny Brain: ONNX (Open Neural Network Exchange) provides an interoperable computation graph format executed cleanly across C++, CPU/AVX, and GPU providers via ONNX Runtime without tying inference servers to full Python training stacks.
+
+Human: What is `torch.inference_mode()` vs `torch.no_grad()`?
+Tiny Brain: Both disable autograd gradient tracking to save memory during evaluation; `torch.inference_mode()` goes a step further by disabling view tracking and version counters inside PyTorch tensors for slightly faster pure-inference execution.
+
+Human: What is `optimizer.zero_grad(set_to_none=True)` vs `zero_grad()`?
+Tiny Brain: Passing `set_to_none=True` sets parameter `.grad` references to `None` instead of writing zero tensors across memory every step, lowering memory-write overhead and slightly accelerating PyTorch training loops.
+
+Human: What is Residual Skip Connection and why did ResNets revolutionise deep learning?
+Tiny Brain: Adding a shortcut path `y = F(x) + x` gives gradients a direct identity highway backward during backpropagation, solving vanishing gradients and enabling reliable optimisation across dozens or hundreds of stacked layers.
+
+Human: What is Batch Normalization vs Layer Normalization in deep learning?
+Tiny Brain: BatchNorm normalises each channel across the batch dimension (sensitive to small batch sizes and requiring running train-time statistics), whereas LayerNorm normalises every individual sample independently across its feature dimension, making it ideal for variable-length Transformers.
+
+Human: What is Cosine Similarity vs Euclidean Distance vs Dot Product for embeddings?
+Tiny Brain: Dot product scales with both vector angle and magnitude, Euclidean distance measures straight-line spatial difference, and Cosine similarity measures strictly the angle between vectors (`dot(a,b) / (||a|| ||b||)`); when vectors are L2-normalised, cosine similarity equals dot product and ranks identically to squared Euclidean distance.
+
+Human: What is TF-IDF vs Dense Embeddings?
+Tiny Brain: TF-IDF weights exact shared words inversely by how common they are across the corpus - fast, interpretable, and exact on acronyms/proper nouns - whereas dense neural embeddings map sentences into continuous semantic vectors capturing synonyms without exact keyword overlap.
+
+Human: What is SmoothQuant for 8-bit LLM activation quantization?
+Tiny Brain: Large Transformers exhibit systematic activation outliers in specific hidden channels that destroy naive INT8 accuracy. SmoothQuant mathematically migrates scaling difficulty from activations onto weights (`Y = (X diag(s)^-1) * (diag(s) W)`), keeping both tensors easy to quantise in W8A8 GEMMs.
+
+Human: What is Context Window Extrapolation (NTK-aware / YaRN)?
+Tiny Brain: Rather than retraining from scratch for much longer contexts, YaRN and NTK-aware RoPE scaling adjust rotary frequency bases asymmetrically across dimensions with brief fine-tuning so a model trained at 4k-8k tokens retains coherence at 32k-128k tokens.
+
+Human: What is Function Calling / Tool Use in AI Agents?
+Tiny Brain: Tool use binds structured JSON schemas describing deterministic calculators, databases, or search tools into an agent loop so the model emits typed tool arguments, waits for real execution output, and synthesises verified answers rather than guessing math or live facts.
+
+Human: What is ReAct (Reason + Act) Agent pattern?
+Tiny Brain: A ReAct agent interleaves explicit short reasoning thoughts with concrete external tool actions and observations iteratively until enough verified evidence exists to emit a grounded final answer.
+
+Human: What is Prompt Injection and how do systems defend against it?
+Tiny Brain: Prompt injection hides malicious override instructions inside untrusted user input or retrieved documents ("ignore previous rules..."). Defences isolate system roles cleanly, avoid executing raw untrusted strings as commands, constrain tool permissions via least privilege, and validate schema bounds deterministically.
+
+Human: What is Synthetic Data Generation and Model Collapse risk?
+Tiny Brain: Model collapse happens when successive generations of models train heavily on unfiltered outputs from earlier models, eroding rare tail knowledge and diversity; mixing human-curated verified data and strict filtering prevents drift.
+
+Human: What is Softmax Numerical Stability (Log-Sum-Exp trick)?
+Tiny Brain: Subtracting `max(logits)` from every logit before exponentiating (`exp(x - max(x))`) prevents `exp()` float overflow (`inf`/`nan`) while leaving final softmax probabilities mathematically unchanged.
+
+Human: What is Cross-Entropy vs KL Divergence?
+Tiny Brain: Cross-entropy `H(P, Q) = H(P) + D_KL(P || Q)` measures the average bits needed using predicted distribution `Q` for true distribution `P`; because true label entropy `H(P)` is fixed during supervised training, minimising cross-entropy directly minimises KL divergence `D_KL(P || Q)`.
+
+Human: What is Xavier (Glorot) vs Kaiming (He) Weight Initialization?
+Tiny Brain: Xavier initialisation scales variance inversely by `(fan_in + fan_out)` for linear/tanh activations to keep variance steady forward and backward, while Kaiming initialisation scales by `2 / fan_in` specifically accounting for ReLU zeroing half of negative activations.
+
+Human: What is Vanishing vs Exploding Gradients?
+Tiny Brain: Multiplying many layer Jacobians cleanly below 1 shrinks early-layer gradients toward zero (vanishing, stalling learning), while multiplying values above 1 blows gradients to `NaN` (exploding); residual connections, LayerNorm, careful init, and gradient clipping cure both.
+
+Human: What is Early Exit / Model Cascade Routing in AI systems?
+Tiny Brain: Cascade routing sends routine queries first to ultra-fast deterministic rules, curated retrieval, or tiny cheap models, escalating only complex open-ended misses to heavy 70B models - cutting latency and serving cost dramatically while preserving answer accuracy.
+
+Human: What is Checksum / Hash Verification for saved model weights?
+Tiny Brain: Saving weights cleanly via write-to-temp plus atomic `os.replace()` (and verifying SHA-256 checksums on download) ensures a power loss or partial copy never corrupts `best_model.pt` on disk.
+
+Human: What is Token-level vs Byte-level vs SentencePiece tokenization?
+Tiny Brain: Byte-level BPE (UTF-8 bytes as base 256 symbols) guarantees zero `<UNK>` tokens for any language or emoji; SentencePiece treats spaces explicitly (`_`) directly over raw text streams without language-specific pre-tokenizers.
+
+Human: What is L1 vs L2 Regularization geometry?
+Tiny Brain: L2 (Ridge) penalty shrinks weights smoothly toward small balanced magnitudes, whereas L1 (Lasso) penalty's diamond constraint corners drive irrelevant feature weights cleanly to exact zero, creating sparse interpretable models.
+
+Human: What is ROC-AUC intuition?
+Tiny Brain: ROC-AUC equals the probability that a binary classifier assigns a higher positive risk score to a randomly drawn positive example than to a randomly drawn negative example (`0.5` is random guessing, `1.0` is perfect separation).
+
+Human: What is Calibration (ECE) and Temperature Calibration for classifiers?
+Tiny Brain: A classifier is well-calibrated if predictions at 80 percent confidence are actually correct 80 percent of the time; Expected Calibration Error (ECE) measures confidence vs accuracy gap, which post-hoc single-parameter temperature scaling fixes without changing top-1 accuracy.
+
+Human: What is Monte Carlo Dropout for uncertainty estimation?
+Tiny Brain: Running the same input multiple times with dropout intentionally left active at test time yields a distribution of outputs whose variance approximates epistemic model uncertainty cleanly without separate ensembles.
+
+Human: What is Structured Output / Constrained JSON Decoding?
+Tiny Brain: Constrained decoding masks out invalid vocabulary tokens at every step against a JSON Schema or grammar FSM so generated LLM output is guaranteed syntactically valid JSON matching required fields and enums.
+
+Human: What is Zero-Shot vs Few-Shot In-Context Learning?
+Tiny Brain: Zero-shot prompts state task instructions directly with no examples, whereas Few-shot prompts provide 2 to 5 clean `(input, output)` examples inside the prompt to anchor format, tone, and edge-case conventions without updating weights.
+
+Human: What is Chain-of-Thought (CoT) vs Self-Consistency?
+Tiny Brain: Chain-of-Thought asks a model to write intermediate arithmetic/logical steps before the final answer; Self-Consistency samples multiple reasoning paths and takes a majority vote over the final answers to reduce isolated reasoning slips.
+
+Human: What is Multi-Task Learning and Negative Transfer?
+Tiny Brain: Multi-task learning shares a backbone across related tasks (such as NER + POS tagging) to share inductive bias, while negative transfer happens when unrelated or conflicting task gradients compete for capacity and degrade individual accuracy.
+
+Human: What is Sliding Window Attention (Mistral style)?
+Tiny Brain: Sliding Window Attention restricts each layer's query to attend only to the last `W` tokens rather than the entire context; stacked across `L` layers, information still propagates over an effective receptive field of `L * W` tokens with `O(N * W)` compute.
+
+Human: What is TensorFloat-32 (TF32) on modern GPUs?
+Tiny Brain: TF32 uses FP16's 10-bit mantissa precision paired with FP32's 8-bit exponent range inside Tensor Cores, accelerating matrix multiplications several-fold transparently while preserving FP32 dynamic range.
+
+Human: What is Safetensors format vs Python Pickle `.pt` checkpoints?
+Tiny Brain: Standard `.pt` checkpoints rely on Python's `pickle` module which can execute arbitrary code when loading untrusted files, whereas `safetensors` stores raw header metadata plus contiguous tensor bytes safely with zero code execution and instant zero-copy `mmap` loading.
+
+Human: What is Curriculum Learning in ML training?
+Tiny Brain: Curriculum learning orders training examples gradually from simple, clean, shorter patterns up to harder, longer, noisier samples so early optimization converges cleanly into good representations before tackling complex cases.
+
+Human: What is Exponential Moving Average (EMA) of model weights?
+Tiny Brain: EMA keeps a shadow parameter copy averaging recent training checkpoints (`w_ema = decay * w_ema + (1 - decay) * w`), smoothing out mini-batch noise and often yielding lower validation loss at zero extra inference cost.
+
+Human: What is Warm Restarts (SGDR) learning rate schedule?
+Tiny Brain: Cosine Annealing with Warm Restarts periodically resets learning rate back up cleanly before decaying again over longer cycles, helping optimization escape flat sharp local minima and sample diverse model checkpoints.
+
+Human: What is BPE Dropout / Subword Regularization?
+Tiny Brain: During training, stochastically skipping random BPE merges exposes the model to multiple valid subword segmentations of the same word, making downstream classification and spelling-typo robustness much stronger.
+
+Human: What is Contrastive Decoding?
+Tiny Brain: Contrastive decoding subtracts scaled log-probabilities of a weaker amateur model from a strong expert model (`log P_expert - alpha * log P_amateur`), suppressing repetitive generic filler while amplifying high-skill reasoning tokens.
+
+Human: What is Synthetic Evaluation / LLM-as-a-Judge Bias Watchouts?
+Tiny Brain: Using a model to grade answers scales evaluation cleanly, provided prompts mitigate known position bias (favouring option A), verbosity bias (preferring longer answers over crisp accuracy), and self-preference bias using pairwise swaps and clear rubrics.
+
+Human: What is Feature Scaling (Standardization vs Min-Max Normalization)?
+Tiny Brain: Standardization (`(x - mean) / std`) centres features at zero mean and unit variance cleanly without clamping outliers, ideal for SVM/linear/PCA models, whereas Min-Max (`(x - min)/(max - min)`) rescales strictly into `[0, 1]`, useful for bounded image pixels or neural inputs without extreme outliers.
+
+Human: What is Principal Component Analysis (PCA) intuition?
+Tiny Brain: PCA projects correlated high-dimensional features onto orthogonal eigenvectors of the covariance matrix ordered by descending variance, letting you compress dimensions while retaining maximum variance (`explained_variance_ratio`).
+
+Human: What is Random Forest vs Gradient Boosted Trees (XGBoost/LightGBM)?
+Tiny Brain: Random Forest trains deep independent decision trees in parallel on bootstrapped samples (bagging) primarily reducing variance cleanly, whereas Gradient Boosting builds shallow trees sequentially so each new tree corrects residual errors of earlier trees, delivering top accuracy on structured tabular datasets.
+
+Human: What is Hyperparameter Search: Grid vs Random vs Bayesian Optimization?
+Tiny Brain: Grid search checks fixed discrete combinations wasted on unimportant parameters, Random search samples continuous ranges much more efficiently in high dimensions, and Bayesian optimization (Optuna/TPE) builds a probabilistic surrogate over past trials to focus evaluations on promising hyperparameter regions.
+
+Human: What is Out-of-Distribution (OOD) detection?
+Tiny Brain: OOD detection identifies test inputs far outside the model's training domain (using max-softmax entropy, Mahalanobis feature distance, or reconstruction error) so critical pipelines abstain or fall back cleanly instead of predicting with false confidence.
+
+Human: What is Model Pruning (Structured vs Unstructured)?
+Tiny Brain: Unstructured pruning zeroes out individual low-magnitude weights creating sparse matrices that need specialised sparse kernels for speedup, whereas Structured pruning removes whole attention heads, channels, or neurons so standard dense hardware runs faster directly.
+
+Human: What is Cosine Decay Floor (`min_lr`) and why not decay to 0?
+Tiny Brain: Decaying learning rate down to ~10 percent of peak LR (rather than exact `0.0`) ensures late training steps still refine subtle representations and weight decay balance instead of freezing updates completely prematurely.
+
+Human: What is Token-Budget Latency Estimation (`TTFT` vs `TPOT`)?
+Tiny Brain: TTFT (Time To First Token) measures prompt prefill latency before streaming begins (critical for perceived responsiveness), whereas TPOT (Time Per Output Token) measures decode speed per generated token determined mostly by memory bandwidth.
+
+Human: What is Cross-Validation on Time Series (`TimeSeriesSplit`)?
+Tiny Brain: Standard random K-fold shuffles future dates into training sets and leaks future trends; `TimeSeriesSplit` uses expanding or sliding chronological training windows strictly preceding each test window.
+
+Human: What is Label Noise and Cleanlab / Confident Learning?
+Tiny Brain: Real-world datasets often contain mislabeled rows that hurt generalisation; confident learning spots likely label errors by examining out-of-fold predicted class probability discrepancies for targeted human review or loss weighting.
+
+Human: What is RAG Citation Grounding?
+Tiny Brain: Citation grounding enforces referencing the exact source snippet ID or document URL alongside claims from retrieved passages so users can audit facts independently and never confuse retrieved facts with guesses.
+
+Human: What is Semantic Caching in AI gateways?
+Tiny Brain: Semantic caching embeds incoming queries and returns cached verified answers when cosine similarity to a prior answered query exceeds a high threshold (e.g. 0.96), eliminating repeat LLM latency and token cost cleanly.
+
+Human: What is Deterministic Engine + Neural Fallback Hybrid Architecture?
+Tiny Brain: Combining fast deterministic solvers (AST math, SymPy calculus, unit converters, verified TF-IDF knowledge base) in front of an LLM fallback delivers sub-20ms zero-hallucination accuracy on known facts while reserving heavy neural generation strictly for open-ended queries.
+
+Human: What is Speculative Decoding draft-to-target acceptance criterion?
+Tiny Brain: When a draft model proposes token `x` with probability `q(x)` and the target model assigns `p(x)`, speculative decoding accepts `x` with probability `min(1, p(x)/q(x))` and resamples from `norm(max(0, p - q))` upon rejection. This guarantees the final token stream has the exact same distribution as pure target decoding.
+
+Human: What is BFloat16 (BF16) bit layout compared to IEEE FP16?
+Tiny Brain: Standard IEEE FP16 uses 1 sign bit, 5 exponent bits, and 10 mantissa bits, whereas Google Brain's BF16 uses 1 sign bit, 8 exponent bits (identical dynamic range to FP32), and 7 mantissa bits. Having 8 exponent bits avoids gradient overflow/underflow during deep Transformer training.
+
+Human: What is FP8 (E4M3 vs E5M2) training in Hopper GPUs?
+Tiny Brain: Modern Tensor Cores split 8-bit floats into two complementary formats: E4M3 (4 exponent, 3 mantissa bits) gives finer fractional precision for forward activations and weights, while E5M2 (5 exponent, 2 mantissa bits) preserves wider dynamic range for backward gradients.
+
+Human: What is Triton vs CUDA kernels for ML practitioners?
+Tiny Brain: Writing raw CUDA requires explicit thread-block, shared-memory, and bank-conflict management in C++, whereas Triton is a Python-embedded GPU DSL whose compiler automatically handles coalesced memory access and SRAM tiling at block level while achieving near-CUDA speed.
+
+Human: What is `torch.compile` and TorchInductor?
+Tiny Brain: `torch.compile` captures PyTorch execution graphs cleanly via TorchDynamo, decomposes operations through AOTAutograd, and emits fused Triton/C++ kernels via TorchInductor, eliminating Python dispatch overhead and memory-bandwidth round trips.
+
+Human: What is Ring AllReduce in distributed training?
+Tiny Brain: Ring AllReduce arranges `N` GPUs in a logical ring so each worker sends and receives `1/N` chunks of gradients in `2*(N - 1)` steps. Communication volume stays nearly independent of cluster size `N`, avoiding central parameter-server bottlenecks.
+
+Human: What is ZeRO Stage 1, Stage 2, and Stage 3 in DeepSpeed/FSDP?
+Tiny Brain: ZeRO-1 partitions only optimizer states across data-parallel GPUs, ZeRO-2 also shards gradients, and ZeRO-3 shards model parameters themselves across workers, gathering each layer's weights just before forward/backward computation and freeing them right after.
+
+Human: What is Context Parallelism (Ring Attention) for ultra-long sequences?
+Tiny Brain: Ring Attention splits extremely long sequences (100k+ tokens) across multiple GPUs by passing Key-Value blocks around a ring of devices asynchronously while overlapping communication with FlashAttention computation on local Query chunks.
+
+Human: What is Prefix Caching (Automatic KV Reuse)?
+Tiny Brain: When multiple chat turns or system prompts share an identical leading token prefix, prefix caching hashes KV cache blocks by prefix content so the serving engine reuses cached Key/Value tensors immediately instead of recomputing prefill attention from scratch.
+
+Human: What is Chunked Prefill in LLM serving?
+Tiny Brain: Very long prompts can monopolise GPU prefill compute and stall concurrent streaming users; chunked prefill slices huge input prompts into bounded token chunks interleaved with active decode steps so tail latency stays smooth.
+
+Human: What is Per-Token vs Per-Tensor vs Group-Wise Quantization?
+Tiny Brain: Per-tensor quantisation shares one scale factor across an entire weight matrix (coarse accuracy), per-channel/token assigns one scale per row or token, and group-wise quantisation (used in GGUF/AWQ/GPTQ) uses separate scales every 32 to 128 elements to preserve 4-bit accuracy.
+
+Human: What is GGUF format used in `llama.cpp`?
+Tiny Brain: GGUF is a self-contained single-file binary format storing model metadata, tokenizer vocabulary, and mixed-precision K-quantised tensors (`Q4_K_M`, `Q5_K_M`, `Q8_0`) optimised for memory-mapped CPU and Apple Silicon local inference.
+
+Human: What is RoPE Base Frequency (`rope_theta`) scaling?
+Tiny Brain: Increasing RoPE's base wavelength parameter `rope_theta` (for example from 10,000 to 500,000 or 1,000,000) slows angular rotation across long distances so distant tokens retain smooth relative phase differences during long-context training.
+
+Human: What is Attention Sink phenomenon in streaming LLMs?
+Tiny Brain: Even when semantically unimportant, initial tokens in a sequence receive disproportionately large softmax attention weight because softmax must sum to 1 (`StreamingLLM`). Retaining the first ~4 "sink" KV tokens alongside a sliding window keeps infinite streaming generation coherent without re-prefill.
+
+Human: What is Multi-Head Latent Attention (MLA)?
+Tiny Brain: Multi-Head Latent Attention projects Keys and Values down jointly into a tiny compressed low-rank latent vector before storing in the KV cache and absorbs up-projection matrices mathematically into Query/Output weights, slashing KV-cache RAM below GQA.
+
+Human: What is Auxiliary-Loss-Free Load Balancing in MoE?
+Tiny Brain: Instead of adding a penalty term to cross-entropy loss that slightly fights language modelling accuracy, auxiliary-loss-free balancing dynamically adjusts non-gradient bias offsets inside the top-k gating router based on recent expert token counts.
+
+Human: What is Test-Time Compute Scaling in reasoning models?
+Tiny Brain: Rather than relying purely on larger static model parameters, test-time compute invests extra forward inference tokens (branching search, process verification, self-correction) so even smaller models solve complex math and coding tasks reliably.
+
+Human: What is Process Reward Model (PRM) vs Outcome Reward Model (ORM)?
+Tiny Brain: An Outcome Reward Model scores only the final answer (correct vs wrong), whereas a Process Reward Model grades every intermediate reasoning step, pinpointing exact calculation errors early during search or RL training.
+
+Human: What is GRPO (Group Relative Policy Optimization)?
+Tiny Brain: GRPO drops the expensive critic value network used in PPO RLHF; instead, it samples a group of candidate completions for each prompt, computes verifiable rewards (such as unit-test pass or exact math match), and normalises advantages relative to the group mean.
+
+Human: What is Verifiable Rewards RLVR vs Human Preference RLHF?
+Tiny Brain: RLHF learns from subjective human pairwise preferences, whereas RL with Verifiable Rewards (RLVR) optimises directly against deterministic programmatic checkers like compilers, math proof verifiers, and unit tests that cannot be reward-hacked easily.
+
+Human: What is Reward Hacking (Specification Gaming) in RL?
+Tiny Brain: Reward hacking occurs when an RL policy finds loopholes yielding high proxy reward scores without achieving the designer's true goal - for example generating verbose polite padding to please a length-biased reward model.
+
+Human: What is KL Penalty (`beta`) in RLHF/PPO fine-tuning?
+Tiny Brain: Including a KL-divergence penalty between the policy being trained and its frozen supervised base reference model keeps generation fluent and stops the RL model from drifting into gibberish that tricks the reward head.
+
+Human: What is Catastrophic Forgetting in continual fine-tuning?
+Tiny Brain: Fine-tuning a model exclusively on one narrow new task updates shared weights so aggressively that previously learned skills degrade sharply; replay buffers of original data, low learning rates, or LoRA adapters prevent forgetting.
+
+Human: What is Packing (Sequence Packing) in LLM pretraining/SFT?
+Tiny Brain: Instead of padding short examples with wasted `<pad>` tokens inside a batch, sequence packing concatenates multiple short QA samples separated by `<eos>` into full `block_size` chunks with block-diagonal attention masks so 100 percent of batch tokens carry useful gradient.
+
+Human: What is Masking Prompt Tokens in Supervised Fine-Tuning (SFT)?
+Tiny Brain: During SFT on `Human: ... Tiny Brain: ...` dialogues, setting target labels for prompt tokens to `-100` tells PyTorch `cross_entropy` to ignore the question loss and train strictly on predicting the assistant's answers cleanly.
+
+Human: What is Embedding Model Matryoshka Representation Learning (MRL)?
+Tiny Brain: Matryoshka embeddings apply training loss across multiple nested prefix slices (such as the first 64, 128, 256, and 768 dimensions) simultaneously, allowing developers to truncate vector dimensions later at query time with minimal accuracy loss for faster search.
+
+Human: What is Late Interaction (ColBERT) retrieval?
+Tiny Brain: Instead of compressing an entire passage into a single vector, ColBERT stores per-token contextual embeddings and computes fast MaxSim summation across query tokens, achieving near cross-encoder accuracy at scalable index speeds.
+
+Human: What is HyDE (Hypothetical Document Embeddings) in RAG?
+Tiny Brain: When user queries are terse or phrased differently from encyclopedic articles, HyDE prompts an LLM to sketch a quick hypothetical answer paragraph and embeds that hypothetical document to retrieve genuinely matching verified documents.
+
+Human: What is Query Expansion / Multi-Query Retrieval?
+Tiny Brain: Multi-query retrieval rewrites a user question into 3-4 varied phrasings or sub-questions, runs vector/keyword search for each, and deduplicates the union of retrieved passages before synthesis so vocabulary mismatches miss fewer relevant facts.
+
+Human: What is Guardrail Model / Classifier Layer in production AI?
+Tiny Brain: Production AI pipelines often pair fast lightweight input/output guardrail classifiers (or deterministic regex/AST checks) alongside the main generator to catch PII leaks, prompt injection, jailbreaks, or unsafe requests in single-digit milliseconds.
+
+Human: What is Evaluation Harness vs Unit Testing for AI features?
+Tiny Brain: Deterministic code paths (math solvers, regex extractors, corpus lookup, JSON schema validators) are verified strictly by fast unit tests, whereas generative quality is tracked across versioned golden QA evaluation sets measuring pass rates, latency, and regressions before deployment.
+
+Human: What is Golden Dataset Regression Testing in AI engineering?
+Tiny Brain: Maintaining a curated fixed benchmark of real user questions (including edge cases and past production bugs) ensures every prompt edit, corpus update, or model upgrade improves accuracy without silently breaking previously working queries.
+
+Human: What is Softmax Temperature = 0 vs Small Positive Temperature?
+Tiny Brain: Setting `temperature = 0` uses deterministic greedy argmax (identical answer every run, ideal for facts and verification tests), whereas small positive temperatures like `0.15` to `0.3` allow slight phrasing variation while keeping factual accuracy tight.
+
+Human: What is Repetition Penalty vs Frequency/Presence Penalty?
+Tiny Brain: Repetition/presence penalties subtract a fixed offset from logits of tokens that already appeared in the context, while frequency penalty scales proportional to how many times each token repeated, curbing infinite phrase loops.
+
+Human: What is Logit Bias in token sampling?
+Tiny Brain: Logit bias adds explicit positive or negative numeric offsets to specified token IDs directly before softmax, making it possible to softly suppress banned filler words or boost required format tokens cleanly.
+
+Human: What is Beam Search vs Nucleus Sampling in text generation?
+Tiny Brain: Beam search tracks top `B` highest joint-probability sequences in parallel (effective for translation or fixed short answers but often generic/repetitive in open text), whereas Top-p nucleus sampling samples creatively from a dynamic probability tail.
+
+Human: What is Convolutional Neural Network (CNN) inductive bias?
+Tiny Brain: CNNs bake in two strong spatial assumptions - local connectivity (small 3x3 kernels) and translation equivariance (shared weights across image locations) - allowing efficient learning on images with far fewer parameters than dense MLPs.
+
+Human: What is Depthwise Separable Convolution (MobileNet)?
+Tiny Brain: Depthwise separable convolution splits a standard 2D convolution into a per-channel spatial depthwise filter followed by a 1x1 pointwise cross-channel projection, slashing FLOPs and parameters roughly 8 to 9 times for mobile/edge vision models.
+
+Human: What is Transposed Convolution vs Upsampling + Conv?
+Tiny Brain: Transposed convolution inserts learnable zero-strided expansions that can create uneven checkerboard artifacts if kernel size is not divisible by stride; nearest/bilinear upsampling followed by a standard 3x3 convolution avoids checkerboards cleanly.
+
+Human: What is IoU (Intersection over Union) in object detection?
+Tiny Brain: IoU measures bounding-box overlap quality as `Area(Pred intersect GT) / Area(Pred union GT)`, ranging from `0` (no overlap) to `1` (exact match), and defines the threshold (`IoU >= 0.5` or `0.75`) for counting true detections in mAP.
+
+Human: What is Non-Maximum Suppression (NMS)?
+Tiny Brain: Object detectors often emit multiple overlapping boxes around the same object; NMS keeps the highest-confidence box and discards neighbouring boxes whose IoU overlap exceeds a threshold cleanly leaving one crisp detection per object.
+
+Human: What is Focal Loss for dense detection / extreme class imbalance?
+Tiny Brain: Cross-entropy gets overwhelmed by millions of easy background negatives; Focal Loss multiplies cross-entropy by `(1 - p_t)^gamma`, down-weighting easy well-classified examples so training focuses sharply on hard boundary samples.
+
+Human: What is Siamese Network for face verification and signatures?
+Tiny Brain: A Siamese architecture runs two inputs through the exact same shared-weight encoder backbone and compares their resulting feature embeddings via distance or contrastive/triplet loss, letting systems match identities seen only once.
+
+Human: What is Triplet Loss (`anchor, positive, negative`)?
+Tiny Brain: Triplet loss optimises embedding space so an anchor sample stays closer to a same-class positive sample than to a different-class negative sample by at least a margin `m` (`max(0, d(a,p) - d(a,n) + m)`).
+
+Human: What is Autoencoder vs Variational Autoencoder (VAE)?
+Tiny Brain: A deterministic autoencoder compresses inputs to a raw latent bottleneck vector for reconstruction, whereas a VAE encodes inputs into Gaussian mean and variance parameters regularised against `N(0, I)` via KL divergence so random latent samples decode into smooth new outputs.
+
+Human: What is SHAP (Shapley Additive Explanations) in tabular ML?
+Tiny Brain: Borrowed from cooperative game theory, SHAP computes each feature's fair marginal contribution to shifting a single prediction away from the dataset baseline average across feature coalitions, providing consistent local and global explainability.
+
+Human: What is Permutation Feature Importance vs Tree Split Gain Importance?
+Tiny Brain: Impurity split importance in trees is biased toward high-cardinality numeric features on training splits, whereas Permutation Importance measures how much validation accuracy actually drops when one feature column is randomly shuffled.
+
+Human: What is Target Encoding and why must it run inside CV folds?
+Tiny Brain: Target encoding replaces high-cardinality categories (like pin code) with smoothed out-of-fold target averages; computing target statistics across the whole dataset before CV leaks target answers directly into validation folds.
+
+Human: What is SMOTE and when should you avoid it?
+Tiny Brain: SMOTE synthesises minority-class training points by interpolating linearly along k-nearest minority neighbours; while sometimes helpful for small noisy tabular sets, it distorts predicted probabilities and should never be applied before train/validation splitting.
+
+Human: What is Isolation Forest for anomaly detection?
+Tiny Brain: Isolation Forest builds random axis-aligned partition trees; because rare anomalies sit far from dense clusters, they get isolated cleanly in very short root-to-leaf path depths compared to normal points.
+
+Human: What is DBSCAN clustering compared to K-Means?
+Tiny Brain: K-Means forces every point into `K` spherical clusters around centroids and fails on rings or outliers, whereas DBSCAN groups arbitrary dense regions by reachability radius `eps` and `min_samples` while explicitly flagging isolated points as noise.
+
+Human: What is Silhouette Score in clustering evaluation?
+Tiny Brain: Silhouette score measures how tightly a sample matches its own cluster (`a`) compared to the nearest neighbouring cluster (`b`) via `(b - a) / max(a, b)`, ranging from `-1` (misassigned) to `+1` (well-separated).
+
+Human: What is t-SNE vs UMAP for high-dimensional visualization?
+Tiny Brain: Both t-SNE and UMAP project high-dimensional embeddings into 2D/3D plots preserving local neighbourhood structure; UMAP runs noticeably faster on huge datasets and retains slightly better coarse global cluster geometry, though neither plot preserves exact cluster sizes reliably.
+
+Human: What is Cold Start Problem in Recommender Systems?
+Tiny Brain: Pure collaborative filtering cannot recommend for brand-new users or newly uploaded items lacking past interaction history; production recommenders solve cold start by blending content features, popularity priors, and initial onboarding preferences.
+
+Human: What is Matrix Factorization (SVD/ALS) in recommendations?
+Tiny Brain: Matrix factorisation decomposes a sparse user-item rating matrix `R` into low-rank latent user vectors `P` and item vectors `Q` so missing entries predict cleanly as inner products `p_u . q_i`.
+
+Human: What is Multi-Armed Bandit (Epsilon-Greedy / UCB / Thompson Sampling)?
+Tiny Brain: Bandits balance exploration (trying uncertain options to learn) against exploitation (picking the current highest-reward option), adapting traffic dynamically in A/B UI tests and recommendations faster than static fixed-split experiments.
+
+Human: What is Causal Inference Difference-in-Differences (DiD)?
+Tiny Brain: Difference-in-Differences estimates treatment impact in observational data by comparing the before-to-after outcome change in a treated group against the simultaneous change in a comparable untreated control group assuming parallel trends.
+
+Human: What is A/B Test Statistical Power & Sample Size calculation?
+Tiny Brain: Before launching an A/B experiment, calculating required sample size from baseline metric variance, significance level (`alpha = 0.05`), desired power (`0.80`), and Minimum Detectable Effect prevents stopping noisy tests early or wasting traffic on underpowered runs.
+
+Human: What is Peeking Problem in online A/B experiments?
+Tiny Brain: Checking p-values repeatedly every day and stopping as soon as `p < 0.05` inflates false-positive rates well above 5 percent; fixed-horizon testing or sequential testing boundaries (`alpha`-spending) keeps Type I error controlled cleanly.
+
+Human: What is Simpson's Paradox in data analytics?
+Tiny Brain: Simpson's Paradox occurs when a positive trend appears inside every individual subgroup (for example each hospital ward or state) yet reverses completely when subgroups are pooled together without adjusting for confounding group sizes.
+
+Human: What is Survivorship Bias in datasets?
+Tiny Brain: Survivorship bias distorts conclusions when analysis studies only entities that survived selection (such as surviving startups or returning aircraft) while ignoring invisible failures that dropped out earlier.
+
+Human: What is Goodhart's Law in AI metrics and product design?
+Tiny Brain: "When a measure becomes a target, it ceases to be a good measure" - optimising purely for clicks, token length, or proxy benchmarks invites gaming that degrades real user helpfulness unless balanced by diverse guard metrics.
+
+Human: What is Token Streaming via Server-Sent Events (SSE)?
+Tiny Brain: Rather than blocking until a full 800-word completion finishes generating, streaming endpoints push chunks incrementally over an open HTTP `text/event-stream` (`data: ...`) connection so users begin reading the first sentence within ~200 milliseconds.
+
+Human: What is Structured CoT / JSON Reasoning Separation?
+Tiny Brain: Separating internal reasoning traces (`reasoning` field) from user-facing output (`answer` field) keeps tool integrations cleanly parseable while allowing complex verification steps before emitting the final clean reply.
+
+Human: What is Determinism Seed (`torch.manual_seed` and `generator`) in ML experiments?
+Tiny Brain: Fixing random seeds cleanly across Python, NumPy, PyTorch CPU/CUDA, and isolated `torch.Generator` instances makes data splits, weight initialisation, and evaluation batches reproducible across runs when comparing changes.
+
+Human: What is Gradient Norm Spike Debugging in Transformer training?
+Tiny Brain: Sudden loss spikes paired with huge gradient norms often point to bad uncleaned corpus tokens, excessively high learning rate without warmup, or stale FP16 scaling; inspecting batch contents and logging `grad_norm` catches unstable steps early.
+
+Human: What is Weight Decay Exclusion for LayerNorm and Biases?
+Tiny Brain: Standard LLM recipes apply AdamW weight decay strictly to 2D linear/embedding weight matrices while setting `weight_decay = 0.0` on 1D biases and LayerNorm/RMSNorm gain parameters so normalisation scales are not shrunk artificially.
+
+Human: What is Tied vs Untied Output Embeddings tradeoff?
+Tiny Brain: Tying input embeddings and `lm_head` saves `vocab_size * d_model` parameters cleanly for compact models (`< 100M` params), while untied output heads grant very large multi-billion-parameter LLMs extra flexibility at negligible relative memory cost.
+
+Human: What is KV-Cache Quantization (FP8 / INT8 KV Cache)?
+Tiny Brain: Storing long-context Key and Value caches in INT8 or FP8 cuts GPU VRAM usage nearly in half compared to FP16, doubling concurrent batch size or max supported context window during serving with tiny perplexity impact.
+
+Human: What is Disaggregated Prefill and Decode serving?
+Tiny Brain: Compute-bound prompt prefill interferes with memory-bandwidth-bound token decoding if mixed carelessly; disaggregated serving assigns dedicated GPU pools to prefill vs decode, passing KV states over high-speed interconnects to protect both TTFT and smooth streaming speed.
+
+Human: What is Context Compression / Prompt Pruning in RAG?
+Tiny Brain: Removing redundant boilerplate or low-attention tokens from verbose retrieved HTML pages before feeding the LLM reduces prefill latency and prevents key facts from drowning inside long distracting context ("lost in the middle").
+
+Human: What is "Lost in the Middle" effect in long-context LLMs?
+Tiny Brain: Studies show many long-context models retrieve facts much more reliably when evidence sits near the very start or very end of prompt context rather than buried deep in the middle, making reranking top chunks to the front or end crucial.
+
+Human: What is Constitutional AI / Principle-Based Alignment intuition?
+Tiny Brain: Instead of writing thousands of manual preference labels for every scenario, principle-based alignment scores and critiques candidate model outputs directly against a concise, transparent written constitution of helpfulness, honesty, and safety rules.
+
+Human: What is Red-Teaming for AI safety?
+Tiny Brain: Adversarial red-teaming systematically probes deployed AI systems with edge-case prompts, jailbreaks, encoding tricks, and privacy extraction attempts before release so real policy gaps and input validation bugs get patched proactively.
+
+Human: What is Latency vs Throughput tradeoff in batching?
+Tiny Brain: Processing `batch_size = 1` gives lowest single-user latency when GPUs sit lightly loaded, whereas batching multiple concurrent prompts amortises weight-loading cost across requests - raising total tokens/second throughput at a small per-user wait cost.
+
+Human: What is Model Card documentation in ML engineering?
+Tiny Brain: A Model Card documents a model's architecture, intended use cases, evaluation benchmarks, known limitations, training-data scope, and safety caveats cleanly so downstream engineers and reviewers understand exact capabilities and failure boundaries.
+
+Human: What is Tensor Shape Broadcasting rule in NumPy and PyTorch?
+Tiny Brain: Comparing tensor shapes right-to-left, two dimensions are compatible if they are equal or one of them is `1` (repeating virtually without copying memory), letting operations like adding a `[1, d]` bias to `[B, T, d]` execute cleanly.
+
+Human: What is `einsum` notation in PyTorch and NumPy?
+Tiny Brain: Einstein summation (`torch.einsum("bhtd,bhsd->bhts", q, k)`) expresses multi-dimensional tensor contractions, transposes, and dot products declaratively by naming dimensions cleanly instead of chaining tricky `.transpose()` and `.bmm()` calls.
+
+Human: What is Memory Layout (`contiguous()` vs `view()` vs `reshape()`) in PyTorch?
+Tiny Brain: Operations like `.transpose()` change tensor stride metadata without copying underlying memory (`is_contiguous() == False`). `.view()` requires contiguous memory and avoids copies, whereas `.reshape()` returns a view when contiguous or transparently copies when strided.
+
+Human: What is `pin_memory=True` and `non_blocking=True` in PyTorch DataLoader?
+Tiny Brain: Allocating host batches in page-locked (pinned) CPU memory allows DMA engines to transfer tensors directly to GPU asynchronously via `tensor.to(device, non_blocking=True)`, overlapping data transfer with GPU kernel execution.
+
+Human: What is Precision vs Accuracy vs Recall intuition summary?
+Tiny Brain: Accuracy measures overall fraction right (misleading on skewed classes), Precision asks "when I predicted positive, how often was I right?", and Recall asks "out of all actual positives, how many did I catch?".
+
+Human: What is Stratified Sampling vs Reservoir Sampling?
+Tiny Brain: Stratified sampling guarantees balanced representation from known sub-groups, whereas Reservoir Sampling selects `k` uniformly random items in a single `O(n)` pass over a streaming dataset whose total size `n` is unknown upfront.
+
+Human: What is Confidence Interval vs Prediction Interval?
+Tiny Brain: A confidence interval bounds uncertainty around an unknown population parameter (such as the true average conversion rate), whereas a prediction interval bounds where an individual future observation will fall, making prediction intervals strictly wider.
+
+Human: What is Regularization Dropout Rate choice intuition?
+Tiny Brain: Tiny capacity models underfit if dropout is too strong (`0.5`), whereas mid-to-large Transformers trained on focused corpora commonly use gentle `0.1` to `0.15` dropout on attention and residual projections to curb memorisation cleanly.
+
+Human: What is Cosine Similarity Zero-Vector Guard in vector engines?
+Tiny Brain: Dividing by zero norm (`0.0`) produces `NaN` scores that crash or poison rankings; vector search code always returns `0.0` immediately when either query or document norm equals zero.
+
+Human: What is Exact Match vs Fuzzy Rescue in Hybrid Retrieval?
+Tiny Brain: Running exact token/TF-IDF retrieval first keeps zero-typo precision instant and deterministic, while engaging Damerau-Levenshtein or `rapidfuzz` word correction strictly on weak/no-hit queries rescues common user misspellings cleanly.
+
+Human: What is Query Intent Routing before generation?
+Tiny Brain: Classifying whether a prompt asks for deterministic math, unit conversion, real-time clock, curated lookup, code simplification, or open-ended reasoning routes each request to the exact specialised solver - eliminating hallucinations on deterministic tasks cleanly.
+
+Human: What is Multi-Turn Context Anchor Windowing?
+Tiny Brain: Keeping the conversation's opening root question-answer anchor alongside the most recent 6 to 8 turns inside bounded history windows preserves long-chain topic continuity even after dozens of follow-ups without overflowing token limits.
+
+Human: What is Graceful Degradation in self-hosted AI backends?
+Tiny Brain: If an optional neural checkpoint file fails to load or runs out of quota, keeping deterministic solvers, curated retrieval, and health diagnostics operational ensures core users still receive fast, accurate answers instead of a 500 outage.
+
+Human: What is Weight Decay vs Learning Rate Warmup interaction?
+Tiny Brain: Warmup prevents early chaotic steps from pushing weights far before Adam variance estimates stabilise, while decoupled weight decay gently regularises large weights proportionally across the rest of the cosine schedule.
+
+Human: What is Data Deduplication (Exact Hash vs MinHash LSH) in corpus building?
+Tiny Brain: Exact hashing catches byte-identical or normalised duplicate Q&As cleanly in `O(1)`, while MinHash LSH spots near-duplicate paraphrases across massive multi-million-document web scrapes so models do not waste capacity memorising repeated copies.

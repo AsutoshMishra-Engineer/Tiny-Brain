@@ -1,0 +1,350 @@
+# Data structure and algorithm patterns, complexity analysis and interview reasoning.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: How do you recognise a sliding window problem?
+Tiny Brain: Look for a question about a contiguous subarray or substring with a condition on its sum, length or character counts, such as "longest substring with at most k distinct characters". The window grows on the right and shrinks on the left, giving O(n) time.
+Human: What is the difference between a fixed and a variable sliding window?
+Tiny Brain: A fixed window always has size k, so you add one element and drop one each step, like a moving average. A variable window expands until a condition breaks, then shrinks from the left until it holds again.
+Human: How do you find the maximum sum of k consecutive elements?
+Tiny Brain: Sum the first k elements, then slide: add the next element and subtract the one leaving the window, tracking the best sum. This takes O(n) time instead of O(n k).
+Human: How do you find the longest substring with at most k distinct characters?
+Tiny Brain: Grow a window while counting characters in a hash map, and shrink from the left whenever the map holds more than k distinct keys. Record the largest window length seen, which takes O(n) time.
+Human: How do you find the minimum window substring containing all characters of a pattern?
+Tiny Brain: Count the pattern's characters, expand the right end until every count is satisfied, then shrink the left end as far as possible while still valid. Track the smallest valid window, giving O(n + m) time.
+Human: How does a sliding window with character counts locate every anagram of a pattern?
+Tiny Brain: Slide a window of the pattern's length and keep 26 character counts for both, updating one count in and one out per step. Each time the counts match, record the start index.
+Human: Why does the sliding window technique fail with negative numbers for a target sum?
+Tiny Brain: With negatives, adding an element can lower the sum and removing one can raise it, so you cannot tell which way to move the window. Use prefix sums with a hash map instead.
+Human: When should you use the two pointers technique?
+Tiny Brain: Use it on sorted arrays or linked lists when you compare elements from two ends or at two speeds, such as finding a pair that sums to a target. It usually turns O(n squared) into O(n).
+Human: How do you find a pair with a given sum in a sorted array?
+Tiny Brain: Start one pointer at each end; if the sum is too small move the left pointer right, and if too big move the right pointer left. Stop when the sum matches or the pointers cross.
+Human: Why do two pointers let you dedupe a sorted array in place?
+Tiny Brain: Keep a slow pointer at the last unique value and a fast pointer scanning ahead; when the fast value differs, copy it after the slow pointer. The unique prefix length is the answer, in O(n) time and O(1) space.
+Human: How do you merge two sorted arrays?
+Tiny Brain: Walk both arrays with one pointer each, copying the smaller value and advancing that pointer, then copy whatever remains. Filling from the end lets you merge into the larger array in place.
+Human: How do you solve the container with most water problem?
+Tiny Brain: Place pointers at both ends, compute the area from the shorter line, then move the pointer at the shorter line inward. Moving the taller line can never give a larger area, so this O(n) scan is correct.
+Human: Why does the slow and fast pointer trick land on the middle node of a linked list?
+Tiny Brain: Move a slow pointer one step and a fast pointer two steps at a time; when the fast pointer reaches the end, the slow pointer is at the middle. It needs one pass and no extra memory.
+Human: Why does resetting one pointer to the head find the entry node of a linked list cycle?
+Tiny Brain: After the slow and fast pointers meet inside the cycle, reset one pointer to the head and move both one step at a time. The node where they meet again is the start of the cycle.
+Human: How do you sort an array of 0s, 1s and 2s in one pass?
+Tiny Brain: Use the Dutch national flag method with low, mid and high pointers: swap 0s to the front, 2s to the back and skip 1s. It runs in O(n) time with O(1) extra space.
+Human: When should you reach for a prefix sum array in an interview?
+Tiny Brain: A prefix sum array stores the running totals so prefix[i] is the sum of the first i elements. Any range sum then becomes prefix[r + 1] minus prefix[l], answered in O(1) after O(n) setup.
+Human: How do you count subarrays that sum to k?
+Tiny Brain: Keep a hash map of how often each prefix sum has appeared; at each index, add the count of (current prefix minus k). This handles negative numbers and runs in O(n).
+Human: How do you compute a 2D prefix sum?
+Tiny Brain: Set P[i][j] to the sum of the rectangle from the top-left to cell (i, j) using P[i-1][j] + P[i][j-1] - P[i-1][j-1] + value. A sub-rectangle sum then needs only four lookups.
+Human: How do you find the product of an array except itself without division?
+Tiny Brain: Compute prefix products from the left and suffix products from the right, and multiply them at each index. This is O(n) time and can use O(1) extra space by reusing the output array.
+Human: When does a difference array beat updating each element of a range?
+Tiny Brain: A difference array stores d[i] = a[i] - a[i-1], so adding x to a whole range [l, r] becomes two updates: d[l] += x and d[r + 1] -= x. One prefix sum at the end rebuilds the final array.
+Human: When is a difference array useful?
+Tiny Brain: Use it when many range-add updates arrive before you need the final values, such as counting bookings per flight or seats per day. Each update is O(1), and the rebuild is O(n).
+Human: How do you find the longest subarray with equal 0s and 1s?
+Tiny Brain: Treat 0 as -1 and track prefix sums; when a prefix sum repeats, the subarray between the two positions sums to zero. Store the first index of each sum in a hash map for an O(n) solution.
+Human: How do you recognize that a problem needs binary search over the answer space?
+Tiny Brain: When the answer is a number and a check "is x achievable?" is monotonic, binary search the range of possible answers instead of the input. Examples include minimum capacity to ship packages within d days.
+Human: How do you solve the Koko eating bananas problem?
+Tiny Brain: Binary search the eating speed between 1 and the largest pile, and for each speed compute the hours needed with ceiling division. The smallest speed that fits within h hours is the answer, in O(n log max).
+Human: How do you split an array into k parts minimising the largest sum?
+Tiny Brain: Binary search the largest allowed sum between the max element and the total, and greedily count how many parts that limit needs. The smallest limit giving at most k parts is the answer.
+Human: How do you find the first and last position of a target in a sorted array?
+Tiny Brain: Run two binary searches: one that keeps moving left after a match to find the first index and one that keeps moving right to find the last. Each is O(log n).
+Human: How do you decide which half is sorted when searching a rotated array?
+Tiny Brain: At each step one half of the range is still sorted; check whether the target lies inside that sorted half and discard the other half accordingly. It stays O(log n).
+Human: Why compare the middle with the right end to find the smallest value in a rotated array?
+Tiny Brain: Compare the middle with the right end: if middle is larger, the minimum is to the right, otherwise it is at middle or to the left. Narrow until both pointers meet.
+Human: How do you avoid infinite loops in binary search?
+Tiny Brain: Make sure every branch shrinks the range, for example using `lo = mid + 1` or `hi = mid - 1`, and pick mid consistently with the loop condition. Testing with arrays of size 1 and 2 catches most mistakes.
+Human: How do you find a peak element in an array?
+Tiny Brain: Binary search: if `nums[mid] < nums[mid + 1]` a peak lies to the right, otherwise it is at mid or to the left. This finds some peak in O(log n).
+Human: When should you use a monotonic stack in an interview problem?
+Tiny Brain: A monotonic stack keeps its elements in increasing or decreasing order by popping anything that breaks the order before pushing. It answers "next greater" or "previous smaller" questions for every element in O(n) total.
+Human: How do you find the next greater element for every item?
+Tiny Brain: Scan left to right with a stack of indexes whose next greater value is unknown; pop while the current value is larger and record it as their answer. Each index is pushed and popped once.
+Human: How do you solve the daily temperatures problem?
+Tiny Brain: Keep a stack of days with decreasing temperatures; when a warmer day arrives, pop days and set their wait to the difference in indexes. Days left in the stack get 0.
+Human: How does a monotonic stack compute the biggest rectangle under histogram bars?
+Tiny Brain: Use an increasing stack of bar indexes; when a shorter bar arrives, pop each taller bar and compute its area using the current index as the right boundary and the new stack top as the left. It runs in O(n).
+Human: How do you compute trapped rain water with a stack?
+Tiny Brain: Keep a decreasing stack of bar indexes; when a taller bar arrives, pop the bottom and add water bounded by the new top and the current bar. A two-pointer method gives the same O(n) answer with O(1) space.
+Human: How do you calculate the stock span for each day?
+Tiny Brain: Keep a stack of (price, span) pairs; for a new price, pop all smaller or equal prices and add their spans to today's span. The total work is O(n).
+Human: How do you remove k digits to make the smallest number?
+Tiny Brain: Scan digits with an increasing stack and pop larger digits while k removals remain, then remove extra digits from the end and strip leading zeros. Greedy removal of a larger earlier digit always helps most.
+Human: What is a monotonic deque?
+Tiny Brain: A monotonic deque keeps candidates in order and allows removal from both ends, so it tracks the maximum or minimum of a sliding window. Each element enters and leaves once, giving O(n) overall.
+Human: How do you find the shortest subarray with sum at least k when numbers can be negative?
+Tiny Brain: Use prefix sums with a monotonic increasing deque of indexes: pop from the front while the current prefix minus the front is at least k, recording lengths, and pop from the back larger prefixes. This runs in O(n).
+Human: When is a trie better than a hash set?
+Tiny Brain: A trie answers prefix questions, such as "all words starting with pre", in time proportional to the prefix length. A hash set only checks exact words, so it cannot list matches by prefix.
+Human: How do you count words with a given prefix in a trie?
+Tiny Brain: Store a counter at every node that is incremented when a word passes through it during insertion. Walk down the prefix and read the counter at the last node.
+Human: How do you solve word search on a grid for many words?
+Tiny Brain: Insert all words into a trie, then run DFS from each cell, following trie children and stopping when no child matches. Remove found words from the trie to avoid duplicates and speed up later searches.
+Human: How do you find the longest common prefix of many strings?
+Tiny Brain: Insert the strings into a trie and walk from the root while there is exactly one child and no word ends there. Sorting the strings and comparing only the first and last also works.
+Human: What is a compressed trie or radix tree?
+Tiny Brain: A radix tree merges chains of single-child nodes into one edge labelled with a string, so it uses far less memory than a plain trie. It is used in routers and key-value stores.
+Human: How does union-find with path compression work?
+Tiny Brain: `find` returns the root of an element's set and points every visited node directly to the root, while `union` links two roots. With union by size or rank, each operation is nearly constant time.
+Human: When should you use union-find instead of BFS or DFS?
+Tiny Brain: Use union-find when edges arrive one by one and you repeatedly ask whether two nodes are connected, such as in Kruskal's algorithm or dynamic connectivity. BFS or DFS suit a fixed graph explored once.
+Human: How do you count the number of islands with union-find?
+Tiny Brain: Treat each land cell as a set, union it with land neighbours, and subtract one from a counter every time a union joins two different sets. The final counter is the number of islands.
+Human: How do you find a redundant edge in a graph with union-find?
+Tiny Brain: Process edges in order and union their endpoints; the first edge whose endpoints already share a root creates a cycle and is the redundant one.
+Human: How do you group accounts that share an email?
+Tiny Brain: Union every email in an account with the account's first email, then group emails by their root and attach the owner's name. Sorting each group gives the merged accounts.
+Human: What is weighted union-find?
+Tiny Brain: Weighted union-find stores a value on each link, such as a ratio or distance to the parent, and combines values during find. It solves problems like evaluating division equations.
+Human: What is topological sort used for?
+Tiny Brain: It orders the nodes of a directed acyclic graph so every edge points forward, such as courses before their dependants or build steps before the steps that need them. If no order exists, the graph has a cycle.
+Human: How does Kahn's algorithm perform a topological sort?
+Tiny Brain: Compute in-degrees, queue every node with in-degree 0, and repeatedly remove a node and decrease its neighbours' in-degrees, queueing those that reach 0. If some nodes are never processed, there is a cycle.
+Human: How do you topologically sort with DFS?
+Tiny Brain: Run DFS and add a node to a list after all its descendants are finished, then reverse the list. Mark nodes as in-progress to detect cycles through back edges.
+Human: How do you decide if all courses can be finished?
+Tiny Brain: Build a graph from prerequisites and run Kahn's algorithm; if every course is processed, there is no cycle and all can be finished. This is O(V + E).
+Human: How do you find the alien dictionary order of letters?
+Tiny Brain: Compare adjacent words to find the first differing letters, adding an edge from the earlier letter to the later one, then topologically sort the letters. An invalid prefix order or a cycle means no valid ordering exists.
+Human: How do you find the minimum number of semesters to finish courses?
+Tiny Brain: Run Kahn's algorithm level by level, where each round removes all courses with in-degree 0 at once. The number of rounds is the minimum number of semesters.
+Human: When should you use Dijkstra's algorithm?
+Tiny Brain: Use Dijkstra for single-source shortest paths when all edge weights are non-negative, such as road distances. With a binary heap it runs in O((V + E) log V).
+Human: When should you use Bellman-Ford instead of Dijkstra?
+Tiny Brain: Use Bellman-Ford when edges can be negative or when you need to detect negative cycles, such as currency arbitrage. It is slower at O(V E).
+Human: When should you use Floyd-Warshall?
+Tiny Brain: Use Floyd-Warshall for all-pairs shortest paths on small dense graphs, up to a few hundred nodes, because it runs in O(V cubed). It handles negative edges but not negative cycles.
+Human: Why does BFS give shortest paths when all edges have equal weight?
+Tiny Brain: Use breadth-first search from the source; the first time a node is reached is via the shortest path in edges. It runs in O(V + E), faster than Dijkstra.
+Human: How do you find the cheapest flight with at most k stops?
+Tiny Brain: Run Bellman-Ford for k + 1 rounds using a copy of the previous distances each round, so paths cannot use more edges than allowed. A BFS over (city, stops) states also works.
+Human: What is A star search?
+Tiny Brain: A star is Dijkstra guided by a heuristic estimate of the remaining distance, such as straight-line distance on a map. With a heuristic that never overestimates, it finds the shortest path while exploring fewer nodes.
+Human: How do you find a minimum spanning tree?
+Tiny Brain: Kruskal sorts edges and adds each one that joins two different components using union-find, while Prim grows the tree from one node with a min-heap. Both give the minimum total weight connecting all nodes.
+Human: When should you choose Prim over Kruskal?
+Tiny Brain: Prim is often better for dense graphs stored as adjacency lists or matrices, while Kruskal is simple for sparse graphs given as an edge list. Both are O(E log V) with good data structures.
+Human: How does DFS with parent tracking spot a cycle in an undirected graph?
+Tiny Brain: Run DFS and report a cycle when you reach an already visited node that is not the parent you came from. Union-find also works by checking whether an edge joins two nodes with the same root.
+Human: How do you check if a graph is bipartite?
+Tiny Brain: Colour nodes with two colours using BFS or DFS, giving each neighbour the opposite colour. If an edge ever connects two nodes of the same colour, the graph is not bipartite.
+Human: What is a multi-source BFS?
+Tiny Brain: Start BFS with every source in the queue at distance 0, such as all rotten oranges or all exits. It computes the distance to the nearest source for every cell in one O(V + E) pass.
+Human: How do you find the shortest path in a grid with obstacles you can remove?
+Tiny Brain: Run BFS over states (row, column, removals left), so each cell can be visited with different remaining budgets. The first time you reach the target is the shortest path.
+Human: When is bitmask DP practical given the size of n?
+Tiny Brain: Bitmask DP uses an integer whose bits mark which items have been used as part of the state, such as dp[mask][last]. It suits problems with up to about 20 items, like the travelling salesman problem.
+Human: How do you check whether the i-th bit is set?
+Tiny Brain: Use `(mask >> i) & 1` or `mask & (1 << i)`, which is non-zero when the bit is set. Set it with `mask | (1 << i)` and clear it with `mask & ~(1 << i)`.
+Human: How do you count set bits in an integer?
+Tiny Brain: Repeatedly do `n &= n - 1`, which clears the lowest set bit, and count the steps. Python offers `int.bit_count()` and C++ offers `__builtin_popcount`.
+Human: How do you find the single number when every other appears twice?
+Tiny Brain: XOR all numbers together; equal pairs cancel to 0 and the single number remains. It needs O(n) time and O(1) space.
+Human: How do you check if a number is a power of two?
+Tiny Brain: A positive number n is a power of two exactly when `n & (n - 1) == 0`, because it has a single set bit. Remember to reject 0.
+Human: What is tree dynamic programming?
+Tiny Brain: Tree DP computes an answer for each subtree from its children's answers in a post-order DFS, such as the maximum path sum or house robber on a tree. Each node is processed once, so it is O(n).
+Human: How do you solve house robber on a binary tree?
+Tiny Brain: For each node return two values: the best total if you rob it and if you skip it. Robbing uses the children's skip values, and skipping uses the best of each child's two values.
+Human: How do you find the maximum path sum in a binary tree?
+Tiny Brain: In a DFS, each node returns its value plus the larger non-negative child gain, while updating a global best with value plus both child gains. Negative gains are treated as zero.
+Human: How do you find the diameter of a tree in linear time?
+Tiny Brain: In one DFS, compute each node's height and update the diameter with left height plus right height. For general trees, two BFS passes from any node also find it.
+Human: What is rerooting dynamic programming?
+Tiny Brain: Rerooting computes an answer for every node as root in O(n) by first solving with one root, then moving the root to each child and adjusting the result. It solves problems like the sum of distances to all nodes.
+Human: How do you choose between 0/1 knapsack and unbounded knapsack?
+Tiny Brain: Use 0/1 knapsack when each item can be taken at most once, looping capacity from high to low. Use unbounded knapsack when items can repeat, such as coins, looping capacity from low to high.
+Human: Why does the loop direction matter in a one-dimensional knapsack?
+Tiny Brain: Going from high capacity to low reads values from the previous item only, so each item is used once. Going from low to high reuses the current item's updates, allowing unlimited copies.
+Human: How do you count the ways to make change for an amount?
+Tiny Brain: Set dp[0] = 1 and, for each coin, loop amounts upward adding dp[amount - coin]. Looping coins outside amounts counts combinations, not ordered sequences.
+Human: How do you partition an array into two subsets with equal sum?
+Tiny Brain: If the total is odd, the answer is no; otherwise run a 0/1 knapsack boolean DP to check whether a subset reaches half the total. It runs in O(n times sum).
+Human: What is the difference between top-down and bottom-up dynamic programming?
+Tiny Brain: Top-down uses recursion with memoization and only solves the states it needs, while bottom-up fills a table in order and avoids recursion depth limits. Both have the same time complexity.
+Human: How do you identify a dynamic programming problem?
+Tiny Brain: Look for overlapping subproblems and an optimal answer built from optimal answers to smaller parts, often in questions asking for a count, minimum or maximum. Write the recurrence and the state first.
+Human: How do you reduce memory in a 2D dynamic programming table?
+Tiny Brain: If each row only depends on the previous row, keep two rows or even one row updated in the right order. This cuts space from O(n m) to O(m).
+Human: How do you solve the longest palindromic subsequence?
+Tiny Brain: Let dp[i][j] be the answer for s[i..j]: if the ends match, take dp[i+1][j-1] + 2, otherwise the larger of dp[i+1][j] and dp[i][j-1]. Fill by increasing length in O(n squared).
+Human: How do you solve word break?
+Tiny Brain: Let dp[i] be true if the first i characters can be split into dictionary words, checking each split point j where dp[j] is true and s[j:i] is a word. A set of words makes each check fast.
+Human: How do you order loops in interval DP so smaller intervals are ready first?
+Tiny Brain: Interval DP solves a range [i, j] by trying every split point inside it, such as matrix chain multiplication or burst balloons. It usually runs in O(n cubed).
+Human: How do you solve the burst balloons problem?
+Tiny Brain: Think of the last balloon k burst in range (i, j): dp[i][j] = max over k of dp[i][k] + dp[k][j] + nums[i] x nums[k] x nums[j], with padding 1s at both ends. Fill by increasing range length.
+Human: How do you solve the best time to buy and sell stock with cooldown?
+Tiny Brain: Track three states per day: holding a stock, just sold and resting, and update each from the previous day's states. The answer is the best non-holding state on the last day.
+Human: What is digit dynamic programming?
+Tiny Brain: Digit DP counts numbers up to N with some property by processing digits from left to right with states like position, a tight flag for staying at most N and a running property. It handles huge N quickly.
+Human: What is amortised complexity?
+Tiny Brain: Amortised complexity averages the cost of operations over a whole sequence, so occasional expensive steps are paid for by many cheap ones. A dynamic array's append is O(1) amortised even though resizing costs O(n).
+Human: Why is dynamic array append O(1) amortised?
+Tiny Brain: When the array fills up it doubles its capacity and copies everything, but each doubling happens after many cheap appends. The total copying for n appends is under 2n, so the average cost per append is constant.
+Human: Why is a monotonic stack algorithm O(n) even with a nested while loop?
+Tiny Brain: Each element is pushed once and popped at most once, so the inner loop runs at most n times across the whole scan. That aggregate argument gives O(n) total.
+Human: What is the amortised cost of union-find operations?
+Tiny Brain: With path compression and union by rank, any sequence of m operations takes O(m alpha(n)), where alpha is the inverse Ackermann function. Alpha is below 5 for any practical input size.
+Human: What is the time complexity of building a heap?
+Tiny Brain: Building a heap from n items with heapify takes O(n), not O(n log n), because most nodes are near the bottom and sift down only a short distance. Inserting items one by one would cost O(n log n).
+Human: How do you find the k largest elements efficiently?
+Tiny Brain: Keep a min-heap of size k and push each element, popping the smallest when the heap grows beyond k. This takes O(n log k), and quickselect can do it in O(n) on average.
+Human: Why do two heaps keep the running median balanced?
+Tiny Brain: Keep a max-heap for the smaller half and a min-heap for the larger half, balancing their sizes after each insert. The median is the top of the bigger heap or the average of both tops.
+Human: Why is a min heap of size k the standard way to merge k sorted lists?
+Tiny Brain: Push the head of each list into a min-heap, then repeatedly pop the smallest node and push its successor. This runs in O(N log k) for N total nodes.
+Human: How do you schedule tasks with a cooldown?
+Tiny Brain: Count each task's frequency; the answer is the larger of the number of tasks and (max frequency - 1) x (n + 1) + the number of tasks with that max frequency. A max-heap simulation gives the same result.
+Human: How does a heap of end times count the meeting rooms required?
+Tiny Brain: Sort meetings by start time and keep a min-heap of end times, popping rooms that are free before each new meeting starts. The largest heap size is the number of rooms needed.
+Human: Why must intervals be sorted by start before merging them?
+Tiny Brain: Sort intervals by start, then extend the last merged interval while the next one starts before it ends, otherwise start a new one. Sorting dominates at O(n log n).
+Human: How do you insert a new interval into a sorted list?
+Tiny Brain: Copy intervals that end before the new one, merge all that overlap it into one by taking the smallest start and largest end, then copy the rest. It runs in O(n).
+Human: How do you find the minimum number of arrows to burst balloons?
+Tiny Brain: Sort balloons by their end coordinate and shoot at the first end, skipping every balloon that starts before or at that point. Each time a balloon starts after the arrow, shoot a new one.
+Human: What is the greedy choice property?
+Tiny Brain: A problem has the greedy choice property when a locally best choice can always be extended to a globally best solution, as in interval scheduling by earliest end. Prove it with an exchange argument before trusting greedy.
+Human: When does greedy fail for coin change?
+Tiny Brain: Greedy works for Indian coins like 1, 2, 5 and 10 but fails for coins like 1, 3 and 4: for 6 it picks 4 + 1 + 1 instead of 3 + 3. Dynamic programming is always correct.
+Human: How do you solve the jump game?
+Tiny Brain: Track the furthest index reachable while scanning left to right; if the current index ever exceeds it, the end cannot be reached. For the minimum number of jumps, count how often you must extend the current reach.
+Human: How do you find the gas station start point?
+Tiny Brain: If total gas is less than total cost, no start works; otherwise scan while tracking the tank, and whenever it goes negative, set the start to the next station and reset the tank. The final start is the answer.
+Human: How do you recognize that a problem calls for backtracking?
+Tiny Brain: Backtracking builds a solution step by step and undoes the last choice when it leads to a dead end, exploring all possibilities systematically. It solves permutations, subsets, N-Queens and Sudoku.
+Human: How does backtracking with a used array produce every permutation?
+Tiny Brain: Recursively choose each unused element for the next position, mark it used, recurse and then unmark it. There are n factorial permutations, so the time is O(n x n factorial).
+Human: How do you avoid duplicate subsets when the input has repeats?
+Tiny Brain: Sort the input and, at each recursion level, skip an element equal to the previous one at that same level. This keeps each distinct subset once.
+Human: How do you prune a backtracking search?
+Tiny Brain: Stop exploring a branch as soon as it cannot lead to a valid or better solution, for example when the remaining sum is negative or the partial cost already exceeds the best. Sorting candidates often makes pruning stronger.
+Human: How do you solve N-Queens efficiently?
+Tiny Brain: Place one queen per row and keep sets for used columns and both diagonals, identified by row - col and row + col. Each placement check is then O(1).
+Human: How do you solve a Sudoku with backtracking?
+Tiny Brain: Find an empty cell, try digits allowed by its row, column and box, recurse and undo on failure. Choosing the cell with the fewest options first cuts the search dramatically.
+Human: What is the time complexity of generating all subsets?
+Tiny Brain: There are 2 to the power n subsets, and copying each takes up to O(n), so generating them all is O(n x 2^n). It is only practical for small n, around 20.
+Human: How do you find the lowest common ancestor in a binary search tree?
+Tiny Brain: Start at the root: if both values are smaller go left, if both are larger go right, otherwise the current node is the LCA. It takes O(h) time.
+Human: How do you validate a binary search tree?
+Tiny Brain: Pass down an allowed range (low, high) and check each node falls inside it, narrowing the range for the children. An in-order traversal that stays strictly increasing also proves validity.
+Human: How do you find the kth smallest element in a BST?
+Tiny Brain: Do an in-order traversal, which visits values in sorted order, and stop at the kth visited node. Storing subtree sizes lets you answer in O(h) without a traversal.
+Human: How do you serialize and deserialize a binary tree?
+Tiny Brain: Write a pre-order traversal with a marker such as "#" for null children, then rebuild by reading tokens in the same order recursively. Level-order with null markers also works.
+Human: How do you print a binary tree level by level?
+Tiny Brain: Use BFS with a queue and process exactly the queue's current size in each round, collecting those nodes as one level. It runs in O(n).
+Human: How do you check if a binary tree is balanced?
+Tiny Brain: Compute heights bottom-up and return -1 as soon as any subtree's left and right heights differ by more than 1. This checks the whole tree in one O(n) pass.
+Human: How do you build a binary tree from preorder and inorder traversals?
+Tiny Brain: The first preorder value is the root; find it in the inorder list to split left and right subtrees, then recurse. A hash map of inorder positions makes it O(n).
+Human: What is a segment tree used for?
+Tiny Brain: A segment tree answers range queries such as sum, minimum or maximum and supports point updates, each in O(log n). Lazy propagation extends it to range updates.
+Human: When is a Fenwick tree enough instead of a segment tree?
+Tiny Brain: A Fenwick tree handles prefix sums with point updates in O(log n) and is shorter to code. Use a segment tree for range minimum or maximum or more complex combined queries.
+Human: What is a sparse table?
+Tiny Brain: A sparse table precomputes answers for ranges of length 2 to the power k, answering range minimum queries on a static array in O(1). It cannot handle updates.
+Human: What is a hash map's time complexity and when does it degrade?
+Tiny Brain: A hash map gives O(1) average insert and lookup, but many keys colliding into the same bucket can degrade it to O(n). Good hash functions and resizing keep collisions rare.
+Human: What is the rolling hash technique?
+Tiny Brain: A rolling hash updates a substring's hash in O(1) when the window slides, by removing the leftmost character's contribution and adding the new one. Rabin-Karp uses it for fast substring search.
+Human: What is the KMP algorithm used for?
+Tiny Brain: KMP finds a pattern in a text in O(n + m) by precomputing, for each pattern position, the longest proper prefix that is also a suffix. On a mismatch it jumps back without re-reading the text.
+Human: How do you check if two strings are rotations of each other?
+Tiny Brain: Check that they have the same length and that the second appears inside the first concatenated with itself, such as "erbottlewat" in "waterbottlewaterbottle". Use KMP for a guaranteed linear search.
+Human: How does expanding around centers find the longest palindrome inside a string?
+Tiny Brain: Expand around every centre, both single characters and gaps between characters, which takes O(n squared) and O(1) space. Manacher's algorithm solves it in O(n).
+Human: How do you group anagrams together?
+Tiny Brain: Use a hash map keyed by each word's sorted letters or its 26-letter count tuple, and append each word to its key's list. Counting keys avoid sorting and run in O(n k).
+Human: How do you find the first non-repeating character?
+Tiny Brain: Count characters in one pass, then scan again and return the first character whose count is 1. It is O(n) with a fixed-size alphabet.
+Human: What is the difference between O, Omega and Theta notation?
+Tiny Brain: Big O gives an upper bound on growth, Omega a lower bound and Theta a tight bound when both match. In interviews, O usually means the worst-case growth rate.
+Human: Why do we drop constants in Big O?
+Tiny Brain: Big O describes how cost grows as input gets large, and constant factors do not change the growth shape, so 3n and n are both O(n). Constants still matter for real performance.
+Human: What is the complexity of nested loops over two different arrays?
+Tiny Brain: Two nested loops over arrays of sizes n and m cost O(n x m), not O(n squared). Keep separate variables when the inputs have different sizes.
+Human: What is the time complexity of recursion like fib(n) without memoization?
+Tiny Brain: Naive recursive Fibonacci makes two calls per level, so it grows exponentially at about O(1.6 to the power n). Memoization reduces it to O(n).
+Human: How do you analyse the space complexity of recursion?
+Tiny Brain: Count the maximum depth of the call stack plus any data each call keeps, such as O(log n) for binary search recursion and O(n) for a recursive linked list walk. Deep recursion can hit stack limits.
+Human: What input size limits suggest which complexity in competitive programming?
+Tiny Brain: Roughly, n up to 10 allows O(n factorial), up to 20 allows O(2^n), up to 500 allows O(n cubed), up to 5000 allows O(n squared) and up to a million needs O(n log n) or O(n). About 100 million simple operations fit in a second.
+Human: What is the time complexity of common sorting algorithms?
+Tiny Brain: Merge sort and heap sort are O(n log n) in all cases, quicksort is O(n log n) on average but O(n squared) in the worst case, and counting sort is O(n + k) for small integer ranges. Insertion sort is O(n squared) but fast on nearly sorted data.
+Human: Why is comparison-based sorting at least O(n log n)?
+Tiny Brain: There are n factorial possible orderings, and each comparison splits the possibilities in two at best, so at least log of n factorial comparisons are needed, which is about n log n. Counting and radix sort avoid this by not comparing.
+Human: What is a stable sort?
+Tiny Brain: A stable sort keeps items with equal keys in their original order, which matters when sorting by several fields in passes. Merge sort and Python's Timsort are stable, while quicksort and heap sort usually are not.
+Human: What is quickselect?
+Tiny Brain: Quickselect finds the kth smallest element by partitioning like quicksort but recursing into only the side that contains k. It runs in O(n) on average with a random pivot.
+Human: What is the Boyer-Moore voting algorithm?
+Tiny Brain: It finds the majority element appearing more than n/2 times by keeping a candidate and a counter that increases on matches and decreases on others. It uses O(n) time and O(1) space.
+Human: How do you find the duplicate number in an array of 1 to n with one repeat?
+Tiny Brain: Treat each value as a pointer to an index and run Floyd's cycle detection; the cycle's entry point is the duplicate. This uses O(1) extra space without changing the array.
+Human: How do you find the missing positive integer in O(n)?
+Tiny Brain: Place each value v in range 1 to n at index v - 1 by swapping, then scan for the first index i where nums[i] is not i + 1. The answer is i + 1, or n + 1 if all are in place.
+Human: How do you rotate a matrix by 90 degrees in place?
+Tiny Brain: Transpose the matrix by swapping a[i][j] with a[j][i], then reverse each row. This rotates clockwise with O(1) extra space.
+Human: How do you traverse a matrix in spiral order?
+Tiny Brain: Keep top, bottom, left and right boundaries, walk each edge in turn and shrink the boundary after each edge. Stop when the boundaries cross.
+Human: How do you search a matrix sorted by rows and columns?
+Tiny Brain: Start at the top-right corner: move left if the value is too big and down if it is too small. Each step removes a row or column, giving O(n + m).
+Human: Why does an LRU cache pair a hash map with a doubly linked list?
+Tiny Brain: Combine a hash map from key to node with a doubly linked list ordered by recent use, moving a node to the front on each access and removing the tail when full. Both get and put are O(1).
+Human: How do you design an LFU cache?
+Tiny Brain: Keep a map from key to (value, frequency) and a map from frequency to an ordered list of keys, plus the current minimum frequency. Evict the oldest key in the minimum-frequency list in O(1).
+Human: How do you design a min stack?
+Tiny Brain: Store pairs of (value, minimum so far) on the stack, so the current minimum is always on top. Push, pop and getMin are all O(1).
+Human: Why is a two stack queue amortized O(1) per operation?
+Tiny Brain: Push onto an input stack, and when you need to dequeue, move everything to an output stack only if it is empty, then pop from it. Each element moves at most once, so operations are O(1) amortised.
+Human: How do you explain your approach in a coding interview?
+Tiny Brain: Restate the problem, ask about input sizes and edge cases, describe a brute-force idea and its complexity, then improve it before coding. Talk through a small example and test edge cases at the end.
+Human: Which edge cases should you test in coding interviews?
+Tiny Brain: Check empty input, a single element, duplicates, negative numbers, all-equal values, sorted and reversed input, and the largest allowed sizes. Off-by-one boundaries cause most bugs.
+Human: How do you choose the right data structure for a problem?
+Tiny Brain: Match the operations you need: hash maps for fast lookup, heaps for repeated minimum or maximum, stacks for nested or "next greater" structure, queues for BFS and trees or sorted containers for ordered queries. The most frequent operation should be the cheapest.
+Human: What is the meet in the middle technique?
+Tiny Brain: Split the input into two halves, enumerate all results for each half and combine them with sorting or hashing. It turns O(2^n) into about O(2^(n/2)), useful for subset sum with n around 40.
+Human: What is the difference between BFS and DFS memory use?
+Tiny Brain: BFS stores a whole frontier, which can be very wide, while DFS stores only the current path, which can be very deep. For wide shallow graphs DFS uses less memory, and for deep narrow ones BFS does.
+Human: How do you find connected components in a graph?
+Tiny Brain: Loop over all nodes and start a BFS or DFS from each unvisited one, labelling everything it reaches with a new component number. The total time is O(V + E).
+Human: How do you find strongly connected components?
+Tiny Brain: Use Kosaraju's algorithm with two DFS passes, the second on the reversed graph, or Tarjan's algorithm with one DFS and low-link values. Both run in O(V + E).
+Human: How do you detect a negative cycle in a graph?
+Tiny Brain: Run Bellman-Ford for V - 1 rounds and then one more; if any distance still decreases, a negative cycle is reachable. Floyd-Warshall shows one as a negative value on its diagonal.
+Human: How do you count paths in a directed acyclic graph?
+Tiny Brain: Process nodes in topological order and add each node's path count to its neighbours, starting with 1 at the source. This counts all paths in O(V + E).
+Human: What is the difference between a tree and a graph?
+Tiny Brain: A tree is a connected graph with no cycles, so it has exactly n - 1 edges and one path between any two nodes. A general graph can have cycles, several components and many paths.
+Human: How do you represent a graph in code?
+Tiny Brain: An adjacency list maps each node to its neighbours and suits sparse graphs, while an adjacency matrix suits dense graphs and fast edge checks. An edge list suits algorithms like Kruskal.
+Human: How do discovery times and low links identify bridge edges?
+Tiny Brain: Run DFS recording each node's discovery time and the lowest time reachable from its subtree; an edge to a child is a bridge when the child's low value is greater than the parent's discovery time. It runs in O(V + E).
+Human: How do you find articulation points?
+Tiny Brain: Using the same discovery and low times, a non-root node is an articulation point if some child cannot reach above it, and the root is one if it has two or more DFS children. Removing such a node disconnects the graph.
+Human: How do you solve the word ladder problem?
+Tiny Brain: Run BFS from the start word, changing one letter at a time to words in the dictionary, and stop when you reach the target. Bidirectional BFS from both ends is much faster on large dictionaries.
+Human: When does searching from both ends with bidirectional BFS pay off?
+Tiny Brain: Bidirectional BFS searches from the start and the goal at the same time and stops when the two frontiers meet. It explores about 2 x b^(d/2) nodes instead of b^d.
+Human: What is the Josephus problem?
+Tiny Brain: People stand in a circle and every kth person is removed until one remains. The survivor's position follows J(n) = (J(n - 1) + k) mod n with J(1) = 0, computed in O(n).
+Human: How do you compute fast exponentiation?
+Tiny Brain: Square the base and halve the exponent at each step, multiplying the result when the current bit of the exponent is 1. It computes a^n in O(log n) multiplications, usually with a modulus.
+Human: How do you compute nCr modulo a prime efficiently?
+Tiny Brain: Precompute factorials and inverse factorials modulo the prime, then nCr = fact[n] x inv_fact[r] x inv_fact[n - r]. Inverses come from Fermat's little theorem with fast exponentiation.
+Human: How do you generate all primes up to n?
+Tiny Brain: Use the Sieve of Eratosthenes: mark multiples of each prime starting from its square as composite. It runs in O(n log log n).
+Human: What is the Euclidean algorithm?
+Tiny Brain: gcd(a, b) equals gcd(b, a mod b), repeated until b is 0, and the last non-zero value is the GCD. It runs in O(log min(a, b)).
+Human: What is the difference between a stack overflow and an infinite loop?
+Tiny Brain: A stack overflow happens when recursion goes too deep and exhausts the call stack, causing a crash. An infinite loop just keeps running without using more stack.
+Human: How do you convert recursion to iteration?
+Tiny Brain: Use an explicit stack to hold the state each recursive call would have kept, pushing children and popping to process them. This avoids recursion depth limits for deep trees or graphs.

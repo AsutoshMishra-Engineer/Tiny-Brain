@@ -139,7 +139,10 @@
 
   const PATTERNS = [
     // SQL statements, up to the end of the sentence.
-    { re: /\b(?:SELECT\s+[^.;]+?\s+FROM\s+[^.;]+|INSERT INTO\s+[^.;]+|UPDATE\s+\w+\s+SET\s+[^.;]+|DELETE FROM\s+[^.;]+|CREATE (?:TABLE|INDEX)\s+[^.;]+|HAVING\s+[A-Z]+\([^)]*\)\s*[<>=!]+\s*\d+)/g, runnable: true },
+    // The SELECT branch uses single \s around a bounded lazy middle: the old "\s+[^.;]+?\s+" form
+    // overlapped (both parts match spaces), so "SELECT" plus a long run of spaces and no FROM
+    // backtracked for seconds and froze the tab whenever that answer was shown.
+    { re: /\b(?:SELECT\s[^.;]{1,400}?\sFROM\s[^.;]{1,400}|INSERT INTO\s+[^.;]+|UPDATE\s+\w+\s+SET\s+[^.;]+|DELETE FROM\s+[^.;]+|CREATE (?:TABLE|INDEX)\s+[^.;]+|HAVING\s+[A-Z]+\([^)]*\)\s*[<>=!]+\s*\d+)/g, runnable: true },
     // Python function definitions: def add(a, b): return a + b
     { re: /\bdef\s+\w+\([^)]*\):[^.]*/g, runnable: true },
     // Function and method calls, including chains: print("Hi"), QueryBuilder().select("x").build()

@@ -366,7 +366,10 @@ export function cleanEdgeCompletion(text) {
   // 5. Every list title that leads into "1." gets a blank line before it.
   out = out.replace(/([^\n])\n([^\n]{1,100}:)\n(1\.\s)/g, "$1\n\n$2\n$3");
 
-  // 6. Tidy whitespace.
+  // 6. Glued Markdown headings get clean paragraph spacing before them.
+  out = out.replace(/([.!?)\]:])[ \t]*(#{1,4}[ \t]+[A-Za-z0-9*])/g, "$1\n\n$2");
+
+  // 7. Tidy whitespace.
   out = out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   if (out && /^[a-z]/.test(out)) out = out[0].toUpperCase() + out.slice(1);
   return out;

@@ -216,8 +216,8 @@ def test_knowledge_matches(kb, prompt, expected_question):
 
 @pytest.mark.parametrize("prompt", [
     "", "   ", "!!!???", "\U0001F600\U0001F600", "a" * 5000,
-    "what is the capital of peru",        # unknown word must not match "capital of India"
-    "what is a value in python",          # must not match "What is Python?"
+    "what is the capital of narnia",      # unknown word must not match "capital of India"
+    "what is a widget in python",         # must not match "What is Python?"
     "how do I cook pasta",
     "I am not happy, thanks for nothing",
     "what is quantum gravity",

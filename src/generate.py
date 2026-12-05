@@ -27,7 +27,7 @@ RESET = "\033[0m"
 
 
 def print_banner(engine: Engine):
-    n_params = engine.info.get("parameters", 1820544)
+    n_params = engine.info.get("parameters", 2553060)
     n_pairs = len(engine.knowledge.pairs)
     status = "Online" if engine.model_loaded else "Degraded (Knowledge-Only)"
     
@@ -99,7 +99,7 @@ def main(argv=None):
             continue
 
         if cmd == "/status":
-            n_params = engine.info.get("parameters", 1820544)
+            n_params = engine.info.get("parameters", 2553060)
             n_pairs = len(engine.knowledge.pairs)
             turns = len(history) // 2
             print(f"\n{BOLD}Engine Status:{RESET}")

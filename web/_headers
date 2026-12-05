@@ -1,0 +1,8 @@
+# Security headers for static assets served by Cloudflare Workers Static Assets.
+# Static files are served without running worker.js, so its headers never reached index.html.
+# The CSP only uses directives that cannot block the page's inline and CDN scripts.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'

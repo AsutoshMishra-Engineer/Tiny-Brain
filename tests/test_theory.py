@@ -62,6 +62,15 @@ QUESTIONS = {
     "river_crossing": "farmer wolf goat and cabbage river crossing",
     "twelve_coins": "12 coins weighing puzzle",
     "deadlock_coffman": "what are the coffman conditions for deadlock",
+    # System design and engineering topics (src/reasoning.py)
+    "consistent_hashing": "how does consistent hashing work",
+    "bloom_filter": "what is a bloom filter",
+    "btree_vs_lsm": "B-tree vs LSM-tree storage engines",
+    "raft_consensus": "explain the raft consensus algorithm",
+    "oauth_vs_jwt": "OAuth 2.0 vs JWT",
+    "tls_handshake": "what happens during a TLS handshake?",
+    "two_phase_commit": "explain two-phase commit",
+    "isolation_levels": "what are transaction isolation levels",
 }
 
 
@@ -132,7 +141,7 @@ def test_code_requests_are_not_theory():
 # ---------------- Analytical reasoning topics and "why?" follow-ups ----------------
 
 def test_reasoning_topics_are_registered_with_proofs():
-    assert len(REASONING_TOPICS) == 10
+    assert len(REASONING_TOPICS) == 18
     for key in REASONING_TOPICS:
         assert key in THEORY_TOPICS
         assert THEORY_TOPICS[key]["why"].strip(), key
@@ -158,6 +167,14 @@ def test_reasoning_answers_contain_the_key_results():
         "river_crossing": ["Bring the goat back", "7 crossings"],
         "twelve_coins": ["3 weighings", "27", "24"],
         "deadlock_coffman": ["Mutual exclusion", "Hold and wait", "No preemption", "Circular wait"],
+        "consistent_hashing": ["first server clockwise", "Virtual Nodes", "K / N keys move"],
+        "bloom_filter": ["No false negatives", "(1 - e^(-k n / m))^k", "k = (m / n) ln 2"],
+        "btree_vs_lsm": ["memtable", "Compaction", "Sequential beats random"],
+        "raft_consensus": ["majority", "AppendEntries", "any two majorities"],
+        "oauth_vs_jwt": ["token format", "PKCE", "signed, not encrypted"],
+        "tls_handshake": ["ClientHello", "CertificateVerify", "forward secrecy"],
+        "two_phase_commit": ["Prepare", "in doubt", "blocking"],
+        "isolation_levels": ["Dirty read", "Phantom read", "Write skew", "Serializable"],
     }
     for key, phrases in expected.items():
         text = synthesize_theory(key) + synthesize_theory_why(key)
@@ -221,3 +238,74 @@ def test_why_without_a_known_topic_does_not_reach_back():
 
 def test_why_with_no_history_is_not_a_follow_up():
     assert engine.answer("why?").source != "reasoning"
+
+
+# ---------------- System design and engineering reasoning topics ----------------
+
+NEW_TOPICS = {
+    "consistent_hashing": "how does consistent hashing work",
+    "bloom_filter": "what is a bloom filter",
+    "btree_vs_lsm": "B-tree vs LSM-tree storage engines",
+    "raft_consensus": "explain the raft consensus algorithm",
+    "oauth_vs_jwt": "OAuth 2.0 vs JWT",
+    "tls_handshake": "what happens during a TLS handshake?",
+    "two_phase_commit": "explain two-phase commit",
+    "isolation_levels": "what are transaction isolation levels",
+}
+
+
+@pytest.mark.parametrize("key,question", sorted(NEW_TOPICS.items()))
+def test_new_topic_detailed_answer(key, question):
+    ans = engine.answer(question)
+    assert ans.source == "theory" and ans.tool_used == "theory", (key, ans.source, ans.tool_used)
+    title = THEORY_TOPICS[key]["title"]
+    assert ans.completion.startswith(f"### {title}\n")
+    assert "#### " in ans.completion and "\n- " in ans.completion
+    assert all(ch in string.printable for ch in ans.completion)
+
+
+@pytest.mark.parametrize("key,question", sorted(NEW_TOPICS.items()))
+def test_new_topic_simple_mode(key, question):
+    ans = engine.answer(question, simple_mode=True)
+    assert ans.source == "theory" and ans.tool_used == "theory_simple", (key, ans.source, ans.tool_used)
+    assert ans.completion.startswith(f"### {THEORY_TOPICS[key]['title']}: Simple Explanation")
+    assert "**In one line:**" in ans.completion
+
+
+@pytest.mark.parametrize("key,question", sorted(NEW_TOPICS.items()))
+def test_new_topic_why_follow_up(key, question):
+    first = engine.answer(question)
+    history = [{"role": "user", "content": question}, {"role": "assistant", "content": first.completion}]
+    assert find_last_topic(history) == ("theory", key)
+    why = engine.answer("why?", history=history)
+    assert why.source == "reasoning" and why.tool_used == "why"
+    assert why.completion.startswith(f"### Why It Works: {THEORY_TOPICS[key]['title']}")
+    assert why.completion.strip().endswith(THEORY_TOPICS[key]["why"].strip()[-60:])
+
+
+@pytest.mark.parametrize("key,question", sorted(NEW_TOPICS.items()))
+def test_new_topic_simpler_follow_up(key, question):
+    history = [{"role": "user", "content": question}, {"role": "assistant", "content": synthesize_theory(key)}]
+    ans = engine.answer("explain simpler", history=history)
+    assert ans.source == "theory" and ans.tool_used == "theory_simple"
+    assert ans.completion.startswith(f"### {THEORY_TOPICS[key]['title']}: Simple Explanation")
+
+
+def test_new_topic_patterns_do_not_false_trigger():
+    for q in ["what is a b tree", "what is a binary search tree", "rate limiting", "token bucket rate limiter",
+              "what is a hash table", "hashing passwords with bcrypt", "what is a hash map",
+              "what is the difference between raft and paxos", "two phase commit vs saga pattern",
+              "how do i verify a jwt in express", "what is the default isolation level in postgresql",
+              "what is a tls certificate", "what is jwt", "what is a filter in python", "raft",
+              "what is a transaction", "commit changes in git", "what is a phase in electrical",
+              "write a merkle tree", "what is compaction in an lsm storage engine"]:
+        key = detect_theory_topic(q)
+        assert key not in NEW_TOPICS, (q, key)
+
+
+def test_new_topic_code_requests_go_to_code_paths():
+    for q in ["implement a bloom filter in python", "write consistent hashing code in python",
+              "python code for two phase commit", "implement raft in go code"]:
+        ans = engine.answer(q)
+        assert ans.source != "theory", q
+    assert detect_coding_topic("token bucket rate limiting") == "rate_limiter"

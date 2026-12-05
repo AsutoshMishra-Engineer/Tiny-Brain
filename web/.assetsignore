@@ -1,0 +1,3 @@
+# Files in web/ that must not be published as public static assets.
+# The Supabase setup script documents the database schema and policies; it is for the operator only.
+supabase_setup.sql

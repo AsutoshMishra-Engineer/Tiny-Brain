@@ -1,0 +1,388 @@
+# Python standard library, idioms, testing, profiling and debugging.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: What does collections.Counter do in Python?
+Tiny Brain: `Counter` is a dict subclass that counts hashable items, so `Counter("banana")` gives `{'a': 3, 'n': 2, 'b': 1}`. It also offers `most_common(n)` and supports adding and subtracting counts.
+Human: How do you get the three most common words with Counter?
+Tiny Brain: Build `Counter(words)` and call `most_common(3)`, which returns a list of (word, count) tuples sorted from highest to lowest count.
+Human: What is collections.defaultdict used for?
+Tiny Brain: A `defaultdict` creates a missing key automatically using a factory, so `defaultdict(list)` lets you write `groups[key].append(x)` without checking whether the key exists first.
+Human: How is collections.deque better than a list for queues?
+Tiny Brain: A `deque` adds and removes items at both ends in O(1) time, while `list.pop(0)` is O(n) because every element shifts. Use `append` and `popleft` for a fast FIFO queue.
+Human: How do you keep only the last N items with a deque?
+Tiny Brain: Create it with `deque(maxlen=N)`; once it is full, each new append silently drops the oldest item from the other end. This is handy for rolling logs or moving averages.
+Human: What is a namedtuple in Python?
+Tiny Brain: `namedtuple` builds a small immutable tuple class whose fields can be read by name, such as `Point(x=1, y=2).x`. It is lightweight and works anywhere a normal tuple works.
+Human: When should you use OrderedDict now that dicts keep order?
+Tiny Brain: Since Python 3.7 plain dicts keep insertion order, so `OrderedDict` is mainly useful for `move_to_end` and order-sensitive equality. Those features make it a simple base for an LRU cache.
+Human: What does collections.ChainMap do?
+Tiny Brain: `ChainMap` groups several dicts into one view and looks keys up in each mapping in order. It is useful for layered settings, such as command-line options over environment variables over defaults.
+Human: How does itertools.chain work?
+Tiny Brain: `chain(a, b, c)` yields every item of `a`, then of `b`, then of `c`, without building a combined list in memory. Use `chain.from_iterable(list_of_lists)` to flatten one level lazily.
+Human: What does itertools.groupby require to work correctly?
+Tiny Brain: `groupby` only groups consecutive items with the same key, so the data must be sorted by that key first. Unsorted input produces several separate groups for the same key.
+Human: How do you get all pairs from a list with itertools?
+Tiny Brain: `itertools.combinations(items, 2)` yields every unordered pair once, while `permutations(items, 2)` yields ordered pairs. `product(a, b)` gives the Cartesian product of two iterables.
+Human: What is itertools.islice used for?
+Tiny Brain: `islice(iterable, start, stop, step)` slices any iterator lazily, including generators and files that cannot be indexed. For example, `islice(f, 10)` reads only the first ten lines of a file.
+Human: How does itertools.accumulate compute running totals?
+Tiny Brain: `accumulate([1, 2, 3, 4])` yields 1, 3, 6, 10, the running sums. Passing `func=max` gives a running maximum instead.
+Human: What does itertools.count do?
+Tiny Brain: `count(start, step)` yields numbers forever, such as 10, 15, 20 for `count(10, 5)`. Combine it with `zip` or `islice` so the loop has a clear end.
+Human: How do you batch an iterable into fixed-size chunks in Python?
+Tiny Brain: Python 3.12 added `itertools.batched(iterable, n)`, which yields tuples of up to n items. On older versions, loop with `islice` until it returns an empty chunk.
+Human: What does functools.lru_cache do?
+Tiny Brain: `@lru_cache(maxsize=128)` remembers the results of recent calls keyed by their arguments, so repeated calls return instantly. Arguments must be hashable, and `cache_info()` shows hits and misses.
+Human: What is the difference between functools.cache and lru_cache?
+Tiny Brain: `functools.cache` is an unbounded cache that never evicts entries, equivalent to `lru_cache(maxsize=None)`. Use `lru_cache` with a size when memory must stay bounded.
+Human: What does functools.partial do?
+Tiny Brain: `partial(func, *args, **kwargs)` returns a new callable with some arguments already filled in. For example, `int_base2 = partial(int, base=2)` turns binary strings into integers.
+Human: How does functools.reduce work?
+Tiny Brain: `reduce(func, items, initial)` folds a sequence into one value by repeatedly applying func to the running result and the next item. Sums and products are clearer with `sum()` or `math.prod()`.
+Human: Why use functools.wraps in a decorator?
+Tiny Brain: `@wraps(func)` copies the original function's name, docstring and other metadata onto the wrapper. Without it, debugging, logging and documentation tools show the wrapper's name instead.
+Human: What does functools.total_ordering provide?
+Tiny Brain: If a class defines `__eq__` and one comparison such as `__lt__`, `@total_ordering` fills in the remaining comparison methods. This saves writing `__le__`, `__gt__` and `__ge__` by hand.
+Human: What is functools.cached_property?
+Tiny Brain: `@cached_property` computes an attribute the first time it is read and stores the result on the instance. Later reads skip the computation, which suits expensive values that never change.
+Human: What does functools.singledispatch do?
+Tiny Brain: `@singledispatch` turns a function into a generic function that picks an implementation based on the type of its first argument. You register type-specific versions with `@func.register`.
+Human: What is a decorator in Python?
+Tiny Brain: A decorator is a function that takes another function and returns a new one, usually adding behaviour such as logging, timing or caching. The `@name` syntax applies it when the function is defined.
+Human: How do you write a decorator that takes arguments?
+Tiny Brain: Add an outer function that receives the arguments and returns the real decorator, giving three levels: `def repeat(n): def deco(func): def wrapper(*a, **k): ...`. Apply it as `@repeat(3)`.
+Human: Can decorators be applied to classes?
+Tiny Brain: Yes, a class decorator receives the class and returns it or a replacement, which is how `@dataclass` adds methods automatically. They are a lighter alternative to metaclasses for many tasks.
+Human: In which order are stacked decorators applied?
+Tiny Brain: Decorators apply from the bottom up, so `@a` above `@b` means `a(b(func))`. When the function is called, the outermost wrapper, `a`, runs first.
+Human: What is a generator function?
+Tiny Brain: A generator function uses `yield` to produce values one at a time and pauses between them, keeping its local state. It uses very little memory because items are created only when requested.
+Human: What is a generator expression?
+Tiny Brain: A generator expression looks like a list comprehension in round brackets, such as `(x * x for x in nums)`. It yields values lazily, so `sum(x * x for x in nums)` never builds a full list.
+Human: What does yield from do?
+Tiny Brain: `yield from sub_generator` passes every value from another iterable or generator through the current one. It also forwards sent values and returns the sub-generator's final return value.
+Human: Why can a generator be iterated only once?
+Tiny Brain: A generator keeps an internal position and moves forward as items are consumed, so once it is exhausted it yields nothing more. Create a new generator, or store the items in a list, to loop again.
+Human: How do you send a value into a running generator?
+Tiny Brain: Call `gen.send(value)`, and the paused `yield` expression evaluates to that value inside the generator. The generator must first be started with `next(gen)` or `gen.send(None)`.
+Human: What is a context manager in Python?
+Tiny Brain: A context manager sets something up and guarantees cleanup, used with the `with` statement, such as opening and closing a file. It works through the `__enter__` and `__exit__` methods.
+Human: How does contextlib.contextmanager create a context manager?
+Tiny Brain: Decorate a generator with `@contextmanager`: code before `yield` is the setup, the yielded value is bound by `as`, and code after `yield` is the cleanup. Wrap the yield in try/finally so cleanup runs even after errors.
+Human: What does contextlib.suppress do?
+Tiny Brain: `with suppress(FileNotFoundError):` ignores the listed exceptions inside the block. It is a short, clear replacement for a try/except that only passes.
+Human: What is contextlib.ExitStack used for?
+Tiny Brain: `ExitStack` manages a variable number of context managers, such as opening a list of files, and closes all of them in reverse order. It is useful when you do not know how many resources you need in advance.
+Human: What does a dataclass generate automatically?
+Tiny Brain: `@dataclass` writes `__init__`, `__repr__` and `__eq__` from the annotated fields of a class. Options such as `order=True` and `frozen=True` add comparisons and immutability.
+Human: How do you give a dataclass field a mutable default like a list?
+Tiny Brain: Use `field(default_factory=list)` instead of `= []`, so every instance gets its own new list. A plain mutable default is rejected because it would be shared by all instances.
+Human: What does frozen=True do in a dataclass?
+Tiny Brain: A frozen dataclass raises an error when you try to change its fields after creation, making instances immutable. Frozen instances are also hashable, so they can be dict keys or set members.
+Human: What is __post_init__ in a dataclass?
+Tiny Brain: `__post_init__` runs right after the generated `__init__`, which makes it the place for validation or computing derived fields. For example, it can reject a negative price.
+Human: What does slots=True do for a dataclass?
+Tiny Brain: Since Python 3.10, `@dataclass(slots=True)` adds `__slots__`, so instances store fields in fixed slots instead of a per-instance dict. That saves memory and makes attribute access a little faster.
+Human: What are type hints in Python?
+Tiny Brain: Type hints annotate the expected types of variables, parameters and return values, such as `def area(r: float) -> float`. Python does not enforce them at runtime, but tools like mypy and editors use them to catch bugs early.
+Human: What is the difference between Optional and Union in typing?
+Tiny Brain: `Optional[X]` means X or None and is the same as `Union[X, None]`. On Python 3.10 and later both can be written as `X | None`.
+Human: What is a TypeVar used for?
+Tiny Brain: A `TypeVar` describes a type that is linked across a signature, such as `def first(items: list[T]) -> T`. It tells the checker that the return type matches the element type.
+Human: What is typing.Protocol?
+Tiny Brain: A `Protocol` defines the methods a type must have, and any class with those methods matches it without inheriting, which is structural or duck typing. It suits interfaces like "anything with a read() method".
+Human: What is a TypedDict?
+Tiny Brain: A `TypedDict` describes a dict with fixed string keys and a type for each value, such as JSON data with `name: str` and `age: int`. At runtime it is still a normal dict.
+Human: What does typing.Literal express?
+Tiny Brain: `Literal["GET", "POST"]` means the value must be exactly one of those constants. Type checkers then flag a typo like "PSOT" before the code runs.
+Human: What is typing.Final?
+Tiny Brain: `Final` marks a name that should never be reassigned, such as `MAX_RETRIES: Final = 3`. Type checkers report an error if code later changes it.
+Human: How do you run type checking on a Python project?
+Tiny Brain: Install a checker such as mypy or pyright and run it on the package, for example `mypy src/`. Running it in CI keeps type errors from reaching the main branch.
+Human: What is the difference between subprocess.run and subprocess.Popen?
+Tiny Brain: `subprocess.run` starts a command, waits for it to finish and returns the result, which covers most needs. `Popen` gives lower-level control for long-running processes, streaming output or interacting while the command runs.
+Human: How do you capture the output of a command with subprocess?
+Tiny Brain: Use `subprocess.run(["ls", "-l"], capture_output=True, text=True)` and read `result.stdout` and `result.stderr`. `text=True` returns strings instead of bytes.
+Human: Why avoid shell=True in subprocess?
+Tiny Brain: With `shell=True` the command string is interpreted by a shell, so untrusted input can inject extra commands. Pass a list of arguments without the shell, which is both safer and more predictable.
+Human: How do you make subprocess raise an error when a command fails?
+Tiny Brain: Pass `check=True`, and `subprocess.run` raises `CalledProcessError` when the exit code is not zero. Add `timeout=30` to stop commands that hang.
+Human: What are the logging levels in Python?
+Tiny Brain: From lowest to highest the levels are DEBUG, INFO, WARNING, ERROR and CRITICAL. A logger only outputs messages at or above its configured level.
+Human: Why use logging instead of print in Python applications?
+Tiny Brain: Logging adds levels, timestamps and module names, and it can send output to files or services and be turned up or down without changing code. `print` gives none of that and is hard to silence in production.
+Human: How do you set up basic logging quickly?
+Tiny Brain: Call `logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")` once at startup, then create loggers with `logging.getLogger(__name__)` in each module.
+Human: Why pass arguments to a logging call instead of using an f-string?
+Tiny Brain: With `log.debug("user %s", user_id)` the message is only formatted if the level is enabled, which saves work. Logging tools can also group identical message templates.
+Human: How do you log an exception with its traceback?
+Tiny Brain: Inside an except block call `log.exception("Payment failed")`, which logs at ERROR level and appends the full traceback automatically.
+Human: What does a RotatingFileHandler do?
+Tiny Brain: It writes logs to a file and starts a new file once the current one reaches a size limit, keeping a fixed number of old backups. That stops log files from filling the disk.
+Human: How do you write a basic unittest test case?
+Tiny Brain: Subclass `unittest.TestCase`, write methods whose names start with `test_`, and use assertions like `self.assertEqual(a, b)`. Run them with `python -m unittest`.
+Human: How is a pytest test different from a unittest test?
+Tiny Brain: Pytest tests are plain functions using the built-in `assert`, with no class required, and pytest shows a detailed diff when an assertion fails. Pytest can also run existing unittest tests.
+Human: What is a pytest fixture?
+Tiny Brain: A fixture is a function decorated with `@pytest.fixture` that prepares data or resources, and a test receives it by naming it as a parameter. Code after a `yield` in the fixture runs as cleanup.
+Human: What does pytest.mark.parametrize do?
+Tiny Brain: It runs the same test several times with different inputs, such as `@pytest.mark.parametrize("n,expected", [(2, 4), (3, 9)])`. Each case is reported as a separate test.
+Human: How do you check that code raises an exception in pytest?
+Tiny Brain: Use `with pytest.raises(ValueError):` around the call, and the test passes only if that exception is raised. Add `match="pattern"` to check the error message too.
+Human: What does unittest.mock.patch do?
+Tiny Brain: `patch("module.name")` temporarily replaces an object with a Mock during a test and restores it afterwards. Patch the name where it is looked up, not where it is defined.
+Human: What does the tmp_path fixture give you in pytest?
+Tiny Brain: `tmp_path` provides a fresh temporary directory as a `pathlib.Path` for each test. Tests can write files there without touching real project files.
+Human: How do you run only the tests that failed last time in pytest?
+Tiny Brain: Run `pytest --lf` for last-failed tests, or `pytest --ff` to run them first followed by the rest. Use `-k keyword` to select tests by name.
+Human: What does pytest -x do?
+Tiny Brain: `pytest -x` stops the run at the first failing test, which is quicker when you are fixing one problem at a time. `--maxfail=3` stops after three failures instead.
+Human: How do you measure test coverage in Python?
+Tiny Brain: Install pytest-cov and run `pytest --cov=src --cov-report=term-missing`, which lists the lines that were never executed. Coverage shows what ran, not whether the assertions are good.
+Human: How do you time a small piece of code with timeit?
+Tiny Brain: Run `python -m timeit "sorted(range(1000))"` from the shell, or call `timeit.timeit(stmt, number=10000)` in code. It repeats the statement many times to reduce noise.
+Human: How do you find slow functions with cProfile?
+Tiny Brain: Run `python -m cProfile -s cumtime script.py` to see how much time each function took, sorted by cumulative time. Load the output with `pstats` for more detailed sorting.
+Human: What is time.perf_counter used for?
+Tiny Brain: `perf_counter()` returns a high-resolution clock for measuring short durations, so `end - start` gives the elapsed seconds. Unlike `time.time()`, it is not affected by system clock changes.
+Human: How do you find memory leaks or large allocations in Python?
+Tiny Brain: Use `tracemalloc`: call `tracemalloc.start()`, run the code, then compare snapshots to see which lines allocated the most memory. Tools such as memray give more detailed views.
+Human: What is a line profiler?
+Tiny Brain: A line profiler such as line_profiler reports how long each individual line of a decorated function takes. It helps after cProfile has already shown which function is slow.
+Human: How does Python manage memory?
+Tiny Brain: CPython frees most objects immediately through reference counting when their last reference disappears. A separate cyclic garbage collector periodically finds and frees groups of objects that only reference each other.
+Human: What does the gc module let you do?
+Tiny Brain: The `gc` module controls the cyclic garbage collector: `gc.collect()` forces a collection and `gc.get_objects()` lists tracked objects. Reference counting still frees most objects without it.
+Human: What is a weak reference in Python?
+Tiny Brain: A `weakref.ref` points to an object without keeping it alive, so the object can still be freed when nothing else uses it. `WeakValueDictionary` builds caches that do not cause memory leaks.
+Human: Why does __slots__ save memory?
+Tiny Brain: Normally each instance carries a dict for its attributes, but `__slots__` stores a fixed set of attributes in a compact array instead. With millions of objects this can save a lot of memory.
+Human: What does sys.getsizeof measure?
+Tiny Brain: `sys.getsizeof(obj)` returns the size in bytes of the object itself, not the objects it references. For a list it counts the pointer array but not the items inside it.
+Human: Why are generators more memory efficient than lists?
+Tiny Brain: A list stores every item at once, while a generator produces one item at a time and forgets it after use. Summing a billion numbers with a generator needs almost no memory.
+Human: How do you debug Python code with pdb?
+Tiny Brain: Put `breakpoint()` where you want to stop and run the program, which opens the pdb prompt. Use `n` to go to the next line, `s` to step into a call, `p var` to print and `c` to continue.
+Human: How do you open a debugger after a crash?
+Tiny Brain: Run `python -m pdb script.py`, and when an uncaught exception happens it stops at the failing line. In Jupyter, the `%debug` command does the same after an error.
+Human: How do you read a Python traceback?
+Tiny Brain: Read it from the bottom: the last line names the exception and message, and the frames above show the call path leading to it. Start with the lowest frame that is in your own code.
+Human: What does traceback.print_exc do?
+Tiny Brain: Inside an except block, `traceback.print_exc()` prints the current exception's full traceback without stopping the program. `traceback.format_exc()` returns it as a string for logging.
+Human: What is exception chaining with raise from?
+Tiny Brain: `raise ConfigError("bad config") from err` raises a new exception while keeping the original as its cause. The traceback then shows both, which makes debugging much easier.
+Human: What is an ExceptionGroup?
+Tiny Brain: Added in Python 3.11, an `ExceptionGroup` carries several exceptions at once, such as failures from multiple concurrent tasks. You handle parts of it with the new `except*` syntax.
+Human: When should you write a custom exception class?
+Tiny Brain: Create one when callers need to catch a specific failure of your code, such as `InsufficientBalanceError(Exception)`. A small hierarchy under one base class lets callers catch all your errors at once.
+Human: What does assert do and when should you avoid it?
+Tiny Brain: `assert condition, "message"` raises AssertionError when the condition is false, which is good for checking internal assumptions. Do not use it for input validation, because running Python with `-O` removes asserts.
+Human: How do you read a text file safely in Python?
+Tiny Brain: Use `with open("data.txt", encoding="utf-8") as f: text = f.read()`, so the file is always closed and the encoding is explicit. Loop over `f` to read large files line by line.
+Human: Why is pathlib preferred over os.path?
+Tiny Brain: `pathlib.Path` treats paths as objects with methods like `.exists()`, `.read_text()` and the `/` operator for joining. The code is shorter and works the same on Windows and Linux.
+Human: How do you list all Python files in a folder recursively?
+Tiny Brain: Use `Path("src").rglob("*.py")`, which yields every matching file in the folder and its subfolders. `glob("*.py")` only searches the folder itself.
+Human: How do you read and write JSON in Python?
+Tiny Brain: Use `json.load(f)` to read from a file and `json.dump(data, f, indent=2)` to write. `json.loads` and `json.dumps` work with strings instead of files.
+Human: How do you read a CSV file with the csv module?
+Tiny Brain: Open the file with `newline=""` and loop over `csv.DictReader(f)`, which gives each row as a dict keyed by the header names. Use `csv.writer` or `DictWriter` to write rows.
+Human: What does the pickle module do and what is its risk?
+Tiny Brain: `pickle` saves almost any Python object to bytes and loads it back. Never unpickle data from an untrusted source, because loading a crafted pickle can run arbitrary code.
+Human: How do you work with dates and times in Python?
+Tiny Brain: Use `datetime.datetime` for timestamps and `datetime.timedelta` for differences, such as `now + timedelta(days=7)`. Format with `strftime("%d-%m-%Y")` and parse with `strptime`.
+Human: How do you handle time zones in Python?
+Tiny Brain: Use timezone-aware datetimes with `zoneinfo.ZoneInfo`, for example `datetime.now(ZoneInfo("Asia/Kolkata"))` for IST. Store times in UTC and convert to local time only for display.
+Human: What is the difference between the random and secrets modules?
+Tiny Brain: `random` is fast but predictable, which is fine for simulations and games. Use `secrets` for passwords, tokens and OTPs, because it draws from a secure random source.
+Human: How do you generate a secure random token in Python?
+Tiny Brain: Call `secrets.token_urlsafe(32)` for a URL-safe text token or `secrets.token_hex(16)` for hex. Both use the operating system's secure random generator.
+Human: How do you compute a SHA-256 hash of a file in Python?
+Tiny Brain: Open the file in binary mode and feed chunks to `hashlib.sha256()` with `h.update(chunk)`, then read `h.hexdigest()`. Reading in chunks keeps memory low for large files.
+Human: What is the re module used for?
+Tiny Brain: The `re` module provides regular expressions for searching and changing text, such as `re.findall(r"\d+", text)` to pull out all numbers. Compile patterns you reuse with `re.compile`.
+Human: What is the difference between re.match and re.search?
+Tiny Brain: `re.match` only checks for a match at the start of the string, while `re.search` looks anywhere in it. Use `re.fullmatch` to require the whole string to match.
+Human: What are named groups in Python regular expressions?
+Tiny Brain: Write `(?P<year>\d{4})` to name a group and read it later with `m.group("year")` or `m.groupdict()`. Named groups make complex patterns easier to read.
+Human: How do you parse command-line arguments with argparse?
+Tiny Brain: Create `argparse.ArgumentParser()`, add options with `add_argument("--count", type=int, default=1)`, then call `parse_args()`. Argparse validates types and generates the `--help` text automatically.
+Human: What does if __name__ == "__main__" mean?
+Tiny Brain: The code under it runs only when the file is executed directly, not when it is imported as a module. It keeps a module's demo or command-line entry point from running on import.
+Human: How do you read environment variables in Python?
+Tiny Brain: Use `os.environ.get("API_KEY")`, which returns None when the variable is missing, or `os.environ["API_KEY"]`, which raises KeyError. Keep secrets in environment variables, not in code.
+Human: What is a virtual environment in Python?
+Tiny Brain: A virtual environment is an isolated folder with its own Python and packages, created with `python -m venv .venv`. It keeps each project's dependency versions separate.
+Human: How do you pin exact dependency versions for a project?
+Tiny Brain: Record them in a requirements.txt with `pip freeze > requirements.txt`, or use a lock file from a tool like pip-tools, Poetry or uv. Pinned versions make builds reproducible.
+Human: What is pyproject.toml?
+Tiny Brain: `pyproject.toml` is the standard configuration file for a Python project, holding its name, version, dependencies and tool settings such as pytest or ruff. It replaces setup.py for most new projects.
+Human: How does asyncio run several coroutines at the same time?
+Tiny Brain: Use `await asyncio.gather(fetch(a), fetch(b))` or a `TaskGroup`, and the event loop switches between them whenever one is waiting on I/O. They run concurrently on one thread, not in parallel on several cores.
+Human: What is an asyncio TaskGroup?
+Tiny Brain: Added in Python 3.11, `async with asyncio.TaskGroup() as tg:` starts tasks with `tg.create_task()` and waits for all of them when the block ends. If one task fails, the others are cancelled, which is safer than plain gather.
+Human: How do you set a timeout on an async operation?
+Tiny Brain: Use `async with asyncio.timeout(5):` in Python 3.11 and later, or `await asyncio.wait_for(coro, 5)` on older versions. Both raise TimeoutError if the work takes too long.
+Human: Why should you not call time.sleep inside async code?
+Tiny Brain: `time.sleep` blocks the whole event loop, so every other task freezes until it returns. Use `await asyncio.sleep(seconds)`, which pauses only the current task.
+Human: How do you run blocking code from asyncio?
+Tiny Brain: Use `await asyncio.to_thread(blocking_func, arg)`, which runs the function in a worker thread without freezing the event loop. For CPU-heavy work, use a process pool instead.
+Human: What is an asyncio.Queue used for?
+Tiny Brain: An `asyncio.Queue` passes items safely between producer and consumer coroutines, and `await queue.get()` waits until an item is available. A `maxsize` makes producers wait when consumers fall behind.
+Human: How do you limit the number of concurrent async requests?
+Tiny Brain: Create `sem = asyncio.Semaphore(10)` and wrap each request in `async with sem:`, so at most ten run at once. This protects servers and APIs from being flooded.
+Human: What is the GIL in Python?
+Tiny Brain: The Global Interpreter Lock lets only one thread run Python bytecode at a time in CPython, so threads do not speed up CPU-heavy code. Threads still help for I/O-bound work, and Python 3.13 offers an experimental build without the GIL.
+Human: When should you use threads versus processes in Python?
+Tiny Brain: Use threads or asyncio for I/O-bound tasks like network calls and file downloads. Use `multiprocessing` or `ProcessPoolExecutor` for CPU-bound tasks like image processing, because each process has its own GIL.
+Human: How does concurrent.futures.ThreadPoolExecutor work?
+Tiny Brain: It keeps a pool of worker threads; `executor.map(func, items)` or `submit(func, x)` hands them work and returns results. Use it as a context manager so the threads shut down cleanly.
+Human: How do you protect shared data between threads?
+Tiny Brain: Wrap updates in `with lock:` using a `threading.Lock`, so only one thread changes the data at a time. For passing work between threads, a `queue.Queue` is already thread-safe.
+Human: What does threading.Event do?
+Tiny Brain: An `Event` is a flag that threads can wait on: `event.wait()` blocks until another thread calls `event.set()`. It is a simple way to signal shutdown or readiness.
+Human: What are list comprehensions?
+Tiny Brain: A list comprehension builds a list in one expression, such as `[x * x for x in nums if x > 0]`. It is usually faster and clearer than an equivalent loop with append.
+Human: What are dict and set comprehensions?
+Tiny Brain: `{k: v for k, v in pairs}` builds a dict and `{x % 10 for x in nums}` builds a set, using the same syntax as list comprehensions. They avoid manual loops for building mappings.
+Human: What does enumerate do?
+Tiny Brain: `enumerate(items, start=1)` yields (index, item) pairs, so you get the position without a separate counter. It is cleaner than looping over `range(len(items))`.
+Human: What does zip do and what is strict=True?
+Tiny Brain: `zip(a, b)` pairs items from several iterables and stops at the shortest one. Passing `strict=True` (Python 3.10+) raises an error if the lengths differ instead of silently dropping items.
+Human: How does sorted with a key function work?
+Tiny Brain: `sorted(people, key=lambda p: p.age)` sorts by the value the key function returns. Python's sort is stable, so items with equal keys keep their original order.
+Human: How do you sort by several fields in Python?
+Tiny Brain: Return a tuple from the key, such as `key=lambda s: (-s.marks, s.name)`, to sort by marks descending and then name ascending. Tuples compare field by field.
+Human: What is the walrus operator?
+Tiny Brain: The `:=` operator assigns a value inside an expression, such as `while (line := f.readline()):`. It avoids repeating a call just to test its result.
+Human: What is structural pattern matching in Python?
+Tiny Brain: Python 3.10 added `match` and `case`, which compare a value against patterns and can unpack it, such as `case {"type": "click", "x": x}:`. It is cleaner than long if/elif chains for structured data.
+Human: What is the difference between is and == in Python?
+Tiny Brain: `==` checks whether two values are equal, while `is` checks whether two names point to the same object. Use `is` only for singletons such as `None`.
+Human: Why are mutable default arguments a problem?
+Tiny Brain: A default like `def add(x, items=[])` is created once when the function is defined and then shared by every call, so items pile up between calls. Use `items=None` and create a new list inside the function.
+Human: What is the difference between shallow and deep copies?
+Tiny Brain: `copy.copy` makes a new outer object that still shares nested objects, while `copy.deepcopy` copies everything recursively. Changing a nested list after a shallow copy affects both copies.
+Human: What does *args and **kwargs mean?
+Tiny Brain: `*args` collects extra positional arguments into a tuple and `**kwargs` collects extra keyword arguments into a dict. They are common in wrappers and decorators that pass arguments through.
+Human: What are keyword-only and positional-only parameters?
+Tiny Brain: Parameters after a bare `*` must be passed by name, and parameters before a `/` can only be passed by position, as in `def f(a, /, b, *, c)`. These markers make APIs clearer and safer to change.
+Human: When should you use a lambda instead of a def in Python?
+Tiny Brain: A lambda is a small anonymous function written in one expression, such as `lambda x: x * 2`. It is handy for short key functions, but a named `def` is clearer for anything longer.
+Human: What is a closure in Python?
+Tiny Brain: A closure is an inner function that remembers variables from the function that created it, even after that outer function has returned. Use `nonlocal` to reassign such a variable from the inner function.
+Human: What is the LEGB rule?
+Tiny Brain: Python looks up a name in the Local scope, then Enclosing functions, then Global module scope, then Built-ins. The first match wins.
+Human: What are magic or dunder methods?
+Tiny Brain: Dunder methods like `__len__`, `__add__` and `__repr__` let your classes work with built-in operations such as `len()`, `+` and printing. They are named with double underscores on both sides.
+Human: What is the difference between __str__ and __repr__?
+Tiny Brain: `__repr__` should give an unambiguous developer-facing description, ideally valid code, while `__str__` gives a readable version for users. If `__str__` is missing, Python falls back to `__repr__`.
+Human: What does @property do?
+Tiny Brain: `@property` lets a method be read like an attribute, such as `circle.area`, and a matching `@area.setter` can validate assignments. Callers keep simple attribute syntax while you control the logic.
+Human: What is the difference between @classmethod and @staticmethod?
+Tiny Brain: A classmethod receives the class as `cls` and is often used for alternative constructors like `Date.from_string()`. A staticmethod receives neither the class nor the instance and is just a function grouped inside the class.
+Human: What is an abstract base class in Python?
+Tiny Brain: Subclassing `abc.ABC` and marking methods with `@abstractmethod` creates a class that cannot be instantiated until a subclass implements those methods. It enforces a common interface.
+Human: What is the method resolution order?
+Tiny Brain: The MRO is the order in which Python searches classes for a method in multiple inheritance, computed with the C3 algorithm. You can inspect it with `ClassName.__mro__`.
+Human: How does super() work in Python?
+Tiny Brain: `super().method()` calls the next class in the MRO, not necessarily the direct parent, which lets cooperative multiple inheritance work. In `__init__` it is used to run the parent's setup.
+Human: What is an Enum in Python?
+Tiny Brain: `enum.Enum` defines a fixed set of named constants, such as `class Status(Enum): ACTIVE = 1`. Members are compared by identity and prevent typos that plain strings allow.
+Human: What is the heapq module used for?
+Tiny Brain: `heapq` turns a list into a min-heap: `heappush` adds an item and `heappop` removes the smallest in O(log n). `heapq.nlargest(k, items)` returns the top k items efficiently.
+Human: How do you binary search a sorted list with the bisect module?
+Tiny Brain: `bisect.bisect_left(sorted_list, x)` returns the position where x should be inserted to keep the list sorted, in O(log n). `insort` inserts an item at that position.
+Human: What is the statistics module?
+Tiny Brain: `statistics` provides `mean`, `median`, `mode`, `stdev` and `quantiles` for numeric data without installing anything. For large arrays, NumPy is much faster.
+Human: What does the decimal module solve?
+Tiny Brain: Floats cannot represent values like 0.1 exactly, so `0.1 + 0.2` is not exactly 0.3. `decimal.Decimal("0.1")` does exact decimal arithmetic, which matters for money.
+Human: What is the fractions module?
+Tiny Brain: `fractions.Fraction(1, 3)` stores exact rational numbers, so `Fraction(1, 3) + Fraction(1, 6)` gives exactly 1/2. It avoids rounding errors in exact calculations.
+Human: How do you round numbers correctly in Python?
+Tiny Brain: `round(2.5)` gives 2 because Python uses banker's rounding, which rounds halves to the nearest even number. For normal half-up rounding of money, use `Decimal.quantize` with `ROUND_HALF_UP`.
+Human: How do you format numbers with f-strings?
+Tiny Brain: Use format specs such as `f"{pi:.2f}"` for two decimals, `f"{n:,}"` for thousands separators and `f"{ratio:.1%}"` for percentages. `f"{value=}"` prints both the expression and its value for debugging.
+Human: What does str.join do?
+Tiny Brain: `", ".join(words)` joins a list of strings with the separator between them. It is much faster than adding strings together in a loop.
+Human: How do you remove a prefix or suffix from a string?
+Tiny Brain: Since Python 3.9 use `name.removeprefix("test_")` and `name.removesuffix(".txt")`. Unlike `strip`, they remove the exact text once, not a set of characters.
+Human: How do you make a shallow copy of a list?
+Tiny Brain: Use `items.copy()`, `list(items)` or `items[:]`; all three create a new list containing the same objects. Use `copy.deepcopy` if nested lists must be independent too.
+Human: How do you check whether all or any items meet a condition?
+Tiny Brain: `all(x > 0 for x in nums)` is True only if every item passes, and `any(...)` is True if at least one passes. Both stop as soon as the answer is known.
+Human: When should you pick a tuple over a list in Python?
+Tiny Brain: Lists are mutable and suit collections that change, while tuples are immutable and suit fixed records such as coordinates. Tuples can be dict keys, and they use slightly less memory.
+Human: How do you merge two dicts in Python?
+Tiny Brain: Use `merged = a | b` on Python 3.9 and later, or `{**a, **b}` on older versions. When keys clash, values from the right-hand dict win.
+Human: What does dict.setdefault do?
+Tiny Brain: `d.setdefault(key, [])` returns the existing value or inserts the default and returns it, so `d.setdefault(k, []).append(x)` groups items in one line. A defaultdict is often clearer.
+Human: How do you invert a dict in Python?
+Tiny Brain: Use `{v: k for k, v in d.items()}`, which swaps keys and values. If several keys share a value, only the last one survives.
+Human: What is the difference between sort() and sorted()?
+Tiny Brain: `list.sort()` sorts the list in place and returns None, while `sorted(iterable)` returns a new sorted list and works on any iterable. Both accept `key` and `reverse`.
+Human: How do you find duplicate items in a list?
+Tiny Brain: Use `[x for x, c in Counter(items).items() if c > 1]`, which lists every value that appears more than once. It runs in O(n) time.
+Human: How do you remove duplicates while keeping order?
+Tiny Brain: Use `list(dict.fromkeys(items))`, which keeps the first occurrence of each item in its original order. Converting to a set loses the order.
+Human: How do you flatten a list of lists?
+Tiny Brain: Use `[x for row in matrix for x in row]` or `list(itertools.chain.from_iterable(matrix))`. Deeply nested data needs a recursive function.
+Human: How do you transpose a matrix in plain Python?
+Tiny Brain: `list(zip(*matrix))` turns rows into columns, returning tuples. Wrap each with `list()` if you need lists.
+Human: What is the textwrap module used for?
+Tiny Brain: `textwrap.fill(text, width=60)` wraps long text into lines of a given width, and `textwrap.dedent` removes common leading spaces from multi-line strings. It is useful for formatting console output.
+Human: What does the string module provide?
+Tiny Brain: The `string` module offers constants such as `ascii_letters`, `digits` and `punctuation`, plus a simple `Template` class. They are handy for validation and password generators.
+Human: How do you schedule a function to run later in Python?
+Tiny Brain: Use `threading.Timer(5, func).start()` for a simple delay, or `asyncio` with `loop.call_later` in async code. For recurring jobs, a scheduler like cron or APScheduler is better.
+Human: How do you send an HTTP request with only the standard library?
+Tiny Brain: Use `urllib.request.urlopen(url, timeout=10)` and read the response, or build a `Request` with headers. Most projects use the requests or httpx library because the API is simpler.
+Human: How do you start a quick local web server in Python?
+Tiny Brain: Run `python -m http.server 8000` in a folder to serve its files at http://localhost:8000. It is fine for testing but not for production.
+Human: How do you work with SQLite from Python?
+Tiny Brain: `sqlite3.connect("app.db")` opens a database file, and `conn.execute("SELECT * FROM users WHERE id = ?", (uid,))` runs a parameterised query. Use the connection as a context manager to commit or roll back.
+Human: How do you compress files with Python?
+Tiny Brain: `zipfile.ZipFile("out.zip", "w")` creates zip archives, `tarfile` handles tar.gz files, and `gzip.open` reads or writes single compressed files. `shutil.make_archive` zips a whole folder in one call.
+Human: How do you copy or move files in Python?
+Tiny Brain: Use `shutil.copy2(src, dst)` to copy with metadata, `shutil.copytree` for folders and `shutil.move` to move or rename. `Path.unlink()` deletes a single file.
+Human: How do you create a temporary file in Python?
+Tiny Brain: `tempfile.NamedTemporaryFile()` or `tempfile.TemporaryDirectory()` create temporary storage that is deleted automatically when closed. They avoid name clashes and leftover junk files.
+Human: What does the inspect module do?
+Tiny Brain: `inspect` lets you examine live objects, such as `inspect.signature(func)` for parameters or `inspect.getsource(func)` for source code. Frameworks use it to build dependency injection and docs.
+Human: What is the dis module used for?
+Tiny Brain: `dis.dis(func)` shows the bytecode instructions Python generates for a function. It helps explain performance differences between similar pieces of code.
+Human: What does the warnings module do?
+Tiny Brain: `warnings.warn("old_api is deprecated", DeprecationWarning)` reports a problem without stopping the program. Tests can turn warnings into errors with `-W error`.
+Human: How do you make a class iterable?
+Tiny Brain: Define `__iter__` to return an iterator, often by writing it as a generator with `yield`. Then the class works in for loops, list() and comprehensions.
+Human: What is the difference between an iterable and an iterator?
+Tiny Brain: An iterable, such as a list, can produce a fresh iterator with `iter()`, while an iterator returns items one by one with `next()` and remembers its position. Iterators are also iterables of themselves.
+Human: What does the operator module provide?
+Tiny Brain: `operator` gives functions for built-in operators, such as `itemgetter("age")` and `attrgetter("name")`. They make fast, readable key functions for sorting.
+Human: How do you profile memory used by an object tree?
+Tiny Brain: The standard `sys.getsizeof` measures only one object, so use a tool like pympler's `asizeof` to include referenced objects. `tracemalloc` shows where memory was allocated.
+Human: What is the difference between multiprocessing Pool map and imap?
+Tiny Brain: `pool.map` waits for all results and returns a list, while `pool.imap` yields results one by one as they finish in order. `imap_unordered` yields them in completion order, which is fastest.
+Human: How do you share data between processes in Python?
+Tiny Brain: Use `multiprocessing.Queue` or `Pipe` to send messages, or `shared_memory` and `Value` for raw shared data. Each process has separate memory, so normal variables are not shared.
+Human: What is the difference between print debugging and logging debug messages?
+Tiny Brain: Print statements must be removed by hand later, while debug logging can stay in the code and be switched on with a log level when needed. Logging also records where and when each message came from.
+Human: What is the faulthandler module?
+Tiny Brain: Enabling `faulthandler` with `python -X faulthandler` prints Python tracebacks when the program crashes hard or hangs. It helps diagnose segmentation faults in C extensions.
+Human: How do you find which line of code is hanging in a running Python program?
+Tiny Brain: Tools such as py-spy can attach to a running process and show the live stack with `py-spy dump --pid 1234`. `faulthandler.dump_traceback_later(60)` also prints stacks after a timeout.
+Human: What is ruff used for in Python projects?
+Tiny Brain: Ruff is a very fast linter and formatter that catches unused imports, likely bugs and style problems. It replaces several older tools like flake8 and isort with one command.
+Human: What is doctest?
+Tiny Brain: `doctest` runs the examples written in docstrings, such as `>>> add(2, 3)` followed by `5`, and checks the output. It keeps documentation examples correct.
+Human: What is property-based testing?
+Tiny Brain: Instead of a few hand-picked inputs, a library like Hypothesis generates many random inputs and checks that a property always holds, such as sorting twice equals sorting once. It finds edge cases people miss.
+Human: How do you test code that depends on the current time?
+Tiny Brain: Pass the time in as a parameter or inject a clock function, so tests can supply a fixed value. Libraries such as freezegun can also freeze the time during a test.
+Human: How do you use monkeypatch in pytest?
+Tiny Brain: The `monkeypatch` fixture changes attributes, environment variables or dict items for one test and undoes the change afterwards, such as `monkeypatch.setenv("MODE", "test")`.
+Human: What is the difference between a mock and a MagicMock?
+Tiny Brain: Both record calls and return configurable values, but `MagicMock` also supports magic methods like `__len__` and `__iter__`. `Mock` is enough for plain method calls.
+Human: How do you assert that a mock was called correctly?
+Tiny Brain: Use `mock.assert_called_once_with(1, "x")` to check the arguments of the only call, or inspect `mock.call_args_list` for all calls. `mock.called` tells whether it ran at all.
+Human: How do you speed up a slow pytest suite?
+Tiny Brain: Run tests in parallel with pytest-xdist using `pytest -n auto`, share expensive setup with scoped fixtures, and replace real network or disk calls with fakes. `--durations=10` lists the slowest tests.

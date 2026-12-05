@@ -169,6 +169,9 @@ ALLOWED_MATH_FUNCS = {
 }
 
 ALLOWED_MATH_CONSTS = {"pi": math.pi, "e": math.e}
+# Integer results larger than this (about 3000 decimal digits) are refused: Python cannot turn
+# integers over 4300 digits into text, and such answers are not useful in a chat anyway.
+MAX_RESULT_BITS = 10_000
 PRONOUNS = {"it", "this", "that", "they", "them", "its"}
 
 
@@ -185,7 +188,14 @@ def _eval_ast_node(node):
             if op is ast.Pow:
                 if abs(right) > 1000 or (abs(left) > 10 and abs(right) > 20):
                     raise ValueError("Exponent or result too large")
-            return ALLOWED_MATH_OPS[op](left, right)
+                # A huge base with a small exponent ("999...9 ** 9") is still a huge result.
+                if isinstance(left, int) and abs(left) > 1 and abs(right) * abs(left).bit_length() > MAX_RESULT_BITS:
+                    raise ValueError("Result too large")
+            result = ALLOWED_MATH_OPS[op](left, right)
+            # Products of long numbers can also outgrow what str() may print (4300 digits).
+            if isinstance(result, int) and result.bit_length() > MAX_RESULT_BITS:
+                raise ValueError("Result too large")
+            return result
     if isinstance(node, ast.UnaryOp):
         op = type(node.op)
         if op in ALLOWED_MATH_OPS:
@@ -455,7 +465,7 @@ class Engine:
     def answer(self, prompt: str, max_tokens: int = 200, temperature: float = 0.0,
                top_k: Optional[int] = None, use_knowledge: bool = True,
                allow_generated: bool = False, history: Optional[List[dict]] = None,
-               user_name: Optional[str] = None) -> Answer:
+               user_name: Optional[str] = None, simple_mode: bool = False) -> Answer:
         """
         use_knowledge=True, allow_generated=False : curated answers only; otherwise a fallback
                                                     message with related questions (default).
@@ -463,7 +473,8 @@ class Engine:
         use_knowledge=False                       : neural model only.
         """
         result = None
-        for item in self._run(prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history, user_name):
+        for item in self._run(prompt, max_tokens, temperature, top_k, use_knowledge,
+                              allow_generated, history, user_name, simple_mode):
             if isinstance(item, Answer):
                 result = item
         return result
@@ -471,11 +482,13 @@ class Engine:
     def stream(self, prompt: str, max_tokens: int = 200, temperature: float = 0.0,
                top_k: Optional[int] = None, use_knowledge: bool = True,
                allow_generated: bool = False, history: Optional[List[dict]] = None,
-               user_name: Optional[str] = None) -> Iterator[object]:
+               user_name: Optional[str] = None, simple_mode: bool = False) -> Iterator[object]:
         """Yields text chunks as they are generated, then a final Answer with the metadata."""
-        return self._run(prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history, user_name)
+        return self._run(prompt, max_tokens, temperature, top_k, use_knowledge,
+                         allow_generated, history, user_name, simple_mode)
 
-    def _run(self, prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history=None, user_name=None) -> Iterator[object]:
+    def _run(self, prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated,
+             history=None, user_name=None, simple_mode=False) -> Iterator[object]:
         """Runs the answer pipeline and passes every deterministic reply through the formatter.
 
         Deterministic paths yield their whole answer as one chunk followed by the Answer, so the
@@ -485,7 +498,7 @@ class Engine:
         held: List[str] = []
         streaming = False
         for item in self._run_raw(prompt, max_tokens, temperature, top_k, use_knowledge,
-                                  allow_generated, history, user_name):
+                                  allow_generated, history, user_name, simple_mode):
             if not isinstance(item, Answer):
                 if streaming:
                     yield item
@@ -504,7 +517,8 @@ class Engine:
                 yield item.completion
             yield item
 
-    def _run_raw(self, prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated, history=None, user_name=None) -> Iterator[object]:
+    def _run_raw(self, prompt, max_tokens, temperature, top_k, use_knowledge, allow_generated,
+                 history=None, user_name=None, simple_mode=False) -> Iterator[object]:
         t0 = time.perf_counter()
         raw_question = _normalize_user_input(strip_role_prefixes(prompt))
         # Conversation chain: everything since the last "end chat" is one topic. A follow-up such as
@@ -600,10 +614,11 @@ class Engine:
         if theory_topic == repeat_key or chain_wide:
             theory_topic = None
         if theory_topic and not detect_coding_topic(theory_q) and not CODE_REQUEST.search(theory_q):
-            ans = synthesize_theory(theory_topic)
+            ans = synthesize_theory_simple(theory_topic) if simple_mode else synthesize_theory(theory_topic)
+            tool_name = "theory_simple" if simple_mode else "theory"
             yield ans
             lat = round((time.perf_counter() - t0) * 1000, 2)
-            yield Answer(ans, "theory", 0, None, [], tool_used="theory", latency_ms=lat, resolved_prompt=question)
+            yield Answer(ans, "theory", 0, None, [], tool_used=tool_name, latency_ms=lat, resolved_prompt=question)
             return
 
         # 0c. Code Simplification Handler
@@ -743,6 +758,18 @@ class Engine:
             lat = round((time.perf_counter() - t0) * 1000, 2)
             yield Answer(ans, "tool", 0, None, [], tool_used="system", latency_ms=lat, resolved_prompt=question)
             return
+
+        # 2b. Simple Mode coding override: return beginner-friendly simplified code before terse KB snippets.
+        if simple_mode and not chain_wide:
+            simple_topic = detect_coding_topic(question)
+            if simple_topic and simple_topic != repeat_key:
+                simp_ans = synthesize_simplification(simple_topic)
+                if simp_ans:
+                    yield simp_ans
+                    lat = round((time.perf_counter() - t0) * 1000, 2)
+                    yield Answer(simp_ans, "simplifier", 0, question, [], tool_used="simplifier",
+                                 latency_ms=lat, resolved_prompt=question)
+                    return
 
         # 3. Knowledge Base Curated Retrieval
         if use_knowledge:

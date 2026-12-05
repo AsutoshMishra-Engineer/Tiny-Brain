@@ -449,6 +449,369 @@ Remove any one and the deadlock cannot happen. The easiest fix in code: always t
 - **Why all-at-once acquisition works**: a thread that holds nothing while waiting cannot be part of a cycle, because a waiting thread with no held resources has no incoming edges.
 - **Why the Banker's algorithm is safe**: it grants a request only if, afterwards, some ordering lets every process obtain its maximum need and finish. By induction along that ordering, every process eventually releases its resources, so the system can never reach a state where all remaining processes are stuck.""",
     },
+    "consistent_hashing": {
+        "title": "Consistent Hashing",
+        "category": "System Design",
+        "patterns": [r"\bconsistent\s+hash(?:ing)?\b", r"\bhash\s+ring\b"],
+        "detailed": """Consistent hashing spreads keys across servers so that adding or removing a server moves only a small share of the keys, instead of reshuffling almost all of them.
+
+#### The Problem With Modulo Hashing
+- The naive rule is **server = hash(key) mod N**.
+- When N changes from 4 to 5, a key keeps its server only if hash mod 4 equals hash mod 5, which is true for about 1 key in 5. So **about 80% of keys move**.
+- For a cache cluster, that means a sudden flood of cache misses hitting the database.
+
+#### How It Works
+- Treat the hash space (for example 0 to 2^32 - 1) as a **ring** whose end wraps back to the start.
+- Place each server on the ring at **hash(server_id)**.
+- A key belongs to the **first server clockwise** from hash(key).
+- Adding a server only takes the keys between it and the previous server on the ring. Removing a server hands its keys to the next one. On average only **K / N keys move** (K keys, N servers).
+
+#### Virtual Nodes
+- With one point per server, the arcs between servers are uneven, so some servers get far more keys than others.
+- Give each physical server **100 to 200 virtual nodes** (points on the ring). Each server's share becomes the sum of many small arcs, which evens out the load.
+- A more powerful server can get more virtual nodes, and a failed server's keys spread over many neighbours instead of one.
+
+#### Worked Example
+- Ring positions 0 to 99. Server A sits at 10, B at 40 and C at 70.
+- A key hashing to 25 goes to **B** (next clockwise). A key hashing to 75 passes the end of the ring and wraps to **A**.
+- Add server D at 55: only keys hashing from 41 to 55 move, from C to D. Every other key stays where it was.
+
+#### In Practice
+- Amazon Dynamo, Cassandra, Riak, memcached clients (ketama), CDNs and load balancers with sticky routing.
+- Redis Cluster uses a related idea: 16384 fixed hash slots assigned to nodes, so resharding moves whole slots.
+- Alternatives with the same goal: rendezvous (highest random weight) hashing and jump consistent hash.""",
+        "simple": """Imagine a round table with chairs numbered around the edge. Each server sits in one chair, and each piece of data walks clockwise from its own number until it reaches the first server.
+
+- With plain "number mod servers" math, adding one server changes the answer for almost every piece of data, so nearly everything has to move.
+- With the round table, a new server only takes the data sitting just before it. Everyone else keeps their server.
+- Giving each server many seats around the table (virtual nodes) makes the work split evenly.
+
+**In one line:** consistent hashing puts servers and keys on a circle, so a change in servers moves only about 1/N of the keys.""",
+        "why": """The guarantee comes from the "first server clockwise" rule.
+
+- **Only one arc changes owner**: when server S joins, a key changes owner only if S is now the first server clockwise from it. Those keys are exactly the arc between S and its predecessor. Every other key still meets the same server first.
+- **Expected movement**: with random positions, N + 1 servers split the ring into arcs of expected length 1 / (N + 1), so about **K / (N + 1) keys move**. That is the minimum possible, because the new server must receive its fair share somehow.
+- **Why modulo is so bad**: a key stays put only when h mod N = h mod (N + 1), which holds for h mod N(N + 1) < N, a fraction of **1 / (N + 1)**. So N / (N + 1) of all keys move.
+- **Why virtual nodes balance load**: one random point per server gives arcs whose largest is about (ln N) / N of the ring, several times the fair share. With v points per server, each share is a sum of v independent arcs, and the spread around 1 / N shrinks roughly like 1 / sqrt(v).""",
+    },
+    "bloom_filter": {
+        "title": "Bloom Filter",
+        "category": "Data Structures",
+        "patterns": [r"\bbloom\s+filters?\b"],
+        "detailed": """A Bloom filter is a compact, probabilistic set. It answers **"definitely not in the set"** or **"probably in the set"**, using far less memory than storing the items themselves.
+
+#### How It Works
+- Start with a **bit array of m bits**, all 0, and choose **k independent hash functions**.
+- **Add an item**: hash it k times and set those k bit positions to 1.
+- **Check an item**: hash it k times. If **any** of those bits is 0, the item was never added. If all are 1, it was **probably** added.
+- **No false negatives, but false positives are possible**: other items may have set all k bits by chance.
+- A plain Bloom filter cannot delete items, because clearing a bit might remove other items too. A **counting Bloom filter** stores small counters instead of bits to allow deletes.
+
+#### Formula
+- False positive rate after n insertions: **p = (1 - e^(-k n / m))^k**.
+- Best number of hash functions: **k = (m / n) ln 2**.
+- Bits needed for a target rate p: **m = -n ln(p) / (ln 2)^2**, about **9.6 bits per item for 1%** and 14.4 bits per item for 0.1%.
+
+#### Worked Example
+- Store 1 million URLs with a 1% false positive rate.
+- m = 1,000,000 x 9.59 = about 9.6 million bits, which is **about 1.2 MB**, and k = 9.59 x 0.693 = about **7 hash functions**.
+- Storing the URLs themselves could take 50 MB or more.
+
+#### In Practice
+- **LSM databases** (RocksDB, Cassandra, HBase) keep one per SSTable, so a lookup skips files that cannot contain the key.
+- **Caches and CDNs** avoid caching "one hit wonders" by caching an item only on its second request.
+- **Spell checkers, weak password lists and crawlers** ("have I visited this URL?") use them for cheap membership tests.
+- In code, two hash functions h1 and h2 are enough: use h1 + i x h2 for i = 0 to k - 1 (Kirsch and Mitzenmacher).""",
+        "simple": """Picture a wall of light switches, all off. To remember a word, you run it through a few "hash" machines, each pointing at one switch, and you turn those switches on.
+
+To ask "have I seen this word?", you check its switches:
+- If **any switch is off**, you have definitely never seen it.
+- If **all are on**, you have probably seen it, but other words might have turned those switches on by chance.
+
+It uses tiny memory: about 10 switches per word for a 1% chance of a wrong "yes".
+
+**In one line:** a Bloom filter never misses something you added, but it sometimes says "yes" to something you did not.""",
+        "why": """Every property follows from bits only ever being turned on.
+
+- **No false negatives**: adding an item sets its k bits, and nothing ever clears a bit. So a later check of that item finds all k bits still set.
+- **Chance a bit is still 0**: each of the k n bit settings misses a given bit with probability (1 - 1/m), so the bit stays 0 with probability (1 - 1/m)^(k n), which is about **e^(-k n / m)**.
+- **False positive rate**: a new item is a false positive when all k of its bits are already 1, which happens with probability **(1 - e^(-k n / m))^k**.
+- **Why k = (m / n) ln 2 is best**: too few hashes give weak evidence per check, too many fill the array with 1s. Minimising the rate gives the point where each bit is 1 with probability exactly 1/2, so the filter carries the most information. Then p = (1/2)^k = 0.6185^(m / n), which falls exponentially as you add bits per item.""",
+    },
+    "btree_vs_lsm": {
+        "title": "B-Tree vs LSM-Tree Storage Engines",
+        "category": "Databases",
+        "patterns": [r"\bb\s*\+?\s*trees?\s+(?:vs|versus|or|and)\s+lsm\b", r"\blsm\s+trees?\s+(?:vs|versus|or|and)\s+b\s*\+?\s*trees?\b",
+                     r"\blsm\s+trees?\b", r"\blog\s+structured\s+merge\b"],
+        # Narrow LSM internals (compaction, tombstones, amplification, ...) keep their curated answers.
+        "exclude": [r"\b(?:amplification|compaction|tombstones?|memtables?|sstables?|bloom)\b"],
+        "detailed": """B-trees and LSM-trees are the two main ways databases store sorted data on disk. B-trees favour fast, predictable reads; LSM-trees favour fast writes.
+
+#### How a B-Tree Works
+- Data lives in fixed-size **pages** (4 to 16 KB) arranged as a balanced tree. Each page holds hundreds of keys, so **3 or 4 levels** cover billions of rows.
+- A lookup follows one path from the root to a leaf: **O(log N)** page reads, usually with the top levels cached in memory.
+- Writes **update pages in place**, with a write ahead log for crash safety. Changing one 100-byte row rewrites a whole page.
+
+#### How an LSM-Tree Works
+- Writes go to a log and an in-memory sorted table (the **memtable**), so they cost almost nothing.
+- When the memtable fills, it is flushed to disk as an immutable sorted file (an **SSTable**), written sequentially.
+- **Compaction** merges SSTables in the background, dropping overwritten values and deleted keys.
+- A read checks the memtable, then SSTables from newest to oldest, using **Bloom filters** to skip files that cannot hold the key.
+
+#### Comparison
+- **Write throughput**: LSM wins. It turns many random writes into large sequential ones.
+- **Point reads**: B-tree wins slightly. One path, no merging, very predictable latency.
+- **Range scans**: B-tree is usually better, because an LSM scan must merge results from every level.
+- **Space**: LSM files compress well and have no half-empty pages, but hold stale versions until compaction. B-tree pages are often only about 70% full.
+- **Latency spikes**: LSM compaction can compete with foreground traffic if it falls behind.
+
+#### How to Choose
+- **B-tree**: read-heavy transactional workloads, many range queries. PostgreSQL, MySQL InnoDB, SQLite, SQL Server.
+- **LSM-tree**: write-heavy workloads such as logs, metrics, events, messaging and time series. RocksDB, LevelDB, Cassandra, ScyllaDB, HBase.""",
+        "simple": """Think of two ways to keep a phone book up to date.
+
+- **B-tree**: one neat, sorted book. To add a name you find the right page and write it in. Finding a name is quick, but each change means opening the book to the exact page.
+- **LSM-tree**: you jot new names on sticky notes, and when you have a stack you file them as a new small sorted booklet. Now and then you merge the booklets. Adding names is very fast, but looking one up may mean checking several booklets.
+
+**In one line:** B-trees are best when you read a lot, LSM-trees are best when you write a lot.""",
+        "why": """The trade-off comes from how disks handle random versus sequential writes.
+
+- **Sequential beats random**: disks and SSDs write long sequential runs much faster than scattered small writes, and SSDs wear out by rewriting blocks.
+- **B-tree write cost**: each insert dirties one leaf page, so a 100-byte change can cost an 8 KB page write. With random keys, those writes land all over the disk.
+- **LSM write cost**: thousands of inserts are batched in memory and written once as a sorted file. Each entry is rewritten again only when compaction merges it into a lower level, so the cost per entry is a few sequential rewrites instead of one random page write per insert.
+- **B-tree read cost**: the height is log base B of N, where the fanout B is in the hundreds, so a billion keys need only about 4 page reads, and the top levels sit in cache.
+- **LSM read cost**: a key may live in any level, so a lookup checks one structure per level. Bloom filters cut point lookups to about one disk read, but a range scan cannot use them and must merge every level.
+- **No free lunch**: you can make reads, writes or memory cheap, but improving two of them costs the third (the RUM conjecture).""",
+    },
+    "raft_consensus": {
+        "title": "Raft Consensus Algorithm",
+        "category": "Distributed Systems",
+        "patterns": [r"\braft\s+(?:consensus|algorithm|protocol|leader|election|log|replication)\b",
+                     r"^(?:what\s+is|explain|how\s+does|how\s+do)\s+(?:the\s+)?raft\b"],
+        # Comparisons with Paxos keep their curated answers.
+        "exclude": [r"\bpaxos\b"],
+        "detailed": """Raft (Ongaro and Ousterhout, 2014) lets a cluster of servers agree on one ordered log of commands, so every server applies the same commands in the same order even when some servers crash. It was designed to be easier to understand than Paxos.
+
+#### Roles and Terms
+- Every server is a **leader**, **follower** or **candidate**. In normal operation there is one leader and the rest are followers.
+- Time is split into numbered **terms**. Each term has at most one leader, and a higher term number always wins.
+
+#### Leader Election
+- The leader sends regular **heartbeats**. A follower that hears nothing for a random timeout (for example 150 to 300 ms) becomes a candidate.
+- The candidate increases the term, votes for itself and asks the others for votes.
+- Each server grants **one vote per term**, and only to a candidate whose log is **at least as up to date** as its own.
+- A candidate with votes from a **majority** becomes leader. Random timeouts make split votes rare.
+
+#### Log Replication
+- Clients send commands to the leader, which appends them to its log and sends **AppendEntries** messages to the followers.
+- An entry is **committed** once it is stored on a majority of servers. Then every server applies it to its state machine.
+- Each message carries the index and term of the previous entry. A follower whose log disagrees rejects it, and the leader steps back until the logs match, then overwrites the follower's conflicting entries.
+
+#### In Practice
+- **2f + 1 servers tolerate f failures**: 3 servers survive 1 crash, 5 survive 2.
+- Used in etcd (the store behind Kubernetes), Consul, CockroachDB, TiKV and Kafka's KRaft mode.
+- Raft handles crashed or slow nodes, not lying ones. Byzantine faults need protocols such as PBFT with 3f + 1 nodes.""",
+        "simple": """Think of a group project where one person keeps the official notebook.
+
+- One member is the **leader** and writes every decision into the notebook, then reads it out to everyone else.
+- A decision counts as final once **more than half** the group has copied it down.
+- If the leader goes quiet, someone waits a random short time, then asks "can I be leader?". Whoever gets more than half the votes takes over.
+- People only vote for someone whose notebook is at least as complete as their own, so no final decision is ever lost.
+
+**In one line:** Raft elects one leader by majority vote and treats a log entry as final once a majority has stored it.""",
+        "why": """Raft's safety rests on one fact: **any two majorities of the same cluster share at least one server**.
+
+- **One leader per term**: each server votes once per term, and a leader needs a majority. Two candidates in the same term would need two majorities, which would share a server that voted twice. That is impossible.
+- **Committed entries survive leader changes**: a committed entry sits on a majority. A new leader also needs votes from a majority, so at least one voter holds the entry. That voter refuses any candidate with a less up to date log, so the winner must already have the entry (the Leader Completeness property).
+- **Logs stay consistent**: a follower accepts an entry only if its previous entry matches by index and term. By induction, two logs that agree on one entry agree on everything before it.
+- **Why the random timeout**: no deterministic algorithm can guarantee agreement finishes in a fully asynchronous network (the FLP result). Raft never breaks safety, and random timeouts make it very likely that one candidate wins quickly, which gives progress in practice.""",
+    },
+    "oauth_vs_jwt": {
+        "title": "OAuth 2.0 vs JWT",
+        "category": "Security",
+        "patterns": [r"\boauth(?:\s*2(?:\s+0)?)?\s+(?:vs|versus|or|and)\s+jwts?\b", r"\bjwts?\s+(?:vs|versus|or|and)\s+oauth\b",
+                     r"\bdifference\s+between\s+(?:an?\s+)?(?:oauth|jwts?)\b.*\b(?:oauth|jwts?)\b",
+                     r"^(?:what\s+is|explain|how\s+does)\s+oauth(?:\s*2(?:\s+0)?)?(?:\s+work)?$",
+                     r"\boauth(?:\s*2(?:\s+0)?)?\s+(?:flow|authorization\s+code\s+flow)\b"],
+        # Framework-specific how-tos keep their curated, code-level answers.
+        "exclude": [r"\b(?:express|node|nodejs|fastapi|django|flask|spring|nextjs|react)\b"],
+        "detailed": """OAuth 2.0 and JWT are not alternatives. **OAuth 2.0 is a protocol** for granting an app limited access to a user's resources, while **a JWT is a token format**. OAuth can hand out JWTs, or it can hand out opaque random tokens.
+
+#### What OAuth 2.0 Does
+- Four roles: the **resource owner** (the user), the **client** (the app), the **authorization server** (issues tokens) and the **resource server** (the API).
+- **Authorization code flow with PKCE** (for web and mobile apps): the app redirects the user to log in and consent, receives a short-lived code, then exchanges the code for an **access token** and often a **refresh token**.
+- **Client credentials flow**: a backend service gets a token for itself, with no user involved.
+- OAuth is about **authorization** (what the app may do). **OpenID Connect** adds login on top by issuing an **ID token**, which is a JWT describing who the user is.
+
+#### What a JWT Is
+- Three base64url parts joined by dots: header, payload and signature.
+- The payload holds **claims** such as iss (issuer), sub (user), aud (audience) and exp (expiry).
+- It is **signed, not encrypted**: anyone can read the payload, but nobody can change it without breaking the signature. Signing uses HS256 (shared secret) or RS256 / ES256 (key pair).
+
+#### How They Fit Together
+- **JWT access token**: the API checks the signature and claims locally, with no database call. Fast, but hard to revoke before it expires.
+- **Opaque access token**: the API asks the authorization server if the token is valid (introspection). Easy to revoke, but every check is a network call.
+
+#### Security Practices
+- Keep access tokens short-lived (5 to 15 minutes) and use refresh tokens with rotation.
+- Always verify the signature, issuer, audience and expiry; reject the "none" algorithm and pin the expected one.
+- Never put secrets or personal data in a JWT payload.
+- In browsers, prefer HttpOnly, Secure cookies over localStorage, which any XSS script can read.""",
+        "simple": """Think of a hotel.
+
+- **OAuth** is the check-in process. You show ID at the front desk, and they decide which rooms you may enter.
+- A **JWT** is like the key card they give you. It carries your room number and an expiry date, and the door can check it by itself without calling the desk.
+
+So you do not choose "OAuth or JWT". OAuth is how you get the key, and a JWT is one kind of key it can give you.
+
+**In one line:** OAuth 2.0 is the process for getting access, and a JWT is a self-checking token that the process can issue.""",
+        "why": """Each design choice follows from where trust is checked.
+
+- **Why a JWT can be checked without a database**: the signature is computed over the exact header and payload bytes with a key only the issuer holds. Changing even one character makes the signature invalid, so a valid signature proves the claims came from the issuer unchanged.
+- **Why JWTs are hard to revoke**: the API decides validity locally from the signature and exp claim, so it never learns that a token was cancelled. Short lifetimes, or a denylist checked on each request, are the only fixes.
+- **Why OAuth sends a code first, not a token**: the redirect passes through the browser, where URLs can leak through history, logs or other apps. A code alone is useless, because exchanging it for a token happens on a direct back-channel request.
+- **Why PKCE stops stolen codes**: the app first sends a hash of a random secret (the code verifier), then must reveal the secret itself when exchanging the code. An attacker who steals the code cannot produce a secret matching the hash.
+- **Why access tokens are short-lived**: a leaked token is a key that works for anyone. Limiting its life to minutes limits the damage, while the refresh token, kept more safely, renews access.""",
+    },
+    "tls_handshake": {
+        "title": "TLS Handshake",
+        "category": "Networking and Security",
+        "patterns": [r"\b(?:tls|ssl|https)\s+handshakes?\b", r"\bhandshake\s+(?:in|of|for)\s+(?:tls|ssl|https)\b",
+                     r"^how\s+does\s+(?:tls|ssl|https)\s+work$", r"\btls\s+1\s+3\b.*\bhandshake\b"],
+        "detailed": """The TLS handshake is how a client and a server, such as a browser and a website, prove the server's identity and agree on secret keys before sending any application data over HTTPS.
+
+#### What It Achieves
+- **Authentication**: the client knows it is talking to the real server for that domain.
+- **Key agreement**: both sides derive the same secret keys without ever sending them.
+- **Confidentiality and integrity**: all later data is encrypted, and any tampering is detected.
+
+#### TLS 1.3 Handshake Steps
+- **ClientHello**: the client sends the versions and cipher suites it supports, a random value, the server name (SNI), and a **key share** (an ephemeral Diffie-Hellman public key, usually X25519).
+- **ServerHello**: the server picks a cipher suite and sends its own key share. Both sides now compute the same shared secret and derive encryption keys from it.
+- **Certificate, CertificateVerify, Finished** (already encrypted): the server sends its certificate chain, a signature over the handshake so far made with its private key, and a MAC over the whole transcript.
+- **Client checks**: the certificate must chain to a trusted CA, match the hostname and be unexpired, and the signature must verify. The client then sends its own Finished.
+- Application data flows after **one round trip**. Resumed sessions can even send data in the first flight (0-RTT), at the risk of replay.
+
+#### TLS 1.2 Differences
+- Needs **two round trips** before data flows.
+- Allowed static RSA key exchange, which has no forward secrecy: a stolen server key could decrypt recorded past traffic. TLS 1.3 removed it along with old ciphers such as RC4 and CBC modes.
+
+#### Common Failures
+- Expired certificate, hostname mismatch, or a missing intermediate certificate on the server.
+- Wrong system clock on the client, so a valid certificate looks expired or not yet valid.
+- Version or cipher mismatch with very old clients or servers.""",
+        "simple": """Imagine meeting a stranger who says they are your bank, and you want to talk privately.
+
+1. You both mix a secret colour in public, in a way that lets you each end up with the same final colour while onlookers cannot work it out. That is the key agreement.
+2. The bank shows an ID card (the certificate) signed by an authority you trust, and signs the conversation so far to prove the ID is really theirs.
+3. From then on, everything you say is locked with the shared secret.
+
+In TLS 1.3 this takes just one back-and-forth before your real data is sent.
+
+**In one line:** the TLS handshake checks the server's ID and creates a shared secret key so the rest of the connection is private.""",
+        "why": """Each step closes a specific attack.
+
+- **Why Diffie-Hellman gives a shared secret**: the client sends g^a and the server sends g^b. Both can compute g^(ab), but an eavesdropper who sees only g^a and g^b would have to solve the discrete logarithm problem, which is infeasible for proper parameters.
+- **Why that is not enough on its own**: a man in the middle could run one key exchange with each side. The certificate and CertificateVerify signature stop this, because the signature covers the key shares, and only the holder of the private key for a CA-vouched certificate can produce it.
+- **Why the Finished messages matter**: each is a MAC over the entire handshake transcript. If an attacker altered anything, such as forcing a weaker cipher, the two transcripts would differ and the MACs would not match.
+- **Why forward secrecy holds**: the Diffie-Hellman keys are ephemeral and thrown away after the session. Stealing the server's long-term key later reveals nothing about past session keys, because that key was only used to sign, not to encrypt them.""",
+    },
+    "two_phase_commit": {
+        "title": "Two-Phase Commit (2PC)",
+        "category": "Distributed Systems",
+        "patterns": [r"\b(?:two|2)\s*phase\s+commit(?:\s+protocol)?\b", r"\b2pc\b"],
+        # Comparisons with sagas keep their curated answers.
+        "exclude": [r"\bsagas?\b"],
+        "detailed": """Two-phase commit is a protocol that makes a transaction spanning several databases or services **atomic**: either every participant commits, or every participant aborts.
+
+#### Roles
+- A **coordinator** (often the service that started the transaction) and several **participants** (the databases holding the data).
+
+#### Phase 1: Prepare (Voting)
+- The coordinator asks every participant to **prepare**.
+- Each participant does the work, writes it and a prepare record **durably** to its log, keeps its locks, and votes **YES** or **NO**.
+- A YES vote is a **promise**: the participant must be able to commit later, even after a crash and restart.
+
+#### Phase 2: Commit or Abort
+- If **every** vote is YES, the coordinator durably logs **COMMIT** and tells everyone to commit.
+- If **any** vote is NO, or a participant does not answer in time, it logs **ABORT** and tells everyone to roll back.
+- Participants apply the decision, release their locks and acknowledge.
+
+#### The Blocking Problem
+- If the coordinator crashes **after** participants voted YES but **before** they hear the decision, they are stuck "in doubt".
+- They cannot commit (someone else may have voted NO) and cannot abort (the coordinator may have already told others to commit), so they hold their locks until the coordinator recovers.
+- This is why 2PC is called a **blocking** protocol and why coordinator availability matters.
+
+#### In Practice
+- XA transactions, PostgreSQL PREPARE TRANSACTION, and Google Spanner, which runs 2PC across Paxos-replicated groups so the coordinator itself does not fail as one machine.
+- Microservices usually avoid 2PC and use **sagas** (local steps with compensating actions) or the **outbox pattern**, trading strict atomicity for availability.
+- **Three-phase commit** adds a pre-commit step to avoid blocking, but only works if network delays are bounded.""",
+        "simple": """Think of a wedding ceremony.
+
+1. **Prepare**: the officiant asks each person, "Do you?" Each one answers "I do" or "I don't". Saying "I do" is a promise you cannot take back.
+2. **Commit**: only if **both** said "I do" does the officiant announce the marriage. If anyone said no, it is all called off.
+
+The weak spot: if the officiant faints after both said "I do" but before the announcement, everyone just waits, unsure, until the officiant wakes up.
+
+**In one line:** 2PC first collects a yes from everyone, then tells everyone to commit, so all of them commit or none do.""",
+        "why": """Atomicity follows from two durable promises; blocking follows from what an in-doubt participant cannot know.
+
+- **Why all or nothing holds**: the coordinator decides COMMIT only when every participant voted YES. Each YES is backed by a durable prepare record, so every participant can still commit even if it crashed in between. Any NO or timeout leads to ABORT for everyone.
+- **Why the decision survives crashes**: the coordinator writes its decision to its own log before sending it. After a restart it reads the log and resends the same decision, so it never tells one participant COMMIT and another ABORT.
+- **Why it blocks**: an in-doubt participant has voted YES and has no decision. Committing would be wrong if another participant voted NO; aborting would be wrong if the coordinator already told someone COMMIT. Both worlds look identical from its position, so the only safe move is to wait.
+- **Why the fix needs more replicas**: removing the wait requires the decision to be stored where it survives one machine failing, which is exactly what running the coordinator on a consensus group (Paxos or Raft), as Spanner does, provides.""",
+    },
+    "isolation_levels": {
+        "title": "Transaction Isolation Levels",
+        "category": "Databases",
+        "patterns": [r"\b(?:transaction|database|db|sql|acid)\s+isolation(?:\s+levels?)?\b", r"\bisolation\s+levels?\b",
+                     r"\b(?:dirty|non\s+repeatable|nonrepeatable|phantom)\s+reads?\b",
+                     r"\bread\s+committed\s+(?:vs|versus|and|or)\s+(?:repeatable\s+read|serializable)\b"],
+        # Questions about one engine's defaults or behaviour keep their curated answers.
+        "exclude": [r"\b(?:postgres\w*|mysql|innodb|oracle|sql\s+server|sqlite|mongo\w*|default)\b"],
+        "detailed": """Isolation levels set how much one running transaction can see of other transactions that run at the same time. Stronger levels prevent more anomalies but allow less concurrency.
+
+#### The Anomalies
+- **Dirty read**: reading another transaction's change before it commits (it may still roll back).
+- **Non-repeatable read**: reading the same row twice and getting different values, because someone committed an update in between.
+- **Phantom read**: running the same query twice and getting new or missing rows, because someone inserted or deleted matching rows.
+- **Lost update**: two transactions read a value, both change it, and one overwrites the other.
+- **Write skew**: two transactions read overlapping data, then update different rows, and together break a rule that each alone respected.
+
+#### The Four SQL Standard Levels
+- **Read Uncommitted**: allows dirty reads. Rarely used.
+- **Read Committed**: each statement sees only committed data. Prevents dirty reads, still allows non-repeatable reads and phantoms. The default in PostgreSQL, Oracle and SQL Server.
+- **Repeatable Read**: rows you have read do not change under you. The standard still allows phantoms, though MySQL InnoDB (its default level) blocks most with gap locks, and PostgreSQL implements it as snapshot isolation.
+- **Serializable**: the result is the same as if the transactions ran one after another. Prevents every anomaly above.
+
+#### Worked Example: Write Skew
+- Rule: at least one doctor must be on call. Alice and Bob are both on call.
+- Both open a transaction at the same moment, see "2 doctors on call", and each removes themselves.
+- Under snapshot isolation both commits succeed, because they updated **different rows**. Now nobody is on call.
+- Under Serializable, the database detects the conflict and aborts one of them.
+
+#### How to Choose
+- Read Committed plus **SELECT ... FOR UPDATE** on the rows you are about to change covers most web apps.
+- Use **Serializable** when a rule spans several rows, and retry transactions that fail with a serialization error.
+- Avoid Read Uncommitted except for rough analytics where wrong numbers are acceptable.""",
+        "simple": """Imagine several people editing the same shared spreadsheet at once.
+
+- **Read Uncommitted**: you can see someone's half-typed edit, even if they then press undo.
+- **Read Committed**: you only see edits after people press save.
+- **Repeatable Read**: once you look at a cell, it will not change for you until you finish.
+- **Serializable**: it behaves as if everyone took turns, one person at a time.
+
+Higher levels are safer but make people wait for each other more.
+
+**In one line:** isolation levels choose between safety and speed when many transactions touch the same data at once.""",
+        "why": """Each level is defined by which interleavings of transactions it forbids.
+
+- **Why Serializable keeps every rule true**: if each transaction, run alone, keeps a rule true, then running them one after another keeps it true too. Serializable promises the outcome equals some such one-at-a-time order, so every rule still holds.
+- **Why weaker levels are faster**: forbidding fewer interleavings means fewer locks to hold, or fewer conflicts to check, so more transactions run at once without waiting or retrying.
+- **Why snapshot isolation repeats reads**: each transaction reads from a consistent snapshot taken when it started, so later commits by others are invisible to it.
+- **Why snapshot isolation still allows write skew**: it only aborts when two transactions write the **same row**. In the doctors example they write different rows, so no conflict is seen, even though each one's decision depended on data the other changed.
+- **How Serializable catches it**: locking versions hold read locks until commit, so the second writer must wait. PostgreSQL's serializable snapshot isolation instead tracks read and write dependencies and aborts a transaction when they form a dangerous cycle.""",
+    },
 }
 
 

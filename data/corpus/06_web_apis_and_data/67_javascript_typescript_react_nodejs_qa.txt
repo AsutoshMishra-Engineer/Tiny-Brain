@@ -1,0 +1,374 @@
+# JavaScript, TypeScript, React, Node.js and browser APIs.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: How does the JavaScript event loop work?
+Tiny Brain: JavaScript runs one call stack, and when it is empty the event loop takes the next task, such as a timer or click handler, from the queue. Microtasks like promise callbacks always run before the next task.
+Human: What is the difference between microtasks and macrotasks?
+Tiny Brain: Microtasks include promise callbacks and `queueMicrotask`, and they all run right after the current script finishes. Macrotasks such as `setTimeout`, I/O and UI events run one per loop turn, after the microtask queue is empty.
+Human: What does this code print: setTimeout log 1, Promise.resolve then log 2, log 3?
+Tiny Brain: It prints 3, then 2, then 1. The synchronous log runs first, the promise callback is a microtask, and the timeout is a macrotask that runs last.
+Human: Why can a long loop freeze a web page?
+Tiny Brain: The browser renders and handles input on the same main thread that runs JavaScript, so a long synchronous loop blocks both. Split the work into chunks or move it into a Web Worker.
+Human: What is a Promise in JavaScript?
+Tiny Brain: A Promise represents a value that will be available later, and it is pending, fulfilled or rejected. You read the result with `.then()` and `.catch()` or with `await`.
+Human: What is the difference between Promise.all and Promise.allSettled?
+Tiny Brain: `Promise.all` rejects as soon as any promise rejects, while `Promise.allSettled` waits for all of them and reports each result as fulfilled or rejected. Use allSettled when partial results are still useful.
+Human: What do Promise.race and Promise.any do?
+Tiny Brain: `Promise.race` settles with the first promise to settle, success or failure, which is useful for timeouts. `Promise.any` resolves with the first success and only rejects if all of them fail.
+Human: How does async/await relate to promises?
+Tiny Brain: An `async` function always returns a promise, and `await` pauses that function until a promise settles. It is promise code written in a style that reads top to bottom.
+Human: How do you handle errors with async/await?
+Tiny Brain: Wrap the awaited calls in `try { ... } catch (err) { ... }`, just like synchronous code. An unhandled rejected promise logs an "unhandled rejection" warning.
+Human: Why is await inside a for loop sometimes slow?
+Tiny Brain: Each `await` waits for the previous request to finish, so independent requests run one after another. Start them together and use `await Promise.all(items.map(fetchItem))` instead.
+Human: How do you add a timeout to fetch?
+Tiny Brain: Pass `signal: AbortSignal.timeout(5000)` to `fetch`, and the request is aborted with an error after five seconds. An `AbortController` lets you cancel it manually too.
+Human: What is a closure in JavaScript?
+Tiny Brain: A closure is a function that remembers the variables from the scope where it was created, even after that scope has finished. It is how counters, private state and many callbacks work.
+Human: What is a common closure bug with var in loops?
+Tiny Brain: With `var i` every callback created in the loop shares one variable, so all of them see the final value. Using `let` gives each iteration its own binding and fixes it.
+Human: What is the difference between var, let and const?
+Tiny Brain: `var` is function-scoped and hoisted, while `let` and `const` are block-scoped and cannot be used before their declaration. `const` prevents reassigning the variable, though an object it holds can still change.
+Human: What is hoisting in JavaScript?
+Tiny Brain: Declarations are processed before code runs, so function declarations can be called before they appear and `var` variables exist as undefined. `let` and `const` are hoisted too, but using them early throws an error.
+Human: What is the temporal dead zone?
+Tiny Brain: It is the period between the start of a block and a `let` or `const` declaration, during which reading the variable throws a ReferenceError. It catches bugs that `var` would hide.
+Human: How does the this keyword work in JavaScript?
+Tiny Brain: `this` depends on how a function is called: the object before the dot for methods, the new object for constructors and undefined for plain calls in strict mode. Arrow functions do not have their own `this` and use the surrounding one.
+Human: What do call, apply and bind do?
+Tiny Brain: `call` and `apply` invoke a function with a chosen `this`, passing arguments individually or as an array. `bind` returns a new function with `this` fixed permanently.
+Human: How is an arrow function different from a regular function?
+Tiny Brain: Arrow functions take `this` and `arguments` from the surrounding scope, cannot be used with `new` and have shorter syntax. They suit callbacks, while regular functions suit object methods that need their own `this`.
+Human: What is prototypal inheritance?
+Tiny Brain: Every object has a hidden link to a prototype object, and property lookups that fail on the object continue up that chain. Classes in JavaScript are a cleaner syntax over this same mechanism.
+Human: What does Object.create do?
+Tiny Brain: `Object.create(proto)` makes a new object whose prototype is `proto`, without running a constructor. `Object.create(null)` creates an object with no prototype, useful as a plain map.
+Human: What are private class fields in JavaScript?
+Tiny Brain: Fields named with a hash, such as `#balance`, can only be accessed inside the class body. Unlike underscore naming, this privacy is enforced by the language.
+Human: What is the difference between == and === in JavaScript?
+Tiny Brain: `==` converts types before comparing, so `"5" == 5` is true, while `===` requires the same type and value. Use `===` almost always to avoid surprises.
+Human: What values are falsy in JavaScript?
+Tiny Brain: The falsy values are false, 0, -0, 0n, empty string, null, undefined and NaN. Everything else, including empty arrays and objects, is truthy.
+Human: What is the difference between null and undefined?
+Tiny Brain: `undefined` means a value was never assigned, such as a missing property, while `null` is an intentional empty value set by code. `x == null` checks for both at once.
+Human: What do optional chaining and nullish coalescing do?
+Tiny Brain: `user?.address?.city` returns undefined instead of throwing when a link in the chain is missing. `value ?? "default"` uses the fallback only for null or undefined, unlike `||`, which also replaces 0 and empty strings.
+Human: How do you deep copy an object in modern JavaScript?
+Tiny Brain: Use `structuredClone(obj)`, which copies nested objects, arrays, dates, maps and sets. `JSON.parse(JSON.stringify(obj))` loses dates, undefined values and functions.
+Human: What does the spread operator do?
+Tiny Brain: `...` expands an array or object into individual items, such as `[...a, ...b]` or `{...defaults, ...options}`. It makes shallow copies, so nested objects are still shared.
+Human: What is destructuring in JavaScript?
+Tiny Brain: Destructuring pulls values out of arrays or objects into variables, such as `const { name, age = 18 } = user`. It also works in function parameters with defaults.
+Human: What are map, filter and reduce?
+Tiny Brain: `map` transforms every element, `filter` keeps elements that pass a test and `reduce` folds an array into one value. They return new arrays or values and leave the original array unchanged.
+Human: What is the difference between forEach and map?
+Tiny Brain: `map` returns a new array of the callback's results, while `forEach` returns undefined and is only for side effects. Use `for...of` when you need `break` or `await` inside the loop.
+Human: How does a Set remove repeated values from a JavaScript array?
+Tiny Brain: Use `[...new Set(items)]`, which keeps the first occurrence of each value. For objects, filter by a key using a Set of seen keys.
+Human: Why does sort put 10 before 9 in JavaScript?
+Tiny Brain: `Array.prototype.sort` compares items as strings by default, so "10" comes before "9". Pass a comparator such as `nums.sort((a, b) => a - b)` for numbers.
+Human: What do toSorted and toReversed do?
+Tiny Brain: These newer array methods return a sorted or reversed copy and leave the original array unchanged, unlike `sort` and `reverse`. They are handy for immutable state updates.
+Human: What is the difference between Map and a plain object?
+Tiny Brain: A `Map` accepts any value as a key, keeps insertion order, has a `size` property and has no inherited keys. Plain objects suit fixed records, while Maps suit dynamic key-value data.
+Human: What are WeakMap and WeakSet used for?
+Tiny Brain: They hold object keys weakly, so an entry disappears automatically when the object is garbage collected. They are useful for caching data about DOM nodes or objects without leaking memory.
+Human: What are JavaScript generators?
+Tiny Brain: A `function*` can pause with `yield` and resume later, producing values lazily one at a time. Async generators combined with `for await...of` stream data such as paginated API results.
+Human: What is a Symbol in JavaScript?
+Tiny Brain: A Symbol is a unique primitive value often used as a property key that cannot clash with other keys. Built-in symbols like `Symbol.iterator` let objects plug into language features.
+Human: What is debouncing?
+Tiny Brain: Debouncing delays a function until events stop for a set time, so a search box only fires one request after the user pauses typing. It is built with a timer that resets on every event.
+Human: What is throttling?
+Tiny Brain: Throttling lets a function run at most once per interval, such as handling a scroll event every 100 ms. Unlike debouncing, it keeps firing regularly during continuous events.
+Human: What is the difference between ES modules and CommonJS?
+Tiny Brain: ES modules use `import` and `export`, are analysed before running and load asynchronously, while CommonJS uses `require` and `module.exports` and loads synchronously. ES modules are the standard for both browsers and modern Node.js.
+Human: How do you enable ES modules in Node.js?
+Tiny Brain: Set `"type": "module"` in package.json or use the .mjs extension, then use `import` and `export`. Files ending in .cjs stay CommonJS.
+Human: What is a dynamic import?
+Tiny Brain: `await import("./chart.js")` loads a module only when it is needed and returns a promise. Bundlers split it into a separate chunk, which speeds up initial page load.
+Human: What is tree shaking?
+Tiny Brain: Tree shaking is a bundler step that removes exports your code never imports, shrinking the final bundle. It works best with ES modules and side-effect-free code.
+Human: What is strict mode in JavaScript?
+Tiny Brain: Strict mode, enabled with "use strict" and automatically in ES modules and classes, turns silent mistakes into errors, such as assigning to undeclared variables. It also makes `this` undefined in plain function calls.
+Human: What is the difference between localStorage and sessionStorage?
+Tiny Brain: Both store strings per site in the browser, but localStorage persists until cleared, while sessionStorage is erased when the tab closes. Both are limited to roughly 5 MB and are readable by any script on the page.
+Human: Why should you not store tokens in localStorage?
+Tiny Brain: Any script running on the page, including injected malicious scripts, can read localStorage, so a cross-site scripting bug leaks the token. HttpOnly cookies cannot be read by scripts at all.
+Human: How do you store objects in localStorage?
+Tiny Brain: Convert them with `localStorage.setItem("prefs", JSON.stringify(obj))` and read them back with `JSON.parse(localStorage.getItem("prefs"))`. Wrap parsing in try/catch, because stored data can be corrupt or missing.
+Human: What is IndexedDB used for?
+Tiny Brain: IndexedDB is a larger, asynchronous browser database for structured data, files and offline apps. It can store far more than localStorage and supports indexes and transactions.
+Human: How do you make a POST request with fetch?
+Tiny Brain: Call `fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })` and then `await res.json()`. Check `res.ok`, because fetch does not reject on HTTP errors.
+Human: Why does fetch not throw on a 404 or 500 response?
+Tiny Brain: `fetch` only rejects on network failures, so an HTTP error still counts as a completed request. Check `response.ok` or `response.status` and throw your own error when needed.
+Human: What is CORS?
+Tiny Brain: Cross-Origin Resource Sharing is a browser rule that blocks a page from reading responses from another origin unless that server allows it with headers like `Access-Control-Allow-Origin`. It protects users, not servers.
+Human: Why does the browser send an OPTIONS preflight before some CORS requests?
+Tiny Brain: For requests with custom headers or methods like PUT or DELETE, the browser first sends an OPTIONS request asking whether the real request is allowed. The server must answer with the allowed origin, methods and headers.
+Human: How do you fix a CORS error?
+Tiny Brain: Configure the server you are calling to send the right `Access-Control-Allow-*` headers for your site's origin. You cannot fix CORS from the front end alone, and a wildcard origin cannot be used with credentials.
+Human: What is the same-origin policy?
+Tiny Brain: Scripts can only read data from the same origin, meaning the same scheme, host and port, unless the other side opts in. It stops a malicious site from reading your bank pages in another tab.
+Human: How do you prevent cross-site scripting in a web app?
+Tiny Brain: Never insert untrusted text with innerHTML, use `textContent` or a framework's escaping, and add a Content Security Policy. Sanitize any HTML you must render with a library such as DOMPurify.
+Human: What is event delegation?
+Tiny Brain: Instead of adding a listener to every child, you add one listener to a parent and check `event.target` to see which child was clicked. It works for elements added later and uses less memory.
+Human: What is the difference between event bubbling and capturing?
+Tiny Brain: Events travel down from the window to the target in the capture phase, then bubble back up from the target. Listeners run in the bubbling phase by default unless you pass `{ capture: true }`.
+Human: What do preventDefault and stopPropagation do?
+Tiny Brain: `preventDefault` cancels the browser's default action, such as submitting a form or following a link. `stopPropagation` stops the event from reaching parent elements.
+Human: What is a Web Worker?
+Tiny Brain: A Web Worker runs JavaScript in a background thread with no access to the DOM, so heavy computation does not freeze the page. It talks to the main thread with `postMessage`.
+Human: What is a service worker?
+Tiny Brain: A service worker is a background script that can intercept network requests, cache files and enable offline use and push notifications. It is the core of a Progressive Web App.
+Human: What is the Intersection Observer API?
+Tiny Brain: `IntersectionObserver` tells you when an element enters or leaves the viewport without listening to scroll events. It is used for lazy-loading images and infinite scrolling.
+Human: What are generics in TypeScript?
+Tiny Brain: Generics let a function or type work with many types while keeping them linked, such as `function first<T>(items: T[]): T`. The caller's type flows through instead of becoming `any`.
+Human: How do you constrain a generic type in TypeScript?
+Tiny Brain: Use `extends`, as in `function getLength<T extends { length: number }>(x: T)`, so only types with a length property are accepted. The constraint lets you use those properties safely inside.
+Human: When should you choose a TypeScript interface over a type alias?
+Tiny Brain: Both describe object shapes, but interfaces can be reopened and merged and read naturally for classes. Type aliases can also express unions, tuples and mapped types, so many teams use type for everything except public object contracts.
+Human: What does Partial do in TypeScript?
+Tiny Brain: `Partial<User>` makes every property of User optional, which suits update payloads. `Required<T>` does the opposite.
+Human: What do Pick and Omit do in TypeScript?
+Tiny Brain: `Pick<User, "id" | "name">` keeps only the listed properties, and `Omit<User, "password">` removes them. They build new types from existing ones without copying definitions.
+Human: What is Record in TypeScript?
+Tiny Brain: `Record<K, V>` describes an object whose keys are K and values are V, such as `Record<string, number>` for a score table. With a union of keys it forces every key to be present.
+Human: What do ReturnType and Parameters do?
+Tiny Brain: `ReturnType<typeof fn>` gives the type a function returns, and `Parameters<typeof fn>` gives its argument types as a tuple. They keep related types in sync automatically.
+Human: What is Readonly in TypeScript?
+Tiny Brain: `Readonly<T>` marks all properties as read-only, so assigning to them is a compile error. `readonly string[]` does the same for arrays, blocking push and splice.
+Human: How do typeof and in checks narrow types in TypeScript?
+Tiny Brain: Narrowing is when TypeScript refines a broad type inside a branch, such as after `typeof x === "string"` or `if (user)`. The compiler then allows string methods only in that branch.
+Human: What is a discriminated union?
+Tiny Brain: It is a union of object types that share a literal field, such as `kind: "circle" | "square"`, and switching on that field narrows to the right type. It models states and messages very safely.
+Human: How do you make a switch on a union exhaustive in TypeScript?
+Tiny Brain: In the default branch assign the value to a variable of type `never`; if a new union member is added and not handled, the compiler reports an error. This catches forgotten cases.
+Human: What is a user-defined type guard?
+Tiny Brain: A function that returns `value is Fish`, such as `function isFish(p: Pet): p is Fish`, tells TypeScript the type after a true result. It narrows types where built-in checks cannot.
+Human: What is the difference between any and unknown in TypeScript?
+Tiny Brain: `any` turns off type checking completely, while `unknown` accepts any value but forces you to narrow it before using it. Prefer unknown for data from outside, such as JSON responses.
+Human: What is the never type?
+Tiny Brain: `never` is the type of values that cannot exist, such as the return of a function that always throws. It is useful for exhaustive checks.
+Human: What does the satisfies operator do in TypeScript?
+Tiny Brain: `const config = {...} satisfies Config` checks that the object matches Config while keeping its more specific inferred types. Unlike a type annotation, it does not widen the values.
+Human: What are mapped types in TypeScript?
+Tiny Brain: Mapped types transform every property of a type, such as `{ [K in keyof T]: boolean }`, which turns each property into a boolean. Built-ins like Partial and Readonly are mapped types.
+Human: What are conditional types?
+Tiny Brain: A conditional type picks a type based on a test, such as `T extends string ? "text" : "other"`. With `infer` it can extract parts of types, like an array's element type.
+Human: What does keyof do in TypeScript?
+Tiny Brain: `keyof User` produces a union of the property names of User, such as `"id" | "name"`. It lets functions accept only valid property names.
+Human: What are template literal types?
+Tiny Brain: They build string types from other types, such as `` `on${Capitalize<Event>}` `` producing names like "onClick". They type event names and route paths precisely.
+Human: Which checks does the strict flag turn on in tsconfig?
+Tiny Brain: `"strict": true` enables a set of checks including strictNullChecks and noImplicitAny, so null and missing types are caught at compile time. New projects should keep it on.
+Human: What is a declaration file in TypeScript?
+Tiny Brain: A .d.ts file describes the types of JavaScript code without containing implementations, so TypeScript can type-check libraries written in plain JavaScript. Many come from the DefinitelyTyped @types packages.
+Human: What is the difference between an enum and a union of strings in TypeScript?
+Tiny Brain: Enums generate runtime JavaScript objects, while a string union such as `"red" | "green"` exists only at compile time and adds no code. Many teams prefer unions or `as const` objects for simplicity.
+Human: What does as const do?
+Tiny Brain: `as const` makes a literal deeply read-only and keeps its exact values as types, such as `["GET", "POST"] as const` becoming a tuple of those strings. It is handy for config objects.
+Human: Why should you avoid type assertions in TypeScript?
+Tiny Brain: `value as User` tells the compiler to trust you without checking, so wrong assumptions turn into runtime crashes. Validate data with a type guard or schema library such as zod instead.
+Human: What does useState do in React?
+Tiny Brain: `const [count, setCount] = useState(0)` stores a value that survives re-renders, and calling the setter schedules a re-render with the new value. Use the updater form `setCount(c => c + 1)` when the new value depends on the old one.
+Human: Why does setState not update the value immediately in React?
+Tiny Brain: State updates are batched and applied on the next render, so reading the variable right after calling the setter still gives the old value. Use the updater function or an effect that runs after the change.
+Human: What does useEffect do?
+Tiny Brain: `useEffect` runs side effects such as fetching data or subscribing to events after React renders. Its dependency array controls when it re-runs, and a returned function cleans up before the next run or on unmount.
+Human: What does an empty dependency array mean in useEffect?
+Tiny Brain: `useEffect(fn, [])` runs once after the first render, and its cleanup runs when the component unmounts. In development Strict Mode it intentionally runs twice to expose missing cleanup.
+Human: Why does useEffect run twice in development?
+Tiny Brain: React Strict Mode mounts, unmounts and remounts components in development to reveal effects that do not clean up properly. Production builds run them once.
+Human: How do you fetch data in useEffect without race conditions?
+Tiny Brain: Use an AbortController or an `ignore` flag set in the cleanup, so a slow old response cannot overwrite newer data. Libraries such as TanStack Query handle this for you.
+Human: What is useRef used for?
+Tiny Brain: `useRef` holds a mutable value that survives renders without causing a re-render, such as a DOM element or a timer ID. Read and write it through `ref.current`.
+Human: What does useMemo do?
+Tiny Brain: `useMemo(() => compute(a, b), [a, b])` caches a calculated value until its dependencies change. Use it for expensive computations or to keep an object's identity stable.
+Human: What does useCallback do?
+Tiny Brain: `useCallback(fn, deps)` returns the same function object between renders until the dependencies change. It matters when passing callbacks to memoized children or effect dependencies.
+Human: What does React.memo do?
+Tiny Brain: `React.memo(Component)` skips re-rendering a component when its props are shallowly equal to the previous ones. It only helps if parents pass stable props.
+Human: When does a React component re-render?
+Tiny Brain: A component re-renders when its state changes, its parent re-renders or a context it uses changes. Re-rendering is usually cheap, so optimise only slow parts.
+Human: Why do lists in React need keys?
+Tiny Brain: Keys let React match list items between renders, so it can move, keep or remove them correctly. Use stable IDs, because array indexes break state when items are reordered or deleted.
+Human: What is the difference between controlled and uncontrolled inputs in React?
+Tiny Brain: A controlled input gets its value from state and updates it with onChange, so React is the source of truth. An uncontrolled input keeps its own value in the DOM and is read with a ref when needed.
+Human: What is lifting state up in React?
+Tiny Brain: When two components need the same data, move the state to their closest common parent and pass it down as props. This keeps one source of truth.
+Human: What is prop drilling and how do you avoid it?
+Tiny Brain: Prop drilling is passing props through many layers that do not use them. Context, composition with children, or a state library like Zustand avoid it.
+Human: What does useContext do?
+Tiny Brain: `useContext(ThemeContext)` reads the nearest value provided by a Context Provider above the component. Every consumer re-renders when that value changes.
+Human: What does useReducer do?
+Tiny Brain: `useReducer(reducer, initialState)` manages state through actions, where the reducer returns the next state for each action. It suits complex state with many related updates.
+Human: What are custom hooks in React?
+Tiny Brain: A custom hook is a function starting with "use" that combines other hooks, such as `useLocalStorage` or `useFetch`. It shares stateful logic between components without sharing state itself.
+Human: What are the rules of hooks?
+Tiny Brain: Call hooks only at the top level of a component or custom hook, never inside loops, conditions or nested functions. React relies on the same call order every render.
+Human: What is the virtual DOM?
+Tiny Brain: React keeps a lightweight description of the UI and compares it with the previous one after each render, a step called reconciliation. Only the differences are applied to the real DOM.
+Human: What is a stale closure in React?
+Tiny Brain: An effect or callback can capture old state values from the render it was created in, so it keeps using outdated data. Include the value in the dependency array or use the updater form of setState.
+Human: What is React Suspense?
+Tiny Brain: Suspense shows a fallback UI while part of the tree waits for something, such as lazily loaded code or data. `React.lazy(() => import("./Chart"))` with Suspense splits code by component.
+Human: What are React Server Components?
+Tiny Brain: Server Components render on the server and send finished UI without shipping their JavaScript to the browser. They can read databases directly, while Client Components handle interactivity.
+Human: What is the difference between SSR, SSG and CSR?
+Tiny Brain: Client-side rendering builds the page in the browser, server-side rendering builds HTML on each request, and static generation builds HTML once at build time. SSR and SSG show content faster and help search engines.
+Human: What is hydration in React?
+Tiny Brain: Hydration attaches React's event handlers and state to HTML that was rendered on the server, making it interactive. Mismatched server and client output causes hydration warnings.
+Human: How do you share state between distant components without context?
+Tiny Brain: Use a small store library such as Zustand or Redux Toolkit, where components subscribe to the parts of state they need. This avoids re-rendering every context consumer.
+Human: What does useLayoutEffect do differently from useEffect?
+Tiny Brain: `useLayoutEffect` runs after DOM changes but before the browser paints, so it can measure layout without flicker. Use it rarely, because it blocks painting.
+Human: How do you handle errors in a React component tree?
+Tiny Brain: Wrap parts of the tree in an Error Boundary, a component that catches rendering errors and shows a fallback UI. Errors in event handlers still need try/catch.
+Human: How do you find slow renders in a React app?
+Tiny Brain: Use the React DevTools Profiler to record interactions and see which components render often and how long they take. Then memoize or split state where it helps.
+Human: What is the Node.js event loop?
+Tiny Brain: Node.js runs JavaScript on one thread and hands I/O like files and network to the operating system or a thread pool, then runs callbacks when results are ready. This lets one process handle many connections at once.
+Human: Why is CPU-heavy code bad in a Node.js server?
+Tiny Brain: Heavy computation blocks the single JavaScript thread, so every other request waits. Move it to worker_threads, a separate service or a job queue.
+Human: What are streams in Node.js?
+Tiny Brain: Streams process data in chunks instead of loading it all into memory, such as reading a large file or an HTTP body. There are readable, writable, duplex and transform streams.
+Human: What does pipeline do in Node.js streams?
+Tiny Brain: `stream.pipeline(source, transform, destination)` connects streams, forwards errors and closes everything properly. It is safer than chaining `.pipe()` calls by hand.
+Human: How do you handle backpressure when writing to a Node.js stream?
+Tiny Brain: When a writable stream cannot keep up, `write()` returns false and the producer should wait for the "drain" event. Pipes and pipeline handle this automatically so memory does not explode.
+Human: What is a Buffer in Node.js?
+Tiny Brain: A Buffer holds raw binary data, such as file bytes or network packets, outside the normal string type. Convert with `buf.toString("utf8")` and `Buffer.from(text)`.
+Human: What does process.nextTick do?
+Tiny Brain: `process.nextTick(cb)` runs a callback right after the current operation, before promise callbacks and any I/O. Overusing it can starve the event loop.
+Human: What is the difference between setImmediate and setTimeout zero in Node.js?
+Tiny Brain: `setImmediate` runs in the check phase after I/O callbacks, while `setTimeout(fn, 0)` runs in the timers phase. Inside an I/O callback, setImmediate always runs first.
+Human: What are worker_threads in Node.js?
+Tiny Brain: `worker_threads` run JavaScript in parallel threads within one process, sharing memory through SharedArrayBuffer if needed. They suit CPU-heavy tasks without blocking the main thread.
+Human: What does the cluster module do in Node.js?
+Tiny Brain: `cluster` starts several Node.js processes that share one server port, using all CPU cores. In production, process managers like PM2 or container replicas often do the same job.
+Human: What is EventEmitter in Node.js?
+Tiny Brain: `EventEmitter` lets objects publish named events with `emit` and lets listeners subscribe with `on`. Many core modules, such as streams and servers, are built on it.
+Human: How do you read a file asynchronously in Node.js?
+Tiny Brain: Use `import { readFile } from "node:fs/promises"` and `await readFile("data.txt", "utf8")`. Avoid the Sync versions in servers, because they block the event loop.
+Human: What is package-lock.json for?
+Tiny Brain: It records the exact version of every installed dependency, so `npm ci` reproduces the same tree on every machine. Commit it to version control.
+Human: What is the difference between dependencies and devDependencies?
+Tiny Brain: `dependencies` are needed at runtime, while `devDependencies` are only for building and testing, such as test runners and bundlers. Production installs can skip dev dependencies.
+Human: What does semantic versioning mean in package.json?
+Tiny Brain: Versions are MAJOR.MINOR.PATCH, where major releases may break APIs. A caret like `^1.4.2` allows any 1.x update, while a tilde `~1.4.2` allows only patch updates.
+Human: What is npx?
+Tiny Brain: `npx` runs a package's command without installing it globally, such as `npx create-vite my-app`. It uses a local copy if the project already has one.
+Human: How do you handle environment variables in Node.js?
+Tiny Brain: Read them with `process.env.PORT`, and load a local .env file with Node's `--env-file` flag or the dotenv package. Never commit .env files with secrets.
+Human: How do you handle uncaught errors in a Node.js server?
+Tiny Brain: Catch errors in route handlers and send a proper error response, and log `unhandledRejection` and `uncaughtException` events. After an uncaught exception, restart the process, because its state may be broken.
+Human: How does the next function chain Express middleware?
+Tiny Brain: Middleware are functions `(req, res, next)` that run in order for each request, handling tasks like parsing JSON, logging or authentication. Calling `next()` passes control to the next one.
+Human: How do you validate request data in a Node.js API?
+Tiny Brain: Validate the body, query and params against a schema with a library such as zod or joi, and reject invalid input with a 400 response. Never trust data sent by the client.
+Human: How do you prevent SQL injection in Node.js?
+Tiny Brain: Use parameterised queries, such as `db.query("SELECT * FROM users WHERE id = $1", [id])`, or a query builder or ORM. Never build SQL by joining strings with user input.
+Human: How do you store passwords safely in a Node.js app?
+Tiny Brain: Hash them with a slow algorithm such as bcrypt, scrypt or argon2 with a unique salt, and compare with the library's verify function. Never store plain or simply SHA-256 hashed passwords.
+Human: What is the difference between cookies and tokens for authentication?
+Tiny Brain: Session cookies send a session ID automatically with each request and can be HttpOnly, while bearer tokens are added by code to an Authorization header. Cookies need CSRF protection, and tokens need careful storage.
+Human: What does the SameSite cookie attribute do?
+Tiny Brain: SameSite controls whether a cookie is sent on cross-site requests: Strict never, Lax only on top-level navigation and None always, which requires Secure. Lax is a good default against CSRF.
+Human: What is a Content Security Policy?
+Tiny Brain: A CSP header tells the browser which sources of scripts, styles and images are allowed, such as `script-src 'self'`. It blocks most injected scripts even if an XSS bug exists.
+Human: How do you make an HTTP server in plain Node.js?
+Tiny Brain: Use `http.createServer((req, res) => { res.writeHead(200, {"Content-Type": "text/plain"}); res.end("ok"); }).listen(3000)`. Frameworks like Express or Fastify add routing and middleware on top.
+Human: What is the difference between Express and Fastify?
+Tiny Brain: Both are Node.js web frameworks, but Fastify is faster and has built-in schema validation, while Express is older and has a larger ecosystem of middleware. Both are fine for most APIs.
+Human: What are WebSockets?
+Tiny Brain: A WebSocket keeps one connection open so the server and browser can send messages to each other at any time. It suits chat, live dashboards and games.
+Human: What are Server-Sent Events?
+Tiny Brain: Server-Sent Events stream text updates from the server to the browser over a normal HTTP connection using EventSource. They are simpler than WebSockets when data only flows one way, such as live AI answers.
+Human: How do you upload a file with fetch?
+Tiny Brain: Put the file in a `FormData` object with `form.append("file", input.files[0])` and send it as the fetch body. Do not set Content-Type yourself, so the browser adds the boundary.
+Human: What is JSON.stringify's second and third argument?
+Tiny Brain: The second argument filters or transforms values, and the third adds indentation, so `JSON.stringify(obj, null, 2)` prints pretty JSON. A `toJSON` method on an object customises its output.
+Human: How do you format dates and numbers for India in JavaScript?
+Tiny Brain: Use the Intl APIs: `new Intl.NumberFormat("en-IN").format(1234567)` gives 12,34,567, and `toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })` gives an Indian date. Add `style: "currency", currency: "INR"` for rupee amounts.
+Human: What is the difference between Number and BigInt?
+Tiny Brain: `Number` is a 64-bit float that is exact only up to about 9 quadrillion, while `BigInt`, written like `123n`, holds integers of any size. You cannot mix the two in arithmetic without converting.
+Human: Why does 0.1 + 0.2 not equal 0.3 in JavaScript?
+Tiny Brain: Numbers are binary floating point, which cannot store 0.1 exactly, so the sum is 0.30000000000000004. Compare with a small tolerance, or work in whole paise for money.
+Human: What does Array.from do?
+Tiny Brain: `Array.from(iterable, mapFn)` creates an array from anything iterable or array-like, such as a NodeList or a Set. `Array.from({ length: 5 }, (_, i) => i)` builds 0 to 4.
+Human: What does Object.entries and Object.fromEntries do?
+Tiny Brain: `Object.entries(obj)` turns an object into an array of [key, value] pairs, and `Object.fromEntries` turns pairs back into an object. Together they let you map or filter object properties.
+Human: What does Object.freeze do?
+Tiny Brain: `Object.freeze(obj)` prevents adding, removing or changing its properties, but only at the top level. Nested objects stay mutable unless frozen too.
+Human: What is a Proxy in JavaScript?
+Tiny Brain: A Proxy wraps an object and intercepts operations like reading or setting properties through handler traps. Frameworks such as Vue use it to detect changes.
+Human: How do you check the type of a value in JavaScript?
+Tiny Brain: Use `typeof` for primitives, `Array.isArray` for arrays and `instanceof` for class instances. `typeof null` returns "object", a long-standing quirk.
+Human: What is the difference between innerHTML and textContent?
+Tiny Brain: `innerHTML` parses a string as HTML, which can run injected scripts if the text is untrusted, while `textContent` inserts plain text safely. Use textContent for user data.
+Human: What is the difference between defer and async on script tags?
+Tiny Brain: Both download scripts without blocking HTML parsing, but `defer` runs them in order after parsing finishes, while `async` runs each as soon as it downloads. Defer suits scripts that need the DOM.
+Human: What is a Single Page Application?
+Tiny Brain: An SPA loads one HTML page and updates the content with JavaScript as the user navigates, without full page reloads. It feels fast but needs extra care for SEO and first load.
+Human: What does a bundler like Vite do?
+Tiny Brain: Vite serves source files to the browser during development with very fast hot reloading and bundles optimised files for production. It replaced slower setups like Create React App.
+Human: What are source maps?
+Tiny Brain: Source maps link minified production code back to the original source, so browser devtools and error trackers show real file names and line numbers. Keep them private if your source code is sensitive.
+Human: What is the difference between npm, yarn and pnpm?
+Tiny Brain: All three install JavaScript packages from the npm registry. pnpm saves disk space by sharing one copy of each package version, while yarn and npm differ mainly in features and speed.
+Human: How do you write tests for JavaScript code?
+Tiny Brain: Use a test runner such as Vitest, Jest or Node's built-in `node --test`, with tests like `test("adds", () => expect(add(2, 3)).toBe(5))`. Testing Library helps test React components the way users interact with them.
+Human: What is ESLint used for?
+Tiny Brain: ESLint analyses JavaScript and TypeScript code to catch bugs and enforce conventions, such as unused variables or missing hook dependencies. Prettier usually handles formatting alongside it.
+Human: What is the difference between localStorage and cookies?
+Tiny Brain: Cookies are sent to the server with every request and are small, while localStorage stays in the browser and holds more data. Use cookies for session identifiers and localStorage for preferences.
+Human: What is lazy loading of images in HTML?
+Tiny Brain: Adding `loading="lazy"` to an img tag makes the browser download it only when it is about to scroll into view. It saves data and speeds up the first page load.
+Human: What are Core Web Vitals?
+Tiny Brain: They are Google's page experience metrics: Largest Contentful Paint for loading, Interaction to Next Paint for responsiveness and Cumulative Layout Shift for visual stability. They affect user experience and search ranking.
+Human: How do you make a website accessible?
+Tiny Brain: Use semantic HTML elements, give images alt text, label form fields, keep good colour contrast and make everything usable with a keyboard. Test with a screen reader and an audit tool such as Lighthouse.
+Human: What does aria-label do?
+Tiny Brain: `aria-label` gives an accessible name to an element that has no visible text, such as an icon-only button. Screen readers read it aloud, so keep it short and clear.
+Human: What makes a web app installable as a Progressive Web App?
+Tiny Brain: A PWA is a website with a manifest and service worker, so it can be installed, work offline and send notifications. It feels like a native app without an app store.
+Human: What is the difference between let in a for loop and a closure over var?
+Tiny Brain: With `let` each loop iteration creates a new variable binding, so callbacks keep their own value. With `var` all callbacks share a single variable that ends at the final value.
+Human: What is the difference between null checks with if (x) and x != null?
+Tiny Brain: `if (x)` rejects every falsy value, including 0 and empty strings, while `x != null` only rejects null and undefined. Choose based on whether 0 is a valid value.
+Human: What does Array.prototype.at do?
+Tiny Brain: `arr.at(-1)` returns the last element and accepts negative indexes counting from the end. It is clearer than `arr[arr.length - 1]`.
+Human: What does structuredClone not copy?
+Tiny Brain: It cannot copy functions, DOM nodes or class methods, and class instances come back as plain objects. It does handle circular references, dates, maps and sets.
+Human: What is optional catch binding?
+Tiny Brain: You can write `try { ... } catch { ... }` without naming the error when you do not need it. It keeps code tidy for simple fallbacks.
+Human: How do you cancel a running fetch in React when a component unmounts?
+Tiny Brain: Create an AbortController in the effect, pass its signal to fetch and call `controller.abort()` in the cleanup function. This avoids state updates on unmounted components.
+Human: What is the difference between props and state in React?
+Tiny Brain: Props are inputs passed from a parent and are read-only inside the component, while state is data the component owns and can change. Changing either triggers a re-render.
+Human: Why should you not mutate state directly in React?
+Tiny Brain: React detects changes by comparing references, so pushing into an existing array or editing an object in place may not trigger a re-render. Create a new array or object, such as `[...items, newItem]`.
+Human: How do you update a nested object in React state?
+Tiny Brain: Copy each level you change with spread syntax, such as `setUser(u => ({ ...u, address: { ...u.address, city } }))`. Libraries like Immer let you write it as a simple mutation safely.
+Human: What is the difference between useMemo and useCallback?
+Tiny Brain: `useMemo` caches the result of calling a function, while `useCallback` caches the function itself. `useCallback(fn, deps)` is the same as `useMemo(() => fn, deps)`.
+Human: What does forwardRef do in React?
+Tiny Brain: `forwardRef` lets a parent pass a ref through a component to a DOM element inside it, such as focusing a custom input. In React 19, ref can be passed as a normal prop instead.
+Human: What are portals in React?
+Tiny Brain: `createPortal(children, domNode)` renders children into a different part of the DOM, such as a modal at the end of body, while keeping React context and events. It avoids overflow and z-index problems.
+Human: How do you handle forms in React efficiently?
+Tiny Brain: For small forms, controlled inputs with useState are fine. For large forms, a library like React Hook Form keeps inputs uncontrolled and validates with schemas, which reduces re-renders.
+Human: What is code splitting?
+Tiny Brain: Code splitting breaks the JavaScript bundle into smaller chunks that load only when needed, such as one chunk per route. It makes the first page load faster.
+Human: What is the difference between TypeScript and JavaScript at runtime?
+Tiny Brain: TypeScript types are removed during compilation, so at runtime the code is plain JavaScript with no type checks. Validate external data yourself, because types cannot protect against bad API responses.
+Human: How do you type a React component's props in TypeScript?
+Tiny Brain: Define a type such as `type ButtonProps = { label: string; onClick: () => void }` and write `function Button({ label, onClick }: ButtonProps)`. Use `React.ReactNode` for children.
+Human: How do you type an event handler in React with TypeScript?
+Tiny Brain: Use React's event types, such as `(e: React.ChangeEvent<HTMLInputElement>) => void` for inputs or `React.FormEvent<HTMLFormElement>` for form submits. Inline handlers are usually inferred automatically.
+Human: How do you type a fetch response in TypeScript?
+Tiny Brain: Parse it as unknown and validate it with a schema, such as `const user = UserSchema.parse(await res.json())` using zod. That gives a real runtime check plus a TypeScript type.

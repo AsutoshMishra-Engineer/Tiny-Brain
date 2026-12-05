@@ -754,70 +754,193 @@
         .replace(/'/g, "&#39;");
     }
 
+    function safeHref(raw) {
+      try {
+        const u = new URL(String(raw || "").trim(), window.location.origin);
+        return (u.protocol === "http:" || u.protocol === "https:" || u.protocol === "mailto:") ? u.href : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function renderMarkdownToHTML(text) {
       if (!text) return "";
-      const lines = text.split("\n");
+      const lines = String(text).replace(/\r\n?/g, "\n").split("\n");
       const out = [];
-      let listType = null;
-      const closeList = () => {
-        if (listType === "ul") out.push("</ul>");
-        else if (listType === "ol") out.push("</ol>");
-        listType = null;
+      let listStack = []; // [{ type: "ul"|"ol", indent: number }]
+      let quoteBuf = [];
+
+      const closeLists = (toIndent = -1) => {
+        while (listStack.length && listStack[listStack.length - 1].indent >= toIndent) {
+          out.push(listStack.pop().type === "ul" ? "</ul>" : "</ol>");
+        }
       };
-      const formatInline = (raw) => escapeHTML(raw)
-        .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-[var(--color-primary)]">$1</strong>')
-        .replace(/`([^`]+)`/g, '<code class="code-inline">$1</code>');
+      const flushQuote = () => {
+        if (!quoteBuf.length) return;
+        const inner = quoteBuf.map((q) => formatInline(q)).join("<br>");
+        out.push(`<blockquote class="border-l-2 border-[var(--color-border-strong)] pl-3 my-2.5 text-[14.5px] leading-relaxed text-[var(--color-secondary)]">${inner}</blockquote>`);
+        quoteBuf = [];
+      };
+
+      const formatInline = (raw) => {
+        const slots = [];
+        const holdCode = (inner) => {
+          const id = `\x00TBC${slots.length}\x00`;
+          slots.push(`<code class="code-inline">${escapeHTML(inner)}</code>`);
+          return id;
+        };
+        let s = String(raw || "")
+          .replace(/``([\s\S]+?)``/g, (_, code) => holdCode(code))
+          .replace(/`([^`\n]+)`/g, (_, code) => holdCode(code));
+        s = escapeHTML(s);
+        // Safe Markdown links [label](https://...) including URLs with balanced parentheses (e.g. Wikipedia)
+        // The finished <a ...> and </a> tags are held in slots (like inline code), so the bold, italic and
+        // strikethrough rules below cannot rewrite "**" or "*" inside the URL and break the tag apart.
+        // The label stays in the text, so "[**bold** label](url)" still gets its formatting.
+        const holdTag = (html) => {
+          const id = `\x00TBC${slots.length}\x00`;
+          slots.push(html);
+          return id;
+        };
+        s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (m, label, url) => {
+          const href = safeHref(url.replace(/&amp;/g, "&"));
+          return href
+            ? holdTag(`<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer" class="tb-link">`) + label + holdTag("</a>")
+            : label;
+        });
+        s = s
+          .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-[var(--color-primary)]">$1</strong>')
+          .replace(/~~(.+?)~~/g, '<del class="opacity-75">$1</del>')
+          .replace(/(^|[^\w*])\*([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>');
+        return s.replace(/\x00TBC(\d+)\x00/g, (_, idx) => slots[Number(idx)] || "");
+      };
+
+      const splitTableRow = (row) => {
+        let r = row.trim();
+        if (r.startsWith("|")) r = r.slice(1);
+        if (r.endsWith("|")) r = r.slice(0, -1);
+        return r.split("|").map((c) => c.trim());
+      };
+      const TABLE_SEP_RE = /^\|?(?:\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?$/;
 
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
         const trimmed = line.trim();
-        const orderedMatch = trimmed.match(/^(\d+)\.\s+(.+)$/);
 
-        if (trimmed.startsWith("### ")) {
-          closeList();
-          const titleText = trimmed.slice(4);
-          if (titleText.startsWith("Example Walkthrough")) {
-            out.push('<div class="mt-3.5 mb-1 border-t border-[var(--color-border)]/40 pt-2"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-sans font-medium bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">Execution Trace</span> <span class="font-sans font-semibold text-[14px] text-[var(--color-primary)] ml-1.5">Example Walkthrough</span></div>');
-          } else {
-            out.push('<h3 class="font-sans font-semibold text-[15.5px] text-[var(--color-primary)] mt-3 mb-1.5 border-b border-[var(--color-border)]/40 pb-1">' + escapeHTML(titleText) + '</h3>');
-          }
-        } else if (trimmed.startsWith("#### ")) {
-          closeList();
-          const subText = trimmed.slice(5);
-          if (subText.startsWith("Approach 1")) {
-            out.push('<div class="mt-3 mb-1"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-sans font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mr-1.5">Approach 1</span><span class="font-sans font-medium text-[13.5px] text-[var(--color-primary)]">' + escapeHTML(subText) + '</span></div>');
-          } else if (subText.startsWith("Approach 2")) {
-            out.push('<div class="mt-3.5 mb-1"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-sans font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 mr-1.5">Approach 2</span><span class="font-sans font-medium text-[13.5px] text-[var(--color-primary)]">' + escapeHTML(subText) + '</span></div>');
-          } else {
-            out.push('<h4 class="font-sans font-medium text-[14px] text-[var(--color-primary)] mt-2.5 mb-1">' + escapeHTML(subText) + '</h4>');
-          }
-        } else if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
-          if (listType !== "ul") {
-            closeList();
-            out.push('<ul class="my-1.5 space-y-1">');
-            listType = "ul";
-          }
-          out.push('<li class="ml-4 list-disc text-[15px] leading-relaxed">' + formatInline(trimmed.slice(2)) + '</li>');
-        } else if (orderedMatch) {
-          if (listType !== "ol") {
-            closeList();
-            out.push('<ol class="my-1.5 space-y-1 list-decimal ml-5">');
-            listType = "ol";
-          }
-          out.push('<li value="' + orderedMatch[1] + '" class="text-[15px] leading-relaxed pl-1">' + formatInline(orderedMatch[2]) + '</li>');
-        } else if (trimmed.startsWith("> ")) {
-          closeList();
-          let content = formatInline(trimmed.slice(2)).replace(/\*([^*]+)\*/g, '<em>$1</em>');
-          out.push('<blockquote class="border-l-2 border-[var(--color-border)] pl-2.5 my-2 italic text-[14px] text-[var(--color-secondary)]">' + content + '</blockquote>');
-        } else if (trimmed === "") {
-          closeList();
-          out.push('<div class="h-1.5"></div>');
-        } else {
-          closeList();
-          out.push('<p class="my-1 text-[15.5px] leading-[25px]">' + formatInline(line) + '</p>');
+        // Group consecutive blockquote lines together cleanly
+        if (trimmed.startsWith("> ") || trimmed === ">") {
+          closeLists(0);
+          quoteBuf.push(trimmed === ">" ? "" : trimmed.slice(2));
+          continue;
         }
+        flushQuote();
+
+        if (!trimmed) {
+          closeLists(0);
+          if (out.length && out[out.length - 1] !== '<div class="h-1.5"></div>') {
+            out.push('<div class="h-1.5"></div>');
+          }
+          continue;
+        }
+
+        // Horizontal divider
+        if (/^(?:---|\*\*\*|___)$/.test(trimmed)) {
+          closeLists(0);
+          out.push('<hr class="tb-hr">');
+          continue;
+        }
+
+        // Markdown Table: header row + separator row
+        if (trimmed.includes("|") && i + 1 < lines.length && TABLE_SEP_RE.test(lines[i + 1].trim())) {
+          closeLists(0);
+          const headers = splitTableRow(trimmed);
+          const aligns = splitTableRow(lines[i + 1].trim()).map((cell) => {
+            if (cell.startsWith(":") && cell.endsWith(":")) return "center";
+            if (cell.endsWith(":")) return "right";
+            return "left";
+          });
+          i += 1;
+          const bodyRows = [];
+          while (i + 1 < lines.length) {
+            const nextTrim = lines[i + 1].trim();
+            if (!nextTrim || !nextTrim.includes("|")) break;
+            bodyRows.push(splitTableRow(nextTrim));
+            i += 1;
+          }
+          const ths = headers.map((h, idx) => `<th style="text-align:${aligns[idx] || "left"}">${formatInline(h)}</th>`).join("");
+          const trs = bodyRows.map((row) => {
+            const tds = headers.map((_, idx) => `<td style="text-align:${aligns[idx] || "left"}">${formatInline(row[idx] || "")}</td>`).join("");
+            return `<tr>${tds}</tr>`;
+          }).join("");
+          out.push(`<div class="tb-table-wrap"><table class="tb-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`);
+          continue;
+        }
+
+        // Headings (#, ##, ###, ####)
+        const hMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (hMatch) {
+          closeLists(0);
+          const level = hMatch[1].length;
+          const titleText = hMatch[2].trim();
+          if (level === 3 && titleText.startsWith("Example Walkthrough")) {
+            out.push('<div class="mt-3.5 mb-1 border-t border-[var(--color-border)]/40 pt-2"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-sans font-medium bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">Execution Trace</span> <span class="font-sans font-semibold text-[14px] text-[var(--color-primary)] ml-1.5">Example Walkthrough</span></div>');
+          } else if (level === 4 && titleText.startsWith("Approach 1")) {
+            out.push('<div class="mt-3 mb-1"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-sans font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mr-1.5">Approach 1</span><span class="font-sans font-medium text-[13.5px] text-[var(--color-primary)]">' + formatInline(titleText) + '</span></div>');
+          } else if (level === 4 && titleText.startsWith("Approach 2")) {
+            out.push('<div class="mt-3.5 mb-1"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-sans font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 mr-1.5">Approach 2</span><span class="font-sans font-medium text-[13.5px] text-[var(--color-primary)]">' + formatInline(titleText) + '</span></div>');
+          } else if (level === 1) {
+            out.push(`<h1 class="tb-h1">${formatInline(titleText)}</h1>`);
+          } else if (level === 2) {
+            out.push(`<h2 class="tb-h2">${formatInline(titleText)}</h2>`);
+          } else if (level === 3) {
+            out.push(`<h3 class="font-sans font-semibold text-[15.5px] text-[var(--color-primary)] mt-3 mb-1.5">${formatInline(titleText)}</h3>`);
+          } else {
+            out.push(`<h4 class="font-sans font-medium text-[14px] text-[var(--color-primary)] mt-2.5 mb-1">${formatInline(titleText)}</h4>`);
+          }
+          continue;
+        }
+
+        // Unordered or ordered list items (supports nested indentation cleanly)
+        const ulMatch = line.match(/^(\s*)[-*+]\s+(.+)$/);
+        const olMatch = line.match(/^(\s*)(\d+)\.\s+(.+)$/);
+        if (ulMatch || olMatch) {
+          const indent = (ulMatch ? ulMatch[1] : olMatch[1]).replace(/\t/g, "  ").length;
+          const type = ulMatch ? "ul" : "ol";
+          while (listStack.length && listStack[listStack.length - 1].indent > indent) {
+            out.push(listStack.pop().type === "ul" ? "</ul>" : "</ol>");
+          }
+          if (!listStack.length || listStack[listStack.length - 1].indent < indent) {
+            out.push(type === "ul"
+              ? '<ul class="my-1.5 space-y-1.5">'
+              : '<ol class="my-1.5 space-y-1.5 list-decimal ml-5">');
+            listStack.push({ type, indent });
+          } else if (listStack[listStack.length - 1].type !== type) {
+            out.push(listStack.pop().type === "ul" ? "</ul>" : "</ol>");
+            out.push(type === "ul"
+              ? '<ul class="my-1.5 space-y-1.5">'
+              : '<ol class="my-1.5 space-y-1.5 list-decimal ml-5">');
+            listStack.push({ type, indent });
+          }
+          if (ulMatch) {
+            out.push(`<li class="ml-4 list-disc text-[15.5px] leading-relaxed">${formatInline(ulMatch[2])}</li>`);
+          } else {
+            out.push(`<li value="${olMatch[2]}" class="text-[15.5px] leading-relaxed pl-1">${formatInline(olMatch[3])}</li>`);
+          }
+          continue;
+        }
+
+        // Indented detail line under an active list stays visually aligned with the list item
+        if (listStack.length && /^\s{2,}\S/.test(line)) {
+          out.push(`<div class="ml-5 text-[15px] leading-relaxed text-[var(--color-secondary)]">${formatInline(trimmed)}</div>`);
+          continue;
+        }
+
+        closeLists(0);
+        out.push(`<p class="my-1.5 text-[15.5px] leading-[25.5px]">${formatInline(line)}</p>`);
       }
-      closeList();
+
+      flushQuote();
+      closeLists(0);
       return out.join("");
     }
 
@@ -1098,8 +1221,15 @@
       snippets.forEach((s) => container.appendChild(makeCodeBlock(s, guessLang(s), { prompt })));
     }
 
-    // Clears the screen and shows only the welcome greeting.
-    function resetChat(welcome) {
+    const HOME_STARTERS = [
+      "Compare Python vs JavaScript in a table",
+      "Explain UPI and NPCI simply",
+      "Write binary search in Python",
+      "Make an Excel sheet of 5 Indian rivers",
+    ];
+
+    // Clears the screen and shows only the welcome greeting (plus starter chips on fresh chats).
+    function resetChat(welcome, showStarters = true) {
       stopTyping();
       busy = false;
       sendBtn.disabled = false;
@@ -1109,10 +1239,27 @@
           <div class="tb-bubble bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
             <p class="tb-msg-name text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
             <p class="welcome-text font-serif text-[17px] leading-[26px] text-[var(--color-primary)]"></p>
+            <div class="tb-starters" hidden></div>
           </div>
         </div>
       `;
       chatBox.querySelector(".welcome-text").textContent = welcome;
+      if (showStarters) {
+        const box = chatBox.querySelector(".tb-starters");
+        box.hidden = false;
+        HOME_STARTERS.forEach((label) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tb-starter-chip";
+          btn.textContent = label;
+          btn.addEventListener("click", () => {
+            if (busy) return;
+            promptInput.value = label;
+            sendMessage(label);
+          });
+          box.appendChild(btn);
+        });
+      }
     }
 
     // Clear starts a fresh conversation; earlier ones stay in the history drawer.
@@ -1226,7 +1373,10 @@
 
     async function postGenerate(prompt, chatContext) {
       const body = { prompt: prompt };
-      if (serverSupportsSessions) body.session_id = sessionId;
+      if (serverSupportsSessions) {
+        body.session_id = sessionId;
+        if (simpleMode) body.simple_mode = true;
+      }
       if (auth && auth.name) body.user_name = auth.name;
       if (Array.isArray(chatContext) && chatContext.length > 0) body.history = chatContext;
       let response = await fetch(`${BACKEND_URL}/generate`, {
@@ -1246,8 +1396,29 @@
       return response;
     }
 
-    // Keep the newest answer in view once it has finished rendering.
+    // Render live source pills (when used) and keep the newest answer scrolled into view.
     function renderExtras(container, data) {
+      const sources = data && Array.isArray(data.sources) ? data.sources : [];
+      if (sources.length) {
+        const wrap = document.createElement("div");
+        wrap.className = "tb-sources";
+        const label = document.createElement("span");
+        label.className = "tb-sources-label";
+        label.textContent = "Sources";
+        wrap.appendChild(label);
+        sources.forEach((src) => {
+          const href = src && safeHref(src.url);
+          if (!href || !src.title) return;
+          const a = document.createElement("a");
+          a.className = "tb-source-chip";
+          a.href = href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = src.title;
+          wrap.appendChild(a);
+        });
+        if (wrap.children.length > 1) container.appendChild(wrap);
+      }
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
@@ -1319,9 +1490,14 @@
       promptInput.value = "";
       promptInput.style.height = "auto";
 
-      const aiMsgDiv = appendMessage("assistant", "Thinking...");
+      const aiMsgDiv = appendMessage("assistant", "");
       aiMsgDiv.dataset.userPrompt = prompt;
       const textContainer = aiMsgDiv.querySelector(".msg-text");
+      const setThinking = (label) => {
+        textContainer.innerHTML = `<span class="tb-thinking" aria-live="polite"><span class="tb-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="tb-thinking-label"></span></span>`;
+        textContainer.querySelector(".tb-thinking-label").textContent = label;
+      };
+      setThinking("Thinking...");
       const extras = aiMsgDiv.querySelector(".msg-extra");
       const done = () => { busy = false; sendBtn.disabled = false; promptInput.focus(); };
 
@@ -1338,6 +1514,7 @@
 
         // If the local engine could not answer, transparently call AI fallback
         if (data.source === "fallback") {
+          setThinking("Searching & organizing...");
           try {
             // Send the follow-up as the full question the server resolved ("advantages?" becomes
             // "What are the advantages of Docker?") together with the active research chain turns.
@@ -1370,6 +1547,7 @@
                   source: "ai_fallback",
                   model: aiData.model || "llama-3.1-8b",
                   tool_used: "ai",
+                  sources: Array.isArray(aiData.sources) ? aiData.sources : [],
                   suggestions: data.suggestions || [],
                   matched_question: null,
                   tokens_generated: 0,
@@ -1537,10 +1715,14 @@
           body: JSON.stringify(body),
         });
       } catch (e) {
-        throw new Error("Unable to reach the server. Falling back to local offline account.");
+        const err = new Error("Unable to reach the server. Falling back to local offline account.");
+        err.offline = true;
+        throw err;
       }
       if (res.status === 404 || res.status === 405 || res.status === 501) {
-        throw new Error("Accounts not configured on backend. Falling back to local offline account.");
+        const err = new Error("Accounts not configured on backend. Falling back to local offline account.");
+        err.offline = true;
+        throw err;
       }
       let data = {};
       try { data = await res.json(); } catch (e) { data = {}; }
@@ -1665,9 +1847,17 @@
         try {
           data = await authRequest(authMode === "signin" ? "/auth/signin" : "/auth/signup", { email, password, name });
         } catch (netErr) {
+          // Only "server unreachable" or "accounts not configured" may fall back to local accounts.
+          // A real server answer (wrong password, account exists, rate limit) must be shown as is.
+          if (!netErr.offline) throw netErr;
           // Robust client-side account store ensures 100% functionality on static edge / offline
           const users = readJSON("tb_users", {});
           if (authMode === "signup") {
+            // Never overwrite an existing local account: that would let anyone at this device take
+            // over its saved chats by "signing up" again with the same email and a new password.
+            if (Object.prototype.hasOwnProperty.call(users, email)) {
+              throw new Error("An account with this email already exists on this device. Please sign in.");
+            }
             const userName = name || email.split("@")[0];
             users[email] = { name: userName, passwordHash: pwHash, createdAt: Date.now() };
             writeJSON("tb_users", users);
@@ -2056,6 +2246,7 @@
         role: "assistant", text: text,
         data: { tool_used: data.tool_used || null, source: data.source || null,
                 matched_question: typeof data.matched_question === "string" ? data.matched_question : null,
+                sources: Array.isArray(data.sources) ? data.sources.slice(0, 5) : [],
                 suggestions: Array.isArray(data.suggestions) ? data.suggestions.slice(0, 5) : [] },
       });
       conv.messages = conv.messages.slice(-MAX_MESSAGES);
@@ -2063,29 +2254,87 @@
       persistConversations();
     }
 
+    // Attaches quiet Copy CSV and Download .xlsx buttons to rendered comparison tables.
+    function enhanceTables(root, askedPrompt) {
+      const wraps = root.querySelectorAll(".tb-table-wrap");
+      wraps.forEach((wrap) => {
+        const table = wrap.querySelector("table.tb-table");
+        if (!table || wrap.querySelector(".tb-table-bar")) return;
+        const rows = Array.from(table.querySelectorAll("tr")).map((tr) =>
+          Array.from(tr.children).map((cell) => (cell.textContent || "").replace(/\s+/g, " ").trim())
+        );
+        if (!rows.length) return;
+        // Cells starting with = + - @ are quoted with ' so a spreadsheet does not run them as formulas.
+      const csvCell = (v) => {
+        const raw = String(v ?? "");
+        const s = /^[=+\-@\t\r]/.test(raw) && !/^-?\d+(?:\.\d+)?$/.test(raw) ? "'" + raw : raw;
+        return /[,"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const toCSV = () => rows.map((r) => r.map(csvCell).join(",")).join("\n");
+        const toMD = () => {
+          const hdr = "| " + rows[0].join(" | ") + " |";
+          const sep = "| " + rows[0].map(() => "---").join(" | ") + " |";
+          const body = rows.slice(1).map((r) => "| " + r.join(" | ") + " |").join("\n");
+          return [hdr, sep, body].filter(Boolean).join("\n");
+        };
+        const bar = document.createElement("div");
+        bar.className = "tb-table-bar";
+        const meta = document.createElement("span");
+        meta.className = "tb-table-meta";
+        meta.textContent = `${Math.max(0, rows.length - 1)} rows`;
+        const btns = document.createElement("div");
+        btns.className = "tb-table-actions";
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "tb-table-btn";
+        copyBtn.textContent = "Copy CSV";
+        copyBtn.addEventListener("click", () => copyText(toCSV(), copyBtn, "Copy CSV"));
+        const xlsxBtn = document.createElement("button");
+        xlsxBtn.type = "button";
+        xlsxBtn.className = "tb-table-btn";
+        xlsxBtn.textContent = "Excel (.xlsx)";
+        xlsxBtn.addEventListener("click", () => {
+          const base = (askedPrompt || "table").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 32) || "table";
+          downloadAs(toMD(), `${base}.xlsx`, "xlsx");
+        });
+        btns.append(copyBtn, xlsxBtn);
+        bar.append(meta, btns);
+        wrap.insertBefore(bar, table);
+      });
+    }
+
     // Renders a stored answer instantly (no typing effect) with the same formatting as live answers.
     function renderStoredAnswer(msgDiv, text, data) {
       const textContainer = msgDiv.querySelector(".msg-text");
       const extras = msgDiv.querySelector(".msg-extra");
+      textContainer.classList.remove("whitespace-pre-wrap");
       textContainer.textContent = "";
       extras.innerHTML = "";
       const askedPrompt = msgDiv.dataset.userPrompt || "";
       const parts = formatParts(text);
+      let proseBuf = "";
+      const flushProse = () => {
+        if (!proseBuf) return;
+        const div = document.createElement("div");
+        div.className = "markdown-content";
+        div.innerHTML = renderMarkdownToHTML(proseBuf);
+        textContainer.appendChild(div);
+        proseBuf = "";
+      };
       parts.forEach((part) => {
         if (part.type === "block") {
+          flushProse();
           textContainer.appendChild(makeCodeBlock(part.value, part.lang, { prompt: askedPrompt }));
         } else if (part.type === "code") {
-          const el = document.createElement("code");
-          el.className = "code-inline";
-          el.textContent = part.value;
-          textContainer.appendChild(el);
+          const val = part.value || "";
+          const fence = val.includes("`") ? "``" : "`";
+          proseBuf += `${fence}${val}${fence}`;
         } else {
-          const div = document.createElement("div");
-          div.className = "markdown-content";
-          div.innerHTML = renderMarkdownToHTML(part.value);
-          textContainer.appendChild(div);
+          proseBuf += part.value || "";
         }
       });
+      flushProse();
+      enhanceTables(textContainer, askedPrompt);
       renderToolBadge(msgDiv, data && data.tool_used);
       renderCodePanel(extras, parts, askedPrompt);
       if (text && msgDiv.querySelector(".tb-msg-actions")) {
@@ -2103,7 +2352,7 @@
         renderBuckets();
       }
       sessionId = conv.id;
-      resetChat("Continuing an earlier conversation. Ask a follow-up any time.");
+      resetChat("Continuing an earlier conversation. Ask a follow-up any time.", false);
       let askedBefore = "";
       conv.messages.forEach((m) => {
         if (m.role === "user") { appendMessage("user", m.text); askedBefore = m.text; return; }
@@ -2125,9 +2374,7 @@
       let defaultGreeting = auth && auth.name
         ? `${timeGreet}, ${auth.name}! Welcome to Tiny Brains. How can I help you today?`
         : "Hello! Welcome to Tiny Brains. How can I help you today?";
-      if (!activeB && !welcome) {
-        defaultGreeting += " Create a named bucket first, so your chats on each subject stay together.";
-      } else if (!welcome && !bucketResetFlags[activeBucketId]) {
+      if (activeB && !welcome && !bucketResetFlags[activeBucketId]) {
         const anchorCtx = recentChatContext();
         if (anchorCtx.length > 0 && anchorCtx[0].role === "user") {
           const preview = anchorCtx[0].content.slice(0, 60);

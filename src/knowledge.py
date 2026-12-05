@@ -332,11 +332,12 @@ class KnowledgeBase:
         df = Counter()
         for toks in q_tokens + a_tokens:
             df.update(set(toks))
-        n_docs = max(1, 2 * len(pairs))
-        self.idf = {t: math.log((n_docs + 1) / (c + 1)) + 1.0 for t, c in df.items()}
+        self.n_docs = max(1, 2 * len(pairs))
+        self.word_df = df
+        self.idf = {t: math.log((self.n_docs + 1) / (c + 1)) + 1.0 for t, c in df.items()}
         # Words never seen in the corpus get the highest weight: "capital of brazil" must not
         # match "capital of india" just because "brazil" is unknown.
-        self.unseen_idf = math.log(n_docs + 1) + 1.0
+        self.unseen_idf = math.log(self.n_docs + 1) + 1.0
         self.q_vecs = [self._vector(t) for t in q_tokens]
         self.a_vecs = [self._vector(t) for t in a_tokens]
         self.pair_tokens = [set(q) | set(a) for q, a in zip(q_tokens, a_tokens)]
@@ -504,6 +505,13 @@ class KnowledgeBase:
                         new_tokens.append(matches[0])
                         changed = True
                         continue
+                    if len(matches) > 1:
+                        # If one candidate dominates corpus frequency (e.g. "docker" df=41 vs "dock" df=1), ignore noise words.
+                        by_df = sorted(matches, key=lambda c: self.word_df.get(c, 0), reverse=True)
+                        if self.word_df.get(by_df[0], 0) >= 10 * max(1, self.word_df.get(by_df[1], 0)):
+                            new_tokens.append(by_df[0])
+                            changed = True
+                            continue
                 new_tokens.append(t)
             if changed:
                 corrected = " ".join(new_tokens)
@@ -582,11 +590,17 @@ class KnowledgeBase:
         corrected, changed = [], False
         for t in tokens:
             if t not in self.idf and len(t) >= 5 and t.isalpha():
-                best = process.extract(t, vocab, scorer=fuzz.ratio, limit=2, score_cutoff=FUZZY_WORD_CUTOFF)
+                best = process.extract(t, vocab, scorer=fuzz.ratio, limit=5, score_cutoff=FUZZY_WORD_CUTOFF)
                 if best and (len(best) == 1 or best[0][1] - best[1][1] >= 3):
                     corrected.append(best[0][0])
                     changed = True
                     continue
+                if best and len(best) >= 2:
+                    by_df = sorted(best, key=lambda x: (x[1] + 1.5 * math.log1p(self.word_df.get(x[0], 0))), reverse=True)
+                    if self.word_df.get(by_df[0][0], 0) >= 3 * max(1, self.word_df.get(by_df[1][0], 0)):
+                        corrected.append(by_df[0][0])
+                        changed = True
+                        continue
             corrected.append(t)
         if changed:
             m = self._confident(" ".join(corrected), text)

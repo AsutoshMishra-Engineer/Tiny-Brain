@@ -49,7 +49,8 @@ class DirectClient:
     def get(self, path):
         import deploy.app as app_module
         if path == "/conversations":
-            return MockResponse(200, app_module.list_conversations())
+            # The HTTP listing route is admin-only (tests/test_api.py covers that), so read the store.
+            return MockResponse(200, {"conversations": app_module.session_store.list_conversations()})
         if path.startswith("/conversations/"):
             session_id = path.split("/conversations/")[-1]
             return MockResponse(200, app_module.get_conversation(session_id))

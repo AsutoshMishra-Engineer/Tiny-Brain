@@ -1,0 +1,714 @@
+# Mathematics: Linear Algebra, Calculus Theorems, Probability, Number Theory, Combinatorics, and Graph Theory.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+
+Human: What are Eigenvalues and Eigenvectors intuitively?
+Tiny Brain: For a square matrix `A`, an eigenvector `v` is a non-zero direction that `A` only stretches or flips without rotating (`A*v = lambda*v`), and the scalar factor `lambda` is its eigenvalue. They simplify matrix powers, stability analysis, and PCA directions.
+
+Human: What is Singular Value Decomposition (SVD)?
+Tiny Brain: SVD factors any `m x n` real matrix `A` into `U * Sigma * V^T`, where `U` and `V` are orthogonal rotation/reflection matrices and `Sigma` holds non-negative singular values scaling along orthogonal axes. Keeping only the top-k singular values produces the best rank-k approximation for compression and recommender systems.
+
+Human: What is Matrix Trace and its cyclic invariance property?
+Tiny Brain: The trace `tr(A)` is the sum of main-diagonal entries of a square matrix, equal to the sum of its eigenvalues. It obeys cyclic invariance `tr(ABC) = tr(CAB) = tr(BCA)` whenever matrix products remain valid, simplifying matrix calculus derivatives cleanly.
+
+Human: What is Rank-Nullity Theorem in linear algebra?
+Tiny Brain: For any linear transformation `T: R^n -> R^m` (or `m x n` matrix `A`), `rank(A) + nullity(A) = n`, meaning the dimension of the column space plus the dimension of the null space always equals the number of input columns.
+
+Human: What is an Orthogonal Matrix and why is its inverse cheap?
+Tiny Brain: A square matrix `Q` with orthonormal columns satisfies `Q^T * Q = I`, so its inverse equals its transpose (`Q^(-1) = Q^T`). Orthogonal transformations preserve lengths and angles cleanly and avoid inverting ill-conditioned matrices.
+
+Human: What makes a matrix Positive Definite?
+Tiny Brain: A symmetric matrix `A` is positive definite if `x^T * A * x > 0` for every non-zero vector `x` (equivalently, all its eigenvalues are strictly positive). Convex quadratic optimization functions with positive definite Hessians guarantee a unique global minimum.
+
+Human: What is the Spectral Theorem for symmetric matrices?
+Tiny Brain: The Spectral Theorem proves that every real symmetric matrix has purely real eigenvalues and admits an orthogonal basis of eigenvectors (`A = Q * D * Q^T`), guaranteeing diagonalisation without complex numbers.
+
+Human: What is Cholesky Decomposition?
+Tiny Brain: Every symmetric positive definite matrix `A` factors uniquely into `A = L * L^T`, where `L` is a lower-triangular matrix with positive diagonal entries, solving linear systems roughly twice as fast as general LU decomposition.
+
+Human: What is Cauchy-Schwarz Inequality?
+Tiny Brain: For any two vectors `u` and `v` in an inner product space, `|<u, v>| <= ||u|| * ||v||`, with equality holding if and only if `u` and `v` are linearly dependent. It guarantees cosine similarity always stays inside `[-1, 1]`.
+
+Human: What is Triangle Inequality in normed spaces?
+Tiny Brain: For any vectors `u` and `v`, `||u + v|| <= ||u|| + ||v||`, meaning the direct path between two points is never longer than going via an intermediate point; it is essential for proving convergence and metric bounds.
+
+Human: What is Jacobian Matrix vs Hessian Matrix in multivariable calculus?
+Tiny Brain: The Jacobian is the first-order matrix of partial derivatives describing the best local linear approximation of a vector-valued function, while the Hessian is the square symmetric matrix of second-order partial derivatives capturing local curvature for gradient descent and convexity checks.
+
+Human: What is Maximum A Posteriori (MAP) Estimation vs MLE?
+Tiny Brain: While Maximum Likelihood Estimation (MLE) chooses parameters maximising `P(data | theta)` purely from observed samples, MAP multiplies in a prior distribution `P(theta)` so small noisy datasets get regularised naturally toward plausible parameter values.
+
+Human: What is the Law of Total Probability?
+Tiny Brain: If events `B_1, B_2, ..., B_k` partition the sample space cleanly, then for any event `A`, `P(A) = sum_i P(A | B_i) * P(B_i)`. It supplies the denominator `P(E)` inside Bayes' Theorem.
+
+Human: What is Expected Value vs Variance vs Standard Deviation?
+Tiny Brain: Expected value `E[X]` is the probability-weighted long-run average of a random variable, Variance `Var(X) = E[(X - E[X])^2]` measures average squared spread around the mean, and Standard Deviation `sqrt(Var(X))` expresses spread in the same units as `X`.
+
+Human: Why is `E[X + Y] = E[X] + E[Y]` always true even for dependent variables?
+Tiny Brain: Linearity of expectation holds universally without assuming independence (`E[aX + bY] = aE[X] + bE[Y]`), making complex expected-value problems cleanly solvable by breaking them into sums of simpler indicator variables.
+
+Human: When does `Var(X + Y) = Var(X) + Var(Y)` hold?
+Tiny Brain: In general, `Var(X + Y) = Var(X) + Var(Y) + 2*Cov(X, Y)`, which simplifies to `Var(X) + Var(Y)` whenever `X` and `Y` are uncorrelated (including whenever they are independent).
+
+Human: What is the Central Limit Theorem (CLT)?
+Tiny Brain: The Central Limit Theorem states that the sample mean of `n` independent, identically distributed random variables with finite mean and variance converges toward a Normal distribution as `n` grows large, regardless of the original underlying distribution shape.
+
+Human: What is the Law of Large Numbers (LLN)?
+Tiny Brain: The Law of Large Numbers guarantees that as the number of independent trials `n` increases toward infinity, the sample average converges closely toward the true theoretical expected value `mu`.
+
+Human: What is Binomial vs Poisson vs Geometric distribution?
+Tiny Brain: Binomial models the count of successes in `n` fixed independent trials with probability `p`, Geometric models how many trials occur before the first success, and Poisson models rare event counts arriving at steady average rate `lambda` in fixed time or space.
+
+Human: What is Exponential vs Normal (Gaussian) distribution?
+Tiny Brain: Exponential distribution is memoryless and models waiting time between independent Poisson events, while Normal distribution (`N(mu, sigma^2)`) models symmetric continuous sums around a mean with 68-95-99.7 percent falling within 1, 2, and 3 standard deviations.
+
+Human: What is Markov's Inequality and Chebyshev's Inequality?
+Tiny Brain: Markov's inequality bounds the tail of any non-negative random variable (`P(X >= a) <= E[X] / a`), while Chebyshev's inequality uses finite variance to guarantee `P(|X - mu| >= k*sigma) <= 1 / k^2` without assuming Gaussian shape.
+
+Human: What is Jensen's Inequality?
+Tiny Brain: For any convex function `f` (such as `x^2` or `-log(x)`), `f(E[X]) <= E[f(X)]` (reversed for concave functions like `log(x)`). Jensen's inequality proves KL divergence is always non-negative and justifies variational ELBO bounds.
+
+Human: What is Rolle's Theorem and Lagrange Mean Value Theorem (MVT)?
+Tiny Brain: Rolle's Theorem says if a continuous differentiable function satisfies `f(a) = f(b)`, some interior point `c` has `f'(c) = 0`; the Mean Value Theorem generalises this so some `c in (a, b)` satisfies `f'(c) = (f(b) - f(a)) / (b - a)`.
+
+Human: What is the Fundamental Theorem of Calculus?
+Tiny Brain: Part 1 states that differentiating the accumulation integral of a continuous function returns the original function, while Part 2 evaluates definite integrals directly from any antiderivative `F`: `integral_a^b f(x) dx = F(b) - F(a)`.
+
+Human: What is L'Hopital's Rule and when does it fail?
+Tiny Brain: For `0/0` or `infinity/infinity` indeterminate limits of differentiable functions, `lim f(x)/g(x) = lim f'(x)/g'(x)` provided the derivative ratio limit exists. Applying it blindly to non-indeterminate limits or oscillating limits like `(x + sin x)/x` gives wrong results.
+
+Human: What is Taylor Series approximation?
+Tiny Brain: Taylor's Theorem approximates a smooth function near point `a` as a polynomial of derivatives `sum (f^(n)(a) / n!) * (x - a)^n`; keeping degree 1 gives linear tangent approximation and degree 2 captures curvature for Newton's method.
+
+Human: What is Divergence vs Curl of a 3D vector field?
+Tiny Brain: Divergence (`nabla . F`) is a scalar measuring net outward flux density (source vs sink) at a point, whereas Curl (`nabla x F`) is a vector measuring local rotational swirl intensity and axis around a point.
+
+Human: What is Fermat's Little Theorem in modular arithmetic?
+Tiny Brain: If `p` is prime and integer `a` is not divisible by `p`, then `a^(p - 1) == 1 (mod p)`. It underpins fast modular inverses `a^(p - 2) mod p` in competitive programming and RSA cryptography.
+
+Human: What is Euler's Totient Function `phi(n)` and Euler's Theorem?
+Tiny Brain: `phi(n)` counts positive integers up to `n` that are coprime to `n` (for primes `p`, `phi(p) = p - 1`). Whenever `gcd(a, n) = 1`, Euler's Theorem states `a^phi(n) == 1 (mod n)`.
+
+Human: What is the Extended Euclidean Algorithm vs basic GCD?
+Tiny Brain: While Euclid's algorithm computes `gcd(a, b)` cleanly in `O(log min(a, b))`, the Extended Euclidean Algorithm also finds integer Bezout coefficients `x, y` solving `a*x + b*y = gcd(a, b)`, yielding modular inverses even when modulus is non-prime.
+
+Human: What is Chinese Remainder Theorem (CRT)?
+Tiny Brain: If moduli `m_1, ..., m_k` are pairwise coprime, any system of congruences `x == a_i (mod m_i)` has a unique solution modulo the product `M = m_1 * ... * m_k`. It speeds up big-integer arithmetic and cryptographic computations cleanly.
+
+Human: What is Pigeonhole Principle?
+Tiny Brain: If `n + 1` items are placed into `n` containers, at least one container must hold two or more items. Despite its simplicity, it proves hash collisions exist, repeating decimals occur, and graph cycles must appear in finite walks.
+
+Human: What is Inclusion-Exclusion Principle in combinatorics?
+Tiny Brain: To count the union of overlapping sets without double-counting, sum single set sizes, subtract pairwise intersections, add triple intersections, and alternate signs (`|A U B| = |A| + |B| - |A and B|`).
+
+Human: What are Catalan Numbers and where do they appear?
+Tiny Brain: The `n`-th Catalan number `C_n = C(2n, n) / (n + 1)` gives counts for balanced parentheses strings of `n` pairs, distinct binary search trees with `n` keys, and polygon triangulations (`1, 1, 2, 5, 14, 42, ...`).
+
+Human: What is Stars and Bars in combinatorics?
+Tiny Brain: Stars and Bars counts ways to place `n` identical objects into `k` distinct bins (`x_1 + ... + x_k = n` with non-negative integers `x_i >= 0`) as `C(n + k - 1, k - 1)`, or `C(n - 1, k - 1)` if every bin requires at least one item.
+
+Human: What is Eulerian Path vs Hamiltonian Path in graphs?
+Tiny Brain: An Eulerian path visits every edge of a graph exactly once (checked cleanly in linear time by even/at-most-two odd vertex degrees), whereas a Hamiltonian path visits every vertex exactly once (an NP-complete problem on general graphs).
+
+Human: What is Hall's Marriage Theorem in bipartite graphs?
+Tiny Brain: A bipartite graph with parts `X` and `Y` has a matching covering every vertex of `X` if and only if every subset `S` of `X` has at least `|S|` neighbours in `Y` (`|N(S)| >= |S|`).
+
+Human: What is Max-Flow Min-Cut Theorem?
+Tiny Brain: In any flow network from source `s` to sink `t`, the maximum amount of flow pushed equals the minimum total capacity of edges whose removal disconnects `s` from `t`, solved by algorithms like Edmonds-Karp and Dinic's algorithm.
+
+Human: What is Bipartite Graph two-colouring property?
+Tiny Brain: A graph is bipartite (can be coloured using 2 colours with no adjacent vertices sharing a colour) if and only if it contains no odd-length cycle, verified cleanly in `O(V + E)` using BFS or DFS colouring.
+
+Human: What is Pigeonhole vs Birthday Paradox intuition?
+Tiny Brain: Unlike waiting for a match with your own fixed birthday (needing ~253 people for 50 percent), any two people matching among a room compares all `n*(n - 1)/2` pairs, hitting 50 percent collision chance with only 23 people - a crucial insight for hash digest length security.
+
+Human: What is De Morgan's Laws in boolean algebra and sets?
+Tiny Brain: De Morgan's Laws state `NOT (A AND B) = (NOT A) OR (NOT B)` and `NOT (A OR B) = (NOT A) AND (NOT B)` (complement of union equals intersection of complements), essential for simplifying digital logic circuits and conditionals.
+
+Human: What is Harmonic Series divergence vs p-series convergence?
+Tiny Brain: The harmonic series `sum 1/n` diverges logarithmically to infinity (`~ ln n`), whereas any p-series `sum 1/n^p` converges strictly whenever `p > 1` (for example `sum 1/n^2 = pi^2 / 6`).
+
+Human: What is Geometric Series sum formula?
+Tiny Brain: A finite geometric series `a + ar + ... + ar^(n-1)` sums to `a * (1 - r^n) / (1 - r)` for `r != 1`; when `|r| < 1`, the infinite sum converges to `a / (1 - r)`.
+
+Human: What is AM-GM-HM inequality?
+Tiny Brain: For positive real numbers `a_1, ..., a_n`, Arithmetic Mean `>=` Geometric Mean `>=` Harmonic Mean (`(sum a_i)/n >= (prod a_i)^(1/n) >= n / sum(1/a_i)`), with equality holding only when all numbers are equal.
+
+Human: What is Euler's Formula `e^(i*pi) + 1 = 0`?
+Tiny Brain: Derived from `e^(i*theta) = cos(theta) + i * sin(theta)` at `theta = pi`, Euler's identity connects five fundamental mathematical constants (`e`, `i`, `pi`, `1`, `0`) in one equation crucial for Fourier transforms and AC phasors.
+
+Human: What is Fourier Transform intuitively?
+Tiny Brain: The Fourier Transform decomposes any time-varying signal into a spectrum of pure sine and cosine frequencies (`F(w) = integral f(t) * e^(-i*w*t) dt`), turning differential convolutions into simple pointwise multiplications.
+
+Human: What is Laplace Transform vs Fourier Transform?
+Tiny Brain: While the Fourier Transform decomposes steady signals onto pure `j*w` frequencies, the Laplace Transform uses complex `s = sigma + j*w` so exponentially growing signals converge and initial conditions in differential equations handle effortlessly in control engineering.
+
+Human: What is Singular vs Invertible Matrix summary?
+Tiny Brain: For an `n x n` square matrix `A`, being invertible (non-singular) is equivalent to having `det(A) != 0`, rank `n`, linearly independent columns, zero nullity, and no zero eigenvalues.
+
+Human: What is Gram-Schmidt Orthonormalization?
+Tiny Brain: Gram-Schmidt converts any set of linearly independent vectors sequentially into mutually orthogonal unit vectors spanning the exact same subspace by subtracting each vector's projection onto earlier basis vectors, forming the QR factorisation `A = Q * R`.
+
+Human: What is Conditional Probability vs Independence?
+Tiny Brain: Conditional probability `P(A|B) = P(A and B) / P(B)` restricts the sample space given `B` occurred; two events are independent iff knowing `B` gives no information about `A` (`P(A|B) = P(A)`, so `P(A and B) = P(A)*P(B)`).
+
+Human: What is Mutually Exclusive vs Independent events?
+Tiny Brain: Disjoint (mutually exclusive) events with positive probability cannot happen together (`P(A and B) = 0`), which means knowing `A` happened proves `B` did not - making positive-probability disjoint events strongly dependent, not independent.
+
+Human: What is Permutation vs Combination formula difference?
+Tiny Brain: Permutations count ordered arrangements `P(n, r) = n! / (n - r)!` where sequence order matters (like PIN codes), while Combinations count unordered selections `C(n, r) = n! / (r! * (n - r)!)` where order does not matter (like committee teams).
+
+Human: What is Derangement (`!n`) in combinatorics?
+Tiny Brain: A derangement is a permutation of `n` elements in which zero elements land in their original index position (for example no letter goes into its matching envelope), approaching `n! / e` as `n` grows.
+
+Human: What is Graph Colouring and Four Colour Theorem?
+Tiny Brain: Vertex colouring assigns labels so adjacent nodes never match; the Four Colour Theorem guarantees every planar map/graph can be properly coloured using at most 4 colours.
+
+Human: What is Tree vs Spanning Tree vs Minimum Spanning Tree (MST)?
+Tiny Brain: A tree is a connected undirected acyclic graph (`V - 1` edges); a spanning tree connects all `V` vertices of a graph without cycles; an MST minimises total edge weight (found by Kruskal's or Prim's algorithm).
+
+Human: What is Proof by Induction vs Proof by Contradiction?
+Tiny Brain: Induction proves a base case `P(1)` and shows `P(k) => P(k+1)` to establish truth for all natural numbers, while Contradiction assumes the statement is false and derives a logical impossibility (`A and not A`), proving `sqrt(2)` is irrational and infinitely many primes exist.
+
+Human: Why is `sqrt(2)` irrational?
+Tiny Brain: Assuming `sqrt(2) = p / q` in lowest reduced integer terms implies `p^2 = 2q^2`, forcing both `p` and `q` to be divisible by 2 and contradicting that `p/q` was reduced.
+
+Human: How do you prove there are infinitely many prime numbers (Euclid's proof)?
+Tiny Brain: Assuming a finite list of primes `p_1, ..., p_k`, the number `N = (p_1 * ... * p_k) + 1` leaves remainder 1 when divided by every prime in the list, so its prime factor must be a new prime missing from the finite list.
+
+Human: What is Newton-Raphson method for finding roots?
+Tiny Brain: Newton's method starts near a root `x_0` and follows the tangent line x-intercept iteratively via `x_{n+1} = x_n - f(x_n) / f'(x_n)`, achieving rapid quadratic convergence when `f'(x)` is non-zero near the root.
+
+Human: What is Gradient Descent step rule?
+Tiny Brain: Gradient descent updates parameters opposite the local gradient (`w = w - lr * grad f(w)`) because the gradient points in the direction of steepest ascent, stepping iteratively downhill toward a local or global minimum.
+
+Human: What is Convex Function definition?
+Tiny Brain: A function `f` is convex on a convex set if every chord line segment joining two points on its graph lies on or above the curve (`f(t*x + (1-t)*y) <= t*f(x) + (1-t)*f(y)`), ensuring every local minimum is automatically a global minimum.
+
+Human: What is Covariance vs Pearson Correlation Coefficient?
+Tiny Brain: Covariance measures joint directional linear variation (`E[(X - mu_X)(Y - mu_Y)]`) in raw scale-dependent units, whereas Pearson correlation divides by `sigma_X * sigma_Y` to produce a dimensionless score strictly inside `[-1, 1]`.
+
+Human: What is Chi-Square Goodness-of-Fit vs t-test intuition?
+Tiny Brain: A t-test compares sample means against a hypothesised mean or another group mean when population variance is unknown, while a Chi-Square test compares observed categorical frequency counts against expected counts across categories.
+
+Human: What is P-value in hypothesis testing?
+Tiny Brain: The p-value is the probability, assuming the null hypothesis `H_0` is true, of observing test data at least as extreme as the measured sample; a tiny p-value below `alpha` (e.g. 0.05) casts doubt on `H_0`, though it is not the probability `H_0` is true.
+
+Human: What is Type I Error vs Type II Error?
+Tiny Brain: Type I error (false positive, rate `alpha`) rejects a true null hypothesis (false alarm), whereas Type II error (false negative, rate `beta`) fails to reject a false null hypothesis (missed detection); `1 - beta` is statistical power.
+
+Human: What is Binomial Theorem expansion?
+Tiny Brain: `(a + b)^n = sum_{k=0}^n C(n, k) * a^(n - k) * b^k`, expressing any integer power of a sum cleanly using Pascal's Triangle binomial coefficients.
+
+Human: What is Heron's Formula for area of a triangle?
+Tiny Brain: Given triangle side lengths `a`, `b`, and `c` with semi-perimeter `s = (a + b + c) / 2`, the area equals `sqrt(s * (s - a) * (s - b) * (s - c))` without needing an explicit altitude height.
+
+Human: What is Law of Cosines vs Law of Sines?
+Tiny Brain: For any triangle with sides `a, b, c` opposite angles `A, B, C`, the Law of Sines states `a/sin(A) = b/sin(B) = c/sin(C)` and the Law of Cosines states `c^2 = a^2 + b^2 - 2*a*b*cos(C)`, generalising Pythagoras' Theorem.
+
+Human: What is Golden Ratio (`phi`) and its Fibonacci connection?
+Tiny Brain: The Golden Ratio `phi = (1 + sqrt(5)) / 2 ~= 1.61803` satisfies `phi^2 = phi + 1`, and ratios of consecutive Fibonacci numbers `F_{n+1} / F_n` converge strictly to `phi`.
+
+Human: What is Stirling's Approximation for factorials?
+Tiny Brain: Stirling's formula approximates `n!` for large `n` as `sqrt(2 * pi * n) * (n / e)^n` (or `ln(n!) ~= n*ln(n) - n`), proving why comparison-based sorting lower bound `log2(n!)` grows as `Omega(n log n)`.
+
+Human: What is Simpson's Rule vs Trapezoidal Rule in numerical integration?
+Tiny Brain: Trapezoidal rule approximates integrals using straight-line chords between sample points (`O(h^2)` error), whereas Simpson's 1/3 rule fits quadratic parabolas through triplets of evenly spaced points (`O(h^4)` error) for higher accuracy.
+
+Human: What is Power Set size of a finite set?
+Tiny Brain: A finite set of `n` distinct elements has `2^n` subsets in its Power Set `P(S)`, because each element independently has two choices: included or excluded.
+
+Human: What is Equivalence Relation vs Partial Order?
+Tiny Brain: An equivalence relation (such as congruence modulo `m`) is reflexive, symmetric, and transitive, partitioning a set cleanly into disjoint classes; a partial order (such as subset `<=`) is reflexive, antisymmetric, and transitive.
+
+Human: What is Countable vs Uncountable Infinity (Cantor's Diagonalization)?
+Tiny Brain: Natural numbers, integers, and rational numbers are countably infinite (can be listed one-to-one with `N`), whereas real numbers are uncountably infinite as proved by Cantor's diagonal argument constructing a real number differing from every row in any supposed list.
+
+Human: What is Pigeonhole vs Inclusion-Exclusion quick use rule?
+Tiny Brain: Use the Pigeonhole Principle to guarantee at least one collision or duplicate exists without counting exact cases, and use Inclusion-Exclusion whenever you need exact union counts across overlapping conditions.
+
+Human: What is Vector Projection formula?
+Tiny Brain: The orthogonal projection of vector `a` onto non-zero vector `b` equals `((a . b) / (b . b)) * b`, isolating the component of `a` pointing directly along `b`.
+
+Human: What is Cross Product vs Dot Product in 3D geometry?
+Tiny Brain: The Dot Product `a . b = ||a|| ||b|| cos(theta)` returns a scalar measuring directional alignment, whereas the Cross Product `a x b` returns a 3D vector perpendicular to both `a` and `b` whose magnitude `||a|| ||b|| sin(theta)` equals the parallelogram area.
+
+Human: What is Normal Vector and Plane Equation in 3D?
+Tiny Brain: A plane passing through `(x_0, y_0, z_0)` perpendicular to normal vector `(A, B, C)` satisfies `A*(x - x_0) + B*(y - y_0) + C*(z - z_0) = 0`.
+
+Human: What is Bayes' Optimal Classifier vs Naive Bayes?
+Tiny Brain: The Bayes optimal classifier achieves the lowest theoretical misclassification error if true `P(Y|X)` is known; Naive Bayes approximates it cheaply by assuming input features are conditionally independent given the class label `Y`.
+
+Human: What is Jensen-Shannon Divergence vs KL Divergence?
+Tiny Brain: KL divergence `D_KL(P || Q)` is asymmetric and can blow up to infinity if `Q` assigns zero probability where `P` is positive, whereas Jensen-Shannon divergence symmetrises KL against the midpoint `M = 0.5*(P + Q)` and stays cleanly bounded inside `[0, ln 2]`.
+
+Human: What is Cramer's Rule for linear systems?
+Tiny Brain: For an invertible `n x n` linear system `A*x = b`, Cramer's Rule expresses each unknown `x_i = det(A_i) / det(A)`, where `A_i` replaces column `i` of `A` with vector `b`. Though impractical for large `n` compared to Gaussian elimination, it is useful analytically for 2x2 and 3x3 symbolic systems.
+
+Human: What is LU Decomposition of a matrix?
+Tiny Brain: LU decomposition factors a matrix `A` (with row pivoting `P*A = L*U`) into a lower-triangular matrix `L` and upper-triangular matrix `U`, solving `A*x = b` rapidly via forward and backward substitution - especially efficient when solving against multiple different right-hand vectors `b`.
+
+Human: What is Condition Number of a matrix (`kappa(A)`)?
+Tiny Brain: The condition number `||A|| * ||A^(-1)||` (ratio of largest to smallest singular value for L2 norm) measures how sensitively the solution of `A*x = b` amplifies tiny input/rounding noise; large condition numbers signal an ill-conditioned nearly singular system.
+
+Human: What is Pseudoinverse (Moore-Penrose Pseudoinverse `A+`)?
+Tiny Brain: Generalising matrix inverses to non-square or singular matrices via SVD (`V * Sigma^+ * U^T`), the Moore-Penrose pseudoinverse computes the unique minimum-norm least-squares solution `x = A^+ b` directly.
+
+Human: What is Least Squares Linear Regression normal equation?
+Tiny Brain: Minimising `||A*x - b||_2^2` leads directly to the normal equations `A^T * A * x = A^T * b` (solving `x = (A^T A)^(-1) A^T b` when columns are linearly independent, or solved numerically via QR/SVD for better stability).
+
+Human: What is Cayley-Hamilton Theorem in linear algebra?
+Tiny Brain: The Cayley-Hamilton Theorem guarantees that every square matrix satisfies its own characteristic polynomial `p(A) = 0`, enabling high matrix powers `A^k` and inverses to be written as low-degree polynomials in `A`.
+
+Human: What is Algebraic vs Geometric Multiplicity of an eigenvalue?
+Tiny Brain: Algebraic multiplicity is how many times `lambda` repeats as a root of `det(A - lambda*I) = 0`, while geometric multiplicity is the dimension of its eigenspace `nullity(A - lambda*I)`. Geometric multiplicity never exceeds algebraic multiplicity, and `A` is diagonalisable iff both match for all eigenvalues.
+
+Human: What is Jordan Normal Form intuition?
+Tiny Brain: Even when a square matrix lacks enough independent eigenvectors to be purely diagonalisable, over complex numbers it transforms via similarity into block-diagonal Jordan blocks having eigenvalues on the diagonal and `1`s on the immediate super-diagonal.
+
+Human: What is Linear Independence vs Span vs Basis?
+Tiny Brain: A set of vectors is linearly independent if no vector can be formed as a linear combination of the others, spans space `V` if combinations reach every point in `V`, and forms a Basis when it is both linearly independent and spans `V` uniquely.
+
+Human: What is Subspace Four Fundamental Subspaces (Strang)?
+Tiny Brain: Every `m x n` matrix `A` defines four paired orthogonal subspaces: Column Space `C(A)` orthogonal to Left Nullspace `N(A^T)` in `R^m`, and Row Space `C(A^T)` orthogonal to Nullspace `N(A)` in `R^n`.
+
+Human: What is Dot Product Cosine Geometric Formula?
+Tiny Brain: For non-zero vectors `u` and `v`, `u . v = ||u|| * ||v|| * cos(theta)`, directly giving the angle between vectors (`cos(theta) = 0` iff vectors are perpendicular / orthogonal).
+
+Human: What is Matrix Multiplication Associativity vs Non-Commutativity?
+Tiny Brain: Matrix multiplication is associative (`(AB)C = A(BC)`), allowing dynamic-programming chain ordering for minimum FLOPs, but is generally NOT commutative (`AB != BA` for most matrices).
+
+Human: What is Orthogonal Projection Matrix (`P = Q Q^T`) idempotence?
+Tiny Brain: Projecting onto a subspace once or twice lands on the exact same shadow point, so every projection matrix is idempotent (`P^2 = P`), and symmetric when projecting orthogonally (`P^T = P`).
+
+Human: What is L1 Norm vs L2 Norm vs L-Infinity Norm?
+Tiny Brain: For vector `x`, L1 norm (Manhattan) sums absolute entries `sum |x_i|`, L2 norm (Euclidean) takes `sqrt(sum x_i^2)`, and L-infinity norm takes the maximum single coordinate magnitude `max |x_i|`.
+
+Human: What is Frobenius Norm of a matrix?
+Tiny Brain: The Frobenius norm `||A||_F` equals `sqrt(sum |a_ij|^2)`, identical to taking the Euclidean L2 norm after flattening the matrix into one vector (also equal to `sqrt(tr(A^T A))` and the root sum of squared singular values).
+
+Human: What is Stokes' Theorem and Divergence Theorem (Gauss)?
+Tiny Brain: The Divergence Theorem equates net outward flux through a closed surface to the triple volume integral of divergence inside (`iint F.dS = iiint div(F) dV`), while Stokes' Theorem equates closed boundary circulation around a surface to the surface integral of `curl(F)`.
+
+Human: What is Green's Theorem in 2D calculus?
+Tiny Brain: Green's Theorem is the 2D special case of Stokes' Theorem relating a counterclockwise closed line integral `oint (P dx + Q dy)` to the double area integral `iint (dQ/dx - dP/dy) dA` over the enclosed planar region.
+
+Human: What is Chain Rule in multivariable calculus?
+Tiny Brain: If composite `z = f(u, v)` depends on functions `u(t), v(t)`, total rate of change sums paths cleanly via `dz/dt = (df/du)(du/dt) + (df/dv)(dv/dt)`, or more generally as Jacobian matrix multiplication `J(f o g) = J(f) * J(g)` underlying neural backpropagation.
+
+Human: What is Implicit Differentiation?
+Tiny Brain: When an equation mixes `x` and `y` without solving `y = f(x)` explicitly (such as `x^2 + y^2 = 25`), differentiating both sides with respect to `x` and applying Chain Rule to `y` (`d/dx(y^2) = 2y * dy/dx`) yields `dy/dx` directly.
+
+Human: What is Integration by Parts formula (`LIATE` rule)?
+Tiny Brain: Reversing the product rule gives `integral u dv = u*v - integral v du`. Choosing `u` following priority LIATE (Logarithmic, Inverse trig, Algebraic, Trigonometric, Exponential) usually simplifies the remaining integral immediately.
+
+Human: What is Partial Fractions integration technique?
+Tiny Brain: Rational functions `P(x)/Q(x)` with degree(`P`) < degree(`Q`) decompose cleanly by factoring `Q(x)` into linear and irreducible quadratic factors, rewriting complex fractions into sums of easy `A/(x - r)` terms that integrate directly to logarithms or `arctan`.
+
+Human: What is Improper Integral Convergence (`integral_1^inf 1/x^p dx`)?
+Tiny Brain: Evaluating `lim_{b->inf} integral_1^b x^(-p) dx` converges to `1 / (p - 1)` cleanly whenever `p > 1`, and diverges to infinity whenever `p <= 1`.
+
+Human: What is Ratio Test for infinite series convergence?
+Tiny Brain: For series `sum a_n`, let `L = lim |a_{n+1} / a_n|`: the series converges absolutely if `L < 1`, diverges if `L > 1`, and requires another test when `L = 1` (such as comparing `1/n` vs `1/n^2`).
+
+Human: What is Alternating Series Test (Leibniz criterion)?
+Tiny Brain: An alternating series `sum (-1)^n * b_n` with positive terms `b_n > 0` converges whenever `b_n` decreases monotonically and `lim_{n->inf} b_n = 0`.
+
+Human: What is Radius of Convergence of a Power Series?
+Tiny Brain: Every power series `sum c_n (x - a)^n` has a radius `R` (`0 <= R <= infinity`) inside which it converges absolutely (`|x - a| < R`) and outside which it diverges (`|x - a| > R`), with endpoints checked individually.
+
+Human: What is Maclaurin Series for `e^x`, `sin(x)`, and `cos(x)`?
+Tiny Brain: Centred at `x = 0`, `e^x = sum x^n / n!`, `sin(x) = x - x^3/3! + x^5/5! - ...`, and `cos(x) = 1 - x^2/2! + x^4/4! - ...`, all three converging everywhere for all real and complex `x`.
+
+Human: What is Euler's Differential Equation Characteristic Roots method (2nd order ODE)?
+Tiny Brain: For linear constant-coefficient homogeneous ODE `a*y'' + b*y' + c*y = 0`, solving quadratic `a*r^2 + b*r + c = 0` yields exponentials `e^(r*x)` for distinct real roots, `(C1 + C2*x)e^(r*x)` for repeated roots, and damped oscillations `e^(alpha*x)*(A cos beta*x + B sin beta*x)` for complex roots.
+
+Human: What is Exact Differential Equation check (`M dx + N dy = 0`)?
+Tiny Brain: An ODE `M(x, y) dx + N(x, y) dy = 0` on a simply connected domain is exact whenever `dM/dy = dN/dx`, meaning a potential function `Phi(x, y) = C` exists giving the direct implicit general solution.
+
+Human: What is Integrating Factor for 1st-order linear ODE?
+Tiny Brain: Multiplying `dy/dx + P(x)*y = Q(x)` by the integrating factor `mu(x) = exp(integral P(x) dx)` turns the left side into the exact derivative `(mu * y)'`, solving `mu(x)*y = integral mu(x)*Q(x) dx + C` directly.
+
+Human: What is Partial Derivative Clairaut's Symmetry Theorem?
+Tiny Brain: If mixed second partial derivatives `f_xy` and `f_yx` are both continuous on an open region, their differentiation order does not matter (`f_xy = f_yx`), making every smooth Hessian matrix strictly symmetric.
+
+Human: What is Lagrange Multipliers for constrained optimization?
+Tiny Brain: To extremise `f(x, y)` subject to equality constraint `g(x, y) = c`, gradients must align parallel at candidate points: `grad f = lambda * grad g` solved alongside `g(x, y) = c`.
+
+Human: What is Polar, Cylindrical, and Spherical Jacobian factor?
+Tiny Brain: Transforming double/triple integrals into curved coordinates scales area/volume differentials by the Jacobian determinant: `r dr dtheta` in polar, `r dr dtheta dz` in cylindrical, and `rho^2 * sin(phi) drho dphi dtheta` in spherical coordinates.
+
+Human: What is Gamma Function and its factorial identity?
+Tiny Brain: The Gamma function `Gamma(z) = integral_0^inf t^(z-1) e^(-t) dt` extends factorials smoothly to real and complex numbers via `Gamma(n) = (n - 1)!` for positive integers and `Gamma(1/2) = sqrt(pi)`.
+
+Human: What is Beta Function and its Gamma relation?
+Tiny Brain: Defined on `x, y > 0` as `B(x, y) = integral_0^1 t^(x-1) (1 - t)^(y-1) dt`, the Beta function simplifies cleanly to `Gamma(x) * Gamma(y) / Gamma(x + y)`, appearing directly in conjugate Bayesian priors.
+
+Human: What is Moment Generating Function (MGF) of a random variable?
+Tiny Brain: `M_X(t) = E[e^(t*X)]` encapsulates all moments (`E[X^k]` equals the k-th derivative `M_X^(k)(0)`) and makes sums of independent variables multiply cleanly: `M_{X+Y}(t) = M_X(t) * M_Y(t)`.
+
+Human: What is Memoryless Property of Exponential and Geometric distributions?
+Tiny Brain: Memorylessness means waiting time left has the same distribution regardless of how long you already waited (`P(X > s + t | X > s) = P(X > t)`); Geometric is the unique discrete memoryless distribution and Exponential is the unique continuous one.
+
+Human: What is Law of Total Variance (Eve's Law)?
+Tiny Brain: Decomposing total variance across groups `Y` gives `Var(X) = E[Var(X | Y)] + Var(E[X | Y])`, separating within-group random noise from between-group mean variation cleanly.
+
+Human: What is Uniform Distribution mean and variance on `[a, b]`?
+Tiny Brain: A continuous Uniform(`a, b`) variable has constant density `1 / (b - a)`, mean `(a + b) / 2`, and variance `(b - a)^2 / 12`.
+
+Human: What is Normal Standard Score (Z-score)?
+Tiny Brain: Converting observation `x` into `z = (x - mu) / sigma` shifts and scales any Gaussian into Standard Normal `N(0, 1)`, measuring exact signed distance from the mean in standard deviation units.
+
+Human: What is Covariance Sign and Zero Covariance caveat?
+Tiny Brain: Positive covariance means `X` and `Y` tend to rise together, negative means one falls as the other rises, and independent variables always have zero covariance; however `Cov(X, Y) = 0` only guarantees no linear link, not full independence (e.g. `Y = X^2` with symmetric `X`).
+
+Human: What is Weak vs Strong Law of Large Numbers difference?
+Tiny Brain: The Weak Law guarantees sample means converge in probability (`P(|Xbar_n - mu| > eps) -> 0`), whereas the Strong Law proves almost-sure convergence (`P(lim Xbar_n = mu) = 1`) across individual random sample paths.
+
+Human: What is Monty Hall Probability puzzle solution?
+Tiny Brain: Initially your chosen door holds the prize with probability `1/3`, leaving probability `2/3` behind the other two doors combined; when the host knowingly opens an empty unchosen door, switching doors concentrates the entire `2/3` chance onto the remaining door, doubling win odds.
+
+Human: What is Conditional Expectation `E[X | Y]` and Tower Property?
+Tiny Brain: `E[X | Y]` is a random variable estimating best MSE prediction of `X` given `Y`, and the Tower Property (`Law of Iterated Expectations`) states `E[E[X | Y]] = E[X]`.
+
+Human: What is Chebyshev's Sum Inequality vs Cauchy-Schwarz summary?
+Tiny Brain: Both bound sums of products cleanly: Cauchy-Schwarz compares `<a, b>^2` against `||a||^2 * ||b||^2`, while Chebyshev's sum inequality states similarly sorted sequences yield a product average `>=` the product of separate averages.
+
+Human: What is Bezout's Identity in number theory?
+Tiny Brain: For any non-zero integers `a` and `b`, there always exist integers `x` and `y` such that `a*x + b*y = gcd(a, b)`, and every integer linear combination of `a` and `b` is a multiple of `gcd(a, b)`.
+
+Human: What is Fundamental Theorem of Arithmetic?
+Tiny Brain: Every integer greater than 1 is either prime or factors uniquely into a product of prime numbers up to factor ordering; uniqueness fails if `1` were treated as prime, which is why `1` is neither prime nor composite.
+
+Human: What is Sieve of Eratosthenes complexity and idea?
+Tiny Brain: Starting from `p = 2` up to `sqrt(n)`, crossing off multiples of each remaining unmarked prime marks all composite numbers up to `n` cleanly in `O(n log log n)` time and `O(n)` space.
+
+Human: What is Wilson's Theorem for primes?
+Tiny Brain: An integer `p > 1` is prime if and only if `(p - 1)! == -1 (mod p)`. While theoretically exact, factorial computation is too slow for primality testing compared to Miller-Rabin.
+
+Human: What is Goldbach's Conjecture?
+Tiny Brain: Goldbach's strong conjecture (1742) states every even integer greater than 2 can be written as the sum of two primes; verified computationally past `4 * 10^18`, it remains one of mathematics' most famous open problems.
+
+Human: What is Pascal's Identity (`C(n, k)`)?
+Tiny Brain: `C(n, k) = C(n - 1, k - 1) + C(n - 1, k)` with boundary `C(n, 0) = C(n, n) = 1` constructs Pascal's Triangle row-by-row via simple additions without division overflow.
+
+Human: What is Lucas's Theorem for `C(n, k) mod p`?
+Tiny Brain: When `p` is prime and `n, k` exceed `p`, Lucas's Theorem reduces `C(n, k) mod p` to the product of `C(n_i, k_i) mod p` over base-`p` digits of `n` and `k`.
+
+Human: What is Modular Inverse condition and computation?
+Tiny Brain: Integer `a` has a modular multiplicative inverse modulo `m` (`a * x == 1 (mod m)`) if and only if `gcd(a, m) = 1`, computed via Extended Euclid generally or `pow(a, m - 2, m)` when `m` is prime.
+
+Human: What is Handshaking Lemma in graph theory?
+Tiny Brain: In every finite undirected graph, summing all vertex degrees equals twice the number of edges (`sum deg(v) = 2|E|`), which immediately implies every graph always has an even number of odd-degree vertices.
+
+Human: What is Euler's Planar Graph Formula (`V - E + F = 2`)?
+Tiny Brain: For any connected planar graph embedded without edge crossings having `V` vertices, `E` edges, and `F` faces (including outer unbounded face), `V - E + F = 2`, implying `E <= 3V - 6` for simple planar graphs (`V >= 3`).
+
+Human: What is Kuratowski's Theorem for non-planar graphs?
+Tiny Brain: A finite graph is planar (drawable cleanly without crossing edges) if and only if it contains no subgraph that is a subdivision of the complete graph `K_5` or complete bipartite graph `K_{3,3}`.
+
+Human: What is Directed Acyclic Graph (DAG) Topological Order property?
+Tiny Brain: A directed graph admits at least one linear topological ordering (every edge `u -> v` has `u` before `v`) if and only if it contains zero directed cycles (it is a DAG).
+
+Human: What is Strongly Connected Components (SCC) Condensation Graph?
+Tiny Brain: Shrinking every maximal Strongly Connected Component (computed in `O(V + E)` via Kosaraju's or Tarjan's algorithm) into one super-node turns any directed graph into a clean DAG.
+
+Human: What is Ramsey's Theorem (`R(3, 3) = 6`) intuition?
+Tiny Brain: In any gathering of 6 people where each pair are friends or strangers, there must exist either a mutual group of 3 friends or a mutual group of 3 strangers - illustrating that complete disorder cannot exist once structures grow sufficiently large.
+
+Human: What is Bijective Proof vs Combinatorial Double Counting?
+Tiny Brain: Double counting proves an algebraic identity cleanly by counting the exact same finite set in two different ways, while a bijective proof exhibits an explicit one-to-one pairing between two sets to prove their sizes match.
+
+Human: What is Recurrence Master Theorem quick intuition?
+Tiny Brain: For divide-and-conquer recurrences `T(n) = a*T(n/b) + f(n)`, compare leaf work `n^(log_b a)` against merge work `f(n)`: whichever dominates geometrically wins the asymptotic bound, and equal work adds a `log n` factor.
+
+Human: What is Big-O vs Big-Omega vs Big-Theta notation?
+Tiny Brain: `f(n) = O(g(n))` gives an asymptotic upper bound (at most constant times `g`), `Omega(g(n))` gives a lower bound (at least), and `Theta(g(n))` gives a tight sandwich bound holding both above and below for large `n`.
+
+Human: What is Harmonic Mean vs Geometric Mean use cases?
+Tiny Brain: Use Geometric Mean when averaging multiplicative growth rates or compound returns (`(prod r_i)^(1/n)`), and use Harmonic Mean when averaging speed/rates over equal fixed distances or combining Precision and Recall into F1-score.
+
+Human: What is Quadratic Formula Discriminant (`b^2 - 4ac`) meaning?
+Tiny Brain: In real quadratic `a*x^2 + b*x + c = 0`, `D > 0` yields two distinct real roots, `D = 0` yields one repeated tangent root (`-b / (2a)`), and `D < 0` yields a pair of complex conjugate roots.
+
+Human: What is Vieta's Formulas for polynomial roots?
+Tiny Brain: For quadratic `ax^2 + bx + c = 0` with roots `r_1, r_2`, root sum `r_1 + r_2 = -b/a` and product `r_1 * r_2 = c/a`, generalising cleanly via elementary symmetric polynomials to any degree polynomial.
+
+Human: What is De Moivre's Theorem in complex numbers?
+Tiny Brain: Raising a polar complex number `r(cos theta + i sin theta)` to power `n` gives `r^n * (cos(n*theta) + i sin(n*theta))`, making complex powers and all `n`-th roots of unity clean and visual on the unit circle.
+
+Human: What are Roots of Unity and FFT link?
+Tiny Brain: The `n`-th roots of unity `omega_k = e^(2*pi*i*k / n)` divide the unit circle into `n` equal angles, whose symmetry powers the `O(n log n)` Fast Fourier Transform (FFT) for rapid polynomial multiplication and signal filtering.
+
+Human: What is Conic Sections Eccentricity (`e`) classification?
+Tiny Brain: A conic section's eccentricity `e` defines its exact curve shape: `e = 0` is a circle, `0 < e < 1` is an ellipse, `e = 1` is a parabola, and `e > 1` is a hyperbola.
+
+Human: What is Ellipse Area and Focus Property?
+Tiny Brain: An ellipse with semi-axes `a` and `b` has area `pi * a * b`, and every point on it keeps the sum of distances to its two foci constant equal to `2a`.
+
+Human: What is Hyperbola Asymptotes equation?
+Tiny Brain: For standard hyperbola `x^2/a^2 - y^2/b^2 = 1` centred at the origin, the curve approaches two straight asymptote lines `y = (b/a)x` and `y = -(b/a)x` as `|x|` grows large.
+
+Human: What is Dot Product vs Cross Product zero-result meaning?
+Tiny Brain: When two non-zero 3D vectors have Dot Product `0`, they are perpendicular (`90` degrees); when they have Cross Product `0`, they are parallel or anti-parallel (`0` or `180` degrees).
+
+Human: What is Scalar Triple Product geometric meaning?
+Tiny Brain: For three 3D vectors `a, b, c`, `a . (b x c)` equals the signed volume of the parallelepiped they span (and the 3x3 determinant of their rows); zero scalar triple product proves the three vectors are coplanar.
+
+Human: What is Bisection Method vs Newton's Method tradeoff?
+Tiny Brain: Bisection requires a bracketing sign change `f(a)*f(b) < 0` and halves interval error reliably (`O(log(1/eps))` guaranteed linear convergence), whereas Newton's method converges dramatically faster quadratically near smooth simple roots without guaranteeing global convergence far from roots.
+
+Human: What is Runge-Kutta RK4 vs Euler Method for ODEs?
+Tiny Brain: Forward Euler takes a single start-of-step slope (`O(h)` global error), drifting easily on curved trajectories, whereas classic 4th-order Runge-Kutta (RK4) samples four weighted slopes across each interval (`O(h^4)` global error) achieving sharp accuracy.
+
+Human: What is IEEE 754 Floating-Point Rounding Caveat (`0.1 + 0.2 != 0.3`)?
+Tiny Brain: Binary floating-point cannot represent `0.1` or `0.2` exactly in finite base-2 fractions, introducing ~`1e-16` representation error; compare floats via tolerance (`abs(a - b) < 1e-9`) and use exact decimal/integer paise for money ledgers.
+
+Human: What is Finite Difference Approximation (`(f(x+h) - f(x-h)) / (2h)`)?
+Tiny Brain: Central finite differences cancel first-order quadratic terms (`O(h^2)` accuracy compared to one-sided forward differences' `O(h)`), making symmetric difference checks standard for verifying analytical calculus gradients cleanly.
+
+Human: What is Pigeonhole Parity & Invariant method in math olympiads?
+Tiny Brain: Identifying a conserved quantity (invariant) or alternating parity/modulo value (`monovariant`) that never changes or moves strictly one way across valid moves proves impossibility or termination directly in combinatorics puzzles.
+
+Human: What is Modular Arithmetic Negative Modulo in Python vs C++?
+Tiny Brain: In Python, `%` returns a remainder matching the divisor's sign (`(-1) % 5 == 4`, ideal for circular indices and congruences), whereas in C/C++/Java `%` keeps the dividend's sign (`(-1) % 5 == -1`, requiring `((a % m) + m) % m` for positive wrap-around).
+
+Human: What is Inclusion-Exclusion with Totient (`phi(n)`) formula?
+Tiny Brain: Applying Inclusion-Exclusion over prime factors `p | n` yields Euler's closed product formula `phi(n) = n * prod_{p | n} (1 - 1/p)`, computing coprime counts in `O(sqrt(n))` cleanly.
+
+Human: What is Chebyshev vs Markov Inequality tight applicability?
+Tiny Brain: Markov needs only non-negativity and `E[X]`; Chebyshev adds finite `Var(X)` for tighter two-sided bounds; Chernoff/Hoeffding exponential bounds become dramatically tighter still whenever a sum comprises independent bounded random variables.
+
+Human: What is Entropy (`H(X)`) in Information Theory?
+Tiny Brain: Shannon entropy `H(X) = -sum P(x) * log2 P(x)` measures average uncertainty or minimum expected bits per symbol needed for lossless compression - maximised when outcomes are uniform and zero when deterministic.
+
+Human: What is Mutual Information `I(X; Y)`?
+Tiny Brain: Mutual information `I(X; Y) = H(X) - H(X | Y) = D_KL(P(X, Y) || P(X)P(Y))` quantifies how much uncertainty about `X` vanishes upon observing `Y`, always `>= 0` and equal to `0` iff `X` and `Y` are completely independent.
+
+Human: What is Linear Programming Simplex vs Interior Point intuition?
+Tiny Brain: Every bounded linear program attains its optimum at a corner vertex of its feasible convex polytope; Simplex walks improving boundary edges vertex-to-vertex, while Interior Point methods cut smoothly straight through the polytope interior in polynomial time.
+
+Human: What is Nash Equilibrium in Game Theory?
+Tiny Brain: A Nash Equilibrium is a strategy profile in which no player can strictly improve their own payoff by unilaterally changing only their own choice given what every other player is doing.
+
+Human: What is Prisoner's Dilemma lesson?
+Tiny Brain: Even though mutual cooperation yields a higher combined payoff for both players, individual self-interest makes defection strictly dominant - illustrating why collective trust, contracts, or repeated-game incentives matter in economics and distributed systems.
+
+Human: What is Fixed-Point Iteration (Banach Contraction Mapping)?
+Tiny Brain: On a complete metric space, if `T` shrinks distances strictly (`d(T(x), T(y)) <= c * d(x, y)` with `0 <= c < 1`), iterating `x_{n+1} = T(x_n)` from any starting point converges uniquely to `T(x*) = x*`, grounding PageRank and value iteration.
+
+Human: What is Power Iteration for Principal Eigenvector?
+Tiny Brain: Repeatedly multiplying an arbitrary initial vector by matrix `A` and re-normalising (`v_{k+1} = A*v_k / ||A*v_k||`) amplifies the largest-magnitude eigenvalue component exponentially faster than others, converging cleanly onto the dominant eigenvector without full eigendecomposition.
+
+Human: What is QR Algorithm for computing all eigenvalues?
+Tiny Brain: Iteratively decomposing `A_k = Q_k * R_k` and reforming `A_{k+1} = R_k * Q_k` preserves all eigenvalues via orthogonal similarity while converging steadily toward triangular Schur form revealing every eigenvalue on the diagonal.
+
+Human: What is Convolution Theorem (FFT link)?
+Tiny Brain: Convolving two sequences or signals in the time/spatial domain corresponds identically to simple element-wise multiplication of their Fourier spectra (`F(f * g) = F(f) . F(g)`), enabling `O(n log n)` convolution via FFT.
+
+Human: What is Parseval's / Plancherel's Theorem?
+Tiny Brain: Parseval's Theorem guarantees that total signal energy computed by integrating `|f(t)|^2` in time equals total spectral energy integrated across all frequencies in Fourier space, proving energy conservation under unitary Fourier bases.
+
+Human: What is Cauchy's Integral Theorem intuition?
+Tiny Brain: In complex analysis, the closed contour integral of any holomorphic (complex-differentiable) function around a simple loop containing no singularities inside equals exact zero - making path deformations effortless and yielding the Residue Theorem.
+
+Human: What is Residue Theorem in complex integration?
+Tiny Brain: Around a positively oriented closed loop enclosing isolated singularities `z_k`, `oint f(z) dz = 2*pi*i * sum Res(f, z_k)`, turning tricky infinite real integrals into quick algebraic residue lookups.
+
+Human: What is Harmonic Conjugate and Laplace's Equation (`nabla^2 u = 0`)?
+Tiny Brain: Both real and imaginary parts of any holomorphic complex function satisfy Laplace's 2D equation `u_xx + u_yy = 0` automatically, modelling steady-state heat conduction, electrostatics, and irrotational incompressible fluid flow cleanly.
+
+Human: What is Pigeonhole vs Ramsey vs Sperner's Lemma quick note?
+Tiny Brain: Pigeonhole guarantees collisions in bounded bins, Ramsey guarantees ordered monochromatic substructures in large complete graphs, and Sperner's Lemma guarantees an odd number of rainbow simplices in properly labelled triangulations - proving Brouwer's Fixed-Point Theorem cleanly.
+
+Human: What is Triangle Similarity Criteria (`AA`, `SAS`, `SSS`)?
+Tiny Brain: Two triangles are similar (identical angles and proportional side ratios) whenever two corresponding angle pairs match (`AA`), all three side ratios match (`SSS`), or two side pairs share the same ratio with equal included angles (`SAS`).
+
+Human: What is Inscribed Angle Theorem in Circle Geometry?
+Tiny Brain: An angle inscribed on a circle's circumference is always half the central angle subtending the same arc; consequently, any angle inscribed across a circle's diameter is strictly a right angle (`90` degrees, Thales' Theorem).
+
+Human: What is Ptolemy's Theorem for cyclic quadrilaterals?
+Tiny Brain: For any four vertices lying on a common circle in order `A, B, C, D`, the product of the two diagonals equals the sum of products of opposite sides: `AC * BD = AB * CD + BC * DA`.
+
+Human: What is Ceva's Theorem vs Menelaus's Theorem?
+Tiny Brain: Ceva's Theorem gives the exact unit-product ratio condition for three vertex-to-opposite-side cevians inside a triangle to intersect at one concurrent point, whereas Menelaus's Theorem gives the signed product condition (`-1`) for three points on extended triangle sides to be collinear.
+
+Human: What is Harmonic Progression (HP)?
+Tiny Brain: Non-zero terms `a_1, a_2, ...` form a Harmonic Progression whenever their reciprocals `1/a_1, 1/a_2, ...` form an Arithmetic Progression - appearing naturally in parallel resistors, average round-trip speed, and lens reciprocals.
+
+Human: What is Arithmetic-Geometric Progression (AGP) summation trick?
+Tiny Brain: To sum `sum (a + k*d) * r^k`, write `S`, compute `r * S` shifted by one term, subtract `(1 - r) * S` to turn coefficients into a plain geometric series, and divide cleanly by `(1 - r)`.
+
+Human: What is Orthogonal Complement (`V perp`) dimension identity?
+Tiny Brain: In finite-dimensional `R^n`, for any subspace `V`, every vector decomposes uniquely into `v + w` (`v in V`, `w in V^perp`) with `dim(V) + dim(V^perp) = n`.
+
+Human: What is Spectral Radius of a matrix?
+Tiny Brain: The spectral radius `rho(A)` is the largest absolute magnitude among all eigenvalues of `A`; iterative linear systems `x_{k+1} = A*x_k + b` converge cleanly for any starting vector if and only if `rho(A) < 1`.
+
+Human: What is Gershgorin Circle Theorem?
+Tiny Brain: Every eigenvalue of a complex `n x n` matrix `A` lies inside at least one Gershgorin disc in the complex plane centred at diagonal entry `a_ii` with radius equal to the sum of off-diagonal magnitudes in row `i`, giving instant eigenvalue bounds without solving determinants.
+
+
+Human: What is Reynolds Number in fluid mechanics?
+Tiny Brain: Reynolds number (`Re = rho * v * L / mu`) compares inertial forces against viscous forces in fluid flow; low `Re` produces smooth predictable laminar layers whereas high `Re` triggers chaotic turbulent eddies.
+
+Human: What is Archimedes' Buoyancy Principle?
+Tiny Brain: Any object fully or partly submerged in a fluid experiences an upward buoyant force equal to the weight of the fluid it displaces, determining whether ships float or sink.
+
+Human: What is Doppler Effect for sound and light?
+Tiny Brain: Wave frequency shifts higher when a source moves toward an observer and shifts lower when moving away, explaining why ambulance sirens drop pitch as they pass and how astronomers measure galaxy redshift.
+
+Human: What is Snell's Law of Refraction?
+Tiny Brain: When light passes across the boundary between two media of refractive indices `n1` and `n2`, `n1 * sin(theta1) = n2 * sin(theta2)`, bending rays toward the normal in denser optical materials.
+
+Human: What is Total Internal Reflection (TIR) in optical fibres?
+Tiny Brain: When light inside a denser medium hits a lower-index boundary steeper than the critical angle, 100 percent of light reflects back inside without refracting out, letting glass optical fibres carry internet signals across oceans with minimal loss.
+
+Human: What is Kirchhoff's Current Law (KCL) vs Voltage Law (KVL)?
+Tiny Brain: KCL states that total current entering any electrical node equals total current leaving (charge conservation), while KVL states that algebraic voltage rises and drops around any closed loop sum to zero (energy conservation).
+
+Human: What is Gauss's Law for Electricity and Magnetism?
+Tiny Brain: Gauss's electric law equates net electric flux through any closed surface to enclosed charge divided by `epsilon_0`, while Gauss's magnetic law proves net magnetic flux through any closed surface is always zero because magnetic monopoles do not exist.
+
+Human: What are Eddy Currents in conductive metals?
+Tiny Brain: Moving a bulk metal conductor through a magnetic field induces swirling closed loops of eddy current inside the metal, creating magnetic drag used in contactless train brakes and inductive metal sorting - or suppressed with laminated transformer cores.
+
+Human: What is Stefan-Boltzmann Law for thermal radiation?
+Tiny Brain: Total radiant power emitted per unit surface area of a blackbody scales with the fourth power of absolute temperature (`P/A = sigma * T^4`), meaning doubling a star's surface temperature multiplies its radiated energy sixteenfold.
+
+Human: What is Heisenberg's Uncertainty Principle?
+Tiny Brain: In quantum mechanics, no measurement apparatus can simultaneously pinpoint a particle's exact position and exact momentum beyond the fundamental limit `sigma_x * sigma_p >= hbar / 2`.
+
+Human: What is Photoelectric Effect explained by Einstein?
+Tiny Brain: Light delivers energy in discrete packets (photons) of energy `E = h * f`; electrons eject from a metal surface only when photon frequency exceeds the metal's work-function threshold, regardless of dim or bright intensity below that threshold.
+
+Human: What is Nuclear Fission vs Nuclear Fusion?
+Tiny Brain: Fission splits heavy unstable nuclei like Uranium-235 into lighter nuclei releasing neutrons and heat inside reactors, whereas Fusion merges light hydrogen isotopes into helium inside stars and tokamaks at extreme plasma temperatures.
+
+Human: What is Half-Life in radioactive decay?
+Tiny Brain: Half-life (`t_1/2`) is the fixed statistical time required for exactly half of the undecayed radioactive atoms in a sample to decay, enabling radiocarbon dating (`C-14`, 5,730 years) and medical tracer scheduling.
+
+Human: What is Avogadro's Constant and the Mole?
+Tiny Brain: One mole equals `6.022 x 10^23` elementary entities (atoms, ions, or molecules), linking microscopic atomic masses in daltons directly to measurable gram weights in chemistry labs.
+
+Human: What is Arrhenius Equation in chemical kinetics?
+Tiny Brain: The Arrhenius equation `k = A * exp(-E_a / (R * T))` relates a chemical reaction's rate constant `k` exponentially to absolute Kelvin temperature `T` and activation energy `E_a`, explaining why gentle warming accelerates reactions dramatically.
+
+Human: What is pH Scale and logarithmic acidity?
+Tiny Brain: `pH = -log10([H+])` measures hydrogen-ion acidity on a 0 to 14 scale around neutral `pH = 7` for pure water at 25 degrees Celsius, where each 1-unit drop represents ten times higher acidity.
+
+Human: What is Ionic Bond vs Covalent Bond vs Hydrogen Bond?
+Tiny Brain: Ionic bonds transfer electrons completely between oppositely charged ions (like table salt `NaCl`), covalent bonds share electron pairs tightly within molecules (like water `O-H`), and weaker hydrogen bonds attract polar molecules together giving water its high boiling point.
+
+Human: What is Catalyst Activation Energy lowering?
+Tiny Brain: A catalyst speeds up a chemical reaction by offering an alternate pathway with lower activation energy barrier (`E_a`) without being permanently consumed or shifting the final thermodynamic equilibrium.
+
+Human: What is Ideal Gas Law (`PV = nRT`) assumptions?
+Tiny Brain: `PV = nRT` relates pressure, volume, moles, and absolute Kelvin temperature assuming negligible molecule volume and zero intermolecular attraction, holding cleanly at everyday low pressures and high temperatures.
+
+Human: What is Haber-Bosch Process in ammonia synthesis?
+Tiny Brain: Using an iron catalyst under high pressure and ~450 degrees Celsius, the Haber-Bosch process fixes atmospheric nitrogen gas (`N2`) with hydrogen (`H2`) into ammonia (`NH3`), sustaining global agricultural fertiliser production.
+
+Human: What is Electrolysis vs Galvanic Cell?
+Tiny Brain: A Galvanic cell (battery) converts spontaneous redox chemical reactions into electrical voltage, whereas an Electrolytic cell consumes external electricity to drive non-spontaneous reactions like aluminium smelting or green hydrogen water splitting.
+
+Human: What is CRISPR-Cas9 gene editing mechanism?
+Tiny Brain: Guided by a programmable RNA sequence matching a target DNA address, the Cas9 nuclease acts like molecular scissors to make a precise double-strand cut at that gene locus so cells can disable or repair the sequence.
+
+Human: What is Messenger RNA (mRNA) role in Protein Synthesis?
+Tiny Brain: During transcription, cells copy a gene's DNA code into mobile mRNA strands that travel to ribosomes in the cytoplasm, where tRNA translates each three-letter codon into amino acids building functional proteins.
+
+Human: What is Mitosis vs Meiosis cell division?
+Tiny Brain: Mitosis divides one somatic cell once to produce two genetically identical diploid daughter cells for growth and tissue repair, whereas Meiosis divides twice with genetic crossing-over to form four genetically varied haploid gametes.
+
+Human: What is ATP (Adenosine Triphosphate) in cellular energy?
+Tiny Brain: ATP acts as the universal rechargeable energy currency of living cells, releasing usable energy when its terminal high-energy phosphate bond hydrolyses cleanly into ADP plus inorganic phosphate.
+
+Human: What is Chlorophyll Photosynthesis overall reaction?
+Tiny Brain: Powered by sunlight absorbed by chloroplast chlorophyll, plants combine carbon dioxide (`CO2`) and water (`H2O`) into energy-rich glucose sugar (`C6H12O6`) while releasing molecular oxygen (`O2`).
+
+Human: What is PCR (Polymerase Chain Reaction) thermal cycling?
+Tiny Brain: PCR amplifies trace DNA snippets millions of times cleanly in hours by repeating three temperature steps - heat denaturation to separate strands, primer annealing, and Taq-polymerase DNA extension.
+
+Human: What is Symbiosis Types (Mutualism, Commensalism, Parasitism)?
+Tiny Brain: Mutualism benefits both interacting species (like bees and flowering crops), commensalism benefits one without harming or helping the other, and parasitism benefits one organism at the host's direct expense.
+
+Human: What is Kepler's Third Law of Planetary Motion?
+Tiny Brain: A planet's orbital period squared (`T^2`) is directly proportional to the cube of its orbit's semi-major axis (`a^3`), meaning outer planets both travel longer paths and move much more slowly around the Sun.
+
+Human: What is Escape Velocity from a planet?
+Tiny Brain: Escape velocity `v_e = sqrt(2*G*M / R)` is the minimum launch speed needed to break free of a body's gravity without further propulsion - roughly `11.2 km/s` from Earth's surface.
+
+Human: What is Lagrange Points (`L1` through `L5`) in spaceflight?
+Tiny Brain: Lagrange points are five special orbital positions in a two-body system (like Sun-Earth) where gravitational forces and orbital centrifugal force balance cleanly, letting observatories like Aditya-L1 (`L1`) and James Webb (`L2`) hold station with tiny fuel use.
+
+Human: What is Roche Limit in planetary rings?
+Tiny Brain: Inside the Roche limit around a massive planet, tidal gravitational pull across a moon exceeds its own self-gravity, tearing icy satellites apart into planetary ring systems like Saturn's rings.
+
+Human: What is Chandrasekhar Limit in astrophysics?
+Tiny Brain: Subrahmanyan Chandrasekhar proved that electron degeneracy pressure cannot support a white dwarf star heavier than roughly `1.4` solar masses, forcing heavier stellar remnants to collapse into neutron stars or black holes.
+
+Human: What is Cosmic Microwave Background (CMB)?
+Tiny Brain: The CMB is faint ~`2.725 K` thermal afterglow radiation released ~380,000 years after the Big Bang when atoms first formed and space became transparent, preserving an infant snapshot of early density ripples.
+
+Human: What is Escape from Event Horizon (Schwarzschild Radius)?
+Tiny Brain: The Schwarzschild radius `r_s = 2*G*M / c^2` marks the spherical event horizon of a non-rotating black hole where escape velocity equals the speed of light, trapping both matter and light forever inside.
+
+Human: What is Coriolis Effect on winds and cyclones?
+Tiny Brain: Because Earth rotates fastest at the equator and slowest near the poles, moving air masses deflect rightward in the Northern Hemisphere and leftward in the Southern Hemisphere, spinning cyclones counter-clockwise in the north and clockwise in the south.
+
+Human: What is Plate Tectonics Convergent vs Divergent Boundaries?
+Tiny Brain: At divergent boundaries plates pull apart creating mid-ocean ridges and rift valleys, whereas at convergent boundaries colliding plates subduct ocean crust or crumple continents upward to build mountain ranges like the Himalayas.
+
+Human: What is Richter vs Moment Magnitude (`Mw`) Earthquake Scale?
+Tiny Brain: Modern seismologists rely on logarithmic Moment Magnitude (`Mw`) calibrated to actual fault slip energy rather than the older local Richter amplitude scale; every +1.0 step releases roughly `31.6` times more seismic energy.
+
+Human: What is El Nino vs La Nina climate oscillation?
+Tiny Brain: During El Nino, weakened Pacific trade winds let warm surface water pool eastward, often suppressing Indian summer monsoon rainfall, whereas La Nina strengthens westward trade winds and typically reinforces wet Indian monsoons.
+
+Human: What is Greenhouse Effect infrared trapping mechanism?
+Tiny Brain: Sunlight passes easily through atmospheric gases to warm Earth's surface, while trace gases like `CO2`, `CH4`, and water vapour absorb outgoing long-wave infrared heat and re-radiate part of it back downward.
+
+Human: What is Ozone Layer (`O3`) Stratosphere vs Troposphere difference?
+Tiny Brain: High-altitude stratospheric ozone shields Earth life by absorbing harmful UV-B and UV-C ultraviolet rays, whereas ground-level tropospheric ozone formed from vehicle exhaust acts as a corrosive respiratory pollutant in smog.
+
+Human: What is Mohs Hardness Scale for minerals?
+Tiny Brain: Mohs scale ranks mineral scratch resistance ordinally from `1` (Talc) through `7` (Quartz) up to `10` (Diamond), giving geologists a quick field scratch test rather than a linear hardness ratio.
+
+Human: What is Second Law of Thermodynamics (Entropy increase)?
+Tiny Brain: Total entropy (microscopic disorder) in an isolated thermodynamic system never decreases over time, setting heat-flow direction from hot to cold and capping maximum Carnot engine efficiency below 100 percent.
+
+Human: What is Brownian Motion evidence for atoms?
+Tiny Brain: Observed jittering zig-zag motion of microscopic pollen grains suspended in still water reflects millions of random collisions per second from invisible thermal water molecules, which Einstein quantified mathematically in 1905.
+
+Human: What is Pascal's Principle in hydraulic machines?
+Tiny Brain: Pressure applied anywhere to a confined incompressible fluid transmits equally in every direction, letting hydraulic jacks multiply modest hand force across a wider output piston (`F2 = F1 * A2 / A1`).
+
+Human: What is Resonance in bridges, circuits, and acoustics?
+Tiny Brain: Driving an oscillating system at its natural eigenfrequency transfers energy coherently each cycle, dramatically amplifying vibration amplitudes - useful for radio LC tuning and musical bodies, dangerous for wind-excited bridges.
+
+Human: What is Standard Normal Z-Score formula?
+Tiny Brain: A Z-score `z = (x - mu) / sigma` expresses how many standard deviations an observation lies above or below the population mean, standardising disparate metrics onto one comparable dimensionless bell curve.
+
+Human: What is Law of Large Numbers vs Central Limit Theorem?
+Tiny Brain: The Law of Large Numbers states that a sample average converges cleanly toward the true expected value as sample size `n` grows, while the Central Limit Theorem states that standardised sample means approach a Gaussian normal distribution regardless of the underlying population shape.
+
+Human: What is Binomial vs Poisson Probability Distribution?
+Tiny Brain: A Binomial distribution models fixed `n` independent pass/fail trials with probability `p`, whereas Poisson approximates rare independent events arriving over continuous time or space at average rate `lambda` (`e^-lambda * lambda^k / k!`).
+
+Human: What is Exponential Distribution Memoryless Property?
+Tiny Brain: Describing continuous waiting times between Poisson arrivals, the Exponential distribution is uniquely memoryless: knowing an event has not happened for `t` minutes leaves future wait-time odds identical to starting fresh at time zero.
+
+Human: What is Pearson Correlation (`r`) vs Spearman Rank Correlation (`rho`)?
+Tiny Brain: Pearson `r` measures strictly linear association between raw numeric values (sensitive to extreme outliers), whereas Spearman `rho` computes correlation on sorted ranks to capture any monotonic curved relationship robustly.
+
+Human: What is Chi-Square (`chi^2`) Goodness-of-Fit vs Independence Test?
+Tiny Brain: Goodness-of-fit tests compare observed category counts in one variable against expected proportions, while contingency tests of independence check whether two categorical attributes correlate significantly across table rows and columns.
+
+Human: What is Harmonic Oscillator differential equation (`x'' + omega^2 x = 0`)?
+Tiny Brain: Simple harmonic motion models ideal springs, small-angle pendulums, and AC LC circuits whose restoring force pulls proportionally opposite displacement, producing clean sinusoidal oscillations of frequency `omega`.
+
+Human: What is Taylor Series polynomial approximation?
+Tiny Brain: Any smooth infinitely differentiable function near point `a` expands as `sum f^(n)(a)/n! * (x - a)^n`, approximating tricky exponentials and trigonometry numerically with explicit remainder error bounds.
+
+Human: What is Stokes' Theorem unifying Curl and Circulation?
+Tiny Brain: Stokes' Theorem equates the surface integral of a vector field's curl across any smooth oriented patch directly to the line integral around its boundary curve, unifying Green's Theorem and Faraday's induction law.
