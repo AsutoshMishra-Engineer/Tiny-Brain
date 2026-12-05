@@ -535,34 +535,6 @@ body .tb-composer textarea:focus-visible { outline: none; }
   .tb-artifact-filename { max-width: 150px; }
 }
 
-/* ---------------------------------------------------------------- home starter chips */
-.tb-starters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-.tb-starter-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 5px 13px;
-  border-radius: var(--radius-full);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-secondary);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  text-align: left;
-  transition: border-color .15s var(--ease), color .15s var(--ease), background-color .15s var(--ease);
-}
-.tb-starter-chip:hover {
-  color: var(--color-primary);
-  border-color: var(--color-border-strong);
-  background: var(--color-muted-surface);
-}
-
 /* ---------------------------------------------------------------- animated thinking indicator */
 .tb-thinking {
   display: inline-flex;

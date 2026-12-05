@@ -1221,15 +1221,8 @@
       snippets.forEach((s) => container.appendChild(makeCodeBlock(s, guessLang(s), { prompt })));
     }
 
-    const HOME_STARTERS = [
-      "Compare Python vs JavaScript in a table",
-      "Explain UPI and NPCI simply",
-      "Write binary search in Python",
-      "Make an Excel sheet of 5 Indian rivers",
-    ];
-
-    // Clears the screen and shows only the welcome greeting (plus starter chips on fresh chats).
-    function resetChat(welcome, showStarters = true) {
+    // Clears the screen and shows only the welcome greeting.
+    function resetChat(welcome) {
       stopTyping();
       busy = false;
       sendBtn.disabled = false;
@@ -1239,27 +1232,10 @@
           <div class="tb-bubble bg-[var(--color-card-bg)] border border-[var(--color-border)] rounded-[24px] rounded-tl-sm p-5 max-w-xl shadow-[var(--color-card-shadow)]">
             <p class="tb-msg-name text-[12px] font-sans font-medium text-[var(--color-tertiary)] mb-1.5 tracking-wide">Tiny Brains</p>
             <p class="welcome-text font-serif text-[17px] leading-[26px] text-[var(--color-primary)]"></p>
-            <div class="tb-starters" hidden></div>
           </div>
         </div>
       `;
       chatBox.querySelector(".welcome-text").textContent = welcome;
-      if (showStarters) {
-        const box = chatBox.querySelector(".tb-starters");
-        box.hidden = false;
-        HOME_STARTERS.forEach((label) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "tb-starter-chip";
-          btn.textContent = label;
-          btn.addEventListener("click", () => {
-            if (busy) return;
-            promptInput.value = label;
-            sendMessage(label);
-          });
-          box.appendChild(btn);
-        });
-      }
     }
 
     // Clear starts a fresh conversation; earlier ones stay in the history drawer.
@@ -2352,7 +2328,7 @@
         renderBuckets();
       }
       sessionId = conv.id;
-      resetChat("Continuing an earlier conversation. Ask a follow-up any time.", false);
+      resetChat("Continuing an earlier conversation. Ask a follow-up any time.");
       let askedBefore = "";
       conv.messages.forEach((m) => {
         if (m.role === "user") { appendMessage("user", m.text); askedBefore = m.text; return; }
