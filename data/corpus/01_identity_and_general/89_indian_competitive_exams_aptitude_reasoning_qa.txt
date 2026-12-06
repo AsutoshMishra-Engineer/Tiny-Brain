@@ -1,0 +1,772 @@
+# Indian competitive exam prep: quantitative aptitude shortcuts, logical reasoning, exam English grammar and career guidance for JEE, NEET, CUET, CLAT, NDA, CA, UPSC, SSC, banking, GATE and CAT.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: What is the mental shortcut to find 15 percent of a number in aptitude exams?
+Tiny Brain: Find 10 percent by moving the decimal one place left, then add half of it to get 15 percent. For example, 10 percent of 640 is 64 and half of that is 32, so 15 percent of 640 is 96.
+
+Human: Which fraction to percentage equivalents should I memorise for SSC and bank exams?
+Tiny Brain: Learn 1/2 = 50, 1/3 = 33.33, 1/4 = 25, 1/6 = 16.67, 1/7 = 14.28, 1/8 = 12.5, 1/9 = 11.11, 1/11 = 9.09 and 1/12 = 8.33 percent. These let you turn percentage questions into quick fraction work, e.g. 37.5 percent is simply 3/8.
+
+Human: What is the formula for successive percentage change when a value rises and then falls?
+Tiny Brain: Use net change = a + b + ab/100, taking a decrease as a negative number. If a price rises 20 percent and then falls 10 percent, the net change is 20 - 10 - 200/100 = 8 percent increase.
+
+Human: If the price of sugar rises by 25 percent, by how much should a family cut consumption to keep spending the same?
+Tiny Brain: The reduction needed is r/(100 + r) x 100 percent. With r = 25 this gives 25/125 x 100 = 20 percent less consumption.
+
+Human: How do you calculate a town's population after a few years of percentage growth?
+Tiny Brain: Use P x (1 + r/100) raised to the power n, exactly like compound interest. A town of 10,000 growing at 10 percent a year becomes 10,000 x 1.1 x 1.1 = 12,100 after 2 years.
+
+Human: If A earns 25 percent more than B, by what percent does B earn less than A?
+Tiny Brain: B earns less by r/(100 + r) x 100 percent, because the base changes to A's salary. With r = 25 the answer is 25/125 x 100 = 20 percent.
+
+Human: How do you solve a pass marks question where one student scores 40 percent and fails by 20 marks while another scores 50 percent and gets 10 marks more than pass?
+Tiny Brain: The gap of 10 percent of maximum marks equals 20 + 10 = 30 marks, so maximum marks are 300. Pass marks are 40 percent of 300 plus 20, which is 140.
+
+Human: Is profit percent calculated on cost price or selling price in aptitude questions?
+Tiny Brain: Profit and loss percent are always calculated on the cost price unless the question says otherwise. If an item costs Rs.400 and sells for Rs.500, profit is Rs.100 and profit percent is 100/400 x 100 = 25 percent.
+
+Human: What is the quick formula for selling price when the cost price and profit percent are known?
+Tiny Brain: Selling price = CP x (100 + profit percent)/100, and for a loss use (100 - loss percent)/100. An item costing Rs.800 sold at 15 percent profit sells for 800 x 115/100 = Rs.920.
+
+Human: How do you find the gain of a dishonest shopkeeper who uses a 900 gram weight instead of 1 kg?
+Tiny Brain: Gain percent = error/(true value - error) x 100, where the error is the amount he cheats. Here he gives 900 grams for the price of 1000, so gain = 100/900 x 100 = 11.11 percent.
+
+Human: Two articles are sold at the same price, one at 10 percent gain and the other at 10 percent loss; what is the overall result?
+Tiny Brain: When two items have the same selling price with equal percent gain and loss, there is always a net loss of x squared/100 percent. With x = 10 the overall loss is 100/100 = 1 percent.
+
+Human: What is the difference between marked price and selling price in discount questions?
+Tiny Brain: Marked price is the price printed on the tag, and discount is always calculated on the marked price. A shirt marked Rs.1000 with a 20 percent discount sells for Rs.800.
+
+Human: What single discount is equal to successive discounts of 20 percent and 10 percent?
+Tiny Brain: Use a + b - ab/100, so 20 + 10 - 200/100 = 28 percent. Successive discounts are always less than their simple sum.
+
+Human: What discount percent does a buy 3 get 1 free offer give?
+Tiny Brain: You get 4 items for the price of 3, so 1 item out of 4 is free. The effective discount is 1/4 x 100 = 25 percent.
+
+Human: How do I find the marked price when a shopkeeper wants a profit even after giving a discount?
+Tiny Brain: Use MP = CP x (100 + profit percent)/(100 - discount percent). For CP Rs.600, a 20 percent profit and a 10 percent discount, MP = 600 x 120/90 = Rs.800.
+
+Human: What is the simple interest formula with a small worked example?
+Tiny Brain: Simple interest = P x R x T/100, where P is principal, R is rate per year and T is time in years. Rs.5000 at 8 percent for 3 years earns 5000 x 8 x 3/100 = Rs.1200.
+
+Human: At what simple interest rate does a sum double in 8 years?
+Tiny Brain: For doubling, interest equals the principal, so rate = 100/time. A sum doubles in 8 years at 100/8 = 12.5 percent simple interest.
+
+Human: What is the shortcut for the difference between compound and simple interest for 2 years?
+Tiny Brain: Difference = P x (R/100) squared. For Rs.10,000 at 10 percent, the 2-year difference is 10,000 x 0.01 = Rs.100.
+
+Human: What is the shortcut for the difference between compound and simple interest for 3 years?
+Tiny Brain: Difference = P x R squared x (300 + R)/100 cubed. For Rs.1000 at 10 percent this gives 1000 x 100 x 310/1,000,000 = Rs.31, which matches CI of Rs.331 minus SI of Rs.300.
+
+Human: What is the effective rate of compound interest over two years at r percent per year?
+Tiny Brain: Two years of compounding equals a single rate of 2r + r squared/100 percent. At 10 percent per year, the total two-year growth is 20 + 1 = 21 percent.
+
+Human: How do I handle half-yearly or quarterly compounding in compound interest questions?
+Tiny Brain: For half-yearly compounding, halve the rate and double the number of periods. For quarterly compounding, divide the rate by 4 and multiply the periods by 4, then use A = P x (1 + r/100) to the power n.
+
+Human: If a sum doubles in 5 years at compound interest, in how many years will it become 8 times?
+Tiny Brain: Under compound interest, if a sum becomes 2 times in n years, it becomes 2 to the power k times in k x n years. Since 8 is 2 cubed, it takes 3 x 5 = 15 years.
+
+Human: What is the rule of 72 for estimating doubling time of money?
+Tiny Brain: Divide 72 by the annual compound interest rate to estimate the years needed to double money. At 8 percent, money roughly doubles in 72/8 = 9 years.
+
+Human: How do I combine two ratios like A:B = 2:3 and B:C = 4:5 into A:B:C?
+Tiny Brain: Make the common term B equal by multiplying: A:B = 8:12 and B:C = 12:15. So A:B:C = 8:12:15.
+
+Human: How do you divide Rs.1200 between two friends in the ratio 3:5?
+Tiny Brain: Add the ratio parts to get 8, so one part is 1200/8 = Rs.150. The shares are 3 x 150 = Rs.450 and 5 x 150 = Rs.750.
+
+Human: How do you find the fourth proportional to 4, 6 and 8?
+Tiny Brain: If a:b = c:d, then d = b x c/a. The fourth proportional is 6 x 8/4 = 12.
+
+Human: What are mean proportional and third proportional with examples?
+Tiny Brain: The mean proportional of a and b is the square root of a x b, so for 4 and 9 it is 6. The third proportional of a and b is b squared/a, so for 4 and 6 it is 36/4 = 9.
+
+Human: Incomes of two people are in ratio 3:2 and expenses 5:3, and each saves Rs.2000; how do I find their incomes?
+Tiny Brain: Write incomes as 3x and 2x and expenses as 5y and 3y, so 3x - 5y = 2000 and 2x - 3y = 2000. Solving gives y = 2000 and x = 4000, so incomes are Rs.12,000 and Rs.8,000.
+
+Human: How is profit shared in a partnership when partners invest for different time periods?
+Tiny Brain: Profit is shared in the ratio of capital x time for each partner. If A invests Rs.5000 for 12 months and B invests Rs.6000 for 10 months, both have 60,000 units, so they share equally.
+
+Human: How do you handle a partner who adds more capital halfway through the year?
+Tiny Brain: Add the capital x months for each period separately. If A puts Rs.10,000 for 6 months and then Rs.15,000 for the next 6 months, A's share units are 60,000 + 90,000 = 1,50,000.
+
+Human: In partnership aptitude questions, how is a working partner's salary handled before sharing profit?
+Tiny Brain: First subtract the working partner's salary or commission from the total profit. The remaining profit is then divided in the capital x time ratio, and the working partner gets salary plus share.
+
+Human: What is the shortcut for the average of consecutive numbers?
+Tiny Brain: The average of any set of consecutive numbers is (first + last)/2. The average of 1 to 50 is (1 + 50)/2 = 25.5.
+
+Human: What are the averages of the first n natural, odd and even numbers?
+Tiny Brain: The average of the first n natural numbers is (n + 1)/2. The average of the first n odd numbers is n, and the average of the first n even numbers is n + 1.
+
+Human: The average weight of 8 people rises by 2.5 kg when a 65 kg person is replaced; what is the new person's weight?
+Tiny Brain: New weight = old weight + number of people x increase in average. So it is 65 + 8 x 2.5 = 85 kg.
+
+Human: A batsman scores 87 in his 17th innings and his average rises by 3; what is his new average?
+Tiny Brain: Let the old average be x, so 16x + 87 = 17(x + 3), giving x = 36. The new average is 36 + 3 = 39.
+
+Human: How do I find the combined average of two classes with different sizes?
+Tiny Brain: Use a weighted average: total of all marks divided by total students. If 30 students average 60 and 20 students average 70, the combined average is (1800 + 1400)/50 = 64.
+
+Human: Present ages of two people are in ratio 3:4 and after 5 years will be 4:5; how do I find their ages?
+Tiny Brain: Write ages as 3x and 4x, then (3x + 5)/(4x + 5) = 4/5, which gives x = 5. Their present ages are 15 and 20 years.
+
+Human: A father is 3 times as old as his son and after 10 years he will be twice as old; what are their ages?
+Tiny Brain: Let the son be S, so the father is 3S and 3S + 10 = 2(S + 10). This gives S = 10, so the son is 10 and the father is 30.
+
+Human: What is a quick strategy for solving problems on ages in SSC exams?
+Tiny Brain: Always take the present age as the variable and shift every condition to the present before forming equations. Then check options by substitution, which is often faster than solving.
+
+Human: What is the rule of alligation for mixing two grades of rice?
+Tiny Brain: Quantity of cheaper : quantity of dearer = (dearer price - mean price) : (mean price - cheaper price). To mix Rs.20 and Rs.30 rice to get Rs.24 per kg, the ratio is (30 - 24):(24 - 20) = 6:4 = 3:2.
+
+Human: How do you use alligation to mix milk with water to reach a target price?
+Tiny Brain: Treat water as costing Rs.0 and apply the alligation cross. If milk costs Rs.40 per litre and the mixture should cost Rs.32, milk : water = (32 - 0):(40 - 32) = 32:8 = 4:1.
+
+Human: What is the formula when some liquid is repeatedly taken out and replaced with water?
+Tiny Brain: Remaining pure liquid = initial quantity x (1 - x/V) to the power n, where x is the amount removed each time and V is the total volume. From 40 litres of milk, replacing 4 litres twice leaves 40 x 0.9 x 0.9 = 32.4 litres of milk.
+
+Human: Two alloys have gold to copper in ratios 2:3 and 3:7; what is the ratio when equal weights are melted together?
+Tiny Brain: In 1 kg of each, gold is 2/5 = 0.4 and 3/10 = 0.3 kg, and copper is 0.6 and 0.7 kg. The mix has 0.7 kg gold and 1.3 kg copper, so the ratio is 7:13.
+
+Human: A can finish a work in 10 days and B in 15 days; how long will they take together?
+Tiny Brain: Add their one-day work: 1/10 + 1/15 = 5/30 = 1/6. Together they finish in 6 days.
+
+Human: What is the LCM method for time and work problems?
+Tiny Brain: Take the total work as the LCM of the individual days and find each person's daily units. If A takes 12 days and B 18 days, total work is 36 units, A does 3 and B does 2 per day, so together they need 36/5 = 7.2 days.
+
+Human: What is the M1D1H1/W1 = M2D2H2/W2 formula in work problems?
+Tiny Brain: It says men x days x hours per day per unit of work stays constant. If 10 men finish a job in 12 days, then 15 men finish it in 10 x 12/15 = 8 days.
+
+Human: A and B together finish a job in 8 days and A alone takes 12 days; how long will B alone take?
+Tiny Brain: B's one-day work is 1/8 - 1/12 = 1/24. So B alone takes 24 days.
+
+Human: A is twice as efficient as B and together they finish in 12 days; how long does A alone take?
+Tiny Brain: Efficiency ratio A:B = 2:1, so together they do 3 units a day and the work is 36 units. A alone needs 36/2 = 18 days.
+
+Human: How are wages divided when two workers complete a job together?
+Tiny Brain: Wages are shared in the ratio of work done, which equals the ratio of efficiencies. If A takes 10 days and B 15 days, efficiencies are 3:2, so Rs.1500 is split as Rs.900 and Rs.600.
+
+Human: A takes 4 days and B 6 days for a job, and they work on alternate days starting with A; when is it done?
+Tiny Brain: Take work as 12 units, so A does 3 and B does 2 units a day, making 5 units every 2 days. After 4 days 10 units are done, and A finishes the last 2 units in 2/3 of a day, so the total is 4 and 2/3 days.
+
+Human: How are emptying pipes handled in pipes and cisterns questions?
+Tiny Brain: Filling pipes add positive work and emptying pipes or leaks add negative work. If pipe A fills a tank in 10 hours and pipe B empties it in 15 hours, together they fill 1/10 - 1/15 = 1/30 per hour, so 30 hours.
+
+Human: A pipe fills a tank in 6 hours but takes 8 hours because of a leak; how long will the leak take to empty the full tank?
+Tiny Brain: The leak's rate is 1/6 - 1/8 = 1/24 of the tank per hour. So the leak alone empties the full tank in 24 hours.
+
+Human: Pipes A and B fill a tank in 12 and 15 hours while pipe C empties it in 20 hours; how long with all three open?
+Tiny Brain: Net rate = 1/12 + 1/15 - 1/20 = 5/60 + 4/60 - 3/60 = 6/60 = 1/10. The tank fills in 10 hours.
+
+Human: How do I convert km per hour to metres per second quickly?
+Tiny Brain: Multiply km/h by 5/18 to get m/s, and multiply m/s by 18/5 to get km/h. For example, 72 km/h = 72 x 5/18 = 20 m/s.
+
+Human: What is the average speed formula when equal distances are covered at two different speeds?
+Tiny Brain: Average speed = 2xy/(x + y), which is the harmonic mean, not the simple average. Going at 40 km/h and returning at 60 km/h gives 2 x 40 x 60/100 = 48 km/h.
+
+Human: When do I add speeds and when do I subtract them in relative speed questions?
+Tiny Brain: Add the speeds when two objects move in opposite directions, and subtract them when they move in the same direction. Then time to meet or overtake = gap distance/relative speed.
+
+Human: A boy walking at 4 km/h reaches school 10 minutes late and at 5 km/h reaches 5 minutes early; how far is the school?
+Tiny Brain: Distance = (product of speeds x time difference)/difference of speeds. The time difference is 15 minutes = 1/4 hour, so distance = 4 x 5 x 1/4/1 = 5 km.
+
+Human: How long does a 150 metre train running at 54 km/h take to pass a pole?
+Tiny Brain: To pass a pole the train covers only its own length. 54 km/h is 15 m/s, so time = 150/15 = 10 seconds.
+
+Human: How do you find the time a train takes to cross a platform?
+Tiny Brain: The train must cover its own length plus the platform length. A 200 m train at 20 m/s crossing a 300 m platform takes (200 + 300)/20 = 25 seconds.
+
+Human: How long do two trains moving towards each other take to cross completely?
+Tiny Brain: Time = sum of lengths/sum of speeds. Trains of 100 m and 150 m at 10 m/s and 15 m/s cross in 250/25 = 10 seconds.
+
+Human: How long does a faster train take to overtake a slower train moving in the same direction?
+Tiny Brain: Time = sum of lengths/difference of speeds. Trains of 120 m and 180 m at 20 m/s and 15 m/s need 300/5 = 60 seconds.
+
+Human: How do I find the speed of the boat and the stream from downstream and upstream speeds?
+Tiny Brain: Boat speed in still water = (downstream + upstream)/2, and stream speed = (downstream - upstream)/2. If downstream is 15 km/h and upstream is 9 km/h, the boat is 12 km/h and the stream is 3 km/h.
+
+Human: A boat goes 24 km downstream and returns with still water speed 10 km/h and stream 2 km/h; what is the total time?
+Tiny Brain: Downstream speed is 12 km/h and upstream speed is 8 km/h. Total time = 24/12 + 24/8 = 2 + 3 = 5 hours.
+
+Human: When do runners on a circular track first meet again at the starting point?
+Tiny Brain: They meet at the start after the LCM of their individual lap times. If one takes 4 minutes and the other 6 minutes per lap, they meet at the start after 12 minutes.
+
+Human: Is 1 a prime number, and which is the only even prime, for aptitude tests?
+Tiny Brain: 1 is neither prime nor composite because it has only one factor. 2 is the only even prime number, and there are 25 primes below 100.
+
+Human: How do I find the unit digit of a large power like 7 raised to 23 using cyclicity?
+Tiny Brain: The unit digits of powers of 7 repeat in a cycle of 4: 7, 9, 3, 1. Divide the power by 4, and since 23 leaves remainder 3, the unit digit is the third in the cycle, which is 3.
+
+Human: How do I count the total number of factors of a number like 72?
+Tiny Brain: Write the prime factorisation, add 1 to each power and multiply. Since 72 = 2 cubed x 3 squared, it has (3 + 1)(2 + 1) = 12 factors.
+
+Human: How do I find the number of trailing zeros in 100 factorial?
+Tiny Brain: Count the factors of 5 by adding 100/5, 100/25, 100/125 and so on, ignoring remainders. That gives 20 + 4 = 24 trailing zeros.
+
+Human: What is the remainder shortcut for a product divided by a number?
+Tiny Brain: The remainder of a product equals the product of individual remainders, taken again with the same divisor. For 17 x 23 divided by 5, the remainders are 2 and 3, and 6 leaves remainder 1, so the answer is 1.
+
+Human: What are the divisibility rules for 3 and 9?
+Tiny Brain: A number is divisible by 3 if the sum of its digits is divisible by 3, and by 9 if the digit sum is divisible by 9. For 7245, the digit sum is 18, so it is divisible by both 3 and 9.
+
+Human: What are the divisibility rules for 4 and 8?
+Tiny Brain: A number is divisible by 4 if its last two digits form a multiple of 4, and by 8 if its last three digits form a multiple of 8. So 31,824 is divisible by 8 because 824 = 8 x 103.
+
+Human: What is the divisibility test for 11 with an example?
+Tiny Brain: Find the difference between the sum of digits in odd places and the sum in even places, and the number is divisible by 11 if this difference is 0 or a multiple of 11. For 918082, the sums are 25 and 3, the difference is 22, so it is divisible by 11.
+
+Human: Is there a quick divisibility test for 7?
+Tiny Brain: Double the last digit and subtract it from the rest of the number, repeating until the number is small. For 343, 34 - 6 = 28, which is divisible by 7, so 343 is too.
+
+Human: How do I test divisibility by composite numbers like 6, 12 or 15?
+Tiny Brain: Split the number into co-prime factors and check each rule. A number is divisible by 6 if divisible by 2 and 3, by 12 if divisible by 3 and 4, and by 15 if divisible by 3 and 5.
+
+Human: The HCF of two numbers is 6, the LCM is 72 and one number is 24; what is the other?
+Tiny Brain: For two numbers, HCF x LCM = product of the numbers. So the other number is 6 x 72/24 = 18.
+
+Human: How do you find the HCF and LCM of fractions?
+Tiny Brain: HCF of fractions = HCF of numerators/LCM of denominators. LCM of fractions = LCM of numerators/HCF of denominators.
+
+Human: What is the largest number that divides 43, 91 and 183 leaving the same remainder?
+Tiny Brain: Take the HCF of the differences between the numbers: 48, 92 and 140. Their HCF is 4, and each number leaves remainder 3 when divided by 4.
+
+Human: What is the smallest number that leaves remainder 3 when divided by 4, 6 and 8?
+Tiny Brain: Find the LCM of the divisors and add the common remainder. LCM of 4, 6 and 8 is 24, so the number is 24 + 3 = 27.
+
+Human: Three bells ring at intervals of 6, 8 and 12 minutes; when will they ring together again?
+Tiny Brain: They ring together after the LCM of the intervals. The LCM of 6, 8 and 12 is 24, so after 24 minutes.
+
+Human: What is the trick for squaring a number that ends in 5?
+Tiny Brain: Multiply the tens part by the next number and write 25 after it. For 65 squared, 6 x 7 = 42, so the answer is 4225.
+
+Human: How do I square numbers close to 100 mentally?
+Tiny Brain: Subtract the deficit from the number for the first part, and write the square of the deficit as two digits after it. For 97 squared, 97 - 3 = 94 and 3 squared is 09, so the answer is 9409.
+
+Human: How do I square numbers close to 50 quickly?
+Tiny Brain: Add the difference from 50 to 25 for the first two digits, and write the square of the difference as the last two digits. So 52 squared is 2704 and 48 squared is 2304.
+
+Human: How do I find the cube root of a perfect cube like 12167 quickly?
+Tiny Brain: The last digit of the cube gives the last digit of the root, using 1-1, 2-8, 3-7, 4-4, 5-5, 6-6, 7-3, 8-2, 9-9, 0-0. For 12167, the last digit 7 gives 3, and 12 lies between 2 cubed and 3 cubed, so the root is 23.
+
+Human: How can I tell quickly that a number is not a perfect square?
+Tiny Brain: A perfect square never ends in 2, 3, 7 or 8, and never ends in an odd number of zeros. So 4,587 and 1,000 cannot be perfect squares.
+
+Human: What is the shortcut to multiply a two-digit number by 11?
+Tiny Brain: Write the two digits apart and put their sum in the middle, carrying over if the sum is 10 or more. For 43 x 11 the answer is 473, and for 78 x 11 it is 858.
+
+Human: How do I rationalise the denominator of 1 divided by (root 3 + root 2)?
+Tiny Brain: Multiply the top and bottom by the conjugate, root 3 - root 2. The denominator becomes 3 - 2 = 1, so the answer is root 3 - root 2.
+
+Human: How do I compare surds like the cube root of 3 and the square root of 2?
+Tiny Brain: Raise both to a common power, using the LCM of the root orders, here 6. The cube root of 3 to the power 6 is 9 and the square root of 2 to the power 6 is 8, so the cube root of 3 is larger.
+
+Human: Which laws of indices are used most in simplification questions?
+Tiny Brain: The main laws are a^m x a^n = a^(m+n), a^m / a^n = a^(m-n), (a^m)^n = a^(mn), and a^0 = 1. Also a^(-n) = 1/a^n, and a^(1/n) is the nth root of a.
+
+Human: What is the fundamental counting principle in permutations?
+Tiny Brain: If one task can be done in m ways and another independent task in n ways, both together can be done in m x n ways. With 3 shirts and 4 trousers you can make 3 x 4 = 12 outfits.
+
+Human: In how many ways can the letters of ORANGE be arranged so that the vowels come together?
+Tiny Brain: Treat the vowels O, A, E as one block, giving 4 units to arrange in 4 factorial = 24 ways. The vowels can be arranged inside the block in 3 factorial = 6 ways, so the answer is 24 x 6 = 144.
+
+Human: How many handshakes happen if 10 people each shake hands once with every other person?
+Tiny Brain: Each handshake is a selection of 2 people, so the count is 10C2 = 10 x 9/2 = 45 handshakes.
+
+Human: What is the formula for the number of diagonals in a polygon?
+Tiny Brain: A polygon with n sides has n(n - 3)/2 diagonals. An octagon has 8 x 5/2 = 20 diagonals.
+
+Human: How do I choose a committee with at least one woman from 4 men and 3 women?
+Tiny Brain: Use total selections minus selections with no woman. For a committee of 3, that is 7C3 - 4C3 = 35 - 4 = 31 ways.
+
+Human: What is the probability of getting a sum of 7 when two dice are thrown?
+Tiny Brain: There are 36 outcomes, and six give a sum of 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). So the probability is 6/36 = 1/6.
+
+Human: What is the probability of at least one head when a coin is tossed 3 times?
+Tiny Brain: Use 1 minus the probability of no heads. The chance of all tails is 1/8, so the answer is 1 - 1/8 = 7/8.
+
+Human: What is the probability of drawing a king or a heart from a pack of 52 cards?
+Tiny Brain: Add the separate probabilities and subtract the overlap, the king of hearts. That gives 4/52 + 13/52 - 1/52 = 16/52 = 4/13.
+
+Human: A bag has 3 red and 2 blue balls; what is the probability of drawing 2 red balls without replacement?
+Tiny Brain: Multiply the chances for each draw while reducing the counts. The answer is 3/5 x 2/4 = 6/20 = 3/10.
+
+Human: How do I convert odds in favour into a probability?
+Tiny Brain: If the odds in favour are a:b, the probability is a/(a + b). Odds of 3:2 in favour mean a probability of 3/5.
+
+Human: What are the area and circumference formulas of a circle for mensuration?
+Tiny Brain: Area of a circle is pi r squared and circumference is 2 pi r. For r = 7 cm with pi = 22/7, the area is 154 square cm and the circumference is 44 cm.
+
+Human: What are the volume and curved surface area formulas of a cylinder?
+Tiny Brain: Volume of a cylinder is pi r squared h and curved surface area is 2 pi r h. Total surface area is 2 pi r (r + h), which adds the two circular ends.
+
+Human: What are the volume and slant height formulas of a cone?
+Tiny Brain: Volume of a cone is (1/3) pi r squared h, and slant height l is the square root of r squared + h squared. Curved surface area is pi r l.
+
+Human: What are the volume and surface area formulas of a sphere and a hemisphere?
+Tiny Brain: A sphere has volume (4/3) pi r cubed and surface area 4 pi r squared. A solid hemisphere has volume (2/3) pi r cubed and total surface area 3 pi r squared.
+
+Human: What is the formula for the longest diagonal of a cuboid and a cube?
+Tiny Brain: The diagonal of a cuboid is the square root of l squared + b squared + h squared. For a cube of side a, the diagonal is a times root 3.
+
+Human: How do I use Heron's formula to find the area of a triangle with sides 3, 4 and 5?
+Tiny Brain: Find the semi-perimeter s = (a + b + c)/2, then area = square root of s(s - a)(s - b)(s - c). Here s = 6, so area = square root of 6 x 3 x 2 x 1 = 6 square units.
+
+Human: What is the area formula for an equilateral triangle?
+Tiny Brain: Area of an equilateral triangle = (root 3/4) x a squared, and its height is (root 3/2) x a. For side 4 cm, the area is 4 root 3 square cm.
+
+Human: What are the area formulas for a trapezium and a rhombus?
+Tiny Brain: Area of a trapezium = (1/2) x sum of parallel sides x height. Area of a rhombus = (1/2) x d1 x d2, where d1 and d2 are the diagonals.
+
+Human: If the radius of a circle increases by 10 percent, by what percent does its area increase?
+Tiny Brain: Area depends on radius squared, so use successive change 10 + 10 + 100/100 = 21 percent. The same idea works for the area of a square when its side changes.
+
+Human: How do I find the area of a path around a rectangular garden?
+Tiny Brain: Subtract the garden area from the outer rectangle area, where the outer sides are length + 2w and breadth + 2w for path width w. For a 20 m by 10 m garden with a 1 m path, the path area is 22 x 12 - 20 x 10 = 64 square metres.
+
+Human: What are the best tips for data interpretation sets in bank and CAT exams?
+Tiny Brain: Read the units, totals and footnotes before calculating, and use approximation because options are usually spread apart. Pick the easiest questions in each set first and use fraction-percent equivalents to avoid long division.
+
+Human: How do I read a pie chart given in degrees in a DI question?
+Tiny Brain: A sector's value is (its angle/360) x the total. If the total budget is Rs.72,000 and education gets 90 degrees, education gets 90/360 x 72,000 = Rs.18,000.
+
+Human: How do I quickly estimate percentage growth between two years in a DI table?
+Tiny Brain: Growth percent = (new - old)/old x 100, and you can compare it to easy fractions. If sales go from 240 to 300, the growth is 60/240 = 1/4 = 25 percent.
+
+Human: What is the VBODMAS rule in SSC simplification questions?
+Tiny Brain: VBODMAS gives the order: Vinculum (bar), Brackets, Of, Division, Multiplication, Addition and Subtraction. "Of" means multiplication but is done before ordinary division, so 1/2 of 8 / 2 is 4 / 2 = 2.
+
+Human: How should I solve approximation questions in bank prelims?
+Tiny Brain: Round each number to the nearest easy value, such as 49.8 to 50 or 1001 to 1000, and then calculate. Check the options to decide how much rounding is safe, because close options need more accuracy.
+
+Human: How do I solve the quadratic inequality questions comparing x and y in IBPS exams?
+Tiny Brain: Solve each equation for its two roots, then compare every root of x with every root of y. If all x roots are bigger, x > y, and if the roots overlap in both directions, the relationship cannot be established.
+
+Human: What is the shortcut for the sum of the first n natural numbers, squares and cubes?
+Tiny Brain: Sum of the first n natural numbers is n(n + 1)/2, sum of squares is n(n + 1)(2n + 1)/6, and sum of cubes is [n(n + 1)/2] squared. For n = 10 they are 55, 385 and 3025.
+
+Human: What is the speed formula for a person who covers two parts of a journey at different speeds for different times?
+Tiny Brain: Average speed is always total distance divided by total time. If someone drives 2 hours at 60 km/h and 1 hour at 30 km/h, the average is 150/3 = 50 km/h.
+
+Human: How do I solve a problem where a cost changes in ratio and I need the new total quickly?
+Tiny Brain: Multiply the old value by the new ratio over the old ratio. If fees of Rs.6000 increase in ratio 5:6, the new fee is 6000 x 6/5 = Rs.7200.
+
+Human: What does it mean when a sum of money at simple interest amounts to two different values after two different times?
+Tiny Brain: The difference between the two amounts is the interest for the difference in years. If it becomes Rs.1200 in 2 years and Rs.1300 in 3 years, interest is Rs.100 a year and the principal is 1200 - 200 = Rs.1000.
+
+Human: What is a seating arrangement question and how do I start solving one?
+Tiny Brain: A seating arrangement question asks you to place people in a line, circle or table using clues. Start with clues that fix a definite position, draw the layout, and keep two or three possible cases side by side until a later clue removes the wrong ones.
+
+Human: In a linear seating arrangement facing north, how do left and right work?
+Tiny Brain: When people face north, your left is their left and your right is their right. When they face south, their left is your right, so always mark the facing direction first.
+
+Human: In circular seating facing the centre, which way is to the left?
+Tiny Brain: When people face the centre, a person's left is clockwise and the right is anticlockwise. If they face outward, it reverses, so left becomes anticlockwise.
+
+Human: How do I approach floor-based puzzles in bank reasoning sections?
+Tiny Brain: Draw a vertical table with the lowest floor at the bottom, usually floor 1, unless the question says otherwise. Fill fixed clues first, then use phrases like "immediately above" and "only two floors between" to narrow the cases.
+
+Human: How do I solve scheduling puzzles with months or days of the week?
+Tiny Brain: Make a table with the months or days in order as rows and the people or events as columns. Note that "before" and "after" may not mean immediately, so leave gaps until a clue fixes them.
+
+Human: What is the general method to crack any reasoning puzzle under time pressure?
+Tiny Brain: List the variables, draw a grid, and use definite clues before conditional ones. If a puzzle has more than two branching cases after a minute, move to another set and return later.
+
+Human: What is an implicit assumption in statement and assumption questions?
+Tiny Brain: An assumption is something the speaker takes for granted without stating it, and it must be needed for the statement to make sense. For "Use Brand X toothpaste for whiter teeth", an implicit assumption is that people care about white teeth.
+
+Human: How do I avoid wrong answers in statement and assumption questions?
+Tiny Brain: Reject options that repeat the statement, use extreme words like "only" or "always", or bring in outside facts. Accept an assumption only if the statement would fail without it.
+
+Human: How do I decide whether an argument is strong or weak in reasoning?
+Tiny Brain: A strong argument is directly related to the question, important, and backed by a valid reason. Arguments based on feelings, examples alone, or extreme claims are usually weak.
+
+Human: What is a course of action question and how is it judged?
+Tiny Brain: A course of action is a practical step that solves or reduces the problem in the statement. It should be realistic and proportionate, so actions like banning something entirely or punishing everyone are usually rejected.
+
+Human: How do I identify cause and effect between two statements?
+Tiny Brain: Check which event happened first and whether one logically leads to the other. If both are results of a common third cause, the answer is that they are effects of a common cause, and if unrelated, they are independent causes or effects.
+
+Human: How are inference questions marked as definitely true, probably true or data inadequate?
+Tiny Brain: Definitely true means it follows directly from the passage, and probably true means it is likely but not certain. Data inadequate means the passage gives no basis to decide, and you must not use outside knowledge.
+
+Human: How do I solve input-output machine questions in bank exams?
+Tiny Brain: Compare the input with step 1 and step 2 to spot the rule, such as sorting words alphabetically from the left or numbers in descending order from the right. Once you know how many elements move per step, you can find any step or the total steps directly.
+
+Human: If a student is 7th from the top and 12th from the bottom of a class, how many students are there?
+Tiny Brain: Total = rank from top + rank from bottom - 1. So the class has 7 + 12 - 1 = 18 students.
+
+Human: How do I solve ranking problems where two people interchange their positions in a row?
+Tiny Brain: After swapping, each person's new position tells you the other's old position. If A is 10th from the left and B is 15th from the right, and after swapping A is 18th from the left, then B was 18th from the left and the row has 18 + 15 - 1 = 32 people.
+
+Human: How do I compare heights or marks of five people from order clues?
+Tiny Brain: Write each clue as an inequality like A > B and combine them into one chain from highest to lowest. Keep uncertain people as branches until a clue fixes their place.
+
+Human: How do I choose the right Venn diagram for three related categories?
+Tiny Brain: Check whether each pair is fully inside, partly overlapping, or completely separate. For "doctors, women, mothers", mothers lie inside women, and doctors overlap with both.
+
+Human: In a group 40 people like tea, 30 like coffee and 10 like both; how many like at least one drink?
+Tiny Brain: Use n(A or B) = n(A) + n(B) - n(A and B). So 40 + 30 - 10 = 60 people like at least one drink.
+
+Human: What types of relationships appear in analogy questions?
+Tiny Brain: Common types are worker and tool, product and raw material, part and whole, animal and young one, and country and capital. For example, Carpenter : Saw as Tailor : Needle, since each is a worker and tool.
+
+Human: How do I solve letter analogy questions using alphabet positions?
+Tiny Brain: Write the position of each letter, like A = 1 and Z = 26, and find the change between letters. The reverse position of a letter is 27 minus its position, so A pairs with Z and C pairs with X.
+
+Human: What is the EJOTY trick for remembering letter positions?
+Tiny Brain: E, J, O, T and Y are at positions 5, 10, 15, 20 and 25. Using these anchors you can find any letter position in a second, e.g. R is 3 after O, so it is 18.
+
+Human: How do I solve classification or odd one out questions?
+Tiny Brain: Find the common property shared by most options, such as category, use, number property or letter pattern. The one that does not share it is the odd one, e.g. among 9, 25, 49 and 63, the number 63 is odd because the rest are perfect squares.
+
+Human: How do I solve number analogy questions like 3 : 27 :: 4 : ?
+Tiny Brain: Test simple operations such as squares, cubes, doubling and adding a constant. Since 27 is 3 cubed, the answer is 4 cubed = 64.
+
+Human: What changes in the mirror image of a word or figure?
+Tiny Brain: A mirror placed on the right side swaps left and right but keeps top and bottom the same. Letters like A, H, I, M, O, T, U, V, W, X and Y look unchanged in a vertical mirror.
+
+Human: How is a water image different from a mirror image in reasoning?
+Tiny Brain: A water image flips a figure upside down, swapping top and bottom while keeping left and right. Capital letters like B, C, D, E, H, I, K, O and X look the same in a water image.
+
+Human: A cube painted on all faces is cut into 64 small cubes; how many have 3, 2, 1 or 0 painted faces?
+Tiny Brain: Here n = 4 cuts per edge, so 3 faces painted = 8, 2 faces = 12(n - 2) = 24, 1 face = 6(n - 2) squared = 24, and none = (n - 2) cubed = 8. Together they add up to 64.
+
+Human: How do I find the opposite face of a dice from two of its positions?
+Tiny Brain: Find the face common to both views, then go clockwise from it in each view and match the remaining faces in order. Faces that match in position are opposite each other.
+
+Human: What is a standard dice and which faces are opposite?
+Tiny Brain: On a standard dice, opposite faces add up to 7. So 1 is opposite 6, 2 is opposite 5, and 3 is opposite 4.
+
+Human: What are the answer options in data sufficiency questions?
+Tiny Brain: Usually you choose whether statement I alone, statement II alone, either alone, both together, or neither is enough to answer. You only need to decide sufficiency, so stop calculating once you know a unique answer is possible.
+
+Human: What common mistakes should I avoid in data sufficiency questions?
+Tiny Brain: Do not use information from statement I while checking statement II alone, and do not assume facts not given. Also remember that a firm "no" answer is still sufficient.
+
+Human: How do I solve paper folding and cutting questions?
+Tiny Brain: Unfold the paper step by step in reverse order, mirroring each cut across every fold line. Each fold doubles the number of holes, so two folds turn one punch into four holes.
+
+Human: How do I count triangles in a figure without missing any?
+Tiny Brain: Label every point, then count triangles systematically by size, from single small ones to combined ones. For a triangle divided by lines from one vertex to the opposite side with n small parts, the count is n(n + 1)/2.
+
+Human: How do I solve coded inequality questions like A > B >= C in bank reasoning?
+Tiny Brain: Combine the statements into a chain and check each conclusion along a single direction. If signs point in opposite directions, like A > B < C, no relation between A and C can be concluded.
+
+Human: How do I approach strengthen and weaken argument questions in CAT and CLAT?
+Tiny Brain: First identify the conclusion and the evidence, then look for the hidden gap between them. A strengthener supports that gap and a weakener attacks it, often by showing another cause.
+
+Human: How do I solve embedded figure and pattern completion questions?
+Tiny Brain: Look for a distinctive part of the figure, like a sharp angle or curve, and check it in each option. For pattern completion, check symmetry along rows, columns and diagonals.
+
+Human: When do I use the present perfect tense instead of the simple past?
+Tiny Brain: Use the present perfect (have or has + past participle) for actions connected to now without a fixed past time, as in "I have finished my homework". Use the simple past with a definite past time, as in "I finished it yesterday", never "I have finished it yesterday".
+
+Human: What is the difference between since and for in English tenses?
+Tiny Brain: Use "since" with a starting point in time and "for" with a length of time. Say "She has lived here since 2019" but "She has lived here for five years".
+
+Human: Which tense is used after "if" in a first conditional sentence?
+Tiny Brain: Use the simple present after "if" and "will" in the main clause, as in "If it rains, we will stay home". Do not write "If it will rain".
+
+Human: What is the subject-verb agreement rule for each, every, either and neither?
+Tiny Brain: Each, every, either and neither take a singular verb. So write "Each of the students has a book" and "Neither of them is ready".
+
+Human: Which verb is used with "one of the" in a sentence?
+Tiny Brain: "One of the" takes a plural noun but a singular verb, because the subject is "one". So write "One of my friends is a doctor".
+
+Human: How does "as well as" or "along with" affect the verb in a sentence?
+Tiny Brain: The verb agrees with the first subject, not the one added by "as well as", "along with" or "together with". So write "The teacher, along with her students, is going on the trip".
+
+Human: What is the difference between "the number of" and "a number of" for verb agreement?
+Tiny Brain: "The number of" takes a singular verb, as in "The number of cars is rising". "A number of" means many and takes a plural verb, as in "A number of cars are parked outside".
+
+Human: Do collective nouns like team and committee take a singular or plural verb?
+Tiny Brain: Use a singular verb when the group acts as one unit, as in "The committee has made its decision". Use a plural verb when members act individually, as in "The committee are divided in their opinions".
+
+Human: What is the rule for neither-nor and either-or with two subjects?
+Tiny Brain: The verb agrees with the subject closer to it. So write "Neither the teacher nor the students were present" and "Either the students or the teacher is responsible".
+
+Human: When do I use "a" and when "an" before a word?
+Tiny Brain: The choice depends on the first sound, not the first letter. Say "an hour" and "an MBA" because they start with a vowel sound, but "a university" and "a one-rupee coin" because they start with consonant sounds.
+
+Human: Where should the definite article "the" be used in competitive exam English?
+Tiny Brain: Use "the" before unique things (the sun), superlatives (the best), rivers, oceans and mountain ranges (the Ganga, the Himalayas), and ordinal numbers (the first). Do not use it before most names of people, cities or single mountains, like Mount Everest.
+
+Human: What is the difference between in, on and at for time?
+Tiny Brain: Use "at" for exact times (at 6 pm), "on" for days and dates (on Monday, on 15 August), and "in" for months, years and longer periods (in May, in 2024). We also say "at night" but "in the morning".
+
+Human: What is the difference between between and among?
+Tiny Brain: Use "between" for two people or things, or for clearly separate items. Use "among" for a group of three or more seen together, as in "The sweets were shared among the children".
+
+Human: Which prepositions follow common words like "comply", "consist" and "prefer"?
+Tiny Brain: We say comply with, consist of, prefer one thing to another, and senior to or junior to, not "than". Also we say "different from" and "superior to".
+
+Human: How do I convert an active sentence to passive voice?
+Tiny Brain: Swap the object to the subject position, use the right form of "be" with the past participle, and add "by" + the doer if needed. "Ravi wrote a letter" becomes "A letter was written by Ravi".
+
+Human: What is the passive form of present continuous and present perfect sentences?
+Tiny Brain: Present continuous uses is or are + being + past participle, as in "The road is being repaired". Present perfect uses has or have + been + past participle, as in "The work has been completed".
+
+Human: How do I make the passive of sentences with modals like can and must?
+Tiny Brain: Use the modal + be + past participle. "You must finish the work" becomes "The work must be finished by you".
+
+Human: How do imperative sentences change into passive voice?
+Tiny Brain: Use "Let" + object + be + past participle, or rewrite with "You are requested" for polite requests. "Open the door" becomes "Let the door be opened", and "Please help me" becomes "You are requested to help me".
+
+Human: How does the tense change when converting direct speech to indirect speech?
+Tiny Brain: If the reporting verb is in the past, the tense moves one step back: present becomes past and past becomes past perfect. "He said, 'I am tired'" becomes "He said that he was tired".
+
+Human: When does the tense not change in indirect speech?
+Tiny Brain: The tense stays the same when the reporting verb is in the present or future, or when the reported words express a universal truth or habitual fact. "The teacher said, 'The earth moves round the sun'" becomes "The teacher said that the earth moves round the sun".
+
+Human: How are questions reported in indirect speech?
+Tiny Brain: Use "asked", change the question to statement word order, and drop the question mark. Yes or no questions take "if" or "whether", so "She said, 'Are you coming?'" becomes "She asked if I was coming".
+
+Human: How are commands and requests changed into indirect speech?
+Tiny Brain: Use verbs like ordered, told, requested or advised followed by "to" + verb. "He said to me, 'Close the window'" becomes "He told me to close the window".
+
+Human: Which words change in indirect speech, like now, here and today?
+Tiny Brain: With a past reporting verb, now becomes then, here becomes there, today becomes that day, and tomorrow becomes the next day. Also this becomes that, ago becomes before, and yesterday becomes the previous day.
+
+Human: What is the difference between affect and effect?
+Tiny Brain: "Affect" is usually a verb meaning to influence, and "effect" is usually a noun meaning a result. So "Stress can affect your sleep" but "Stress has a bad effect on sleep".
+
+Human: What is the difference between principal and principle?
+Tiny Brain: "Principal" means the head of a school or the main amount of a loan, and also means main. "Principle" means a basic rule or belief, as in "a man of principles".
+
+Human: What is the difference between stationary and stationery?
+Tiny Brain: "Stationary" means not moving, as in "a stationary bus". "Stationery" means writing materials like pens and paper, and the "e" can remind you of envelopes.
+
+Human: What is the difference between complement and compliment?
+Tiny Brain: A "complement" completes or goes well with something, as in "The sauce complements the dish". A "compliment" is praise, as in "She paid me a compliment".
+
+Human: What is the difference between advice and advise, and lose and loose?
+Tiny Brain: "Advice" is a noun and "advise" is a verb, so "I advise you to take my advice". "Lose" means to fail to keep, and "loose" means not tight.
+
+Human: When do I use fewer and when less?
+Tiny Brain: Use "fewer" with countable plural nouns, as in "fewer mistakes". Use "less" with uncountable nouns, as in "less water" and "less time".
+
+Human: What is the difference between its and it's?
+Tiny Brain: "It's" is short for "it is" or "it has", as in "It's raining". "Its" shows possession, as in "The dog wagged its tail", with no apostrophe.
+
+Human: What is the difference between farther and further?
+Tiny Brain: "Farther" refers to physical distance, as in "The station is farther than the market". "Further" means additional or more advanced, as in "further details".
+
+Human: What does the idiom "break the ice" mean?
+Tiny Brain: "Break the ice" means to start a conversation and make people feel comfortable in a new or awkward situation. For example, the teacher played a game to break the ice on the first day.
+
+Human: What do the idioms "burn the midnight oil" and "once in a blue moon" mean?
+Tiny Brain: "Burn the midnight oil" means to study or work late into the night. "Once in a blue moon" means very rarely.
+
+Human: What do the idioms "a blessing in disguise" and "bite the bullet" mean?
+Tiny Brain: "A blessing in disguise" is something that seems bad at first but turns out good. "Bite the bullet" means to face a painful or difficult situation bravely.
+
+Human: What do "hit the nail on the head" and "spill the beans" mean?
+Tiny Brain: "Hit the nail on the head" means to describe exactly what is causing a situation. "Spill the beans" means to reveal a secret.
+
+Human: What do the idioms "cut corners" and "a piece of cake" mean?
+Tiny Brain: "Cut corners" means to do something cheaply or quickly by skipping important steps. "A piece of cake" means something very easy.
+
+Human: What do "at the eleventh hour" and "call it a day" mean?
+Tiny Brain: "At the eleventh hour" means at the last possible moment. "Call it a day" means to stop working for the rest of the day.
+
+Human: What are some one-word substitutions for people that appear in SSC exams?
+Tiny Brain: A misanthrope hates mankind, a philanthropist loves and helps mankind, and a polyglot speaks many languages. A bibliophile loves books, and an insolvent person cannot pay debts.
+
+Human: What are the one-word substitutions for "a cure for all diseases" and "copying someone else's work"?
+Tiny Brain: A cure for all diseases or problems is a "panacea". Copying someone else's writing or ideas and presenting them as your own is "plagiarism".
+
+Human: What do the one-word substitutions omnipotent, omniscient and omnipresent mean?
+Tiny Brain: Omnipotent means all-powerful, omniscient means all-knowing, and omnipresent means present everywhere. The prefix "omni" means all.
+
+Human: What do posthumous, autocracy and verbatim mean as one-word substitutions?
+Tiny Brain: Posthumous means happening after a person's death, like an award given after death. Autocracy is rule by one person with total power, and verbatim means in exactly the same words.
+
+Human: What are good tips for reading comprehension in bank and CAT exams?
+Tiny Brain: Skim the passage first for the main idea and the author's tone, then read the questions and go back to the exact lines. Choose answers supported by the passage, and reject options that are too extreme or bring in outside knowledge.
+
+Human: How do I find the main idea or best title in a reading comprehension passage?
+Tiny Brain: Look at the first and last paragraphs and the point the author keeps returning to. The right title covers the whole passage, not just one example or detail.
+
+Human: How should I solve cloze test questions?
+Tiny Brain: Read the whole passage once to understand its theme before filling blanks. Then check each choice for grammar, collocation and tone, and reread the sentence with your answer in place.
+
+Human: What is a quick approach to spotting errors in sentences?
+Tiny Brain: Check subject-verb agreement, tense consistency, pronoun use, articles, prepositions and parallel structure in that order. Most errors in SSC and bank papers fall into these few categories.
+
+Human: How do I solve para jumble questions?
+Tiny Brain: Find the opening sentence, which introduces the topic and does not depend on any earlier sentence. Then link pairs using pronouns, connectors like "however" and "therefore", and time order.
+
+Human: What is the correct structure with "no sooner", "hardly" and "scarcely"?
+Tiny Brain: "No sooner" is followed by "than", while "hardly" and "scarcely" are followed by "when". For example, "No sooner had I reached than it started raining" and "Hardly had I reached when it rained".
+
+Human: Why is "unless" not used with "not" in correct English?
+Tiny Brain: "Unless" already means "if not", so adding "not" creates a double negative. Write "Unless you study, you will fail", not "Unless you do not study".
+
+Human: What follows "lest" in a grammatically correct sentence?
+Tiny Brain: "Lest" means "for fear that" and is followed by "should" + verb, never by "not". For example, "Walk carefully lest you should fall".
+
+Human: How do I form question tags correctly?
+Tiny Brain: A positive statement takes a negative tag, and a negative statement takes a positive tag, using the same auxiliary verb. So "She is coming, isn't she" and "I am right, aren't I" are the correct forms, each ending with a question mark.
+
+Human: When should I use a gerund and when an infinitive after a verb?
+Tiny Brain: Some verbs like enjoy, avoid, finish and mind take a gerund, as in "I enjoy reading". Others like want, decide, hope and plan take an infinitive, as in "I decided to study".
+
+Human: What is the best way to build vocabulary for synonyms and antonyms?
+Tiny Brain: Learn 10 to 15 words daily with their roots, a sample sentence and an opposite word. Revise them after 1 day, 1 week and 1 month, and read an editorial daily to see them in use.
+
+Human: Who conducts JEE Main and what is it used for?
+Tiny Brain: JEE Main is conducted by the National Testing Agency (NTA). Paper 1 is for BE and BTech admission to NITs, IIITs and other centrally funded institutes, and it is also the qualifying exam for JEE Advanced, while Paper 2 is for BArch and BPlanning.
+
+Human: Why is JEE Main held in two sessions and which score counts?
+Tiny Brain: NTA usually holds JEE Main in two sessions, around January and April, to give students more than one chance in a year. If you appear in both, your better NTA score is used for the rank.
+
+Human: What does NTA percentile score mean in JEE Main?
+Tiny Brain: The NTA percentile shows the percentage of candidates in your session who scored equal to or less than you. A percentile of 95 means you did as well as or better than 95 percent of candidates, which is not the same as 95 percent marks.
+
+Human: What is JEE Advanced and who conducts it?
+Tiny Brain: JEE Advanced is the entrance exam for undergraduate admission to the IITs, conducted each year by one of the IITs under the Joint Admission Board. Only top performers in JEE Main are eligible, and the number of attempts is limited, so check the current information brochure.
+
+Human: What is the 75 percent criterion for admission to IITs and NITs?
+Tiny Brain: Besides the JEE rank, general category students usually need at least 75 percent in Class 12, or to be in the top 20 percentile of their board, and SC and ST students need 65 percent. The exact rule is published each year in the JoSAA brochure.
+
+Human: What is JoSAA counselling?
+Tiny Brain: JoSAA, the Joint Seat Allocation Authority, runs the common counselling for seats in IITs, NITs, IIITs and other government-funded technical institutes. Students fill a choice list of institutes and branches, and seats are allotted in rounds based on rank and category.
+
+Human: What is NEET-UG and which courses does it lead to?
+Tiny Brain: NEET-UG is the national entrance test for MBBS, BDS and AYUSH courses like BAMS and BHMS in India, conducted by the NTA. It is also used by some nursing and allied health programmes.
+
+Human: What is the difference between the All India Quota and state quota in NEET counselling?
+Tiny Brain: In government medical colleges, 15 percent of MBBS seats are under the All India Quota, filled through counselling by the Medical Counselling Committee (MCC). The remaining 85 percent are state quota seats, filled by each state's own counselling for its domiciled students.
+
+Human: Why is NCERT so important for NEET biology preparation?
+Tiny Brain: Most NEET biology questions are based directly on NCERT Class 11 and 12 lines, diagrams and examples. Read NCERT several times and solve previous year questions before moving to extra reference books.
+
+Human: What is CUET-UG and which universities use it?
+Tiny Brain: CUET-UG is the Common University Entrance Test conducted by the NTA for undergraduate admission to central universities like Delhi University, BHU and JNU, along with many state and private universities. It has language tests, domain subject tests and a general test, and students pick subjects based on their target course.
+
+Human: How should I choose my subjects for CUET-UG?
+Tiny Brain: Check the admission rules of your target university and course, because each course lists the required domain subjects. Usually choose subjects you studied in Class 12, plus a language and the general test if required.
+
+Human: What is CLAT and who conducts it?
+Tiny Brain: CLAT, the Common Law Admission Test, is conducted by the Consortium of National Law Universities for admission to undergraduate and postgraduate law programmes at most NLUs. NLU Delhi does not use CLAT and runs its own exam called AILET.
+
+Human: What sections does the CLAT UG paper have?
+Tiny Brain: CLAT UG has five sections: English language, current affairs including general knowledge, legal reasoning, logical reasoning, and quantitative techniques. The questions are mostly passage based, so strong reading speed matters a lot.
+
+Human: How should I prepare for the legal reasoning section of CLAT?
+Tiny Brain: Read the principle given in each passage carefully and apply only that principle to the facts, even if real law differs. Practise passage-based questions daily and follow major legal news and Supreme Court judgments.
+
+Human: What is the NDA exam and who conducts it?
+Tiny Brain: The National Defence Academy and Naval Academy exam is conducted by the UPSC twice a year. It selects candidates for training to join the Army, Navy and Air Force, and the written test has a Mathematics paper and a General Ability Test, followed by an SSB interview.
+
+Human: What is the basic eligibility for the NDA exam?
+Tiny Brain: Candidates must be unmarried and in a set age range of roughly 16.5 to 19.5 years, and women have been allowed to apply since 2021. Class 12 in any stream is enough for the Army wing, while the Air Force and Naval wings need Physics and Mathematics in Class 12.
+
+Human: What happens during the SSB interview for defence selection?
+Tiny Brain: The SSB interview is a multi-day process that starts with screening through an intelligence test and a picture perception and discussion test. Those who clear it face psychology tests, group tasks by the GTO, a personal interview, and a final conference.
+
+Human: What are the stages of the Chartered Accountant course in India?
+Tiny Brain: The CA course is run by the Institute of Chartered Accountants of India (ICAI) and has three levels: Foundation, Intermediate and Final. Students also complete practical training called articleship before qualifying for the Final exam.
+
+Human: Can graduates skip CA Foundation and join directly?
+Tiny Brain: Yes, ICAI allows eligible commerce graduates and other graduates who meet the minimum marks rule to enter directly at the Intermediate level. The exact marks needed are given by ICAI, so check its current rules.
+
+Human: What is the Company Secretary course and who runs it?
+Tiny Brain: The Company Secretary course is run by the Institute of Company Secretaries of India (ICSI). Students start with the CSEET entrance test, then clear the Executive and Professional programmes, along with practical training.
+
+Human: What is the CMA course in India?
+Tiny Brain: CMA (Cost and Management Accountant) is offered by the Institute of Cost Accountants of India. It has Foundation, Intermediate and Final levels and focuses on cost accounting, financial management and strategic management.
+
+Human: How do I choose between CA, CS and CMA after Class 12 commerce?
+Tiny Brain: Choose CA if you like accounting, audit and taxation, CS if you prefer company law and corporate governance, and CMA if you enjoy cost control and management accounting. All three are tough professional courses, so read each institute's syllabus before deciding.
+
+Human: What are the three stages of the UPSC Civil Services Examination?
+Tiny Brain: The UPSC CSE has three stages: the Preliminary exam, the Main exam and the Personality Test or interview. Prelims only screens candidates for Mains, and the final merit list is based on Mains plus interview marks.
+
+Human: What papers are in the UPSC prelims and how is CSAT treated?
+Tiny Brain: UPSC prelims has two objective papers: General Studies Paper 1 and the CSAT Paper 2 on aptitude and comprehension. CSAT is qualifying and needs 33 percent, so the prelims cut-off is decided only by GS Paper 1 marks.
+
+Human: How is the UPSC Mains exam structured?
+Tiny Brain: UPSC Mains has nine descriptive papers: two qualifying language papers (one Indian language and English) plus seven merit papers. The merit papers are an Essay, four General Studies papers and two papers on your chosen optional subject.
+
+Human: How many marks are the UPSC Mains and interview worth in the final total?
+Tiny Brain: Under the long-standing pattern, the seven merit papers of Mains carry 250 marks each, totalling 1750. The interview carries 275 marks, so the final merit list is out of 2025.
+
+Human: What are the age limit and attempts for UPSC CSE for general category candidates?
+Tiny Brain: General category candidates must be 21 to 32 years old and get 6 attempts, and they must hold a graduate degree. OBC and SC or ST candidates get age relaxation and more attempts, as stated in each year's notification.
+
+Human: How should I choose an optional subject for UPSC Mains?
+Tiny Brain: Pick a subject you genuinely enjoy and can study for months, ideally one linked to your graduation. Also check its overlap with General Studies and the availability of good books and guidance.
+
+Human: How should a beginner start UPSC preparation?
+Tiny Brain: Start by reading NCERT books from Class 6 to 12 for history, geography, polity and economics, and read a good newspaper daily. Then study the official syllabus and previous year papers to decide what to read deeply.
+
+Human: What is SSC CGL and what jobs does it lead to?
+Tiny Brain: SSC CGL, the Combined Graduate Level exam, is conducted by the Staff Selection Commission for graduates. It recruits for Group B and Group C posts in central ministries and departments, such as assistant section officer, inspector in income tax or GST, and auditor.
+
+Human: What is SSC CHSL and who can apply?
+Tiny Brain: SSC CHSL, the Combined Higher Secondary Level exam, is for candidates who have passed Class 12. It recruits for posts like Lower Division Clerk, Junior Secretariat Assistant and Data Entry Operator in central government offices.
+
+Human: What subjects are tested in SSC CGL Tier 1?
+Tiny Brain: SSC CGL Tier 1 tests general intelligence and reasoning, general awareness, quantitative aptitude and English comprehension. It is a computer-based objective test and works as a screening stage for the next tier.
+
+Human: What is IBPS PO and how is the selection done?
+Tiny Brain: IBPS PO is conducted by the Institute of Banking Personnel Selection to recruit probationary officers for public sector banks other than SBI. Selection usually has a prelims exam, a mains exam, and an interview, followed by provisional allotment to a bank.
+
+Human: How is the SBI PO exam different from IBPS PO?
+Tiny Brain: SBI conducts its own PO exam only for State Bank of India, separate from IBPS. It has prelims and mains, and the final phase includes a psychometric test, group exercise and interview.
+
+Human: What is the difference between a bank PO and a bank clerk job?
+Tiny Brain: A probationary officer is an entry-level officer who is trained for management roles such as loans and branch operations. A clerk does customer-facing work like deposits, withdrawals and passbook updates, and promotions to officer are possible later.
+
+Human: How is GATE conducted and how long is the score valid?
+Tiny Brain: GATE is conducted by IISc Bangalore and the IITs on rotation, with a different institute organising it each year. The GATE score is valid for 3 years for MTech and other postgraduate admissions.
+
+Human: How do PSUs use GATE scores for recruitment?
+Tiny Brain: Many public sector undertakings shortlist engineering graduates using GATE scores in the relevant paper. After shortlisting they may hold interviews or group discussions, and each PSU's notification gives its own rules.
+
+Human: Which three sections does the IIM Common Admission Test for MBA have?
+Tiny Brain: CAT, the Common Admission Test, is conducted by one of the IIMs on rotation for MBA admission to IIMs and many other B-schools. It has three sections: Verbal Ability and Reading Comprehension, Data Interpretation and Logical Reasoning, and Quantitative Ability.
+
+Human: Is a high CAT percentile enough to get into an IIM?
+Tiny Brain: No, IIMs also look at Class 10 and 12 marks, graduation scores, work experience and diversity factors. Shortlisted candidates then go through a written ability test or group discussion and a personal interview.
+
+Human: How do I make a realistic study timetable for competitive exams?
+Tiny Brain: Plan weekly targets by topic, and fix daily blocks for new learning, practice questions and revision. Leave one buffer day a week for catching up, and keep sleep at least 7 hours.
+
+Human: How often should I take mock tests before an exam like JEE or SSC?
+Tiny Brain: Start with one full mock a week after finishing most of the syllabus, then move to two or three a week in the last two months. Always take them in exam timing and conditions.
+
+Human: How should I analyse a mock test after taking it?
+Tiny Brain: Spend at least as much time analysing as taking the test, and sort mistakes into concept gaps, silly errors and time management issues. Write each mistake in an error notebook and revise that notebook before the next mock.
+
+Human: What is a good revision strategy for long syllabus exams like UPSC and NEET?
+Tiny Brain: Use spaced revision, reviewing a topic after about 1 day, 7 days and 30 days. Keep short notes and formula sheets so that each later revision takes less time.
+
+Human: How should I handle negative marking in objective exams?
+Tiny Brain: Attempt a question if you can confidently eliminate at least two options, and skip pure guesses. With 4 options under a plus 4 and minus 1 system, eliminating two options gives a 50 percent chance, so the expected gain per guess becomes 1.5 marks.
+
+Human: What is the two-round strategy for attempting a paper within time?
+Tiny Brain: In the first round, solve all questions you can do quickly and mark the hard ones. In the second round, return to marked questions with the time left, so you never get stuck on one question.
+
+Human: Should I take a drop year to prepare again for JEE or NEET?
+Tiny Brain: A drop year makes sense if you were close to your target score and can find clear reasons for the gap, such as weak revision or too few mocks. Discuss it with family, have a backup plan, and keep track of progress every month.
+
+Human: How important are previous year question papers for Indian entrance exams?
+Tiny Brain: Previous year papers show the real pattern, difficulty and frequently asked topics. Solve at least the last 5 to 10 years under timed conditions and note which chapters appear most often.
+
+Human: What is the CDS exam and who can take it?
+Tiny Brain: The Combined Defence Services exam is conducted by the UPSC for graduates who want to join the Indian Military Academy, Naval Academy, Air Force Academy or Officers Training Academy. Selected candidates must also clear the SSB interview and medical tests.
+
+Human: How do I balance board exams and JEE or NEET preparation in Class 12?
+Tiny Brain: Most of the JEE and NEET syllabus overlaps with NCERT Class 11 and 12, so study concepts once for both. About two months before boards, shift to board-style written answers and practical files, and then return to entrance practice.
+
+Human: How can I stay consistent during long exam preparation?
+Tiny Brain: Set small daily goals, track hours or questions solved, and reward yourself when you complete a week. Take short breaks, exercise a little each day and talk to someone you trust when stress builds up.
+
+Human: What is the best way to improve calculation speed for aptitude tests?
+Tiny Brain: Memorise tables up to 20, squares up to 30, cubes up to 15 and common fraction-percent values. Practise 15 minutes of mental maths daily and avoid writing every step when you can do it in your head.
+
+Human: How do I decide which competitive exam suits me after graduation?
+Tiny Brain: Match the exam to your interests: GATE for technical and PSU roles, CAT for management, UPSC for administrative service, and SSC or banking for stable government jobs. Look at the syllabus, the job profile and how many years you can spend preparing.

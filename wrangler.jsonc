@@ -7,7 +7,10 @@
   "assets": {
     "directory": "web",
     "binding": "ASSETS",
-    "run_worker_first": ["/googlebd0bc9ca3513fd3d.html"]
+    "run_worker_first": ["/googlebd0bc9ca3513fd3d.html", "/keepalive"]
+  },
+  "triggers": {
+    "crons": ["*/10 * * * *"]
   },
   "ai": {
     "binding": "AI"

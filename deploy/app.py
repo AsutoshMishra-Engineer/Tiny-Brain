@@ -23,7 +23,7 @@ from typing import Literal, Optional
 import torch
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from src.inference import ROOT, Answer, Engine
@@ -41,19 +41,45 @@ MAX_USER_NAME_CHARS = 40
 MAX_BODY_BYTES = 256 * 1024
 SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 engine: Optional[Engine] = None
+_engine_ready = threading.Event()
+_engine_init_error: Optional[str] = None
+_PING_BODY = b'{"status":"ok"}'
+
+
+def _load_engine() -> None:
+    global engine, _engine_init_error
+    try:
+        eng = Engine()
+        engine = eng
+        if eng.model_loaded:
+            log.info("Tiny Brain loaded: %s parameters, %d knowledge entries",
+                     f"{eng.info['parameters']:,}", len(eng.knowledge.pairs))
+        else:
+            log.error("Neural model NOT loaded (%s). Knowledge-base answers still work. "
+                      "Train with: python -m src.train", eng.load_error)
+    except Exception as exc:
+        _engine_init_error = str(exc)
+        log.exception("Engine startup failed")
+    finally:
+        _engine_ready.set()
+
+
+def _get_engine() -> Engine:
+    _engine_ready.wait()
+    if engine is None:
+        raise HTTPException(status_code=503, detail=_engine_init_error or "Engine failed to initialize.")
+    return engine
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    global engine
-    engine = Engine()
-    if engine.model_loaded:
-        log.info("Tiny Brain loaded: %s parameters, %d knowledge entries",
-                 f"{engine.info['parameters']:,}", len(engine.knowledge.pairs))
-    else:
-        log.error("Neural model NOT loaded (%s). Knowledge-base answers still work. "
-                  "Train with: python -m src.train", engine.load_error)
+    global engine, _engine_init_error
+    _engine_ready.clear()
+    _engine_init_error = None
+    loader = threading.Thread(target=_load_engine, name="engine-loader", daemon=True)
+    loader.start()
     yield
+    loader.join(timeout=5)
 
 
 app = FastAPI(title="Tiny Brain AI Engine", version="2.0.0", lifespan=lifespan,
@@ -363,28 +389,30 @@ class GenerateResponse(BaseModel):
     resolved_prompt: Optional[str] = None
 
 
-def _response(req: GenerateRequest, a: Answer) -> GenerateResponse:
+def _response(req: GenerateRequest, a: Answer, eng: Engine) -> GenerateResponse:
     return GenerateResponse(prompt=req.prompt, completion=a.completion, source=a.source,
                             tokens_generated=a.tokens_generated, matched_question=a.matched_question,
-                            suggestions=a.suggestions, parameters=engine.info.get("parameters", 0),
+                            suggestions=a.suggestions, parameters=eng.info.get("parameters", 0),
                             tool_used=a.tool_used, latency_ms=a.latency_ms, resolved_prompt=a.resolved_prompt)
 
 
 # ---------- routes ----------
 @app.api_route("/ping", methods=["GET", "HEAD"])
 def ping():
-    return {"status": "ok"}
+    return Response(content=_PING_BODY, media_type="application/json",
+                    headers={"Cache-Control": "no-store"})
 
 
 @app.api_route("/health", methods=["GET", "HEAD"])
 def health_check():
+    eng = _get_engine()
     return {
-        "status": "online" if engine.model_loaded else "degraded",
-        "model_loaded": engine.model_loaded,
-        "load_error": engine.load_error,
-        "parameters": engine.info.get("parameters", 0),
-        "knowledge_entries": len(engine.knowledge.pairs),
-        "trained_at": engine.info.get("trained_at"),
+        "status": "online" if eng.model_loaded else "degraded",
+        "model_loaded": eng.model_loaded,
+        "load_error": eng.load_error,
+        "parameters": eng.info.get("parameters", 0),
+        "knowledge_entries": len(eng.knowledge.pairs),
+        "trained_at": eng.info.get("trained_at"),
         "device": "cpu",
     }
 
@@ -392,27 +420,29 @@ def health_check():
 @app.post("/generate", response_model=GenerateResponse)
 def generate_text(req: GenerateRequest, request: Request):
     check_rate_limit(request)
+    eng = _get_engine()
     # Prefer client-supplied history (carries bucket anchor context & restored older chats),
     # falling back to server session_store for stateless/API callers using session_id alone.
     hist = req.history_dicts()
     if not hist and req.session_id:
         hist = session_store.get_history(req.session_id, max_turns=CHAT_CONTEXT_TURNS)
     try:
-        a = engine.answer(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
-                          req.allow_generated, history=hist, user_name=req.user_name,
-                          simple_mode=req.simple_mode)
+        a = eng.answer(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
+                       req.allow_generated, history=hist, user_name=req.user_name,
+                       simple_mode=req.simple_mode)
     except Exception:
         log.exception("generation failed")
         raise HTTPException(status_code=500, detail="Generation failed. Check the server log.")
     if req.session_id:
         session_store.add_turn(req.session_id, req.prompt, a.completion)
-    return _response(req, a)
+    return _response(req, a, eng)
 
 
 @app.post("/stream")
 def stream_text(req: GenerateRequest, request: Request):
     """Server-sent events: 'data: {"text": ...}' chunks, then 'data: {"done": true, ...metadata}'."""
     check_rate_limit(request)
+    eng = _get_engine()
     hist = req.history_dicts()
     if not hist and req.session_id:
         hist = session_store.get_history(req.session_id, max_turns=CHAT_CONTEXT_TURNS)
@@ -420,12 +450,12 @@ def stream_text(req: GenerateRequest, request: Request):
     def events():
         try:
             last_ans = None
-            for item in engine.stream(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
-                                      req.allow_generated, history=hist, user_name=req.user_name,
-                                      simple_mode=req.simple_mode):
+            for item in eng.stream(req.prompt, req.max_tokens, req.temperature, req.top_k, req.use_knowledge,
+                                   req.allow_generated, history=hist, user_name=req.user_name,
+                                   simple_mode=req.simple_mode):
                 if isinstance(item, Answer):
                     last_ans = item
-                    final = _response(req, item).model_dump()
+                    final = _response(req, item, eng).model_dump()
                     yield f"data: {json.dumps({'done': True, **final})}\n\n"
                 else:
                     yield f"data: {json.dumps({'text': item})}\n\n"

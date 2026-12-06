@@ -1,0 +1,771 @@
+# Tiny Brains Q&A: B.Tech AI and Data Science practice, cybersecurity, DevSecOps, big data and modern tech for Indian students.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: What are the usual steps of a practical machine learning project from start to finish?
+Tiny Brain: Define the business problem and success metric, collect and clean the data, explore it, engineer features, train baseline and better models, evaluate on held out data, then deploy and monitor. Most of the time in real projects goes into data understanding and cleaning, not model tuning.
+
+Human: Why should I build a dumb baseline model before trying XGBoost or neural nets?
+Tiny Brain: A baseline such as predicting the majority class or the mean tells you the minimum score any useful model must beat. If your fancy model barely beats it, the features or the problem framing need work, not more tuning.
+
+Human: What should I check first when doing EDA on a new CSV dataset?
+Tiny Brain: Check the shape, column data types, missing value counts, duplicate rows, basic statistics with `df.describe()`, and the distribution of the target column. Then look at value counts for categorical columns and histograms or box plots for numeric ones.
+
+Human: How do I quickly find the percentage of missing values in each pandas column?
+Tiny Brain: Use `df.isnull().mean() * 100` which gives the percentage of missing values per column. Sort it with `.sort_values(ascending=False)` to see the worst columns first.
+
+Human: When should I drop a column with missing values instead of filling it?
+Tiny Brain: Dropping is reasonable when a column is mostly empty, for example more than 60 to 70 percent missing, and it is not known to be important. If the column is important, impute it and consider adding a missing indicator flag instead.
+
+Human: Is it better to fill missing numbers with the mean or the median?
+Tiny Brain: Use the median when the column is skewed or has outliers, such as income or house prices, because the mean gets pulled by extreme values. The mean is fine for roughly symmetric data without strong outliers.
+
+Human: How should I fill missing values in a categorical column like city?
+Tiny Brain: Common choices are filling with the most frequent category or with a separate label such as "Unknown". A separate "Unknown" label is often better because the fact that the value is missing can itself carry information.
+
+Human: What are MCAR, MAR and MNAR types of missing data?
+Tiny Brain: MCAR means missing completely at random with no pattern, MAR means missingness depends on other observed columns, and MNAR means missingness depends on the missing value itself, like rich people hiding income. MNAR is the hardest case because simple imputation can bias results.
+
+Human: When is KNN imputation or iterative imputation worth using over simple fill?
+Tiny Brain: Use `KNNImputer` or `IterativeImputer` when columns are correlated and the missing values can be predicted from other features. They are slower and can leak information if fitted on the full data, so fit them only on the training split.
+
+Human: Why should I add a missing indicator column after imputing?
+Tiny Brain: A binary flag like income_missing lets the model learn if missingness itself is predictive, for example customers who skip a field may churn more. In scikit-learn you can set `add_indicator=True` in `SimpleImputer`.
+
+Human: How do I detect outliers using the IQR rule?
+Tiny Brain: Compute Q1 and Q3, then IQR = Q3 - Q1, and flag values below Q1 - 1.5 times IQR or above Q3 + 1.5 times IQR. It works well for skewed data because it uses quartiles instead of the mean.
+
+Human: When should I use z score instead of IQR for outlier detection?
+Tiny Brain: The z score method, flagging values with absolute z above 3, suits roughly normal data. For skewed data the IQR rule or a robust z score based on the median is safer.
+
+Human: Should I always remove outliers from my dataset?
+Tiny Brain: No, first check whether an outlier is a data entry error or a real rare event. Remove or fix errors, but keep real extreme values like fraud transactions, and consider capping, log transforms or robust models instead.
+
+Human: What is winsorizing or capping outliers?
+Tiny Brain: Winsorizing replaces values beyond chosen percentiles, such as the 1st and 99th, with those percentile values. It keeps all rows while reducing the influence of extreme points on models like linear regression.
+
+Human: When should I use one hot encoding versus label encoding for categories?
+Tiny Brain: Use one hot encoding for nominal categories with no order, like colour or state, especially for linear models. Ordinal encoding fits ordered categories like low, medium, high, and tree models can often handle integer codes even for nominal data.
+
+Human: What should I do with a categorical column that has thousands of unique values?
+Tiny Brain: One hot encoding would create too many columns, so try target encoding, frequency encoding, hashing, or grouping rare categories into "Other". CatBoost and LightGBM also have built in handling for high cardinality categories.
+
+Human: How can target encoding cause leakage and how do I prevent it?
+Tiny Brain: Target encoding replaces a category with the mean target, so if computed on all rows it uses the label of the same row and inflates scores. Compute it with out of fold means on training data only and add smoothing for rare categories.
+
+Human: What is frequency encoding for categorical features?
+Tiny Brain: Frequency encoding replaces each category with how often it appears in the training data. It is simple, creates just one column, and works well with tree models when popularity of a category matters.
+
+Human: Which models need feature scaling and which do not?
+Tiny Brain: Distance and gradient based models like KNN, SVM, k means, PCA, logistic regression and neural networks need scaling. Tree based models like decision trees, random forest and XGBoost do not care about feature scale.
+
+Human: What is the difference between StandardScaler, MinMaxScaler and RobustScaler?
+Tiny Brain: `StandardScaler` makes mean 0 and standard deviation 1, `MinMaxScaler` squeezes values into 0 to 1, and `RobustScaler` uses the median and IQR so outliers affect it less. Pick RobustScaler when your data has strong outliers.
+
+Human: Why must I fit the scaler only on the training data?
+Tiny Brain: Fitting the scaler on the full dataset lets test set statistics leak into training, which makes evaluation look better than reality. Call `fit_transform` on train and only `transform` on validation and test.
+
+Human: When is binning a numeric feature into ranges useful?
+Tiny Brain: Binning, like turning age into groups, helps when the relationship is step like, when you need interpretable rules, or to reduce noise. It loses information, so avoid it for tree models that can already find good split points.
+
+Human: What are interaction features and when do they help?
+Tiny Brain: Interaction features combine two or more features, such as price times quantity or area divided by rooms. They help linear models capture effects that depend on combinations, which trees can partly learn on their own.
+
+Human: What useful features can I extract from a date column?
+Tiny Brain: Extract year, month, day of week, hour, weekend flag, holiday flag such as Diwali, and time since an event like days since last purchase. In pandas use the `.dt` accessor, for example `df["date"].dt.dayofweek`.
+
+Human: When should I apply a log transform to a feature?
+Tiny Brain: Apply a log transform to strongly right skewed positive data such as income, prices or view counts. Use `np.log1p` so zero values do not break, and it helps linear models and reduces outlier impact.
+
+Human: What is target leakage with a real example?
+Tiny Brain: Target leakage happens when a feature contains information that would not be available at prediction time, like using "loan_recovery_amount" to predict loan default. The model scores very high offline but fails in production.
+
+Human: How can I tell if my model is suffering from leakage?
+Tiny Brain: Warning signs are suspiciously high accuracy, a single feature with huge importance, or a big drop when deployed. Check each top feature and ask whether it would truly be known at the moment of prediction.
+
+Human: Why is a random split wrong for time based data?
+Tiny Brain: A random split lets the model train on future rows and test on past rows, which leaks future information. Use a time based split where training data is strictly before validation data, such as `TimeSeriesSplit` in scikit-learn.
+
+Human: What is the difference between filter, wrapper and embedded feature selection methods?
+Tiny Brain: Filter methods rank features with statistics like correlation or chi square without a model, wrapper methods like RFE try feature subsets with a model, and embedded methods select during training like Lasso or tree importances. Filters are fastest and wrappers are slowest.
+
+Human: How does Lasso regression help with feature selection?
+Tiny Brain: Lasso uses an L1 penalty that pushes some coefficients exactly to zero, effectively removing those features. Scale features first, since the penalty depends on coefficient size.
+
+Human: Why can random forest feature importance be misleading?
+Tiny Brain: Impurity based importance favours high cardinality and continuous features and splits importance among correlated features. Permutation importance on a validation set or SHAP values give a more reliable picture.
+
+Human: What is permutation importance?
+Tiny Brain: Permutation importance shuffles one feature at a time on validation data and measures how much the score drops. A big drop means the model relies on that feature, and it works with any model.
+
+Human: How do I remove highly correlated features?
+Tiny Brain: Compute the correlation matrix with `df.corr()`, find pairs above a threshold like 0.9, and drop one feature from each pair. This mostly helps linear models and interpretability, while trees are less affected.
+
+Human: What is VIF and when do I check it?
+Tiny Brain: Variance Inflation Factor measures how much a feature is explained by other features, and values above about 5 to 10 signal multicollinearity. Check it in linear or logistic regression when you need stable, interpretable coefficients.
+
+Human: My dataset has 98 percent negative and 2 percent positive class, what should I do?
+Tiny Brain: Stop using accuracy and use precision, recall, F1 or PR AUC, and use a stratified split. Then try class weights, resampling like SMOTE on the training set only, and tuning the decision threshold.
+
+Human: What does class_weight balanced do in scikit-learn?
+Tiny Brain: `class_weight="balanced"` makes the model penalise mistakes on the rare class more, using weights inversely proportional to class frequencies. It is often a simpler first step than oversampling.
+
+Human: Should I oversample before or after splitting train and test?
+Tiny Brain: Always split first and oversample only the training data. Oversampling before splitting puts copies or synthetic neighbours of test rows into training, which inflates scores.
+
+Human: Why is tuning the classification threshold useful for imbalanced data?
+Tiny Brain: The default 0.5 threshold is rarely best when classes are imbalanced or costs differ. Choose a threshold from the precision recall curve that matches the business need, like high recall for fraud screening.
+
+Human: Which metric should I use for a fraud detection model?
+Tiny Brain: Use recall to catch frauds, precision to avoid annoying genuine customers, and PR AUC to compare models overall. Accuracy is useless here because predicting "not fraud" always gives very high accuracy.
+
+Human: Which metric fits a spam filter where false positives are costly?
+Tiny Brain: Precision matters most because marking a genuine email as spam is costly. You can fix a minimum precision like 99 percent and then maximise recall under that limit.
+
+Human: Which metric should a cancer screening model focus on?
+Tiny Brain: Recall, also called sensitivity, should be high because missing a sick patient is far worse than a false alarm. False alarms are then handled by follow up tests.
+
+Human: When should I prefer PR AUC over ROC AUC?
+Tiny Brain: Prefer PR AUC when the positive class is rare, because ROC AUC can look high even when the model makes many false positives. PR AUC focuses on how well the model finds positives.
+
+Human: Should I use MAE or RMSE for a sales forecasting model?
+Tiny Brain: RMSE penalises large errors more, so use it when big misses are very costly. MAE is easier to explain, in the same units as sales, and less sensitive to outliers.
+
+Human: Why can MAPE be a bad metric for demand forecasting?
+Tiny Brain: MAPE divides by the actual value, so it explodes or becomes undefined when actual sales are zero or near zero. It also penalises over forecasts and under forecasts unequally, so consider WAPE or MAE.
+
+Human: How do I connect model metrics to business value?
+Tiny Brain: Estimate the cost of a false positive and a false negative in money or effort, then pick the model and threshold that minimises total expected cost. Also report metrics like money saved or customers retained to managers.
+
+Human: Why should I use stratified k fold for classification?
+Tiny Brain: Stratified k fold keeps the class ratio the same in every fold. This gives more stable estimates, especially with imbalanced or small datasets.
+
+Human: What is GroupKFold and when do I need it?
+Tiny Brain: `GroupKFold` keeps all rows from the same group, like the same patient or customer, in one fold. Use it when rows from one group are related, otherwise the model memorises the group and scores look falsely good.
+
+Human: How do I run a basic A/B test for a website button change?
+Tiny Brain: Randomly split users into control A and variant B, decide the metric and sample size before starting, run for a fixed period, and then compare conversion rates with a statistical test. Do not stop early just because the result looks good.
+
+Human: What do p value and significance level mean in an A/B test?
+Tiny Brain: The p value is the probability of seeing a difference this large if there were truly no effect. If it is below the chosen significance level, usually 0.05, you reject the idea that there is no difference.
+
+Human: Why should an A/B test run for at least one full week?
+Tiny Brain: User behaviour changes by day of the week, so running full weeks avoids weekday or weekend bias. It also reduces the novelty effect where users click a new design just because it is new.
+
+Human: What is the novelty effect in A/B tests?
+Tiny Brain: The novelty effect is a short term boost because users react to something new, which fades over time. Running the test longer or analysing only new users helps check for it.
+
+Human: What are guardrail metrics in experiments?
+Tiny Brain: Guardrail metrics are measures that must not get worse, like page load time, crash rate or refunds, even if the main metric improves. They stop you shipping a change that wins on clicks but hurts the business.
+
+Human: What are trend, seasonality and noise in a time series?
+Tiny Brain: Trend is the long term direction, seasonality is a repeating pattern like higher sales every Diwali or weekend, and noise is random variation. Decomposition tools like `seasonal_decompose` in statsmodels separate them.
+
+Human: What does stationarity mean in time series and how do I test it?
+Tiny Brain: A stationary series has constant mean and variance over time. Test it with the Augmented Dickey Fuller test and make a series stationary by differencing or log transforms.
+
+Human: What are lag features and rolling features in time series ML?
+Tiny Brain: Lag features use past values like sales yesterday or last week, and rolling features use windows like the 7 day average. They let normal ML models such as XGBoost forecast time series.
+
+Human: When should I use ARIMA versus a gradient boosting model for forecasting?
+Tiny Brain: ARIMA suits a single series with clear patterns and limited data. Gradient boosting with lag features scales better to many series and can use extra features like price, holidays and promotions.
+
+Human: What is walk forward validation in forecasting?
+Tiny Brain: Walk forward validation trains on data up to a point, tests on the next period, then moves the window forward and repeats. It mimics real forecasting where you always predict the future from the past.
+
+Human: What is the difference between collaborative filtering and content based recommendation?
+Tiny Brain: Collaborative filtering recommends items liked by similar users, using only interaction data. Content based filtering recommends items similar to what the user liked, using item features like genre or description.
+
+Human: What is the cold start problem in recommender systems?
+Tiny Brain: Cold start happens when a new user or new item has no interaction history, so collaborative filtering cannot help. Solutions include asking for preferences, showing popular items, or using content features.
+
+Human: How does matrix factorization work in recommenders?
+Tiny Brain: It breaks the large user item rating matrix into two smaller matrices of user and item embeddings. The dot product of a user vector and item vector predicts how much the user will like that item.
+
+Human: Which metrics are used to evaluate recommender systems?
+Tiny Brain: Common offline metrics are precision at k, recall at k, MAP, NDCG and hit rate. Online, companies measure click through rate, watch time or purchases through A/B tests.
+
+Human: What is implicit versus explicit feedback in recommendations?
+Tiny Brain: Explicit feedback is a direct rating like 4 stars, while implicit feedback is behaviour like clicks, views or purchases. Implicit data is much more common but noisier, since not clicking does not always mean dislike.
+
+Human: Why is iterating over rows with iterrows slow in pandas?
+Tiny Brain: `iterrows()` creates a Series object for every row in Python, which is very slow. Use vectorised operations, `np.where`, or `.map()` instead, which run in optimised C code.
+
+Human: How do I apply if else logic to a pandas column without a loop?
+Tiny Brain: Use `np.where(df["marks"] >= 40, "Pass", "Fail")` for two choices or `np.select` for many conditions. These are vectorised and much faster than `apply` with a Python function.
+
+Human: How do I reduce memory usage of a large pandas DataFrame?
+Tiny Brain: Downcast numbers with `pd.to_numeric(..., downcast="integer")`, convert repeated strings to `category` dtype, and load only needed columns with `usecols`. Check usage with `df.memory_usage(deep=True)`.
+
+Human: How do I read a CSV file that is too big for my laptop RAM?
+Tiny Brain: Read it in pieces with `pd.read_csv(path, chunksize=100000)` and process each chunk, or load only some columns. For bigger work, try Polars, DuckDB or convert the file to Parquet.
+
+Human: What is the SettingWithCopyWarning in pandas and how do I fix it?
+Tiny Brain: It warns that you may be modifying a copy of a slice instead of the original DataFrame. Use `.loc[row_condition, "col"] = value` on the original, or call `.copy()` when you intentionally create a new subset.
+
+Human: Why does a loc slice include the end label but an iloc slice does not?
+Tiny Brain: `.loc` selects by labels such as index names and column names, while `.iloc` selects by integer positions. With `.loc` the end of a slice is included, but with `.iloc` it is excluded.
+
+Human: How do I do a groupby with multiple aggregations in pandas?
+Tiny Brain: Use named aggregation like `df.groupby("city").agg(avg_sales=("sales", "mean"), orders=("id", "count"))`. This gives clean column names in one step.
+
+Human: How do I catch unexpected duplicate keys when combining two DataFrames in pandas?
+Tiny Brain: `merge` combines DataFrames on key columns like SQL joins, `join` is a shortcut that joins on the index, and `concat` stacks DataFrames vertically or side by side. Use `validate="one_to_many"` in merge to catch unexpected duplicates.
+
+Human: What is broadcasting in NumPy?
+Tiny Brain: Broadcasting lets NumPy do arithmetic on arrays of different shapes by stretching smaller dimensions of size 1 without copying data. For example, subtracting a row of column means from a 2D array centres every column at once.
+
+Human: What is the difference between a NumPy view and a copy?
+Tiny Brain: Basic slicing returns a view that shares memory, so changing it changes the original array. Fancy indexing with lists or boolean masks returns a copy, and you can force one with `.copy()`.
+
+Human: Why should I use a scikit-learn Pipeline?
+Tiny Brain: A `Pipeline` chains preprocessing and the model so the same steps run in training and prediction, and cross validation fits preprocessing only on training folds. This prevents leakage and makes deployment simpler.
+
+Human: How do I apply different preprocessing to numeric and categorical columns in scikit-learn?
+Tiny Brain: Use `ColumnTransformer` with one pipeline for numeric columns, like imputer plus scaler, and another for categorical columns, like imputer plus `OneHotEncoder`. Put the ColumnTransformer inside a Pipeline with your model.
+
+Human: Why should I set handle_unknown ignore in OneHotEncoder?
+Tiny Brain: Production data may contain categories never seen during training, which would otherwise raise an error. `handle_unknown="ignore"` encodes unseen categories as all zeros instead.
+
+Human: Should I use GridSearchCV or RandomizedSearchCV for tuning?
+Tiny Brain: Grid search tries every combination and becomes very slow with many parameters. Randomized search samples combinations and usually finds good settings faster, and tools like Optuna are even more efficient.
+
+Human: Why does setting random_state matter in scikit-learn?
+Tiny Brain: `random_state` fixes the randomness in splits and models so results are reproducible. This lets you and your teammates compare experiments fairly.
+
+Human: How do I save and load a trained scikit-learn model?
+Tiny Brain: Use `joblib.dump(model, "model.joblib")` and `joblib.load("model.joblib")`. Save the whole pipeline, not just the model, and load only files you trust because pickle based files can run code.
+
+Human: How do I find the top 3 products by revenue in each category using SQL?
+Tiny Brain: Use a window function like `ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue DESC)` in a subquery or CTE, then filter where the row number is at most 3. Use `DENSE_RANK` instead if ties should share a rank.
+
+Human: What is the difference between WHERE and HAVING in analytics queries?
+Tiny Brain: WHERE filters individual rows before grouping, and HAVING filters groups after aggregation. For example, use HAVING COUNT(*) > 10 to keep only cities with more than 10 orders.
+
+Human: How do I calculate month over month growth in SQL?
+Tiny Brain: Aggregate revenue by month, then use `LAG(revenue) OVER (ORDER BY month)` to get the previous month value. Growth is (current - previous) divided by previous, times 100.
+
+Human: How do I compute customer retention cohorts in SQL?
+Tiny Brain: Find each customer's first purchase month as their cohort, then count how many from each cohort are active in later months. Divide by the cohort size to get retention percentages for a cohort table.
+
+Human: Why should I use CTEs in analytics SQL?
+Tiny Brain: Common Table Expressions written with WITH split a complex query into named readable steps. They make debugging easier and avoid deeply nested subqueries.
+
+Human: How do I handle NULL values in SQL aggregations?
+Tiny Brain: Functions like SUM and AVG ignore NULLs, while COUNT(*) counts all rows and COUNT(column) skips NULLs. Use `COALESCE(col, 0)` when NULL should be treated as zero.
+
+Human: Which chart should I use to compare categories?
+Tiny Brain: Use a bar chart, preferably sorted, to compare values across categories. Horizontal bars work better when category names are long.
+
+Human: Which chart is best to show the distribution of a numeric variable?
+Tiny Brain: Use a histogram or a KDE plot for one variable, and box plots or violin plots to compare distributions across groups. Box plots also show outliers clearly.
+
+Human: When should I avoid using a pie chart?
+Tiny Brain: Avoid pie charts with more than about 5 slices or when slices are similar in size, because people judge angles poorly. A sorted bar chart is usually clearer.
+
+Human: Which chart shows the relationship between two numeric variables?
+Tiny Brain: A scatter plot shows the relationship, and you can add a trend line or colour points by category. For very many points, use transparency or a hexbin plot to avoid overplotting.
+
+Human: What is a correlation heatmap used for in EDA?
+Tiny Brain: A correlation heatmap shows pairwise correlation coefficients between numeric features as coloured cells. It quickly reveals strongly related features and possible multicollinearity.
+
+Human: What is MLOps in simple words?
+Tiny Brain: MLOps applies DevOps ideas to machine learning so models can be trained, deployed, monitored and updated reliably. It covers versioning of data and models, automated pipelines, and monitoring in production.
+
+Human: What is data drift versus concept drift?
+Tiny Brain: Data drift means the input feature distribution changes, like new user age groups. Concept drift means the relationship between features and target changes, like fraud patterns evolving, so the old model logic is outdated.
+
+Human: How do I monitor a deployed ML model?
+Tiny Brain: Track input data distributions, prediction distributions, latency and error rates, and actual accuracy once true labels arrive. Set alerts when drift metrics like PSI cross a threshold so you can retrain.
+
+Human: What does MLflow do?
+Tiny Brain: MLflow tracks experiments by logging parameters, metrics and artifacts, and has a model registry to manage model versions. It helps you compare runs and know exactly which model is in production.
+
+Human: What is DVC used for in ML projects?
+Tiny Brain: DVC, Data Version Control, versions large datasets and models alongside Git without storing the big files in Git itself. It makes experiments reproducible by linking code versions to data versions.
+
+Human: What is a feature store?
+Tiny Brain: A feature store is a central system that stores and serves features for both training and real time prediction. It keeps feature logic consistent and avoids training serving skew.
+
+Human: What is training serving skew?
+Tiny Brain: Training serving skew happens when features are computed differently in training and production, so the model sees different inputs live. Sharing the same feature code or a feature store prevents it.
+
+Human: What is the difference between batch and online model inference?
+Tiny Brain: Batch inference scores many records on a schedule, like nightly churn scores. Online inference returns predictions instantly per request through an API, which needs low latency.
+
+Human: What is shadow deployment for ML models?
+Tiny Brain: In shadow deployment the new model receives real traffic and makes predictions, but its outputs are only logged and not shown to users. You compare it with the current model safely before switching.
+
+Human: How do I serve a scikit-learn model as an API?
+Tiny Brain: Load the saved pipeline in a FastAPI or Flask app, define an endpoint that validates the input JSON, and return the prediction. Package it in a Docker container for consistent deployment.
+
+Human: What are the ten categories in the OWASP Top 10 2021 list?
+Tiny Brain: A01 Broken Access Control, A02 Cryptographic Failures, A03 Injection, A04 Insecure Design, A05 Security Misconfiguration, A06 Vulnerable and Outdated Components, A07 Identification and Authentication Failures, A08 Software and Data Integrity Failures, A09 Security Logging and Monitoring Failures, and A10 Server Side Request Forgery. Broken Access Control moved to the number one spot in 2021.
+
+Human: What is an example of Broken Access Control and how is it fixed?
+Tiny Brain: An example is a user changing the order ID in a URL and seeing someone else's order, called IDOR. Fix it by checking on the server, for every request, that the logged in user owns or is allowed to access that resource, and deny by default.
+
+Human: What counts as a Cryptographic Failure in OWASP 2021?
+Tiny Brain: Examples are sending data over plain HTTP, storing passwords with MD5 or SHA1 without salt, or hard coding encryption keys. Fix it with TLS everywhere, strong password hashing like bcrypt or Argon2, and proper key management.
+
+Human: How do developers prevent injection flaws in their code?
+Tiny Brain: Use parameterized queries or prepared statements, ORM query builders, and validate input against allowlists. Never build SQL, shell or LDAP commands by joining raw user input into strings.
+
+Human: What is Insecure Design in OWASP Top 10 and how is it different from a coding bug?
+Tiny Brain: Insecure Design is a flaw in the plan itself, like a password reset that relies only on easily guessed security questions, so perfect code still cannot make it safe. It is prevented with threat modelling, secure design patterns and abuse case testing early in development.
+
+Human: What are common examples of Security Misconfiguration?
+Tiny Brain: Default admin passwords, open cloud storage buckets, debug mode enabled in production, detailed error stack traces shown to users, and unnecessary open ports. Fix with hardened configuration templates, automated config checks and removing unused features.
+
+Human: How do I deal with Vulnerable and Outdated Components in my project?
+Tiny Brain: Keep an inventory of libraries, scan them with tools like `npm audit`, `pip-audit`, Dependabot or OWASP Dependency-Check, and update regularly. Remove dependencies you do not use.
+
+Human: What are Identification and Authentication Failures with examples?
+Tiny Brain: Examples include allowing weak passwords, no protection against credential stuffing, session IDs in URLs, and sessions that never expire. Fixes are MFA, rate limiting, secure session handling and checking passwords against breached lists.
+
+Human: What does Software and Data Integrity Failures mean in OWASP 2021?
+Tiny Brain: It covers trusting code, updates or data without verifying integrity, such as auto updates without signature checks, insecure deserialization, or compromised CI pipelines. Fix it with digital signatures, trusted repositories and protected build pipelines.
+
+Human: Why are Security Logging and Monitoring Failures dangerous?
+Tiny Brain: Without good logs and alerts, attacks like repeated failed logins or data theft go unnoticed for months. Log security events with timestamps and user IDs, protect logs from tampering, and send alerts to the security team.
+
+Human: What is SSRF and how is it prevented?
+Tiny Brain: Server Side Request Forgery tricks a server into fetching a URL chosen by an attacker, which can reach internal services or cloud metadata endpoints. Prevent it by allowlisting destination hosts, blocking internal IP ranges and disabling unneeded URL fetching features.
+
+Human: What is the OWASP API Security Top 10 2023 list?
+Tiny Brain: It is a separate OWASP list for APIs: Broken Object Level Authorization, Broken Authentication, Broken Object Property Level Authorization, Unrestricted Resource Consumption, Broken Function Level Authorization, Unrestricted Access to Sensitive Business Flows, SSRF, Security Misconfiguration, Improper Inventory Management, and Unsafe Consumption of APIs. BOLA is ranked first.
+
+Human: What is BOLA in API security?
+Tiny Brain: Broken Object Level Authorization means an API returns or changes an object, like `/api/users/123`, without checking that the caller owns it. Every endpoint that takes an object ID must check authorization on the server.
+
+Human: What is Broken Function Level Authorization in APIs?
+Tiny Brain: It happens when a normal user can call admin functions, like a DELETE endpoint, just by knowing the URL. Enforce role checks on every function on the server, not only by hiding buttons in the UI.
+
+Human: Why is Unrestricted Resource Consumption an API risk?
+Tiny Brain: APIs without rate limits, page size limits or upload size limits can be abused to exhaust servers or run up cloud and SMS bills. Apply rate limiting, quotas, timeouts and maximum payload sizes.
+
+Human: What is Improper Inventory Management in API security?
+Tiny Brain: It means old, test or undocumented API versions like `/v1` stay exposed and unpatched. Maintain an API inventory with documentation and retire old versions.
+
+Human: What is mass assignment in APIs?
+Tiny Brain: Mass assignment happens when an API binds all JSON fields to an object, so a user can send "isAdmin": true and change it. Fix it by allowing only specific fields through DTOs or schemas.
+
+Human: What are the key secure coding practices every B.Tech student should follow?
+Tiny Brain: Validate all input, encode output, use parameterized queries, check authorization on the server, handle errors without leaking details, and keep secrets out of code. Also use well tested libraries for crypto and authentication instead of writing your own.
+
+Human: What is the difference between input validation and output encoding?
+Tiny Brain: Input validation checks that incoming data matches the expected type, length and format. Output encoding converts special characters when displaying data, for example HTML encoding to prevent XSS, and both are needed.
+
+Human: Why should I never roll my own cryptography?
+Tiny Brain: Crypto algorithms and implementations have subtle weaknesses that experts take years to find. Use standard vetted libraries like libsodium or the language's standard crypto module with recommended settings.
+
+Human: What does STRIDE stand for in threat modelling?
+Tiny Brain: STRIDE stands for Spoofing, Tampering, Repudiation, Information disclosure, Denial of service and Elevation of privilege. It was created at Microsoft to help teams systematically think of threats against each part of a system.
+
+Human: How do I apply STRIDE to my college project?
+Tiny Brain: Draw a data flow diagram of users, servers, databases and trust boundaries, then for each element ask which STRIDE threats apply. Write a mitigation for each, like MFA for spoofing and audit logs for repudiation.
+
+Human: Which security property does each STRIDE threat violate?
+Tiny Brain: Spoofing breaks authentication, Tampering breaks integrity, Repudiation breaks non repudiation, Information disclosure breaks confidentiality, Denial of service breaks availability, and Elevation of privilege breaks authorization.
+
+Human: Can you give real examples of confidentiality, integrity and availability attacks?
+Tiny Brain: A data breach of customer records attacks confidentiality, changing a bank transaction amount attacks integrity, and a DDoS that takes a website down attacks availability. Encryption, hashing with signatures, and redundancy respectively help defend them.
+
+Human: What are current best practices for storing user passwords?
+Tiny Brain: Hash passwords with a slow, salted algorithm like Argon2id, bcrypt or scrypt, never plain text or fast hashes like MD5 or SHA256 alone. Libraries handle the salt automatically.
+
+Human: What do modern password policy guidelines like NIST recommend?
+Tiny Brain: NIST SP 800-63B recommends allowing long passphrases, checking new passwords against breached password lists, and not forcing periodic changes without a reason. Complex composition rules are not recommended because they lead to predictable passwords.
+
+Human: Why is SMS OTP considered weaker than an authenticator app or passkey?
+Tiny Brain: SMS OTPs can be stolen through SIM swap fraud or phishing pages that relay codes. Authenticator apps are better, and passkeys or hardware keys based on FIDO2 resist phishing because they are bound to the real website.
+
+Human: What are passkeys?
+Tiny Brain: Passkeys are FIDO2 based credentials that use a public private key pair stored on your device, unlocked by fingerprint, face or PIN. The website only stores the public key, so there is no password to steal or phish.
+
+Human: What is the difference between session cookies and JWT for login?
+Tiny Brain: Session cookies store a random ID that maps to server side session data, which is easy to revoke. JWTs carry signed claims and are stateless, but they are hard to revoke before expiry, so keep them short lived.
+
+Human: Which cookie flags should be set on a session cookie?
+Tiny Brain: Set `HttpOnly` so JavaScript cannot read it, `Secure` so it is sent only over HTTPS, and `SameSite=Lax` or `Strict` to reduce CSRF. Also set a sensible expiry.
+
+Human: What is account lockout versus rate limiting for login protection?
+Tiny Brain: Account lockout blocks an account after several failed attempts, but attackers can use it to lock out real users. Rate limiting and delays per IP and per account, plus CAPTCHA and MFA, are usually a better balance.
+
+Human: What is CERT-In's 6 hour incident reporting rule?
+Tiny Brain: CERT-In directions of April 2022 require service providers, intermediaries, data centres and government bodies in India to report specified cyber incidents to CERT-In within 6 hours of noticing them. The same directions require keeping ICT system logs for 180 days within India.
+
+Human: Which sections of the IT Act 2000 deal with hacking and data theft?
+Tiny Brain: Section 43 provides compensation for unauthorised access, downloading data or introducing viruses, and Section 66 makes such acts done dishonestly or fraudulently a criminal offence. Section 66C covers identity theft and 66D covers cheating by impersonation using computers.
+
+Human: What is Section 43A of the IT Act and what replaced it?
+Tiny Brain: Section 43A made companies liable to pay compensation if negligent handling of sensitive personal data caused loss. The DPDP Act 2023 omits Section 43A once its provisions take effect, replacing it with a broader data protection regime.
+
+Human: What are the roles of Data Principal and Data Fiduciary under the DPDP Act?
+Tiny Brain: The Data Principal is the person whose personal data is processed, and the Data Fiduciary is the organisation that decides why and how it is processed. A Data Processor processes data on behalf of a fiduciary.
+
+Human: What are the main duties of a company under the DPDP Act 2023?
+Tiny Brain: It must take clear consent with a notice, use data only for the stated purpose, protect data with reasonable security safeguards, report breaches to the Data Protection Board and affected people, and erase data when no longer needed. Processing children's data needs verifiable parental consent.
+
+Human: What is the maximum penalty under the DPDP Act 2023?
+Tiny Brain: The highest penalty is up to 250 crore rupees per instance, for failing to take reasonable security safeguards to prevent a personal data breach. Penalties are imposed by the Data Protection Board of India.
+
+Human: What rights does a person get under the DPDP Act?
+Tiny Brain: A Data Principal can get information about processing, ask for correction and erasure, use grievance redressal, and nominate someone to exercise rights after death or incapacity. They can also withdraw consent as easily as they gave it.
+
+Human: What are the phases of incident response according to NIST?
+Tiny Brain: NIST SP 800-61 describes Preparation, Detection and Analysis, Containment Eradication and Recovery, and Post Incident Activity. The SANS model splits these into six steps: Preparation, Identification, Containment, Eradication, Recovery and Lessons Learned.
+
+Human: What is the difference between containment and eradication in incident response?
+Tiny Brain: Containment stops the damage from spreading, like isolating an infected laptop from the network. Eradication removes the root cause, like deleting malware and closing the exploited vulnerability, before recovery begins.
+
+Human: Why is the lessons learned phase important after a security incident?
+Tiny Brain: It reviews what happened, what worked and what failed, so the team can fix gaps in tools, processes and training. Skipping it means the same incident is likely to happen again.
+
+Human: What does a SOC analyst do day to day?
+Tiny Brain: A Security Operations Centre analyst monitors alerts from SIEM and other tools, triages them as real or false positives, investigates suspicious activity and escalates incidents. L1 analysts triage, while L2 and L3 do deeper investigation and threat hunting.
+
+Human: What does a SIEM tool do?
+Tiny Brain: A SIEM, Security Information and Event Management, collects logs from servers, firewalls and apps, correlates them, and raises alerts on suspicious patterns. Examples are Splunk, Microsoft Sentinel, IBM QRadar and the open source Wazuh.
+
+Human: What is the difference between SIEM and SOAR?
+Tiny Brain: SIEM collects and correlates logs to detect threats. SOAR, Security Orchestration Automation and Response, automates the response steps, like blocking an IP or disabling a user, through playbooks.
+
+Human: What is EDR?
+Tiny Brain: Endpoint Detection and Response software watches laptops and servers for suspicious behaviour, records activity, and lets analysts isolate a machine remotely. It goes beyond traditional antivirus signatures.
+
+Human: What is the difference between a vulnerability, a threat, an exploit and a risk?
+Tiny Brain: A vulnerability is a weakness, a threat is something that could take advantage of it, an exploit is the actual code or method that uses the weakness, and risk is the likelihood times the impact. A patch removes the vulnerability.
+
+Human: What is a CVE ID and who assigns it?
+Tiny Brain: A CVE ID like CVE-2021-44228 is a unique public identifier for a known vulnerability, so everyone refers to the same issue. IDs are assigned by CVE Numbering Authorities under the CVE program run by MITRE.
+
+Human: What does a CVSS score tell me?
+Tiny Brain: CVSS rates vulnerability severity from 0 to 10: Low 0.1 to 3.9, Medium 4.0 to 6.9, High 7.0 to 8.9 and Critical 9.0 to 10.0. It is based on factors like attack vector, complexity, privileges needed and impact.
+
+Human: Should I patch vulnerabilities only by CVSS score?
+Tiny Brain: No, also consider whether the vulnerability is actively exploited, for example listed in the CISA KEV catalog, the EPSS probability, and how exposed the affected system is. A medium bug on an internet facing server may be more urgent than a critical one on an isolated machine.
+
+Human: What was Log4Shell and what lesson did it teach?
+Tiny Brain: Log4Shell, CVE-2021-44228, was a critical remote code execution flaw in the popular Java library Log4j disclosed in December 2021. It showed that organisations must know which libraries they use, which is why SBOMs became important.
+
+Human: What is a zero day vulnerability?
+Tiny Brain: A zero day is a flaw that is unknown to the vendor or has no patch yet, so defenders have zero days to fix it. Defense in depth, monitoring and quick patching help limit the damage.
+
+Human: What does shift left mean in DevSecOps?
+Tiny Brain: Shift left means moving security checks earlier in the development cycle, like during design, coding and pull requests, instead of only before release. Fixing issues early is cheaper and faster.
+
+Human: What is the difference between SAST, DAST and SCA?
+Tiny Brain: SAST scans source code without running it to find flaws like injection, DAST tests a running application from the outside like an attacker, and SCA checks third party libraries for known vulnerabilities and licenses. A good pipeline uses all three.
+
+Human: Which free SAST tools can I use for my projects?
+Tiny Brain: Semgrep, SonarQube Community Edition, Bandit for Python, and GitHub CodeQL for public repositories are popular free options. Run them in CI on every pull request.
+
+Human: What is OWASP ZAP used for?
+Tiny Brain: OWASP ZAP, now called ZAP by Checkmarx, is a free DAST tool that scans a running web app for issues like XSS and missing security headers. Only scan applications you own or have written permission to test.
+
+Human: What is IAST?
+Tiny Brain: Interactive Application Security Testing places an agent inside the running app during tests to watch real code paths and data flows. It combines some advantages of SAST and DAST with fewer false positives.
+
+Human: What is an SBOM and why is it needed?
+Tiny Brain: A Software Bill of Materials is a list of all components, libraries and versions in a piece of software. When a new CVE appears, an SBOM tells you instantly whether you are affected.
+
+Human: What are the common SBOM formats?
+Tiny Brain: The two main standards are SPDX, from the Linux Foundation, and CycloneDX, from OWASP. Tools like Syft or Trivy can generate them from code or container images.
+
+Human: What is secret scanning and which tools do it?
+Tiny Brain: Secret scanning searches code and Git history for leaked API keys, passwords and tokens. Tools include GitHub secret scanning, Gitleaks and TruffleHog, and pre commit hooks can block secrets before they are pushed.
+
+Human: I accidentally pushed an API key to GitHub, what should I do?
+Tiny Brain: Revoke or rotate the key immediately, because deleting the commit is not enough since bots scan public repos within minutes. Then remove it from history and move secrets to environment variables or a secrets manager.
+
+Human: What does container image scanning check?
+Tiny Brain: It checks the OS packages and libraries inside a Docker image for known CVEs, plus misconfigurations like running as root. Trivy, Grype and Docker Scout are common scanners.
+
+Human: How do I make my Docker images more secure?
+Tiny Brain: Use small trusted base images like distroless or slim, pin versions, run as a non root user, avoid putting secrets in layers, and scan images in CI. Multi stage builds keep build tools out of the final image.
+
+Human: What is a software supply chain attack?
+Tiny Brain: It is an attack that compromises something you depend on, such as a library, build tool or update server, to reach many victims at once. SolarWinds in 2020 and the xz utils backdoor found in 2024 are well known examples.
+
+Human: What is typosquatting in package registries?
+Tiny Brain: Attackers publish malicious packages with names close to popular ones, like "reqeusts" instead of "requests", hoping developers mistype. Double check package names, use lock files and prefer well maintained packages.
+
+Human: What is dependency confusion?
+Tiny Brain: Dependency confusion happens when a build tool downloads a public package that has the same name as a company's internal package but a higher version. Prevent it with scoped names, private registry settings and pinned sources.
+
+Human: What is SLSA in supply chain security?
+Tiny Brain: SLSA, Supply chain Levels for Software Artifacts, is a framework with levels that describe how trustworthy a build process is. Higher levels require signed provenance showing exactly how and where an artifact was built.
+
+Human: What does signing container images with Sigstore cosign achieve?
+Tiny Brain: Signing proves an image came from your pipeline and was not changed afterwards. Deployment systems can verify the signature and refuse unsigned images.
+
+Human: How do I apply least privilege in a CI/CD pipeline?
+Tiny Brain: Give each pipeline job only the permissions it needs, for example read only repo access by default with `permissions:` in GitHub Actions. Use short lived OIDC credentials for cloud access instead of long lived keys and protect deployment branches.
+
+Human: Why should I pin GitHub Actions to a commit SHA?
+Tiny Brain: Tags like v3 can be moved by the action's owner or an attacker who compromises it, changing the code your pipeline runs. Pinning to a full commit SHA ensures you run the exact reviewed code.
+
+Human: What is infrastructure as code scanning?
+Tiny Brain: It checks Terraform, Kubernetes YAML or CloudFormation files for insecure settings like public S3 buckets or open security groups before deployment. Checkov, tfsec and KICS are common tools.
+Human: What are the three core components of Hadoop?
+Tiny Brain: HDFS stores data across many machines, MapReduce processes data in parallel, and YARN manages cluster resources and schedules jobs. Hadoop Common provides shared utilities for them.
+
+Human: How does HDFS store a large file?
+Tiny Brain: HDFS splits a file into large blocks, 128 MB by default in Hadoop 2 and later, and stores each block on different DataNodes. Each block is replicated 3 times by default so data survives machine failures.
+
+Human: What is the difference between the NameNode and DataNode in HDFS?
+Tiny Brain: The NameNode stores metadata, like file names, permissions and which DataNodes hold each block. DataNodes store the actual blocks and send regular heartbeats to the NameNode.
+
+Human: Why is HDFS bad at storing millions of small files?
+Tiny Brain: Every file and block uses memory on the NameNode, so millions of tiny files overload it. Combine small files into bigger ones, or use formats like Parquet or sequence files.
+
+Human: What does the Secondary NameNode actually do?
+Tiny Brain: Despite its name, it is not a hot backup. It periodically merges the edit log with the fsimage to create checkpoints, which keeps NameNode restarts fast, while true failover uses a Standby NameNode in HA setups.
+
+Human: What is rack awareness in HDFS?
+Tiny Brain: Rack awareness makes HDFS place block replicas on different racks, by default one on the local rack and two on another rack. This protects data if a whole rack or its switch fails.
+
+Human: What happens in the map, shuffle and reduce phases with a word count example?
+Tiny Brain: The map phase outputs (word, 1) for each word, the shuffle phase groups all pairs with the same word to one reducer, and the reduce phase sums the counts. The shuffle is usually the most expensive step because data moves across the network.
+
+Human: What is a combiner in MapReduce?
+Tiny Brain: A combiner is a mini reducer that runs on the mapper's output locally before the shuffle, like summing word counts per mapper. It reduces network traffic but only works for operations like sum or max that can be combined safely.
+
+Human: What is the role of ResourceManager and NodeManager in YARN?
+Tiny Brain: The ResourceManager allocates cluster resources to applications, and a NodeManager runs on each machine to launch and monitor containers. Each job also gets an ApplicationMaster that negotiates resources for its tasks.
+
+Human: Why is Spark faster than Hadoop MapReduce?
+Tiny Brain: Spark keeps intermediate data in memory and optimises a whole chain of operations as a DAG, while MapReduce writes intermediate results to disk between each job. This makes Spark much faster for iterative tasks like machine learning.
+
+Human: What is the difference between RDD, DataFrame and Dataset in Spark?
+Tiny Brain: An RDD is a low level distributed collection without a schema, a DataFrame is a distributed table with named columns optimised by the Catalyst optimizer, and a Dataset adds compile time type safety in Scala and Java. In PySpark you mostly use DataFrames.
+
+Human: What is lazy evaluation in Spark?
+Tiny Brain: Transformations like filter and select are not executed immediately but recorded in a plan. Spark runs the plan only when an action like count, collect or write is called, which lets it optimise the whole job.
+
+Human: What is the difference between a transformation and an action in Spark?
+Tiny Brain: A transformation such as `map`, `filter` or `groupBy` creates a new dataset lazily. An action such as `count()`, `show()` or `collect()` triggers actual computation and returns a result or writes output.
+
+Human: What are narrow and wide transformations in Spark?
+Tiny Brain: Narrow transformations like map and filter need data from only one partition, so no shuffle happens. Wide transformations like groupBy and join need data from many partitions, which causes a costly shuffle and a new stage.
+
+Human: What is a partition in Spark and how many should I have?
+Tiny Brain: A partition is a chunk of data processed by one task on one core. A common rule is 2 to 4 partitions per CPU core, with each partition roughly 100 to 200 MB.
+
+Human: What is the difference between repartition and coalesce in Spark?
+Tiny Brain: `repartition(n)` does a full shuffle and can increase or decrease partitions evenly. `coalesce(n)` only reduces partitions by merging them without a full shuffle, so it is cheaper, for example before writing fewer output files.
+
+Human: Why should I avoid collect on a big Spark DataFrame?
+Tiny Brain: `collect()` brings all the data to the driver machine, which can run out of memory and crash. Use `show()`, `take(n)` or write results to storage instead.
+
+Human: What is a broadcast join in Spark?
+Tiny Brain: A broadcast join sends a small table to every executor, so the large table does not need to be shuffled. Use `broadcast(small_df)` when one side is small, and Spark does it automatically below a size threshold.
+
+Human: What is data skew in Spark and how do I fix it?
+Tiny Brain: Skew means a few keys have far more rows than others, so one task runs much longer than the rest. Fixes include salting hot keys, broadcast joins and Adaptive Query Execution skew join handling in Spark 3.
+
+Human: When should I use cache or persist in Spark?
+Tiny Brain: Cache a DataFrame when you reuse it in several actions, like in iterative ML or multiple reports. Unpersist it when done, because caching everything wastes executor memory.
+
+Human: What is the role of the driver and executors in Spark?
+Tiny Brain: The driver runs your main program, builds the execution plan and schedules tasks. Executors run on worker nodes, perform the tasks and store cached data.
+
+Human: Why should I prefer Spark built in functions over Python UDFs?
+Tiny Brain: Built in functions from `pyspark.sql.functions` run inside the JVM and are optimised by Catalyst. Python UDFs move data between the JVM and Python row by row, which is slow, though pandas UDFs reduce this cost.
+
+Human: What are topics, partitions and offsets in Kafka?
+Tiny Brain: A topic is a named stream of messages, split into partitions for parallelism, and each message in a partition has a sequential number called an offset. Consumers track offsets to know where they stopped reading.
+
+Human: How does a Kafka consumer group work?
+Tiny Brain: Consumers in the same group share the partitions of a topic, and each partition is read by only one consumer in the group. Adding consumers up to the number of partitions increases throughput.
+
+Human: Does Kafka guarantee message order?
+Tiny Brain: Kafka guarantees order only within a single partition, not across a whole topic. Messages with the same key go to the same partition, so use a key like user ID when order per user matters.
+
+Human: What is the difference between at most once, at least once and exactly once delivery?
+Tiny Brain: At most once may lose messages but never repeats them, at least once never loses but may duplicate, and exactly once processes each message one time. Kafka supports exactly once using idempotent producers and transactions.
+
+Human: What is the difference between Kafka and RabbitMQ?
+Tiny Brain: Kafka is a distributed log that stores messages for a set time and lets many consumers replay them, suited to high throughput event streaming. RabbitMQ is a traditional message broker that routes messages to queues and usually deletes them once consumed.
+
+Human: What is the difference between a data lake, data warehouse and lakehouse?
+Tiny Brain: A data warehouse stores cleaned, structured data for SQL analytics, a data lake stores raw data of any format cheaply in object storage, and a lakehouse adds warehouse features like ACID transactions and schemas on top of lake storage. Delta Lake, Apache Iceberg and Apache Hudi are lakehouse table formats.
+
+Human: What is schema on read versus schema on write?
+Tiny Brain: Schema on write, used in warehouses, checks data against a fixed schema while loading. Schema on read, used in data lakes, stores raw data and applies a schema only when querying.
+
+Human: What is a data swamp?
+Tiny Brain: A data swamp is a data lake that became messy, with undocumented, duplicated and low quality data nobody trusts. Data catalogs, ownership and quality checks prevent it.
+
+Human: What is the medallion architecture with bronze, silver and gold layers?
+Tiny Brain: Bronze holds raw ingested data, silver holds cleaned and joined data, and gold holds business level aggregated tables for dashboards and ML. It is a common design pattern in lakehouses.
+
+Human: When should I choose batch processing over stream processing?
+Tiny Brain: Choose batch when results can wait hours, like daily sales reports or monthly payroll, since it is simpler and cheaper. Choose streaming when you need results in seconds, like fraud alerts or live tracking of food delivery.
+
+Human: What is the difference between Lambda and Kappa architecture?
+Tiny Brain: Lambda architecture runs separate batch and streaming layers and merges results, which means two codebases. Kappa architecture uses only a streaming layer and replays the log when reprocessing is needed.
+
+Human: Which tools are used for stream processing?
+Tiny Brain: Apache Flink, Spark Structured Streaming and Kafka Streams are widely used. Flink is known for true event by event processing with low latency, while Spark Structured Streaming uses micro batches by default.
+
+Human: What is the difference between event time and processing time in streaming?
+Tiny Brain: Event time is when the event actually happened, and processing time is when the system processed it. Late arriving data makes them differ, so systems use watermarks to decide how long to wait.
+
+Human: Why has ELT become popular with cloud warehouses?
+Tiny Brain: Cloud warehouses like BigQuery, Snowflake and Redshift can transform huge data cheaply with SQL, so teams load raw data first and transform it inside the warehouse. Tools like dbt manage these SQL transformations.
+
+Human: What is dbt used for?
+Tiny Brain: dbt, data build tool, lets analysts write data transformations as SQL SELECT statements, with version control, tests and documentation. It runs the SQL inside the warehouse as part of an ELT workflow.
+
+Human: What is Apache Airflow used for?
+Tiny Brain: Airflow schedules and monitors data pipelines written as Python DAGs of tasks, with retries and dependencies. It orchestrates jobs but does not process large data itself.
+
+Human: Why is Parquet faster than CSV for analytics queries?
+Tiny Brain: Parquet is columnar, so queries read only needed columns, and it stores compressed data with min and max statistics to skip row groups. It also keeps the schema and data types, unlike CSV.
+
+Human: When should I choose Avro over Parquet?
+Tiny Brain: Avro is row based and good for writing records one at a time, such as Kafka messages, with strong schema evolution support. Parquet is better for analytical reads over many rows and few columns.
+
+Human: What is partition pruning when storing data by date?
+Tiny Brain: If files are stored in folders like `date=2024-01-15`, a query filtering on date reads only matching folders. Do not partition on very high cardinality columns, or you get many tiny files.
+
+Human: What are the 5 Vs of big data?
+Tiny Brain: Volume is the amount of data, Velocity is the speed it arrives, Variety is the different formats, Veracity is its trustworthiness, and Value is the usefulness gained. Originally there were 3 Vs and Veracity and Value were added later.
+
+Human: What is the CAP theorem relevance when choosing a big data store?
+Tiny Brain: CAP says that during a network partition a distributed system must choose between consistency and availability. HBase leans to consistency, while Cassandra is tunable and often configured for availability.
+
+Human: What is edge AI and why is it useful?
+Tiny Brain: Edge AI runs models directly on devices like phones, cameras or sensors instead of the cloud. It gives lower latency, works offline, saves bandwidth and keeps personal data on the device.
+
+Human: How do I shrink a model to run on a phone or Raspberry Pi?
+Tiny Brain: Use quantization, such as converting float32 weights to int8, pruning unimportant weights, and knowledge distillation into a smaller model. Then export to formats like TensorFlow Lite, ONNX or Core ML.
+
+Human: What is TinyML?
+Tiny Brain: TinyML is running machine learning on tiny microcontrollers with only kilobytes of memory and milliwatts of power. Examples are wake word detection and vibration based fault detection in machines.
+
+Human: What is federated learning?
+Tiny Brain: Federated learning trains a shared model across many devices, where each device trains on its local data and sends only model updates to a server. The raw data never leaves the device, which helps privacy, as in phone keyboard prediction.
+
+Human: What is an NPU in modern laptops and phones?
+Tiny Brain: An NPU, Neural Processing Unit, is a chip specialised for the matrix operations used in neural networks. It runs AI tasks like background blur and on device speech recognition using far less power than a CPU.
+
+Human: How does a vector database differ from a normal SQL database?
+Tiny Brain: A SQL database finds exact matches on columns, while a vector database finds items whose embedding vectors are closest in meaning using cosine or dot product similarity. It uses approximate nearest neighbour indexes like HNSW or IVF to search millions of vectors fast.
+
+Human: Which vector databases are popular?
+Tiny Brain: Popular choices are Pinecone, Weaviate, Milvus, Qdrant and Chroma, plus the pgvector extension for PostgreSQL. FAISS is a library from Meta for vector search rather than a full database.
+
+Human: When is pgvector enough instead of a dedicated vector database?
+Tiny Brain: pgvector is enough when you already use PostgreSQL and have up to a few million vectors, since you keep one database and can join with normal tables. Dedicated vector databases help at very large scale or with advanced features.
+
+Human: What is the difference between cosine similarity and Euclidean distance for embeddings?
+Tiny Brain: Cosine similarity compares only the direction of vectors, while Euclidean distance also depends on their length. For normalised embeddings both give the same ranking.
+
+Human: What are the main steps of a RAG pipeline?
+Tiny Brain: Split documents into chunks, convert them into embeddings, and store them in a vector database. At question time, embed the query, retrieve the most similar chunks, and pass them with the question to a language model to generate a grounded answer.
+
+Human: How do I choose chunk size for RAG documents?
+Tiny Brain: Chunks of roughly 200 to 1000 tokens with some overlap are common starting points. Small chunks give precise matches but lose context, large chunks keep context but add noise, so test on real questions.
+
+Human: What is hybrid search in RAG?
+Tiny Brain: Hybrid search combines keyword search like BM25 with vector search and merges the results, often with reciprocal rank fusion. It handles exact terms like product codes and also meaning based matches.
+
+Human: What is a reranker in RAG?
+Tiny Brain: A reranker, usually a cross encoder model, rescores the top retrieved chunks by reading the query and chunk together. It is slower than vector search but more accurate, so it is used on a short list.
+
+Human: When should I use RAG instead of fine tuning a language model?
+Tiny Brain: Use RAG when the model needs up to date or private facts, like college rules or company documents, because you just update the documents. Fine tuning suits changing style, format or behaviour rather than adding frequently changing knowledge.
+
+Human: What is a qubit?
+Tiny Brain: A qubit is the basic unit of quantum information that can be in a superposition of 0 and 1 until measured. Measurement gives either 0 or 1 with probabilities set by its state.
+
+Human: What is quantum entanglement in quantum computing?
+Tiny Brain: Entanglement links qubits so their measurement results are correlated no matter how far apart they are. Quantum algorithms use entanglement together with superposition and interference to solve certain problems faster.
+
+Human: Which problems can quantum computers solve faster?
+Tiny Brain: Shor's algorithm can factor large numbers efficiently, threatening RSA, and Grover's algorithm gives a quadratic speedup for unstructured search. Simulating molecules and materials is another promising area.
+
+Human: What is post quantum cryptography?
+Tiny Brain: It is new public key cryptography designed to resist attacks by future quantum computers. NIST published standards in 2024, including ML-KEM, based on Kyber, for key exchange and ML-DSA, based on Dilithium, for signatures.
+
+Human: What is the NISQ era in quantum computing?
+Tiny Brain: NISQ means Noisy Intermediate Scale Quantum, describing today's machines with tens to a few thousand qubits that make frequent errors. Large error corrected quantum computers are still being developed.
+
+Human: What is India's National Quantum Mission?
+Tiny Brain: The National Quantum Mission was approved by the Union Cabinet in April 2023 with a budget of about 6003 crore rupees for 2023-24 to 2030-31. It aims to build quantum computers, communication, sensing and materials capability in India.
+
+Human: What are the key improvements of 5G over 4G?
+Tiny Brain: 5G offers much higher peak speeds, latency as low as a few milliseconds, and support for far more connected devices per square kilometre. Its three main use cases are eMBB for fast mobile broadband, URLLC for ultra reliable low latency, and mMTC for massive IoT.
+
+Human: What is the difference between 5G NSA and SA?
+Tiny Brain: Non Standalone 5G uses a 4G core network with 5G radio, while Standalone 5G uses a full 5G core. SA enables features like network slicing and lower latency.
+
+Human: What is network slicing in 5G?
+Tiny Brain: Network slicing creates multiple virtual networks on the same physical 5G network, each tuned for a need like low latency for robots or high bandwidth for video. It is possible because the 5G core is software based.
+
+Human: When did 5G launch in India?
+Tiny Brain: 5G services were launched in India on 1 October 2022 at the India Mobile Congress. Jio and Airtel were the first operators to roll it out.
+
+Human: How does a blockchain stay tamper resistant?
+Tiny Brain: Each block stores the hash of the previous block, so changing old data changes its hash and breaks the chain. Copies are held by many nodes that agree through consensus, so one party cannot quietly rewrite history.
+
+Human: What is the difference between proof of work and proof of stake?
+Tiny Brain: Proof of work makes miners solve hash puzzles using lots of electricity, as in Bitcoin. Proof of stake selects validators based on coins they lock up, which uses far less energy, and Ethereum switched to it in September 2022.
+
+Human: What is a smart contract?
+Tiny Brain: A smart contract is a program stored on a blockchain that runs automatically when its conditions are met, like releasing payment when goods are delivered. Bugs in it are hard to fix once deployed, so audits are important.
+
+Human: What is the difference between public and permissioned blockchains?
+Tiny Brain: Public blockchains like Bitcoin and Ethereum let anyone join and validate. Permissioned blockchains like Hyperledger Fabric allow only approved members, which suits businesses needing privacy and control.
+
+Human: When is a blockchain not the right solution?
+Tiny Brain: If one trusted party controls the data or you need high speed and privacy, a normal database is simpler, faster and cheaper. Blockchain fits cases where multiple parties who do not trust each other share a record.
+
+Human: What is a hash function's role in blockchain?
+Tiny Brain: A cryptographic hash like SHA-256 turns any data into a fixed length fingerprint, and even a tiny change gives a completely different hash. Blockchains use hashes to link blocks, build Merkle trees of transactions and run proof of work.
+
+Human: What is the e-rupee or digital rupee?
+Tiny Brain: The e-rupee is India's central bank digital currency issued by the Reserve Bank of India, piloted from late 2022. It is a digital form of legal tender, unlike cryptocurrencies, and RBI's design does not depend on a public blockchain.
+
+Human: What are the main Python libraries for a data science project?
+Tiny Brain: NumPy and pandas handle data, Matplotlib and Seaborn make charts, scikit-learn covers classical ML, and XGBoost or LightGBM are used for strong tabular models. PyTorch or TensorFlow are used for deep learning.
+
+Human: How should I structure a data science project folder?
+Tiny Brain: Keep separate folders like data/raw, data/processed, notebooks, src, models and reports, with a requirements file and README. Never edit raw data in place, and move reusable notebook code into src modules.
+
+Human: How do I make a good data science portfolio project for placements?
+Tiny Brain: Pick a real problem with a messy dataset, like Indian crop prices or city air quality, and show cleaning, EDA, modelling, evaluation and a simple deployed demo. Explain business impact in the README instead of only accuracy.
+
+Human: What is the difference between a data analyst, data scientist and ML engineer role?
+Tiny Brain: A data analyst uses SQL, Excel and dashboards to answer business questions, a data scientist builds statistical and ML models, and an ML engineer deploys and scales models in production. Many Indian freshers start as analysts and grow into the other roles.
+
+Human: What is explainable AI with SHAP and LIME?
+Tiny Brain: SHAP assigns each feature a contribution to a single prediction based on Shapley values from game theory, and LIME fits a simple local model around one prediction to explain it. They help explain decisions like loan rejections to users and regulators.
+
+Human: What is model bias and fairness in ML?
+Tiny Brain: Bias happens when a model performs worse or decides unfairly for groups like a gender, caste or region, often because of biased training data. Check metrics separately per group and fix data or apply fairness constraints.
+
+Human: How do I handle duplicate rows in a dataset?
+Tiny Brain: Find them with `df.duplicated().sum()` and remove them with `df.drop_duplicates()`. Also check near duplicates, like the same customer with different spacing in names, and make sure duplicates do not end up in both train and test.
+
+Human: How do I fix wrong data types after loading a CSV in pandas?
+Tiny Brain: Use `pd.to_numeric(col, errors="coerce")` for numbers, `pd.to_datetime` for dates, and `astype("category")` for categories. Values that cannot convert become NaN, which you can then inspect.
+
+Human: What is data validation in an ML pipeline?
+Tiny Brain: Data validation checks incoming data for expected columns, types, ranges and missing values before training or prediction. Tools like Great Expectations or Pandera automate these checks so bad data does not silently break the model.
+
+Human: What is defense in depth?
+Tiny Brain: Defense in depth uses several layers of security, like firewalls, MFA, encryption, monitoring and backups, so if one layer fails others still protect the system. No single control is trusted to be perfect.
+
+Human: What is zero trust security?
+Tiny Brain: Zero trust means never trust any user or device by default, even inside the company network, and always verify identity, device health and permissions for every request. It replaces the old idea of a trusted internal network.
+
+Human: What are important HTTP security headers for a web app?
+Tiny Brain: Use Content-Security-Policy to limit scripts, Strict-Transport-Security to force HTTPS, X-Content-Type-Options set to nosniff, and frame-ancestors or X-Frame-Options to stop clickjacking. You can check them with free online header scanners.
+
+Human: What is the 3-2-1 backup rule against ransomware?
+Tiny Brain: Keep 3 copies of data on 2 different types of storage with 1 copy offsite, and ideally one offline or immutable copy that ransomware cannot encrypt. Test restores regularly.
+
+Human: What is responsible disclosure or a bug bounty program?
+Tiny Brain: Responsible disclosure means privately reporting a vulnerability to the organisation and giving them time to fix it before going public. Bug bounty programs pay researchers for valid reports within a defined scope, and you must test only what is in scope.

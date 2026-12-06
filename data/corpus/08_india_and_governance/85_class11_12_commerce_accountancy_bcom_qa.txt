@@ -1,0 +1,796 @@
+# Class 11-12 CBSE Accountancy and B.Com financial and cost accounting Q&A for Indian commerce students.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: What is accounting as defined in Class 11 Accountancy?
+Tiny Brain: Accounting is the process of identifying, measuring, recording and communicating the financial information of an organisation to its users. The AICPA defined it as the art of recording, classifying and summarising transactions in terms of money and interpreting the results.
+
+Human: What is the difference between book-keeping and accounting?
+Tiny Brain: Book-keeping is only the recording and classifying part, done by junior staff following set rules. Accounting is wider: it also summarises, analyses and interprets the recorded data so that users can take decisions.
+
+Human: Who are the internal and external users of accounting information?
+Tiny Brain: Internal users are owners, managers and employees who run the business. External users include banks, investors, creditors, the government and tax authorities, researchers and the public.
+
+Human: What are the qualitative characteristics of accounting information?
+Tiny Brain: The main qualitative characteristics are reliability, relevance, understandability and comparability. Reliable information is free from bias and error, relevant information is timely and useful for decisions, and comparable information can be compared across years and firms.
+
+Human: What are the three branches of accounting for a commerce student?
+Tiny Brain: The three branches are financial accounting, cost accounting and management accounting. Financial accounting reports profit and position, cost accounting finds and controls the cost of products, and management accounting gives information for internal decisions.
+
+Human: What is the business entity concept in accounting?
+Tiny Brain: The business entity concept says the business is separate from its owner, so the owner's personal transactions are not recorded in the business books. That is why capital brought in by the owner is shown as a liability of the business towards the owner.
+
+Human: What is the money measurement concept in accountancy?
+Tiny Brain: Under the money measurement concept, only transactions that can be expressed in money are recorded in the books. Things like staff skill, a manager's honesty or a strike threat are not recorded because they cannot be measured in rupees.
+
+Human: What is the going concern concept with an example?
+Tiny Brain: The going concern concept assumes the business will continue to operate for a long time and will not close in the near future. Because of this, a machine is shown at cost less depreciation instead of its forced sale value.
+
+Human: What is the accounting period concept?
+Tiny Brain: The accounting period concept says the life of a business is divided into equal periods, usually one year, to measure profit and financial position. In India the financial year runs from 1 April to 31 March.
+
+Human: What is the historical cost concept in accounting?
+Tiny Brain: The cost concept says assets are recorded at the price actually paid to acquire them, including costs to bring them to working condition. Later changes in market value are not recorded in the books.
+
+Human: What is the dual aspect concept in accountancy?
+Tiny Brain: The dual aspect concept says every transaction has two effects of equal amount, one debit and one credit. It is the basis of the accounting equation Assets = Liabilities + Capital.
+
+Human: What is the revenue recognition or realisation concept?
+Tiny Brain: The revenue recognition concept says revenue is recorded when it is earned, that is when goods are sold or services are rendered, not necessarily when cash is received. So a credit sale is revenue on the date of sale.
+
+Human: What is the matching concept in accounting with an example?
+Tiny Brain: The matching concept says expenses of a period must be matched with the revenues of the same period to find correct profit. For example, March salary unpaid on 31 March is still charged as an expense of that year.
+
+Human: What is the full disclosure principle in accountancy?
+Tiny Brain: The full disclosure principle requires that all material facts about the business be clearly shown in the financial statements or their notes. This is why contingent liabilities and accounting policies are disclosed in notes to accounts.
+
+Human: What is the consistency convention in accounting?
+Tiny Brain: Consistency means the same accounting methods should be followed year after year, such as the same depreciation method. It makes the results of different years comparable, and any change must be disclosed with its effect.
+
+Human: What is the conservatism or prudence convention in accounting?
+Tiny Brain: Conservatism means anticipate no profit but provide for all possible losses. Valuing closing stock at cost or net realisable value whichever is lower and making provision for doubtful debts are examples.
+
+Human: What is the materiality concept in accountancy?
+Tiny Brain: Materiality means only items that can influence the decisions of users need separate attention and disclosure. Small items like a Rs.50 stapler can be treated as an expense instead of an asset.
+
+Human: What is the objectivity concept in accounting?
+Tiny Brain: The objectivity concept says transactions should be recorded on the basis of verifiable evidence such as invoices, receipts and vouchers. This keeps accounting free from personal bias.
+
+Human: What is the difference between cash basis and accrual basis of accounting?
+Tiny Brain: Under cash basis, income and expenses are recorded only when cash is received or paid. Under accrual basis, they are recorded when they are earned or incurred, whether or not cash changes hands, and companies in India must follow accrual basis.
+
+Human: What are GAAP in accounting?
+Tiny Brain: GAAP means Generally Accepted Accounting Principles, the rules, concepts and conventions commonly followed while preparing financial statements. They bring uniformity so that statements of different businesses can be understood and compared.
+
+Human: Who issues Accounting Standards in India?
+Tiny Brain: Accounting Standards in India are formulated by the Accounting Standards Board of the Institute of Chartered Accountants of India (ICAI). For companies they are notified by the Central Government through the Ministry of Corporate Affairs after advice from NFRA.
+
+Human: What is the accounting equation in Class 11 Accountancy?
+Tiny Brain: The accounting equation is Assets = Liabilities + Capital. It always balances because every transaction affects both sides equally under the dual aspect concept.
+
+Human: How does the accounting equation change when a business starts with cash Rs.1,00,000 and buys goods on credit for Rs.20,000?
+Tiny Brain: After starting, cash Rs.1,00,000 equals capital Rs.1,00,000. After the credit purchase, assets become Rs.1,20,000 (cash plus stock) and liabilities plus capital become Rs.20,000 + Rs.1,00,000 = Rs.1,20,000.
+
+Human: How do you find capital using the accounting equation if assets are Rs.5,00,000 and liabilities are Rs.1,50,000?
+Tiny Brain: Capital = Assets - Liabilities. So capital is Rs.5,00,000 - Rs.1,50,000 = Rs.3,50,000.
+
+Human: What are the golden rules of debit and credit in accountancy?
+Tiny Brain: For personal accounts, debit the receiver and credit the giver. For real accounts, debit what comes in and credit what goes out, and for nominal accounts, debit all expenses and losses and credit all incomes and gains.
+
+Human: What are personal, real and nominal accounts with examples?
+Tiny Brain: Personal accounts relate to persons or firms, like Ram's Account, Capital Account or Bank Account. Real accounts relate to assets like Machinery or Cash, and nominal accounts relate to expenses, losses, incomes and gains like Rent or Commission Received.
+
+Human: What are natural, artificial and representative personal accounts?
+Tiny Brain: Natural personal accounts are of human beings like Mohan's Account. Artificial personal accounts are of legal bodies like a bank or company, and representative personal accounts represent a person or group, like Outstanding Salary or Prepaid Rent Account.
+
+Human: What are the modern rules of debit and credit used in NCERT accountancy?
+Tiny Brain: Under the modern (accounting equation) approach, increase in assets and expenses is debited, and increase in liabilities, capital and revenues is credited. Decreases are recorded the opposite way.
+
+Human: What is a source document or voucher in accounting?
+Tiny Brain: A source document is written proof of a transaction, such as a cash memo, invoice, receipt, debit note or credit note. A voucher is prepared from source documents and is the basis for passing a journal entry.
+
+Human: What is the difference between a debit note and a credit note?
+Tiny Brain: A buyer sends a debit note to the seller when returning goods, showing that the seller's account is debited. The seller sends a credit note to the buyer, showing that the buyer's account has been credited for the return.
+
+Human: What is a journal in accountancy?
+Tiny Brain: The journal is the book of original entry where transactions are first recorded in date order. Each entry shows the account debited, the account credited, the amounts and a short narration.
+
+Human: What is a compound journal entry?
+Tiny Brain: A compound journal entry has more than one debit or more than one credit in a single entry. For example, paying rent Rs.5,000 and salary Rs.10,000 together is recorded as Rent Debit and Salary Debit to Cash Credit Rs.15,000.
+
+Human: What is the journal entry for goods withdrawn by the owner for personal use?
+Tiny Brain: Debit Drawings Account and credit Purchases Account with the cost of the goods. Purchases is credited because those goods are no longer available for sale.
+
+Human: What is the journal entry for goods given away as free samples or charity?
+Tiny Brain: For free samples, debit Advertisement Account and credit Purchases Account. For charity, debit Charity Account and credit Purchases Account, both at cost.
+
+Human: How is trade discount different from cash discount in accounting?
+Tiny Brain: Trade discount is given on list price at the time of sale and is not recorded in the books; the entry is made at the net price. Cash discount is given for prompt payment and is recorded as Discount Allowed (expense) or Discount Received (income).
+
+Human: What is the journal entry for goods lost by fire when the insurance company admits part of the claim?
+Tiny Brain: Debit Loss by Fire Account with the unrecovered part and Insurance Claim Account with the admitted amount, and credit Purchases Account with the total cost. Later, when the claim is received, debit Bank and credit Insurance Claim Account.
+
+Human: What is an opening entry in the journal?
+Tiny Brain: An opening entry brings forward the balances of assets, liabilities and capital from last year to the new year. All assets are debited and all liabilities and capital are credited.
+
+Human: What is a ledger in accountancy?
+Tiny Brain: A ledger is the principal book of accounts where all accounts are kept, each on a separate page. Entries are transferred from the journal to the ledger so the balance of each account can be found.
+
+Human: How do you post a journal entry to the ledger?
+Tiny Brain: Go to the account debited in the journal and write the amount on its debit side with "To" the name of the account credited. Then go to the credited account and write the amount on its credit side with "By" the name of the account debited.
+
+Human: How do you balance a ledger account?
+Tiny Brain: Total both sides and write the difference on the smaller side as "Balance c/d" so both totals match. On the next date, bring the same balance down on the opposite side as "Balance b/d".
+
+Human: What does a debit balance in a ledger account show?
+Tiny Brain: A debit balance means the debit side total is greater than the credit side total. Assets, expenses, losses and debtors usually show debit balances.
+
+Human: What is ledger folio (LF) in the journal?
+Tiny Brain: Ledger folio is the page number of the ledger where the entry has been posted, written in the LF column of the journal. It shows the entry has been posted and helps cross-checking.
+
+Human: What are subsidiary books or special journals in accountancy?
+Tiny Brain: Subsidiary books are separate books for recording similar transactions, which reduces work in the journal. They are the cash book, purchases book, sales book, purchases return book, sales return book, bills receivable book, bills payable book and journal proper.
+
+Human: What transactions are recorded in the purchases book?
+Tiny Brain: The purchases book records only credit purchases of goods meant for resale. Cash purchases go to the cash book and credit purchase of assets like furniture go to the journal proper.
+
+Human: What is recorded in the sales return book?
+Tiny Brain: The sales return book, also called return inwards book, records goods returned by customers that were sold on credit. Its periodic total is debited to Sales Return Account.
+
+Human: What entries go into the journal proper?
+Tiny Brain: Journal proper records transactions that do not fit in any other subsidiary book. Examples are opening and closing entries, adjustment entries, rectification entries, credit purchase or sale of assets and dishonour of bills.
+
+Human: What is a cash book and why is it both a journal and a ledger?
+Tiny Brain: The cash book records all cash receipts and payments in date order. It is a book of original entry like a journal, and it also works as the Cash Account in the ledger because its balance is found directly.
+
+Human: What are the types of cash book in Class 11?
+Tiny Brain: The common types are the single column cash book (cash only), the double column cash book (cash and bank columns) and the petty cash book. A triple column cash book with discount columns is also used in some textbooks.
+
+Human: What is a contra entry in a double column cash book?
+Tiny Brain: A contra entry is a transaction that affects both the cash and bank columns, such as depositing cash into the bank or withdrawing cash from the bank. It is recorded on both sides and marked with "C" in the LF column.
+
+Human: Why can a cash column never have a credit balance?
+Tiny Brain: Cash paid can never exceed cash available, so the cash column always shows a debit balance or nil. The bank column can show a credit balance, which means a bank overdraft.
+
+Human: What is a petty cash book and the imprest system?
+Tiny Brain: A petty cash book records small payments like postage and tea made by a petty cashier. Under the imprest system, the cashier gets a fixed amount and at the end of the period is reimbursed exactly the amount spent, restoring the fixed float.
+
+Human: What is a bank reconciliation statement?
+Tiny Brain: A bank reconciliation statement (BRS) is prepared to explain the difference between the bank balance in the cash book and the balance shown in the bank passbook on a date. It helps detect errors, delays and frauds.
+
+Human: What are the main causes of difference between cash book and passbook balances?
+Tiny Brain: Common causes are cheques issued but not yet presented, cheques deposited but not yet cleared, bank charges, interest credited by bank, direct deposits or payments, dishonoured cheques and errors. Most of these are timing differences.
+
+Human: How is a cheque issued but not presented treated in a BRS starting from cash book balance?
+Tiny Brain: Starting from the debit balance of the cash book, cheques issued but not presented are added to get the passbook balance. The cash book already shows the reduction but the bank has not yet paid them.
+
+Human: How do you treat cheques deposited but not cleared when preparing BRS from a favourable cash book balance?
+Tiny Brain: Deduct them, because the cash book has already increased the balance but the bank has not yet credited them. Bank charges debited in the passbook only are also deducted.
+
+Human: Solve a BRS: cash book shows Rs.20,000 debit, cheques issued not presented Rs.3,000, cheques deposited not cleared Rs.5,000, bank interest credited Rs.500. What is the passbook balance?
+Tiny Brain: Passbook balance = 20,000 + 3,000 - 5,000 + 500 = Rs.18,500. Unpresented cheques and interest are added, uncleared deposits are deducted.
+
+Human: What is an unfavourable bank balance or overdraft in BRS?
+Tiny Brain: An overdraft means the business has withdrawn more than it deposited, shown as a credit balance in the cash book and a debit balance in the passbook. When starting from an overdraft, the adding and deducting rules are reversed.
+
+Human: What is a trial balance in accountancy?
+Tiny Brain: A trial balance is a statement listing the debit and credit balances of all ledger accounts on a date. If the two totals agree, it shows arithmetical accuracy of posting, though some errors may still exist.
+
+Human: What are the objectives of preparing a trial balance?
+Tiny Brain: It checks the arithmetical accuracy of ledger accounts, helps locate errors and gives a summary of balances for preparing final accounts. It is usually prepared at the end of the accounting period.
+
+Human: Which errors are not disclosed by a trial balance?
+Tiny Brain: Errors of complete omission, errors of principle, compensating errors and errors of commission like posting to the wrong account on the correct side are not disclosed. Recording the wrong amount in the journal itself is also not shown.
+
+Human: What is an error of principle in accounting with an example?
+Tiny Brain: An error of principle happens when an accounting rule is broken, such as treating capital expenditure as revenue. Debiting Repairs Account for purchase of machinery is an example, and it does not affect the trial balance totals.
+
+Human: What is an error of omission and an error of commission?
+Tiny Brain: An error of omission is when a transaction is left out completely or partly, such as forgetting to post one side. An error of commission is a mistake in recording, posting, totalling or balancing, such as posting Rs.540 as Rs.450.
+
+Human: What are compensating errors in accountancy?
+Tiny Brain: Compensating errors are two or more errors that cancel each other's effect on the trial balance. For example, Ram's account debited Rs.100 short and Shyam's account also credited Rs.100 short.
+
+Human: What are one-sided and two-sided errors?
+Tiny Brain: One-sided errors affect only one account, such as wrong casting of the sales book, and they affect the trial balance. Two-sided errors affect two accounts, such as an error of principle, and usually do not affect the trial balance.
+
+Human: What is a suspense account in rectification of errors?
+Tiny Brain: If the trial balance does not agree, the difference is temporarily put in a suspense account so final accounts can be prepared. When the one-sided errors are found and rectified, the suspense account closes.
+
+Human: How do you rectify an error where furniture purchased for Rs.10,000 was debited to Purchases Account?
+Tiny Brain: Pass the entry Furniture Account Debit Rs.10,000 to Purchases Account Credit Rs.10,000. This is an error of principle, so no suspense account is involved.
+
+Human: How do you rectify a one-sided error of sales book undercast by Rs.1,000 after the trial balance?
+Tiny Brain: Pass Suspense Account Debit Rs.1,000 to Sales Account Credit Rs.1,000. Before the trial balance, it would be corrected simply by a credit of Rs.1,000 to Sales Account without suspense.
+
+Human: How are errors rectified after final accounts are prepared?
+Tiny Brain: Errors affecting nominal accounts are corrected through a Profit and Loss Adjustment Account instead of the original nominal account. Its balance is then transferred to the capital account.
+
+Human: What is depreciation in Class 11 Accountancy?
+Tiny Brain: Depreciation is the gradual and permanent decrease in the value of a fixed asset due to use, passage of time or obsolescence. It is charged to profit and loss account to match the asset's cost with the revenue it helps earn.
+
+Human: What are the causes of depreciation?
+Tiny Brain: The main causes are wear and tear due to use, expiry of legal rights like a lease or patent, obsolescence due to new technology, and passage of time. Depletion of natural resources like mines also reduces value.
+
+Human: What factors determine the amount of depreciation?
+Tiny Brain: The amount depends on the cost of the asset, its estimated useful life and its estimated scrap or residual value. The depreciation method chosen also affects the yearly charge.
+
+Human: What is the straight line method of depreciation with an example?
+Tiny Brain: Under the straight line method (SLM), a fixed amount is charged every year: (Cost - Scrap value) / Useful life. A machine costing Rs.1,00,000 with scrap Rs.10,000 and 5 years life is depreciated by Rs.18,000 every year.
+
+Human: What is the written down value method of depreciation with an example?
+Tiny Brain: Under the written down value (WDV) method, a fixed rate is charged on the reducing book value each year. At 10 percent on a Rs.1,00,000 machine, depreciation is Rs.10,000 in year 1, Rs.9,000 in year 2 and Rs.8,100 in year 3.
+
+Human: What are the differences between SLM and WDV depreciation?
+Tiny Brain: SLM charges an equal amount every year on original cost, and the asset can be written down to zero or scrap. WDV charges a fixed rate on the reducing balance, so depreciation falls each year and the book value never becomes zero; it is also used for income tax in India.
+
+Human: How do you calculate the rate of depreciation under the straight line method?
+Tiny Brain: Rate = Annual depreciation / Original cost x 100. If annual depreciation is Rs.18,000 on a cost of Rs.1,00,000, the rate is 18 percent.
+
+Human: What are the two ways of recording depreciation in the books?
+Tiny Brain: In the first method, depreciation is credited directly to the asset account, so the asset appears at reduced value. In the second, depreciation is credited to a Provision for Depreciation (accumulated depreciation) Account and the asset stays at original cost.
+
+Human: How is profit or loss on sale of an asset calculated?
+Tiny Brain: Profit or loss = Sale price - Book value on the date of sale, where book value is cost less accumulated depreciation till that date. A machine with book value Rs.40,000 sold for Rs.35,000 gives a loss of Rs.5,000.
+
+Human: What is an asset disposal account?
+Tiny Brain: An asset disposal account is opened when an asset is sold and provision for depreciation is maintained. The asset's cost is debited, and accumulated depreciation and sale proceeds are credited, with the balance showing profit or loss.
+
+Human: Which accounting standard deals with depreciation in India now?
+Tiny Brain: The old AS 6 on depreciation was withdrawn and its contents were merged into revised AS 10, Property, Plant and Equipment. For Ind AS companies, Ind AS 16 covers depreciation of property, plant and equipment.
+
+Human: What is the difference between a provision and a reserve in accountancy?
+Tiny Brain: A provision is a charge against profit for a known liability or loss whose amount is uncertain, like provision for doubtful debts. A reserve is an appropriation of profit kept aside to strengthen the business, like general reserve, and it is not meant for a known liability.
+
+Human: What is a general reserve versus a specific reserve?
+Tiny Brain: A general reserve is created for no specific purpose and can be used for any future need. A specific reserve is created for a stated purpose, such as a dividend equalisation reserve or debenture redemption reserve.
+
+Human: What is the difference between a revenue reserve and a capital reserve?
+Tiny Brain: A revenue reserve is created from normal trading profits and can be used to pay dividends. A capital reserve is created from capital profits like profit on reissue of forfeited shares or sale of fixed assets, and it is generally not used for dividends.
+
+Human: What is a secret reserve in accounting?
+Tiny Brain: A secret reserve is a hidden reserve not shown in the balance sheet, created by undervaluing assets or overvaluing liabilities, for example by charging excess depreciation. Banks and insurance firms historically used it, and it reduces the profit shown.
+
+Human: How is provision for doubtful debts created in final accounts?
+Tiny Brain: It is debited to the Profit and Loss Account and shown as a deduction from debtors on the balance sheet. For example, 5 percent on debtors of Rs.40,000 after bad debts gives a provision of Rs.2,000.
+
+Human: What is a bill of exchange as per the Negotiable Instruments Act 1881?
+Tiny Brain: A bill of exchange is a written instrument containing an unconditional order, signed by the maker, directing a certain person to pay a certain sum of money to a certain person or to the bearer. It must be accepted by the drawee to become valid for payment.
+
+Human: Who are the drawer, drawee and payee of a bill of exchange?
+Tiny Brain: The drawer is the creditor who makes the bill, the drawee is the debtor who accepts it and must pay, and the payee is the person who will receive the money. The drawer and payee can be the same person.
+
+Human: What is the difference between a bill of exchange and a promissory note?
+Tiny Brain: A bill of exchange contains an order to pay and needs acceptance by the drawee, with three parties possible. A promissory note contains a promise to pay by the maker, needs no acceptance and has only two parties, the maker and the payee.
+
+Human: What are days of grace and how is the due date of a bill calculated?
+Tiny Brain: Three days of grace are added to the period of a bill to find its date of maturity. A bill dated 1 January for 2 months matures on 4 March.
+
+Human: What happens if the due date of a bill falls on a public holiday?
+Tiny Brain: If the date of maturity is a public holiday, the bill becomes due on the preceding business day. If an emergency holiday is suddenly declared on that date, it becomes due on the next working day.
+
+Human: What are noting charges on a dishonoured bill?
+Tiny Brain: Noting charges are fees paid to a Notary Public who records the fact of dishonour of a bill. They are ultimately recovered from the drawee, so they are debited to the drawee's account along with the bill amount.
+
+Human: What is discounting of a bill of exchange?
+Tiny Brain: Discounting means the holder sells the bill to a bank before maturity and receives the amount less a discount charge. The drawer records Bank Debit and Discount on Bill Debit to Bills Receivable Credit.
+
+Human: What is retiring a bill of exchange?
+Tiny Brain: Retiring a bill means the drawee pays it before the due date, usually getting a rebate for the unexpired period. The drawee records Bills Payable Debit to Bank Credit and Rebate Credit.
+
+Human: What is renewal of a bill of exchange?
+Tiny Brain: Renewal means the drawee cannot pay on maturity and requests the drawer to cancel the old bill and draw a new bill for the amount plus interest. The old bill entry is cancelled, interest is charged, and a new bill is recorded.
+
+Human: What is an accommodation bill?
+Tiny Brain: An accommodation bill is drawn and accepted without any trade transaction, only to help one or both parties raise funds by discounting it. A trade bill, by contrast, arises from an actual sale or purchase of goods.
+
+Human: What are final accounts of a sole proprietor?
+Tiny Brain: Final accounts consist of the Trading Account, the Profit and Loss Account and the Balance Sheet. The first two find gross and net profit for the year, and the balance sheet shows assets and liabilities on the last day.
+
+Human: What is a trading account and how is gross profit calculated?
+Tiny Brain: The trading account compares net sales with cost of goods sold to find gross profit. Gross profit = Net sales - (Opening stock + Net purchases + Direct expenses - Closing stock).
+
+Human: Calculate gross profit if sales are Rs.5,00,000, opening stock Rs.50,000, purchases Rs.3,00,000, wages Rs.40,000 and closing stock Rs.60,000.
+Tiny Brain: Cost of goods sold = 50,000 + 3,00,000 + 40,000 - 60,000 = Rs.3,30,000. Gross profit = 5,00,000 - 3,30,000 = Rs.1,70,000.
+
+Human: What is the difference between direct and indirect expenses in final accounts?
+Tiny Brain: Direct expenses relate to buying or producing goods, such as carriage inwards, wages and factory power, and go to the trading account. Indirect expenses relate to selling, office and finance work, such as rent, salary and carriage outwards, and go to the profit and loss account.
+
+Human: What is the difference between capital expenditure and revenue expenditure?
+Tiny Brain: Capital expenditure gives benefit over many years and increases earning capacity, like buying machinery, and is shown as an asset. Revenue expenditure gives benefit within the year, like rent and wages, and is charged to the profit and loss account.
+
+Human: What is deferred revenue expenditure?
+Tiny Brain: Deferred revenue expenditure is a large revenue expense whose benefit lasts several years, such as a heavy advertising campaign. Traditionally it was written off over a few years, though current standards generally require it to be expensed when incurred.
+
+Human: What is the treatment of closing stock in final accounts?
+Tiny Brain: When closing stock is given outside the trial balance, it is shown on the credit side of the trading account and as a current asset in the balance sheet. If it is given inside the trial balance, it appears only in the balance sheet.
+
+Human: How are outstanding expenses treated in final accounts?
+Tiny Brain: Outstanding expenses are added to the related expense in the profit and loss account and shown as a current liability in the balance sheet. For example, rent paid Rs.11,000 with Rs.1,000 outstanding is charged as Rs.12,000.
+
+Human: How are prepaid expenses adjusted in final accounts?
+Tiny Brain: Prepaid expenses are deducted from the related expense in the profit and loss account and shown as a current asset in the balance sheet. Insurance paid Rs.12,000 for 12 months with 3 months unexpired gives prepaid insurance of Rs.3,000.
+
+Human: How are accrued income and income received in advance treated in final accounts?
+Tiny Brain: Accrued income is added to the income in the profit and loss account and shown as a current asset. Income received in advance is deducted from the income and shown as a current liability.
+
+Human: How do you adjust bad debts and provision for doubtful debts together in final accounts?
+Tiny Brain: Debit P&L with bad debts plus new provision, less the old provision, and deduct further bad debts and new provision from debtors on the balance sheet. If old provision is Rs.1,000, bad debts Rs.500 and new provision Rs.2,000, the P&L charge is Rs.1,500.
+
+Human: What is provision for discount on debtors?
+Tiny Brain: It is a provision for cash discount likely to be allowed to debtors who pay promptly. It is calculated on debtors after deducting bad debts and provision for doubtful debts.
+
+Human: How is manager's commission calculated after charging such commission?
+Tiny Brain: Commission after charging it = Net profit before commission x Rate / (100 + Rate). If profit is Rs.1,10,000 and the rate is 10 percent, commission is Rs.10,000.
+
+Human: What is the treatment of interest on capital in a sole trader's final accounts?
+Tiny Brain: Interest on capital is debited to the profit and loss account as an expense and added to the capital in the balance sheet. Interest on drawings is credited to profit and loss account and deducted from capital.
+
+Human: What is the marshalling of a balance sheet?
+Tiny Brain: Marshalling is arranging assets and liabilities in a particular order. In order of liquidity, the most liquid assets like cash come first, and in order of permanence, fixed assets like land come first.
+
+Human: What are accounts from incomplete records?
+Tiny Brain: Incomplete records means the books are not kept fully on the double entry system, often by small traders who keep only a cash book and personal accounts. It is sometimes called single entry system.
+
+Human: How is profit found by the statement of affairs method?
+Tiny Brain: Profit = Closing capital + Drawings - Additional capital - Opening capital. Opening and closing capital are found by preparing a statement of affairs at the start and end of the year.
+
+Human: Find profit from incomplete records: opening capital Rs.80,000, closing capital Rs.1,10,000, drawings Rs.15,000 and fresh capital Rs.10,000.
+Tiny Brain: Profit = 1,10,000 + 15,000 - 10,000 - 80,000 = Rs.35,000.
+
+Human: What is a statement of affairs and how is it different from a balance sheet?
+Tiny Brain: A statement of affairs lists assets and liabilities from incomplete records, often based on estimates, to find capital. A balance sheet is prepared from ledger balances under double entry and is more reliable.
+
+Human: How do you find credit sales from incomplete records?
+Tiny Brain: Prepare a Total Debtors Account: opening debtors plus credit sales equals cash received, discount allowed, bad debts, sales returns and closing debtors. The balancing figure on the debit side is credit sales.
+
+Human: What is a not-for-profit organisation in accountancy?
+Tiny Brain: A not-for-profit organisation (NPO) is formed for service to members or society, not for earning profit, such as clubs, charitable hospitals and schools. Its surplus is not distributed to members but used for its objectives.
+
+Human: What final accounts does a not-for-profit organisation prepare?
+Tiny Brain: An NPO prepares a Receipts and Payments Account, an Income and Expenditure Account and a Balance Sheet. Its capital is called Capital Fund or General Fund.
+
+Human: What is a Receipts and Payments Account?
+Tiny Brain: It is a summary of the cash book showing all cash and bank receipts and payments of the year, whether capital or revenue. It starts with the opening cash balance and ends with the closing cash balance, and it is a real account.
+
+Human: What is the difference between Receipts and Payments Account and Income and Expenditure Account?
+Tiny Brain: The Receipts and Payments Account records actual cash movements, capital and revenue, of any period. The Income and Expenditure Account is a nominal account on accrual basis showing only revenue items of the current year, and its balance is surplus or deficit.
+
+Human: How do you calculate subscription income for the Income and Expenditure Account?
+Tiny Brain: Subscription income = Subscription received + Outstanding at end - Outstanding at beginning + Received in advance at beginning - Received in advance at end. Only the amount related to the current year is shown.
+
+Human: How are legacies and specific donations treated by an NPO?
+Tiny Brain: A legacy is an amount received under a will and is usually capitalised, added to the capital fund. A specific donation, like a donation for a building fund, is shown as a liability under that specific fund, not as income.
+
+Human: How is life membership fee treated in NPO accounts?
+Tiny Brain: Life membership fee is a capital receipt because it is paid once for lifetime membership, so it is added to the capital fund. Entrance fee is usually treated as revenue income unless the question says to capitalise it.
+
+Human: How is sale of old sports material or old newspapers treated in an NPO?
+Tiny Brain: Sale of old newspapers is a revenue income shown in the Income and Expenditure Account. Sale of old sports material is also usually shown as income or adjusted with sports material consumed.
+
+Human: What is the definition of partnership under the Indian Partnership Act 1932?
+Tiny Brain: Section 4 defines partnership as the relation between persons who have agreed to share the profits of a business carried on by all or any of them acting for all. Mutual agency is the key feature.
+
+Human: What is the minimum and maximum number of partners in a partnership firm?
+Tiny Brain: A minimum of 2 partners is needed. The maximum is 50 under the Companies Act 2013 read with the Companies (Miscellaneous) Rules 2014.
+
+Human: What is a partnership deed and what does it contain?
+Tiny Brain: A partnership deed is the written agreement between partners. It usually includes the firm's name, capital of each partner, profit sharing ratio, interest on capital and drawings, salaries, rules for admission, retirement and dissolution, and methods of goodwill valuation.
+
+Human: What are the rules when the partnership deed is silent?
+Tiny Brain: If the deed is silent, profits and losses are shared equally, no interest is allowed on capital, no interest is charged on drawings, and no salary or commission is paid to partners. Interest on a partner's loan to the firm is allowed at 6 percent per annum.
+
+Human: What is the difference between fixed and fluctuating capital in partnership?
+Tiny Brain: Under fixed capital method, capital account stays the same and items like interest, salary, drawings and profit go to a separate current account. Under fluctuating capital method, all these items go to the capital account, so its balance changes every year.
+
+Human: What is a Profit and Loss Appropriation Account in partnership?
+Tiny Brain: It shows how the net profit of a firm is distributed among partners. Interest on capital, partner's salary and commission are debited, interest on drawings is credited, and the balance is divided in the profit sharing ratio.
+
+Human: Is interest on a partner's loan an appropriation of profit?
+Tiny Brain: No, interest on a partner's loan is a charge against profit and is debited to the Profit and Loss Account, payable even if there is a loss. Interest on capital is an appropriation shown in the Profit and Loss Appropriation Account.
+
+Human: How is interest on capital handled when the firm's profit is insufficient?
+Tiny Brain: If the deed allows interest on capital but profit is less than the total interest, the available profit is distributed in the ratio of interest on capital. If there is a loss, no interest on capital is allowed.
+
+Human: Calculate interest on capital at 10 percent if a partner's capital on 1 April is Rs.2,00,000 and he adds Rs.50,000 on 1 October.
+Tiny Brain: Interest on Rs.2,00,000 for 12 months is Rs.20,000 and on Rs.50,000 for 6 months is Rs.2,500. Total interest on capital is Rs.22,500.
+
+Human: How do you calculate interest on drawings when the same amount is drawn every month?
+Tiny Brain: Use the average period: 6.5 months if drawn at the beginning of each month, 6 months if drawn in the middle, and 5.5 months if drawn at the end. Interest = Total drawings x Rate x Average period / 12.
+
+Human: A partner draws Rs.2,000 in the middle of every month and interest on drawings is 10 percent. What is the interest?
+Tiny Brain: Total drawings are Rs.24,000 and the average period is 6 months. Interest = 24,000 x 10/100 x 6/12 = Rs.1,200.
+
+Human: What is the average period for quarterly drawings in interest on drawings?
+Tiny Brain: For quarterly drawings over a year, the average period is 7.5 months if drawn at the beginning of each quarter, 6 months if in the middle, and 4.5 months if at the end. Interest is then total drawings x rate x average period / 12.
+
+Human: What is the product method of calculating interest on drawings?
+Tiny Brain: Each drawing is multiplied by the number of months from the date of drawing to the end of the year, and the products are added. Interest = Total of products x Rate / 100 x 1/12.
+
+Human: If no date of drawings is given, how is interest on drawings calculated?
+Tiny Brain: When dates are not given, interest is charged on the total drawings for an average period of 6 months. For example, drawings of Rs.30,000 at 8 percent give Rs.1,200.
+
+Human: What is guarantee of profit to a partner?
+Tiny Brain: A guarantee means a partner is promised a minimum amount of profit. If his actual share is lower, the shortfall is borne by the guaranteeing partners in their agreed ratio, or by all others in their profit sharing ratio if no ratio is given.
+
+Human: What are past adjustments in partnership accounts?
+Tiny Brain: Past adjustments correct omissions or errors in earlier years, like interest on capital not allowed. They are made through a single adjustment entry among partners' capital or current accounts instead of reopening old accounts.
+
+Human: What is goodwill in partnership accounts?
+Tiny Brain: Goodwill is the value of a firm's reputation that helps it earn more profit than normal firms in the same industry. It is an intangible asset but not a fictitious asset, because it has a realisable value when the business is sold.
+
+Human: What factors affect the value of goodwill of a firm?
+Tiny Brain: Important factors are the nature of business, location, efficiency of management, market situation, special advantages like licences or patents, and the firm's profit record. A good location and loyal customers increase goodwill.
+
+Human: How is goodwill valued by the average profit method?
+Tiny Brain: Goodwill = Average profit x Number of years' purchase. If average profit of the last three years is Rs.50,000 and goodwill is valued at 3 years' purchase, goodwill is Rs.1,50,000.
+
+Human: What is weighted average profit method for goodwill?
+Tiny Brain: Recent years are given more weight, often 1, 2 and 3 for the oldest to newest year. Weighted average profit = Sum of (profit x weight) / Sum of weights, then multiplied by the years' purchase.
+
+Human: How is goodwill valued by the super profit method?
+Tiny Brain: Super profit = Average profit - Normal profit, where normal profit = Capital employed x Normal rate of return. Goodwill = Super profit x Number of years' purchase.
+
+Human: Calculate goodwill by super profit method if capital employed is Rs.4,00,000, normal rate 10 percent, average profit Rs.60,000 and 2 years' purchase.
+Tiny Brain: Normal profit = 4,00,000 x 10 percent = Rs.40,000, so super profit = 60,000 - 40,000 = Rs.20,000. Goodwill = 20,000 x 2 = Rs.40,000.
+
+Human: How is goodwill valued by capitalisation of super profit?
+Tiny Brain: Goodwill = Super profit x 100 / Normal rate of return. A super profit of Rs.20,000 at a normal rate of 10 percent gives goodwill of Rs.2,00,000.
+
+Human: How is goodwill found by capitalisation of average profit?
+Tiny Brain: First find capitalised value = Average profit x 100 / Normal rate of return, then goodwill = Capitalised value - Actual capital employed. With average profit Rs.60,000, rate 12 percent and capital employed Rs.4,00,000, goodwill is 5,00,000 - 4,00,000 = Rs.1,00,000.
+
+Human: What is hidden goodwill in partnership?
+Tiny Brain: Hidden goodwill is inferred when goodwill is not stated directly, using the capital brought in by a new partner for his share. Goodwill = Total capital of firm based on new partner's capital - Actual combined capital of all partners.
+
+Human: Why can self-generated goodwill not be recorded in the books?
+Tiny Brain: As per AS 26, internally generated goodwill is not recognised as an asset because it cannot be measured reliably at cost. Goodwill is recorded only when it is purchased, that is when consideration is paid for it.
+
+Human: What is a sacrificing ratio on admission of a partner?
+Tiny Brain: Sacrificing ratio is the ratio in which old partners give up their share of profit in favour of the new partner. Sacrificing ratio = Old ratio - New ratio.
+
+Human: A and B share profits 3:2 and admit C for 1/5 share, taken equally from A and B. What is the new ratio?
+Tiny Brain: A gives 1/10 and B gives 1/10, so A's new share is 3/5 - 1/10 = 5/10 and B's is 2/5 - 1/10 = 3/10. The new ratio of A, B and C is 5:3:2.
+
+Human: How is the premium for goodwill brought by a new partner treated?
+Tiny Brain: The new partner's share of goodwill brought in cash is credited to the old partners' capital accounts in their sacrificing ratio. The entry is Bank Debit to Premium for Goodwill Account, then Premium for Goodwill Debit to old partners' capitals.
+
+Human: What if the new partner does not bring his share of goodwill in cash?
+Tiny Brain: His capital or current account is debited with his share of goodwill and the sacrificing partners' capital accounts are credited in the sacrificing ratio. Goodwill is not raised in the books under AS 26.
+
+Human: How is existing goodwill in the books treated on admission of a partner?
+Tiny Brain: Goodwill already appearing in the old balance sheet is written off among the old partners in their old profit sharing ratio. The entry is Old Partners' Capital Accounts Debit to Goodwill Account Credit.
+
+Human: What is a revaluation account in partnership?
+Tiny Brain: A revaluation account records changes in the values of assets and liabilities at admission, retirement or death of a partner. Increase in assets and decrease in liabilities are credited, decrease in assets and increase in liabilities are debited.
+
+Human: How is the profit or loss on revaluation shared on admission of a partner?
+Tiny Brain: Profit or loss on revaluation is transferred to the old partners' capital accounts in their old profit sharing ratio. The new partner does not share it because the change in values occurred before he joined.
+
+Human: How are accumulated profits and reserves treated on admission of a new partner?
+Tiny Brain: General reserve, balance of profit and loss and workmen compensation reserve not needed are transferred to old partners' capitals in the old ratio. Accumulated losses are debited to old partners in the old ratio.
+
+Human: How is the new partner's capital calculated on the basis of old partners' capitals?
+Tiny Brain: Find the total capital of the firm from the old partners' adjusted capitals and their combined share, then multiply by the new partner's share. If adjusted capitals of A and B total Rs.1,60,000 for 4/5 share, the firm's capital is Rs.2,00,000 and C's 1/5 share needs Rs.40,000.
+
+Human: What is a gaining ratio on retirement of a partner?
+Tiny Brain: Gaining ratio is the ratio in which continuing partners gain the retiring partner's share. Gaining ratio = New ratio - Old ratio, and if nothing is said, it equals their old ratio.
+
+Human: What is the difference between sacrificing ratio and gaining ratio?
+Tiny Brain: Sacrificing ratio is used at admission to compensate old partners for share given up, and equals old ratio minus new ratio. Gaining ratio is used at retirement or death to make continuing partners pay for share gained, and equals new ratio minus old ratio.
+
+Human: How is goodwill treated on retirement of a partner?
+Tiny Brain: The retiring partner's share of goodwill is credited to his capital account and debited to the continuing partners in their gaining ratio. The entry is Continuing Partners' Capital Accounts Debit to Retiring Partner's Capital Account Credit.
+
+Human: How is the amount due to a retiring partner settled?
+Tiny Brain: The balance of his capital account after all adjustments is paid in cash, transferred to his loan account, or paid partly in cash and partly as loan. Payments in instalments with interest are shown through the retiring partner's loan account.
+
+Human: What is Section 37 of the Partnership Act about unpaid amount to a retiring partner?
+Tiny Brain: If the amount due to a retiring or deceased partner is not settled, he or his legal representative can claim either interest at 6 percent per annum or a share of profits earned by using his amount. The choice is his.
+
+Human: How is the deceased partner's share of profit up to death calculated?
+Tiny Brain: It can be calculated on time basis using last year's profit or average profit, or on turnover (sales) basis up to the date of death. On time basis, if last year's profit was Rs.1,20,000, his share is 1/3, and he died after 3 months, his share is Rs.10,000.
+
+Human: What is an executor's account in partnership?
+Tiny Brain: After a partner dies, the balance of his capital account is transferred to his Executor's Account. The amount is then paid to the executor or legal heirs as agreed, in one go or in instalments.
+
+Human: What is dissolution of partnership versus dissolution of firm?
+Tiny Brain: Dissolution of partnership means a change in the existing agreement, such as admission or retirement, while the firm continues. Dissolution of firm means the business is closed, assets are sold, liabilities paid and accounts of all partners are settled.
+
+Human: What are the modes of dissolution of a firm under the Partnership Act 1932?
+Tiny Brain: A firm may be dissolved by agreement (Section 40), compulsorily on insolvency or illegality (Section 41), on certain contingencies like expiry of term or death (Section 42), by notice in a partnership at will (Section 43), or by court order (Section 44).
+
+Human: What is a realisation account on dissolution of a firm?
+Tiny Brain: A realisation account is opened to find profit or loss on sale of assets and payment of liabilities at dissolution. Assets other than cash are debited and outside liabilities are credited, and sale proceeds and payments then close the account.
+
+Human: What is the order of settlement of accounts on dissolution under Section 48?
+Tiny Brain: Losses are paid first from profits, then from capital, and then by partners individually in their profit sharing ratio. Assets are applied first to pay third-party debts, then partners' loans and advances, then partners' capital, and any surplus is shared in the profit sharing ratio.
+
+Human: Is a partner's loan transferred to realisation account on dissolution?
+Tiny Brain: No, a partner's loan is not transferred to the realisation account. It is paid separately after outside liabilities but before partners' capitals, by debiting Partner's Loan Account and crediting Cash or Bank.
+
+Human: How are realisation expenses paid by a partner recorded on dissolution?
+Tiny Brain: If a partner pays realisation expenses on behalf of the firm, debit Realisation Account and credit that partner's capital account. If the firm pays, debit Realisation Account and credit Cash.
+
+Human: How is an asset taken over by a partner on dissolution recorded?
+Tiny Brain: Debit the partner's capital account and credit the Realisation Account with the agreed value of the asset. It is treated as if the asset was sold to the partner.
+
+Human: What are the types of share capital shown in a company's balance sheet?
+Tiny Brain: Authorised capital is the maximum capital a company can issue as per its memorandum. Issued capital is the part offered to the public, subscribed capital is the part taken up, called-up capital is the part demanded, and paid-up capital is the part actually received.
+
+Human: What is reserve capital in company accounts and how is it different from capital reserve?
+Tiny Brain: Reserve capital is the part of uncalled capital that a company decides by special resolution to call only on winding up. Capital reserve is created from capital profits, so the two are completely different.
+
+Human: What is the difference between equity shares and preference shares?
+Tiny Brain: Preference shareholders get a fixed rate of dividend and repayment of capital before equity shareholders on winding up. Equity shareholders get the remaining profit, carry normal voting rights and bear the highest risk.
+
+Human: What are the journal entries for issue of shares payable in instalments?
+Tiny Brain: On receiving application money, debit Bank and credit Share Application Account, then transfer it to Share Capital on allotment. Allotment and each call are first debited to Share Allotment or Share Call Account and credited to Share Capital, then Bank is debited when money is received.
+
+Human: What is issue of shares at a premium and where is the premium shown?
+Tiny Brain: Shares are issued at a premium when the issue price is more than face value, such as a Rs.10 share issued at Rs.15. The extra Rs.5 per share is credited to Securities Premium Account and shown under Reserves and Surplus.
+
+Human: For what purposes can securities premium be used under Section 52 of the Companies Act 2013?
+Tiny Brain: It can be used to issue fully paid bonus shares, write off preliminary expenses, write off expenses or discount on issue of shares or debentures, pay premium on redemption of preference shares or debentures, and buy back its own shares. It cannot be used to pay dividends.
+
+Human: Can a company issue shares at a discount in India?
+Tiny Brain: Under Section 53 of the Companies Act 2013, a company cannot issue shares at a discount, and such an issue is void. The exception is sweat equity shares issued to employees or directors.
+
+Human: What is oversubscription and pro-rata allotment of shares?
+Tiny Brain: Oversubscription means applications are received for more shares than offered. In pro-rata allotment, applicants get shares in a fixed proportion, and excess application money is adjusted towards allotment or refunded.
+
+Human: What is minimum subscription in a public issue of shares?
+Tiny Brain: Minimum subscription is the minimum amount that must be subscribed before a company can allot shares, set by SEBI at 90 percent of the issue size. If it is not received, all application money must be refunded.
+
+Human: What are calls in arrears and calls in advance?
+Tiny Brain: Calls in arrears is the amount called up but not paid by a shareholder, shown as a deduction from subscribed capital. Calls in advance is money received before it is called and is shown as a current liability.
+
+Human: What interest rates apply on calls in arrears and calls in advance under Table F?
+Tiny Brain: If the articles are silent and Table F applies, interest on calls in arrears may be charged at up to 10 percent per annum. Interest on calls in advance may be paid at up to 12 percent per annum.
+
+Human: What is forfeiture of shares in company accounts?
+Tiny Brain: Forfeiture means cancelling the shares of a shareholder who fails to pay allotment or call money, as allowed by the articles. The amount already paid by him is not refunded and is credited to Share Forfeiture Account.
+
+Human: What is the journal entry for forfeiture of shares issued at par?
+Tiny Brain: Debit Share Capital with the called-up amount on the forfeited shares, credit Share Forfeiture with the amount received, and credit the unpaid Share Allotment or Calls Account. The forfeiture balance is shown as an addition to subscribed capital.
+
+Human: Pass the forfeiture entry for 100 shares of Rs.10 each, Rs.8 called up, on which only Rs.5 was received.
+Tiny Brain: Share Capital Account Debit Rs.800 to Share Forfeiture Account Credit Rs.500 and Share Call Account Credit Rs.300. The Rs.500 already received stays with the company.
+
+Human: How is forfeiture recorded when shares were issued at a premium and premium was not received?
+Tiny Brain: If the premium has not been received, Securities Premium Account is also debited along with Share Capital. If the premium was already received, it is not debited because received premium cannot be cancelled.
+
+Human: What is reissue of forfeited shares?
+Tiny Brain: Forfeited shares can be reissued by the company at par, premium or discount. The discount on reissue cannot be more than the amount forfeited on those shares.
+
+Human: How is the balance of share forfeiture transferred after reissue?
+Tiny Brain: After reissue, the forfeited amount on the reissued shares less any discount allowed is a capital profit. It is transferred to Capital Reserve Account.
+
+Human: Solve: 100 forfeited shares of Rs.10, with Rs.600 forfeited, are reissued at Rs.8 fully paid. How much goes to capital reserve?
+Tiny Brain: The discount on reissue is Rs.2 x 100 = Rs.200, which is debited to Share Forfeiture. The remaining Rs.600 - Rs.200 = Rs.400 is transferred to Capital Reserve.
+
+Human: What is private placement of shares?
+Tiny Brain: Private placement means a company offers shares to a selected group of persons, not the general public, through a private placement offer letter. It is quicker and cheaper than a public issue.
+
+Human: What are sweat equity shares and ESOP?
+Tiny Brain: Sweat equity shares are issued to employees or directors at a discount or for consideration other than cash for their know-how or value additions. An Employee Stock Option Plan (ESOP) gives employees the option to buy shares at a fixed price in the future.
+
+Human: What is a debenture in Class 12 Accountancy?
+Tiny Brain: A debenture is a written acknowledgement of debt by a company, carrying a fixed rate of interest and repayable on a fixed date. Debenture holders are creditors of the company, not owners.
+
+Human: What are the differences between shares and debentures?
+Tiny Brain: A share is part of ownership capital while a debenture is borrowed capital. Dividend on shares is paid only out of profits, but interest on debentures is a charge on profit payable even in a loss, and debenture holders usually have no voting rights.
+
+Human: What are the types of debentures?
+Tiny Brain: Debentures can be secured or unsecured, redeemable or irredeemable, convertible or non-convertible, and registered or bearer. Zero coupon bonds are issued at a discount with no interest and redeemed at face value.
+
+Human: What are the six cases of issue and redemption of debentures?
+Tiny Brain: Debentures may be issued at par, premium or discount and redeemed at par or premium, giving combinations like issue at par and redeem at premium. Issue at premium with redemption at premium is uncommon.
+
+Human: Journal entry for issue of debentures at a discount and redeemable at a premium.
+Tiny Brain: Bank Debit with amount received, Loss on Issue of Debentures Debit with discount plus redemption premium, to Debentures Credit with face value and to Premium on Redemption of Debentures Credit. Premium on redemption is shown as a non-current liability.
+
+Human: How is loss on issue of debentures written off?
+Tiny Brain: It is first written off from Securities Premium Account, and any remaining balance from the Statement of Profit and Loss. It is written off in the year of issue or over the life of the debentures.
+
+Human: What is issue of debentures as collateral security?
+Tiny Brain: Debentures issued as collateral security are given to a lender as extra security for a loan. They may not be recorded, shown only in a note, or recorded with Debenture Suspense Account Debit to Debentures Credit.
+
+Human: How is interest on debentures recorded?
+Tiny Brain: Debit Debenture Interest Account and credit Debenture Holders Account and TDS Payable for tax deducted. The interest is later transferred to the Statement of Profit and Loss as a finance cost.
+
+Human: What is redemption of debentures and what are its methods?
+Tiny Brain: Redemption means repaying the debenture holders. Methods include lump sum payment on maturity, payment in instalments by draw of lots, purchase in the open market, and conversion into shares.
+
+Human: What is Debenture Redemption Reserve?
+Tiny Brain: Debenture Redemption Reserve (DRR) is a reserve created out of profits, as required by Section 71 of the Companies Act 2013 and its rules for certain classes of companies, to ensure funds are kept for repaying debentures. It is created by debiting Surplus and crediting DRR.
+
+Human: What are the main heads of a company balance sheet under Schedule III?
+Tiny Brain: Equity and Liabilities has Shareholders' Funds, Share Application Money Pending Allotment, Non-Current Liabilities and Current Liabilities. Assets has Non-Current Assets and Current Assets.
+
+Human: Under which head is a provision for tax shown in a Schedule III balance sheet?
+Tiny Brain: Provision for tax is a short-term provision shown under Current Liabilities. Unpaid dividend is shown under other current liabilities.
+
+Human: What is the operating cycle in Schedule III?
+Tiny Brain: The operating cycle is the time between acquiring raw material and realising cash from sale of finished goods. If it cannot be identified, it is assumed to be 12 months for classifying current and non-current items.
+
+Human: What are the objectives of financial statement analysis?
+Tiny Brain: The objectives are to judge profitability, liquidity, solvency and efficiency of a business and to compare its performance over time or with other firms. It helps investors, lenders and management take decisions.
+
+Human: What are the tools of financial statement analysis in Class 12?
+Tiny Brain: The main tools are comparative statements, common size statements, ratio analysis and cash flow statement. Trend analysis is also used to study changes over several years.
+
+Human: What is a comparative statement?
+Tiny Brain: A comparative statement shows financial data of two or more years side by side with absolute change and percentage change. For example, revenue rising from Rs.10 lakh to Rs.12 lakh shows a 20 percent increase.
+
+Human: What is a common size statement?
+Tiny Brain: In a common size statement each item is shown as a percentage of a common base. Revenue from operations is the base for the income statement and total assets or total equity and liabilities is the base for the balance sheet.
+
+Human: What are the limitations of financial statement analysis?
+Tiny Brain: It ignores price level changes and qualitative factors like management quality, and it depends on the accuracy of the statements. Different accounting policies across firms also make comparison difficult.
+
+Human: What is ratio analysis and what are the types of ratios in Class 12?
+Tiny Brain: Ratio analysis studies relationships between accounting figures to judge performance. The four types are liquidity ratios, solvency ratios, activity (turnover) ratios and profitability ratios.
+
+Human: What is the current ratio and its ideal value?
+Tiny Brain: Current ratio = Current assets / Current liabilities, and 2:1 is generally considered ideal. With current assets of Rs.2,00,000 and current liabilities of Rs.1,00,000, the ratio is 2:1.
+
+Human: What is the quick ratio or liquid ratio?
+Tiny Brain: Quick ratio = Quick assets / Current liabilities, where quick assets are current assets minus inventories and prepaid expenses. An ideal quick ratio is 1:1.
+
+Human: Calculate quick ratio if current assets are Rs.3,00,000, inventory Rs.1,00,000, prepaid expenses Rs.20,000 and current liabilities Rs.1,50,000.
+Tiny Brain: Quick assets = 3,00,000 - 1,00,000 - 20,000 = Rs.1,80,000. Quick ratio = 1,80,000 / 1,50,000 = 1.2:1.
+
+Human: What is the debt-equity ratio in accountancy?
+Tiny Brain: Debt-equity ratio = Long-term debts / Shareholders' funds. It shows how much borrowed money is used compared to owners' money, and a ratio of 2:1 is often considered safe.
+
+Human: What is the proprietary ratio?
+Tiny Brain: Proprietary ratio = Shareholders' funds / Total assets. A higher ratio means owners have financed a larger part of the assets, giving more safety to creditors.
+
+Human: What is the total assets to debt ratio?
+Tiny Brain: Total assets to debt ratio = Total assets / Long-term debts. A higher ratio shows that long-term lenders are better covered by the assets of the business.
+
+Human: What is the interest coverage ratio?
+Tiny Brain: Interest coverage ratio = Net profit before interest and tax / Interest on long-term debt. A ratio of 5 times means profit covers interest five times over.
+
+Human: What is the inventory turnover ratio and how is it calculated?
+Tiny Brain: Inventory turnover ratio = Cost of revenue from operations / Average inventory, where average inventory is (opening + closing) / 2. A higher ratio shows stock is sold quickly.
+
+Human: Calculate inventory turnover if cost of goods sold is Rs.4,00,000, opening stock Rs.60,000 and closing stock Rs.1,00,000.
+Tiny Brain: Average inventory = (60,000 + 1,00,000) / 2 = Rs.80,000. Inventory turnover = 4,00,000 / 80,000 = 5 times.
+
+Human: What is the trade receivables turnover ratio?
+Tiny Brain: Trade receivables turnover ratio = Net credit revenue from operations / Average trade receivables, where trade receivables include debtors and bills receivable. Average collection period can be found as 365 / turnover ratio.
+
+Human: What is the trade payables turnover ratio?
+Tiny Brain: Trade payables turnover ratio = Net credit purchases / Average trade payables, where payables include creditors and bills payable. It shows how quickly the firm pays its suppliers.
+
+Human: What is the working capital turnover ratio?
+Tiny Brain: Working capital turnover ratio = Revenue from operations / Working capital, where working capital = Current assets - Current liabilities. It shows how efficiently working capital is used to generate sales.
+
+Human: What is the gross profit ratio with an example?
+Tiny Brain: Gross profit ratio = Gross profit / Net revenue from operations x 100. Gross profit of Rs.1,50,000 on revenue of Rs.6,00,000 gives 25 percent.
+
+Human: What is the operating ratio in Class 12 Accountancy?
+Tiny Brain: Operating ratio = (Cost of revenue from operations + Operating expenses) / Net revenue from operations x 100. Operating profit ratio = 100 - Operating ratio.
+
+Human: What is the net profit ratio?
+Tiny Brain: Net profit ratio = Net profit after tax / Net revenue from operations x 100. It shows the overall profitability after all expenses and taxes.
+
+Human: What is return on investment or return on capital employed?
+Tiny Brain: ROI or ROCE = Profit before interest and tax / Capital employed x 100. Capital employed can be taken as shareholders' funds plus non-current liabilities.
+
+Human: What are earnings per share and price earnings ratio?
+Tiny Brain: Earnings per share (EPS) = Profit available for equity shareholders / Number of equity shares. Price earnings ratio = Market price per share / EPS, showing how much investors pay for each rupee of earnings.
+
+Human: What are the limitations of ratio analysis?
+Tiny Brain: Ratios are based on past data, ignore inflation and qualitative factors, and can be affected by window dressing. Different accounting policies between firms also make ratio comparison less reliable.
+
+Human: What is a cash flow statement as per AS 3?
+Tiny Brain: A cash flow statement shows inflows and outflows of cash and cash equivalents during a period. AS 3 (Revised) and Ind AS 7 classify them into operating, investing and financing activities.
+
+Human: What are cash equivalents in a cash flow statement?
+Tiny Brain: Cash equivalents are short-term, highly liquid investments that are readily convertible into known amounts of cash with insignificant risk of change in value. An investment usually qualifies if its maturity is three months or less from the date of acquisition.
+
+Human: What are operating activities in cash flow statement with examples?
+Tiny Brain: Operating activities are the main revenue-producing activities of the business. Examples are cash received from customers, cash paid to suppliers and employees, and income tax paid.
+
+Human: What are investing activities in a cash flow statement?
+Tiny Brain: Investing activities relate to buying and selling long-term assets and investments. Examples are purchase or sale of machinery, purchase of shares of other companies, and interest and dividend received by a non-financial company.
+
+Human: What are financing activities in a cash flow statement?
+Tiny Brain: Financing activities change the size and composition of owners' capital and borrowings. Examples are issue of shares and debentures, repayment of loans, interest paid and dividends paid by a non-financial company.
+
+Human: How are interest and dividend classified in the cash flow statement of a financial company versus a non-financial company?
+Tiny Brain: For a financial enterprise like a bank, interest paid, interest received and dividend received are operating activities. For other companies, interest and dividend received are investing activities and interest and dividend paid are financing activities.
+
+Human: How is cash from operating activities calculated by the indirect method?
+Tiny Brain: Start with net profit before tax and extraordinary items, add back non-cash and non-operating items like depreciation and loss on sale of assets, and deduct items like profit on sale of assets. Then adjust for changes in current assets and current liabilities and deduct tax paid.
+
+Human: How are changes in current assets and current liabilities adjusted in the indirect method?
+Tiny Brain: An increase in current assets like debtors is deducted and a decrease is added. An increase in current liabilities like creditors is added and a decrease is deducted.
+
+Human: Calculate operating cash flow: net profit before tax Rs.1,00,000, depreciation Rs.20,000, debtors increased Rs.15,000, creditors increased Rs.5,000, tax paid Rs.25,000.
+Tiny Brain: Operating profit before working capital changes = 1,00,000 + 20,000 = Rs.1,20,000. After changes, 1,20,000 - 15,000 + 5,000 = Rs.1,10,000, and after tax paid of Rs.25,000, cash from operating activities is Rs.85,000.
+
+Human: What is the difference between the direct and indirect methods of cash flow?
+Tiny Brain: The direct method shows major classes of gross cash receipts and payments, like cash from customers. The indirect method starts from net profit and adjusts for non-cash items and working capital changes, and CBSE mainly uses the indirect method.
+
+Human: What is cost accounting and how is it different from financial accounting?
+Tiny Brain: Cost accounting records, classifies and analyses costs to find the cost of each product, job or process and to control costs. Financial accounting shows overall profit and financial position for outsiders, while cost accounting serves internal management.
+
+Human: What are a cost unit and a cost centre?
+Tiny Brain: A cost unit is the unit of product or service for which cost is measured, such as per tonne of steel or per passenger-km. A cost centre is a location, person or equipment for which costs are collected, such as a machine shop.
+
+Human: What are the elements of cost?
+Tiny Brain: The three elements are material, labour and expenses, each divided into direct and indirect. Indirect material, indirect labour and indirect expenses together form overheads.
+
+Human: How is a cost sheet prepared in cost accounting?
+Tiny Brain: Prime cost = Direct material + Direct labour + Direct expenses, and Works cost = Prime cost + Factory overheads (adjusted for work-in-progress). Cost of production = Works cost + Office and administration overheads, and Cost of sales = Cost of production adjusted for finished stock + Selling and distribution overheads.
+
+Human: Prepare a simple cost sheet: direct material Rs.50,000, direct labour Rs.30,000, factory overheads Rs.20,000, office overheads Rs.10,000, selling overheads Rs.5,000, sales Rs.1,40,000.
+Tiny Brain: Prime cost is Rs.80,000, works cost is Rs.1,00,000, cost of production is Rs.1,10,000 and cost of sales is Rs.1,15,000. Profit = 1,40,000 - 1,15,000 = Rs.25,000.
+
+Human: What are the methods of costing used by different industries?
+Tiny Brain: Job costing suits printing and repair work, batch costing suits medicines and biscuits, and contract costing suits construction. Process costing suits chemicals and textiles, unit costing suits bricks or cement, and operating costing suits transport and hospitals.
+
+Human: What is fixed cost, variable cost and semi-variable cost?
+Tiny Brain: Fixed cost stays the same in total regardless of output within a range, like factory rent. Variable cost changes in total in direct proportion to output, like raw material, and semi-variable cost has both parts, like a telephone bill with a fixed rental.
+
+Human: What is marginal costing?
+Tiny Brain: Marginal costing is a technique where only variable costs are charged to products and fixed costs are treated as period costs written off against contribution. It helps in pricing, make or buy and product mix decisions.
+
+Human: What is contribution and the P/V ratio in marginal costing?
+Tiny Brain: Contribution = Sales - Variable cost, which first covers fixed cost and then gives profit. Profit volume (P/V) ratio = Contribution / Sales x 100.
+
+Human: What is the break-even point formula in cost accounting?
+Tiny Brain: Break-even point in units = Fixed cost / Contribution per unit. Break-even point in rupees = Fixed cost / P/V ratio, the sales level where there is neither profit nor loss.
+
+Human: Find the break-even point if selling price is Rs.50, variable cost Rs.30 per unit and fixed cost Rs.40,000.
+Tiny Brain: Contribution per unit is Rs.20, so break-even point is 40,000 / 20 = 2,000 units. In value it is 2,000 x 50 = Rs.1,00,000, and the P/V ratio is 40 percent.
+
+Human: What is margin of safety in marginal costing?
+Tiny Brain: Margin of safety = Actual sales - Break-even sales, and it can also be found as Profit / P/V ratio. A larger margin of safety means the business is safer from losses when sales fall.
+
+Human: How many units must be sold to earn a target profit in marginal costing?
+Tiny Brain: Required units = (Fixed cost + Desired profit) / Contribution per unit. With fixed cost Rs.40,000, desired profit Rs.20,000 and contribution Rs.20 per unit, 3,000 units must be sold.
+
+Human: What is standard costing and variance analysis?
+Tiny Brain: Standard costing sets predetermined costs for material, labour and overheads and compares them with actual costs. The difference is a variance, favourable if actual cost is lower than standard and adverse if higher.
+
+Human: What are material cost, price and usage variances?
+Tiny Brain: Material cost variance = Standard cost of actual output - Actual cost. Material price variance = Actual quantity x (Standard price - Actual price), and material usage variance = Standard price x (Standard quantity - Actual quantity).
+
+Human: Calculate material variances if standard is 100 kg at Rs.10 and actual is 110 kg at Rs.9.
+Tiny Brain: Material cost variance = 1,000 - 990 = Rs.10 favourable. Price variance = 110 x (10 - 9) = Rs.110 favourable, and usage variance = 10 x (100 - 110) = Rs.100 adverse.
+
+Human: What are labour rate and labour efficiency variances?
+Tiny Brain: Labour rate variance = Actual hours x (Standard rate - Actual rate). Labour efficiency variance = Standard rate x (Standard hours - Actual hours), and the two together equal labour cost variance when there is no idle time.
+
+Human: What is Economic Order Quantity in inventory control?
+Tiny Brain: EOQ is the order size that minimises total ordering and carrying cost, given by the square root of (2 x Annual demand x Ordering cost per order / Carrying cost per unit per year). With demand 2,400 units, ordering cost Rs.100 and carrying cost Rs.12, EOQ is 200 units.
+
+Human: What is reorder level in material control?
+Tiny Brain: Reorder level is the stock level at which a fresh order is placed. Reorder level = Maximum consumption x Maximum reorder period (lead time).
+
+Human: Which inventory valuation methods are allowed under AS 2?
+Tiny Brain: AS 2 allows FIFO and weighted average cost formulas, and specific identification for items not ordinarily interchangeable. LIFO is not permitted, and inventory is valued at cost or net realisable value whichever is lower.
+
+Human: What are Ind AS and how are they different from AS?
+Tiny Brain: Ind AS are Indian Accounting Standards converged with International Financial Reporting Standards (IFRS), notified under the Companies (Indian Accounting Standards) Rules 2015. Older AS are still followed by smaller companies that do not meet Ind AS criteria.
+
+Human: Which companies had to adopt Ind AS first in India?
+Tiny Brain: Phase I applied from 1 April 2016 to companies with net worth of Rs.500 crore or more, along with their holding, subsidiary and associate companies. Phase II applied from 1 April 2017 to all listed companies and unlisted companies with net worth of Rs.250 crore or more.
+
+Human: What do Ind AS 1, Ind AS 2, Ind AS 7 and Ind AS 16 deal with?
+Tiny Brain: Ind AS 1 covers presentation of financial statements, Ind AS 2 inventories, Ind AS 7 statement of cash flows, and Ind AS 16 property, plant and equipment. They correspond broadly to AS 1, AS 2, AS 3 and AS 10.
+
+Human: What are Ind AS 115 and Ind AS 116 about?
+Tiny Brain: Ind AS 115 deals with revenue from contracts with customers using a five-step model to recognise revenue. Ind AS 116, effective from 1 April 2019, deals with leases and requires lessees to show most leases on the balance sheet as right-of-use assets with lease liabilities.
+
+Human: What is fair value accounting under Ind AS?
+Tiny Brain: Fair value is the price that would be received to sell an asset or paid to transfer a liability in an orderly transaction between market participants on the measurement date. Ind AS 113 explains how to measure it, and many financial instruments under Ind AS 109 use fair value.
+
+Human: What is computerised accounting system in Class 11?
+Tiny Brain: A computerised accounting system records and processes transactions using accounting software like Tally, which produces ledgers, trial balance and final accounts automatically. It is faster and more accurate, but needs data security, backups and trained staff.
+
+Human: What is the accounting cycle in Class 11 Accountancy?
+Tiny Brain: The accounting cycle runs from identifying transactions and preparing vouchers to journalising, posting to the ledger, preparing the trial balance, making adjustments and preparing final accounts. It repeats every accounting period.

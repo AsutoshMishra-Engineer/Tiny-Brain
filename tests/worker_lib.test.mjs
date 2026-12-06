@@ -291,3 +291,41 @@ test("worker.js security: origin, body validation, name and Wikipedia sanitizing
   assert.ok(!("error" in errBody) && !JSON.stringify(errBody).includes("@cf"));
   assert.equal(err.headers.get("Vary"), "Origin");
 });
+
+
+// ---------------------------------------------------------------- /keepalive and scheduled cron trigger
+test("worker.js keepalive and scheduled cron: tiny body even on oversized origin HTML", async () => {
+  const { default: worker } = await import("../worker.js");
+  const prevFetch = globalThis.fetch;
+  try {
+    const hugeHtml = "<html>" + "x".repeat(80000) + "</html>";
+    let lastMethod = null;
+    let mode = "ok";
+    globalThis.fetch = async (_url, init) => {
+      lastMethod = init && init.method;
+      if (mode === "ok") return new Response("", { status: 200 });
+      return new Response(hugeHtml, { status: 503, headers: { "Content-Type": "text/html" } });
+    };
+
+    const r1 = await worker.fetch(new Request("https://tiny-brain.working-ai.workers.dev/keepalive"), {});
+    assert.equal(r1.status, 200);
+    assert.equal(lastMethod, "HEAD");
+    const txt1 = await r1.text();
+    assert.ok(txt1.length < 64, txt1);
+    assert.deepEqual(JSON.parse(txt1), { ok: true, status: 200 });
+
+    mode = "huge_503";
+    const r2 = await worker.fetch(new Request("https://tiny-brain.working-ai.workers.dev/keepalive"), {});
+    assert.equal(r2.status, 502);
+    const txt2 = await r2.text();
+    assert.ok(txt2.length < 64, txt2);
+    assert.deepEqual(JSON.parse(txt2), { ok: false, status: 503 });
+
+    let waited = null;
+    await worker.scheduled({}, {}, { waitUntil: (p) => { waited = p; } });
+    const cronRes = await waited;
+    assert.deepEqual(cronRes, { ok: false, status: 503 });
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
+});

@@ -15,6 +15,31 @@ const ALLOWED_ORIGINS = new Set([
   "http://127.0.0.1:8000",
 ]);
 
+const DEFAULT_RENDER_PING_URL = "https://tiny-brain-fwy3.onrender.com/ping";
+
+async function pingRenderOrigin(env) {
+  const pingUrl = (env && env.RENDER_PING_URL) || DEFAULT_RENDER_PING_URL;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25000);
+  try {
+    let res = await fetch(pingUrl, { method: "HEAD", redirect: "follow", signal: controller.signal });
+    if (res.body && typeof res.body.cancel === "function") {
+      await res.body.cancel().catch(() => {});
+    }
+    if (res.status === 405) {
+      res = await fetch(pingUrl, { method: "GET", redirect: "follow", signal: controller.signal });
+      if (res.body && typeof res.body.cancel === "function") {
+        await res.body.cancel().catch(() => {});
+      }
+    }
+    return { ok: res.ok, status: res.status };
+  } catch {
+    return { ok: false, status: 502 };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 const AI_RATE_LIMIT = 15; // max AI fallback calls per minute per IP inside this isolate
 const MAX_HISTORY_ITEMS = 50;
 
@@ -60,6 +85,20 @@ export default {
       });
     }
 
+    // Keep-alive proxy (< 64 bytes always, immune to large origin HTML splash pages on cold start)
+    if (url.pathname === "/keepalive" && (request.method === "GET" || request.method === "HEAD")) {
+      const result = await pingRenderOrigin(env);
+      const body = request.method === "HEAD" ? null : JSON.stringify(result);
+      return new Response(body, {
+        status: result.ok ? 200 : 502,
+        headers: {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
+
     // Handle AI fallback endpoint (POST + OPTIONS preflight)
     if (url.pathname === "/ai-fallback" && (request.method === "POST" || request.method === "OPTIONS")) {
       return handleAIFallback(request, env);
@@ -76,6 +115,10 @@ export default {
       statusText: assetRes.statusText,
       headers,
     });
+  },
+
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(pingRenderOrigin(env));
   },
 };
 

@@ -1,0 +1,767 @@
+# MBBS clinical subjects Q&A: general medicine, surgery, obstetrics, paediatrics, community medicine (PSM), Indian national health programmes and immunization.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: What blood glucose values are used to diagnose diabetes mellitus as per WHO and ADA criteria?
+Tiny Brain: Diabetes is diagnosed by fasting plasma glucose of 126 mg/dL or more, a 2-hour value of 200 mg/dL or more in a 75 g oral glucose tolerance test, HbA1c of 6.5% or more, or random glucose of 200 mg/dL or more with classic symptoms. Values without symptoms are usually confirmed by repeating the test, and only a doctor should make the diagnosis.
+
+Human: What are the three classic P symptoms of uncontrolled diabetes that MBBS students learn?
+Tiny Brain: The classic triad is polyuria (passing a lot of urine), polydipsia (excessive thirst) and polyphagia (excessive hunger), often with weight loss and fatigue. Anyone with these symptoms should get their blood sugar checked by a doctor.
+
+Human: How do type 1 and type 2 diabetes differ in typical age, body build and onset?
+Tiny Brain: Type 1 diabetes usually starts in children or young adults, is due to autoimmune loss of insulin-producing beta cells, has an abrupt onset and is prone to ketoacidosis. Type 2 diabetes usually starts in adults, is linked to obesity and insulin resistance, develops slowly and is often detected on routine screening.
+
+Human: Why does the HbA1c test show average blood sugar control over the past 2 to 3 months?
+Tiny Brain: Glucose sticks permanently to haemoglobin in red blood cells, and red cells live about 120 days, so the percentage of glycated haemoglobin reflects average glucose over roughly the last 2 to 3 months. An HbA1c of 5.7 to 6.4% suggests prediabetes and 6.5% or more suggests diabetes.
+
+Human: What are the classic clinical features of diabetic ketoacidosis (DKA)?
+Tiny Brain: DKA presents with high blood glucose, ketones in blood or urine, metabolic acidosis, vomiting, abdominal pain, dehydration, deep rapid Kussmaul breathing and a fruity acetone smell on the breath. It is a medical emergency that needs immediate hospital treatment.
+
+Human: What are the microvascular and macrovascular complications of long-standing diabetes?
+Tiny Brain: Microvascular complications are retinopathy (eyes), nephropathy (kidneys) and neuropathy (nerves). Macrovascular complications are coronary artery disease, stroke and peripheral arterial disease.
+
+Human: Why are diabetic patients told to inspect their feet every day?
+Tiny Brain: Diabetic neuropathy reduces pain sensation and poor circulation slows healing, so small cuts can turn into ulcers, infection and even gangrene leading to amputation. Daily foot checks, proper footwear and early visits to a doctor for any wound prevent the diabetic foot.
+
+Human: At what blood sugar level does hypoglycaemia occur and what are its warning symptoms?
+Tiny Brain: Hypoglycaemia is usually defined as blood glucose below 70 mg/dL, with symptoms like sweating, trembling, palpitations, hunger, confusion and, if severe, seizures or unconsciousness. People on diabetes medicines should know these signs and seek medical help for repeated episodes.
+
+Human: What blood pressure reading is considered hypertension in adults?
+Tiny Brain: Most Indian and WHO guidelines define hypertension as a blood pressure of 140/90 mmHg or higher on repeated readings on different occasions. The 2017 ACC/AHA American guideline uses a lower cut-off of 130/80 mmHg.
+
+Human: What is the correct technique for measuring blood pressure with a sphygmomanometer?
+Tiny Brain: The person should sit quietly for about 5 minutes with back supported, feet flat and the arm resting at heart level, using a cuff of the right size. At least two readings are taken a minute or two apart and averaged, avoiding caffeine, smoking and exercise just before.
+
+Human: Which organs suffer target organ damage in long-standing hypertension?
+Tiny Brain: Uncontrolled high blood pressure damages the heart (left ventricular hypertrophy, heart failure, heart attack), brain (stroke), kidneys (chronic kidney disease), eyes (hypertensive retinopathy) and blood vessels. This is why hypertension is called a silent killer.
+
+Human: What lifestyle changes are advised for people with high blood pressure?
+Tiny Brain: Standard advice includes reducing salt to less than 5 g per day, a DASH-type diet rich in fruits and vegetables, regular physical activity, weight reduction, limiting alcohol and quitting tobacco. Lifestyle change helps, but medicines are decided only by a doctor.
+
+Human: What is the difference between a hypertensive emergency and a hypertensive urgency?
+Tiny Brain: Both involve very high blood pressure, usually 180/120 mmHg or more. In a hypertensive emergency there is acute target organ damage such as stroke, heart attack, pulmonary oedema or kidney injury, while in urgency there is no acute organ damage.
+
+Human: What are the typical symptoms of pulmonary tuberculosis?
+Tiny Brain: Pulmonary TB typically causes cough lasting 2 weeks or more, evening rise of fever, night sweats, loss of appetite, weight loss and sometimes coughing up blood (haemoptysis). Anyone with these symptoms should get a free sputum test at a government health centre.
+
+Human: Who is called a presumptive TB patient under India's NTEP?
+Tiny Brain: Under NTEP, a person with cough for 2 weeks or more, fever for 2 weeks or more, significant weight loss, haemoptysis or night sweats is a presumptive pulmonary TB patient. Such a person should be tested with sputum microscopy or a molecular test like CBNAAT or Truenat.
+
+Human: What are CBNAAT and Truenat tests used for in TB diagnosis?
+Tiny Brain: CBNAAT (GeneXpert) and Truenat are rapid molecular tests that detect Mycobacterium tuberculosis DNA in sputum and also detect rifampicin resistance within a few hours. NTEP uses them as upfront tests to diagnose TB and drug-resistant TB quickly.
+
+Human: How do MDR-TB, pre-XDR TB and XDR-TB differ?
+Tiny Brain: MDR-TB is resistant to at least isoniazid and rifampicin, and pre-XDR TB is MDR-TB that is also resistant to any fluoroquinolone. Under the WHO 2021 definition, XDR-TB is pre-XDR TB that is also resistant to bedaquiline or linezolid.
+
+Human: Why is completing the full course of TB treatment so important?
+Tiny Brain: Stopping TB treatment early leaves surviving bacteria that can relapse and become drug resistant, which is much harder and longer to treat. NTEP supports adherence through treatment supporters, Nikshay tracking and nutrition support, and patients should never stop medicines without their doctor's advice.
+
+Human: What are the common sites of extrapulmonary tuberculosis?
+Tiny Brain: The commonest extrapulmonary site is lymph nodes, especially in the neck, followed by pleura, abdomen, bones and spine (Pott's spine), meninges (TB meningitis), kidneys and genital tract. These forms are diagnosed with biopsy, fluid tests and imaging.
+
+Human: What are the classic clinical features of dengue fever?
+Tiny Brain: Dengue causes sudden high fever, severe headache, pain behind the eyes, muscle and joint pains (hence the name breakbone fever), nausea and sometimes a skin rash. It is spread by the day-biting Aedes mosquito.
+
+Human: What are the warning signs of dengue that need urgent hospital care?
+Tiny Brain: WHO warning signs include severe abdominal pain, persistent vomiting, bleeding from gums or nose, fluid accumulation, lethargy or restlessness, liver enlargement and a rising haematocrit with a rapid fall in platelets. A patient with any of these should go to hospital immediately.
+
+Human: Which test is used to detect dengue in the first 5 days and which after that?
+Tiny Brain: The NS1 antigen test or RT-PCR is useful in the first 5 days of fever, while IgM antibody ELISA becomes positive after about day 5. Platelet count and haematocrit are monitored to assess severity.
+
+Human: Why are aspirin and ibuprofen avoided in suspected dengue?
+Tiny Brain: Aspirin and other NSAIDs like ibuprofen affect platelet function and irritate the stomach, which increases the risk of bleeding in dengue, where platelets are already low. Doctors usually prefer paracetamol for fever, but medicines should only be taken on a doctor's advice.
+
+Human: What is the critical phase of dengue and when does it occur?
+Tiny Brain: The critical phase usually comes around day 3 to 7 of illness when the fever starts to fall, and plasma can leak from blood vessels. This can lead to dengue shock, so close monitoring is needed even if the patient seems better as fever settles.
+
+Human: What is the tourniquet test in dengue and how is it read?
+Tiny Brain: A BP cuff is inflated midway between systolic and diastolic pressure for 5 minutes, and petechiae are counted in a one-inch square on the forearm. Ten or more petechiae per square inch is a positive test, indicating capillary fragility.
+
+Human: What are the cold, hot and sweating stages of a classic malaria paroxysm?
+Tiny Brain: A malaria attack starts with a cold stage of intense chills and shivering, followed by a hot stage of high fever, headache and flushing, and then a sweating stage as the fever falls. These paroxysms recur every 48 hours in vivax malaria when the cycle is synchronised.
+
+Human: How is malaria confirmed in the laboratory?
+Tiny Brain: Malaria is confirmed by microscopy of thick and thin peripheral blood smears stained with Giemsa or JSB stain, or by a rapid diagnostic test (RDT) that detects parasite antigens. Thick smears detect parasites and thin smears identify the species.
+
+Human: How does Plasmodium falciparum malaria differ from Plasmodium vivax malaria clinically?
+Tiny Brain: Plasmodium falciparum causes most severe and fatal malaria, including cerebral malaria, severe anaemia and kidney failure, because infected red cells stick to small blood vessels. Plasmodium vivax is usually milder but can relapse months later from dormant liver forms called hypnozoites.
+
+Human: What are the features of severe or complicated falciparum malaria?
+Tiny Brain: Severe malaria includes impaired consciousness or convulsions (cerebral malaria), severe anaemia, acute kidney injury, jaundice, low blood sugar, acidosis, shock, pulmonary oedema and very high parasite counts. It needs immediate hospital admission.
+
+Human: What are the classic clinical features of typhoid (enteric) fever?
+Tiny Brain: Typhoid classically causes a gradually rising step-ladder fever, headache, abdominal pain, coated tongue, relative bradycardia, enlarged spleen and sometimes rose spots on the trunk. It spreads through food and water contaminated with Salmonella Typhi.
+
+Human: Which test is best to diagnose typhoid in the first week and why is the Widal test less reliable?
+Tiny Brain: Blood culture is the preferred test in the first week of typhoid fever. The Widal antibody test turns positive late, gives false positives due to past infection, vaccination or other infections, and needs rising titres to be meaningful.
+
+Human: Which serious complications of typhoid occur in the third week of illness?
+Tiny Brain: In the third week, intestinal perforation and intestinal bleeding from ulcerated Peyer's patches are the most feared complications. Other complications include encephalopathy, hepatitis and myocarditis.
+
+Human: What haemoglobin levels does WHO use to define anaemia in men, women, pregnant women and children?
+Tiny Brain: WHO defines anaemia as haemoglobin below 13 g/dL in adult men, below 12 g/dL in non-pregnant women, and below 11 g/dL in pregnant women and in children aged 6 to 59 months. Severity is then graded as mild, moderate or severe.
+
+Human: What signs on examination suggest iron deficiency anaemia?
+Tiny Brain: Typical signs are pallor of conjunctiva, palms and nails, spoon-shaped nails (koilonychia), angular cheilitis, a smooth tongue and sometimes pica (craving for mud, ice or chalk). Patients feel tired and breathless on exertion.
+
+Human: Which basic investigations are done to work up a patient with anaemia?
+Tiny Brain: Initial tests include complete blood count with red cell indices such as MCV, a peripheral blood smear, reticulocyte count and serum ferritin or iron studies. Further tests like vitamin B12, folate, stool for occult blood or haemoglobin electrophoresis depend on the type of anaemia.
+
+Human: What are common causes of microcytic versus macrocytic anaemia?
+Tiny Brain: Microcytic anaemia (small red cells, low MCV) is mostly due to iron deficiency, followed by thalassaemia trait and anaemia of chronic disease. Macrocytic anaemia (large red cells) is commonly due to vitamin B12 or folate deficiency, alcohol use, liver disease or hypothyroidism.
+
+Human: What are the classic symptoms of a heart attack (myocardial infarction)?
+Tiny Brain: A heart attack typically causes heavy, crushing central chest pain lasting more than 20 minutes, which may spread to the left arm, jaw or back, with sweating, breathlessness, nausea and fear. Anyone with these symptoms should call an ambulance (108) and reach a hospital immediately.
+
+Human: What ECG changes are seen in an ST-elevation myocardial infarction (STEMI)?
+Tiny Brain: STEMI shows ST segment elevation in two or more contiguous leads, often with tall hyperacute T waves early and pathological Q waves later. A new left bundle branch block with typical symptoms is also treated as a STEMI equivalent.
+
+Human: Why is cardiac troponin the preferred blood test for diagnosing a heart attack?
+Tiny Brain: Troponin I and T are proteins released from damaged heart muscle, and they are highly sensitive and specific for myocardial injury. They rise within a few hours of a heart attack and stay elevated for days, so serial values are checked.
+
+Human: What are door-to-needle and door-to-balloon times in heart attack treatment?
+Tiny Brain: Door-to-needle time is the time from hospital arrival to starting clot-busting thrombolysis, with a target of 30 minutes or less. Door-to-balloon time is the time to opening the artery by primary angioplasty, with a target of 90 minutes or less.
+
+Human: Why can diabetic and elderly patients have a silent heart attack?
+Tiny Brain: Diabetic neuropathy and ageing can blunt pain sensation, so a heart attack may present only with breathlessness, sweating, fatigue, vomiting or confusion without chest pain. Such atypical symptoms in high-risk people should be checked with an ECG without delay.
+
+Human: What does the BE FAST acronym for recognising a stroke mean?
+Tiny Brain: BE FAST stands for Balance loss, Eyes (sudden vision loss), Face drooping, Arm weakness, Speech difficulty and Time to call emergency services. Quick hospital arrival is vital because time lost means brain cells lost.
+
+Human: Why is a plain CT scan of the brain done first in a suspected stroke?
+Tiny Brain: A non-contrast CT scan quickly separates haemorrhagic stroke (bleeding) from ischaemic stroke (clot), because clot-busting treatment can be given only when there is no bleeding. About 80 to 85% of strokes are ischaemic.
+
+Human: Within how many hours of stroke onset can thrombolysis be given?
+Tiny Brain: Intravenous thrombolysis for ischaemic stroke is generally given within 4.5 hours of symptom onset in eligible patients, and mechanical thrombectomy can be done in selected patients up to 24 hours. This is why stroke patients must reach a stroke-ready hospital as fast as possible.
+
+Human: What is a transient ischaemic attack (TIA) or mini-stroke?
+Tiny Brain: A TIA is a brief episode of stroke-like symptoms caused by temporary loss of blood flow to part of the brain, with full recovery, usually within an hour, and no infarct on imaging. It is a warning sign of a future stroke and needs urgent medical evaluation.
+
+Human: What are the major modifiable risk factors for stroke?
+Tiny Brain: High blood pressure is the most important modifiable risk factor, followed by smoking, diabetes, high cholesterol, atrial fibrillation, obesity, physical inactivity and heavy alcohol use. Controlling these greatly reduces stroke risk.
+
+Human: What are the classic symptoms and signs of congestive heart failure?
+Tiny Brain: Heart failure causes breathlessness on exertion, breathlessness on lying flat (orthopnoea), waking up breathless at night (paroxysmal nocturnal dyspnoea), ankle swelling and fatigue. Signs include raised jugular venous pressure, crackles at the lung bases, an enlarged liver and an S3 gallop.
+
+Human: How is asthma clinically different from COPD?
+Tiny Brain: Asthma often starts in childhood, is linked to allergy, has variable symptoms and airflow obstruction that largely reverses with bronchodilators. COPD usually starts after age 40 in smokers or people exposed to biomass smoke and causes progressive, only partly reversible airflow limitation seen on spirometry.
+
+Human: What are the typical features of community-acquired pneumonia in adults?
+Tiny Brain: Pneumonia usually causes fever, cough with sputum, breathlessness and pleuritic chest pain, with crackles and bronchial breath sounds over the affected area. A chest X-ray showing consolidation confirms it, and severity scores like CURB-65 help decide hospital admission.
+
+Human: How is chikungunya clinically different from dengue?
+Tiny Brain: Both are spread by Aedes mosquitoes and cause fever and rash, but chikungunya causes severe joint pain and swelling that may last weeks or months. Dengue more often causes low platelets, bleeding and plasma leakage.
+
+Human: What features suggest leptospirosis after floods or waterlogging?
+Tiny Brain: Leptospirosis spreads through water contaminated by rat urine and causes fever, severe calf muscle pain, red eyes (conjunctival suffusion) and headache. Severe cases (Weil's disease) cause jaundice, kidney failure and lung bleeding, so early medical care is important.
+
+Human: What is an eschar and why is it important in suspected scrub typhus?
+Tiny Brain: An eschar is a painless black scab-like lesion at the site of a chigger mite bite, often in hidden places like the armpit, groin or waist. Finding an eschar in a patient with fever strongly suggests scrub typhus, a rickettsial infection common in India.
+
+Human: What are the typical symptoms of hypothyroidism and hyperthyroidism?
+Tiny Brain: Hypothyroidism causes tiredness, weight gain, cold intolerance, constipation, dry skin, hair loss and slow pulse. Hyperthyroidism causes weight loss despite good appetite, heat intolerance, tremor, palpitations, anxiety and sometimes bulging eyes in Graves disease.
+
+Human: How is chronic kidney disease (CKD) defined?
+Tiny Brain: CKD is defined as reduced kidney function with an eGFR below 60 mL/min/1.73 m2, or markers of kidney damage like albuminuria, persisting for more than 3 months. It is graded into stages 1 to 5, and diabetes and hypertension are its commonest causes.
+
+Human: What is the correct first aid for a snake bite?
+Tiny Brain: Keep the person calm and still, immobilise the bitten limb like a fracture, remove rings and tight items, and take them to a hospital with anti-snake venom as fast as possible. Do not cut, suck, apply ice or tie a tight tourniquet, and avoid traditional healers.
+
+Human: What should be done immediately after a dog bite to prevent rabies?
+Tiny Brain: Wash the wound thoroughly with soap and running water for about 15 minutes and apply an antiseptic like povidone-iodine. Then visit a doctor the same day for anti-rabies vaccination and, for severe category III bites, rabies immunoglobulin.
+
+Human: How is heat stroke recognised and what is its first aid?
+Tiny Brain: Heat stroke is a core body temperature above 40 degrees C with confusion, seizures or unconsciousness, often with hot dry skin after heat exposure. Move the person to shade, cool them rapidly with water and fanning, and call emergency services.
+
+Human: What is the composition of WHO low-osmolarity ORS?
+Tiny Brain: One litre of WHO low-osmolarity ORS contains 2.6 g sodium chloride, 13.5 g anhydrous glucose, 1.5 g potassium chloride and 2.9 g trisodium citrate, giving a total osmolarity of 245 mOsm/L. It is used with zinc to treat diarrhoeal dehydration.
+
+Human: How are some dehydration and severe dehydration distinguished in a child with diarrhoea under IMNCI?
+Tiny Brain: Some dehydration shows restlessness or irritability, sunken eyes, eager thirst and a skin pinch that goes back slowly. Severe dehydration shows lethargy or unconsciousness, sunken eyes, inability to drink and a skin pinch that goes back very slowly (more than 2 seconds), needing urgent IV fluids.
+
+Human: What are the components and scoring of the Glasgow Coma Scale?
+Tiny Brain: GCS scores eye opening (1 to 4), verbal response (1 to 5) and motor response (1 to 6), giving a total between 3 and 15. A score of 8 or less indicates severe brain injury and usually the need to protect the airway.
+
+Human: What are the key numbers for adult CPR chest compressions?
+Tiny Brain: Adult chest compressions should be at 100 to 120 per minute, about 5 to 6 centimetres deep, allowing full chest recoil, with a ratio of 30 compressions to 2 breaths if trained in rescue breaths. Call for help and use an AED as soon as one is available.
+
+Human: How are hepatitis A and E different from hepatitis B and C in their spread?
+Tiny Brain: Hepatitis A and E spread by the faecal-oral route through contaminated food and water and usually cause acute illness, with hepatitis E being dangerous in pregnancy. Hepatitis B and C spread through blood, unsafe injections, sexual contact and mother to child, and can become chronic, causing cirrhosis and liver cancer.
+
+Human: How are surgical wounds classified as clean, clean-contaminated, contaminated and dirty?
+Tiny Brain: Clean wounds involve no entry into respiratory, digestive or urinary tracts (e.g. hernia repair), while clean-contaminated wounds enter these tracts under controlled conditions (e.g. elective cholecystectomy). Contaminated wounds include fresh trauma or major spillage, and dirty wounds have established infection or pus, with infection risk rising in that order.
+
+Human: What is the difference between healing by primary, secondary and tertiary intention?
+Tiny Brain: Primary intention healing occurs when clean wound edges are brought together with sutures, giving a thin scar. Secondary intention means an open wound heals by granulation and contraction from the base, and tertiary or delayed primary closure means a contaminated wound is left open for a few days and then sutured.
+
+Human: How do an abrasion, laceration, incised wound and puncture wound differ?
+Tiny Brain: An abrasion is a scrape of the superficial skin, a laceration is a tear with irregular edges from blunt force, and an incised wound is a clean cut by a sharp edge that is longer than it is deep. A puncture or stab wound is deeper than it is long and can injure internal organs.
+
+Human: What percentages does the Wallace rule of nines give for burns in adults?
+Tiny Brain: In adults, the head and neck are 9%, each upper limb 9%, front of the trunk 18%, back of the trunk 18%, each lower limb 18% and the perineum 1% of total body surface area. It is a quick bedside estimate of burn extent.
+
+Human: Why is the adult rule of nines not accurate for burns in children?
+Tiny Brain: Children have a proportionately larger head and smaller legs, so an infant's head is about 18% and each leg about 14% of body surface area. The Lund and Browder chart, which adjusts for age, is preferred for children.
+
+Human: What is the palm method for estimating small or scattered burns?
+Tiny Brain: The patient's own palm including the fingers represents about 1% of their total body surface area. It is used to estimate small or patchy burns.
+
+Human: How are burns classified by depth?
+Tiny Brain: Superficial (first-degree) burns involve only the epidermis and are red and painful, like sunburn. Partial thickness burns involve the dermis and blister, while full thickness burns destroy the whole skin, look white or leathery and are painless because nerve endings are destroyed.
+
+Human: What is the Parkland formula taught for fluid resuscitation in burns?
+Tiny Brain: The Parkland formula estimates 4 mL of Ringer lactate per kg body weight per percent of burned area over the first 24 hours, with half given in the first 8 hours from the time of the burn. It is a textbook starting estimate that doctors adjust according to urine output.
+
+Human: What is the correct first aid for a thermal burn at home?
+Tiny Brain: Cool the burn under cool running water for about 20 minutes, remove rings and loose clothing that is not stuck, and cover it loosely with clean cling film or a clean cloth. Do not apply ice, toothpaste, butter or oil, and see a doctor for large, deep, facial or electrical burns.
+
+Human: What signs suggest an inhalation injury in a burn patient?
+Tiny Brain: Burns in a closed space, singed nasal hair, facial burns, soot in the mouth or sputum, hoarse voice and stridor suggest inhalation injury. These patients may need early airway protection because swelling can rapidly block the airway.
+
+Human: What are the four main types of shock in surgery?
+Tiny Brain: The four types are hypovolaemic shock (blood or fluid loss), cardiogenic shock (heart pump failure), distributive shock (septic, anaphylactic or neurogenic vasodilation) and obstructive shock (tension pneumothorax, cardiac tamponade or massive pulmonary embolism). All cause inadequate tissue perfusion and oxygen delivery.
+
+Human: What are the ATLS classes of haemorrhagic shock based on blood loss?
+Tiny Brain: Class I is up to 15% blood loss (about 750 mL in an adult), class II is 15 to 30%, class III is 30 to 40% and class IV is more than 40%. Heart rate rises progressively, and blood pressure usually falls from class III onwards.
+
+Human: What clinical signs suggest a patient is going into shock?
+Tiny Brain: Signs include fast pulse, low or falling blood pressure, cold clammy skin, delayed capillary refill, rapid breathing, low urine output and restlessness or confusion. Neurogenic shock is an exception, with warm skin and a slow pulse.
+
+Human: What is the shock index and what value is abnormal?
+Tiny Brain: Shock index is heart rate divided by systolic blood pressure, normally about 0.5 to 0.7. A value above 1 suggests significant blood loss or shock even when blood pressure looks acceptable.
+
+Human: What is a hernia and what are its common types?
+Tiny Brain: A hernia is the protrusion of an organ or tissue through a weakness in the wall of the cavity that contains it. Common types are inguinal, femoral, umbilical, paraumbilical, incisional and epigastric hernias, and inguinal hernia is the most common.
+
+Human: How is a direct inguinal hernia distinguished from an indirect inguinal hernia?
+Tiny Brain: An indirect inguinal hernia passes through the deep inguinal ring lateral to the inferior epigastric vessels and can descend into the scrotum, and it is the commonest type, including in children. A direct hernia bulges through Hesselbach's triangle medial to these vessels, usually in older men, and rarely enters the scrotum.
+
+Human: Why does a direct inguinal hernia rarely strangulate?
+Tiny Brain: A direct inguinal hernia usually has a wide neck because it bulges diffusely through a weak posterior wall of the inguinal canal. Bowel can slide in and out easily, so obstruction and strangulation are uncommon compared with indirect and femoral hernias.
+
+Human: Why do femoral hernias need early surgery and who gets them more often?
+Tiny Brain: Femoral hernias are more common in women and pass through the narrow, rigid femoral ring below and lateral to the pubic tubercle. Because of this narrow neck they have a high risk of strangulation, so early repair is advised.
+
+Human: What is the difference between an obstructed and a strangulated hernia?
+Tiny Brain: In an obstructed hernia, bowel inside the sac is blocked but its blood supply is intact. In a strangulated hernia, the blood supply is cut off, causing a tense, tender, irreducible lump that can lead to gangrene, so it is a surgical emergency.
+
+Human: What is the classic sequence of symptoms in acute appendicitis?
+Tiny Brain: Pain usually begins around the umbilicus and then shifts to the right iliac fossa within hours, along with loss of appetite, nausea or vomiting and low-grade fever. Anyone with this pattern should be examined by a doctor promptly because the appendix can perforate.
+
+Human: Where is McBurney's point located?
+Tiny Brain: McBurney's point lies at the junction of the lateral one-third and medial two-thirds of a line joining the right anterior superior iliac spine to the umbilicus. Maximum tenderness here suggests appendicitis.
+
+Human: What are Rovsing's, psoas and obturator signs in appendicitis?
+Tiny Brain: Rovsing's sign is pain in the right iliac fossa on pressing the left iliac fossa. The psoas sign is pain on extending the right hip, suggesting a retrocaecal appendix, and the obturator sign is pain on internal rotation of the flexed right hip, suggesting a pelvic appendix.
+
+Human: What does the Alvarado or MANTRELS score assess?
+Tiny Brain: The Alvarado score estimates the likelihood of acute appendicitis using Migration of pain, Anorexia, Nausea or vomiting, Tenderness in the right iliac fossa, Rebound tenderness, Elevated temperature, Leukocytosis and Shift to the left. It totals 10, and a score of 7 or more strongly suggests appendicitis.
+
+Human: What is Murphy's sign in acute cholecystitis?
+Tiny Brain: While the examiner presses below the right costal margin, the patient takes a deep breath and stops suddenly due to pain as the inflamed gallbladder touches the hand. The same test on the left side does not cause pain.
+
+Human: What are Charcot's triad and Reynolds pentad in acute cholangitis?
+Tiny Brain: Charcot's triad is fever with chills, jaundice and right upper abdominal pain, indicating infection of the bile ducts. Reynolds pentad adds hypotension and confusion, indicating severe suppurative cholangitis that needs urgent drainage.
+
+Human: What are the four cardinal features of intestinal obstruction?
+Tiny Brain: The cardinal features are colicky abdominal pain, vomiting, abdominal distension and absolute constipation (no passage of stool or gas). Erect abdominal X-ray shows multiple air-fluid levels.
+
+Human: What X-ray finding suggests a perforated peptic ulcer?
+Tiny Brain: An erect chest X-ray showing free gas under the diaphragm (pneumoperitoneum) suggests perforation of a hollow organ, commonly a peptic ulcer. The patient has sudden severe abdominal pain and a board-like rigid abdomen.
+
+Human: What is the difference between crystalloid and colloid intravenous fluids?
+Tiny Brain: Crystalloids such as 0.9% normal saline and Ringer lactate contain small dissolved molecules that spread across body compartments. Colloids such as albumin and gelatin contain large molecules that stay longer in blood vessels.
+
+Human: What is the Holliday-Segar 4-2-1 rule for maintenance fluids in children?
+Tiny Brain: The rule estimates hourly maintenance fluid as 4 mL/kg for the first 10 kg of body weight, 2 mL/kg for the next 10 kg and 1 mL/kg for each kg above 20 kg. It is a textbook estimate, and actual fluid plans are made by doctors.
+
+Human: What is the difference between asepsis and antisepsis?
+Tiny Brain: Asepsis means preventing microbes from entering a sterile field through sterile instruments, gowns, gloves and technique. Antisepsis means killing or inhibiting microbes on living tissue, such as skin preparation with povidone-iodine or chlorhexidine, a practice pioneered by Joseph Lister.
+
+Human: What is the WHO Surgical Safety Checklist and its three phases?
+Tiny Brain: The WHO Surgical Safety Checklist is a structured list used in operating theatres to reduce errors and complications. Its phases are Sign In before anaesthesia, Time Out before skin incision and Sign Out before the patient leaves the operating room.
+
+Human: What do the red, yellow, green and black colours mean in mass casualty triage?
+Tiny Brain: Red means immediate priority for life-threatening but treatable injuries, yellow means delayed care for serious but stable patients, and green means minor injuries or walking wounded. Black means dead or injuries so severe that survival is unlikely with available resources.
+
+Human: How does the START triage method sort casualties?
+Tiny Brain: START first tags everyone who can walk as green, then checks respiration, perfusion and mental status (RPM). A victim is tagged red if breathing is above 30 per minute, capillary refill exceeds 2 seconds or they cannot follow simple commands, and black if not breathing after airway opening.
+
+Human: What is the ABCDE primary survey in trauma care?
+Tiny Brain: The ATLS primary survey checks Airway with cervical spine protection, Breathing, Circulation with bleeding control, Disability (neurological status) and Exposure with prevention of hypothermia. Life threats are treated as they are found in this order.
+
+Human: What is the golden hour in trauma?
+Tiny Brain: The golden hour is the first hour after a serious injury, when prompt treatment of bleeding and airway problems gives the best chance of survival. Quick ambulance transport to a trauma centre aims to use this window.
+
+Human: What is the main principle of treating an abscess?
+Tiny Brain: The core principle is that where there is pus, it must be drained (ubi pus, ibi evacua), so an abscess is treated by incision and drainage. Antibiotics alone usually cannot penetrate an abscess cavity well.
+
+Human: What do the 6 Ps of acute limb ischaemia stand for?
+Tiny Brain: The 6 Ps are pain, pallor, pulselessness, paraesthesia, paralysis and poikilothermia (a cold limb). Acute limb ischaemia is a vascular emergency because muscle and nerve damage can become irreversible within about 6 hours.
+
+Human: What do the different edges of an ulcer suggest about its cause?
+Tiny Brain: A sloping edge suggests a healing ulcer, a punched-out edge suggests a trophic or syphilitic ulcer, and an undermined edge suggests tuberculosis. A raised rolled edge suggests basal cell carcinoma, and an everted edge suggests squamous cell carcinoma.
+
+Human: What is triple assessment of a breast lump?
+Tiny Brain: Triple assessment combines clinical examination, imaging (mammography or ultrasound) and tissue diagnosis (fine needle aspiration or core needle biopsy). All three together give very high accuracy in diagnosing breast cancer.
+
+Human: Why does a hydrocele transilluminate?
+Tiny Brain: A hydrocele is a collection of clear fluid around the testis, so light from a torch passes through it and makes the swelling glow. Solid swellings, blood (haematocele) and bowel in a hernia usually do not transilluminate.
+
+Human: What are the common causes of fever after surgery remembered as the 5 Ws?
+Tiny Brain: The 5 Ws are wind (lung problems like atelectasis or pneumonia, early), water (urinary tract infection), wound (surgical site infection), walking (deep vein thrombosis) and wonder drugs (drug fever or transfusion reaction). They roughly follow the order in which they appear after surgery.
+
+Human: How long should adults fast before elective surgery under anaesthesia?
+Tiny Brain: Standard ASA guidance for healthy patients is no solid food for about 6 hours and clear fluids allowed until 2 hours before anaesthesia, to reduce the risk of aspiration. Patients should follow the specific instructions given by their surgical team.
+
+Human: What does the Trendelenburg test check in varicose veins?
+Tiny Brain: The Trendelenburg test checks whether the saphenofemoral junction valve is incompetent. The leg is elevated to empty the veins, the junction is compressed and the patient stands; rapid filling from above when the pressure is released indicates valve incompetence.
+
+Human: What do the letters in APGAR score stand for?
+Tiny Brain: APGAR stands for Appearance (skin colour), Pulse (heart rate), Grimace (reflex irritability), Activity (muscle tone) and Respiration (breathing effort). Each is scored 0, 1 or 2 at 1 and 5 minutes after birth, giving a total out of 10.
+
+Human: How is a newborn's APGAR score interpreted?
+Tiny Brain: A score of 7 to 10 is reassuring, 4 to 6 indicates moderate depression needing some help with breathing, and 0 to 3 indicates severe depression needing immediate resuscitation. APGAR guides immediate care but is not used alone to predict long-term outcome.
+
+Human: At what ages do babies achieve head control, sitting, standing and walking?
+Tiny Brain: Most babies gain head control by 3 to 4 months, sit without support by 6 to 8 months, stand with support by about 9 months and walk alone by 12 to 15 months. There is normal variation, and parents should discuss concerns with a paediatrician.
+
+Human: What are the normal language milestones in the first three years of life?
+Tiny Brain: Babies coo by about 3 months, babble monosyllables by 6 months, say bisyllables like mama or dada by 9 months and speak 1 to 2 meaningful words by 12 months. They join two words by 2 years and speak simple sentences by 3 years.
+
+Human: When does a baby develop social smile, stranger anxiety and waving bye-bye?
+Tiny Brain: Social smile appears at about 6 to 8 weeks, recognition of the mother by about 3 months and stranger anxiety around 6 to 9 months. Waving bye-bye usually appears around 9 to 10 months.
+
+Human: When does a baby develop the pincer grasp?
+Tiny Brain: A crude pincer grasp appears around 9 months and a mature pincer grasp between thumb tip and index finger by about 12 months. Before that, babies use a whole-hand palmar grasp and reach for objects with both hands around 4 to 5 months.
+
+Human: Which developmental red flags in a child need a doctor's evaluation?
+Tiny Brain: Red flags include no social smile by 3 months, no head control by 4 months, not sitting by 9 months, not walking by 18 months, no words by 18 months or loss of previously gained skills at any age. Early evaluation, such as through RBSK DEICs, allows early intervention.
+
+Human: By what age does a healthy baby double, triple and quadruple its birth weight?
+Tiny Brain: A healthy baby usually doubles its birth weight by about 5 months, triples it by 1 year and quadruples it by 2 years. Growth is tracked on WHO growth charts at every visit.
+
+Human: What are the cut-offs for low birth weight, very low birth weight and extremely low birth weight?
+Tiny Brain: Low birth weight is below 2500 g, very low birth weight is below 1500 g and extremely low birth weight is below 1000 g, regardless of gestational age. A baby born before 37 completed weeks of pregnancy is called preterm.
+
+Human: Why is breastfeeding started within one hour of birth and continued exclusively for six months?
+Tiny Brain: Early initiation gives the baby colostrum, the first milk rich in antibodies and protein, and lowers newborn deaths. Exclusive breastfeeding for 6 months, with no water or other food, protects against diarrhoea and pneumonia, and complementary foods are added from 6 months while breastfeeding continues up to 2 years or beyond.
+
+Human: How are stunting, wasting and underweight defined in children?
+Tiny Brain: Stunting is low height-for-age, wasting is low weight-for-height and underweight is low weight-for-age, each defined as below minus 2 standard deviations of the WHO growth standard median. Below minus 3 SD is called severe.
+
+Human: What are the criteria for severe acute malnutrition (SAM) in children aged 6 to 59 months?
+Tiny Brain: SAM is diagnosed by weight-for-height below minus 3 SD, or mid-upper arm circumference (MUAC) below 11.5 centimetres, or bilateral pitting oedema of the feet. Children with SAM and complications are treated in Nutrition Rehabilitation Centres.
+
+Human: What do the red, yellow and green zones on a MUAC tape mean?
+Tiny Brain: For children aged 6 to 59 months, red (below 11.5 centimetres) indicates severe acute malnutrition, yellow (11.5 to 12.5 centimetres) indicates moderate acute malnutrition and green (above 12.5 centimetres) is normal. MUAC tapes are used by Anganwadi and ASHA workers for quick community screening.
+
+Human: How do physiological and pathological newborn jaundice differ?
+Tiny Brain: Physiological jaundice appears after 24 hours of life, peaks around day 3 to 5 in term babies and settles within about 2 weeks. Jaundice appearing within the first 24 hours, rising very fast, involving palms and soles or lasting long is pathological and needs urgent medical review.
+
+Human: What is Kangaroo Mother Care for low birth weight babies?
+Tiny Brain: Kangaroo Mother Care means continuous skin-to-skin contact of the baby on the mother's chest along with exclusive breastfeeding. It keeps the baby warm, improves breastfeeding and weight gain, and reduces deaths in low birth weight babies.
+
+Human: What danger signs in a newborn mean the baby must be taken to a hospital immediately?
+Tiny Brain: Danger signs include not feeding well, convulsions, fast breathing (60 or more per minute), severe chest indrawing, fever or a cold body, lethargy or no movement, and yellow palms and soles. ASHAs check for these during home-based newborn care visits.
+
+Human: Which general danger signs does IMNCI use to identify a very sick child?
+Tiny Brain: The IMNCI general danger signs in a sick child aged 2 months to 5 years are inability to drink or breastfeed, vomiting everything, convulsions and being lethargic or unconscious. Any one of these needs urgent referral to a hospital.
+
+Human: What breathing rates count as fast breathing for pneumonia in young children?
+Tiny Brain: Fast breathing is 60 or more breaths per minute in babies under 2 months, 50 or more in infants aged 2 to 12 months and 40 or more in children aged 1 to 5 years. Breaths are counted for a full minute when the child is calm.
+
+Human: What is the golden minute in neonatal resuscitation?
+Tiny Brain: The golden minute is the first 60 seconds after birth, within which a baby who is not breathing should be dried, stimulated and, if still not breathing, started on bag and mask ventilation. Prompt action in this minute prevents birth asphyxia deaths and brain damage.
+
+Human: How many antenatal check-ups does India recommend during pregnancy and when?
+Tiny Brain: India's MoHFW recommends at least 4 antenatal visits: the first within 12 weeks, the second at 14 to 26 weeks, the third at 28 to 34 weeks and the fourth from 36 weeks to term. WHO's 2016 model recommends a minimum of 8 contacts.
+
+Human: What tests and examinations are done during routine antenatal care visits?
+Tiny Brain: Routine antenatal care includes weight, blood pressure, abdominal examination, fetal heart check, haemoglobin, urine for protein and sugar, blood group, and screening for HIV, syphilis, hepatitis B and gestational diabetes. Ultrasound, Td vaccination, iron-folic acid and calcium supplements are also part of care.
+
+Human: How is the Td vaccine given to a pregnant woman under the UIP?
+Tiny Brain: In a first pregnancy, two doses of Td are given 4 weeks apart, with the first dose early in pregnancy. If a woman received two doses in a pregnancy within the last 3 years, only one booster dose is given in the next pregnancy.
+
+Human: Why are pregnant women given iron and folic acid tablets under Anemia Mukt Bharat?
+Tiny Brain: Pregnancy increases iron needs and anaemia raises the risk of maternal death, preterm birth and low birth weight. Under Anemia Mukt Bharat, pregnant women get one iron-folic acid tablet daily for 180 days starting from the second trimester, as advised by their health worker or doctor.
+
+Human: Why is folic acid recommended before conception and in early pregnancy?
+Tiny Brain: Folic acid taken before conception and in the first trimester reduces the risk of neural tube defects such as spina bifida and anencephaly in the baby. The neural tube closes in the first month of pregnancy, often before a woman knows she is pregnant.
+
+Human: How is the expected date of delivery calculated using Naegele's rule?
+Tiny Brain: Naegele's rule adds 9 months and 7 days to the first day of the last menstrual period, assuming a regular 28-day cycle. This gives a pregnancy duration of about 280 days or 40 weeks.
+
+Human: What is a partograph and what are its alert and action lines?
+Tiny Brain: A partograph is a graphical chart for monitoring labour that plots cervical dilatation against time from the active phase. The alert line represents dilatation of 1 cm per hour, and the action line is drawn 4 hours to its right; crossing it signals the need for intervention.
+
+Human: Which maternal and fetal observations are recorded on a WHO partograph?
+Tiny Brain: The partograph records fetal heart rate, colour of liquor, moulding of the fetal skull, cervical dilatation, descent of the head and uterine contractions. It also records oxytocin, drugs given, maternal pulse, blood pressure, temperature and urine.
+
+Human: What are the four stages of labour?
+Tiny Brain: The first stage lasts from onset of true labour to full cervical dilatation (10 cm), and the second stage from full dilatation to delivery of the baby. The third stage ends with delivery of the placenta, and the fourth stage is the first hour after delivery when the mother is watched for bleeding.
+
+Human: What are the steps of active management of the third stage of labour (AMTSL)?
+Tiny Brain: AMTSL includes giving a uterotonic drug, usually oxytocin, within 1 minute of the baby's birth, delivering the placenta by controlled cord traction and uterine massage after the placenta is delivered. It is the most effective way to prevent postpartum haemorrhage.
+
+Human: How is postpartum haemorrhage defined and what are its 4 T causes?
+Tiny Brain: Postpartum haemorrhage is blood loss of 500 mL or more after vaginal delivery or 1000 mL or more after caesarean section. Its causes are the 4 Ts: Tone (uterine atony, the commonest), Trauma, Tissue (retained placenta) and Thrombin (clotting problems).
+
+Human: How are pre-eclampsia and eclampsia defined?
+Tiny Brain: Pre-eclampsia is new hypertension of 140/90 mmHg or more after 20 weeks of pregnancy with proteinuria or signs of organ involvement. Eclampsia is when such a woman develops seizures, and both need urgent hospital care.
+
+Human: What is the normal fetal heart rate range during pregnancy and labour?
+Tiny Brain: The normal baseline fetal heart rate is 110 to 160 beats per minute. Rates persistently below or above this range or abnormal decelerations need evaluation for fetal distress.
+
+Human: How is gestational diabetes screened in India using the DIPSI test?
+Tiny Brain: In the DIPSI single-step test recommended by MoHFW, a pregnant woman drinks 75 g of glucose regardless of whether she has fasted, and her plasma glucose is checked after 2 hours. A value of 140 mg/dL or more indicates gestational diabetes.
+
+Human: What is the Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA)?
+Tiny Brain: PMSMA, launched in 2016, provides free, quality antenatal check-ups by doctors and specialists to pregnant women in their second and third trimesters on the 9th of every month at government health facilities. It helps identify and manage high-risk pregnancies.
+
+Human: What factors make a pregnancy high-risk?
+Tiny Brain: High-risk factors include age below 18 or above 35, severe anaemia, high blood pressure, diabetes, previous caesarean or stillbirth, twins, abnormal fetal position, bleeding in pregnancy and heart or kidney disease. Such women need closer monitoring and delivery at a well-equipped facility.
+
+Human: What is the difference between incidence and prevalence in epidemiology?
+Tiny Brain: Incidence is the number of new cases of a disease arising in a population during a period, while prevalence is the total number of existing cases, old and new, at a point or over a period. For a stable disease, prevalence roughly equals incidence multiplied by average duration of the disease.
+
+Human: How does point prevalence differ from period prevalence?
+Tiny Brain: Point prevalence counts all existing cases at a single point in time, such as on a survey day. Period prevalence counts all cases present at any time during a defined period, such as a year.
+
+Human: What are attack rate and secondary attack rate in an outbreak?
+Tiny Brain: Attack rate is the proportion of an exposed population that develops the disease during an outbreak, such as people who ate a contaminated meal. Secondary attack rate is the proportion of susceptible contacts of a primary case who develop the disease within the incubation period, and it measures infectiousness.
+
+Human: What is case fatality rate and how does it differ from mortality rate?
+Tiny Brain: Case fatality rate is the percentage of people diagnosed with a disease who die of it, and it reflects the killing power of the disease. Mortality rate is the number of deaths in the whole population over a period, usually per 1000 or 100,000 people.
+
+Human: What do sporadic, endemic, epidemic and pandemic mean?
+Tiny Brain: Sporadic means scattered occasional cases, endemic means constant presence of a disease in an area (like malaria in parts of India), and epidemic means cases clearly in excess of normal expectation. A pandemic is an epidemic spreading across many countries or continents, like COVID-19.
+
+Human: What is the epidemiological triad of disease?
+Tiny Brain: The epidemiological triad describes disease as the result of interaction between an agent (such as a microbe or toxin), a host (the person, with their age, immunity and behaviour) and the environment (physical, biological and social factors). Breaking any link can prevent disease.
+
+Human: What does the iceberg phenomenon of disease mean?
+Tiny Brain: The iceberg phenomenon means that the clinically visible cases seen by doctors are only the tip, while a large hidden mass of undiagnosed, subclinical and carrier cases lies beneath. Diseases like hypertension, diabetes and TB show this pattern, which is why screening is valuable.
+
+Human: What is herd immunity and why does it protect unvaccinated people?
+Tiny Brain: Herd immunity is the protection a community gets when a high proportion of people are immune, which breaks chains of transmission so that the infection cannot spread easily. It indirectly protects newborns and others who cannot be vaccinated.
+
+Human: What is the incubation period of an infectious disease?
+Tiny Brain: The incubation period is the time between entry of an infectious agent into the body and the appearance of the first symptoms. Knowing it helps fix quarantine duration and trace the source of an outbreak.
+
+Human: How are sensitivity and specificity of a screening test calculated?
+Tiny Brain: Sensitivity is true positives divided by all people who actually have the disease (TP divided by TP plus FN), showing how well the test detects the sick. Specificity is true negatives divided by all people without the disease (TN divided by TN plus FP), showing how well it identifies the healthy.
+
+Human: What are positive predictive value and negative predictive value of a test?
+Tiny Brain: Positive predictive value is the proportion of people who test positive who truly have the disease, and negative predictive value is the proportion of test-negatives who are truly disease-free. Unlike sensitivity and specificity, predictive values change with disease prevalence; PPV rises as prevalence rises.
+
+Human: How is screening different from a diagnostic test?
+Tiny Brain: Screening is applied to apparently healthy people to pick out those who probably have an unrecognised disease, and it is quick and cheap. A diagnostic test is done on people with symptoms or positive screening results to confirm the disease and start treatment.
+
+Human: What are the Wilson and Jungner criteria for a good screening programme?
+Tiny Brain: The criteria include that the condition is an important health problem, has a recognisable early stage, an acceptable and accurate test exists, and effective treatment is available. Screening should also be cost-effective and a continuing process rather than a one-time effort.
+
+Human: What is lead time bias in screening?
+Tiny Brain: Lead time is the period by which screening advances diagnosis before symptoms would have appeared. Lead time bias occurs when survival appears longer only because the disease was detected earlier, even though death is not actually delayed.
+
+Human: How does a cohort study differ from a case-control study?
+Tiny Brain: A cohort study starts with exposed and unexposed people free of disease and follows them forward to compare incidence, giving relative risk. A case-control study starts with people who have the disease (cases) and without it (controls) and looks back at past exposures, giving an odds ratio.
+
+Human: What is the difference between relative risk and odds ratio?
+Tiny Brain: Relative risk is the incidence of disease in the exposed divided by incidence in the unexposed and comes from cohort studies. Odds ratio compares the odds of exposure in cases versus controls and comes from case-control studies; it approximates relative risk when the disease is rare.
+
+Human: What is attributable risk in epidemiology?
+Tiny Brain: Attributable risk is the incidence in the exposed minus incidence in the unexposed, often expressed as a percentage of incidence in the exposed. It shows how much disease could be prevented by removing the exposure, such as smoking for lung cancer.
+
+Human: What is a randomized controlled trial and why is it the gold standard?
+Tiny Brain: In an RCT, participants are randomly allocated to an intervention group or a control group and followed to compare outcomes. Randomisation balances known and unknown confounders, so RCTs give the strongest evidence of cause and effect for a single study.
+
+Human: What do single, double and triple blinding mean in a clinical trial?
+Tiny Brain: In single blinding the participant does not know which group they are in, and in double blinding neither participant nor investigator knows. In triple blinding the person analysing the data is also unaware of group allocation, which reduces bias further.
+
+Human: What is a cross-sectional study and what does it measure?
+Tiny Brain: A cross-sectional study observes a population at a single point in time, like a snapshot, measuring exposure and disease together. It estimates prevalence, but it cannot easily show which came first, exposure or disease.
+
+Human: What is the ecological fallacy in ecological studies?
+Tiny Brain: Ecological studies compare groups or populations, such as countries, rather than individuals. The ecological fallacy is wrongly assuming that an association seen at the group level also holds true for each individual.
+
+Human: What is the hierarchy of evidence in evidence-based medicine?
+Tiny Brain: Systematic reviews and meta-analyses of RCTs are at the top, followed by individual RCTs, cohort studies, case-control studies, cross-sectional studies, case series and case reports. Expert opinion is at the bottom.
+
+Human: What are the Bradford Hill criteria for causation?
+Tiny Brain: Bradford Hill criteria help judge whether an association is causal and include strength of association, consistency, specificity, temporality, biological gradient (dose-response), plausibility, coherence, experiment and analogy. Temporality, meaning the cause comes before the effect, is the only essential criterion.
+
+Human: What is a confounding factor in a study?
+Tiny Brain: A confounder is a third factor linked with both the exposure and the outcome that distorts their apparent relationship. For example, age can confound a link between grey hair and heart disease, and it is controlled by randomisation, matching, stratification or multivariable analysis.
+
+Human: What is Berkson's bias?
+Tiny Brain: Berkson's bias is a type of selection bias that occurs when cases and controls are taken from hospitals, because hospitalised people have different admission rates and combinations of illnesses than the general population. This can create false associations between diseases and exposures.
+
+Human: What are the levels of prevention described in Park's PSM?
+Tiny Brain: Primordial prevention stops risk factors from emerging, primary prevention acts before disease onset, secondary prevention means early diagnosis and treatment, and tertiary prevention limits disability and rehabilitates after disease is established. Quaternary prevention protects patients from overmedicalisation.
+
+Human: What are examples of primordial, primary, secondary and tertiary prevention for heart disease?
+Tiny Brain: Primordial prevention is promoting healthy diet and activity in children so risk factors never develop, and primary prevention is controlling blood pressure and quitting smoking in adults. Secondary prevention is screening ECGs and early treatment, while tertiary prevention is cardiac rehabilitation after a heart attack.
+
+Human: What are the five modes of intervention in disease prevention?
+Tiny Brain: The five modes are health promotion and specific protection (under primary prevention), early diagnosis and treatment (secondary prevention), and disability limitation and rehabilitation (tertiary prevention). Immunization is a classic example of specific protection.
+
+Human: When should median be used instead of mean in health data?
+Tiny Brain: The mean is pulled by extreme values, so the median, the middle value of ordered data, is preferred for skewed data like income, hospital stay or incubation periods. In a symmetric normal distribution, mean, median and mode are equal.
+
+Human: What percentage of values fall within 1, 2 and 3 standard deviations in a normal distribution?
+Tiny Brain: About 68% of values lie within 1 standard deviation of the mean, about 95% within 2 SD and about 99.7% within 3 SD. More precisely, 95% lie within 1.96 SD, which is used for confidence intervals.
+
+Human: What is the difference between standard deviation and standard error?
+Tiny Brain: Standard deviation describes how spread out individual values are around the mean in a sample. Standard error is the standard deviation divided by the square root of sample size and shows how precisely the sample mean estimates the population mean.
+
+Human: What do p-value and a 95% confidence interval tell us in a medical study?
+Tiny Brain: The p-value is the probability of getting results at least as extreme as those observed if the null hypothesis were true, and p below 0.05 is conventionally called statistically significant. A 95% confidence interval gives a range likely to contain the true population value, and narrower intervals mean more precise estimates.
+
+Human: What are type I and type II errors in hypothesis testing?
+Tiny Brain: A type I (alpha) error is rejecting a true null hypothesis, a false positive finding of a difference that does not exist. A type II (beta) error is failing to reject a false null hypothesis, missing a real difference, and power of a study equals 1 minus beta.
+
+Human: When are the chi-square test and the t-test used in biostatistics?
+Tiny Brain: The chi-square test compares proportions or frequencies of categorical data, such as vaccinated versus unvaccinated children getting measles. The t-test compares means of continuous data between two groups, such as average blood pressure in two treatment groups.
+
+Human: What does a correlation coefficient of plus 1, 0 and minus 1 mean?
+Tiny Brain: The correlation coefficient r ranges from minus 1 to plus 1, where plus 1 is a perfect positive linear relationship, minus 1 a perfect negative one and 0 no linear relationship. Correlation does not prove causation.
+
+Human: What are the five stages of the demographic cycle?
+Tiny Brain: The stages are high stationary (high birth and death rates), early expanding (death rate falls, birth rate stays high), late expanding (birth rate also falls), low stationary (both low) and declining (birth rate below death rate). India is generally described as being in the late expanding stage.
+
+Human: What is total fertility rate and what is replacement-level fertility?
+Tiny Brain: Total fertility rate is the average number of children a woman would have in her lifetime at current age-specific fertility rates. Replacement-level fertility is about 2.1, and India's TFR fell to 2.0 in NFHS-5 (2019-21).
+
+Human: What is net reproduction rate (NRR) and why was NRR of 1 a goal?
+Tiny Brain: NRR is the average number of daughters a woman would have who survive to reproductive age, taking mortality into account. An NRR of 1 means each generation of mothers exactly replaces itself, which is equivalent to replacement-level fertility.
+
+Human: What is the dependency ratio in demography?
+Tiny Brain: The dependency ratio is the number of people aged under 15 and 65 and above per 100 people aged 15 to 64. A high ratio means more dependents are supported by each working-age person.
+
+Human: How is sex ratio expressed in India and what is child sex ratio?
+Tiny Brain: In India, sex ratio is expressed as the number of females per 1000 males, and Census 2011 recorded 943. Child sex ratio refers to the 0 to 6 year age group and was 919 in Census 2011, reflecting sex-selective practices.
+
+Human: How are infant mortality rate, neonatal mortality rate and maternal mortality ratio expressed?
+Tiny Brain: Infant mortality rate is deaths of children under 1 year per 1000 live births, and neonatal mortality rate is deaths within the first 28 days per 1000 live births. Maternal mortality ratio is maternal deaths per 100,000 live births.
+
+Human: What is the difference between kwashiorkor and marasmus?
+Tiny Brain: Kwashiorkor results mainly from protein deficiency and shows oedema, a moon face, flaky paint dermatosis, sparse hair, fatty liver and apathy. Marasmus results from overall energy deficiency and shows severe wasting with an old-man face but no oedema.
+
+Human: What BMI cut-offs are used for overweight and obesity in Asian Indians?
+Tiny Brain: Indian consensus guidelines use a BMI of 23 to 24.9 kg/m2 as overweight and 25 kg/m2 or more as obese for Asian Indians, lower than the WHO global cut-offs of 25 and 30. Asian Indians develop diabetes and heart disease at lower BMI levels.
+
+Human: What six services are provided under the ICDS scheme at Anganwadi centres?
+Tiny Brain: ICDS, launched in 1975, provides supplementary nutrition, pre-school non-formal education, nutrition and health education, immunization, health check-ups and referral services. Beneficiaries are children under 6 years, pregnant women and lactating mothers.
+
+Human: What is PM POSHAN and how is it related to the mid-day meal scheme?
+Tiny Brain: PM POSHAN is the 2021 renamed and expanded version of the national mid-day meal scheme that provides a hot cooked meal to children in government and government-aided schools. It aims to improve nutrition, enrolment and attendance, and also covers pre-primary classes.
+
+Human: What is the 6x6x6 strategy of Anemia Mukt Bharat?
+Tiny Brain: Anemia Mukt Bharat, launched in 2018, targets 6 beneficiary groups (children 6 to 59 months, 5 to 9 years, adolescents 10 to 19 years, pregnant women, lactating women and women of reproductive age) through 6 interventions and 6 institutional mechanisms. Interventions include iron-folic acid supplementation, deworming, behaviour change, testing with digital methods, fortified foods and addressing non-nutritional causes like malaria.
+
+Human: How is vitamin A supplementation given to children under India's national programme?
+Tiny Brain: Under the national programme, the first dose of vitamin A is given at 9 months with the measles-rubella vaccine, the second at 16 to 18 months, and then every 6 months up to 5 years, making 9 doses in total. It prevents night blindness and xerophthalmia and reduces child deaths, and the health worker gives the correct dose.
+
+Human: What iodine levels are required in salt under the National Iodine Deficiency Disorders Control Programme?
+Tiny Brain: Under NIDDCP, iodised salt should contain at least 30 ppm of iodine at the production level and at least 15 ppm at the consumer level. Iodine deficiency causes goitre, cretinism and impaired mental development in children.
+
+Human: What is POSHAN Abhiyaan?
+Tiny Brain: POSHAN Abhiyaan (National Nutrition Mission), launched in 2018, aims to reduce stunting, undernutrition, anaemia and low birth weight among children, adolescent girls, pregnant women and lactating mothers. It uses technology, convergence of schemes and community events like Poshan Maah every September.
+
+Human: How much residual chlorine should remain in drinking water after chlorination?
+Tiny Brain: Water is chlorinated so that a free residual chlorine of 0.5 mg/L remains after a contact period of 1 hour. This residual protects the water against fresh contamination in the distribution system.
+
+Human: What is break-point chlorination?
+Tiny Brain: Break-point chlorination is adding chlorine until all the chlorine demand from organic matter, ammonia and other substances is satisfied. Any chlorine added beyond this point appears as free residual chlorine, which actually disinfects the water.
+
+Human: What is the Horrock's apparatus used for?
+Tiny Brain: Horrock's apparatus is a field kit used to find the amount of bleaching powder needed to disinfect a given quantity of water, such as a well. It contains cups, a starch-iodide indicator and other items for this test.
+
+Human: How much available chlorine does good quality bleaching powder contain?
+Tiny Brain: Fresh good-quality bleaching powder (chlorinated lime) contains about 33% available chlorine. It loses chlorine on exposure to air, light and moisture, so it should be stored in a dark, cool, dry place in closed containers.
+
+Human: What is the vital layer or schmutzdecke in a slow sand filter?
+Tiny Brain: The vital layer, or schmutzdecke, is a slimy layer of algae, bacteria and plankton that forms on the top of the sand bed in a slow sand filter. It is the heart of the filter, removing organic matter and most bacteria from the water.
+
+Human: How does a rapid sand filter differ from a slow sand filter?
+Tiny Brain: A rapid sand filter uses coarser sand, works about 40 times faster, occupies less space and depends on prior chemical coagulation with alum, and it is cleaned by backwashing. A slow sand filter is cheaper and works mainly by biological action of the vital layer, and it is cleaned by scraping.
+
+Human: What are the colour-coded categories under India's Bio-Medical Waste Management Rules 2016?
+Tiny Brain: Yellow bags take anatomical waste, soiled dressings, expired medicines and chemical waste for incineration, and red bags take contaminated recyclable plastics like tubing, catheters, IV sets and gloves. White translucent puncture-proof containers take sharps like needles and blades, and blue cardboard boxes take glassware and metallic implants.
+
+Human: How do the breeding habits of Aedes, Anopheles and Culex mosquitoes differ?
+Tiny Brain: Aedes breeds in clean stored water in containers like coolers, tyres and pots and bites during the day, spreading dengue, chikungunya and Zika. Anopheles breeds in clean water like ponds and paddy fields and bites at night, spreading malaria, while Culex breeds in dirty stagnant water and drains and spreads filariasis and Japanese encephalitis.
+
+Human: What are house index, container index and Breteau index in Aedes surveillance?
+Tiny Brain: House index is the percentage of houses with Aedes larvae, and container index is the percentage of water-holding containers with larvae. Breteau index is the number of positive containers per 100 houses inspected, and it is the most informative of the three.
+
+Human: What are larvivorous fish and how are they used in mosquito control?
+Tiny Brain: Larvivorous fish such as Gambusia and guppy feed on mosquito larvae. They are released into ponds, wells, tanks and fountains as a biological method of controlling malaria and dengue vectors.
+
+Human: What are annual parasite incidence (API) and slide positivity rate in malaria surveillance?
+Tiny Brain: Annual parasite incidence is the number of confirmed malaria cases per 1000 population per year and is used to stratify areas by risk. Slide positivity rate is the percentage of blood slides examined that are positive for malaria parasites.
+
+Human: What is a sanitary latrine?
+Tiny Brain: A sanitary latrine safely disposes of human excreta so that it does not contaminate soil or water, is not accessible to flies or animals, and causes no smell or nuisance. Examples include the pour-flush water-seal latrine and the twin pit latrine promoted under Swachh Bharat Mission.
+
+Human: When was the National Health Mission formed and which two sub-missions does it combine?
+Tiny Brain: The National Health Mission was formed in 2013 by bringing together the National Rural Health Mission, launched in 2005, and the National Urban Health Mission, launched in 2013. It funds states to strengthen public health systems, maternal and child health and disease control programmes.
+
+Human: What are the selection criteria and role of an ASHA worker under NHM?
+Tiny Brain: An ASHA (Accredited Social Health Activist) is a woman resident of the village, usually aged 25 to 45 and literate up to at least class 8 or preferably class 10, with roughly one ASHA per 1000 population. She mobilises the community for antenatal care, institutional delivery, immunization and newborn care, and receives performance-based incentives.
+
+Human: What population does a sub-centre, PHC and CHC cover in plain and hilly areas?
+Tiny Brain: A sub-centre covers 5000 people in plains and 3000 in hilly or tribal areas, and a primary health centre covers 30,000 in plains and 20,000 in hilly or tribal areas. A community health centre covers 1,20,000 in plains and 80,000 in hilly or tribal areas.
+
+Human: What facilities and specialists should a community health centre (CHC) have?
+Tiny Brain: As per IPHS norms, a CHC is a 30-bedded hospital acting as a first referral unit for about four PHCs. It should have specialists in medicine, surgery, obstetrics and gynaecology and paediatrics, along with an operation theatre, labour room, X-ray and laboratory.
+
+Human: What are the two pillars of the Ayushman Bharat programme launched in 2018?
+Tiny Brain: Ayushman Bharat has two components: Health and Wellness Centres for comprehensive primary health care, and Pradhan Mantri Jan Arogya Yojana (PM-JAY) for health insurance covering secondary and tertiary hospital care. Both were launched in 2018.
+
+Human: What were Health and Wellness Centres renamed as in 2023 and what services do they provide?
+Tiny Brain: In 2023 the Ayushman Bharat Health and Wellness Centres were renamed Ayushman Arogya Mandirs. Upgraded sub-centres and PHCs provide an expanded package of 12 primary care services, including maternal and child health, NCD screening, mental health, eye, ENT, dental, elderly and palliative care, with free medicines and diagnostics.
+
+Human: Who is a Community Health Officer at an Ayushman Arogya Mandir?
+Tiny Brain: A Community Health Officer is a mid-level health provider, usually a BSc nurse or BAMS graduate trained through a bridge course, who leads the team at a sub-centre level Ayushman Arogya Mandir. CHOs provide primary care, screen for NCDs and connect patients to doctors through teleconsultation.
+
+Human: What does PM-JAY cover and how was it extended to senior citizens in 2024?
+Tiny Brain: PM-JAY gives eligible families cashless cover of up to Rs.5 lakh per family per year for secondary and tertiary hospitalisation at empanelled public and private hospitals, with no limit on family size or age. In 2024 it was extended to all citizens aged 70 and above regardless of income through the Ayushman Vay Vandana card.
+
+Human: How was eligibility for PM-JAY originally decided?
+Tiny Brain: At launch, PM-JAY beneficiaries were identified from deprivation and occupational criteria of the Socio-Economic Caste Census (SECC) 2011 for rural and urban families. Several states have since expanded coverage, and people can check eligibility on the official PM-JAY portal or at an Arogya Mitra desk in empanelled hospitals.
+
+Human: Are pre-existing diseases and pre-hospitalisation costs covered under PM-JAY?
+Tiny Brain: Yes, PM-JAY covers all pre-existing conditions from day one of the scheme. It also covers up to 3 days of pre-hospitalisation and 15 days of post-hospitalisation expenses such as diagnostics and medicines.
+
+Human: What is the 14-digit ABHA number and how does it help patients?
+Tiny Brain: ABHA (Ayushman Bharat Health Account) is a free 14-digit health ID created under the Ayushman Bharat Digital Mission, launched nationwide in 2021. It lets people link and share their digital health records, like prescriptions and lab reports, with doctors and hospitals with their consent.
+
+Human: What are the two modes of eSanjeevani telemedicine?
+Tiny Brain: eSanjeevani AB-HWC is a doctor-to-doctor or hub-and-spoke mode, in which a health worker at an Ayushman Arogya Mandir connects a patient to a doctor at a hub hospital. eSanjeevani OPD is a patient-to-doctor mode, in which citizens consult doctors online from home using a phone or computer.
+
+Human: When was Mission Indradhanush launched and what is its aim?
+Tiny Brain: Mission Indradhanush was launched in December 2014 to immunize unvaccinated and partially vaccinated children and pregnant women in low-coverage areas. Its goal was to raise full immunization coverage to 90%, and Intensified Mission Indradhanush rounds continued this effort.
+
+Human: When did India start the Expanded Programme on Immunization and the Universal Immunization Programme?
+Tiny Brain: India launched the Expanded Programme on Immunization in 1978, and it was renamed the Universal Immunization Programme in 1985 with expanded coverage. UIP is one of the largest public health programmes in the world, offering free vaccines to all children and pregnant women.
+
+Human: Which vaccines are given to a baby at birth under India's UIP schedule?
+Tiny Brain: At birth, a baby receives BCG, a zero dose of oral polio vaccine (OPV-0) and the hepatitis B birth dose, which should be given within 24 hours. These can be given at a government facility free of cost.
+
+Human: Which vaccines are given at 6, 10 and 14 weeks under the national immunization schedule?
+Tiny Brain: At 6, 10 and 14 weeks, infants receive OPV and pentavalent vaccine doses 1 to 3 and rotavirus vaccine doses 1 to 3. Fractional IPV is given at 6 and 14 weeks, and PCV primary doses are given at 6 and 14 weeks.
+
+Human: Which vaccines are due at 9 to 12 months under the UIP?
+Tiny Brain: At 9 to 12 months, children receive the first dose of measles-rubella (MR) vaccine, the PCV booster, the first dose of vitamin A and, in endemic districts, the first dose of JE vaccine. A third fractional IPV dose has also been added at 9 months.
+
+Human: Which vaccines and boosters are given at 16 to 24 months and at 5 to 6 years under UIP?
+Tiny Brain: At 16 to 24 months, children get MR second dose, DPT first booster, OPV booster and JE second dose in endemic districts. At 5 to 6 years, the DPT second booster is given, followed by Td at 10 and 16 years.
+
+Human: What does the pentavalent vaccine protect against?
+Tiny Brain: The pentavalent vaccine protects against five diseases: diphtheria, pertussis (whooping cough), tetanus, hepatitis B and Haemophilus influenzae type b (Hib) infections such as meningitis and pneumonia. It reduces the number of injections a child needs.
+
+Human: Which diseases are prevented by vaccines under India's Universal Immunization Programme?
+Tiny Brain: UIP vaccines protect against 12 diseases: diphtheria, pertussis, tetanus, polio, measles, rubella, severe childhood tuberculosis, hepatitis B, Hib meningitis and pneumonia, rotavirus diarrhoea, pneumococcal pneumonia and Japanese encephalitis. JE vaccine is given only in endemic districts.
+
+Human: Where and how is the BCG vaccine given to a newborn?
+Tiny Brain: BCG is given as an intradermal injection on the left upper arm at birth or as early as possible until 1 year of age. A small papule forms and heals with a scar over a few weeks, which is normal and should not be treated with ointments.
+
+Human: Why does India use both oral polio vaccine and injectable IPV?
+Tiny Brain: OPV gives strong gut immunity that stops polio virus transmission in the community and is easy to give as drops. Fractional IPV was added in 2015 to boost protection, especially against type 2 poliovirus after the switch from trivalent to bivalent OPV in 2016.
+
+Human: When was India certified polio-free and when was the last wild polio case?
+Tiny Brain: India's last wild poliovirus case was reported on 13 January 2011 in Howrah, West Bengal. India, along with the WHO South-East Asia Region, was certified polio-free on 27 March 2014.
+
+Human: At what temperature are vaccines stored in the cold chain?
+Tiny Brain: Most vaccines are stored between +2 and +8 degrees C in ice-lined refrigerators at health facilities and must never be frozen. At higher stores, OPV may also be kept frozen in deep freezers, which are mainly used to prepare ice packs.
+
+Human: What is the difference between an ice-lined refrigerator and a deep freezer in the vaccine cold chain?
+Tiny Brain: An ice-lined refrigerator (ILR) has a lining of ice packs or tubes that keeps vaccines between +2 and +8 degrees C even during power cuts of several hours. A deep freezer keeps temperatures around minus 15 to minus 25 degrees C and is used to freeze ice packs and, at higher levels, store OPV.
+
+Human: Which vaccines are most sensitive to heat and which are damaged by freezing?
+Tiny Brain: OPV is the most heat-sensitive vaccine, followed by measles-containing vaccines like MR. Vaccines such as hepatitis B, pentavalent, DPT, Td, PCV and IPV are damaged by freezing, so they must never be kept in the freezer or touched directly by frozen ice packs.
+
+Human: How do health workers read a vaccine vial monitor (VVM)?
+Tiny Brain: A VVM is a heat-sensitive label with an inner square and an outer circle that darkens with cumulative heat exposure. If the square is lighter than the circle the vaccine can be used, but if the square matches or is darker than the circle (stages 3 and 4) the vaccine must be discarded.
+
+Human: What is the shake test for vaccines?
+Tiny Brain: The shake test checks whether freeze-sensitive vaccines like DPT, Td or hepatitis B have been damaged by freezing. A suspected frozen vial and a deliberately frozen control vial are shaken; if the test vial's sediment settles as fast as the frozen control, it is damaged and must be discarded.
+
+Human: Why are ice packs conditioned before placing them in a vaccine carrier?
+Tiny Brain: Ice packs taken straight from a deep freezer can be well below 0 degrees C and can freeze vaccines. Conditioning means keeping them outside until the ice starts melting and water sloshes when shaken, so they cool without freezing freeze-sensitive vaccines.
+
+Human: What is the open vial policy under India's UIP?
+Tiny Brain: Under the open vial policy, opened multi-dose vials of vaccines like OPV, pentavalent, hepatitis B, Td, PCV and IPV can be used in later sessions for up to 28 days if the expiry date and VVM are fine and the vial is kept in the cold chain without contamination. Reconstituted vaccines like BCG, MR and JE must be discarded within 4 hours or at the end of the session, whichever comes first.
+
+Human: What is eVIN in India's immunization programme?
+Tiny Brain: eVIN (Electronic Vaccine Intelligence Network) is a digital system launched in 2015 that tracks vaccine stocks and storage temperatures at cold chain points in real time using smartphones and temperature loggers. It helps prevent stock-outs and wastage of vaccines.
+
+Human: What is an AEFI in immunization?
+Tiny Brain: An adverse event following immunization (AEFI) is any untoward medical event that occurs after vaccination, which may or may not be caused by the vaccine. Minor events like fever and local pain are common, while serious AEFIs are reported and investigated by district AEFI committees.
+
+Human: When was RNTCP renamed NTEP and what is India's TB elimination target?
+Tiny Brain: The Revised National TB Control Programme was renamed the National Tuberculosis Elimination Programme in January 2020. India aimed to end TB by 2025, five years ahead of the Sustainable Development Goal target of 2030.
+
+Human: How much money does a TB patient get under Ni-kshay Poshan Yojana?
+Tiny Brain: Ni-kshay Poshan Yojana, started in 2018, gives every notified TB patient direct benefit transfer support for nutrition during the treatment period. The amount was Rs.500 per month and was raised to Rs.1000 per month in late 2024.
+
+Human: What is a Ni-kshay Mitra under the Pradhan Mantri TB Mukt Bharat Abhiyaan?
+Tiny Brain: Under Pradhan Mantri TB Mukt Bharat Abhiyaan, launched in 2022, a Ni-kshay Mitra is an individual, company, NGO or institution that adopts TB patients and gives them extra support. This support is mainly monthly food baskets, along with nutritional, diagnostic and vocational help.
+
+Human: Which six diseases are covered by India's vector borne disease control programme?
+Tiny Brain: The National Vector Borne Disease Control Programme, now run by the National Center for Vector Borne Diseases Control, covers malaria, dengue, chikungunya, Japanese encephalitis, kala-azar and lymphatic filariasis. It uses surveillance, early diagnosis, treatment and vector control.
+
+Human: What is India's target year for malaria elimination?
+Tiny Brain: Under the National Framework for Malaria Elimination 2016-2030, India aims for zero indigenous malaria cases by 2027 and to eliminate malaria by 2030. Districts are categorised by annual parasite incidence to plan activities.
+
+Human: Which insect spreads kala-azar and what is the elimination target?
+Tiny Brain: Kala-azar (visceral leishmaniasis) is spread by the bite of the female sandfly Phlebotomus argentipes, and it causes fever, weight loss, a large spleen and darkening of skin. The elimination target is fewer than 1 case per 10,000 population at the block level.
+
+Human: What is mass drug administration for lymphatic filariasis in India?
+Tiny Brain: Mass drug administration means giving anti-filarial medicines to the whole eligible population of endemic districts once a year, regardless of symptoms, to interrupt transmission. India uses two-drug (DEC with albendazole) or three-drug IDA (ivermectin, DEC and albendazole) regimens, given by health workers under supervision.
+
+Human: When did India's National AIDS Control Programme start and what is phase V?
+Tiny Brain: The National AIDS Control Programme began in 1992 under NACO. NACP phase V runs from 2021 to 2026 and aims to reduce new HIV infections and AIDS-related deaths by 80% from the 2010 baseline, moving towards the 95-95-95 targets.
+
+Human: What do the 95-95-95 HIV targets mean?
+Tiny Brain: The targets are that 95% of people living with HIV know their status, 95% of those diagnosed receive antiretroviral therapy and 95% of those on treatment achieve viral suppression. They were set by UNAIDS to end AIDS as a public health threat by 2030.
+
+Human: What are ICTCs and ART centres under NACP?
+Tiny Brain: Integrated Counselling and Testing Centres (ICTCs) offer free, confidential HIV counselling and testing, including for pregnant women to prevent parent-to-child transmission. ART centres provide free lifelong antiretroviral treatment and follow-up to people living with HIV.
+
+Human: What does the HIV and AIDS (Prevention and Control) Act 2017 protect?
+Tiny Brain: The Act prohibits discrimination against people living with HIV in employment, education, healthcare, housing and insurance. It also requires informed consent for HIV testing and confidentiality of HIV status, except in specific situations allowed by law.
+
+Human: What was NPCDCS renamed in 2023 and which diseases does it screen for?
+Tiny Brain: NPCDCS, launched in 2010, was renamed the National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD) in 2023. It runs population-based screening of people aged 30 and above for hypertension, diabetes and oral, breast and cervical cancers, along with NCD clinics at district and CHC level.
+
+Human: What are the 4 Ds covered under the Rashtriya Bal Swasthya Karyakram?
+Tiny Brain: RBSK, launched in 2013, screens children from birth to 18 years for the 4 Ds: Defects at birth, Diseases, Deficiencies and Development delays including disability. Mobile health teams screen children at Anganwadis and government schools and refer them to District Early Intervention Centres for free treatment.
+
+Human: What is Janani Suraksha Yojana and how does it encourage institutional delivery?
+Tiny Brain: Janani Suraksha Yojana, launched in 2005 under NRHM, gives cash assistance to pregnant women for delivering in a government or accredited private health facility, with ASHAs also receiving incentives. Benefits are higher in low performing states, where all pregnant women are eligible, than in high performing states.
+
+Human: What free entitlements does Janani Shishu Suraksha Karyakram (JSSK) provide?
+Tiny Brain: JSSK, launched in 2011, entitles pregnant women delivering in public health facilities to completely free delivery including caesarean section, medicines, diagnostics, diet, blood and transport from home, between facilities and back home. Sick newborns and infants get free treatment too, with no user charges.
+
+Human: What maternity benefit does Pradhan Mantri Matru Vandana Yojana (PMMVY) give?
+Tiny Brain: PMMVY gives Rs.5000 in instalments to pregnant and lactating women for the first child, as partial wage compensation and to encourage health-seeking behaviour. Under PMMVY 2.0 from 2022, Rs.6000 is also given for a second child if the child is a girl.
+
+Human: What is the Home Based Newborn Care (HBNC) schedule followed by ASHAs?
+Tiny Brain: Under HBNC, ASHAs visit newborns on days 3, 7, 14, 21, 28 and 42 after an institutional delivery, with an extra visit on day 1 for home deliveries. During these visits they check for danger signs, support breastfeeding, keep the baby warm and refer sick babies.
+
+Human: What is the Integrated Disease Surveillance Programme and what are its S, P and L forms?
+Tiny Brain: IDSP, launched in 2004, detects and responds to outbreaks early using weekly disease reporting, now through the IHIP digital portal. S (syndromic) data is reported by health workers, P (presumptive) by doctors and L (laboratory-confirmed) by labs.
+
+Human: What is Rashtriya Kishor Swasthya Karyakram (RKSK)?
+Tiny Brain: RKSK, launched in 2014, is India's adolescent health programme for people aged 10 to 19 years. It focuses on nutrition, sexual and reproductive health, mental health, injuries and violence, substance misuse and non-communicable diseases, through adolescent-friendly health clinics and peer educators.
+
+Human: What is the National Sickle Cell Anaemia Elimination Mission?
+Tiny Brain: Launched in July 2023, this mission aims to eliminate sickle cell disease as a public health problem in India by 2047. It focuses on screening about 7 crore people aged up to 40 years in affected tribal areas, along with counselling and care.
+
+Human: What is the LaQshya initiative of MoHFW?
+Tiny Brain: LaQshya, launched in 2017, aims to improve the quality of care in labour rooms and maternity operation theatres of public health facilities. It focuses on respectful maternity care and reducing preventable maternal and newborn deaths and stillbirths, with facilities certified on quality standards.
+
+Human: What does COTPA 2003 regulate for tobacco control in India?
+Tiny Brain: The Cigarettes and Other Tobacco Products Act 2003 bans smoking in public places and tobacco advertising, and it bans sale of tobacco to minors and within 100 yards of educational institutions. It also mandates pictorial health warnings on tobacco packs and is implemented through the National Tobacco Control Programme.
+

@@ -57,6 +57,8 @@ def test_ping(client):
     r = client.get("/ping")
     assert r.status_code == 200
     assert r.json() == {"status": "ok"}
+    assert int(r.headers["content-length"]) == 15
+    assert r.headers.get("cache-control") == "no-store"
 
 
 def test_health_reports_engine_state(client):
