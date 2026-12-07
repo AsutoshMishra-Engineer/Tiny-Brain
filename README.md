@@ -1,213 +1,229 @@
 # Tiny Brain 2.0
 
-A lightweight, autonomous language engine and personal AI assistant built from scratch in PyTorch. It runs on standard hardware with **zero external or paid AI APIs** ($0.00 operating cost).
-
-- **Live Web App (Cloudflare Workers)**: [https://tiny-brain.working-ai.workers.dev](https://tiny-brain.working-ai.workers.dev)
-- **Live Backend API (Render Free Tier)**: [https://tiny-brain-fwy3.onrender.com](https://tiny-brain-fwy3.onrender.com)
-- **Quality Status**: 225/225 tests passing (100% green).
+A modular, deterministic-first hybrid language engine and autonomous `2.55M`-parameter decoder-only Transformer built from scratch in PyTorch. Designed to run locally on standard CPUs or behind a lightweight FastAPI + static edge architecture with strict printable-ASCII sanitization and zero external API keys required for core operation.
 
 ---
 
-## Architecture
+## Architecture Overview
 
-Tiny Brain combines three complementary components to answer questions accurately and instantly:
+Tiny Brain separates factual precision, algorithmic code synthesis, mathematical evaluation, and neural generation into a deterministic-first inference pipeline (`src/inference.py`):
 
-```
-[ Web Browser Client ]                       [ Terminal CLI ]
-  web/index.html                               src/generate.py
-        |                                             |
-        v (POST /generate or /stream)                 |
-[ FastAPI Backend: deploy/app.py ]                    |
-        |                                             |
-        +----------------------+----------------------+
-                               |
-                               v
-                     [ Engine: src/inference.py ]
-                               |
-         +---------------------+---------------------+
-         |                                           |
-         v                                           v
-[ 1. Knowledge Base ]                       [ 2. Universal Synthesizer ]
-  src/knowledge.py                            src/synthesizer.py
-  - Pure Python TF-IDF search                 - Multi-language code synthesis
-  - Typo resilience & token normalization     - Standardized Intuition & Complexity
-  - 2,472 verified pairs in 33 files          - 35+ algorithms across 8 languages
-         |                                           |
-         +---------------------+---------------------+
-                               |
-                        (No match fallback)
-                               v
-                    [ 3. Neural Model ]
-                      src/model.py (checkpoints/best_model.pt)
-                      - 1.82M parameter causal decoder Transformer
-                      - Character-level autoregressive generation
+```text
+[ Web UI (web/) ]   or   [ Terminal CLI (src/generate.py) ]
+         |
+         v  (POST /generate  |  POST /stream SSE)
+[ FastAPI Service: deploy/app.py ]
+         |
+         v
+[ Unified Inference Engine: src/inference.py ]
+  |
+  +--> 1. Context Resolver (src/conversation.py)
+  |       Resolves multi-turn follow-ups, "why?" queries, and "simplify" intents
+  |
+  +--> 2. Deterministic Tools (src/math_solver.py)
+  |       AST-sandboxed arithmetic, algebraic equation solving, unit conversion
+  |
+  +--> 3. Curated Knowledge Base (src/knowledge.py)
+  |       10,461 verified Q&A pairs across 91 files (exact + TF-IDF + fuzzy)
+  |
+  +--> 4. Code & Theory Synthesizers (src/synthesizer.py, src/theory.py, src/reasoning.py)
+  |       84 algorithmic implementations across 10 languages + 48 theory deep-dives
+  |
+  +--> 5. Neural Fallback (src/model.py -> checkpoints/best_model.pt)
+          2.55M-parameter causal Transformer (off by default unless allow_generated=true)
 ```
 
-1. **Knowledge Base (`src/knowledge.py`)**: Instant lookup (~0.1 ms) over 2,472 curated domain questions and answers across 33 domain files in `data/corpus/`.
-2. **Universal Code Synthesizer (`src/synthesizer.py`)**: Dispatches complete, runnable code solutions across Python, JavaScript, TypeScript, Java, C++, C, Go, Rust, and SQL formatted with:
-   - `Intuition & Approach`
-   - `Time & Space Complexity`
-   - `Runnable Code Block` with copy button
-   - `Example Walkthrough`
-3. **Neural Transformer (`src/model.py`)**: 1.82M-parameter causal decoder Transformer written and trained from scratch in PyTorch. Off by default for deterministic accuracy; enabled with `--allow-generated` or `"allow_generated": true`.
-
 ---
 
-## Web UI Features
+## Model Parameters & Training Configuration
 
-- **Voice Dictation (Speech-to-Text)**: Click the microphone button to dictate questions using browser-native SpeechRecognition ($0 cost).
-- **Voice Read-Aloud (Text-to-Speech)**: Click the "Speak" button on any assistant message to listen via native SpeechSynthesis.
-- **Copy Code & Syntax Highlighting**: Every code block features a single-click copy button and language-aware syntax highlighting.
-- **No Suggested Prompts**: Answers show only the answer. Type follow-ups such as "simplify", "explain simpler", "step by step" or "convert to Java" yourself; no suggestion chips or "Related topics" lists are shown.
-- **Light & Dark Theme**: Toggle between calm editorial light mode and dark mode with persistent user preference.
-- **Chat Drawer & Markdown Export**: Save conversation sessions locally and export entire chat transcripts as formatted Markdown (`.md`).
+The bundled neural checkpoint (`checkpoints/best_model.pt`) is a character-level autoregressive GPT-style decoder trained strictly from scratch in PyTorch (`src/model.py`, `src/train.py`).
 
----
+### Architecture Specifications
 
-## Knowledge Base Scope (2,472 Verified Pairs)
-
-The knowledge base holds **2,472 verified question-and-answer pairs** across 33 modular files in `data/corpus/`:
-
-| File | Topic | Pairs |
+| Parameter / Component | Value | Notes |
 |---|---|---|
-| `01_tiny_brain.txt` | Identity, small talk, how to use and teach Tiny Brain | 37 |
-| `02_ai_ml.txt` | AI and machine learning fundamentals, Transformers, LLM concepts | 120 |
-| `03_programming.txt` | Python, data structures basics, Git, web, databases | 87 |
-| `04_math_science.txt` | Math, physics, chemistry, biology, space | 67 |
-| `05_general.txt` | Geography, history, study and career advice, health | 69 |
-| `06_data_structures_algorithms.txt` | Arrays to graphs, sorting, dynamic programming, complexity | 80 |
-| `07_operating_systems_dbms_networks.txt` | Operating systems, DBMS, computer networks | 79 |
-| `08_deep_learning_pytorch_web.txt` | Deep learning math, PyTorch, web APIs | 43 |
-| `09_linux_cybersecurity_system_design.txt` | Linux internals, security, system design | 29 |
-| `10_cloud_devops_git_cicd.txt` | AWS, Terraform, Docker, Kubernetes, CI/CD, advanced Git | 55 |
-| `11_python_ecosystem_data_engineering.txt` | Python ecosystem, concurrency, data engineering | 20 |
-| `12_software_engineering_testing_security.txt` | Design patterns, SOLID, testing, secure development | 57 |
-| `13_modern_web_frameworks_fullstack.txt` | React and modern full-stack frameworks | 15 |
-| `14_typescript_nodejs_mobile_engineering.txt` | TypeScript, Node.js runtime, React Native, Flutter | 57 |
-| `15_mlops_vision_audio_ai.txt` | MLOps, computer vision, audio AI | 20 |
-| `16_developer_tooling_debugging_linux_cli.txt` | CLI tools, debugging and profiling, Bash | 47 |
-| `17_data_analytics_sql_statistics.txt` | Data analytics, SQL, statistics | 20 |
-| `18_microservices_distributed_systems_kafka.txt` | Kafka, consensus, distributed data patterns, gRPC, tracing | 50 |
-| `19_advanced_ai_nlp_llm_architectures.txt` | Advanced NLP and LLM architectures | 50 |
-| `20_conversational_persona_human_dialogue.txt` | Conversational dialogue, empathetic engineering mentorship | 100 |
-| `21_algorithms_leetcode_patterns.txt` | Two pointers, sliding window, fast/slow pointers, intervals | 100 |
-| `22_web_apis_databases_security.txt` | REST, GraphQL, gRPC, indexing, Redis, caching, OAuth2 | 100 |
-| `23_computer_architecture_hardware.txt` | CPU caching, pipelining, branch prediction, virtual memory | 100 |
-| `24_code_snippets_algorithms_multilanguage.txt` | Algorithmic code snippets in Python, JS, C++, Go, Java | 100 |
-| `25_multilanguage_code_templates.txt` | Multi-language templates and idiomatic patterns | 100 |
-| `26_conversational_software_engineering.txt` | Code reviews, architecture decisions, refactoring advice | 100 |
-| `27_system_design_scalability.txt` | Scalability, load balancing, sharding, distributed caches | 150 |
-| `28_behavioral_interview_engineering.txt` | Behavioral interview questions, STAR method, trade-offs | 150 |
-| `29_advanced_dsa_leetcode_patterns.txt` | 0/1 Knapsack, Coin Change, LIS, LCS, Trapping Rain Water, DSU | 101 |
-| `30_concurrency_multithreading_async.txt` | Goroutines, WaitGroups, Mutex, Promise.all, Arc/Mutex | 95 |
-| `31_concurrency_systems_sql_snippets.txt` | CTEs, window functions, WAL, consistent hashing, rate limiting | 100 |
-| `32_fullstack_web_apis_sql.txt` | Keyset pagination, FastAPI CRUD, GraphQL depth limits, SSE, WS | 73 |
-| `33_practical_engineering_dsa_patterns.txt` | Circular buffers, LRU, Trie, tree serialization, bitwise DP | 100 |
-| **Total** | **33 modular domain files** | **2,472 pairs** |
+| **Unique Parameters** | **`2,553,060`** (`~2.55M`) | Weight-tied token embeddings and LM output head (`2,573,460` state dict elements) |
+| **Transformer Layers (`n_layer`)** | `5` | Pre-LayerNorm (`LayerNorm -> Attention/FFN -> Residual`) decoder blocks |
+| **Embedding Dimension (`d_model`)** | `204` | Shared across token, positional (`block_size`), and projection layers |
+| **Attention Heads (`n_head`)** | `6` | `head_dim = 34`; uses `F.scaled_dot_product_attention(..., is_causal=True)` |
+| **Feed-Forward Inner Width** | `816` (`4 * d_model`) | Linear -> `GELU` -> Linear -> Dropout |
+| **Context Window (`block_size`)** | `128` characters | Maximum autoregressive sequence length |
+| **Vocabulary Size (`vocab_size`)** | `100` tokens (`data/vocab.json`) | `<PAD>`, `<UNK>`, `<BOS>`, `<EOS>` + printable ASCII (`src/tokenizer.py`) |
+
+### Training Hyperparameters (`src/train.py`)
+
+| Setting | Default Value | Description |
+|---|---|---|
+| **Optimizer** | `AdamW` | `weight_decay = 0.1` |
+| **Learning Rate Schedule** | `2e-3` peak | Linear warmup (`100` steps) -> cosine decay down to `10%` (`2e-4`) |
+| **Batch Size / Train-Val Split** | `32` / `90% - 10%` | `val_fraction = 0.1`, deterministic `seed = 42` |
+| **Regularization** | `dropout = 0.15` | Applied in attention, residual, embedding, and FFN paths |
+| **Early Stopping** | `patience = 5` | Evaluated every `200` steps across `20` validation batches |
+| **Current Checkpoint** | `val_loss = 1.5791` | Saved atomically at step `1127` (`checkpoints/best_model.pt`) |
+
+---
+
+## Knowledge Base (`data/corpus/`)
+
+The knowledge base contains **`10,461` curated, simplified, and verified Q&A pairs** spanning **`91` modular `.txt` files** across **`8` domain categories** (`0` validation errors, `0` retrieval misses).
+
+| Category Directory | Files | Q&A Pairs | Domain Coverage |
+|---|---:|---:|---|
+| `01_identity_and_general` | `9` | `1,097` | Assistant identity, study & career skills, psychology, philosophy, world/Indian literature, competitive aptitude |
+| `02_ai_and_machine_learning` | `8` | `791` | Deep learning, Transformers, LLMs, NLP, MLOps, computer vision, data science, cybersecurity |
+| `03_algorithms_and_dsa` | `8` | `972` | Data structures, LeetCode patterns, dynamic programming, theory of computation, compilers, computer architecture |
+| `04_programming_and_software_engineering` | `12` | `982` | Python, JS/TS, mobile, testing, SOLID, behavioral engineering, core Mechanical & Civil engineering |
+| `05_systems_os_dbms_networks` | `14` | `1,238` | OS, DBMS, computer networks, Linux, cloud/DevOps, distributed systems, ECE/EE/Instrumentation |
+| `06_web_apis_and_data` | `8` | `499` | REST, GraphQL, gRPC, full-stack web frameworks, SQL analytics, database engineering |
+| `07_mathematics_and_sciences` | `15` | `2,557` | Class 10-12 NCERT Maths/Physics/Chemistry/Biology, B.Sc core sciences, MBBS medical sciences |
+| `08_india_and_governance` | `17` | `2,325` | Indian Polity, Constitution, History, Geography, Sociology, Commerce/Accountancy, Economics, Business Law, Taxation |
+| **Total** | **`91`** | **`10,461`** | Validated end-to-end via `scripts/validate_corpus.py` |
+
+### Retrieval & Validation Mechanics (`src/knowledge.py`, `scripts/validate_corpus.py`)
+- **Normalization & Aliasing**: Lowercases queries, strips punctuation, maps domain shorthands (e.g., `ml`, `dsa`, `k8s`, `dbms`, `upi`), and normalizes copied math notation (`× -> *`, `− -> -`, superscripts).
+- **Scoring Thresholds**: Uses normalized exact match first, then pure-Python TF-IDF (`threshold = 0.5`, `min_coverage = 0.6`), plus strict short-query acceptance (`1-3` tokens with `100%` coverage and clear margin).
+- **Typo Tolerance**: Applies Damerau-Levenshtein single-edit token repair on unknown `5+` char words, followed by `rapidfuzz` word correction (`FUZZY_WORD_CUTOFF = 82`) and core-question matching (`FUZZY_QUESTION_CUTOFF = 88`).
+- **Precomputed Related Index (`web/related.json`)**: `scripts/build_related.py` indexes related follow-up questions (`6,404` entries holding `2+` verified follow-up links).
+- **Strict Corpus Validation (`scripts/validate_corpus.py`)**: Enforces printable ASCII only, `1-3` sentences per curated answer, zero duplicate normalized questions across all files, and `100%` exact self-retrieval (`KB.find(q)`).
+
+---
+
+## Synthesizers & Deterministic Tools
+
+- **Math & Unit Solver (`src/math_solver.py`)**: Evaluates arithmetic, percentages, unit conversions, and linear/quadratic equations through a sandboxed AST evaluator (`safe_math_eval`, never raw `eval()`).
+- **Multi-Language Code Synthesizer (`src/synthesizer.py`, `src/backup_solutions.py`)**: **`84` algorithmic solution templates** spanning **`10` languages** (`python`, `javascript`, `typescript`, `java`, `cpp`, `c`, `go`, `rust`, `sql`, `bash`), formatted with intuition, time/space complexity, code, and walkthrough.
+- **Theory & Causal Explainers (`src/theory.py`, `src/reasoning.py`)**: **`48` core conceptual explainers**, **`30` causal "why" modules**, and **`18` step-by-step algorithm reasoning guides**, plus client/edge file-export formatting helpers (`web/files.js`, `worker_lib.js`).
+- **Response Formatting (`src/formatter.py`)**: Cleans output phrasing and structures Markdown headings, lists, code blocks, and comparison tables consistently.
+
+---
+
+## API Service & Edge Architecture
+
+### Backend Endpoints (`deploy/app.py`)
+- `GET` / `HEAD /ping`: Non-blocking health ping returning fixed `15`-byte `{"status":"ok"}` (`Content-Length: 15`, `Cache-Control: no-store`) immediately on boot while the inference engine initializes in a background daemon thread.
+- `GET` / `HEAD /health`: Reports `status`, `model_loaded`, `parameters`, `knowledge_entries`, `trained_at`, and `device`.
+- `POST /generate`: Synchronous JSON inference endpoint (`prompt` capped at `1,000` chars; `max_tokens` capped at `400`; request body capped at `256 KB`).
+- `POST /stream`: Server-Sent Events (`text/event-stream`) token/chunk streaming endpoint.
+- `GET /conversations` (admin-gated via `ADMIN_TOKEN`), `GET /conversations/{session_id}`, `DELETE /conversations/{session_id}`, `POST /conversations/{session_id}/clear`: Session conversation persistence validated against strict `^[A-Za-z0-9_-]{1,64}$` IDs.
+- Static Web UI served at `/` from `web/` when present.
+
+### Optional Edge Worker (`worker.js`, `wrangler.jsonc`)
+- Serves static assets from `web/`, provides rate-limited `/ai-fallback` with CORS allowlisting and Wikipedia reference fencing, exposes a tiny `< 64`-byte `/keepalive` probe endpoint, and supports periodic keep-alive scheduling via `scheduled()`.
+
+### Configuration Environment Variables
+
+| Variable | Default / Purpose | Notes |
+|---|---|---|
+| `CHECKPOINT_PATH` | `checkpoints/best_model.pt` | Path to trained `.pt` weights |
+| `VOCAB_PATH` | `data/vocab.json` | Path to character vocabulary JSON |
+| `CORPUS_DIR` | `data/corpus` | Root folder containing domain `.txt` files |
+| `ALLOWED_ORIGINS` | Explicit CORS origin allowlist | Comma-separated origins for FastAPI CORS middleware |
+| `RATE_LIMIT_PER_MINUTE` | `60` (`0` disables) | Per-client IP request cap |
+| `TRUST_PROXY` | `0` | Set `1` only behind a trusted reverse proxy to read `X-Forwarded-For` |
+| `ADMIN_TOKEN` | Unset (route disabled -> `403`) | Shared secret required in `X-Admin-Token` to list all sessions |
+| `RENDER_PING_URL` | Optional origin override | Target `/ping` URL used by the edge keep-alive worker |
 
 ---
 
 ## Quickstart
 
-### Prerequisites
-- Python 3.10+ (Windows / Linux / macOS)
-
-### 1. Installation
-```powershell
-# Clone the repository
-git clone https://github.com/AsutoshMishra-Engineer/Tiny-Brain.git
+### 1. Environment Setup (Python 3.10+)
+```bash
+git clone <repository-url>
 cd Tiny-Brain
 
-# Create virtual environment and install dependencies
 python -m venv venv
+# Windows:
 venv\Scripts\pip install -r requirements.txt
+# Linux / macOS:
+# source venv/bin/activate && pip install -r requirements.txt
 ```
 
-### 2. Launch
-Run the unified launcher on Windows:
-```cmd
-start_tinybrain.bat
-```
-Choose from:
-- `[1]` Start Web Server and Open Browser UI (`http://localhost:8000`)
-- `[2]` Start Interactive Terminal Chat Shell (CLI)
-- `[3]` Start Server with Cloudflare Public Tunnel
-- `[4]` Run Full Test Suite
+### 2. Run Locally
+```bash
+# Start FastAPI web UI & API server (http://127.0.0.1:8000)
+python -m uvicorn deploy.app:app --host 127.0.0.1 --port 8000
 
-Or run manually:
-```powershell
-# Start local web API server
-venv\Scripts\python.exe -m uvicorn deploy.app:app --host 127.0.0.1 --port 8000
-
-# Or run terminal CLI chat
-venv\Scripts\python.exe -m src.generate
+# Or start the interactive terminal CLI shell
+python -m src.generate
 ```
 
-### 3. Run Tests
-```powershell
-venv\Scripts\python.exe -m pytest -q
+### 3. Corpus Maintenance & Model Training
+```bash
+# Validate all Q&A pairs (ASCII, sentence bounds 1-3, deduplication, self-retrieval)
+python scripts/validate_corpus.py
+
+# Rebuild precomputed follow-up chips in web/related.json
+python -m scripts.build_related
+
+# Re-train the 2.55M Transformer checkpoint from scratch
+python -m src.train --max_steps 2500 --max_minutes 45
 ```
-*(All 225 unit, synthesizer, and end-to-end integration tests execute in ~2 minutes).*
+
+### 4. Test Suites
+```bash
+# Run Python unit, corpus, synthesizer, theory, and API tests
+python -m pytest -q
+
+# Run edge worker and helper unit tests (Node.js 18+)
+node --test tests/worker_lib.test.mjs
+```
 
 ---
 
 ## Project Structure
 
-```
+```text
 .
-├── checkpoints/              # Trained PyTorch model weights (best_model.pt)
+├── checkpoints/              # Trained PyTorch weights (best_model.pt, latest_model.pt)
 ├── data/
-│   ├── corpus/               # 32 modular Q&A text files (2,372 pairs)
-│   ├── sessions.json         # Local conversation persistence
-│   └── vocab.json            # Character vocabulary mapping
+│   ├── corpus/               # 8 domain directories, 91 modular .txt files (10,461 Q&A pairs)
+│   └── vocab.json            # 100-token printable ASCII character vocabulary
 ├── deploy/
-│   ├── app.py                # FastAPI production web server
-│   ├── Dockerfile            # Container definition for cloud deployment
-│   └── requirements.txt      # Minimal production dependencies
+│   ├── app.py                # FastAPI ASGI service, SecurityMiddleware, non-blocking /ping
+│   ├── Dockerfile            # Production CPU container build
+│   └── requirements.txt      # Minimal deployment dependencies
 ├── scripts/
-│   ├── build_related.py      # Follow-up question index generator
-│   └── import_dataset.py     # Corpus dataset importer and validator
+│   ├── build_related.py      # Follow-up question graph builder -> web/related.json
+│   ├── import_dataset.py     # External dataset normalization utility
+│   ├── ingest_wikipedia.py   # Wikipedia corpus ingestion helper
+│   └── validate_corpus.py    # Zero-error ASCII/sentence/uniqueness/retrieval validator
 ├── src/
-│   ├── dataset.py            # PyTorch dataset loader and batch generator
-│   ├── generate.py           # Interactive CLI shell
-│   ├── inference.py          # Unified inference Engine and tool dispatcher
-│   ├── knowledge.py          # Pure Python TF-IDF search engine
-│   ├── model.py              # Causal Transformer architecture
-│   ├── synthesizer.py        # Multi-language code and persona synthesizer
-│   ├── tokenizer.py          # Printable ASCII character tokenizer
-│   └── train.py              # PyTorch training loop with atomic save
-├── tests/
-│   ├── test_agent.py         # End-to-end agent and API tests
-│   ├── test_synthesizer.py   # Algorithmic code synthesizer tests
-│   └── test_tinybrain.py     # Corpus quality, model, and engine tests
-├── web/
-│   ├── format.js             # Client-side Markdown and code formatter
-│   ├── index.html            # Responsive editorial chat interface
-│   ├── related.json          # Precomputed follow-up chip index
-│   └── supabase_setup.sql    # Optional database schema for user chat sync
-├── README.md                 # Complete project documentation
-├── requirements.txt          # Consolidated dependencies
-├── start_tinybrain.bat       # Unified launcher script
-└── wrangler.jsonc            # Cloudflare Workers configuration
+│   ├── backup_solutions.py   # Supplemental algorithmic templates
+│   ├── conversation.py       # Context resolution, follow-up tracking, intent rules
+│   ├── dataset.py            # Corpus loader and causal sequence batcher
+│   ├── formatter.py          # Clean Markdown & output post-processor
+│   ├── generate.py           # Interactive CLI REPL
+│   ├── inference.py          # Unified deterministic-first Engine dispatcher
+│   ├── knowledge.py          # Pure Python TF-IDF + Damerau/rapidfuzz knowledge retriever
+│   ├── math_solver.py        # Sandboxed AST arithmetic/equation/unit solver
+│   ├── model.py              # Pure PyTorch Pre-LN causal decoder Transformer
+│   ├── reasoning.py          # Step-by-step algorithm walkthroughs
+│   ├── synthesizer.py        # Multi-language code template synthesizer (84 topics x 10 langs)
+│   ├── theory.py             # Core CS/engineering conceptual & causal explainers
+│   ├── tokenizer.py          # ASCII normalization and character tokenizer
+│   └── train.py              # AdamW cosine-annealed training loop with atomic checkpoints
+├── tests/                    # Automated Python (pytest) and Edge Worker (node --test) suites
+├── web/                      # Static chat UI (HTML/CSS/JS, Markdown formatter, export utilities)
+├── README.md                 # Architecture & engineering documentation
+├── requirements.txt          # Development and training dependencies
+├── SECURITY.md               # Security policy and secret-isolation boundaries
+├── worker.js                 # Edge static proxy, rate-limited AI fallback, and cron keep-alive
+├── worker_lib.js             # Edge prompt-scoping and sanitization helpers
+└── wrangler.jsonc            # Edge worker configuration and cron trigger definition
 ```
 
 ---
 
-## Security & Token Protection
+## Security Practices
 
-Tiny Brains strictly separates secrets and deployment credentials from the codebase.
-- **No Embedded Credentials**: No API keys, Cloudflare tokens, or database credentials are kept in this repository.
-- **Account Isolation**: Cloning or inspecting this repository does not give access to the author's Cloudflare account or AI quotas.
-- For complete details on secret isolation and vulnerability reporting, see [SECURITY.md](SECURITY.md).
+- **No Secrets in Source**: Zero API tokens, database credentials, account IDs, or personal user data exist in code or configuration; `.gitignore` blocks `.env*`, `.dev.vars`, keys, and secret files.
+- **Boundary Enforcement**: Request payloads (`256 KB`), prompts (`1,000` chars), session IDs (`^[A-Za-z0-9_-]{1,64}$`), and admin session listing (`ADMIN_TOKEN`) are strictly validated, with defensive HTTP headers (`nosniff`, `DENY`, CSP `frame-ancestors 'none'`) applied across every response.
+- See [SECURITY.md](SECURITY.md) for responsible disclosure guidelines.
 
 ---
 
-## License & Intellectual Property Protection
+## License
 
-Copyright (c) 2026 **Asutosh Mishra**. All Rights Reserved.
-
-This project is licensed under the **Tiny Brains Source-Available & Evaluation License (v1.0)**.
-- **Permitted**: Anyone is free to read, inspect, audit, benchmark, and run the software locally for personal educational and evaluation purposes.
-- **Prohibited**: Commercial exploitation, unauthorized SaaS hosting, redistribution, rebranding, and code piracy without express written authorization are strictly forbidden.
-
-See [LICENSE](LICENSE) for the full legal terms.
+This project is distributed under the **Tiny Brains Source-Available & Evaluation License (v1.0)**. See [LICENSE](LICENSE) for complete terms.
