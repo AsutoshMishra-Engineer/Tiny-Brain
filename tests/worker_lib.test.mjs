@@ -433,3 +433,18 @@ test("web/index.html renders all valid links cleanly and removes sources bar", (
   // Sources pill bar is gone
   assert.ok(!html.includes('wrap.className = "tb-sources"'));
 });
+
+test("web/index.html bucket sidebar, collapsible toggle, and 5 free chats gate", () => {
+  const html = fs.readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+  const css = fs.readFileSync(new URL("../web/theme.css", import.meta.url), "utf8");
+  assert.ok(html.includes('const MAX_FREE_CHATS = 5;'));
+  assert.ok(html.includes('const FREE_BUCKET_ID = "__free__";'));
+  assert.ok(html.includes("kindly make a bucket to chat with our system"));
+  assert.ok(html.includes("maintain the fluency of the system"));
+  assert.ok(html.includes("tb-bucket-row"));
+  assert.ok(html.includes("tb-collapsed"));
+  assert.ok(html.includes("activeB ? activeB.name : \"\""));
+  assert.ok(css.includes(".tb-bucket-list"));
+  assert.ok(css.includes("body .tb-drawer.tb-collapsed"));
+  assert.ok(!css.includes("#history-btn, #history-close"));
+});

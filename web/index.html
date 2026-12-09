@@ -340,7 +340,7 @@
     .tb-auth-msg.ok { color: var(--color-primary); background: var(--color-muted-surface); }
   </style>
   <!-- Master theme (docs/DESIGN.md). Bump ?v= when theme.css changes. -->
-  <link rel="stylesheet" href="/theme.css?v=8">
+  <link rel="stylesheet" href="/theme.css?v=9">
 </head>
 <body class="tb-app h-screen flex flex-col overflow-hidden selection:bg-[var(--color-tertiary)]/20 selection:text-[var(--color-primary)]">
   
@@ -415,21 +415,21 @@
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <!-- Buckets / Folders (Max 8) -->
-    <div class="px-4 py-3 border-b border-[var(--color-border)] bg-[var(--color-muted-surface)]/40">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-[11px] font-sans font-medium uppercase tracking-wider text-[var(--color-secondary)]">Buckets <span id="bucket-count">(1/8)</span></span>
+    <!-- Buckets Sidebar / Folders (Max 8) -->
+    <div class="px-3 py-3 border-b border-[var(--color-border)] bg-[var(--color-muted-surface)]/40">
+      <div class="flex items-center justify-between px-1 mb-2">
+        <span class="text-[11px] font-sans font-medium uppercase tracking-wider text-[var(--color-secondary)]">Buckets <span id="bucket-count">(0/8)</span></span>
         <button id="new-bucket-btn" type="button" class="text-[12px] font-medium text-[var(--color-tertiary)] hover:underline flex items-center gap-1" title="Create a new bucket (Max 8)">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
           <span>New Bucket</span>
         </button>
       </div>
-      <div id="bucket-chips" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto custom-scrollbar"></div>
+      <div id="bucket-chips" class="tb-bucket-list custom-scrollbar" role="listbox" aria-label="Buckets"></div>
     </div>
-    <div class="px-4 py-2.5">
-      <button id="new-chat-btn" type="button" class="tb-primary-btn w-full">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        <span id="new-chat-btn-label">New Chat</span>
+    <div class="px-3 py-2.5">
+      <button id="new-chat-btn" type="button" class="tb-primary-btn w-full min-w-0 px-3">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span id="new-chat-btn-label" class="truncate">New Chat</span>
       </button>
     </div>
     <ul id="history-list" class="flex-1 min-h-0 overflow-y-auto custom-scrollbar px-2 pb-3 space-y-0.5"></ul>
@@ -469,7 +469,7 @@
       <div class="tb-bucket-bar">
         <button id="active-bucket-pill" type="button" class="tb-bucket-pill" aria-haspopup="dialog">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-          <span id="active-bucket-label">Create Bucket First</span>
+          <span id="active-bucket-label">Free Chats (5 left)</span>
         </button>
         <button id="simple-mode-pill" type="button" class="tb-simple-pill" aria-pressed="false">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg>
@@ -689,7 +689,7 @@
 
     promptInput.addEventListener("input", function() {
       this.style.height = "auto";
-      this.style.height = (this.scrollHeight) + "px";
+      this.style.height = Math.min(this.scrollHeight, 128) + "px";
     });
 
     promptInput.addEventListener("keydown", function(e) {
@@ -701,6 +701,7 @@
 
     let typingTimer = null;
     let busy = false;
+    let activeChatToken = 0;
 
     // Conversation session: lets the server remember the last few turns so follow-up
     // questions such as "Who created it?" resolve. A new session starts on Clear.
@@ -1313,6 +1314,7 @@
 
     // Clears the screen and shows only the welcome greeting.
     function resetChat(welcome) {
+      activeChatToken++;
       stopTyping();
       busy = false;
       sendBtn.disabled = false;
@@ -1394,11 +1396,8 @@
       if (copyBtn) {
         copyBtn.addEventListener("click", () => {
           const content = msgDiv.querySelector(".msg-text").textContent;
-          navigator.clipboard.writeText(content).then(() => {
-            const label = copyBtn.querySelector(".copy-label");
-            label.textContent = "Copied!";
-            setTimeout(() => { label.textContent = "Copy"; }, 2000);
-          });
+          const label = copyBtn.querySelector(".copy-label");
+          copyText(content, label, "Copy");
         });
       }
 
@@ -1406,14 +1405,18 @@
       if (voiceBtn && "speechSynthesis" in window) {
         voiceBtn.addEventListener("click", () => {
           const label = voiceBtn.querySelector(".voice-label");
-          if (window.speechSynthesis.speaking) {
+          if (window.speechSynthesis.speaking && label.textContent === "Stop") {
             window.speechSynthesis.cancel();
             label.textContent = "Speak";
             return;
           }
+          window.speechSynthesis.cancel();
           const textToSpeak = msgDiv.querySelector(".msg-text").textContent
             .replace(/```[\s\S]*?```/g, "Code block omitted.")
-            .replace(/`([^`]+)`/g, "$1");
+            .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+            .replace(/[*_`#>~]/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
           const utter = new SpeechSynthesisUtterance(textToSpeak);
           utter.lang = "en-IN";
           utter.rate = 1.0;
@@ -1476,11 +1479,23 @@
         appendMessage("assistant", "Message is too long (maximum 1,000 characters). Please shorten your question and try again.");
         return;
       }
-      // A named bucket is required before chatting: keep the prompt and ask for a bucket first.
-      if (!activeBucketId || !buckets.length || !buckets.some((b) => b.id === activeBucketId)) {
-        pendingDraftPrompt = prompt;
-        openBucketModal();
-        return;
+      const inNamedBucket = buckets.some((b) => b.id === activeBucketId);
+      if (!inNamedBucket) {
+        activeBucketId = FREE_BUCKET_ID;
+        if (getFreeChatsUsed() >= MAX_FREE_CHATS) {
+          pendingDraftPrompt = prompt;
+          promptInput.value = "";
+          promptInput.style.height = "auto";
+          appendMessage("user", prompt);
+          appendMessage(
+            "assistant",
+            "You have used your 5 free chats. To use our website, kindly make a bucket to chat with our system, and that is helpful to maintain the fluency of the system."
+          );
+          openBucketModal(
+            "You have used your 5 free chats. To use our website, kindly make a bucket to chat with our system, and that is helpful to maintain the fluency of the system."
+          );
+          return;
+        }
       }
       const nowMs = Date.now();
       if (nowMs - lastSentAt < 1200) return;
@@ -1527,6 +1542,7 @@
         }
       }
 
+      const runToken = activeChatToken;
       busy = true;
       sendBtn.disabled = true;
       stopTyping();
@@ -1534,6 +1550,9 @@
       appendMessage("user", prompt);
       promptInput.value = "";
       promptInput.style.height = "auto";
+      if (!inNamedBucket) {
+        setFreeChatsUsed(getFreeChatsUsed() + 1);
+      }
 
       const aiMsgDiv = appendMessage("assistant", "");
       aiMsgDiv.dataset.userPrompt = prompt;
@@ -1544,7 +1563,13 @@
       };
       setThinking("Thinking...");
       const extras = aiMsgDiv.querySelector(".msg-extra");
-      const done = () => { busy = false; sendBtn.disabled = false; promptInput.focus(); };
+      const done = () => {
+        if (runToken === activeChatToken) {
+          busy = false;
+          sendBtn.disabled = false;
+          promptInput.focus();
+        }
+      };
 
       // Conversation & Bucket research chain: connects follow-ups to the active chat's first
       // anchor question and active bucket context until the user says "bye" / "drop the chat".
@@ -1553,9 +1578,11 @@
 
       try {
         const response = await postGenerate(prompt, chatContext);
+        if (runToken !== activeChatToken) return;
         if (response.status === 429) throw new Error("You are sending messages too quickly. Please wait a minute.");
         if (!response.ok) throw new Error("The server could not answer that. Please try again.");
         let data = await response.json();
+        if (runToken !== activeChatToken) return;
 
         // If the local engine could not answer, transparently call AI fallback
         if (data.source === "fallback") {
@@ -1566,7 +1593,7 @@
             const aiFallbackBody = {
               prompt: data.resolved_prompt || prompt,
               history: chatContext,
-              bucket_name: activeB.name,
+              bucket_name: activeB ? activeB.name : "",
               simple_mode: simpleMode === true,
             };
             if (auth && auth.name) aiFallbackBody.user_name = auth.name;
@@ -1575,6 +1602,7 @@
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(aiFallbackBody),
             });
+            if (runToken !== activeChatToken) return;
             if (aiRes.status === 429) {
               data = {
                 completion: "You are sending too many requests right now. Please wait a minute before asking another question.",
@@ -1605,6 +1633,7 @@
         }
 
         const text = data.completion || "No output generated.";
+        if (runToken !== activeChatToken) return;
         saveTurn(prompt, text, data);
         if (data.source === "command") {
           // User dropped/ended the topic ("bye", "drop the chat", "new topic"):
@@ -1628,9 +1657,16 @@
           // freeze the typing effect; when the tab is hidden, finish the answer in one go.
           const steps = document.hidden ? Infinity : perTick;
           for (let n = 0; n < steps; n++) {
+            if (runToken !== activeChatToken) { stopTyping(); return; }
             if (p >= parts.length) {
               stopTyping();
               renderStoredAnswer(aiMsgDiv, text, data);
+              if (!inNamedBucket && getFreeChatsUsed() >= MAX_FREE_CHATS) {
+                appendMessage(
+                  "assistant",
+                  "You have completed your 5 free chats. To use our website, kindly make a bucket to chat with our system, and that is helpful to maintain the fluency of the system."
+                );
+              }
               done();
               return;
             }
@@ -1656,6 +1692,7 @@
           chatBox.scrollTop = chatBox.scrollHeight;
         }, 12);
       } catch (err) {
+        if (runToken !== activeChatToken) return;
         textContainer.textContent = err instanceof TypeError
           ? "Unable to connect right now. Please try again in a moment."
           : err.message;
@@ -1845,10 +1882,6 @@
     }
 
     function closeAuth() {
-      if (!auth) {
-        showAuthMessage("An account is required to use Tiny Brains. Please sign in or create an account.");
-        return;
-      }
       authModal.hidden = true;
       authPassword.value = "";
       showAuthMessage("");
@@ -1859,7 +1892,7 @@
     tabSignup.addEventListener("click", () => setAuthMode("signup"));
     authModal.querySelectorAll('[data-close="auth"]').forEach((el) => el.addEventListener("click", closeAuth));
     userBtn.addEventListener("click", () => {
-      if (!auth) return openAuth("signup");
+      if (!auth) return openAuth("signin");
       if (userMenu.hidden) openUserMenu(); else closeUserMenu(true);
     });
 
@@ -2032,22 +2065,41 @@
     const MAX_CONVERSATIONS = 50;
     const MAX_MESSAGES = 100;
     const MAX_BUCKETS = 8;
+    const MAX_FREE_CHATS = 5;
+    const FREE_BUCKET_ID = "__free__";
     let conversations = [];
     let buckets = [];
-    let activeBucketId = null;
-    let pendingDraftPrompt = "";  // prompt typed before any bucket existed; sent once one is created
+    let activeBucketId = FREE_BUCKET_ID;
+    let freeChatsUsed = 0;
+    let pendingDraftPrompt = "";  // prompt typed when free limit reached or switching to new bucket
     let bucketResetFlags = {};
 
     function historyKey() { return "tb_history:" + (auth ? auth.email : "guest"); }
     function bucketsKey() { return "tb_buckets:" + (auth ? auth.email : "guest"); }
+    function freeChatsKey() { return "tb_free_chats:" + (auth ? auth.email : "guest"); }
+
+    function getFreeChatsUsed() {
+      const stored = parseInt(readJSON(freeChatsKey(), 0), 10);
+      const safe = Number.isFinite(stored) && stored > 0 ? stored : 0;
+      return Math.max(freeChatsUsed, safe);
+    }
+
+    function setFreeChatsUsed(next) {
+      freeChatsUsed = Math.max(0, Math.min(MAX_FREE_CHATS, Number(next) || 0));
+      writeJSON(freeChatsKey(), freeChatsUsed);
+      renderBuckets();
+      renderHistory();
+    }
 
     function loadBuckets() {
+      const storedCount = parseInt(readJSON(freeChatsKey(), 0), 10);
+      freeChatsUsed = Number.isFinite(storedCount) && storedCount > 0 ? Math.min(MAX_FREE_CHATS, storedCount) : 0;
       const list = readJSON(bucketsKey(), null);
       buckets = Array.isArray(list)
         ? list.filter((b) => b && typeof b.id === "string" && typeof b.name === "string").slice(0, MAX_BUCKETS)
         : [];
-      if (!buckets.some((b) => b.id === activeBucketId)) {
-        activeBucketId = buckets.length ? buckets[0].id : null;
+      if (activeBucketId !== FREE_BUCKET_ID && !buckets.some((b) => b.id === activeBucketId)) {
+        activeBucketId = buckets.length ? buckets[0].id : FREE_BUCKET_ID;
       }
       renderBuckets();
     }
@@ -2059,59 +2111,92 @@
       container.innerHTML = "";
       if (countEl) countEl.textContent = `(${buckets.length}/${MAX_BUCKETS})`;
 
-      buckets.forEach((b) => {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "tb-bucket-chip";
-        chip.setAttribute("aria-selected", String(b.id === activeBucketId));
-        
-        const label = document.createElement("span");
-        label.textContent = b.name || "Bucket";
-        chip.appendChild(label);
+      const makeRow = (id, name, metaText, isActive, deletable) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "tb-bucket-row";
+        row.setAttribute("role", "option");
+        row.setAttribute("aria-selected", String(isActive));
+        row.title = name;
+        row.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
 
-        {
+        const label = document.createElement("span");
+        label.className = "tb-bucket-name";
+        label.textContent = name;
+        row.appendChild(label);
+
+        if (metaText) {
+          const meta = document.createElement("span");
+          meta.className = "tb-bucket-meta";
+          meta.textContent = metaText;
+          row.appendChild(meta);
+        }
+
+        if (deletable) {
           const del = document.createElement("span");
           del.className = "tb-bucket-del";
           del.innerHTML = "&times;";
           del.title = "Delete this bucket";
+          del.setAttribute("aria-label", `Delete bucket ${name}`);
           del.addEventListener("click", (e) => {
             e.stopPropagation();
-            deleteBucket(b.id);
+            deleteBucket(id);
           });
-          chip.appendChild(del);
+          row.appendChild(del);
         }
 
-        chip.addEventListener("click", () => {
-          if (activeBucketId !== b.id) switchBucket(b.id);
+        row.addEventListener("click", () => {
+          if (activeBucketId !== id) switchBucket(id);
+          closeDrawer();
         });
-        container.appendChild(chip);
+        return row;
+      };
+
+      const freeRemaining = Math.max(0, MAX_FREE_CHATS - getFreeChatsUsed());
+      container.appendChild(
+        makeRow(FREE_BUCKET_ID, "Free Chats", `${freeRemaining}/${MAX_FREE_CHATS} free`, activeBucketId === FREE_BUCKET_ID, false)
+      );
+
+      buckets.forEach((b) => {
+        const count = conversations.filter((c) => (c.bucketId || FREE_BUCKET_ID) === b.id && Array.isArray(c.messages) && c.messages.length > 0).length;
+        container.appendChild(
+          makeRow(b.id, b.name || "Bucket", String(count), b.id === activeBucketId, true)
+        );
       });
 
       const btnLabel = document.getElementById("new-chat-btn-label");
       const activeB = buckets.find((b) => b.id === activeBucketId);
       if (btnLabel) {
-        btnLabel.textContent = activeB ? `New Chat in ${activeB.name.slice(0, 14)}` : "New Chat";
+        btnLabel.textContent = activeB ? `New Chat in ${activeB.name}` : "New Free Chat";
+        document.getElementById("new-chat-btn").title = activeB ? `Start a new chat in ${activeB.name}` : "Start a new free chat";
       }
       renderBucketPill();
     }
 
-    // Composer pill: "Bucket: <Name>" opens the drawer, "Create Bucket First" opens the bucket modal.
+    // Composer pill: "Bucket: <Name>" opens the drawer, or in Free Chats shows remaining free chats / create prompt.
     function renderBucketPill() {
       const pill = document.getElementById("active-bucket-pill");
       const label = document.getElementById("active-bucket-label");
       if (!pill || !label) return;
       const activeB = buckets.find((b) => b.id === activeBucketId);
-      label.textContent = activeB ? `Bucket: ${activeB.name}` : "Create Bucket First";
-      pill.classList.toggle("tb-bucket-pill-empty", !activeB);
-      pill.title = activeB ? "Open this bucket's chats" : "Create a named bucket to start chatting";
+      if (activeB) {
+        label.textContent = `Bucket: ${activeB.name}`;
+        pill.classList.remove("tb-bucket-pill-empty");
+        pill.title = "Open this bucket's chats";
+      } else {
+        const left = Math.max(0, MAX_FREE_CHATS - getFreeChatsUsed());
+        label.textContent = left > 0 ? `Free Chats (${left}/${MAX_FREE_CHATS} left) • + Bucket` : "Free Limit Reached • Create Bucket";
+        pill.classList.toggle("tb-bucket-pill-empty", left === 0);
+        pill.title = "Create a named bucket to organize chats and keep chatting without limits";
+      }
     }
 
     // Switching buckets always changes the open thread too, so two buckets never share a session.
     function switchBucket(bId) {
-      activeBucketId = bId;
+      activeBucketId = bId || FREE_BUCKET_ID;
       renderBuckets();
       const latest = conversations
-        .filter((c) => (c.bucketId || "default") === bId && Array.isArray(c.messages) && c.messages.length > 0)
+        .filter((c) => (c.bucketId || FREE_BUCKET_ID) === activeBucketId && Array.isArray(c.messages) && c.messages.length > 0)
         .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0];
       if (latest) openConversation(latest.id);
       else startNewChat();
@@ -2122,21 +2207,25 @@
     const bucketForm = document.getElementById("bucket-form");
     const bucketInput = document.getElementById("bucket-name-input");
     const bucketError = document.getElementById("bucket-error");
+    const bucketDesc = document.getElementById("bucket-desc");
+    const DEFAULT_BUCKET_DESC = "Buckets keep each subject's chats together, so follow-up questions stay on topic and maintain the fluency of the system.";
     let bucketReturnFocus = null;
 
-    function openBucketModal() {
+    function openBucketModal(customMessage) {
       if (buckets.length >= MAX_BUCKETS) {
         alert(`Maximum limit reached (${MAX_BUCKETS} buckets). Please delete an existing bucket to create a new one.`);
         return;
       }
       bucketReturnFocus = document.activeElement;
       closeDrawer();
+      if (bucketDesc) bucketDesc.textContent = customMessage || DEFAULT_BUCKET_DESC;
       bucketError.classList.add("hidden");
       bucketInput.value = "";
       bucketModal.hidden = false;
       setTimeout(() => bucketInput.focus(), 30);
     }
     function closeBucketModal() {
+      pendingDraftPrompt = "";
       if (bucketModal.hidden) return;
       bucketModal.hidden = true;
       if (bucketReturnFocus && typeof bucketReturnFocus.focus === "function") bucketReturnFocus.focus();
@@ -2197,12 +2286,12 @@
       buckets = buckets.filter((x) => x.id !== bId);
       writeJSON(bucketsKey(), buckets);
 
-      conversations = conversations.filter((c) => (c.bucketId || "default") !== bId);
+      conversations = conversations.filter((c) => (c.bucketId || FREE_BUCKET_ID) !== bId);
       persistConversations();
 
       if (!buckets.length) {
         buckets = [];
-        activeBucketId = null;
+        activeBucketId = FREE_BUCKET_ID;
         renderBuckets();
         startNewChat();
       } else if (activeBucketId === bId) {
@@ -2214,9 +2303,9 @@
     }
 
     function loadConversations() {
-      loadBuckets();
       const list = readJSON(historyKey(), []);
       conversations = Array.isArray(list) ? list.filter((c) => c && typeof c.id === "string" && Array.isArray(c.messages)) : [];
+      loadBuckets();
       renderHistory();
     }
     function persistConversations() {
@@ -2226,6 +2315,7 @@
         conversations = conversations.slice(0, Math.max(5, Math.floor(conversations.length / 2)));
         writeJSON(historyKey(), conversations);
       }
+      renderBuckets();
       renderHistory();
     }
 
@@ -2275,8 +2365,9 @@
       // If starting a fresh chat inside a bucket and the user hasn't dropped the topic ("bye" / "drop the chat"),
       // carry forward the research anchor & recent turns from the latest active chat in this bucket.
       if (bucketResetFlags[activeBucketId]) return [];
+      const targetBucket = buckets.some((b) => b.id === activeBucketId) ? activeBucketId : FREE_BUCKET_ID;
       const bucketConvs = conversations.filter(
-        (c) => (c.bucketId || "default") === activeBucketId && c.id !== sessionId && Array.isArray(c.messages) && c.messages.length > 0
+        (c) => (c.bucketId || FREE_BUCKET_ID) === targetBucket && c.id !== sessionId && Array.isArray(c.messages) && c.messages.length > 0
       );
       if (!bucketConvs.length) return [];
       const latestConv = bucketConvs[0];
@@ -2314,7 +2405,7 @@
 
       // Prioritize current bucket if no query, or score across all buckets with active-bucket boost
       if (!query) {
-        return others.find((c) => (c.bucketId || "default") === activeBucketId) || others[0];
+        return others.find((c) => (c.bucketId || FREE_BUCKET_ID) === activeBucketId) || others[0];
       }
 
       const words = query.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
@@ -2329,7 +2420,7 @@
           if (title.includes(w)) score += 3;
           if (body.includes(w)) score += 1;
         });
-        if (score > 0 && (c.bucketId || "default") === activeBucketId) {
+        if (score > 0 && (c.bucketId || FREE_BUCKET_ID) === activeBucketId) {
           score += 1;
         }
         if (score > bestScore) {
@@ -2342,12 +2433,13 @@
     }
 
     function saveTurn(prompt, text, data) {
+      const targetBucket = buckets.some((b) => b.id === activeBucketId) ? activeBucketId : FREE_BUCKET_ID;
       let conv = conversations.find((c) => c.id === sessionId);
       if (!conv) {
-        conv = { id: sessionId, bucketId: activeBucketId, title: titleFrom(prompt), createdAt: Date.now(), updatedAt: Date.now(), messages: [] };
+        conv = { id: sessionId, bucketId: targetBucket, title: titleFrom(prompt), createdAt: Date.now(), updatedAt: Date.now(), messages: [] };
         conversations.unshift(conv);
       } else if (!conv.bucketId) {
-        conv.bucketId = activeBucketId;
+        conv.bucketId = targetBucket;
       }
       conv.messages.push({ role: "user", text: prompt });
       conv.messages.push({
@@ -2454,8 +2546,9 @@
     function openConversation(id) {
       const conv = conversations.find((c) => c.id === id);
       if (!conv) return;
-      if (conv.bucketId && conv.bucketId !== activeBucketId) {
-        activeBucketId = conv.bucketId;
+      const nextBucket = conv.bucketId && buckets.some((b) => b.id === conv.bucketId) ? conv.bucketId : FREE_BUCKET_ID;
+      if (nextBucket !== activeBucketId) {
+        activeBucketId = nextBucket;
         renderBuckets();
       }
       sessionId = conv.id;
@@ -2516,22 +2609,22 @@
     function renderHistory() {
       historyList.innerHTML = "";
       const activeB = buckets.find((b) => b.id === activeBucketId);
-      const bucketConvs = activeB ? conversations.filter((c) => (c.bucketId || "default") === activeBucketId) : [];
-      const bTitle = activeB ? activeB.name : "";
-
-      if (!activeB) {
-        const empty = document.createElement("li");
-        empty.className = "px-3 py-6 text-center text-[13px] font-sans text-[var(--color-secondary)]";
-        empty.textContent = "Create a named bucket above to start saving your chat chains.";
-        historyList.appendChild(empty);
-        historyNote.textContent = "Create a bucket first to start chatting.";
-        return;
-      }
+      const isFree = !activeB;
+      const targetBucket = activeB ? activeB.id : FREE_BUCKET_ID;
+      const bucketConvs = conversations.filter((c) => (c.bucketId || FREE_BUCKET_ID) === targetBucket);
+      const bTitle = activeB ? activeB.name : "Free Chats";
 
       if (!bucketConvs.length) {
         const empty = document.createElement("li");
         empty.className = "px-3 py-6 text-center text-[13px] font-sans text-[var(--color-secondary)]";
-        empty.textContent = `No conversations in "${bTitle}" yet. Click 'New Chat' to get started.`;
+        if (isFree) {
+          const left = Math.max(0, MAX_FREE_CHATS - getFreeChatsUsed());
+          empty.textContent = left > 0
+            ? `You have ${left} of ${MAX_FREE_CHATS} free chats without a bucket. Ask any question or create a bucket above.`
+            : "All 5 free chats used. Create a bucket above to keep chatting smoothly.";
+        } else {
+          empty.textContent = `No conversations in "${bTitle}" yet. Click 'New Chat' to get started.`;
+        }
         historyList.appendChild(empty);
       }
       bucketConvs.forEach((c) => {
@@ -2559,23 +2652,30 @@
         li.append(btn, del);
         historyList.appendChild(li);
       });
-      historyNote.textContent = auth
-        ? `Bucket: ${bTitle} • Chats saved locally on this device.`
-        : `Bucket: ${bTitle} • Sign in to save your chats on this device.`;
+      if (isFree) {
+        const left = Math.max(0, MAX_FREE_CHATS - getFreeChatsUsed());
+        historyNote.textContent = `Free mode: ${left}/${MAX_FREE_CHATS} free chats left • Create a bucket for unlimited organized chats.`;
+      } else {
+        historyNote.textContent = auth
+          ? `Bucket: ${bTitle} • Chats saved locally on this device.`
+          : `Bucket: ${bTitle} • Sign in to save your chats on this device.`;
+      }
     }
 
     const desktopQuery = window.matchMedia("(min-width: 960px)");
     const isDesktopLayout = () => desktopQuery.matches;
 
-    // Desktop: the sidebar is part of the layout and never closes. Phones: slide-out drawer.
+    // Desktop: the sidebar slides/collapses cleanly via #history-btn. Phones: slide-out drawer.
     function syncDrawerMode() {
       if (isDesktopLayout()) {
         drawer.classList.remove("open");
-        drawer.setAttribute("aria-hidden", "false");
         overlay.classList.remove("tb-overlay-show");
         overlay.hidden = true;
-        historyBtn.setAttribute("aria-expanded", "true");
+        const collapsed = drawer.classList.contains("tb-collapsed");
+        drawer.setAttribute("aria-hidden", String(collapsed));
+        historyBtn.setAttribute("aria-expanded", String(!collapsed));
       } else {
+        drawer.classList.remove("tb-collapsed");
         const open = drawer.classList.contains("open");
         drawer.setAttribute("aria-hidden", String(!open));
         historyBtn.setAttribute("aria-expanded", String(open));
@@ -2583,7 +2683,13 @@
     }
 
     function openDrawer() {
-      if (isDesktopLayout()) { document.getElementById("new-chat-btn").focus(); return; }
+      if (isDesktopLayout()) {
+        drawer.classList.remove("tb-collapsed");
+        drawer.setAttribute("aria-hidden", "false");
+        historyBtn.setAttribute("aria-expanded", "true");
+        document.getElementById("new-chat-btn").focus();
+        return;
+      }
       overlay.hidden = false;
       requestAnimationFrame(() => overlay.classList.add("tb-overlay-show"));
       drawer.classList.add("open");
@@ -2592,7 +2698,7 @@
       document.getElementById("new-chat-btn").focus();
     }
     function closeDrawer() {
-      if (isDesktopLayout()) return;  // the docked sidebar stays open on desktop
+      if (isDesktopLayout()) return;  // desktop keeps sidebar until user clicks #history-btn toggle
       if (!drawer.classList.contains("open")) return;
       drawer.classList.remove("open");
       drawer.setAttribute("aria-hidden", "true");
@@ -2601,7 +2707,16 @@
       setTimeout(() => { if (!drawer.classList.contains("open")) overlay.hidden = true; }, 200);
     }
 
-    historyBtn.addEventListener("click", () => (drawer.classList.contains("open") ? closeDrawer() : openDrawer()));
+    historyBtn.addEventListener("click", () => {
+      if (isDesktopLayout()) {
+        const collapsed = drawer.classList.toggle("tb-collapsed");
+        drawer.setAttribute("aria-hidden", String(collapsed));
+        historyBtn.setAttribute("aria-expanded", String(!collapsed));
+        return;
+      }
+      if (drawer.classList.contains("open")) closeDrawer();
+      else openDrawer();
+    });
     if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", syncDrawerMode);
     else if (desktopQuery.addListener) desktopQuery.addListener(syncDrawerMode);
     syncDrawerMode();
@@ -2647,7 +2762,7 @@
               }
             });
             buckets = [];
-            activeBucketId = null;
+            activeBucketId = FREE_BUCKET_ID;
             bucketResetFlags = {};
             pendingDraftPrompt = "";
             conversations = [];

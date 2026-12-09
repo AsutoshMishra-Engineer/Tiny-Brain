@@ -424,8 +424,30 @@ body .tb-disclaimer { font-size: 12px; color: var(--color-muted); margin-top: 8p
 .tb-drawer { background: var(--color-neutral); box-shadow: 0 0 0 1px var(--color-border), 0 24px 64px rgba(0, 0, 0, .14); }
 .tb-history-item { border-radius: var(--radius-md); font-size: 14px; padding: 8px 10px; }
 .tb-history-item[aria-current="true"] { background: var(--color-muted-surface); border-color: transparent; }
-.tb-bucket-chip { border-radius: var(--radius-full); height: 28px; padding: 0 12px; }
-.tb-bucket-chip[aria-selected="true"] { background: var(--color-primary); color: var(--color-neutral); }
+.tb-bucket-list { display: flex; flex-direction: column; gap: 4px; max-height: 176px; overflow-y: auto; }
+.tb-bucket-row {
+  width: 100%; display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+  border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+  color: var(--color-secondary); background: transparent; border: 1px solid transparent;
+  text-align: left; cursor: pointer;
+  transition: background-color .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease);
+}
+.tb-bucket-row:hover { background: var(--color-muted-surface); color: var(--color-primary); }
+.tb-bucket-row[aria-selected="true"] {
+  background: var(--color-card-bg); color: var(--color-primary);
+  border-color: var(--color-border-strong); box-shadow: var(--color-card-shadow);
+}
+.tb-bucket-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-bucket-meta {
+  font-size: 11px; font-weight: 500; padding: 1px 6px; border-radius: var(--radius-full);
+  color: var(--color-muted); background: var(--color-muted-surface); shrink: 0; white-space: nowrap;
+}
+.tb-bucket-row[aria-selected="true"] .tb-bucket-meta { color: var(--color-primary); }
+.tb-bucket-del {
+  opacity: .55; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px; font-size: 14px; line-height: 1; shrink: 0;
+}
+.tb-bucket-del:hover { opacity: 1; color: var(--color-error); background: color-mix(in srgb, var(--color-error) 12%, transparent); }
 .tb-menu { border-radius: var(--radius-lg); box-shadow: 0 16px 48px rgba(0, 0, 0, .12); }
 .tb-menu-item { border-radius: var(--radius-md); }
 .tb-overlay { background: rgba(20, 20, 19, .28); backdrop-filter: blur(2px); }
@@ -505,9 +527,16 @@ body .tb-composer textarea:focus-visible { outline: none; }
     box-shadow: none;
     border-right: 1px solid var(--color-border);
     background: var(--color-neutral);
-    transition: none;
+    overflow: hidden;
+    transition: width .2s var(--ease), opacity .15s var(--ease);
   }
-  #history-btn, #history-close, #history-overlay { display: none !important; }
+  body .tb-drawer.tb-collapsed {
+    width: 0;
+    border-right: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #history-close, #history-overlay { display: none !important; }
 }
 
 /* ---------------------------------------------------------------- simple mode pill */
