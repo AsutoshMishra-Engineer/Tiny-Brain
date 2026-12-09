@@ -340,7 +340,7 @@
     .tb-auth-msg.ok { color: var(--color-primary); background: var(--color-muted-surface); }
   </style>
   <!-- Master theme (docs/DESIGN.md). Bump ?v= when theme.css changes. -->
-  <link rel="stylesheet" href="/theme.css?v=7">
+  <link rel="stylesheet" href="/theme.css?v=8">
 </head>
 <body class="tb-app h-screen flex flex-col overflow-hidden selection:bg-[var(--color-tertiary)]/20 selection:text-[var(--color-primary)]">
   
@@ -755,9 +755,19 @@
     }
 
     function safeHref(raw) {
+      let val = String(raw || "").trim();
+      if (!val || val.startsWith("/") || val.startsWith(".") || /[\s\x00-\x1f]/.test(val)) return null;
+      if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(val)) {
+        if (!/^(?:localhost|(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,})(?::\d+)?(?:\/|\?|#|$)/i.test(val)) return null;
+        val = "https://" + val;
+      }
       try {
-        const u = new URL(String(raw || "").trim(), window.location.origin);
-        return (u.protocol === "http:" || u.protocol === "https:" || u.protocol === "mailto:") ? u.href : null;
+        const u = new URL(val);
+        if (u.protocol === "mailto:") return u.href;
+        if ((u.protocol === "http:" || u.protocol === "https:") && u.hostname && (u.hostname === "localhost" || u.hostname.includes("."))) {
+          return u.href;
+        }
+        return null;
       } catch (e) {
         return null;
       }
@@ -823,21 +833,58 @@
           .replace(/``([\s\S]+?)``/g, (_, code) => holdCode(code))
           .replace(/`([^`\n]+)`/g, (_, code) => holdCode(code));
         s = escapeHTML(s);
-        // Safe Markdown links [label](https://...) including URLs with balanced parentheses (e.g. Wikipedia)
-        // The finished <a ...> and </a> tags are held in slots (like inline code), so the bold, italic and
-        // strikethrough rules below cannot rewrite "**" or "*" inside the URL and break the tag apart.
-        // The label stays in the text, so "[**bold** label](url)" still gets its formatting.
+        // Safe Markdown links, angle-bracket autolinks, and bare URLs / official portals.
+        // Finished <a ...> and </a> tags live in slots so emphasis rules below cannot mangle URLs.
         const holdTag = (html) => {
           const id = `\x00TBC${slots.length}\x00`;
           slots.push(html);
           return id;
         };
-        s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (m, label, url) => {
-          const href = safeHref(url.replace(/&amp;/g, "&"));
-          return href
-            ? holdTag(`<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer" class="tb-link">`) + label + holdTag("</a>")
-            : label;
-        });
+        const makeLink = (rawUrl, labelHtml, protectLabel = false) => {
+          const href = safeHref(String(rawUrl || "").replace(/&amp;/g, "&"));
+          if (!href) return labelHtml;
+          const body = protectLabel ? holdTag(labelHtml) : labelHtml;
+          return holdTag(`<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer" class="tb-link">`) + body + holdTag("</a>");
+        };
+        const splitUrlTail = (rawUrl) => {
+          let url = rawUrl;
+          let tail = "";
+          while (url.length) {
+            const entityMatch = url.match(/(&(quot|#39|lt|gt);)$/);
+            if (entityMatch) {
+              tail = entityMatch[1] + tail;
+              url = url.slice(0, -entityMatch[1].length);
+              continue;
+            }
+            const last = url.slice(-1);
+            if (/[.,;:!?]/.test(last)) {
+              tail = last + tail;
+              url = url.slice(0, -1);
+            } else if (last === ")") {
+              const opens = (url.match(/\(/g) || []).length;
+              const closes = (url.match(/\)/g) || []).length;
+              if (closes > opens) {
+                tail = last + tail;
+                url = url.slice(0, -1);
+              } else {
+                break;
+              }
+            } else {
+              break;
+            }
+          }
+          return [url, tail];
+        };
+        s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (m, label, url) => makeLink(url, label));
+        s = s.replace(/&lt;((?:https?:\/\/|mailto:)[^\s&<>]+(?:&amp;[^\s&<>]+)*)&gt;/gi, (m, url) => makeLink(url, url, true));
+        s = s.replace(
+          /(^|[\s(>\[|*]|&quot;|&#39;|&lt;)((?:https?:\/\/|www\.|[a-zA-Z0-9-]{2,}(?:\.[a-zA-Z0-9-]+)*\.(?:gov\.in|nic\.in|ac\.in|edu\.in|org\.in|res\.in|co\.in|gov|edu|org)(?=\b|[\/:?#]))(?:[^\s<>()\[\]]|\([^\s<>()]*\))*)/gi,
+          (m, lead, candidate) => {
+            const [url, tail] = splitUrlTail(candidate);
+            if (!url) return m;
+            return lead + makeLink(url, url, true) + tail;
+          }
+        );
         s = s
           // ==key phrase== -> soft highlighter mark. The markers must not touch a space on the inside
           // or a letter on the outside, so "a == b" and "x==y" are never turned into highlights.
@@ -1410,29 +1457,8 @@
       return response;
     }
 
-    // Render live source pills (when used) and keep the newest answer scrolled into view.
+    // Keep the newest answer scrolled into view (no source pill bar).
     function renderExtras(container, data) {
-      const sources = data && Array.isArray(data.sources) ? data.sources : [];
-      if (sources.length) {
-        const wrap = document.createElement("div");
-        wrap.className = "tb-sources";
-        const label = document.createElement("span");
-        label.className = "tb-sources-label";
-        label.textContent = "Sources";
-        wrap.appendChild(label);
-        sources.forEach((src) => {
-          const href = src && safeHref(src.url);
-          if (!href || !src.title) return;
-          const a = document.createElement("a");
-          a.className = "tb-source-chip";
-          a.href = href;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.textContent = src.title;
-          wrap.appendChild(a);
-        });
-        if (wrap.children.length > 1) container.appendChild(wrap);
-      }
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
@@ -1561,7 +1587,6 @@
                   source: "ai_fallback",
                   model: aiData.model || "llama-3.1-8b",
                   tool_used: "ai",
-                  sources: Array.isArray(aiData.sources) ? aiData.sources : [],
                   suggestions: data.suggestions || [],
                   matched_question: null,
                   tokens_generated: 0,
@@ -2324,7 +2349,6 @@
         role: "assistant", text: text,
         data: { tool_used: data.tool_used || null, source: data.source || null,
                 matched_question: typeof data.matched_question === "string" ? data.matched_question : null,
-                sources: Array.isArray(data.sources) ? data.sources.slice(0, 5) : [],
                 suggestions: Array.isArray(data.suggestions) ? data.suggestions.slice(0, 5) : [] },
       });
       conv.messages = conv.messages.slice(-MAX_MESSAGES);

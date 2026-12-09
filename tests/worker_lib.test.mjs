@@ -216,7 +216,7 @@ test("worker.js end to end: chain, shift, cache, scope, temperature", async () =
   const pmOut = await ask("age of pm of india and dob", [], "Indian Governance");
   assert.ok(searched.includes("Prime Minister of India"));
   assert.ok(seen.input.messages[0].content.includes('Wikipedia - "Prime Minister of India"'));
-  assert.ok(Array.isArray(pmOut.sources) && pmOut.sources.some((s) => s.title === "Prime Minister of India" && s.url.includes("wikipedia.org/wiki/Prime_Minister_of_India")));
+  assert.equal(pmOut.sources, undefined);
 
   // Coding keeps a slightly higher temperature.
   await ask("write a python function to reverse a list", [], "Python & DSA");
@@ -378,4 +378,40 @@ test("worker.js security: AI_LIMITER binding blocks over-limit callers; /keepali
   } finally {
     globalThis.fetch = prevFetch;
   }
+});
+
+import fs from "node:fs";
+import vm from "node:vm";
+
+test("web/index.html renders all valid links cleanly and removes sources bar", () => {
+  const html = fs.readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+  const start = html.indexOf("function escapeHTML(");
+  const end = html.indexOf("// ---------- File artifacts");
+  assert.ok(start > 0 && end > start, "markdown renderer block should exist");
+  const ctx = { URL, window: { location: { origin: "https://tiny-brain.working-ai.workers.dev" } } };
+  vm.runInNewContext(html.slice(start, end), ctx);
+
+  // safeHref normalizes domains, allows http/https/mailto, blocks dangerous/relative links
+  assert.equal(ctx.safeHref("https://pgportal.gov.in"), "https://pgportal.gov.in/");
+  assert.equal(ctx.safeHref("cybercrime.gov.in"), "https://cybercrime.gov.in/");
+  assert.equal(ctx.safeHref("www.incometax.gov.in"), "https://www.incometax.gov.in/");
+  assert.equal(ctx.safeHref("http://localhost:8000/health"), "http://localhost:8000/health");
+  assert.equal(ctx.safeHref("mailto:help@india.gov.in"), "mailto:help@india.gov.in");
+  assert.equal(ctx.safeHref("javascript:alert(1)"), null);
+  assert.equal(ctx.safeHref("/relative/path"), null);
+
+  // Markdown links, autolinks, bare URLs, and official domains all become clickable anchors
+  const rendered = ctx.renderMarkdownToHTML(
+    "Visit [CPGRAMS](https://pgportal.gov.in), <https://uidai.gov.in>, cybercrime.gov.in. " +
+    "See https://en.wikipedia.org/wiki/Python_(programming_language) or www.india.gov.in, plus app.py."
+  );
+  assert.ok(rendered.includes('href="https://pgportal.gov.in/" target="_blank" rel="noopener noreferrer" class="tb-link">CPGRAMS</a>'));
+  assert.ok(rendered.includes('href="https://uidai.gov.in/" target="_blank" rel="noopener noreferrer" class="tb-link">https://uidai.gov.in</a>'));
+  assert.ok(rendered.includes('href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" class="tb-link">cybercrime.gov.in</a>.'));
+  assert.ok(rendered.includes('href="https://en.wikipedia.org/wiki/Python_(programming_language)"'));
+  assert.ok(rendered.includes('href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer" class="tb-link">www.india.gov.in</a>,'));
+  // Plain source filenames are NOT wrapped as links
+  assert.ok(!rendered.includes('href="https://app.py"'));
+  // Sources pill bar is gone
+  assert.ok(!html.includes('wrap.className = "tb-sources"'));
 });
