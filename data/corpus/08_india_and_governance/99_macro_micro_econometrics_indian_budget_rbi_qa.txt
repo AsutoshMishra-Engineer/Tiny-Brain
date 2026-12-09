@@ -1,0 +1,1126 @@
+# Honours and M.A. economics Q&A: advanced micro, macro models, econometrics, RBI policy, Union Budget, BoP and exchange rates.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: What does the Slutsky equation say about a price change in consumer theory?
+Tiny Brain: The Slutsky equation splits the total effect of a price change on demand into a substitution effect and an income effect. In symbols, dx/dp = (dx/dp with compensated income) - x times dx/dm, where m is money income.
+
+Human: How is the Slutsky substitution effect different from the Hicksian substitution effect?
+Tiny Brain: Slutsky compensation gives the consumer enough income to buy the old bundle at new prices, so purchasing power is held constant. Hicks compensation gives just enough income to stay on the original indifference curve, so utility is held constant.
+
+Human: Why is the Hicksian compensated demand curve always downward sloping?
+Tiny Brain: Hicksian demand only captures the substitution effect, and with convex preferences the substitution effect is always negative. So a higher price always lowers compensated quantity demanded, with no income effect to reverse it.
+
+Human: How do you show the Hicks decomposition on an indifference curve diagram?
+Tiny Brain: After a price fall, draw a compensating budget line parallel to the new budget line but tangent to the old indifference curve. The move along the old curve is the substitution effect, and the shift from that point to the final tangency on the higher curve is the income effect.
+
+Human: For a normal good, do income and substitution effects reinforce each other when price falls?
+Tiny Brain: Yes, when the price of a normal good falls, the substitution effect raises demand and the higher real income also raises demand. Both effects push quantity up, so the demand curve slopes downward.
+
+Human: What happens to income and substitution effects for an inferior good that is not Giffen?
+Tiny Brain: For an ordinary inferior good, the income effect works against the substitution effect but is weaker. Quantity still rises when price falls, so demand still slopes downward.
+
+Human: What precise condition on income and substitution effects creates a Giffen good?
+Tiny Brain: A Giffen good must be strongly inferior so that its negative income effect is larger than the substitution effect. It also usually takes up a big share of the budget, so a price change has a large effect on real income.
+
+Human: What did the Jensen and Miller study find about rice in China as a Giffen good?
+Tiny Brain: Jensen and Miller (2008) found that very poor households in Hunan bought more rice when its price rose under a subsidy experiment. Rice was their cheapest calorie source, so a higher price forced them to cut costlier foods like meat and buy more rice.
+
+Human: Can a Giffen good exist under perfect competition at the market level in practice?
+Tiny Brain: In theory market demand could slope upward if many buyers treat the good as Giffen, but it is very rare in real data. Most claimed Indian examples, like coarse grains for the very poor, are debated and hard to prove.
+
+Human: What is the weak axiom of revealed preference?
+Tiny Brain: The weak axiom (WARP) says if bundle A is chosen when B was affordable, then B should never be chosen when A is affordable. It tests whether observed choices are consistent without needing to know the utility function.
+
+Human: How is the strong axiom of revealed preference different from the weak axiom?
+Tiny Brain: The strong axiom (SARP) applies the consistency rule to chains of choices, so if A is revealed preferred to B and B to C, then C cannot be revealed preferred to A. SARP rules out cycles of any length, while WARP only rules out direct two-bundle reversals.
+
+Human: Who developed revealed preference theory and why was it important?
+Tiny Brain: Paul Samuelson developed revealed preference theory in 1938. It let economists derive demand theory from observed choices instead of unobservable utility, and Houthakker later extended it with the strong axiom.
+
+Human: How does revealed preference prove that the substitution effect is negative?
+Tiny Brain: Using Slutsky compensation, the consumer can still afford the old bundle at new prices, so by WARP the new choice cannot involve buying more of the good whose price rose. Hence the compensated quantity moves opposite to price.
+
+Human: How is consumer surplus measured on a demand curve?
+Tiny Brain: Consumer surplus is the area below the demand curve and above the market price, up to the quantity bought. It shows the gap between what buyers were willing to pay and what they actually paid.
+
+Human: What is producer surplus and how does it relate to profit?
+Tiny Brain: Producer surplus is the area above the supply curve and below the price, so it is revenue minus total variable cost. In the short run it equals profit plus fixed cost, so it is larger than profit.
+
+Human: What are compensating variation and equivalent variation in welfare analysis?
+Tiny Brain: Compensating variation is the income change needed after a price change to bring the consumer back to the old utility level. Equivalent variation is the income change at old prices that would give the same utility change as the price change.
+
+Human: When are consumer surplus, compensating variation and equivalent variation equal?
+Tiny Brain: They are equal when the income effect is zero, as with quasilinear utility. For normal goods with a price fall, CV is smaller than consumer surplus, which is smaller than EV.
+
+Human: What is deadweight loss and how is it shown with a tax?
+Tiny Brain: Deadweight loss is the total surplus lost because a tax or distortion stops trades that would benefit both sides. It is the triangle between demand and supply curves over the units no longer traded.
+
+Human: Why does the deadweight loss of a tax rise with the square of the tax rate?
+Tiny Brain: The deadweight loss triangle has a base and height that both grow with the tax, so its area grows roughly with the tax squared. Doubling a tax roughly quadruples the efficiency loss, which favours broad bases with low rates.
+
+Human: What are the key properties of a Cobb-Douglas production function?
+Tiny Brain: For Q = A L^alpha K^beta, alpha and beta are the output elasticities of labour and capital. The elasticity of substitution is always 1, and returns to scale depend on whether alpha plus beta is greater than, equal to, or less than 1.
+
+Human: Why do input shares equal exponents in a Cobb-Douglas production function under competition?
+Tiny Brain: Under perfect competition each input earns its marginal product, and for Cobb-Douglas the marginal product of labour times L divided by Q equals alpha. So labour gets share alpha of output and capital gets share beta, if returns to scale are constant.
+
+Human: How do you find the marginal product of labour from a Cobb-Douglas function?
+Tiny Brain: Differentiate Q = A L^alpha K^beta with respect to L to get MPL = alpha A L^(alpha-1) K^beta, which equals alpha Q/L. MPL falls as L rises if alpha is below 1, showing diminishing returns.
+
+Human: What is an isoquant and why is it convex to the origin?
+Tiny Brain: An isoquant shows all combinations of labour and capital that give the same output. It is convex because of diminishing MRTS, meaning a firm gives up less and less capital for each extra unit of labour.
+
+Human: What is the marginal rate of technical substitution between labour and capital?
+Tiny Brain: MRTS of labour for capital is the amount of capital a firm can give up for one more unit of labour while keeping output constant. It equals the slope of the isoquant and the ratio MPL/MPK.
+
+Human: What is the cost minimising condition for a firm using isoquants and isocost lines?
+Tiny Brain: The firm picks the point where the isoquant is tangent to the lowest isocost line. There MRTS equals the input price ratio w/r, so MPL/w equals MPK/r.
+
+Human: What is the elasticity of substitution in production?
+Tiny Brain: It is the percentage change in the capital-labour ratio divided by the percentage change in MRTS. It shows how easily a firm swaps one input for another, being zero for Leontief, one for Cobb-Douglas and infinite for perfect substitutes.
+
+Human: What is a CES production function and how does it relate to Cobb-Douglas?
+Tiny Brain: A constant elasticity of substitution (CES) function has a fixed elasticity of substitution sigma that can take any positive value. Cobb-Douglas is the special case with sigma equal to 1, and Leontief is the limit as sigma goes to 0.
+
+Human: What does a Leontief fixed proportions production function look like?
+Tiny Brain: Leontief production is Q = min(aL, bK), so inputs must be used in a fixed ratio. Its isoquants are L-shaped, and adding only one input beyond the corner adds nothing to output.
+
+Human: How do returns to scale differ from returns to a variable factor?
+Tiny Brain: Returns to scale ask what happens when all inputs rise in the same proportion, a long-run idea. Returns to a factor ask what happens when one input rises with others fixed, a short-run idea behind diminishing marginal returns.
+
+Human: What is the difference between economies of scale and economies of scope?
+Tiny Brain: Economies of scale mean average cost falls as output of one product rises. Economies of scope mean producing two products together is cheaper than producing them separately, like an Indian dairy cooperative making milk, ghee and paneer from shared collection networks.
+
+Human: What are internal and external economies of scale with examples?
+Tiny Brain: Internal economies come from a firm's own growth, such as bulk buying or better machines. External economies come from industry growth in a region, such as the skilled labour and suppliers that help IT firms in Bengaluru.
+
+Human: What is minimum efficient scale in industrial economics?
+Tiny Brain: Minimum efficient scale is the smallest output at which long-run average cost reaches its lowest level. If it is large relative to market demand, only a few firms can survive, which leads to concentrated markets.
+
+Human: Why is the long-run average cost curve called an envelope curve?
+Tiny Brain: The LRAC curve touches each short-run average cost curve at one point and lies below or on all of them. It wraps around the SRAC family because in the long run the firm can pick the best plant size for every output.
+
+Human: What is first-degree or perfect price discrimination?
+Tiny Brain: Under first-degree discrimination, the seller charges each buyer exactly their maximum willingness to pay. The seller captures all consumer surplus and output equals the efficient competitive level, so there is no deadweight loss.
+
+Human: What is second-degree price discrimination with an Indian example?
+Tiny Brain: Second-degree discrimination charges different prices for different quantities or versions, and buyers sort themselves. Examples include bulk discounts, mobile data packs with lower per-GB rates for bigger plans, and electricity slab tariffs.
+
+Human: What is third-degree price discrimination and when is it profitable?
+Tiny Brain: Third-degree discrimination charges different prices to separate groups, such as student and senior citizen discounts on Indian Railways. It is profitable when groups have different demand elasticities and resale between groups is not possible.
+
+Human: In third-degree price discrimination, which market gets the higher price?
+Tiny Brain: The monopolist sets marginal revenue equal across markets and equal to marginal cost. The market with less elastic demand gets the higher price, following the inverse elasticity rule.
+
+Human: What is the Lerner index of monopoly power?
+Tiny Brain: The Lerner index is (P - MC)/P, showing how far price is above marginal cost. For a profit maximising monopolist it equals 1 divided by the absolute value of demand elasticity.
+
+Human: Why does a monopolist never produce on the inelastic part of the demand curve?
+Tiny Brain: On the inelastic part, marginal revenue is negative, so cutting output would raise revenue and lower cost. Since MR must equal positive MC at the optimum, the monopolist always operates where demand is elastic.
+
+Human: What is a two-part tariff in pricing theory?
+Tiny Brain: A two-part tariff charges a fixed entry fee plus a per-unit price, like a club membership plus per-game charges. The firm can set the unit price near marginal cost and capture consumer surplus through the fee.
+
+Human: What happens to a monopolistically competitive firm in the long run?
+Tiny Brain: Entry of new firms shifts each firm's demand curve left until it is tangent to the average cost curve. Firms earn zero economic profit, which is Chamberlin's tangency solution.
+
+Human: What is excess capacity in monopolistic competition?
+Tiny Brain: In the long run, the firm produces on the falling part of its average cost curve, below the output with minimum average cost. The gap between actual output and minimum cost output is excess capacity, the price of product variety.
+
+Human: Why is monopolistic competition considered inefficient despite zero profits?
+Tiny Brain: Price is above marginal cost, so some trades that buyers value above cost do not happen. Firms also have excess capacity, though consumers gain from variety like many restaurant or soap brands.
+
+Human: How does the Cournot duopoly model work?
+Tiny Brain: In Cournot, two firms choose quantities at the same time, each taking the other's output as given. The equilibrium is where the reaction functions cross, which is a Nash equilibrium in quantities.
+
+Human: What are the Cournot equilibrium quantities with linear demand and equal costs?
+Tiny Brain: With demand P = a - bQ and constant marginal cost c, each firm produces (a - c)/(3b). Total output is two-thirds of the competitive output, which is more than monopoly but less than competition.
+
+Human: What happens to Cournot equilibrium as the number of firms increases?
+Tiny Brain: With n identical Cournot firms, total output is n/(n+1) of the competitive level. As n grows large, price approaches marginal cost, so the outcome approaches perfect competition.
+
+Human: How does the Bertrand model of oligopoly differ from Cournot?
+Tiny Brain: In Bertrand, firms compete by setting prices instead of quantities. With identical products and equal constant costs, they undercut each other until price equals marginal cost.
+
+Human: What is the Bertrand paradox?
+Tiny Brain: The Bertrand paradox is that just two firms selling identical goods drive price down to marginal cost, the competitive result. It is resolved by adding capacity limits, product differentiation or repeated interaction.
+
+Human: How does the Stackelberg leader-follower model work?
+Tiny Brain: In Stackelberg, a leader picks its quantity first and the follower then responds using its reaction function. The leader anticipates this response and chooses a larger output than in Cournot.
+
+Human: What are Stackelberg outputs with linear demand and equal costs?
+Tiny Brain: With P = a - bQ and cost c, the leader produces (a - c)/(2b) and the follower produces (a - c)/(4b). The leader earns more than in Cournot, showing a first-mover advantage.
+
+Human: What is Sweezy's kinked demand curve model?
+Tiny Brain: Sweezy argued that rivals match price cuts but ignore price rises, so demand is elastic above the current price and inelastic below it. This creates a kink in demand and explains why oligopoly prices can stay sticky.
+
+Human: Why does the kinked demand curve create a gap in marginal revenue?
+Tiny Brain: The two demand segments have different slopes, so the MR curve jumps down at the kink output. Marginal cost can shift up or down within this gap without changing the profit maximising price or output.
+
+Human: What is a common criticism of the kinked demand curve model?
+Tiny Brain: The model explains why price stays at the kink but not how the kink price was set in the first place. Empirical studies, starting with Stigler, also found that rivals often do follow price rises.
+
+Human: Why are cartels unstable even when they raise joint profits?
+Tiny Brain: Each member gains by secretly producing more than its quota at the high cartel price. This cheating incentive makes cartels like OPEC hard to sustain without monitoring and punishment.
+
+Human: How does the Competition Commission of India deal with cartels?
+Tiny Brain: Under Section 3 of the Competition Act 2002, the CCI can penalise cartels up to three times their profit or 10 percent of turnover, whichever is higher. It has fined cement makers and others for coordinated pricing and output.
+
+Human: What is the leniency programme under Indian competition law?
+Tiny Brain: The leniency programme lets a cartel member who first reports the cartel and gives full evidence get a large cut in penalty. It encourages members to break ranks, which makes cartels less stable.
+
+Human: What is price leadership in oligopoly?
+Tiny Brain: In price leadership, one firm, often the largest or lowest cost, sets the price and others follow. It is a form of tacit collusion that can happen without a formal agreement.
+
+Human: What is a dominant strategy in game theory with an example?
+Tiny Brain: A dominant strategy is one that gives a player a better payoff than any other strategy whatever the rival does. In the prisoners dilemma, confessing is dominant for each prisoner.
+
+Human: How is a dominant strategy equilibrium different from a Nash equilibrium?
+Tiny Brain: In a dominant strategy equilibrium every player uses a strategy that is best against all rival choices. A Nash equilibrium only needs each strategy to be best against the others' actual choices, so every dominant strategy equilibrium is Nash but not the reverse.
+
+Human: How do you find a pure strategy Nash equilibrium in a payoff matrix?
+Tiny Brain: For each rival strategy, mark the player's best response payoff, and do the same for the other player. Any cell where both payoffs are marked is a pure strategy Nash equilibrium.
+
+Human: What is a mixed strategy Nash equilibrium?
+Tiny Brain: In a mixed strategy, a player randomises over actions with set probabilities. In equilibrium each player picks probabilities that make the rival indifferent between their actions, as in matching pennies or penalty kicks.
+
+Human: Why does the prisoners dilemma lead to a bad outcome for both players?
+Tiny Brain: Each player has a dominant strategy to defect, so both defect even though both cooperating would make them better off. Individual rationality leads to a result that is not Pareto efficient.
+
+Human: How does the prisoners dilemma explain price wars between Indian telecom firms?
+Tiny Brain: Each operator gains by cutting tariffs if rivals keep prices high, so cutting is the dominant move. When all cut, as after 2016, all earn lower profits than if they had kept prices higher.
+
+Human: Can cooperation be sustained in a repeated prisoners dilemma?
+Tiny Brain: In an infinitely repeated game, players can cooperate by threatening to punish defection in future rounds. This works if players are patient enough, meaning the discount factor is high, as the folk theorem shows.
+
+Human: What is the tit-for-tat strategy in repeated games?
+Tiny Brain: Tit-for-tat cooperates in the first round and then copies what the rival did in the previous round. Axelrod's tournaments found it did very well because it is nice, retaliatory, forgiving and clear.
+
+Human: What is a grim trigger strategy?
+Tiny Brain: A grim trigger strategy cooperates until the rival defects once, then defects forever. It is the harshest punishment and supports cooperation when the discount factor is above a critical level.
+
+Human: Why does cooperation unravel in a finitely repeated prisoners dilemma?
+Tiny Brain: In the last round there is no future punishment, so both defect, and by backward induction they also defect in every earlier round. Cooperation needs an uncertain or infinite horizon.
+
+Human: What is backward induction and subgame perfect equilibrium?
+Tiny Brain: Backward induction solves a sequential game by working from the last move to the first. A subgame perfect equilibrium is a Nash equilibrium that is also Nash in every subgame, which removes non-credible threats.
+
+Human: What is a non-credible threat in an entry deterrence game?
+Tiny Brain: An incumbent may threaten a price war if a rival enters, but if fighting lowers its own profit after entry, it will not carry it out. Subgame perfection rules out such threats, so the entrant enters.
+
+Human: What is the battle of the sexes game in game theory?
+Tiny Brain: It is a coordination game where two players want to be together but prefer different activities. It has two pure strategy Nash equilibria and one mixed one, showing coordination problems.
+
+Human: What is Pareto efficiency in welfare economics?
+Tiny Brain: An allocation is Pareto efficient if no one can be made better off without making someone else worse off. It says nothing about fairness, so a very unequal allocation can still be Pareto efficient.
+
+Human: What does the Edgeworth box show in exchange theory?
+Tiny Brain: The Edgeworth box shows all ways to split fixed amounts of two goods between two people. The contract curve joins points where their indifference curves are tangent, which are the Pareto efficient allocations.
+
+Human: What is the first fundamental theorem of welfare economics?
+Tiny Brain: It says every competitive equilibrium is Pareto efficient, given complete markets, no externalities and perfect information. It is the formal version of Adam Smith's invisible hand.
+
+Human: What is the second fundamental theorem of welfare economics?
+Tiny Brain: It says any Pareto efficient allocation can be reached as a competitive equilibrium after suitable lump-sum transfers, if preferences and technology are convex. It separates efficiency from equity in policy design.
+
+Human: What are the three marginal conditions for Pareto optimality?
+Tiny Brain: Efficiency in exchange needs equal MRS for all consumers, and efficiency in production needs equal MRTS across all firms. Overall efficiency needs the marginal rate of transformation to equal the common MRS.
+
+Human: What is Arrow's impossibility theorem?
+Tiny Brain: Arrow showed that no voting rule can turn individual rankings of three or more options into a social ranking that meets a few fair conditions together. These include unrestricted domain, Pareto, independence of irrelevant alternatives and non-dictatorship.
+
+Human: What is Amartya Sen's contribution to welfare economics?
+Tiny Brain: Sen developed the capability approach, judging welfare by what people are able to do and be, not just income. He also worked on social choice, famines and poverty measures, and won the Nobel Prize in 1998.
+
+Human: What is a negative production externality with an Indian example?
+Tiny Brain: A negative production externality happens when a firm's output imposes costs on others that it does not pay. Stubble burning in Punjab and Haryana harms air quality in Delhi, so the social cost is higher than the farmer's private cost.
+
+Human: Why does a negative externality lead to overproduction in a free market?
+Tiny Brain: Producers set price equal to private marginal cost, which is below the social marginal cost. So the market output is larger than the socially efficient output, causing a deadweight loss.
+
+Human: What is a positive consumption externality and how should it be corrected?
+Tiny Brain: A positive consumption externality occurs when using a good benefits others, like vaccination reducing disease spread. The market underconsumes it, so a subsidy or free provision can raise use to the efficient level.
+
+Human: What is a Pigouvian tax?
+Tiny Brain: A Pigouvian tax equals the marginal external cost at the efficient output, so the polluter pays the full social cost. Examples include carbon taxes and the old coal cess in India.
+
+Human: What does the Coase theorem state?
+Tiny Brain: The Coase theorem says that if property rights are clear and bargaining costs are zero, parties will negotiate to the efficient outcome whoever holds the rights. The rights only change who pays whom.
+
+Human: Why does the Coase theorem often fail in real pollution problems?
+Tiny Brain: Real problems involve many affected people, high transaction costs, unclear rights and free riding. Bargaining between one factory and lakhs of city residents is impractical, so regulation or taxes are used instead.
+
+Human: What are the two defining features of a pure public good?
+Tiny Brain: A pure public good is non-rival, so one person's use does not reduce what others get, and non-excludable, so people cannot be stopped from using it. National defence and street lighting are standard examples.
+
+Human: What is the free rider problem with public goods?
+Tiny Brain: Since people cannot be excluded, each person has an incentive to enjoy the good without paying. Private markets then underprovide the good, so governments fund it through taxes.
+
+Human: What is the Samuelson condition for efficient provision of a public good?
+Tiny Brain: The efficient amount of a public good is where the sum of all individuals' marginal benefits equals marginal cost. Demand curves are added vertically for public goods, unlike horizontal addition for private goods.
+
+Human: What are club goods and common pool resources?
+Tiny Brain: Club goods are excludable but non-rival, like a cable TV channel or toll road with little traffic. Common pool resources are rival but non-excludable, like groundwater or fish stocks.
+
+Human: What is the tragedy of the commons with an Indian example?
+Tiny Brain: The tragedy of the commons is the overuse of a shared resource because each user ignores the cost to others. Groundwater depletion in Punjab, worsened by free farm electricity, is a common example.
+
+Human: What did Elinor Ostrom show about managing common resources?
+Tiny Brain: Ostrom showed that local communities can manage commons well through their own rules, monitoring and sanctions without privatisation or state control. Indian van panchayats and village irrigation groups are cited examples.
+
+Human: What are the main sources of market failure?
+Tiny Brain: Markets fail with externalities, public goods, market power, asymmetric information and incomplete markets. In these cases the free market outcome is not Pareto efficient.
+
+Human: What is government failure in public economics?
+Tiny Brain: Government failure happens when state action makes resource use worse, due to poor information, rent seeking, lobbying or bureaucratic incentives. It means market failure alone does not prove that intervention will help.
+
+Human: What is adverse selection and Akerlof's market for lemons?
+Tiny Brain: Adverse selection arises when one side knows more about quality before a deal. In Akerlof's used car market, buyers pay only an average price, so good car owners leave and only lemons remain.
+
+Human: How does adverse selection affect health insurance markets?
+Tiny Brain: People who know they are less healthy are more likely to buy insurance, which raises claims and premiums. Healthy people then drop out, and schemes like mandatory group cover or Ayushman Bharat help by pooling everyone.
+
+Human: What is moral hazard and how does it differ from adverse selection?
+Tiny Brain: Moral hazard is hidden action after a contract, when an insured person takes less care because losses are covered. Adverse selection is hidden information before the contract about type or quality.
+
+Human: How do insurers reduce moral hazard?
+Tiny Brain: Insurers use deductibles, co-payments and no-claim bonuses so the insured still bears part of any loss. Motor insurance in India uses no-claim bonus discounts for this reason.
+
+Human: Why are bank bailouts and loan waivers linked to moral hazard?
+Tiny Brain: If banks or borrowers expect to be rescued, they may take more risk or repay less. Repeated farm loan waivers can weaken repayment culture, which is a moral hazard concern.
+
+Human: What is Spence's job market signalling model?
+Tiny Brain: Spence showed that workers can signal high ability by getting education, because it is less costly for able workers to earn a degree. Employers then pay more to graduates even if education does not raise productivity.
+
+Human: What is the difference between signalling and screening?
+Tiny Brain: In signalling, the informed party acts first to reveal its type, like a firm offering a long warranty. In screening, the uninformed party designs choices that make types sort themselves, like an insurer offering plans with different deductibles.
+
+Human: What is the principal-agent problem?
+Tiny Brain: The principal-agent problem arises when an agent acting for a principal has different goals and hidden actions. Examples are shareholders and managers, or a landlord and a sharecropper.
+
+Human: What is efficiency wage theory?
+Tiny Brain: Efficiency wage theory says firms pay above market wages to raise effort, cut turnover and attract better workers. It can explain why wages do not fall to clear the labour market, creating involuntary unemployment.
+
+Human: What is credit rationing in the Stiglitz-Weiss model?
+Tiny Brain: Banks may refuse to lend at higher interest rates because high rates attract riskier borrowers and push borrowers into risky projects. So some borrowers cannot get loans at any rate, which is common for small firms in India.
+
+Human: How does microfinance group lending solve information problems?
+Tiny Brain: In joint liability groups, members are responsible for each other's loans, so they pick reliable partners and monitor each other. This uses local information to reduce adverse selection and moral hazard.
+
+Human: What is a corner solution in consumer choice?
+Tiny Brain: A corner solution happens when the best bundle has zero of one good, so the indifference curve is not tangent to the budget line. It often occurs with perfect substitutes or when one good gives very low marginal utility per rupee.
+
+Human: What are the properties of an expenditure function?
+Tiny Brain: The expenditure function gives the minimum spending needed to reach a utility level at given prices. It is increasing and concave in prices, homogeneous of degree one in prices, and its price derivative gives Hicksian demand by Shephard's lemma.
+
+Human: What does Roy's identity give in consumer theory?
+Tiny Brain: Roy's identity recovers Marshallian demand from the indirect utility function. Demand for good i equals minus the derivative of indirect utility with respect to its price, divided by the derivative with respect to income.
+
+Human: What is duality in consumer theory?
+Tiny Brain: Duality means utility maximisation subject to a budget and expenditure minimisation subject to a utility level give linked answers. Marshallian and Hicksian demands meet at the same bundle when income equals minimum expenditure.
+
+Human: What is the difference between Marshallian and Hicksian demand functions?
+Tiny Brain: Marshallian demand depends on prices and money income and comes from utility maximisation. Hicksian demand depends on prices and a fixed utility level and comes from expenditure minimisation.
+
+Human: What is an Engel curve?
+Tiny Brain: An Engel curve shows how the quantity demanded of a good changes with income, holding prices fixed. It slopes up for normal goods and bends backward for inferior goods.
+
+Human: What is Engel's law about food spending?
+Tiny Brain: Engel's law says the share of income spent on food falls as income rises, even if total food spending rises. NSSO data show food's share in Indian household spending has fallen over decades.
+
+Human: What is the backward bending labour supply curve?
+Tiny Brain: At low wages, a higher wage raises hours worked because the substitution effect dominates. At high wages, the income effect may dominate and people choose more leisure, so labour supply bends backward.
+
+Human: What is monopsony in labour markets?
+Tiny Brain: Monopsony is a market with a single buyer of labour, such as one large employer in a mining town. The firm pays a wage below the marginal revenue product and hires fewer workers than a competitive market.
+
+Human: Why can a minimum wage raise employment under monopsony?
+Tiny Brain: A monopsonist restricts hiring to keep wages low. A minimum wage set between the monopsony wage and the competitive wage makes extra hiring cheaper at the margin, so both wages and jobs can rise.
+
+Human: What is contestable market theory?
+Tiny Brain: Baumol's contestable market theory says if entry and exit are free and costless, even one firm will price near average cost to avoid hit-and-run entry. Threat of entry, not the number of firms, disciplines prices.
+
+Human: What is limit pricing by an incumbent firm?
+Tiny Brain: Limit pricing means an incumbent sets price low enough that a new entrant could not make a profit. The incumbent gives up some short-run profit to keep rivals out.
+
+Human: What is predatory pricing and how is it treated under Indian law?
+Tiny Brain: Predatory pricing means selling below cost to drive rivals out and later raise prices. It is an abuse of dominant position under Section 4 of the Competition Act 2002.
+
+Human: What is the Herfindahl-Hirschman Index of market concentration?
+Tiny Brain: The HHI is the sum of the squared market shares of all firms in a market, using percentage shares. It ranges up to 10000 for pure monopoly, and higher values mean more concentration.
+
+Human: What is the concentration ratio in industrial organisation?
+Tiny Brain: The n-firm concentration ratio is the combined market share of the largest n firms, such as CR4 for the top four. It is simple but ignores how shares are spread among those firms, unlike the HHI.
+
+Human: What is X-inefficiency?
+Tiny Brain: X-inefficiency, a term from Leibenstein, is when a firm does not produce at the lowest possible cost because of weak competitive pressure. Protected monopolies and some loss-making public enterprises show it.
+
+Human: What is the shutdown condition for a competitive firm in the short run?
+Tiny Brain: A competitive firm shuts down in the short run if price falls below minimum average variable cost. Above that, it keeps producing even with a loss, since revenue still covers variable cost and part of fixed cost.
+
+Human: Why is the short-run supply curve of a competitive firm its marginal cost curve above AVC?
+Tiny Brain: A competitive firm produces where price equals marginal cost, so for each price the MC curve gives output. Below minimum AVC it produces nothing, so only the MC section above AVC is the supply curve.
+
+Human: What is the difference between accounting profit and economic profit?
+Tiny Brain: Accounting profit is revenue minus explicit costs. Economic profit also subtracts implicit costs such as the owner's foregone salary and return on own capital, so zero economic profit is a normal return.
+
+Human: What is economic rent and quasi-rent?
+Tiny Brain: Economic rent is any payment to a factor above what is needed to keep it in its current use, like a film star's earnings beyond their next best job. Quasi-rent is a short-run return to fixed factors above their variable cost, which disappears in the long run.
+
+Human: How is the IS curve derived from the goods market?
+Tiny Brain: The IS curve shows combinations of interest rate and output where planned spending equals output. A lower interest rate raises investment, which raises output through the multiplier, so IS slopes downward.
+
+Human: How is the LM curve derived from the money market?
+Tiny Brain: The LM curve shows combinations of interest rate and output where money demand equals a fixed real money supply. Higher output raises money demand, so the interest rate must rise to clear the market, making LM slope upward.
+
+Human: What determines the slope of the IS curve?
+Tiny Brain: IS is flatter when investment is more sensitive to the interest rate and when the multiplier is larger. If investment barely responds to interest rates, IS becomes steep.
+
+Human: What determines the slope of the LM curve?
+Tiny Brain: LM is flatter when money demand is very sensitive to the interest rate and steeper when money demand responds strongly to income. In a liquidity trap LM is flat, and in the classical case it is vertical.
+
+Human: What shifts the IS curve to the right?
+Tiny Brain: Higher government spending, lower taxes, higher autonomous consumption or investment, and higher exports all shift IS right. Each raises planned spending at every interest rate.
+
+Human: What shifts the LM curve to the right?
+Tiny Brain: An increase in money supply or a fall in the price level raises real money balances and shifts LM right. A rise in money demand at each income level shifts it left.
+
+Human: How does expansionary fiscal policy work in the IS-LM model?
+Tiny Brain: Higher government spending shifts IS right, raising both output and the interest rate. The higher rate reduces some private investment, so output rises by less than the simple multiplier suggests.
+
+Human: How does expansionary monetary policy work in the IS-LM model?
+Tiny Brain: A higher money supply shifts LM right, lowering the interest rate. Lower rates raise investment, so output rises along the IS curve.
+
+Human: What is the liquidity trap in Keynesian theory?
+Tiny Brain: A liquidity trap occurs when interest rates are so low that people will hold any extra money instead of bonds. The LM curve becomes flat, so monetary policy cannot lower rates or raise output, as in Japan in the 1990s.
+
+Human: Why is fiscal policy very powerful in a liquidity trap?
+Tiny Brain: With a flat LM curve, a rightward IS shift does not raise interest rates. There is no crowding out, so output rises by the full multiplier.
+
+Human: What is crowding out in macroeconomics?
+Tiny Brain: Crowding out is the fall in private investment caused by higher interest rates when the government borrows more. Large fiscal deficits in India are said to crowd out private borrowers from the bond market.
+
+Human: When is crowding out complete and when is it zero in IS-LM?
+Tiny Brain: Crowding out is complete when LM is vertical, so higher government spending only raises the interest rate. It is zero when LM is horizontal, as in a liquidity trap.
+
+Human: What is the policy mix in IS-LM analysis?
+Tiny Brain: The policy mix is the combination of fiscal and monetary policy used together. For example, a fiscal expansion with a monetary expansion can raise output without raising interest rates.
+
+Human: How is the aggregate demand curve derived from IS-LM?
+Tiny Brain: A lower price level raises real money balances and shifts LM right, which lowers interest rates and raises output. Plotting the price level against these outputs gives a downward sloping AD curve.
+
+Human: What are the reasons the aggregate demand curve slopes downward?
+Tiny Brain: The main reasons are the Keynes interest rate effect, the Pigou wealth effect and the open economy exchange rate effect. A lower price level raises real balances, lowers interest rates and makes exports cheaper.
+
+Human: What is the Pigou effect or real balance effect?
+Tiny Brain: The Pigou effect says a fall in prices raises the real value of money holdings, making people feel richer and spend more. Pigou used it to argue that a liquidity trap cannot trap an economy forever.
+
+Human: Why is the short-run aggregate supply curve upward sloping?
+Tiny Brain: In the short run, wages or some prices are sticky, or workers misread price signals. So a higher price level raises firms' profits and output, as in the sticky wage, sticky price and imperfect information models.
+
+Human: Why is the long-run aggregate supply curve vertical?
+Tiny Brain: In the long run all prices and wages adjust, so output is set by labour, capital and technology, not the price level. Output returns to its natural or potential level.
+
+Human: What happens after a positive demand shock in the AD-AS model?
+Tiny Brain: AD shifts right, raising output above potential and pushing up prices in the short run. Over time wages rise, short-run AS shifts left, and output returns to potential at a higher price level.
+
+Human: What is stagflation and how does an adverse supply shock cause it?
+Tiny Brain: Stagflation is high inflation together with falling output and rising unemployment. An oil price jump shifts short-run AS left, as in the 1970s, raising prices and cutting output at the same time.
+
+Human: What is the original Phillips curve?
+Tiny Brain: A W Phillips found in 1958 an inverse relation between wage inflation and unemployment in the UK. Later economists turned it into a trade-off between price inflation and unemployment.
+
+Human: What is the expectations augmented Phillips curve?
+Tiny Brain: Friedman and Phelps added expected inflation, so inflation = expected inflation - beta (u - natural rate) + supply shock. The short-run curve shifts up when expected inflation rises.
+
+Human: Why is the long-run Phillips curve vertical?
+Tiny Brain: In the long run, expected inflation equals actual inflation, so unemployment returns to its natural rate whatever the inflation rate. There is no lasting trade-off between inflation and unemployment.
+
+Human: What is NAIRU?
+Tiny Brain: NAIRU is the non-accelerating inflation rate of unemployment. If unemployment stays below it, inflation keeps rising, and if above it, inflation keeps falling.
+
+Human: What is the sacrifice ratio in disinflation?
+Tiny Brain: The sacrifice ratio is the percentage of a year's real GDP lost to cut inflation by one percentage point. Credible policy and rational expectations can lower it.
+
+Human: What is the difference between adaptive and rational expectations?
+Tiny Brain: Adaptive expectations form forecasts from past inflation, so errors persist. Rational expectations use all available information and the correct model, so forecast errors are random on average.
+
+Human: What is the Lucas critique?
+Tiny Brain: Robert Lucas argued that relationships estimated from past data change when policy changes, because people adjust their expectations. So old econometric models can mislead policy evaluation.
+
+Human: What is the policy ineffectiveness proposition?
+Tiny Brain: Sargent and Wallace argued that with rational expectations and flexible prices, anticipated monetary policy cannot change real output. Only surprise policy has real effects, and only briefly.
+
+Human: How do classical and Keynesian economists differ on wages and unemployment?
+Tiny Brain: Classical economists believe flexible wages and prices quickly restore full employment. Keynesians argue wages are sticky downward, so deficient demand can cause long involuntary unemployment.
+
+Human: What is Say's law and why did Keynes reject it?
+Tiny Brain: Say's law says supply creates its own demand, so general overproduction is impossible. Keynes argued savings may not equal investment at full employment, so total demand can fall short.
+
+Human: What is the paradox of thrift?
+Tiny Brain: The paradox of thrift says if everyone tries to save more in a recession, total spending and income fall, so total saving may not rise. It shows that individually wise actions can harm the whole economy.
+
+Human: What is the classical dichotomy and money neutrality?
+Tiny Brain: The classical dichotomy separates real variables like output from nominal ones like prices. Money neutrality means changes in the money supply only affect nominal variables in the long run.
+
+Human: What is the absolute income hypothesis of consumption?
+Tiny Brain: Keynes's absolute income hypothesis says consumption depends on current disposable income, with a marginal propensity to consume between 0 and 1. The average propensity to consume falls as income rises.
+
+Human: What is the Kuznets consumption puzzle?
+Tiny Brain: Short-run and cross-section data showed the average propensity to consume falling with income, as Keynes predicted. But Kuznets found the long-run US average propensity to consume stayed roughly constant, which needed a new theory.
+
+Human: What is Duesenberry's relative income hypothesis?
+Tiny Brain: Duesenberry said consumption depends on income relative to others and on past peak income. People resist cutting consumption when income falls, which is the ratchet effect.
+
+Human: What is Friedman's permanent income hypothesis?
+Tiny Brain: Friedman said consumption depends on permanent income, the expected long-run average income, not current income. Temporary income changes are mostly saved, so the response of consumption to them is small.
+
+Human: Why does a one-time bonus have a small effect on consumption under permanent income theory?
+Tiny Brain: A one-time bonus is transitory income and raises permanent income only a little. So most of it is saved, and consumption rises only slightly.
+
+Human: What is Modigliani's life cycle hypothesis?
+Tiny Brain: The life cycle hypothesis says people plan consumption over their whole life to keep it smooth. They borrow when young, save during working years and dissave after retirement.
+
+Human: How does the life cycle hypothesis explain the effect of demographics on saving?
+Tiny Brain: A country with many working-age people saves more, while one with many retirees saves less. India's rising working-age share, the demographic dividend, supported higher household saving.
+
+Human: What is the random walk hypothesis of consumption by Hall?
+Tiny Brain: Robert Hall showed that if consumers follow permanent income with rational expectations, changes in consumption should be unpredictable. Only new information about lifetime income changes consumption.
+
+Human: What are liquidity constraints and how do they affect consumption theory?
+Tiny Brain: Liquidity constrained households cannot borrow against future income, so they spend current income. Many poor Indian households are like this, so their consumption tracks current income more than permanent income theory predicts.
+
+Human: What is the accelerator theory of investment?
+Tiny Brain: The accelerator theory says net investment depends on the change in output, not its level, because firms want a fixed capital-output ratio. If output growth slows, investment can fall even while output still rises.
+
+Human: How does the multiplier-accelerator interaction create business cycles?
+Tiny Brain: Samuelson showed that investment raises income through the multiplier, and rising income raises investment through the accelerator. This feedback can produce cycles of boom and slump.
+
+Human: What is Tobin's q theory of investment?
+Tiny Brain: Tobin's q is the market value of installed capital divided by its replacement cost. If q is above 1, firms gain by investing, and if below 1, they do not replace worn capital.
+
+Human: What is the neoclassical theory of investment?
+Tiny Brain: Firms invest until the marginal product of capital equals the user cost of capital. User cost includes the real interest rate, depreciation and changes in capital goods prices.
+
+Human: What is the marginal efficiency of capital in Keynes?
+Tiny Brain: The marginal efficiency of capital is the expected rate of return that equates the present value of future earnings from a capital asset to its cost. Firms invest while it is above the interest rate.
+
+Human: What is the Mundell-Fleming model?
+Tiny Brain: Mundell-Fleming is the IS-LM model for a small open economy with perfect capital mobility. The domestic interest rate equals the world rate, and results depend on whether the exchange rate is fixed or floating.
+
+Human: Why is fiscal policy ineffective under floating rates in Mundell-Fleming?
+Tiny Brain: A fiscal expansion pushes up the interest rate, which draws capital inflows and appreciates the currency. Net exports fall by enough to cancel the rise in output.
+
+Human: Why is monetary policy powerful under floating rates in Mundell-Fleming?
+Tiny Brain: A money supply rise lowers the interest rate, causing capital outflows and depreciation. Cheaper exports raise net exports, so output rises.
+
+Human: Why does monetary policy lose power under a fixed exchange rate?
+Tiny Brain: Under a fixed rate, the central bank must buy or sell foreign currency to defend the peg. Any money expansion causes outflows that force it to sell reserves and shrink money back.
+
+Human: What is the impossible trinity or trilemma in open economy macroeconomics?
+Tiny Brain: A country cannot have a fixed exchange rate, free capital movement and independent monetary policy all at once. India manages this by allowing partial capital controls and a managed float.
+
+Human: What is the Solow growth model?
+Tiny Brain: The Solow model explains growth using capital accumulation, labour growth and technology with diminishing returns to capital. Output per worker settles at a steady state where investment just covers depreciation and dilution.
+
+Human: What is the steady state condition in the Solow model?
+Tiny Brain: The steady state is where saving per worker equals break-even investment, s f(k) = (n + delta) k. Here n is labour growth and delta is depreciation, so capital per worker stops changing.
+
+Human: What happens in the Solow model when the saving rate rises?
+Tiny Brain: A higher saving rate raises steady state capital and output per worker. Growth rises temporarily during the transition but long-run growth of output per worker is unchanged.
+
+Human: What is the golden rule level of capital?
+Tiny Brain: The golden rule capital stock maximises steady state consumption per worker. It occurs where the marginal product of capital equals n plus delta.
+
+Human: What is conditional convergence in growth theory?
+Tiny Brain: Conditional convergence means poorer countries grow faster than richer ones only if they share similar saving rates, population growth and technology. Countries converge to their own steady states, not a common one.
+
+Human: What explains long-run growth of income per person in the Solow model?
+Tiny Brain: In Solow, sustained growth in output per worker comes only from exogenous technological progress. Capital accumulation alone cannot sustain growth because of diminishing returns.
+
+Human: What is the Solow residual or total factor productivity?
+Tiny Brain: The Solow residual is the part of output growth not explained by growth in labour and capital. It measures total factor productivity growth, often linked to technology and efficiency.
+
+Human: What is the Harrod-Domar growth model?
+Tiny Brain: Harrod-Domar says growth equals the saving rate divided by the capital-output ratio. It guided India's early Five Year Plans, especially the Mahalanobis heavy industry plan.
+
+Human: What is the knife-edge problem in the Harrod-Domar model?
+Tiny Brain: Harrod showed that the warranted growth rate equals the natural growth rate only by chance. Any gap tends to widen, so balanced growth is unstable.
+
+Human: What is endogenous growth theory?
+Tiny Brain: Endogenous growth theory explains technology and growth from inside the model through human capital, research and knowledge spillovers. Romer and Lucas are its main authors, and Romer won the 2018 Nobel Prize.
+
+Human: What is the AK model of growth?
+Tiny Brain: The AK model has Y = AK, with no diminishing returns to broad capital. So a higher saving rate raises the long-run growth rate permanently, unlike in Solow.
+
+Human: Why are ideas non-rival in Romer's growth model?
+Tiny Brain: An idea like a software design can be used by many firms at once without being used up. This creates increasing returns, so research spending can drive sustained growth.
+
+Human: What is the Taylor rule in monetary policy?
+Tiny Brain: The Taylor rule sets the policy rate based on inflation and the output gap. Its basic form is rate = neutral real rate + inflation + 0.5 times the inflation gap + 0.5 times the output gap.
+
+Human: What is the Taylor principle?
+Tiny Brain: The Taylor principle says the central bank should raise the nominal policy rate by more than one-for-one when inflation rises. This raises the real interest rate and stabilises inflation.
+
+Human: What is the neutral real interest rate?
+Tiny Brain: The neutral real rate is the real interest rate at which the economy runs at potential with stable inflation. It cannot be seen directly and must be estimated, and RBI studies estimate a range for India.
+
+Human: What is the time inconsistency problem in monetary policy?
+Tiny Brain: Kydland and Prescott showed that a central bank may promise low inflation but later be tempted to inflate to boost output. People foresee this, so inflation ends up higher without any output gain.
+
+Human: Why does central bank independence help control inflation?
+Tiny Brain: An independent central bank with a clear mandate can commit to low inflation without political pressure to boost output. Studies show more independent central banks tend to have lower average inflation.
+
+Human: What is Ricardian equivalence?
+Tiny Brain: Ricardian equivalence, revived by Barro, says debt-financed tax cuts do not raise spending because people save to pay future taxes. It needs strong assumptions like no borrowing limits and long horizons.
+
+Human: What is the Keynesian cross model?
+Tiny Brain: The Keynesian cross plots planned spending against output and finds equilibrium where they are equal on the 45 degree line. A rise in autonomous spending raises output by the multiplier.
+
+Human: What is the balanced budget multiplier?
+Tiny Brain: If government spending and taxes rise by the same amount, output rises by that amount, so the balanced budget multiplier equals 1. Spending adds fully to demand while taxes reduce consumption by only the MPC share.
+
+Human: What is the tax multiplier and why is it smaller than the spending multiplier?
+Tiny Brain: The tax multiplier is -MPC/(1 - MPC), while the spending multiplier is 1/(1 - MPC). A tax cut is partly saved before it is spent, so it has a smaller effect.
+
+Human: What are automatic stabilisers?
+Tiny Brain: Automatic stabilisers are budget items that change on their own with the business cycle, like income tax collections and unemployment benefits. They reduce swings in disposable income without new policy decisions.
+
+Human: What is hysteresis in unemployment?
+Tiny Brain: Hysteresis means a temporary rise in unemployment raises the natural rate itself. Long-unemployed workers lose skills and contacts, so a recession can have lasting effects.
+
+Human: What is the real business cycle theory?
+Tiny Brain: Real business cycle theory says cycles come from real shocks like technology changes, with prices fully flexible. Fluctuations are efficient responses, so stabilisation policy is not needed.
+
+Human: What is New Keynesian economics?
+Tiny Brain: New Keynesian economics builds sticky prices and wages into models with rational, optimising agents. Menu costs and staggered price setting explain why money affects output in the short run.
+
+Human: What are menu costs?
+Tiny Brain: Menu costs are the costs of changing prices, like printing new menus or relabelling goods. Even small menu costs can make prices sticky and cause large output effects from demand shocks.
+
+Human: What is the quantity theory of money in Fisher form?
+Tiny Brain: Fisher's equation of exchange is MV = PT, or MV = PY with output. If velocity and output are stable, a rise in money supply raises prices proportionally.
+
+Human: What is the Cambridge cash balance approach?
+Tiny Brain: The Cambridge approach writes M = kPY, where k is the share of nominal income people want to hold as money. It focuses on money demand, and k equals 1 divided by velocity.
+
+Human: What are Keynes's three motives for holding money?
+Tiny Brain: Keynes listed the transactions motive, the precautionary motive and the speculative motive. Speculative demand falls as the interest rate rises because bond prices are expected to fall back.
+
+Human: What is the Baumol-Tobin model of money demand?
+Tiny Brain: Baumol and Tobin modelled cash holding as an inventory problem balancing trips to the bank against lost interest. Average money demand equals the square root of (Y times F divided by 2i).
+
+Human: What is the Fisher effect?
+Tiny Brain: The Fisher effect says the nominal interest rate equals the real rate plus expected inflation. A one point rise in expected inflation raises nominal rates by one point in the long run.
+
+Human: What is seigniorage and the inflation tax?
+Tiny Brain: Seigniorage is the revenue a government gets from printing money. The inflation tax is the loss in the real value of money people hold, which works like a tax.
+
+Human: What are shoe-leather costs of inflation?
+Tiny Brain: Shoe-leather costs are the time and effort spent holding less cash and visiting banks more often when inflation is high. Other costs include menu costs and arbitrary wealth transfers.
+
+Human: Why do central banks target low positive inflation instead of zero?
+Tiny Brain: Low positive inflation leaves room to cut real interest rates in a slump and helps adjust real wages without nominal cuts. Price indices also tend to overstate true inflation slightly.
+
+Human: What is the difference between demand-pull and cost-push inflation in macro models?
+Tiny Brain: Demand-pull inflation comes from AD rising faster than potential output. Cost-push inflation comes from supply shocks like higher oil or food prices shifting short-run AS left.
+
+Human: What is the output gap?
+Tiny Brain: The output gap is actual GDP minus potential GDP as a percent of potential. A positive gap signals inflation pressure, and a negative gap signals slack in the economy.
+
+Human: What is Okun's law?
+Tiny Brain: Okun's law links output and unemployment, saying a rise in unemployment of one point goes with GDP about two percent below potential. The exact ratio differs by country.
+
+Human: What is the debt dynamics equation for public debt?
+Tiny Brain: The change in the debt-to-GDP ratio depends on the primary deficit and the gap between the interest rate and growth rate. If growth is above the interest rate, debt ratios can fall even with small primary deficits.
+
+Human: What is the zero lower bound on interest rates?
+Tiny Brain: The zero lower bound is the limit on cutting nominal rates far below zero, since people can hold cash instead. At this bound central banks use quantitative easing and forward guidance.
+
+Human: What is quantitative easing?
+Tiny Brain: Quantitative easing is large-scale central bank buying of bonds to push down long-term interest rates when short rates are near zero. The Fed, ECB and Bank of Japan used it after 2008 and in 2020.
+
+Human: What is forward guidance in monetary policy?
+Tiny Brain: Forward guidance is a central bank's communication about the likely future path of policy rates. It shapes expectations and long-term rates, and the RBI uses its policy stance words for this.
+
+Human: What are the classical OLS assumptions in linear regression?
+Tiny Brain: The model is linear in parameters, the sample is random, regressors are not perfectly collinear, and the error has zero mean given the regressors. For the Gauss-Markov result we also need constant error variance and no correlation between errors.
+
+Human: What does the Gauss-Markov theorem prove?
+Tiny Brain: Under the classical assumptions, OLS is the best linear unbiased estimator, or BLUE. Among all linear unbiased estimators, OLS has the smallest variance.
+
+Human: What does each letter in BLUE mean for an OLS estimator?
+Tiny Brain: Best means minimum variance, linear means the estimator is a linear function of the dependent variable, and unbiased means its expected value equals the true parameter. Estimator means it is a rule for computing the value from sample data.
+
+Human: Is the normality of errors needed for OLS to be BLUE?
+Tiny Brain: No, Gauss-Markov does not need normal errors. Normality is needed for exact t and F tests in small samples, while large samples rely on the central limit theorem.
+
+Human: What is the difference between unbiasedness and consistency of an estimator?
+Tiny Brain: An unbiased estimator has an expected value equal to the true parameter at any sample size. A consistent estimator gets closer to the true value as the sample size grows, even if it is biased in small samples.
+
+Human: What does R-squared measure in a regression?
+Tiny Brain: R-squared is the share of the variation in the dependent variable explained by the regressors, equal to 1 - RSS/TSS. It lies between 0 and 1 when there is an intercept.
+
+Human: Why is adjusted R-squared preferred when comparing models with different regressors?
+Tiny Brain: Plain R-squared never falls when a regressor is added, even a useless one. Adjusted R-squared penalises extra regressors using degrees of freedom, so it falls if a new variable adds little.
+
+Human: Can adjusted R-squared be negative?
+Tiny Brain: Yes, adjusted R-squared can be negative when the model fits very poorly relative to the number of regressors. It means the model explains less than its degrees of freedom cost.
+
+Human: Does a high R-squared mean a regression is good?
+Tiny Brain: No, a high R-squared can come from spurious trends or omitted variable bias. What matters is correct specification, sensible signs and valid inference, not just fit.
+
+Human: How is a t-test used for a regression coefficient?
+Tiny Brain: The t statistic is the estimated coefficient minus its hypothesised value, divided by its standard error. If its absolute value exceeds the critical value, we reject the null that the coefficient equals that value.
+
+Human: What does the overall F-test in regression check?
+Tiny Brain: The overall F-test checks whether all slope coefficients are jointly zero. A large F value means the regressors together explain a significant part of the variation.
+
+Human: How is a restricted F-test used to compare nested regression models?
+Tiny Brain: Estimate the full model and the restricted model, then compute F = ((RSS_r - RSS_u)/q) / (RSS_u/(n - k)). Here q is the number of restrictions, and a large F rejects the restrictions.
+
+Human: What does a p-value mean in hypothesis testing for regression?
+Tiny Brain: The p-value is the probability of getting a test statistic at least as extreme as the one observed if the null hypothesis is true. A small p-value, such as below 0.05, is evidence against the null.
+
+Human: What is a common misunderstanding about p-values?
+Tiny Brain: A p-value is not the probability that the null hypothesis is true. It also does not measure the size or importance of an effect, so a tiny but significant coefficient may not matter in practice.
+
+Human: What is the difference between Type I and Type II errors in econometric testing?
+Tiny Brain: A Type I error rejects a true null hypothesis, and its probability is the significance level. A Type II error fails to reject a false null, and power is 1 minus its probability.
+
+Human: What is multicollinearity in regression?
+Tiny Brain: Multicollinearity is high correlation among regressors, making it hard to separate their individual effects. OLS stays unbiased, but standard errors become large and coefficients unstable.
+
+Human: What are the signs of multicollinearity in regression output?
+Tiny Brain: Common signs are a high R-squared and significant F-test but few significant t statistics. Coefficients may also change sign or size a lot when a variable is added or dropped.
+
+Human: How is the variance inflation factor calculated for a regressor?
+Tiny Brain: For regressor j, VIF = 1/(1 - R_j squared), where R_j squared comes from regressing j on all other regressors. A VIF above 10 is often treated as serious multicollinearity.
+
+Human: How can multicollinearity be handled?
+Tiny Brain: Options include dropping a redundant variable, combining related variables, collecting more data or using ridge regression or principal components. Often it is left alone if the main goal is prediction.
+
+Human: What is heteroscedasticity and why does it matter for OLS?
+Tiny Brain: Heteroscedasticity means the error variance changes across observations, like spending variance rising with household income. OLS is still unbiased but no longer BLUE, and usual standard errors are wrong.
+
+Human: How does the Breusch-Pagan test detect heteroscedasticity?
+Tiny Brain: Regress the squared OLS residuals on the regressors and test whether they jointly explain the residual variance. A significant LM statistic, n times R-squared, indicates heteroscedasticity.
+
+Human: How is the White test different from the Breusch-Pagan test?
+Tiny Brain: The White test regresses squared residuals on the regressors, their squares and cross products. It does not assume a specific form of heteroscedasticity, but uses many degrees of freedom.
+
+Human: What is the Goldfeld-Quandt test?
+Tiny Brain: Goldfeld-Quandt orders data by a suspect variable, drops some middle observations, and runs separate regressions on the low and high groups. An F test compares their residual variances.
+
+Human: How do robust standard errors fix heteroscedasticity?
+Tiny Brain: White's heteroscedasticity-consistent standard errors give valid inference without knowing the form of heteroscedasticity. Coefficients stay the same, but the standard errors and t statistics change.
+
+Human: What is weighted least squares?
+Tiny Brain: Weighted least squares gives less weight to observations with higher error variance. If the variance form is known, WLS is BLUE, and it is a type of generalised least squares.
+
+Human: What is autocorrelation in regression errors?
+Tiny Brain: Autocorrelation, or serial correlation, means errors are correlated across time, common in time series like monthly inflation. OLS stays unbiased but standard errors are usually understated.
+
+Human: How do you interpret the Durbin-Watson statistic?
+Tiny Brain: The Durbin-Watson statistic is about 2 times (1 - rho), so values near 2 mean no first-order autocorrelation. Values near 0 suggest positive autocorrelation and values near 4 suggest negative autocorrelation.
+
+Human: What are the limitations of the Durbin-Watson test?
+Tiny Brain: It only tests first-order autocorrelation, has an inconclusive zone, and is invalid when a lagged dependent variable is a regressor. Durbin's h test or the Breusch-Godfrey test are used then.
+
+Human: What is the Breusch-Godfrey test?
+Tiny Brain: Breusch-Godfrey regresses OLS residuals on the regressors and lagged residuals. It can test higher-order autocorrelation and works with lagged dependent variables.
+
+Human: How is autocorrelation corrected in regression?
+Tiny Brain: Methods include Cochrane-Orcutt or Prais-Winsten feasible GLS, or using Newey-West standard errors. Often autocorrelation signals a missing lag or variable, so the model should be respecified.
+
+Human: What are dummy variables in regression?
+Tiny Brain: A dummy variable takes value 1 or 0 to show a category, like urban or rural, or a policy period. Its coefficient shows the shift in the intercept for that group compared to the base group.
+
+Human: What is the dummy variable trap?
+Tiny Brain: The dummy variable trap happens when you include a dummy for every category along with an intercept, causing perfect multicollinearity. Use one less dummy than the number of categories.
+
+Human: What is a slope dummy or interaction term?
+Tiny Brain: A slope dummy multiplies a dummy by a continuous regressor, letting the slope differ across groups. For example, the return to schooling can differ for men and women.
+
+Human: How do dummy variables capture seasonality in quarterly data?
+Tiny Brain: Add three quarterly dummies with one quarter as the base. Their coefficients show how much each quarter differs, like higher Indian retail sales in the festive quarter.
+
+Human: What is the Chow test for structural break?
+Tiny Brain: The Chow test checks whether regression coefficients differ between two periods or groups. It compares the pooled RSS with the sum of separate RSS using an F statistic, such as before and after the 1991 reforms.
+
+Human: How do you interpret coefficients in a log-log regression?
+Tiny Brain: In a log-log model, the coefficient is an elasticity, the percent change in Y for a one percent change in X. Cobb-Douglas production and demand functions are often estimated this way.
+
+Human: How do you interpret a log-linear or semi-log regression coefficient?
+Tiny Brain: In ln(Y) = a + bX, a one unit rise in X changes Y by about 100b percent. This is used for growth rates and the Mincer wage equation, where b is the return to a year of schooling.
+
+Human: What is omitted variable bias?
+Tiny Brain: Omitted variable bias occurs when a left-out variable affects Y and is correlated with an included regressor. The included coefficient picks up the missing effect, so it is biased.
+
+Human: What is endogeneity in econometrics?
+Tiny Brain: Endogeneity means a regressor is correlated with the error term, so OLS is biased and inconsistent. It comes from omitted variables, measurement error in regressors and simultaneity.
+
+Human: Why does measurement error in a regressor bias OLS toward zero?
+Tiny Brain: Classical measurement error in X adds noise that is unrelated to Y, which weakens the observed relation. This attenuation bias makes the estimated coefficient smaller in absolute value.
+
+Human: What is simultaneity bias with a demand and supply example?
+Tiny Brain: Price and quantity are set together by demand and supply, so regressing quantity on price mixes both curves. The price variable is correlated with the error, so OLS does not give the true demand slope.
+
+Human: What is an instrumental variable and its two conditions?
+Tiny Brain: An instrument is a variable correlated with the endogenous regressor, called relevance, but uncorrelated with the error, called exogeneity. It isolates variation in the regressor that is not caused by the error.
+
+Human: How does two stage least squares work?
+Tiny Brain: In stage one, regress the endogenous regressor on the instrument and exogenous variables to get fitted values. In stage two, regress Y on these fitted values, which gives consistent estimates if the instrument is valid.
+
+Human: What is a weak instrument and how is it detected?
+Tiny Brain: A weak instrument is only weakly correlated with the endogenous regressor, which biases 2SLS toward OLS and distorts tests. A first-stage F statistic below about 10 is a common warning sign.
+
+Human: What is a classic example of an instrumental variable in economics?
+Tiny Brain: Angrist and Krueger used quarter of birth as an instrument for years of schooling, because school entry and leaving laws link birth timing to schooling. Rainfall is often used as an instrument for farm income in Indian studies.
+
+Human: What is the Hausman test?
+Tiny Brain: The Hausman test compares two estimators, one consistent under both hypotheses and one efficient only under the null. A large difference rejects the null, for example of exogeneity or of random effects.
+
+Human: What is the identification problem in simultaneous equations?
+Tiny Brain: Identification asks whether structural parameters can be recovered from the reduced form. By the order condition, each equation must exclude at least as many exogenous variables as it has endogenous regressors minus one.
+
+Human: What is panel data and why is it useful?
+Tiny Brain: Panel data track the same units, like Indian states or households, across several time periods. It helps control for unobserved fixed traits and study dynamics.
+
+Human: What does a fixed effects model do in panel data?
+Tiny Brain: Fixed effects allow each unit its own intercept, removing time-invariant unobserved factors that may be correlated with regressors. It uses only within-unit variation over time.
+
+Human: What does a random effects model assume in panel data?
+Tiny Brain: Random effects treat the unit-specific effect as part of the error and assume it is uncorrelated with the regressors. If true, it is more efficient than fixed effects and can estimate time-invariant variables.
+
+Human: How do you choose between fixed and random effects?
+Tiny Brain: Use the Hausman test: if fixed and random effects estimates differ a lot, the random effects assumption fails and fixed effects is preferred. Fixed effects is safer when unobserved traits likely relate to regressors.
+
+Human: What is the difference-in-differences method?
+Tiny Brain: Difference-in-differences compares the change in outcomes for a treated group with the change for a control group. It removes fixed group differences and common time trends, assuming parallel trends without treatment.
+
+Human: What is the pooled OLS problem in panel data?
+Tiny Brain: Pooled OLS ignores the panel structure and treats all observations as independent. If unobserved unit effects are correlated with regressors, the estimates are biased.
+
+Human: What is a stationary time series?
+Tiny Brain: A weakly stationary series has constant mean, constant variance and covariances that depend only on the lag, not time. Many economic series like GDP levels are not stationary.
+
+Human: What is a unit root and why does it matter?
+Tiny Brain: A series with a unit root, like a random walk, has shocks that never fade. Regressing one unit root series on another can give a spurious regression with a high R-squared and no real link.
+
+Human: How does the augmented Dickey-Fuller test work?
+Tiny Brain: ADF regresses the change in a series on its lagged level and lagged changes, then tests whether the lagged level coefficient is zero. The null is a unit root, and rejecting it suggests stationarity.
+
+Human: Why are Dickey-Fuller critical values different from usual t-test values?
+Tiny Brain: Under the unit root null, the t statistic does not follow a standard t distribution. Dickey and Fuller tabulated special, more negative critical values for this test.
+
+Human: What is the KPSS test and how does it differ from ADF?
+Tiny Brain: KPSS has stationarity as the null hypothesis, while ADF has a unit root as the null. Using both helps confirm conclusions about stationarity.
+
+Human: What is differencing and the order of integration?
+Tiny Brain: Differencing takes the change from one period to the next to remove a unit root. A series is I(1) if its first difference is stationary, and I(0) if it is already stationary.
+
+Human: What is cointegration?
+Tiny Brain: Two I(1) series are cointegrated if a linear combination of them is stationary, meaning they share a long-run relationship. Examples include consumption and income or spot and futures prices.
+
+Human: What is an error correction model?
+Tiny Brain: An error correction model links short-run changes to the previous period's deviation from the long-run cointegrating relation. Its adjustment coefficient shows how fast the gap closes.
+
+Human: What is Granger causality?
+Tiny Brain: X Granger-causes Y if past values of X help predict Y beyond Y's own past. It is about predictive power, not true cause and effect.
+
+Human: What is a VAR model in macroeconometrics?
+Tiny Brain: A vector autoregression models several variables, each as a function of past values of all of them. Central banks including the RBI use VARs to study monetary transmission through impulse responses.
+
+Human: What is an ARIMA model?
+Tiny Brain: ARIMA(p, d, q) combines p autoregressive lags, d rounds of differencing and q moving average terms. It is a standard tool for forecasting series like inflation or industrial output.
+
+Human: Why is the linear probability model problematic for binary outcomes?
+Tiny Brain: OLS on a 0-1 outcome can predict probabilities below 0 or above 1. Its errors are also heteroscedastic, so logit or probit are often preferred.
+
+Human: What is the difference between logit and probit models?
+Tiny Brain: Both model the probability of a binary outcome through an S-shaped function. Logit uses the logistic distribution and probit uses the standard normal, and results are usually very similar.
+
+Human: How are logit and probit models estimated?
+Tiny Brain: They are estimated by maximum likelihood, not OLS. Fit is judged by measures like pseudo R-squared and the share of correct predictions.
+
+Human: Why are logit coefficients not marginal effects?
+Tiny Brain: In logit and probit, a coefficient shows the direction of the effect but not the change in probability. Marginal effects depend on the regressor values and are usually reported at means or averaged over the sample.
+
+Human: What is an odds ratio in logistic regression?
+Tiny Brain: The odds ratio is exp(beta), the multiplicative change in odds of the outcome for a one unit rise in the regressor. An odds ratio of 1.5 means the odds are 50 percent higher.
+
+Human: What is a Tobit model?
+Tiny Brain: A Tobit model is used when the dependent variable is censored, such as spending that is zero for many households. It combines a probit for being above zero with a regression for the amount.
+
+Human: What is Heckman's sample selection correction?
+Tiny Brain: Heckman's two-step method corrects bias when the sample is not random, such as wages observed only for women who work. It adds the inverse Mills ratio from a first-stage probit to the wage regression.
+
+Human: What does the RBI Act amendment of 2016 do for monetary policy?
+Tiny Brain: The Finance Act 2016 amended the RBI Act 1934 to give the RBI a statutory flexible inflation targeting mandate. It added Section 45ZA for the inflation target and created the six member Monetary Policy Committee.
+
+Human: Who sets the inflation target for the RBI and how often?
+Tiny Brain: The Central Government sets the inflation target in consultation with the RBI once every five years. It is notified in the official gazette and is based on CPI combined inflation.
+
+Human: How is the Monetary Policy Committee composed and how does it vote?
+Tiny Brain: The MPC has three RBI members, including the Governor as chair, and three external members appointed by the government. Decisions are by majority, and the Governor has a casting vote in a tie.
+
+Human: What happens when the RBI fails to meet the inflation target?
+Tiny Brain: Failure means average inflation stays outside the tolerance band for three consecutive quarters. The RBI must send a report to the government explaining the reasons, remedial steps and expected time to return to target.
+
+Human: What was the Urjit Patel committee report on monetary policy?
+Tiny Brain: The 2014 Urjit Patel committee recommended CPI as the nominal anchor, an inflation target with a band, and a Monetary Policy Committee. These ideas became law through the 2016 RBI Act amendment and the 2015 monetary policy framework agreement.
+
+Human: What is the operating target of RBI monetary policy?
+Tiny Brain: The operating target is the weighted average call rate, the overnight interbank rate. The RBI uses liquidity operations to keep it aligned with the policy repo rate.
+
+Human: What is the liquidity adjustment facility of the RBI?
+Tiny Brain: The LAF lets banks borrow from or park funds with the RBI for short periods through repo and reverse repo or the standing deposit facility. It manages day to day liquidity and keeps short-term rates within a corridor.
+
+Human: What is the policy rate corridor in RBI's LAF?
+Tiny Brain: The corridor has the Marginal Standing Facility rate as the ceiling and the Standing Deposit Facility rate as the floor, with the repo rate in the middle. Overnight money market rates are meant to stay within this band.
+
+Human: What is the Standing Deposit Facility introduced by RBI in 2022?
+Tiny Brain: The SDF lets banks park surplus funds with the RBI without giving collateral. It replaced the fixed rate reverse repo as the floor of the LAF corridor, and a 2018 RBI Act amendment allowed it.
+
+Human: What is the Marginal Standing Facility of RBI?
+Tiny Brain: The MSF lets banks borrow overnight from the RBI at a penal rate above the repo rate, even dipping into their SLR securities up to a limit. It acts as a safety valve against sudden liquidity shortage.
+
+Human: What is a variable rate repo auction by RBI?
+Tiny Brain: In a variable rate repo (VRR) auction, the RBI offers a set amount of funds and banks bid rates at or above the repo rate. It injects liquidity for a chosen tenor when the system is short of funds.
+
+Human: What is a variable rate reverse repo auction?
+Tiny Brain: In a variable rate reverse repo (VRRR) auction, banks bid to park surplus funds with the RBI at rates up to the repo rate. It absorbs excess liquidity and keeps overnight rates from falling too far below the repo rate.
+
+Human: How do open market operations affect system liquidity in India?
+Tiny Brain: When the RBI buys government securities, it pays banks and adds durable liquidity. When it sells securities, it drains liquidity, and these are permanent compared with LAF operations.
+
+Human: What is monetary policy transmission?
+Tiny Brain: Transmission is how a policy rate change passes to market rates, bank lending and deposit rates, and then to spending and inflation. Channels include interest rate, credit, exchange rate, asset price and expectations channels.
+
+Human: Why has monetary transmission to bank lending rates been slow in India?
+Tiny Brain: Banks relied on deposits with fixed rates, so their cost of funds changed slowly. Small savings rates, high bad loans and internal benchmarks like base rate and MCLR also delayed pass-through.
+
+Human: What is the External Benchmark Lending Rate system?
+Tiny Brain: From October 2019, the RBI required banks to link new floating rate loans to retail and MSMEs to an external benchmark like the repo rate or a treasury bill yield. This made pass-through of policy changes faster than under MCLR.
+
+Human: What is MCLR and how did it differ from the base rate?
+Tiny Brain: The marginal cost of funds based lending rate, from 2016, used the marginal cost of funds instead of average cost. It responded faster than the base rate, but still lagged policy changes.
+
+Human: What is the policy stance of RBI and what words does it use?
+Tiny Brain: The stance signals the likely direction of future policy, with terms like accommodative, neutral or withdrawal of accommodation. It works as forward guidance alongside the repo rate decision.
+
+Human: What is sterilisation of foreign exchange intervention by RBI?
+Tiny Brain: When RBI buys dollars to stop the rupee rising, it adds rupee liquidity. It sterilises this by selling bonds or using market stabilisation scheme bonds and reverse repos to drain the extra rupees.
+
+Human: What is the Market Stabilisation Scheme?
+Tiny Brain: The MSS, started in 2004, lets the government issue extra treasury bills and bonds whose proceeds are held by the RBI to absorb surplus liquidity from capital inflows. The money is not used for government spending.
+
+Human: Why does RBI monitor core inflation apart from headline CPI?
+Tiny Brain: Core inflation excludes volatile food and fuel prices and shows underlying price pressure. Since monetary policy acts with a lag, core trends help judge whether shocks are spreading to other prices.
+
+Human: What is the lag in monetary policy effect in India?
+Tiny Brain: RBI studies suggest policy rate changes take about two to four quarters to affect output and longer to affect inflation. This is why the MPC looks at inflation forecasts, not just current inflation.
+
+Human: What is the difference between the RBI's monetary policy and macroprudential policy?
+Tiny Brain: Monetary policy uses interest rates to target inflation and growth. Macroprudential policy uses tools like risk weights, loan-to-value limits and countercyclical buffers to protect the financial system.
+
+Human: Which constitutional article requires the Union Budget as the annual financial statement?
+Tiny Brain: Article 112 requires the President to lay an annual financial statement of estimated receipts and expenditure before Parliament. The word budget is not used in the Constitution.
+
+Human: What are the three funds of the Government of India where money is kept?
+Tiny Brain: They are the Consolidated Fund under Article 266, the Contingency Fund under Article 267 and the Public Account. Withdrawal from the Consolidated Fund needs Parliament's approval through an Appropriation Act.
+
+Human: What is the difference between charged expenditure and voted expenditure in the Union Budget?
+Tiny Brain: Charged expenditure, like the President's salary, judges' salaries and interest on debt, is not voted on by the Lok Sabha though it can be discussed. Voted expenditure needs approval through demands for grants.
+
+Human: What items make up revenue receipts versus capital receipts in the Union Budget?
+Tiny Brain: Revenue receipts are tax revenue and non-tax revenue like dividends, interest receipts and fees, and they create no liability. Capital receipts are borrowings, recovery of loans and disinvestment proceeds, which either create liabilities or reduce assets.
+
+Human: Why are disinvestment proceeds treated as capital receipts?
+Tiny Brain: Selling shares in public sector firms reduces the government's assets, so the money is a capital receipt. It is a non-debt capital receipt, which lowers the fiscal deficit without new borrowing.
+
+Human: How is capital expenditure different from revenue expenditure in the budget?
+Tiny Brain: Capital expenditure creates assets or reduces liabilities, like building highways, buying equipment or repaying loans. Revenue expenditure covers running costs like salaries, pensions, interest and subsidies.
+
+Human: What is effective capital expenditure in the Union Budget?
+Tiny Brain: Effective capital expenditure is capital spending plus grants-in-aid given to states for creating capital assets. It gives a fuller picture of asset creation than capital spending alone.
+
+Human: What is primary deficit and what does it show?
+Tiny Brain: Primary deficit is fiscal deficit minus interest payments. It shows how much the current government is borrowing for its own present spending, apart from paying for past debt.
+
+Human: What are the main sources of financing India's fiscal deficit?
+Tiny Brain: The Centre funds its fiscal deficit mainly through market borrowings by dated securities and treasury bills. Other sources are the National Small Savings Fund, state provident funds, external loans and drawing down cash balances.
+
+Human: What is monetisation of the fiscal deficit?
+Tiny Brain: Monetisation means the central bank directly funds government deficits by creating money. India ended automatic monetisation through ad hoc treasury bills in 1997, and the FRBM Act bars RBI buying primary issues except in special cases.
+
+Human: What are Ways and Means Advances from the RBI?
+Tiny Brain: Ways and Means Advances are short-term loans from the RBI to the Centre and states to cover temporary gaps between receipts and payments. They are not meant to finance the deficit, and use beyond limits becomes overdraft.
+
+Human: What are the targets set by the FRBM Act amendment of 2018?
+Tiny Brain: The 2018 amendment made debt the main anchor, with general government debt at 60 percent of GDP and Central debt at 40 percent. It kept fiscal deficit as the operating target at 3 percent of GDP and dropped the revenue deficit target.
+
+Human: What did the N K Singh FRBM review committee recommend?
+Tiny Brain: The 2017 N K Singh committee recommended a debt-to-GDP ceiling of 60 percent for general government and a glide path for fiscal deficit. It also proposed an escape clause and an independent fiscal council.
+
+Human: What is the escape clause in the FRBM framework?
+Tiny Brain: The escape clause lets the Centre exceed the fiscal deficit target by up to 0.5 percent of GDP in cases like national security threats, war, national calamity, farm collapse or major structural reforms. A sharp fall in real output growth also qualifies.
+
+Human: Why was the FRBM glide path deferred after 2020?
+Tiny Brain: The pandemic cut revenue and raised spending, so the Centre's fiscal deficit rose above 9 percent of GDP in 2020-21. The government announced a new path to bring it below 4.5 percent of GDP by 2025-26.
+
+Human: What are off-budget borrowings in Indian public finance?
+Tiny Brain: Off-budget borrowings are loans raised by public bodies like the FCI or NHAI on the government's behalf that do not show in the fiscal deficit. The Centre moved FCI food subsidy borrowing back on budget in 2021-22 for transparency.
+
+Human: What is the role of the Finance Commission in tax devolution?
+Tiny Brain: Under Article 280, the Finance Commission is set up every five years to recommend how the divisible pool of central taxes is split between the Centre and states. It also sets the share of each state and recommends grants.
+
+Human: What share of central taxes did the 15th Finance Commission give to states?
+Tiny Brain: The 15th Finance Commission under N K Singh recommended 41 percent of the divisible pool for states for 2021-26. This was 1 point lower than the 14th Commission's 42 percent because Jammu and Kashmir became a Union Territory.
+
+Human: What criteria did the 15th Finance Commission use for horizontal devolution?
+Tiny Brain: It used income distance with 45 percent weight, population of 2011 with 15 percent, area with 15 percent, forest and ecology with 10 percent, demographic performance with 12.5 percent, and tax effort with 2.5 percent.
+
+Human: Why are cesses and surcharges a concern for states in fiscal federalism?
+Tiny Brain: Cesses and surcharges are outside the divisible pool, so the Centre does not share them with states. Their rising share in gross tax revenue reduces the effective share that states receive.
+
+Human: What is vertical versus horizontal fiscal imbalance in India?
+Tiny Brain: Vertical imbalance is the gap between states' spending duties and their own revenue powers compared with the Centre. Horizontal imbalance is the gap between richer and poorer states, which devolution formulas try to reduce.
+
+Human: What are revenue deficit grants from the Finance Commission?
+Tiny Brain: Post-devolution revenue deficit grants are given to states whose revenue expenditure still exceeds revenue receipts after tax devolution. They are recommended under Article 275 to help weaker states.
+
+Human: What was GST compensation to states and how was it calculated?
+Tiny Brain: Under the GST (Compensation to States) Act 2017, states were promised compensation for five years for any revenue shortfall. Revenue was assumed to grow 14 percent a year from the 2015-16 base, and the gap was paid from a compensation cess.
+
+Human: When did GST compensation to states end and why was the cess extended?
+Tiny Brain: Compensation payments ended in June 2022 after five years. The compensation cess was extended to March 2026 to repay loans taken in 2020-21 and 2021-22 to cover the pandemic shortfall.
+
+Human: What is outcome budgeting and gender budgeting in India?
+Tiny Brain: Outcome budgeting links spending to measurable results, not just money spent, and India has released an outcome budget since 2005. Gender budgeting shows how much spending targets women, listed in a separate budget statement.
+
+Human: What is the Medium-Term Fiscal Policy Statement?
+Tiny Brain: Under the FRBM Act, the government presents a Medium-Term Fiscal Policy Statement with the budget. It sets rolling targets for key fiscal indicators and explains assumptions behind them.
+
+Human: What is tax buoyancy and how does it differ from tax elasticity?
+Tiny Brain: Tax buoyancy is the percentage change in tax revenue for a one percent change in GDP, including effects of rate changes. Tax elasticity excludes discretionary policy changes and shows only the automatic response.
+
+Human: What is the Laffer curve?
+Tiny Brain: The Laffer curve shows tax revenue rising with the tax rate up to a point and then falling as high rates reduce work, investment and compliance. Where that peak lies is disputed.
+
+Human: What is the Wagner's law of public expenditure?
+Tiny Brain: Wagner's law says public spending grows faster than national income as economies develop. Rising demand for social services, regulation and infrastructure drives it.
+
+Human: What is the incidence of a tax?
+Tiny Brain: Incidence is who finally bears the burden of a tax, which may differ from who pays it to the government. The side of the market with less elastic demand or supply bears more of the burden.
+
+Human: What is the difference between the current account, capital account and financial account in BoP?
+Tiny Brain: The current account records trade in goods and services, primary income and transfers. In the IMF BPM6 format, the capital account covers capital transfers and non-produced assets, while the financial account covers FDI, portfolio flows, loans and reserves.
+
+Human: What are invisibles in India's balance of payments?
+Tiny Brain: Invisibles are current account items other than merchandise trade, namely services, primary income and secondary income transfers. India's large invisibles surplus from IT services and remittances offsets much of its goods trade deficit.
+
+Human: Why is India's merchandise trade usually in deficit?
+Tiny Brain: India imports large amounts of crude oil, gold, electronics and coal, which exceed merchandise exports. Higher global oil prices sharply widen this deficit.
+
+Human: How important are remittances in India's balance of payments?
+Tiny Brain: India is the world's largest recipient of remittances, receiving over 100 billion US dollars a year since 2022 according to the World Bank. They are recorded as secondary income in the current account and are more stable than capital flows.
+
+Human: What is the role of software services exports in India's current account?
+Tiny Brain: Software and business services exports give India a large services trade surplus. This, with remittances, keeps the current account deficit much smaller than the goods trade deficit.
+
+Human: What are the main drivers of India's current account deficit?
+Tiny Brain: Key drivers are oil prices, gold imports, domestic demand relative to exports and global demand for Indian goods and services. A strong domestic boom raises imports and widens the deficit.
+
+Human: Why is a current account deficit linked to saving and investment?
+Tiny Brain: By national accounting, the current account balance equals national saving minus investment. A deficit means the country invests more than it saves and borrows the difference from abroad.
+
+Human: What is the twin deficit hypothesis?
+Tiny Brain: The twin deficit hypothesis says a larger fiscal deficit leads to a larger current account deficit, since lower public saving reduces national saving. India saw both deficits widen together in 1990-91 and 2011-13.
+
+Human: What level of current account deficit is considered sustainable for India?
+Tiny Brain: The RBI and many economists have cited about 2.5 to 3 percent of GDP as a sustainable current account deficit for India. Above that, financing through capital flows becomes risky.
+
+Human: How is FDI different from FPI in India's balance of payments?
+Tiny Brain: FDI is investment giving a lasting interest and control, defined in India as 10 percent or more of a listed firm's equity. FPI is below 10 percent, is made for financial return and is easier to withdraw.
+
+Human: Why is FDI considered more stable than FPI for India?
+Tiny Brain: FDI goes into plants and businesses that are hard to sell quickly. FPI in stocks and bonds can exit fast during global risk shocks, as in the 2013 taper tantrum.
+
+Human: What was the 2013 taper tantrum and how did it affect India?
+Tiny Brain: In May 2013 the US Fed hinted at slowing bond purchases, causing foreign investors to pull money from emerging markets. The rupee fell sharply, and India was grouped among the fragile five economies.
+
+Human: What are external commercial borrowings?
+Tiny Brain: External commercial borrowings are loans raised by Indian companies from foreign lenders. They are regulated by the RBI on eligible borrowers, end uses, maturity and cost limits.
+
+Human: What are the components of India's foreign exchange reserves?
+Tiny Brain: India's forex reserves include foreign currency assets, gold, Special Drawing Rights and the reserve tranche position at the IMF. Foreign currency assets are the largest part.
+
+Human: How is reserve adequacy measured for India's forex reserves?
+Tiny Brain: Common measures are import cover, which is months of imports the reserves can pay for, and the ratio of reserves to short-term external debt. The IMF also uses a broader reserve adequacy metric.
+
+Human: Why does the RBI hold large forex reserves?
+Tiny Brain: Reserves act as a buffer against sudden capital outflows and help the RBI limit excessive rupee volatility. They also build investor confidence, a lesson from the 1991 crisis when reserves covered only a few weeks of imports.
+
+Human: What is the cost of holding large forex reserves?
+Tiny Brain: Reserves are invested in safe low-yield foreign assets, while sterilisation bonds pay higher domestic interest. This gap is a fiscal and opportunity cost of holding reserves.
+
+Human: What is the difference between NEER and REER?
+Tiny Brain: NEER is a weighted average of the rupee's nominal exchange rate against a basket of trading partner currencies. REER adjusts NEER for relative inflation, so it better shows the rupee's real competitiveness.
+
+Human: What does a rise in the rupee's REER index mean?
+Tiny Brain: A rise in REER means real appreciation, so Indian goods become relatively costlier abroad. It can hurt export competitiveness even if the nominal rate is stable.
+
+Human: Which REER indices does the RBI publish?
+Tiny Brain: The RBI publishes 40-currency and 6-currency NEER and REER indices, with trade weights. The 6-currency basket covers the US dollar, euro, pound, yen, yuan and Hong Kong dollar.
+
+Human: What kind of exchange rate regime does India follow?
+Tiny Brain: India follows a managed float, where the rupee's value is set by the market but the RBI intervenes to curb excess volatility. The RBI says it does not target any particular level.
+
+Human: How did India move to a market-determined exchange rate after 1991?
+Tiny Brain: India devalued the rupee in July 1991 and started the dual rate LERMS system in 1992. In March 1993 it moved to a single market-determined exchange rate.
+
+Human: What is current account convertibility of the rupee?
+Tiny Brain: Current account convertibility means the rupee can be freely exchanged for foreign currency for trade, travel and other current transactions. India accepted IMF Article VIII obligations and made the rupee fully convertible on current account in August 1994.
+
+Human: Is the Indian rupee fully convertible on the capital account?
+Tiny Brain: No, India has only partial capital account convertibility, with limits on some foreign borrowing and investment flows. Residents can send up to a set limit abroad each year under the Liberalised Remittance Scheme.
+
+Human: What did the Tarapore committees say about capital account convertibility?
+Tiny Brain: The 1997 and 2006 Tarapore committees supported moving towards fuller capital account convertibility in phases. They set preconditions like low fiscal deficit, low inflation, strong banks and adequate reserves.
+
+Human: What is the J-curve effect after a currency depreciation?
+Tiny Brain: After depreciation, the trade balance can first worsen because import volumes take time to adjust while their rupee price rises at once. Later, as volumes respond, the balance improves, tracing a J shape.
+
+Human: What is the Marshall-Lerner condition?
+Tiny Brain: The Marshall-Lerner condition says a depreciation improves the trade balance if the sum of absolute export and import demand elasticities exceeds 1. If demand is too inelastic, depreciation worsens the balance.
+
+Human: What is purchasing power parity theory of exchange rates?
+Tiny Brain: Absolute PPP says the exchange rate equals the ratio of price levels in two countries. Relative PPP says the exchange rate changes by the inflation differential, so higher Indian inflation leads to rupee depreciation over time.
+
+Human: What is interest rate parity?
+Tiny Brain: Covered interest parity says the forward premium on a currency equals the interest rate difference between two countries. Uncovered parity says the expected depreciation equals the interest gap when investors are risk neutral.
+
+Human: What is the Balassa-Samuelson effect?
+Tiny Brain: Fast productivity growth in a country's traded goods sector raises wages and prices of non-traded services too. This causes real appreciation, which is why price levels are higher in richer countries.
+
+Human: What is the internationalisation of the rupee?
+Tiny Brain: It means wider use of the rupee in cross-border trade and finance. Since 2022 the RBI has allowed trade settlement in rupees through Special Rupee Vostro Accounts.
+
+Human: What is the difference between devaluation and depreciation of the rupee?
+Tiny Brain: Devaluation is an official cut in a fixed exchange rate by the government or central bank, like in 1966 and 1991. Depreciation is a market-driven fall in a floating currency's value.
+
+Human: How does rupee depreciation affect inflation in India?
+Tiny Brain: A weaker rupee raises the rupee cost of imported oil, gold and inputs, which pushes up prices. This pass-through is partial and is an important channel the MPC watches.
+
+Human: What is the net international investment position?
+Tiny Brain: The NIIP is a country's foreign financial assets minus its foreign liabilities at a point in time. India has a negative NIIP because foreign holdings of Indian assets exceed Indian holdings abroad.
+
+Human: What is the Dutch disease?
+Tiny Brain: Dutch disease is when a resource boom or large inflows raise the real exchange rate and hurt other export sectors like manufacturing. The name comes from the Netherlands after its gas discoveries in the 1960s.
+
+Human: What are the costs and benefits of a managed float compared with a free float?
+Tiny Brain: A managed float reduces harmful volatility and protects firms with foreign currency debt. But it uses reserves, needs sterilisation, and may delay needed adjustment.
+
+Human: How does capital inflow surge create policy problems for the RBI?
+Tiny Brain: Large inflows push up the rupee and money supply, which can hurt exports and raise inflation. The RBI may buy dollars and sterilise, but this is costly, showing the impossible trinity.

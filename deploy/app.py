@@ -64,8 +64,16 @@ def _load_engine() -> None:
         _engine_ready.set()
 
 
+# Requests that arrive while the engine is still loading wait at most this long, so a burst of
+# early requests cannot hold every worker thread forever.
+ENGINE_WAIT_SECONDS = float(os.getenv("ENGINE_WAIT_SECONDS", "120"))
+
+
 def _get_engine() -> Engine:
-    _engine_ready.wait()
+    if engine is not None:  # loaded (it is only assigned once fully constructed)
+        return engine
+    if not _engine_ready.wait(timeout=ENGINE_WAIT_SECONDS):
+        raise HTTPException(status_code=503, detail="The engine is still starting. Please try again shortly.")
     if engine is None:
         raise HTTPException(status_code=503, detail=_engine_init_error or "Engine failed to initialize.")
     return engine
@@ -82,8 +90,13 @@ async def lifespan(_: FastAPI):
     loader.join(timeout=5)
 
 
+# The interactive API docs (/docs, /redoc, /openapi.json) map every route and schema for anyone,
+# so they are off unless ENABLE_API_DOCS=1 is set (for local development).
+_DOCS = os.getenv("ENABLE_API_DOCS", "0") == "1"
 app = FastAPI(title="Tiny Brain AI Engine", version="2.0.0", lifespan=lifespan,
-              description="Self-hosted Transformer language model built from scratch.")
+              description="Self-hosted Transformer language model built from scratch.",
+              docs_url="/docs" if _DOCS else None, redoc_url="/redoc" if _DOCS else None,
+              openapi_url="/openapi.json" if _DOCS else None)
 
 DEFAULT_ORIGINS = "https://tiny-brain.working-ai.workers.dev,http://localhost:8000,http://127.0.0.1:8000"
 origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", DEFAULT_ORIGINS).split(",") if o.strip()]
@@ -294,14 +307,47 @@ DATA_DIR = ROOT / "data"
 session_store = SessionStore(DATA_DIR / "sessions.json")
 
 
-def check_rate_limit(request: Optional[Request]) -> None:
-    if RATE_LIMIT <= 0 or request is None:
-        return
+def client_ip(request: Request) -> str:
     ip = request.client.host if request.client else "unknown"
     if TRUST_PROXY:
         # The right-most entry is the address seen by our own proxy, which the client cannot forge.
         forwarded = request.headers.get("x-forwarded-for", "")
         ip = forwarded.split(",")[-1].strip() or ip
+    return ip
+
+
+# The store keeps only the newest MAX_SESSIONS chats, so one client creating thousands of new
+# session IDs could push every other user's saved chat out. New sessions are therefore limited per
+# client address; turns of a chat that already exists are always saved.
+NEW_SESSIONS_PER_HOUR = int(os.getenv("NEW_SESSIONS_PER_HOUR", "30"))
+_new_sessions: dict = defaultdict(deque)
+_new_sessions_lock = threading.Lock()
+
+
+def may_save_session(request: Optional[Request], session_id: Optional[str]) -> bool:
+    if not session_id:
+        return False
+    if request is None or NEW_SESSIONS_PER_HOUR <= 0 or session_store.get_conversation(session_id) is not None:
+        return True
+    ip = client_ip(request)
+    now = time.monotonic()
+    with _new_sessions_lock:
+        if len(_new_sessions) > MAX_TRACKED_IPS:
+            for k in [k for k, dq in _new_sessions.items() if not dq or now - dq[-1] > 3600]:
+                del _new_sessions[k]
+        q = _new_sessions[ip]
+        while q and now - q[0] > 3600:
+            q.popleft()
+        if len(q) >= NEW_SESSIONS_PER_HOUR:
+            return False  # still answered, just not stored server-side
+        q.append(now)
+        return True
+
+
+def check_rate_limit(request: Optional[Request]) -> None:
+    if RATE_LIMIT <= 0 or request is None:
+        return
+    ip = client_ip(request)
     now = time.monotonic()
     with _hits_lock:
         if len(_hits) > MAX_TRACKED_IPS:
@@ -433,7 +479,7 @@ def generate_text(req: GenerateRequest, request: Request):
     except Exception:
         log.exception("generation failed")
         raise HTTPException(status_code=500, detail="Generation failed. Check the server log.")
-    if req.session_id:
+    if may_save_session(request, req.session_id):
         session_store.add_turn(req.session_id, req.prompt, a.completion)
     return _response(req, a, eng)
 
@@ -459,7 +505,7 @@ def stream_text(req: GenerateRequest, request: Request):
                     yield f"data: {json.dumps({'done': True, **final})}\n\n"
                 else:
                     yield f"data: {json.dumps({'text': item})}\n\n"
-            if req.session_id and last_ans:
+            if last_ans and may_save_session(request, req.session_id):
                 session_store.add_turn(req.session_id, req.prompt, last_ans.completion)
         except Exception:
             log.exception("streaming failed")

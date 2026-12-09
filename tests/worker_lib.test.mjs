@@ -329,3 +329,53 @@ test("worker.js keepalive and scheduled cron: tiny body even on oversized origin
     globalThis.fetch = prevFetch;
   }
 });
+
+// ---------------------------------------------------------------- rate limit binding and /keepalive limit
+test("worker.js security: AI_LIMITER binding blocks over-limit callers; /keepalive is limited and shared", async () => {
+  const { default: worker } = await import("../worker.js");
+  const prevFetch = globalThis.fetch;
+  try {
+    let pings = 0;
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      if (u.includes("onrender.com")) { pings++; await new Promise((r) => setTimeout(r, 20)); return new Response("", { status: 200 }); }
+      return new Response(JSON.stringify({ query: { search: [] } }));
+    };
+    // Binding says no: 429 before the paid model is called. Binding says yes: normal answer.
+    let aiCalls = 0;
+    const allow = { value: false };
+    const keys = [];
+    const env = {
+      AI: { run: async () => { aiCalls++; return { response: "Answer." }; } },
+      ASSETS: { fetch: async () => new Response("asset") },
+      AI_LIMITER: { limit: async ({ key }) => { keys.push(key); return { success: allow.value }; } },
+    };
+    const ask = () => worker.fetch(new Request("https://tiny-brain.working-ai.workers.dev/ai-fallback", {
+      method: "POST", headers: { Origin: "https://tiny-brain.working-ai.workers.dev", "CF-Connecting-IP": "10.7.0.1" },
+      body: JSON.stringify({ prompt: "hello there friend" }) }), env);
+    const blocked = await ask();
+    assert.equal(blocked.status, 429);
+    assert.equal(aiCalls, 0);
+    assert.deepEqual(keys, ["ai:10.7.0.1"]);
+    allow.value = true;
+    assert.equal((await ask()).status, 200);
+    assert.equal(aiCalls, 1);
+    // A binding that throws never blocks a real user.
+    env.AI_LIMITER = { limit: async () => { throw new Error("binding down"); } };
+    assert.equal((await ask()).status, 200);
+
+    // Concurrent /keepalive calls share one outbound ping.
+    const ka = (ip) => worker.fetch(new Request("https://tiny-brain.working-ai.workers.dev/keepalive", { headers: { "CF-Connecting-IP": ip } }), {});
+    const before = pings;
+    const many = await Promise.all([ka("10.8.0.1"), ka("10.8.0.2"), ka("10.8.0.3"), ka("10.8.0.4")]);
+    assert.ok(many.every((r) => r.status === 200));
+    assert.equal(pings - before, 1);
+    // One IP over 20 calls per minute gets 429 without any outbound request.
+    let last = null;
+    for (let i = 0; i < 21; i++) last = await ka("10.8.9.9");
+    assert.equal(last.status, 429);
+    assert.equal(last.headers.get("Retry-After"), "60");
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
+});

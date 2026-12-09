@@ -1,0 +1,1045 @@
+# Tiny Brains Q&A on defensive cybersecurity, ethical hacking concepts, PKI, identity, cloud and container security, SOC work and Indian cyber law.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: What is an IDOR vulnerability in a web app, with a simple example?
+Tiny Brain: IDOR means Insecure Direct Object Reference, where the server trusts an ID sent by the user without checking ownership. For example, changing `/invoice/1001` to `/invoice/1002` shows another customer's invoice. It is a type of broken access control.
+
+Human: How should a backend prevent IDOR when users fetch records by ID?
+Tiny Brain: Every request must check on the server that the logged-in user owns or is allowed to see that object, for example by querying with both the record ID and the user ID. Random UUIDs make guessing harder but are not a replacement for the ownership check.
+
+Human: Why is hiding admin buttons in the frontend not real access control?
+Tiny Brain: Anyone can call the API directly with tools like curl or a proxy, so hidden buttons do not stop them. Authorization must be enforced on the server for every endpoint and every action.
+
+Human: What does deny by default mean for authorization rules in an app?
+Tiny Brain: It means access is refused unless a rule explicitly allows it. New endpoints are then safe even if a developer forgets to add a permission check, which is the opposite of allow-by-default designs.
+
+Human: What is vertical versus horizontal privilege escalation in web apps?
+Tiny Brain: Horizontal escalation is a normal user reaching another normal user's data, like an IDOR. Vertical escalation is a normal user gaining higher powers such as admin functions. Both are prevented by server-side role and ownership checks.
+
+Human: What are common cryptographic failures developers make when storing sensitive data?
+Tiny Brain: Common mistakes are sending data over plain HTTP, storing passwords with fast hashes like MD5, hardcoding keys in code, and using weak modes like AES-ECB. Using TLS everywhere, Argon2 or bcrypt for passwords, AES-GCM and a key management service fixes most of them.
+
+Human: Why is AES in ECB mode considered insecure for encrypting data?
+Tiny Brain: ECB encrypts identical plaintext blocks into identical ciphertext blocks, so patterns in the data stay visible. The famous example is an encrypted penguin image that still shows the penguin outline.
+
+Human: How does in-band SQL injection work at a conceptual level?
+Tiny Brain: In in-band SQL injection the attacker sends crafted input and sees the result in the same response, either through database error messages or by joining extra rows with UNION. It happens when user input is concatenated into a SQL string instead of being passed as a parameter.
+
+Human: What is boolean-based blind SQL injection conceptually?
+Tiny Brain: In blind SQL injection the page shows no data or errors, but it behaves differently when an injected condition is true or false. An attacker can infer data one bit at a time, which is slow but still dangerous.
+
+Human: How does time-based blind SQL injection reveal information without any visible output?
+Tiny Brain: The attacker makes the database pause only when a condition is true, and measures the response time to learn the answer. Parameterized queries prevent it, and unusual slow queries in logs can help detect it.
+
+Human: What is second-order SQL injection?
+Tiny Brain: Second-order SQL injection happens when malicious input is stored safely at first but later reused unsafely in another query. It shows that every query must use parameters, including those built from data already in your own database.
+
+Human: Can an ORM like Django ORM or SQLAlchemy still be vulnerable to SQL injection?
+Tiny Brain: Yes, if you use raw SQL methods or string formatting inside them, such as building a `raw()` or `text()` query with f-strings. Normal ORM filters are parameterized, so stick to them or pass parameters separately in raw queries.
+
+Human: Why can't table names and column names be passed as SQL query parameters?
+Tiny Brain: Placeholders only bind values, not identifiers like table names, column names or sort order. For dynamic sorting, map user choices to a fixed allowlist of column names in code.
+
+Human: Why is stored XSS usually more dangerous than reflected XSS?
+Tiny Brain: Stored XSS saves the malicious script in the database, like a comment, so it runs for every visitor who views that page. Reflected XSS needs each victim to click a crafted link, so it reaches fewer people.
+
+Human: What is DOM-based XSS and how is it different from server-side XSS?
+Tiny Brain: DOM XSS happens entirely in browser JavaScript, when code takes data from sources like `location.hash` and writes it into sinks like `innerHTML`. The server may never see the payload, so the fix is safe DOM APIs such as `textContent`.
+
+Human: What is context-aware output encoding for XSS prevention?
+Tiny Brain: It means escaping data according to where it is placed: HTML body, HTML attribute, JavaScript string, URL or CSS each need different encoding. Templating engines like Jinja2 and React escape HTML body content by default, but not every context.
+
+Human: Why is `dangerouslySetInnerHTML` in React risky?
+Tiny Brain: It bypasses React's automatic escaping and inserts raw HTML, so any user-controlled content can run scripts. If you must use it, sanitize the HTML first with a library like DOMPurify.
+
+Human: How does a nonce-based Content Security Policy stop injected scripts?
+Tiny Brain: The server sends a random nonce in the CSP header and adds the same nonce to its own script tags. Injected scripts do not know the nonce, so the browser refuses to run them, and inline event handlers are blocked too.
+
+Human: Why does `unsafe-inline` weaken a Content Security Policy?
+Tiny Brain: Allowing `unsafe-inline` lets any inline script run, which is exactly what most XSS payloads use. A policy with it gives little XSS protection, so nonces or hashes are preferred.
+
+Human: What does the `report-uri` or `report-to` directive do in CSP?
+Tiny Brain: It tells the browser where to send JSON reports when the policy blocks something. Teams often deploy CSP first in report-only mode to find breakages before enforcing it.
+
+Human: How does a synchronizer CSRF token protect a form submission?
+Tiny Brain: The server puts a random secret token in the form and in the user's session, then rejects any POST where they do not match. A malicious site cannot read the token because of the same-origin policy, so it cannot forge a valid request.
+
+Human: What is the difference between SameSite Strict, Lax and None cookie settings?
+Tiny Brain: Strict never sends the cookie on cross-site requests, Lax sends it only on top-level GET navigations, and None always sends it but requires the Secure flag. Lax is the browser default today and blocks most CSRF on POST requests.
+
+Human: Why should state-changing actions never use HTTP GET requests?
+Tiny Brain: GET links can be triggered by images, prefetching or simple links, and SameSite Lax still sends cookies on top-level GET navigation. Keeping changes on POST, PUT or DELETE makes CSRF protection work properly.
+
+Human: Why is the cloud metadata address `169.254.169.254` a favourite SSRF target?
+Tiny Brain: On many clouds this internal address returns instance details and sometimes temporary IAM credentials. If an app fetches attacker-supplied URLs, an SSRF can read those credentials and use them to access cloud resources.
+
+Human: How does AWS IMDSv2 reduce SSRF risk compared to IMDSv1?
+Tiny Brain: IMDSv2 requires first getting a session token with a PUT request and a special header, then using that token for reads. Simple SSRF bugs that can only send GET requests cannot complete this, and a hop limit of 1 stops containers from reaching it.
+
+Human: What are good defences for an app feature that fetches URLs given by users?
+Tiny Brain: Use an allowlist of domains, resolve the hostname and block private, loopback and link-local IP ranges, and disable redirects or recheck after each redirect. Running the fetcher in an isolated network with no access to internal services adds another layer.
+
+Human: What is DNS rebinding and why does it matter for SSRF filters?
+Tiny Brain: DNS rebinding makes a hostname first resolve to a safe public IP during the check and then to an internal IP when the request is actually made. Filters should pin the resolved IP and connect to that exact address.
+
+Human: What is an XXE attack in XML parsers?
+Tiny Brain: XXE means XML External Entity, where an XML document defines an entity that points to a local file or internal URL and the parser fetches it. This can leak files like configuration secrets or cause SSRF.
+
+Human: How do you prevent XXE in Java or Python XML parsing?
+Tiny Brain: Disable DTDs and external entity resolution in the parser settings, or use safe libraries like `defusedxml` in Python. Using JSON instead of XML where possible also removes the risk.
+
+Human: What is a billion laughs attack on XML?
+Tiny Brain: It is a denial-of-service attack where nested XML entities expand exponentially, so a small file becomes gigabytes in memory. Disabling DTD processing or limiting entity expansion stops it.
+
+Human: Why is Python pickle unsafe for data from untrusted users?
+Tiny Brain: Unpickling can run arbitrary code because pickle can rebuild any object and call functions during loading. For untrusted input use JSON or another data-only format, and sign data if it must round-trip.
+
+Human: What is insecure deserialization and what is a gadget chain?
+Tiny Brain: Insecure deserialization is when an app rebuilds objects from untrusted bytes, letting attackers control object types and fields. A gadget chain is a sequence of existing classes in the app's libraries whose methods together lead to harmful actions like code execution.
+
+Human: What checks make a file upload feature secure?
+Tiny Brain: Allowlist file extensions and verify content type by inspecting the file, limit size, rename files to random names, and store them outside the web root or in object storage. Never let the server execute uploaded files, and scan them for malware when possible.
+
+Human: Why is checking only the file extension or Content-Type header not enough for uploads?
+Tiny Brain: Both are controlled by the client and can be faked, for example a script renamed to `photo.jpg`. Checking magic bytes, re-encoding images and serving files from a separate domain are stronger controls.
+
+Human: What is a path traversal attack and how is it blocked?
+Tiny Brain: Path traversal uses sequences like `../` in a filename parameter to read files outside the intended folder. Block it by mapping user input to IDs, or by resolving the full path and checking it still starts with the allowed base directory.
+
+Human: What is an open redirect vulnerability?
+Tiny Brain: An open redirect is when a site redirects to any URL given in a parameter, like `?next=` pointing to an evil site. Attackers use the trusted domain to make phishing links look real, so only allow relative paths or an allowlist of destinations.
+
+Human: How does clickjacking trick users?
+Tiny Brain: Clickjacking loads a real site in an invisible iframe over a fake page, so the user thinks they click a game button but actually click something like Delete account. Browsers can be told not to allow framing.
+
+Human: Which headers protect a site from clickjacking?
+Tiny Brain: Use the CSP directive `frame-ancestors 'none'` or `'self'`, and the older `X-Frame-Options: DENY` header for older browsers. These stop other sites from loading your pages in frames.
+
+Human: Why is reflecting the request Origin header with credentials allowed a dangerous CORS setup?
+Tiny Brain: If the server copies any Origin into `Access-Control-Allow-Origin` and also sends `Access-Control-Allow-Credentials: true`, any website can read logged-in users' data. Use a fixed allowlist of trusted origins instead.
+
+Human: Why should a CORS policy never trust the origin value `null`?
+Tiny Brain: Sandboxed iframes, local files and some redirects send `Origin: null`, and attackers can create such requests easily. Allowing null effectively allows anyone.
+
+Human: What is JWT algorithm confusion between RS256 and HS256?
+Tiny Brain: If a server accepts whatever algorithm the token header says, an attacker can switch RS256 to HS256 and sign the token using the public key as an HMAC secret. Servers must fix the expected algorithm and key type in their verification code.
+
+Human: Why should sensitive data never be put inside a JWT payload?
+Tiny Brain: A normal JWT is only signed, not encrypted, so anyone can base64-decode and read its payload. Keep only IDs and claims needed for authorization, and use JWE if the content must be secret.
+
+Human: Where should a web app store JWTs in the browser, and what are the trade-offs?
+Tiny Brain: An HttpOnly, Secure, SameSite cookie keeps the token away from JavaScript, which limits theft by XSS, but needs CSRF protection. localStorage avoids CSRF but any XSS can read the token, so cookies are usually preferred for session tokens.
+
+Human: What is the `kid` header in a JWT and how can it be abused?
+Tiny Brain: The `kid` header tells the server which key to use for verification. If the server uses it unsafely in file paths or SQL queries, attackers can point it to a key they control, so treat it as untrusted input and look it up in a fixed key set.
+
+Human: What is a session fixation attack?
+Tiny Brain: In session fixation the attacker gets a victim to log in using a session ID the attacker already knows. After login, the attacker reuses that ID to act as the victim.
+
+Human: How do you prevent session fixation after a user logs in?
+Tiny Brain: Generate a brand new session ID right after successful login and after privilege changes, and invalidate the old one. Do not accept session IDs from URL parameters.
+
+Human: What cookie flags should a session cookie have?
+Tiny Brain: Set `HttpOnly` so JavaScript cannot read it, `Secure` so it only travels over HTTPS, and `SameSite=Lax` or `Strict` to limit cross-site sending. Also give it a sensible expiry and a narrow path.
+
+Human: What is credential stuffing and how is it different from brute force?
+Tiny Brain: Credential stuffing uses real username and password pairs leaked from other breaches, hoping people reuse passwords. Brute force guesses many passwords for an account, so stuffing has a much higher success rate per attempt.
+
+Human: What is password spraying?
+Tiny Brain: Password spraying tries one or two common passwords, like Welcome@123, across many accounts to avoid per-account lockouts. Detection looks for many failed logins from one source across many users.
+
+Human: How can a login page defend against credential stuffing bots?
+Tiny Brain: Use rate limiting per IP and per account, MFA, breached-password checks, bot detection or CAPTCHA after failures, and alerts for unusual login patterns. Generic error messages also avoid revealing which usernames exist.
+
+Human: Why can strict account lockout after failed logins be a problem?
+Tiny Brain: Attackers can deliberately lock out real users, which becomes a denial of service. Temporary delays that grow with each failure, plus MFA and risk-based checks, are usually better.
+
+Human: What is user enumeration on login and password reset pages?
+Tiny Brain: User enumeration is when different messages or response times reveal whether an email or username exists. Show the same message, such as If this account exists we sent an email, for both cases.
+
+Human: How should a secure password reset flow work?
+Tiny Brain: Send a single-use, random, short-lived token by email, store only its hash on the server, and expire it after use. After reset, end other active sessions and notify the user.
+
+Human: What is HTTP Strict Transport Security preload?
+Tiny Brain: HSTS tells browsers to only use HTTPS for a site for a set time. Preload lists the domain inside browsers themselves, so even the very first visit never uses plain HTTP.
+
+Human: What is subresource integrity for scripts loaded from a CDN?
+Tiny Brain: Subresource integrity adds an `integrity` hash to a script or style tag. The browser refuses to run the file if its content does not match, which protects against a compromised CDN.
+
+Human: What is mass assignment in web frameworks?
+Tiny Brain: Mass assignment happens when an API binds all JSON fields straight to a database model, so a user can send extra fields like `isAdmin: true`. Use explicit allowlists or separate input schemas, such as Pydantic models or DTOs.
+
+Human: What is HTTP request smuggling at a high level?
+Tiny Brain: Request smuggling happens when a front proxy and a backend server disagree on where one request ends, often due to `Content-Length` and `Transfer-Encoding` conflicts. An attacker can hide a second request inside the first, so servers should normalize or reject ambiguous requests.
+
+Human: What is a server-side template injection vulnerability?
+Tiny Brain: SSTI happens when user input is placed inside a template string itself, so the template engine evaluates it as code. Always pass user data as template variables, never build templates from user input.
+
+Human: What is OS command injection and how is it prevented?
+Tiny Brain: Command injection happens when user input is joined into a shell command, letting extra commands run. Avoid shells by passing argument lists, such as `subprocess.run([...])` without `shell=True`, and validate input with an allowlist.
+
+Human: What is LDAP injection?
+Tiny Brain: LDAP injection is when user input changes the logic of an LDAP directory search filter, which can bypass login or leak entries. Escape special LDAP characters and use safe library functions to build filters.
+
+Human: What is a race condition vulnerability in web apps, such as redeeming a coupon twice?
+Tiny Brain: If two parallel requests both pass a check before either updates the database, a one-time action can happen twice. Use database transactions, row locks or unique constraints so the check and update happen atomically.
+
+Human: What is a web application firewall and what are its limits?
+Tiny Brain: A WAF inspects HTTP traffic and blocks known attack patterns like SQL injection or XSS strings. It is a useful extra layer, but attackers can often bypass rules, so secure code is still required.
+
+Human: Which common attacks map to each OSI layer, from physical up to application?
+Tiny Brain: Layer 1 sees cable tapping and jamming, layer 2 sees ARP spoofing and MAC flooding, layer 3 sees IP spoofing and ICMP floods, and layer 4 sees SYN floods. Layers 5 to 7 see session hijacking, TLS downgrade and application attacks like SQL injection or HTTP floods.
+
+Human: How does ARP spoofing let an attacker sit in the middle of a LAN?
+Tiny Brain: ARP has no authentication, so an attacker can send fake ARP replies saying their MAC address owns the gateway's IP. Victims then send traffic to the attacker, who can read or modify it before forwarding.
+
+Human: How can network admins detect and prevent ARP spoofing?
+Tiny Brain: Switches with Dynamic ARP Inspection and DHCP snooping drop fake ARP replies, and tools like arpwatch alert on sudden MAC changes. Using TLS everywhere also keeps intercepted traffic unreadable.
+
+Human: What is MAC flooding on a switch?
+Tiny Brain: MAC flooding fills a switch's MAC address table with fake entries until it overflows, and some switches then broadcast all frames like a hub. Port security that limits MAC addresses per port prevents it.
+
+Human: What is VLAN hopping and how is it prevented?
+Tiny Brain: VLAN hopping lets an attacker send traffic into a VLAN they should not reach, using switch spoofing or double 802.1Q tags. Disable auto trunking on access ports and do not use the native VLAN for user traffic.
+
+Human: What is a rogue DHCP server attack?
+Tiny Brain: A rogue DHCP server hands out wrong gateway or DNS addresses so that victims send traffic through the attacker. DHCP snooping on switches allows DHCP offers only from trusted ports.
+
+Human: How does DNS cache poisoning work conceptually?
+Tiny Brain: An attacker tricks a DNS resolver into caching a fake answer, so many users get sent to a malicious IP for a real domain. Random source ports, random query IDs and DNSSEC make it much harder.
+
+Human: How does DNSSEC protect DNS answers?
+Tiny Brain: DNSSEC adds digital signatures to DNS records, and resolvers verify them through a chain of trust from the root zone using DS and DNSKEY records. It proves answers are genuine but does not encrypt them.
+
+Human: What is the difference between DNSSEC and DNS over HTTPS?
+Tiny Brain: DNSSEC proves a DNS answer is authentic using signatures, while DoH and DoT encrypt the DNS query between you and the resolver for privacy. They solve different problems and can be used together.
+
+Human: What are the three main categories of DDoS attacks?
+Tiny Brain: Volumetric attacks flood bandwidth, like UDP or amplification floods. Protocol attacks exhaust server or firewall state, like SYN floods, and application-layer attacks send many costly requests, like HTTP floods.
+
+Human: What is a DNS or NTP amplification DDoS attack?
+Tiny Brain: The attacker sends small requests with the victim's spoofed IP to open servers that send much larger replies, so traffic is multiplied many times. Closing open resolvers and ISPs filtering spoofed packets with BCP 38 reduce it.
+
+Human: How do SYN cookies defend against SYN flood attacks?
+Tiny Brain: Instead of storing state for every half-open connection, the server encodes connection details in the sequence number of its SYN-ACK. Only clients that complete the handshake create real state, so the backlog cannot be filled.
+
+Human: How do companies mitigate large DDoS attacks?
+Tiny Brain: They use scrubbing services and CDNs such as Cloudflare or AWS Shield with Anycast to spread traffic, plus rate limiting and WAF rules for application floods. Having a DDoS response plan with the ISP is also important.
+
+Human: What is a slowloris attack?
+Tiny Brain: Slowloris opens many HTTP connections and sends headers very slowly, keeping the server's connection slots busy. Timeouts, connection limits per IP and reverse proxies like Nginx protect against it.
+
+Human: What is the difference between a stateless packet filter and a stateful firewall?
+Tiny Brain: A stateless filter checks each packet alone against rules like IP and port. A stateful firewall tracks connections, so it automatically allows reply traffic for sessions started from inside and blocks unrelated packets.
+
+Human: What extra features does a next-generation firewall add?
+Tiny Brain: An NGFW adds application awareness, user identity rules, built-in intrusion prevention, TLS inspection and threat intelligence feeds. It can block an app like a file-sharing tool even if it uses port 443.
+
+Human: What is the difference between an IDS and an IPS?
+Tiny Brain: An IDS watches traffic and raises alerts, usually from a copy of traffic, while an IPS sits inline and can drop malicious packets in real time. An IPS can block attacks but a false positive may block real users.
+
+Human: What is the difference between signature-based and anomaly-based intrusion detection?
+Tiny Brain: Signature-based detection matches known attack patterns and has few false alarms but misses new attacks. Anomaly-based detection learns normal behaviour and flags deviations, catching unknown attacks but with more false positives.
+
+Human: What are Snort and Suricata used for?
+Tiny Brain: Snort and Suricata are open source network IDS and IPS engines that inspect packets against rules describing malicious traffic. Suricata is multithreaded and also logs protocol metadata like HTTP, DNS and TLS details.
+
+Human: What does a Snort rule generally contain?
+Tiny Brain: A rule has a header with an action, protocol, source and destination addresses and ports, followed by options like content to match, a message and a signature ID. For example an alert rule may match a known malware user agent string in HTTP traffic.
+
+Human: What is the difference between HIDS and NIDS?
+Tiny Brain: A host-based IDS like OSSEC or Wazuh runs on a server and watches logs, files and processes. A network-based IDS watches traffic on a network segment, so the two see different evidence.
+
+Human: What is a honeypot in network defence?
+Tiny Brain: A honeypot is a fake system that looks valuable but has no real users, so any access to it is suspicious. It gives early warning and teaches defenders about attacker techniques.
+
+Human: What is the difference between IPsec VPN and SSL VPN?
+Tiny Brain: IPsec works at the network layer and is common for site-to-site tunnels between offices. SSL or TLS VPNs work over HTTPS and are easier for remote users through a client or browser, since port 443 is rarely blocked.
+
+Human: What is the difference between IPsec tunnel mode and transport mode?
+Tiny Brain: Tunnel mode encrypts the whole original IP packet and adds a new header, which suits gateway-to-gateway VPNs. Transport mode protects only the payload and keeps the original IP header, used between two hosts.
+
+Human: What does IKE do in an IPsec VPN?
+Tiny Brain: IKE, the Internet Key Exchange, authenticates the two peers and negotiates encryption algorithms and keys for the IPsec tunnel. IKEv2 is the modern version and handles reconnection for mobile users better.
+
+Human: Why is WireGuard considered simpler than older VPN protocols?
+Tiny Brain: WireGuard has a very small codebase and a fixed set of modern algorithms like ChaCha20, Poly1305 and Curve25519, with no algorithm negotiation. That makes it easier to audit and usually faster than IPsec or OpenVPN.
+
+Human: What is split tunnelling in a VPN and what is its security risk?
+Tiny Brain: Split tunnelling sends only company traffic through the VPN and other traffic directly to the internet. It saves bandwidth but company security tools cannot see or filter the direct traffic.
+
+Human: What are the main differences between WPA2 and WPA3 Wi-Fi security?
+Tiny Brain: WPA2 Personal uses a pre-shared key handshake that allows offline password guessing if the handshake is captured. WPA3 uses SAE, which resists offline guessing and gives forward secrecy, and it requires Protected Management Frames.
+
+Human: What is SAE, also called Dragonfly, in WPA3?
+Tiny Brain: SAE, Simultaneous Authentication of Equals, is a password-based key exchange where each guess needs a live interaction with the access point. Captured traffic cannot be cracked offline, so weak passwords are much safer than in WPA2.
+
+Human: Why is WPS on home routers a security risk?
+Tiny Brain: WPS PIN mode can be brute forced because the 8-digit PIN is checked in two halves, letting attackers recover the Wi-Fi password. Turning WPS off is the simple fix.
+
+Human: What is an evil twin Wi-Fi attack?
+Tiny Brain: An evil twin is a fake access point using the same name as a real one, such as a cafe network, to capture logins or traffic. Using a VPN, HTTPS and WPA3 Enterprise with certificate checks helps protect users.
+
+Human: What is the difference between WPA2 Personal and WPA2 Enterprise?
+Tiny Brain: Personal uses one shared password for everyone. Enterprise uses 802.1X with a RADIUS server so each user logs in with their own credentials or certificate, and access can be revoked per user.
+
+Human: What is port scanning and when is it legal to do?
+Tiny Brain: Port scanning sends probes to find which ports and services are open on a host. It is only acceptable on systems you own or have written permission to test, because unauthorised scanning can break laws and company policies.
+
+Human: How does an nmap TCP SYN scan work conceptually?
+Tiny Brain: The SYN scan sends a SYN packet and marks the port open if a SYN-ACK comes back, then resets the connection without completing it. It is fast and is nmap's default when run with root privileges.
+
+Human: What is the difference between an nmap connect scan and a SYN scan?
+Tiny Brain: A connect scan, `-sT`, completes the full TCP handshake using the operating system, so it works without root but is more visible in logs. A SYN scan, `-sS`, sends raw packets and never finishes the handshake.
+
+Human: What do the open, closed and filtered port states mean in nmap output?
+Tiny Brain: Open means a service accepted the probe, closed means the host replied with a reset so nothing listens there, and filtered means no reply or an ICMP error came back, usually because of a firewall. Defenders aim to have only necessary ports open.
+
+Human: What does nmap's `-sV` option do in an authorised scan?
+Tiny Brain: `-sV` probes open ports to identify the service name and version, such as OpenSSH 8.9. Testers use the version to check for known vulnerabilities, and defenders use it to find outdated software.
+
+Human: Why does a UDP scan in nmap take much longer than a TCP scan?
+Tiny Brain: Open UDP ports often send no reply, so nmap must wait for timeouts, and many systems rate-limit ICMP port unreachable messages. That makes UDP scans slow and less certain.
+
+Human: How can defenders detect port scans against their network?
+Tiny Brain: IDS tools like Suricata and firewall logs show one source touching many ports or hosts in a short time. Alerts, rate limits and blocking repeat scanners help, while keeping unused ports closed reduces exposure.
+
+Human: What is network segmentation and why does it limit breaches?
+Tiny Brain: Segmentation splits a network into zones with firewalls or VLANs between them, such as user, server and payment zones. If one machine is compromised, the attacker cannot easily move laterally to everything else.
+
+Human: What is microsegmentation?
+Tiny Brain: Microsegmentation applies fine-grained policies down to single workloads or applications, often in data centres and clouds. Each service can talk only to the exact services it needs.
+
+Human: What is a DMZ in network design?
+Tiny Brain: A DMZ is a separate network zone for public-facing servers like web or mail servers. It sits between the internet and the internal network so a compromised public server does not directly expose internal systems.
+
+Human: What is Network Access Control and what problem does it solve?
+Tiny Brain: NAC checks devices before they join the network, verifying identity through 802.1X and posture such as patches and antivirus. Unknown or unhealthy devices can be blocked or placed in a guest or quarantine VLAN.
+
+Human: What is a jump host or bastion host?
+Tiny Brain: A bastion host is a hardened server that admins must go through to reach internal machines. It centralises logging and MFA, and the internal servers accept SSH or RDP only from it.
+
+Human: What is egress filtering and why is it useful?
+Tiny Brain: Egress filtering controls which outbound traffic can leave the network. It can block malware from calling its command server and makes data theft harder.
+
+Human: How can DNS logs help detect malware infections?
+Tiny Brain: Malware often looks up random-looking domains from algorithms, newly registered domains, or very long subdomains used for DNS tunnelling. Monitoring DNS queries and blocking known bad domains catches many infections early.
+
+Human: What is BGP hijacking and how does RPKI help?
+Tiny Brain: BGP hijacking happens when a network wrongly announces IP prefixes it does not own, pulling traffic to itself. RPKI lets owners publish signed route origin records so routers can reject invalid announcements.
+
+Human: Why should Telnet and FTP be replaced with SSH and SFTP?
+Tiny Brain: Telnet and FTP send usernames, passwords and data in plain text that anyone on the path can capture. SSH and SFTP encrypt the session and support key-based logins.
+
+Human: How do you harden SSH on a Linux server?
+Tiny Brain: Use key-based logins, disable password and root login, limit which users can connect, and use tools like fail2ban to slow guessing. Keeping SSH behind a VPN or bastion further reduces exposure.
+
+Human: Why do real systems combine symmetric and asymmetric encryption together?
+Tiny Brain: Asymmetric crypto like RSA or ECDH is slow but solves key exchange, while symmetric crypto like AES is very fast for bulk data. Protocols like TLS use asymmetric methods to agree a session key and then AES or ChaCha20 for the data.
+
+Human: Why does AES-CBC need a separate MAC while AES-GCM does not?
+Tiny Brain: CBC only gives confidentiality, so without a MAC an attacker can tamper with ciphertext and may exploit padding oracle errors. GCM is authenticated encryption that produces a tag proving the data was not changed.
+
+Human: What happens if you reuse a nonce with the same key in AES-GCM?
+Tiny Brain: Nonce reuse in GCM is catastrophic, because it leaks the XOR of the two plaintexts and lets attackers forge authentication tags. Use a unique 96-bit nonce per message, from a counter or random generator.
+
+Human: What is a padding oracle attack conceptually?
+Tiny Brain: If a server reveals whether decrypted CBC data had valid padding, an attacker can send modified ciphertexts and use those answers to decrypt data byte by byte. Authenticated encryption and identical error messages prevent it.
+
+Human: What RSA key size and ECC curve give roughly the same security today?
+Tiny Brain: A 3072-bit RSA key gives about 128-bit security, which is similar to a 256-bit elliptic curve key like P-256 or Curve25519. 2048-bit RSA is still the common minimum, while ECC keys are much smaller and faster.
+
+Human: What is the difference between Ed25519 and ECDSA signatures?
+Tiny Brain: Both are elliptic curve signatures, but Ed25519 is deterministic and does not need a random number per signature. ECDSA breaks badly if its per-signature random value repeats, which once leaked a console vendor's signing key.
+
+Human: Why is hashing not the same as encryption?
+Tiny Brain: Hashing is one-way and produces a fixed-size digest that cannot be turned back into the input, while encryption is reversible with the right key. Use hashes for integrity and password checks, and encryption when you need the original data back.
+
+Human: Why are MD5 and SHA-1 no longer safe for signatures?
+Tiny Brain: Practical collision attacks exist for both, meaning attackers can create two different files with the same hash. A signature over one could then be reused for the other, so SHA-256 or SHA-3 should be used.
+
+Human: How is HMAC different from simply hashing a secret plus the message?
+Tiny Brain: HMAC uses a nested construction with the key that resists length extension attacks, which affect a plain `SHA-256(secret + message)`. It proves both integrity and that the sender knew the shared key.
+
+Human: Why should HMAC or token comparisons use a constant-time function?
+Tiny Brain: A normal string comparison stops at the first wrong character, so response timing can leak how many characters matched. Functions like `hmac.compare_digest` in Python take the same time regardless.
+
+Human: How does a digital signature give authenticity and non-repudiation?
+Tiny Brain: The sender signs a hash of the message with their private key, and anyone can verify it with the public key. Only the private key holder could have produced it, so they cannot easily deny signing.
+
+Human: What is the difference between a MAC and a digital signature?
+Tiny Brain: A MAC uses one shared secret key, so both sides could have created it and it gives no non-repudiation. A digital signature uses a private key that only the signer has, and anyone with the public key can verify it.
+
+Human: What are root, intermediate and leaf certificates?
+Tiny Brain: The root CA certificate is self-signed and stored in operating system or browser trust stores. Roots sign intermediate CAs, which sign leaf certificates for websites, so the root key can stay offline.
+
+Human: What is a Certificate Signing Request?
+Tiny Brain: A CSR is a file containing your public key and identity details, like the domain name, signed with your private key. You send it to a CA, which verifies you and returns a signed certificate, while the private key never leaves your server.
+
+Human: What is the difference between DV, OV and EV certificates?
+Tiny Brain: Domain Validated certificates only prove control of the domain, Organization Validated ones also check the company exists, and Extended Validation does deeper legal checks. All give the same encryption strength.
+
+Human: How does OCSP differ from a CRL for checking certificate revocation?
+Tiny Brain: A CRL is a signed list of all revoked serial numbers that clients download periodically. OCSP asks the CA about one certificate in real time, which is fresher but adds latency and privacy concerns.
+
+Human: What is OCSP stapling?
+Tiny Brain: With stapling, the web server fetches a signed OCSP response from the CA and sends it to clients during the TLS handshake. Clients get fresh revocation status without contacting the CA themselves.
+
+Human: What is Certificate Transparency?
+Tiny Brain: Certificate Transparency requires CAs to publish every issued certificate in public append-only logs. Domain owners can monitor these logs to spot certificates issued for their domain without permission.
+
+Human: What is certificate pinning in mobile apps and what are its risks?
+Tiny Brain: Pinning makes an app accept only a specific certificate or public key for its server, stopping interception even with a rogue CA. The risk is that a key rotation without updating the app can lock out all users, so backup pins are needed.
+
+Human: Why is Let's Encrypt limited to short certificate lifetimes?
+Tiny Brain: Short-lived certificates, 90 days or less, limit damage if a key leaks and encourage automatic renewal with the ACME protocol. Automation avoids outages from forgotten expiry dates.
+
+Human: What does perfect forward secrecy protect against?
+Tiny Brain: With forward secrecy, each session uses a temporary key from ephemeral Diffie-Hellman, like ECDHE. If the server's long-term private key is stolen later, old recorded sessions still cannot be decrypted.
+
+Human: Which old features did TLS 1.3 remove to improve security?
+Tiny Brain: TLS 1.3 removed static RSA key exchange, CBC cipher suites, RC4, SHA-1, compression and renegotiation. Every handshake now uses ephemeral key exchange, so forward secrecy is always on.
+
+Human: How does mTLS help service-to-service security in microservices?
+Tiny Brain: In mutual TLS both client and server present certificates, so each service proves its identity cryptographically. Service meshes like Istio or Linkerd issue and rotate these certificates automatically.
+
+Human: What is an HSM and when do companies need one?
+Tiny Brain: A Hardware Security Module is tamper-resistant hardware that stores keys and performs crypto operations so keys never leave it in plain form. Banks, CAs and payment systems use HSMs for high-value keys and compliance.
+
+Human: What is envelope encryption in a cloud KMS?
+Tiny Brain: Data is encrypted with a data key, and that data key is encrypted by a master key kept in the KMS. You store the encrypted data key with the data, so the master key never leaves the KMS and rotation is easier.
+
+Human: What are good practices for cryptographic key rotation?
+Tiny Brain: Rotate keys on a schedule and immediately after suspected exposure, keep old keys only for decrypting old data, and automate the process with a KMS. Log every key use and restrict who can manage keys.
+
+Human: What is harvest now decrypt later, and why does post-quantum cryptography matter?
+Tiny Brain: Attackers may record encrypted traffic today and decrypt it once large quantum computers can break RSA and ECC. NIST standardised ML-KEM, from Kyber, and ML-DSA in 2024, and TLS is adopting hybrid post-quantum key exchange.
+
+Human: Why should developers never invent their own encryption algorithm?
+Tiny Brain: Secure crypto needs years of expert analysis, and homemade schemes usually have flaws that are invisible to the designer. Use well-reviewed libraries like libsodium or the Python `cryptography` package.
+
+Human: Why is `Math.random` or Python's `random` module unsafe for tokens?
+Tiny Brain: These generators are predictable if someone sees enough outputs. Use a cryptographically secure generator like Python's `secrets` module or `crypto.getRandomValues` in browsers.
+
+Human: What are the core principles of a zero trust architecture according to NIST SP 800-207?
+Tiny Brain: Never trust based on network location, verify every request using identity, device health and context, and grant least privilege per session. Assume breach and continuously monitor, so being inside the office network gives no automatic access.
+
+Human: How does zero trust network access differ from a traditional VPN?
+Tiny Brain: A VPN usually puts the user on the network with broad access once connected. ZTNA connects users only to specific approved applications after checking identity and device posture for each access.
+
+Human: What is the difference between RBAC and ABAC with an example?
+Tiny Brain: RBAC grants permissions by role, like Doctor can read patient records. ABAC uses attributes, like a doctor can read a record only if in the same department and during shift hours, which is more flexible but harder to manage.
+
+Human: What is ReBAC, relationship-based access control?
+Tiny Brain: ReBAC decides access based on relationships between users and objects, such as owner of, member of team or shared with. Google Drive style sharing works this way, and systems like Zanzibar or OpenFGA implement it.
+
+Human: Which MFA factors are considered phishing-resistant?
+Tiny Brain: FIDO2 security keys and passkeys are phishing-resistant because the browser binds the login to the real website's domain. SMS codes, email codes, TOTP apps and push approvals can all be relayed by a fake site.
+
+Human: What is MFA fatigue or push bombing?
+Tiny Brain: Attackers who know the password send repeated push approval requests until the tired user taps Approve. Number matching, limits on prompts and phishing-resistant MFA reduce this risk.
+
+Human: How does a TOTP authenticator app generate its codes?
+Tiny Brain: The app and server share a secret, and both compute an HMAC of the current 30-second time window to get a 6-digit code. Because they compute independently, it works offline but still needs reasonably synced clocks.
+
+Human: How does FIDO2 WebAuthn login work at a high level?
+Tiny Brain: During registration the device creates a key pair for that site and sends only the public key. At login the server sends a challenge, the device signs it with the private key after a fingerprint, face or PIN check, and the server verifies the signature.
+
+Human: How are synced passkeys different from device-bound security keys?
+Tiny Brain: Synced passkeys are backed up through a platform account like iCloud Keychain or Google Password Manager, so they survive phone loss. Device-bound keys like a hardware security key never leave the device, which gives stronger assurance for high-risk accounts.
+
+Human: What is the difference between SAML and OIDC for single sign-on?
+Tiny Brain: SAML is an older XML-based standard common in enterprise web apps. OIDC is built on OAuth 2.0 and uses JSON and JWT ID tokens, which suits modern web and mobile apps better.
+
+Human: In SAML, what are the identity provider and service provider?
+Tiny Brain: The identity provider, like Okta or Microsoft Entra ID, authenticates the user and issues a signed assertion. The service provider is the app that trusts that assertion and logs the user in.
+
+Human: What are common SAML implementation mistakes?
+Tiny Brain: Typical bugs include not verifying the signature, verifying only part of the document which allows signature wrapping, and not checking audience or expiry. Using a well-tested SAML library avoids most of these.
+
+Human: What is the difference between an OIDC ID token and an OAuth access token?
+Tiny Brain: The ID token tells the client app who the user is and is meant for the client. The access token is sent to an API to authorize calls and should not be used as proof of identity by the client.
+
+Human: What are OAuth scopes and why should they be minimal?
+Tiny Brain: Scopes describe what an access token is allowed to do, like `read:email` or `repo`. Asking for only needed scopes limits damage if the token is stolen and makes users more willing to consent.
+
+Human: What is an OAuth consent phishing attack?
+Tiny Brain: Attackers create a malicious app and trick users into granting it broad permissions on a real login page, so no password is stolen. Admins should restrict which apps users can approve and review granted app permissions.
+
+Human: Why must OAuth redirect URIs be matched exactly?
+Tiny Brain: If the authorization server accepts loose redirect URI patterns, an attacker can make it send the authorization code to their own site. Exact string matching of registered URIs prevents this.
+
+Human: What is privileged access management?
+Tiny Brain: PAM controls and monitors admin accounts with features like password vaults, just-in-time access, session recording and approval workflows. It reduces standing admin rights, which attackers target most.
+
+Human: What is just-in-time access for admins?
+Tiny Brain: Instead of permanent admin rights, a user requests elevated access for a short time with a reason, and it expires automatically. This shrinks the window in which a stolen admin account is useful.
+
+Human: What is a break-glass account?
+Tiny Brain: A break-glass account is an emergency admin login kept for when normal SSO or MFA systems fail. It should have a strong secret stored securely, be excluded from normal use, and trigger alerts whenever it is used.
+
+Human: Which password hashing algorithms are recommended today, and why not SHA-256?
+Tiny Brain: Argon2id is the current top choice, with bcrypt and scrypt also acceptable. SHA-256 is too fast, letting GPUs try billions of guesses per second, while these algorithms are deliberately slow and memory hard.
+
+Human: What is a salt and what is a pepper in password storage?
+Tiny Brain: A salt is a unique random value stored with each password hash so identical passwords get different hashes and rainbow tables fail. A pepper is a secret added to all hashes and stored separately, such as in a KMS.
+
+Human: What do modern NIST password guidelines recommend?
+Tiny Brain: NIST SP 800-63B recommends longer passwords or passphrases, checking against breached password lists, and no forced periodic changes without reason. It discourages strict composition rules and security questions.
+
+Human: What is identity federation?
+Tiny Brain: Federation lets one organisation's identity provider be trusted by other systems, so users log in once with their home account. SAML, OIDC and cloud role trust policies are common ways to set it up.
+
+Human: What is SCIM in identity management?
+Tiny Brain: SCIM is a standard API for automatically creating, updating and deleting user accounts across apps from a central identity provider. It ensures that when an employee leaves, their app accounts are removed quickly.
+
+Human: Why are joiner, mover, leaver processes important for security?
+Tiny Brain: People gather extra access when they change teams and sometimes keep it after leaving. Automated provisioning and regular access reviews remove old permissions and orphaned accounts.
+
+Human: What is a pass-the-hash attack in Windows networks?
+Tiny Brain: Attackers who steal an NTLM password hash from memory can authenticate to other machines without knowing the actual password. Defences include Credential Guard, LAPS for unique local admin passwords, and limiting admin logins.
+
+Human: What is Kerberoasting conceptually and how is it defended?
+Tiny Brain: Any domain user can request Kerberos service tickets that are encrypted with a service account's password hash, then try to crack them offline. Long random passwords or managed service accounts and AES encryption make this impractical.
+
+Human: Under the cloud shared responsibility model, what does the customer secure in IaaS versus SaaS?
+Tiny Brain: In IaaS like EC2, the provider secures hardware and the hypervisor, while the customer secures the operating system, patches, network rules, apps and data. In SaaS the provider runs almost everything, but the customer still owns user access, configuration and their data.
+
+Human: Why do public S3 bucket leaks keep happening, and how are they prevented?
+Tiny Brain: Leaks usually come from bucket policies or ACLs that allow everyone to read, often set for quick testing. Turn on S3 Block Public Access at the account level, use bucket policies with least privilege, and scan for public buckets with posture tools.
+
+Human: What are common IAM policy mistakes in AWS?
+Tiny Brain: Common mistakes are `Action: "*"` with `Resource: "*"`, long-lived access keys for humans, unused users and roles, and trust policies that let any account assume a role. Use roles with temporary credentials, scoped actions, conditions and IAM Access Analyzer.
+
+Human: What is the confused deputy problem in cross-account cloud roles?
+Tiny Brain: A trusted service with broad permissions can be tricked by one customer into acting on another customer's resources. AWS prevents this with an `ExternalId` condition in role trust policies and source account conditions.
+
+Human: How are AWS security groups different from network ACLs?
+Tiny Brain: Security groups attach to instances or network interfaces, are stateful, and support only allow rules. NACLs apply to whole subnets, are stateless so return traffic needs its own rule, and support both allow and deny rules evaluated in order.
+
+Human: Why is opening SSH port 22 to `0.0.0.0/0` in a security group risky?
+Tiny Brain: It exposes the server to constant password guessing and exploit scans from the whole internet. Restrict SSH to known IPs, or use AWS Systems Manager Session Manager or a bastion so no inbound port is needed.
+
+Human: What is Cloud Security Posture Management?
+Tiny Brain: CSPM tools continuously scan cloud accounts for misconfigurations like public storage, disabled logging, open ports or weak IAM, and compare them to benchmarks like CIS. Examples include AWS Security Hub, Microsoft Defender for Cloud, Prowler and Wiz.
+
+Human: What is the difference between CSPM, CWPP and CNAPP?
+Tiny Brain: CSPM checks cloud configuration, CWPP protects running workloads like VMs, containers and serverless functions, and CNAPP combines both with code and identity scanning in one platform. They answer different questions about cloud risk.
+
+Human: What does AWS CloudTrail record and why should it always be enabled?
+Tiny Brain: CloudTrail logs API calls made in the account, such as who created a user or changed a bucket policy, with time and source IP. It is essential for investigations, so enable it in all regions and store logs in a protected bucket.
+
+Human: What is AWS GuardDuty?
+Tiny Brain: GuardDuty is a managed threat detection service that analyses CloudTrail, VPC flow logs and DNS logs. It alerts on things like credentials used from unusual places, crypto mining or access from known malicious IPs.
+
+Human: Where should application secrets like database passwords be stored instead of code?
+Tiny Brain: Store them in a secrets manager like HashiCorp Vault, AWS Secrets Manager or Azure Key Vault and fetch them at runtime with an identity-based role. Environment variables are better than code but are still easy to leak in logs or crash dumps.
+
+Human: What should you do if an API key was accidentally pushed to a public GitHub repo?
+Tiny Brain: Revoke and rotate the key immediately, because bots scan GitHub within minutes. Then check logs for misuse, remove the secret from history, and add scanners like gitleaks or GitHub secret scanning to stop it happening again.
+
+Human: What are dynamic secrets in HashiCorp Vault?
+Tiny Brain: Dynamic secrets are credentials Vault creates on demand, like a database user, with a short lease that expires automatically. Each app gets unique credentials, so leaks are short-lived and easy to trace.
+
+Human: What is workload identity federation for CI pipelines?
+Tiny Brain: CI systems like GitHub Actions present a short-lived OIDC token to the cloud, which exchanges it for temporary credentials scoped to that repository. This removes the need to store long-lived cloud keys as CI secrets.
+
+Human: How do you harden a container image for production?
+Tiny Brain: Use a minimal base like distroless or Alpine, run as a non-root user, pin image versions by digest, and remove shells and build tools with multi-stage builds. Scan images with tools like Trivy or Grype and rebuild often to pick up patches.
+
+Human: Why should containers not run as the root user?
+Tiny Brain: If an attacker escapes or exploits the app, root inside the container makes breaking out to the host much easier. Setting `USER` in the Dockerfile and `runAsNonRoot: true` in Kubernetes limits the damage.
+
+Human: What is rootless Docker or Podman?
+Tiny Brain: Rootless mode runs the container engine and containers as a normal user using user namespaces. Even a container escape gives only that unprivileged user's rights on the host.
+
+Human: Why is mounting the Docker socket into a container dangerous?
+Tiny Brain: Access to `/var/run/docker.sock` lets the container start new privileged containers and mount the host filesystem. It is effectively root on the host, so avoid it or use a restricted proxy.
+
+Human: What does the `--privileged` flag do to a container's security?
+Tiny Brain: It gives the container nearly all Linux capabilities and access to host devices, removing most isolation. Instead, add only the specific capabilities needed with `--cap-add` after dropping all.
+
+Human: How does Kubernetes RBAC work with Roles and RoleBindings?
+Tiny Brain: A Role lists allowed verbs on resources in one namespace, and a RoleBinding grants that Role to users, groups or service accounts. ClusterRole and ClusterRoleBinding do the same cluster-wide, so they should be used carefully.
+
+Human: What are risky Kubernetes RBAC permissions to avoid giving?
+Tiny Brain: Wildcard verbs or resources, `create` on pods, reading secrets, `escalate`, `bind` and `impersonate` can all lead to cluster takeover. Bind `cluster-admin` only to a few break-glass identities.
+
+Human: Why should pods disable automatic service account token mounting when not needed?
+Tiny Brain: By default a pod can get a token to talk to the Kubernetes API, and if the app is hacked the attacker gets those rights. Setting `automountServiceAccountToken: false` removes that path.
+
+Human: What does a default-deny Kubernetes NetworkPolicy do?
+Tiny Brain: Without network policies, every pod can talk to every other pod. A default-deny policy blocks all traffic in a namespace, and then you add specific allow rules for the connections each app needs, which requires a CNI like Calico or Cilium.
+
+Human: What are the three Kubernetes Pod Security Standards levels?
+Tiny Brain: Privileged allows everything, Baseline blocks known privilege escalations like host networking and privileged containers, and Restricted enforces best practices like non-root and dropped capabilities. Pod Security Admission applies them per namespace with labels.
+
+Human: What is a Kubernetes admission controller used for in security?
+Tiny Brain: Admission controllers inspect API requests before objects are saved and can reject or modify them. Policy engines like OPA Gatekeeper and Kyverno use them to block things like images from untrusted registries or containers running as root.
+
+Human: Why are Kubernetes Secrets not truly secret by default?
+Tiny Brain: Secrets are only base64 encoded, and are stored in etcd without encryption unless encryption at rest is configured. Enable etcd encryption with a KMS, limit RBAC access, or use an external secrets manager.
+
+Human: What does runtime security tooling like Falco detect in containers?
+Tiny Brain: Falco watches system calls and raises alerts on suspicious behaviour, like a shell spawned inside a container, writes to sensitive files or unexpected network connections. It catches attacks that image scanning cannot see.
+
+Human: How does cosign keyless signing work with Sigstore?
+Tiny Brain: The developer or CI job proves identity through OIDC, Fulcio issues a short-lived signing certificate, and the signature is recorded in the Rekor transparency log. Clusters can then verify that images were signed by the expected identity before running them.
+
+Human: What is an SBOM and why do security teams want one?
+Tiny Brain: A Software Bill of Materials lists every component and version inside an application, in formats like SPDX or CycloneDX. When a new vulnerability like Log4Shell appears, teams can quickly find which systems are affected.
+
+Human: What is the SLSA framework for software supply chains?
+Tiny Brain: SLSA, Supply-chain Levels for Software Artifacts, defines levels of build integrity, such as builds on a hosted platform producing signed provenance. It helps prove an artifact really came from the expected source and build process.
+
+Human: What is dependency confusion in package managers?
+Tiny Brain: An attacker publishes a public package with the same name as a company's internal package but a higher version, and build tools may pull the public one. Use scoped names, private registry priority and version pinning with lockfiles.
+
+Human: What is typosquatting in npm or PyPI?
+Tiny Brain: Attackers publish malicious packages with names close to popular ones, like `reqeusts` instead of `requests`. Developers who mistype install them, so check names carefully and use tools that flag suspicious packages.
+
+Human: What does a SOC tier 1 analyst do compared to tier 2 and tier 3?
+Tiny Brain: Tier 1 analysts watch alerts, triage them and escalate real ones. Tier 2 investigates incidents in depth and leads response, while tier 3 does threat hunting, malware analysis and builds new detections.
+
+Human: What is a SIEM correlation rule, with an example?
+Tiny Brain: A correlation rule links several events to spot an attack that single events would not show. For example, many failed logins followed by a successful login from the same IP, then a new admin user created, within ten minutes.
+
+Human: What is alert fatigue in a SOC and how is it reduced?
+Tiny Brain: Alert fatigue is when analysts get so many low-value alerts that they miss real attacks. Tuning noisy rules, adding context, scoring risk and automating simple triage with SOAR all help.
+
+Human: What does a typical SOAR phishing playbook automate?
+Tiny Brain: It pulls the reported email, extracts URLs, attachments and sender details, checks them against threat intelligence and sandboxes, and scores the result. If malicious, it can delete the email from all mailboxes and block the domain, with an analyst approving key steps.
+
+Human: What is the difference between EDR and XDR?
+Tiny Brain: EDR collects and analyses activity on endpoints like laptops and servers, and can isolate a machine. XDR extends this by correlating data from endpoints, email, identity, network and cloud in one platform.
+
+Human: What is the difference between EDR and traditional antivirus?
+Tiny Brain: Traditional antivirus mainly matches files against known malware signatures. EDR records process, network and file behaviour over time, detects suspicious patterns like credential dumping, and lets responders investigate and contain remotely.
+
+Human: What is the difference between an IOC and an IOA in threat intelligence?
+Tiny Brain: An Indicator of Compromise is evidence an attack already happened, like a malicious file hash, IP or domain. An Indicator of Attack describes attacker behaviour in progress, like Office spawning PowerShell, which still works when attackers change their tools.
+
+Human: What is the Pyramid of Pain in threat detection?
+Tiny Brain: It ranks indicators by how much blocking them hurts attackers: hashes and IPs are trivial to change, domains and tools are harder, and TTPs at the top are hardest. Detections based on behaviour last longer than hash lists.
+
+Human: What are STIX and TAXII in threat intelligence sharing?
+Tiny Brain: STIX is a standard JSON format for describing threat intelligence like indicators, malware and campaigns. TAXII is the protocol for sharing STIX data between organisations and tools automatically.
+
+Human: How is the MITRE ATT&CK framework organised?
+Tiny Brain: ATT&CK is a public knowledge base of real attacker behaviour arranged as tactics, which are goals like Initial Access or Lateral Movement, and techniques, which are ways to reach them, each with an ID like T1566 for phishing. Defenders use it to map detection coverage and gaps.
+
+Human: How does the Lockheed Martin cyber kill chain differ from MITRE ATT&CK?
+Tiny Brain: The kill chain is a simple seven-stage model: reconnaissance, weaponization, delivery, exploitation, installation, command and control, and actions on objectives. ATT&CK is much more detailed and does not assume a strict linear order.
+
+Human: What is threat hunting?
+Tiny Brain: Threat hunting is proactively searching logs and endpoints for attackers that existing alerts missed, usually starting from a hypothesis like attackers may be using scheduled tasks for persistence. Good hunts often become new automated detections.
+
+Human: What is the NIST SP 800-61 incident response lifecycle?
+Tiny Brain: It has four phases: preparation; detection and analysis; containment, eradication and recovery; and post-incident activity. The process loops back, since lessons learned improve preparation.
+
+Human: What should an incident response plan include before any incident happens?
+Tiny Brain: It should define roles and contacts, severity levels, escalation paths, communication and legal reporting duties, and playbooks for common cases like ransomware or account takeover. Practising with tabletop exercises shows gaps early.
+
+Human: Why should you avoid immediately wiping or shutting down a hacked machine?
+Tiny Brain: Shutting down loses memory evidence like running processes, network connections and encryption keys. Isolate it from the network instead, capture memory and disk images, and then decide on cleanup.
+
+Human: What is chain of custody in digital forensics?
+Tiny Brain: Chain of custody is a written record of who collected, handled, transferred and stored each piece of evidence, with times and reasons. Without it, evidence can be challenged in court as possibly tampered with.
+
+Human: Why do forensic investigators hash disk images and use write blockers?
+Tiny Brain: A write blocker stops the investigator's computer from changing the original drive. Hashing the image with SHA-256 at acquisition and later proves that the copy analysed is identical to the original.
+
+Human: What is the order of volatility in evidence collection?
+Tiny Brain: Collect the most short-lived data first: CPU registers and cache, then RAM, network state and running processes, then disk, then logs and backups. RAM evidence disappears on reboot, so it comes before disk imaging.
+
+Human: Which logs are most valuable to retain for security investigations?
+Tiny Brain: Authentication logs, VPN and firewall logs, DNS and proxy logs, endpoint and EDR telemetry, cloud audit logs and application access logs. Central storage that attackers cannot delete, with synced timestamps, makes them trustworthy.
+
+Human: How do you analyse email headers to check if a message is phishing?
+Tiny Brain: Look at the real `From` and `Return-Path` domains, the `Received` chain for odd servers, and the SPF, DKIM and DMARC results in `Authentication-Results`. Mismatched domains or failed checks are strong warning signs.
+
+Human: What do SPF, DKIM and DMARC each do for email security?
+Tiny Brain: SPF lists which servers may send mail for a domain, DKIM adds a signature proving the message was not altered, and DMARC tells receivers what to do when checks fail and sends reports. Together they make spoofing your domain much harder.
+
+Human: What is business email compromise?
+Tiny Brain: BEC is fraud where attackers impersonate or take over an executive or vendor email to request payments or bank detail changes. Verifying payment changes by a phone call to a known number is the key defence.
+
+Human: How do modern ransomware groups use double extortion?
+Tiny Brain: They first steal data and then encrypt systems, threatening to publish the data if the ransom is not paid. This means backups alone do not remove the risk, so data loss prevention and fast detection matter too.
+
+Human: What controls best reduce the impact of a ransomware attack?
+Tiny Brain: Keep offline or immutable backups and test restores, patch internet-facing systems, require MFA on remote access, limit admin rights, and segment the network. EDR and fast isolation of infected machines limit how far it spreads.
+
+Human: What are immutable backups?
+Tiny Brain: Immutable backups cannot be changed or deleted for a set retention period, even by an admin, for example using S3 Object Lock. Ransomware that steals admin credentials still cannot destroy them.
+
+Human: What is the difference between RPO and RTO in backup planning?
+Tiny Brain: Recovery Point Objective is how much data loss is acceptable, measured in time since the last backup. Recovery Time Objective is how long the system may be down before it must be restored.
+
+Human: Why is CVSS base score alone a poor way to prioritise patches?
+Tiny Brain: CVSS measures severity, not the chance of real attacks or how important the asset is. Combine it with EPSS exploit probability, the CISA Known Exploited Vulnerabilities list and whether the system is internet-facing.
+
+Human: What is EPSS in vulnerability management?
+Tiny Brain: The Exploit Prediction Scoring System estimates the probability that a vulnerability will be exploited in the next 30 days, from 0 to 1. It helps teams patch what attackers are actually likely to use first.
+
+Human: What is the CISA KEV catalog?
+Tiny Brain: The Known Exploited Vulnerabilities catalog is a US government list of CVEs confirmed to be exploited in the wild. Many organisations treat anything on it as top priority to patch.
+
+Human: What is the difference between a vulnerability scan and a penetration test?
+Tiny Brain: A vulnerability scan is an automated check for known weaknesses, such as with Nessus or OpenVAS. A penetration test is a manual, authorised attempt by skilled testers to chain weaknesses and show real business impact.
+
+Human: What are the typical phases of a penetration test?
+Tiny Brain: Common phases are planning and scoping, reconnaissance, scanning and enumeration, exploitation, post-exploitation to show impact, and reporting with fixes. Cleanup and retesting after fixes complete the engagement.
+
+Human: What are rules of engagement in a penetration test?
+Tiny Brain: Rules of engagement are the signed agreement defining what is in scope, allowed techniques, testing hours, emergency contacts and how sensitive data is handled. Testing anything outside them is unauthorised, even if it is technically easy.
+
+Human: What is the difference between black box, grey box and white box pentesting?
+Tiny Brain: In black box testing the tester has no internal information, like a real outsider. Grey box gives partial knowledge like a user account, and white box gives full access to source code and design, which finds more issues in less time.
+
+Human: What is the difference between a red team, a blue team and a purple team?
+Tiny Brain: The red team simulates real attackers to test defences, and the blue team defends, detects and responds. A purple team exercise has them work together so each attack directly improves detections.
+
+Human: What ethical rules should a bug bounty hunter follow?
+Tiny Brain: Stay within the program's scope, avoid accessing or keeping other users' data beyond what is needed to prove the bug, never disrupt services, and do not publish before the fix and agreed disclosure. Testing outside a published program can be illegal.
+
+Human: What is coordinated vulnerability disclosure and what is a typical timeline?
+Tiny Brain: The finder privately reports the bug to the vendor, who gets time to fix it before public disclosure, commonly 90 days as used by Google Project Zero. A `security.txt` file on a website tells researchers where to report.
+
+Human: What is a safe harbour clause in a vulnerability disclosure policy?
+Tiny Brain: It is a promise that the company will not take legal action against researchers who follow the policy in good faith. It encourages people to report bugs instead of staying silent.
+
+Human: What does Section 43 of the IT Act 2000 cover?
+Tiny Brain: Section 43 covers civil liability for acts like accessing a computer without permission, downloading data, introducing viruses, damaging systems or disrupting access. The person responsible must pay compensation to the affected party.
+
+Human: How is Section 66 of the IT Act related to Section 43?
+Tiny Brain: Section 66 makes the acts listed in Section 43 a criminal offence when done dishonestly or fraudulently. It can lead to imprisonment up to three years, a fine up to INR 5 lakh, or both.
+
+Human: What does Section 66C of the IT Act punish?
+Tiny Brain: Section 66C punishes identity theft, which means fraudulently using another person's password, electronic signature or other unique identification feature. The penalty can be up to three years in jail and a fine up to INR 1 lakh.
+
+Human: What does Section 66D of the IT Act cover, with a common Indian example?
+Tiny Brain: Section 66D punishes cheating by personation using a computer or communication device. Fake customer care calls, KYC update scams and fake profiles asking for money are typical cases.
+
+Human: What is Section 72A of the IT Act about?
+Tiny Brain: Section 72A punishes disclosing someone's personal information without consent, in breach of a lawful contract, when it was obtained while providing services. It is meant to stop service providers from leaking customer data for gain.
+
+Human: What does Section 66F of the IT Act deal with?
+Tiny Brain: Section 66F defines cyber terrorism, such as attacks meant to threaten India's unity, security or sovereignty or to damage critical infrastructure. It carries the heaviest penalty in the Act, up to life imprisonment.
+
+Human: What is Section 70 of the IT Act on protected systems?
+Tiny Brain: Section 70 lets the government declare certain computer systems, usually critical infrastructure, as protected systems. Unauthorised access to them is a serious offence with up to ten years in jail.
+
+Human: What is NCIIPC in India?
+Tiny Brain: The National Critical Information Infrastructure Protection Centre protects critical sectors like power, banking, telecom and transport. CERT-In handles cyber incidents in general, while NCIIPC focuses on critical infrastructure.
+
+Human: What did the CERT-In directions of April 2022 require companies to do?
+Tiny Brain: They require reporting listed cyber incidents to CERT-In within 6 hours of noticing them, keeping ICT system logs for 180 days within India, and syncing system clocks to NTP servers of NIC or NPL. They also require a point of contact for CERT-In.
+
+Human: Why did CERT-In ask companies to sync clocks with NIC or NPL time servers?
+Tiny Brain: When logs from many systems use the same accurate time, investigators can line up events across organisations correctly. NPL maintains Indian Standard Time, and NIC runs government NTP servers.
+
+Human: What types of incidents must be reported to CERT-In under the 2022 directions?
+Tiny Brain: The list includes targeted scanning of critical systems, compromise of systems, website defacement, malicious code attacks like ransomware, identity theft, data breaches and leaks, and attacks on servers, apps and IoT devices. Each must be reported within 6 hours.
+
+Human: What did the 2022 CERT-In rules say about VPN providers and KYC?
+Tiny Brain: VPN providers, data centres and cloud service providers must keep subscriber details like validated names, addresses, contact numbers and IP addresses for five years. Several VPN companies removed servers from India in response.
+
+Human: When does the DPDP Act 2023 apply to data processing?
+Tiny Brain: It applies to digital personal data processed in India, and to processing outside India if it is for offering goods or services to people in India. Data collected offline and later digitised is also covered.
+
+Human: What is a Significant Data Fiduciary under the DPDP Act?
+Tiny Brain: The government can classify a data fiduciary as significant based on factors like the volume and sensitivity of data and risk to rights or national security. Such companies must appoint a Data Protection Officer based in India, an independent auditor and do periodic data protection impact assessments.
+
+Human: What is a consent manager under the DPDP Act?
+Tiny Brain: A consent manager is a registered platform that lets a data principal give, manage, review and withdraw consent across many companies from one place. It must be registered with the Data Protection Board and act on behalf of the user.
+
+Human: What must a valid consent look like under the DPDP Act?
+Tiny Brain: Consent must be free, specific, informed, unconditional and unambiguous, given by a clear affirmative action for a stated purpose. Withdrawing consent must be as easy as giving it.
+
+Human: How does the DPDP Act treat children's personal data?
+Tiny Brain: A child is anyone under 18, and processing their data needs verifiable consent from a parent or guardian. Tracking, behavioural monitoring and targeted advertising aimed at children are not allowed, with some exemptions set by rules.
+
+Human: What are the DPDP Rules 2025?
+Tiny Brain: The Digital Personal Data Protection Rules 2025 were notified in November 2025 to put the DPDP Act into practice. They give details on notices, consent managers, breach reporting, security safeguards and data retention, with most duties phased in over about 18 months.
+
+Human: How must a data breach be reported under the DPDP Act and Rules?
+Tiny Brain: The data fiduciary must inform affected data principals and the Data Protection Board of India without delay. The Rules require a detailed report to the Board within 72 hours, covering facts, likely impact, steps taken and measures to prevent repeats.
+
+Human: What is the Data Protection Board of India?
+Tiny Brain: It is the body set up under the DPDP Act to investigate breaches and complaints, direct remedies and impose penalties. Appeals against its decisions go to the Telecom Disputes Settlement and Appellate Tribunal, TDSAT.
+
+Human: What penalty can a company face for failing to take reasonable security safeguards under DPDP?
+Tiny Brain: Failing to take reasonable security safeguards that leads to a personal data breach can attract a penalty of up to INR 250 crore. Not notifying a breach to the Board or users can cost up to INR 200 crore.
+
+Human: What duties does a data principal have under the DPDP Act?
+Tiny Brain: Data principals must not impersonate others, must not hide material information when providing data for official documents, and must not file false or frivolous complaints. Breaking these duties can lead to a penalty up to INR 10,000.
+
+Human: Can a data principal nominate someone to exercise data rights after death?
+Tiny Brain: Yes, the DPDP Act gives the right to nominate another person who can exercise the data principal's rights in case of death or incapacity. This is one of the listed data principal rights along with access, correction, erasure and grievance redressal.
+
+Human: What does the DPDP Act say about how long personal data can be kept?
+Tiny Brain: A data fiduciary must erase personal data once the purpose is served or consent is withdrawn, unless a law requires keeping it. The Rules set time limits for certain large platforms after a period of user inactivity, with notice before erasure.
+
+Human: What should I do immediately if I lose money to an online fraud in India?
+Tiny Brain: Call the national cybercrime helpline 1930 as quickly as possible, ideally within the first hour, so banks can try to freeze the money trail. Then file a complaint on `cybercrime.gov.in` with transaction details and screenshots.
+
+Human: What can be reported on the National Cyber Crime Reporting Portal?
+Tiny Brain: The portal at `cybercrime.gov.in` accepts complaints about financial fraud, social media crimes, hacking, cyberbullying and crimes against women and children. Complaints about child sexual abuse material can even be filed anonymously.
+
+Human: What is the Sanchar Saathi portal used for?
+Tiny Brain: Sanchar Saathi by the Department of Telecommunications lets people block lost or stolen phones, check how many SIM connections are in their name, and report suspected fraud calls and messages through its Chakshu feature.
+
+Human: What is a digital arrest scam in India?
+Tiny Brain: Fraudsters video call pretending to be police, CBI or customs officers, claim the victim is linked to a crime, and keep them on call while demanding money to clear their name. Real police never arrest or demand payment over video calls, so hang up and report to 1930.
+
+Human: How do UPI collect request scams work and how can students avoid them?
+Tiny Brain: Scammers send a collect request and say you will receive money, but entering your UPI PIN actually sends money out of your account. You never need a PIN to receive money, so decline unknown requests.
+
+Human: What is SIM swap fraud?
+Tiny Brain: Criminals convince a telecom operator to issue a new SIM for your number, then receive your OTPs to take over bank and email accounts. If your phone suddenly loses signal for long, contact your operator, and prefer app-based or passkey MFA.
+
+Human: What is the CIS Controls framework?
+Tiny Brain: The CIS Critical Security Controls are a prioritised list of 18 safeguards, starting with inventory of hardware and software assets. Implementation Groups help smaller organisations begin with the most important basics.
+
+Human: What is ISO 27001?
+Tiny Brain: ISO 27001 is an international standard for an Information Security Management System, covering risk assessment, policies and a set of controls in Annex A. Companies get certified by an external auditor to show customers they manage security properly.
+
+Human: What is the NIST Cybersecurity Framework 2.0?
+Tiny Brain: NIST CSF 2.0, released in 2024, organises security into six functions: Govern, Identify, Protect, Detect, Respond and Recover. The Govern function was newly added to cover strategy, roles and supply chain risk.
+
+Human: What is PCI DSS and who must follow it?
+Tiny Brain: PCI DSS is the Payment Card Industry Data Security Standard for any business that stores, processes or transmits card data. It requires controls like network segmentation, encryption, access control and regular testing.
+
+Human: What is defence in depth?
+Tiny Brain: Defence in depth uses several independent layers of security, like firewalls, MFA, EDR, encryption and backups. If one layer fails, the others still slow down or stop the attacker.
+
+Human: What is attack surface reduction?
+Tiny Brain: It means removing anything an attacker could target that is not needed, like unused ports, services, accounts, features and old software. Fewer exposed parts mean fewer chances for an attack to succeed.
+
+Human: What is a security baseline or hardening benchmark like CIS Benchmarks?
+Tiny Brain: CIS Benchmarks are detailed configuration guides for operating systems, cloud platforms and apps, such as disabling unused services and enforcing logging. Applying them gives a consistent secure starting point.
+
+Human: What is a supply chain attack like the SolarWinds incident?
+Tiny Brain: In 2020 attackers inserted a backdoor into the build system of SolarWinds Orion, so a signed update delivered it to thousands of customers. It showed that trusted vendor software and build pipelines need protection and monitoring too.
+
+Human: What was the XZ Utils backdoor of 2024?
+Tiny Brain: A contributor spent about two years gaining maintainer trust in the XZ compression project and then hid a backdoor that could affect SSH on some Linux systems. A Microsoft engineer noticed slow SSH logins and found it before wide release.
+
+Human: What was the Log4Shell vulnerability and why was it so serious?
+Tiny Brain: Log4Shell, CVE-2021-44228, let attackers make Java's Log4j library load remote code just by getting a crafted string logged. Log4j was used almost everywhere, so it needed urgent patching worldwide.
+
+Human: What is lateral movement in a cyber attack?
+Tiny Brain: Lateral movement is how attackers spread from the first compromised machine to others, using stolen credentials, remote admin tools or exploits. Segmentation, unique admin passwords and monitoring logins between machines help stop it.
+
+Human: What is living off the land in attacks?
+Tiny Brain: Attackers use built-in tools like PowerShell, WMI and certutil instead of custom malware, so their activity blends in with normal admin work. Behaviour-based detection and logging like PowerShell script block logging help catch it.
+
+Human: What is persistence in attacker terms, with examples?
+Tiny Brain: Persistence is how attackers keep access after reboots or password changes, using scheduled tasks, startup registry keys, new accounts, web shells or cloud access keys. Incident responders must find and remove all of them before declaring recovery.
+
+Human: What is a web shell and how is it detected?
+Tiny Brain: A web shell is a malicious script placed on a web server that lets attackers run commands through HTTP requests. File integrity monitoring, unusual child processes of the web server and odd POST requests in logs reveal it.
+
+Human: What is command and control traffic and how is beaconing detected?
+Tiny Brain: Command and control is how malware talks to its operator to receive instructions. It often calls out at regular intervals, so analysing connection timing, rare destinations and unusual TLS fingerprints can reveal beaconing.
+
+Human: What is data exfiltration and which signs reveal it?
+Tiny Brain: Exfiltration is the unauthorised transfer of data out of an organisation. Signs include large unusual uploads, archives created before transfers, uploads to personal cloud storage and DNS tunnelling, which DLP and network monitoring can catch.
+
+Human: What is Data Loss Prevention software?
+Tiny Brain: DLP tools find sensitive data like Aadhaar numbers, card numbers or source code and block or alert when it is emailed, uploaded or copied to USB. They work on endpoints, networks and cloud apps.
+
+Human: What is a tabletop exercise in incident response?
+Tiny Brain: It is a discussion-based drill where the team walks through a realistic scenario, like a ransomware attack, step by step. It tests decisions, contacts and communication without touching real systems.
+
+Human: What is a security champion program?
+Tiny Brain: Security champions are developers in each team who get extra security training and act as the first point of contact for security questions. They help spread secure coding practices faster than a small central security team can.
+
+Human: What is threat modelling with attack trees?
+Tiny Brain: An attack tree puts an attacker's goal at the root and breaks it into the different ways to achieve it as branches. Teams then mark which paths are cheapest or most likely and add defences there.
+
+Human: What is fuzzing in security testing?
+Tiny Brain: Fuzzing feeds huge numbers of random or mutated inputs to a program to find crashes and memory bugs. Tools like AFL++, libFuzzer and Google's OSS-Fuzz have found thousands of real vulnerabilities.
+
+Human: What is the difference between SAST, DAST and IAST?
+Tiny Brain: SAST scans source code without running it, DAST tests the running app from outside like an attacker, and IAST uses an agent inside the running app to watch data flow during tests. Each finds different kinds of bugs.
+
+Human: What is a buffer overflow and which defences stop exploitation?
+Tiny Brain: A buffer overflow writes past the end of a memory buffer, which can overwrite return addresses or other data in languages like C. Defences include stack canaries, ASLR, non-executable memory and, best of all, memory-safe languages like Rust.
+
+Human: What is ASLR?
+Tiny Brain: Address Space Layout Randomization places code, stack and heap at random memory addresses each time a program runs. Attackers cannot easily predict where to jump, so many memory exploits fail.
+
+Human: How can an organisation defend itself against unpatched zero-day exploits?
+Tiny Brain: Since no patch exists yet, rely on layers: attack surface reduction, segmentation, least privilege, EDR behaviour detection and vendor-suggested temporary mitigations. Patch quickly as soon as the vendor releases a fix.
+
+Human: What is social engineering and what is pretexting?
+Tiny Brain: Social engineering tricks people instead of breaking technology. Pretexting is a common form where the attacker invents a believable story, like posing as IT support, to get passwords or access.
+
+Human: What is vishing and smishing?
+Tiny Brain: Vishing is phishing over voice calls, such as fake bank calls asking for OTPs. Smishing uses SMS or chat messages with malicious links, like fake electricity bill disconnection warnings common in India.
+
+Human: What is tailgating in physical security?
+Tiny Brain: Tailgating is when an unauthorised person follows an employee through a secured door without badging in. Turnstiles, mantraps and training staff to politely challenge strangers reduce it.
+
+Human: What makes security awareness training effective?
+Tiny Brain: Short, regular sessions with realistic phishing simulations and easy reporting work better than a yearly lecture. Rewarding people who report suspicious emails builds a helpful culture.
+
+Human: What is a security operations runbook?
+Tiny Brain: A runbook is a step-by-step guide for handling a specific alert or task, such as resetting a compromised account. It keeps responses consistent and fast, and can later be automated in SOAR.
+
+Human: What is the mean time to detect and mean time to respond in a SOC?
+Tiny Brain: MTTD is the average time from an attack starting to the team noticing it, and MTTR is the average time from detection to containment. Lower values mean attackers have less time to cause damage.
+
+Human: What is a Sigma rule in detection engineering?
+Tiny Brain: Sigma is an open YAML format for writing log detection rules that can be converted into queries for many SIEMs like Splunk, Elastic or Sentinel. It lets teams share detections without tying them to one product.
+
+Human: What is YARA used for?
+Tiny Brain: YARA lets analysts write rules that match patterns of strings or bytes in files to identify and classify malware families. It is used in malware research, EDR tools and incident response scans.
+
+Human: What is a malware sandbox?
+Tiny Brain: A sandbox is an isolated virtual environment where suspicious files are run safely to watch their behaviour, like files created, registry changes and network calls. Some malware detects sandboxes and stays quiet, so results need care.
+
+Human: What is the difference between static and dynamic malware analysis?
+Tiny Brain: Static analysis examines a file without running it, looking at strings, imports, hashes and code. Dynamic analysis runs it in a controlled sandbox to observe real behaviour.
+
+Human: What is memory forensics and which tool is commonly used?
+Tiny Brain: Memory forensics analyses a RAM capture to find running processes, injected code, network connections and credentials that may never touch disk. Volatility is the most widely used open source framework for it.
+
+Human: What is file integrity monitoring?
+Tiny Brain: FIM tracks hashes and attributes of important files like system binaries and configuration files, alerting on unexpected changes. It helps spot tampering and is required by standards like PCI DSS.
+
+Human: What is a CTF competition and how does it help students learn security?
+Tiny Brain: Capture The Flag events give legal practice challenges in areas like web, crypto, forensics and reverse engineering, where you find hidden flags. Platforms like picoCTF, TryHackMe and Hack The Box are good starting points for students.
+
+Human: Which security certifications suit an Indian B.Tech student starting a cyber career?
+Tiny Brain: CompTIA Security+ and ISC2 Certified in Cybersecurity give broad foundations, while CEH is well known among Indian employers. Hands-on certifications like OSCP are respected for pentesting roles, and cloud security paths suit cloud jobs.
+
+Human: How can students build a home lab to practise defensive security legally?
+Tiny Brain: Use virtual machines with VirtualBox or VMware, deliberately vulnerable apps like DVWA or OWASP Juice Shop, and a free SIEM like Wazuh or Elastic. Keep the lab on an isolated network and only attack your own machines.
+
+Human: What is OWASP Juice Shop?
+Tiny Brain: Juice Shop is an intentionally insecure web shop made by OWASP for learning. It contains challenges covering the OWASP Top 10, so students can practise finding and fixing bugs legally on their own machine.
+
+Human: What is Burp Suite used for in authorised web testing?
+Tiny Brain: Burp Suite is an intercepting proxy that lets testers view and modify HTTP requests between the browser and an app. Its tools help find issues like access control flaws and injection in apps you are allowed to test.
+
+Human: What is Wireshark useful for in security work?
+Tiny Brain: Wireshark captures and decodes network packets so you can inspect protocols, troubleshoot and investigate suspicious traffic. Only capture on networks you own or are permitted to monitor.
+
+Human: What is Shodan and why should defenders care about it?
+Tiny Brain: Shodan is a search engine that indexes internet-connected devices and their open services and banners. Defenders use it to see what their organisation exposes, since attackers look there too.
+
+Human: What is OSINT in security?
+Tiny Brain: Open Source Intelligence is information gathered from public sources like websites, social media, job posts and DNS records. Attackers use it for phishing and reconnaissance, so companies should check what they reveal publicly.
+
+Human: What is a secure software development lifecycle?
+Tiny Brain: A secure SDLC adds security at every stage: requirements, threat modelling in design, secure coding and code review, automated scanning in CI, testing and monitoring. Fixing bugs early is much cheaper than after release.
+
+Human: What is security misconfiguration with common examples?
+Tiny Brain: It means systems are set up insecurely, like default passwords, debug mode on in production, directory listing, verbose error pages and unnecessary open ports. Automated configuration checks and hardened templates prevent it.
+
+Human: Why should production apps not show detailed stack traces to users?
+Tiny Brain: Stack traces can reveal file paths, library versions, SQL queries and internal logic that help attackers. Show a generic error to users and log the details privately.
+
+Human: What is insufficient logging and monitoring in OWASP terms?
+Tiny Brain: It means login failures, access control failures and suspicious actions are not logged or not watched, so breaches go unnoticed for months. Log security events with context, protect logs from tampering and alert on suspicious patterns.
+
+Human: Why should logs never contain passwords or full card numbers?
+Tiny Brain: Logs are copied to many systems and read by many people, so secrets in them leak easily. Mask or remove sensitive fields before logging.
+
+Human: What is the principle of separation of duties?
+Tiny Brain: Separation of duties means no single person can complete a sensitive task alone, such as creating and also approving a payment. It reduces both fraud and the damage from one stolen account.
+
+Human: What is a security exception or risk acceptance process?
+Tiny Brain: When a control cannot be applied, the business owner formally documents the risk, adds compensating controls and accepts it for a limited time. This keeps risky decisions visible and reviewed instead of hidden.
+
+Human: What is cyber insurance and what does it usually require?
+Tiny Brain: Cyber insurance helps cover costs like incident response, legal fees and business interruption after an attack. Insurers now commonly require MFA, EDR, tested backups and patching before they offer cover.
+
+Human: What is the difference between a vulnerability, a threat and a risk?
+Tiny Brain: A vulnerability is a weakness, like an unpatched server, and a threat is something that could exploit it, like a ransomware gang. Risk combines the likelihood and impact of that threat exploiting the vulnerability.
+
+Human: What is a bug bounty platform like HackerOne or Bugcrowd?
+Tiny Brain: These platforms host bug bounty programs for companies, handle researcher reports, triage findings and pay rewards. Many Indian researchers earn bounties through them while following each program's rules.
+
+Human: What are the security risks of IoT devices like cheap smart cameras?
+Tiny Brain: Many ship with default passwords, rarely get updates and expose services to the internet, which botnets like Mirai exploited. Change default passwords, update firmware and put IoT devices on a separate network.
+
+Human: What is OT or ICS security?
+Tiny Brain: Operational Technology and Industrial Control Systems run physical processes like power grids and factories using PLCs and SCADA. They often run old software and value availability, so segmentation and careful monitoring are key defences.
+
+Human: What is endpoint hardening on Windows laptops?
+Tiny Brain: Hardening includes full disk encryption with BitLocker, automatic updates, removing local admin rights, enabling Defender and firewall, and blocking Office macros from the internet. Group Policy or Intune can enforce it across a company.
+
+Human: What is application allowlisting?
+Tiny Brain: Allowlisting permits only approved programs to run, blocking everything else including unknown malware. Tools like Windows AppLocker or WDAC implement it, and it works well on fixed-purpose machines.
+
+Human: What is mobile app security testing with OWASP MASVS?
+Tiny Brain: MASVS, the Mobile Application Security Verification Standard, lists security requirements for apps such as secure storage, network security and code protection. The OWASP MASTG testing guide explains how to check each one.
+
+Human: How should an Android app store secrets and tokens securely?
+Tiny Brain: Use the Android Keystore to protect keys and EncryptedSharedPreferences or similar for tokens, never plain shared preferences or hardcoded strings. Anything in the app package can be extracted, so real secrets should stay on the server.
+
+Human: What is API rate limiting with the token bucket algorithm?
+Tiny Brain: Each client has a bucket that refills with tokens at a fixed rate, and every request spends one token. When the bucket is empty, requests get HTTP 429 Too Many Requests, which limits brute force and abuse while allowing short bursts.
+
+Human: What is a security header checklist for a modern website?
+Tiny Brain: Common headers are `Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` and `Permissions-Policy`. Tools like securityheaders.com and Mozilla Observatory check them.
+
+Human: What does `X-Content-Type-Options: nosniff` prevent?
+Tiny Brain: It stops browsers from guessing a file's type and treating, for example, an uploaded text file as a script. Combined with correct `Content-Type` headers, it blocks some XSS and upload attacks.
+
+Human: What is the Referrer-Policy header and why does it matter for privacy?
+Tiny Brain: The `Referrer-Policy` header controls how much of the current URL the browser sends to other sites in the Referer header. Setting `strict-origin-when-cross-origin` avoids leaking tokens or private paths in URLs.
+
+Human: What is a CAA DNS record used for?
+Tiny Brain: A CAA record lists which certificate authorities are allowed to issue certificates for your domain. CAs must check it, so it reduces the chance of a wrong CA issuing a certificate for you.
+
+Human: What is subdomain takeover?
+Tiny Brain: Subdomain takeover happens when a DNS record like a CNAME still points to a deleted cloud resource, such as an old app or bucket, and an attacker claims that resource name. Regularly remove stale DNS records when services are shut down.
+
+Human: What is a cross-tenant isolation failure in cloud services?
+Tiny Brain: It is a bug where one cloud customer can access another customer's data or resources on shared infrastructure. Providers prevent it with strict tenant IDs in every check, separate encryption keys and hardware or hypervisor isolation.
+
+Human: Why should Terraform state files be protected carefully?
+Tiny Brain: Terraform state can contain secrets like database passwords and full details of your infrastructure in plain text. Store it in an encrypted remote backend with restricted access and locking, never in a public Git repo.
+
+Human: Which tools catch Terraform or CloudFormation misconfigurations before deployment?
+Tiny Brain: IaC scanners like Checkov, tfsec and KICS check Terraform, CloudFormation or Kubernetes files for misconfigurations before deployment. Catching an open security group in a pull request is cheaper than fixing it in production.
+
+Human: What is a service mesh's role in zero trust for Kubernetes?
+Tiny Brain: A service mesh gives every service an identity, encrypts traffic with mTLS and enforces policies on which service may call which. This applies zero trust inside the cluster instead of trusting the pod network.
+
+Human: What is eBPF and why is it used for security monitoring?
+Tiny Brain: eBPF lets small verified programs run inside the Linux kernel to observe system calls and network events with low overhead. Tools like Falco, Cilium and Tetragon use it to watch and enforce container behaviour.
+
+Human: What is seccomp in container security?
+Tiny Brain: Seccomp filters which Linux system calls a process may make, blocking dangerous ones it never needs. Docker and Kubernetes have a default profile, and setting `seccompProfile: RuntimeDefault` applies it to pods.
+
+Human: What are Linux capabilities and why should containers drop them?
+Tiny Brain: Capabilities split root power into small pieces, like `NET_ADMIN` or `SYS_ADMIN`. Dropping all and adding back only what the app needs means a compromised process cannot do much on the host.
+
+Human: What is image provenance verification in Kubernetes?
+Tiny Brain: Before a pod starts, an admission policy checks that its image is signed and has build provenance from a trusted pipeline, for example with Kyverno or Sigstore policy-controller. Unsigned or unknown images are rejected.
+
+Human: What is a cold, warm and hot disaster recovery site?
+Tiny Brain: A cold site has space and power but no ready systems, so recovery takes days. A warm site has some equipment and recent data, while a hot site runs a live copy that can take over within minutes, at much higher cost.
+
+Human: What is a business impact analysis in security planning?
+Tiny Brain: A BIA identifies critical business processes, how much downtime and data loss each can tolerate, and what depends on them. Its results set RTO and RPO targets and backup priorities.
+
+Human: What is security log normalisation in a SIEM?
+Tiny Brain: Different products write logs in different formats, so the SIEM converts them into common fields like user, source IP and action. Normalised data makes correlation rules and searches work across all sources.
+
+Human: What is UEBA in security monitoring?
+Tiny Brain: User and Entity Behaviour Analytics builds a baseline of normal activity for users and devices and flags unusual behaviour, like a login at 3 AM from a new country followed by mass downloads. It helps catch insider threats and stolen accounts.
+
+Human: What is an insider threat and how is it reduced?
+Tiny Brain: An insider threat is harm caused by employees, contractors or partners, either deliberately or by mistakes. Least privilege, monitoring of sensitive data access, quick offboarding and a respectful reporting culture reduce it.
+
+Human: What is a deception technology honeytoken?
+Tiny Brain: A honeytoken is a fake credential, API key or document placed where attackers might find it. Any use of it is a strong alert, since no real user should ever touch it.
+
+Human: What is a purple team exercise mapped to MITRE ATT&CK techniques?
+Tiny Brain: The red team runs chosen ATT&CK techniques, such as credential dumping, while the blue team checks whether each was logged, alerted and responded to. Gaps are fixed and the technique is retested.

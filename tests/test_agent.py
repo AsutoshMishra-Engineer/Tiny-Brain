@@ -90,17 +90,23 @@ class DirectClient:
 
 
 @pytest.fixture(scope="module")
-def client():
+def client(tmp_path_factory):
     os.environ["RATE_LIMIT_PER_MINUTE"] = "0"
     import deploy.app as app_module
     app_module.RATE_LIMIT = 0
     if app_module.engine is None:
         app_module.engine = app_module.Engine()
-    c = DirectClient()
-    probe = c.post("/generate", json={"prompt": "calc 1 + 1"})
-    if probe.status_code != 200 or "tool_used" not in probe.json():
-        pytest.skip("agent backend not implemented yet: /generate does not return tool_used")
-    yield c
+    # Use a temporary session store so these tests never write the real data/sessions.json.
+    real_store = app_module.session_store
+    app_module.session_store = app_module.SessionStore(tmp_path_factory.mktemp("sessions") / "sessions.json")
+    try:
+        c = DirectClient()
+        probe = c.post("/generate", json={"prompt": "calc 1 + 1"})
+        if probe.status_code != 200 or "tool_used" not in probe.json():
+            pytest.skip("agent backend not implemented yet: /generate does not return tool_used")
+        yield c
+    finally:
+        app_module.session_store = real_store
 
 
 def ask(client, prompt, session_id=None):
@@ -129,22 +135,32 @@ def ask_isolated(prompt, timeout=20):
         from pydantic import ValidationError
         if app_module.engine is None:
             app_module.engine = app_module.Engine()
+        import time
+        t0 = time.perf_counter()
         try:
             req = app_module.GenerateRequest(prompt={prompt!r})
             res = app_module.generate_text(req, request=None)
+            print("ELAPSED:" + str(time.perf_counter() - t0))
             print("RESULT:" + json.dumps({{"status": 200, "body": res.model_dump()}}))
         except ValidationError as e:
+            print("ELAPSED:" + str(time.perf_counter() - t0))
             print("RESULT:" + json.dumps({{"status": 422, "body": {{"detail": str(e)}}}}))
         except Exception as e:
+            print("ELAPSED:" + str(time.perf_counter() - t0))
             print("RESULT:" + json.dumps({{"status": 500, "body": {{"detail": str(e)}}}}))
     """)
-    start = time.perf_counter()
+    # The child first loads the engine (the knowledge base grows over time, so that can take a
+    # while); `timeout` bounds only the answer itself, which the child times and reports.
+    load_budget = 180
     try:
         proc = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True,
-                              timeout=timeout, env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+                              timeout=timeout + load_budget, env={**os.environ, "PYTHONIOENCODING": "utf-8"})
     except subprocess.TimeoutExpired:
-        pytest.fail(f"{prompt!r} did not return within {timeout}s: the evaluator is not bounded")
-    elapsed = time.perf_counter() - start
+        pytest.fail(f"{prompt!r} did not return within {timeout + load_budget}s: the evaluator is not bounded")
+    timed = [ln for ln in proc.stdout.splitlines() if ln.startswith("ELAPSED:")]
+    elapsed = float(timed[-1][len("ELAPSED:"):]) if timed else float("inf")
+    if timed and elapsed > timeout:
+        pytest.fail(f"{prompt!r} took {elapsed:.1f}s to answer: the evaluator is not bounded")
     lines = [ln for ln in proc.stdout.splitlines() if ln.startswith("RESULT:")]
     assert lines, f"{prompt!r} crashed the server process:\n{proc.stderr[-1500:]}"
     result = json.loads(lines[-1][len("RESULT:"):])

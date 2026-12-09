@@ -1,0 +1,1163 @@
+# MBBS clinical subjects Q&A: medicine, surgery, obstetrics and gynaecology, paediatrics, ENT and ophthalmology at exam level.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: Which ECG leads show ST elevation in an anterior wall MI and which coronary artery is usually blocked?
+Tiny Brain: An anterior wall MI shows ST elevation in leads V1 to V4, with V1-V2 reflecting the septum and V3-V4 the anterior wall. It is usually caused by blockage of the left anterior descending (LAD) artery.
+
+Human: Which ECG leads show a lateral wall MI and which artery supplies that territory?
+Tiny Brain: A lateral wall MI shows ST elevation in leads I, aVL, V5 and V6. It is usually due to the left circumflex artery or a diagonal branch of the LAD.
+
+Human: How does a posterior wall MI appear on a standard 12-lead ECG when there is no ST elevation in the usual leads?
+Tiny Brain: A posterior MI shows a mirror image in V1 to V3: horizontal ST depression, tall broad R waves and upright T waves. Recording posterior leads V7 to V9 shows the actual ST elevation, and the culprit is usually the right coronary or circumflex artery.
+
+Human: Why are right-sided chest leads such as V4R recorded in a patient with an inferior wall MI?
+Tiny Brain: ST elevation in V4R points to right ventricular infarction, which complicates many inferior MIs caused by right coronary artery blockage. These patients depend on preload, so nitrates or diuretics can cause a sharp fall in blood pressure.
+
+Human: What is the Wellens pattern on an ECG and why is it dangerous?
+Tiny Brain: Wellens pattern is deep symmetrical or biphasic T wave inversion in V2 and V3, often seen when the patient is pain-free. It signals a critical narrowing of the proximal LAD and a high risk of a large anterior MI, so it needs urgent cardiology review.
+
+Human: What makes a Q wave on the ECG pathological rather than normal?
+Tiny Brain: A Q wave is pathological if it is wider than 40 ms (one small square) or deeper than one quarter of the following R wave, or if it appears in V1 to V3. It usually marks an established full-thickness myocardial infarction.
+
+Human: In what order do ECG changes evolve over hours and days in an untreated STEMI?
+Tiny Brain: Hyperacute tall T waves come first, followed by ST elevation within minutes to hours. Pathological Q waves then develop, the T waves invert, and the ST segment returns to baseline over days, often leaving the Q waves permanently.
+
+Human: How do the ECG changes of acute pericarditis differ from those of a heart attack?
+Tiny Brain: Pericarditis gives widespread concave (saddle-shaped) ST elevation across many leads with PR depression and no reciprocal ST depression except in aVR. An MI gives ST elevation limited to one coronary territory with reciprocal depression in the opposite leads.
+
+Human: What ECG findings can be seen in acute pulmonary embolism?
+Tiny Brain: The most common ECG finding in pulmonary embolism is simply sinus tachycardia. The classic S1Q3T3 pattern, right bundle branch block, right axis deviation and T inversion in V1 to V4 suggest right heart strain but are not always present.
+
+Human: How is atrial fibrillation recognised on an ECG strip?
+Tiny Brain: Atrial fibrillation shows an irregularly irregular rhythm with no clear P waves and a wavy fibrillatory baseline. The QRS complexes are usually narrow unless there is a bundle branch block.
+
+Human: What does the murmur of mitral stenosis sound like and how is it best heard?
+Tiny Brain: Mitral stenosis gives a low-pitched rumbling mid-diastolic murmur at the apex, often with a loud first heart sound and an opening snap. It is heard best with the bell of the stethoscope with the patient turned to the left side.
+
+Human: Where is the ejection systolic murmur of aortic stenosis heard and where does it radiate?
+Tiny Brain: The crescendo-decrescendo ejection systolic murmur of aortic stenosis is loudest in the right second intercostal space (aortic area). It radiates to the carotid arteries and is often accompanied by a slow-rising pulse.
+
+Human: What type of murmur does mitral regurgitation produce and where does it radiate?
+Tiny Brain: Mitral regurgitation produces a blowing pansystolic murmur loudest at the apex. It radiates to the left axilla and the first heart sound may be soft.
+
+Human: How is the early diastolic murmur of aortic regurgitation best heard?
+Tiny Brain: Aortic regurgitation gives a high-pitched early diastolic decrescendo murmur at the left sternal edge in the third intercostal space (Erb's point). It is heard best with the diaphragm while the patient sits up, leans forward and holds the breath in expiration.
+
+Human: Which three symptoms mark severe aortic stenosis and why do they matter?
+Tiny Brain: The classic symptoms are angina, exertional syncope and breathlessness from heart failure. Once these symptoms appear, survival falls sharply without valve replacement, so they prompt urgent referral.
+
+Human: What peripheral signs are taught for chronic aortic regurgitation?
+Tiny Brain: Signs include a collapsing (water-hammer) pulse and wide pulse pressure, Corrigan sign (visible carotid pulsation) and de Musset sign (head nodding with each beat). Quincke sign (capillary pulsation in the nail beds) and Duroziez sign over the femoral artery are also described.
+
+Human: Which heart valve is most often damaged in chronic rheumatic heart disease?
+Tiny Brain: The mitral valve is most commonly affected, followed by the aortic valve. Mitral stenosis is the classic lesion of chronic rheumatic heart disease, which is still common in India.
+
+Human: What are the major Jones criteria for diagnosing acute rheumatic fever?
+Tiny Brain: The major criteria are carditis, migratory polyarthritis, Sydenham chorea, erythema marginatum and subcutaneous nodules. Diagnosis needs evidence of a recent streptococcal throat infection plus two major, or one major and two minor, criteria.
+
+Human: What murmur is typical of a ventricular septal defect in a child?
+Tiny Brain: A VSD gives a harsh pansystolic murmur at the left lower sternal border, often with a palpable thrill. Small defects are often loud, and many close on their own in early childhood.
+
+Human: Which heart sound finding is characteristic of an atrial septal defect?
+Tiny Brain: An atrial septal defect gives wide fixed splitting of the second heart sound that does not change with breathing. A soft ejection systolic murmur is heard at the pulmonary area due to increased flow, not flow through the defect.
+
+Human: What is the continuous machinery murmur and which defect causes it?
+Tiny Brain: A continuous machinery murmur heard throughout systole and diastole below the left clavicle is typical of patent ductus arteriosus. PDA is more common in preterm babies and after maternal rubella.
+
+Human: What are the four components of tetralogy of Fallot?
+Tiny Brain: Tetralogy of Fallot has a ventricular septal defect, an overriding aorta, right ventricular outflow (pulmonary) obstruction and right ventricular hypertrophy. Children may have cyanotic spells, squat after exertion and show a boot-shaped heart on chest X-ray.
+
+Human: What are the modified Duke criteria used to diagnose?
+Tiny Brain: The Duke criteria diagnose infective endocarditis. Major criteria are positive blood cultures with typical organisms and echocardiographic evidence of a vegetation, while minor criteria include fever, a predisposing heart lesion and vascular or immunological signs.
+
+Human: What peripheral stigmata of infective endocarditis are examined for?
+Tiny Brain: Look for splinter haemorrhages, painful Osler nodes on finger pulps, painless Janeway lesions on palms and soles, and Roth spots on the retina. Clubbing, splenomegaly and a new murmur also support the diagnosis.
+
+Human: What is Beck's triad in cardiac tamponade?
+Tiny Brain: Beck's triad is low blood pressure, raised jugular venous pressure and muffled heart sounds. Pulsus paradoxus is another clue, and the treatment is urgent pericardial drainage.
+
+Human: What is pulsus paradoxus and in which conditions is it seen?
+Tiny Brain: Pulsus paradoxus is a fall in systolic blood pressure of more than 10 mmHg during inspiration. It is seen in cardiac tamponade, severe acute asthma and constrictive pericarditis.
+
+Human: What is pulsus alternans and what does it indicate?
+Tiny Brain: Pulsus alternans is a regular pulse in which strong and weak beats alternate. It indicates severe left ventricular systolic failure.
+
+Human: What five items make up the CURB-65 score for pneumonia?
+Tiny Brain: CURB-65 gives one point each for new Confusion, Urea above 7 mmol/L, Respiratory rate of 30 or more, low Blood pressure (systolic below 90 or diastolic 60 or less) and age 65 or more. The total runs from 0 to 5.
+
+Human: How is the CURB-65 total used to decide where a pneumonia patient is treated?
+Tiny Brain: A score of 0 or 1 usually allows home treatment, while a score of 2 suggests short hospital admission or close supervision. A score of 3 or more means severe pneumonia needing hospital care, with ICU assessment at 4 or 5.
+
+Human: Which organism is the commonest cause of community-acquired pneumonia in adults?
+Tiny Brain: Streptococcus pneumoniae (pneumococcus) is the most common cause. It classically causes lobar pneumonia with sudden fever, pleuritic chest pain and rusty sputum.
+
+Human: Which organisms cause atypical pneumonia and what clues suggest each?
+Tiny Brain: Mycoplasma affects young adults with dry cough, headache and cold agglutinins, while Legionella is linked to air-conditioning water and causes high fever, diarrhoea and low sodium. Chlamydophila is another cause, and atypical pneumonias often look worse on X-ray than on examination.
+
+Human: What chest examination findings are found over a lobar consolidation?
+Tiny Brain: Over a consolidated lobe there is dull percussion, increased tactile fremitus and vocal resonance, and bronchial breath sounds. Crackles and whispering pectoriloquy may also be heard.
+
+Human: How do the examination signs of pleural effusion differ from those of consolidation?
+Tiny Brain: A pleural effusion gives stony dull percussion with reduced breath sounds and reduced vocal resonance, and a large one pushes the trachea away. Consolidation instead gives increased vocal resonance and bronchial breathing.
+
+Human: What are Light's criteria for classifying pleural fluid?
+Tiny Brain: Pleural fluid is an exudate if the pleural to serum protein ratio is above 0.5, the pleural to serum LDH ratio is above 0.6, or pleural LDH is above two-thirds of the upper normal serum LDH. If none are met it is a transudate, as in heart failure or cirrhosis.
+
+Human: What clinical signs point to a tension pneumothorax?
+Tiny Brain: Signs are severe breathlessness, trachea shifted away from the affected side, hyperresonance, absent breath sounds, distended neck veins and falling blood pressure. It is a clinical diagnosis treated with immediate needle or finger decompression before any X-ray.
+
+Human: What are the common causes of finger clubbing taught in medicine?
+Tiny Brain: Lung causes include lung cancer, bronchiectasis, lung abscess, empyema and interstitial lung fibrosis. Other causes are cyanotic congenital heart disease, infective endocarditis, cirrhosis and inflammatory bowel disease, while uncomplicated COPD does not cause clubbing.
+
+Human: Which spirometry ratio confirms COPD according to GOLD?
+Tiny Brain: COPD is confirmed when the post-bronchodilator FEV1/FVC ratio is below 0.70. The FEV1 percentage of predicted is then used to grade the airflow limitation.
+
+Human: What signs of chronic liver disease are looked for on general examination?
+Tiny Brain: Signs include jaundice, spider naevi, palmar erythema, leukonychia, clubbing, gynaecomastia and testicular atrophy in men. Ascites, caput medusae, splenomegaly and a flapping tremor suggest portal hypertension or decompensation.
+
+Human: What five parameters make up the Child-Pugh score for cirrhosis?
+Tiny Brain: Child-Pugh scores serum bilirubin, serum albumin, prothrombin time or INR, ascites and hepatic encephalopathy. Each is given 1 to 3 points.
+
+Human: How are Child-Pugh classes A, B and C defined by total score?
+Tiny Brain: Class A is 5 to 6 points, class B is 7 to 9 and class C is 10 to 15. Class C has the worst survival and the highest surgical risk.
+
+Human: Which blood tests make up the MELD score and what is it used for?
+Tiny Brain: MELD uses serum bilirubin, INR and creatinine, and MELD-Na also adds sodium. It predicts short-term mortality in end-stage liver disease and is used to prioritise patients for liver transplant.
+
+Human: What is asterixis and which conditions cause it?
+Tiny Brain: Asterixis is a jerky flapping of the outstretched hands when the wrists are held bent backwards. It is classic of hepatic encephalopathy but also occurs in uraemia and carbon dioxide retention.
+
+Human: What commonly precipitates hepatic encephalopathy in a patient with cirrhosis?
+Tiny Brain: Common triggers are gastrointestinal bleeding, infections such as spontaneous bacterial peritonitis, constipation and sedative drugs. Dehydration, low potassium from diuretics, alcohol binges and a high protein load can also tip patients into encephalopathy.
+
+Human: What is the serum-ascites albumin gradient and how is it interpreted?
+Tiny Brain: SAAG is serum albumin minus ascitic fluid albumin. A value of 1.1 g/dL or more means portal hypertension, as in cirrhosis or heart failure, while below 1.1 suggests causes such as tuberculosis, peritoneal cancer or nephrotic syndrome.
+
+Human: How is spontaneous bacterial peritonitis diagnosed in a patient with ascites?
+Tiny Brain: SBP is diagnosed when the ascitic fluid neutrophil count is 250 cells per cubic millimetre or more, without a surgical source. It is usually caused by gut bacteria such as E. coli or Klebsiella and needs prompt antibiotics.
+
+Human: What are the clinical features of portal hypertension?
+Tiny Brain: Portal hypertension causes splenomegaly, ascites, oesophageal and gastric varices, caput medusae and anorectal varices. Bleeding varices with haematemesis are its most dangerous complication.
+
+Human: What is the Kayser-Fleischer ring and which disease does it suggest?
+Tiny Brain: A Kayser-Fleischer ring is a golden-brown ring at the edge of the cornea due to copper deposited in Descemet's membrane. It suggests Wilson disease and is best confirmed with a slit-lamp examination.
+
+Human: What are the main causes of upper gastrointestinal bleeding?
+Tiny Brain: Peptic ulcer is the most common cause, followed by oesophageal varices in liver disease. Other causes include erosive gastritis, Mallory-Weiss tear after forceful vomiting and gastric or oesophageal cancer.
+
+Human: What does the Glasgow-Blatchford score assess?
+Tiny Brain: The Glasgow-Blatchford score rates the risk of needing intervention in upper GI bleeding using blood urea, haemoglobin, systolic pressure, pulse, melaena, syncope, liver disease and heart failure. A score of 0 identifies low-risk patients who may be managed as outpatients.
+
+Human: How do TSH and free T4 results look in overt hyperthyroidism compared with subclinical hypothyroidism?
+Tiny Brain: In overt primary hyperthyroidism TSH is suppressed and free T4 is raised. In subclinical hypothyroidism TSH is raised while free T4 is still normal.
+
+Human: What eye signs are seen in Graves disease?
+Tiny Brain: Graves eye disease causes lid retraction, lid lag, staring look, proptosis (exophthalmos), conjunctival swelling and restricted eye movements with double vision. Severe cases can compress the optic nerve and threaten sight.
+
+Human: Which features are specific to Graves disease and not seen in other causes of thyrotoxicosis?
+Tiny Brain: Graves ophthalmopathy with proptosis, pretibial myxoedema and thyroid acropachy are specific to Graves disease. They result from TSH receptor antibodies and autoimmune tissue changes.
+
+Human: What is thyroid storm and what triggers it?
+Tiny Brain: Thyroid storm is a life-threatening flare of thyrotoxicosis with high fever, very fast heart rate or atrial fibrillation, agitation or delirium, vomiting and heart failure. Triggers include surgery, infection, childbirth, iodine contrast and stopping antithyroid drugs, and it needs intensive care.
+
+Human: What is myxoedema coma and who typically develops it?
+Tiny Brain: Myxoedema coma is decompensated severe hypothyroidism with low body temperature, slow heart rate, slow breathing, low sodium and drowsiness or coma. It usually affects elderly women with untreated hypothyroidism in winter or after infection and is a medical emergency.
+
+Human: What is the most common cause of hypothyroidism where iodine intake is adequate?
+Tiny Brain: Hashimoto (chronic autoimmune) thyroiditis is the commonest cause, diagnosed by raised TSH and anti-TPO antibodies. Worldwide, iodine deficiency remains the leading cause.
+
+Human: Which clinical features make a doctor suspect Cushing syndrome?
+Tiny Brain: Suggestive features are central obesity, moon face, buffalo hump, wide purple abdominal striae, thin skin with easy bruising and proximal muscle weakness. Hypertension, diabetes, osteoporosis and menstrual problems are also common.
+
+Human: What is the commonest cause of Cushing syndrome overall and the commonest endogenous cause?
+Tiny Brain: Overall, long-term steroid medicine (exogenous or iatrogenic Cushing) is the most common cause. The most common endogenous cause is Cushing disease, an ACTH-secreting pituitary adenoma.
+
+Human: What electrolyte and glucose changes are typical of Addison disease?
+Tiny Brain: Addison disease typically shows low sodium, high potassium, low blood glucose and raised urea from dehydration. These occur because both cortisol and aldosterone are lacking.
+
+Human: Which test confirms primary adrenal insufficiency?
+Tiny Brain: The short Synacthen (ACTH stimulation) test confirms it when serum cortisol fails to rise after synthetic ACTH. A high plasma ACTH level shows the problem is in the adrenal gland itself.
+
+Human: How does an Addisonian or adrenal crisis present?
+Tiny Brain: An adrenal crisis presents with shock, severe vomiting, abdominal pain, confusion and low blood sugar. It is often triggered by infection, surgery or suddenly stopping steroids, and needs emergency intravenous hydrocortisone and fluids in hospital.
+
+Human: What are the features of Conn syndrome?
+Tiny Brain: Conn syndrome is primary hyperaldosteronism, usually from an adrenal adenoma or bilateral adrenal hyperplasia. It causes hypertension with low potassium and metabolic alkalosis, with high aldosterone and suppressed renin.
+
+Human: What classic triad of symptoms suggests a phaeochromocytoma?
+Tiny Brain: The classic triad is episodic headache, sweating and palpitations, usually with high or swinging blood pressure. It is screened for with plasma free or urinary metanephrines.
+
+Human: What biochemical picture defines SIADH?
+Tiny Brain: SIADH shows low serum sodium and low serum osmolality with inappropriately concentrated urine and high urine sodium in a patient with normal fluid status. Causes include small cell lung cancer, brain injury, pneumonia and drugs such as carbamazepine.
+
+Human: How does the KDIGO guideline define acute kidney injury?
+Tiny Brain: AKI is a rise in serum creatinine of 0.3 mg/dL or more within 48 hours, or to 1.5 times baseline within 7 days. Urine output below 0.5 mL/kg per hour for 6 hours also qualifies.
+
+Human: How are prerenal, intrinsic renal and postrenal acute kidney injury distinguished?
+Tiny Brain: Prerenal AKI from low perfusion shows urine sodium below 20 and fractional excretion of sodium below 1 percent. Intrinsic AKI such as acute tubular necrosis shows FENa above 2 percent and muddy brown casts, while postrenal AKI shows hydronephrosis from obstruction on ultrasound.
+
+Human: Which clinical clues help a doctor separate acute kidney injury from chronic kidney disease?
+Tiny Brain: CKD is suggested by small shrunken kidneys on ultrasound, long-standing anaemia, bone disease and a history of months of raised creatinine. AKI usually has normal-sized kidneys and a recent rise in creatinine, though diabetes and polycystic disease can keep kidneys large in CKD.
+
+Human: How are the stages of CKD defined by eGFR?
+Tiny Brain: G1 is an eGFR of 90 or more and G2 is 60 to 89, both needing other kidney damage markers. G3a is 45 to 59, G3b is 30 to 44, G4 is 15 to 29 and G5 (kidney failure) is below 15 mL/min per 1.73 square metres.
+
+Human: What are the AEIOU indications for urgent dialysis?
+Tiny Brain: AEIOU stands for severe Acidosis, Electrolyte problems such as refractory high potassium, Intoxication with dialysable poisons, fluid Overload not responding to diuretics and Uraemic complications. Uraemic pericarditis and encephalopathy are classic examples.
+
+Human: Why do patients with chronic kidney disease become anaemic?
+Tiny Brain: Damaged kidneys make too little erythropoietin, so the marrow produces fewer red cells. Iron deficiency, blood loss and shorter red cell survival add to the usually normocytic anaemia.
+
+Human: What urine microscopy finding points to glomerulonephritis?
+Tiny Brain: Red blood cell casts and dysmorphic red cells in the urine point to bleeding from the glomerulus. They suggest a nephritic process such as post-streptococcal glomerulonephritis.
+
+Human: How is anaemia classified using MCV values?
+Tiny Brain: Anaemia is microcytic if MCV is below 80 fL, normocytic if 80 to 100 fL and macrocytic if above 100 fL. This first step narrows down the likely causes.
+
+Human: What are the common causes of normocytic anaemia?
+Tiny Brain: Normocytic anaemia is seen after acute blood loss, in anaemia of chronic disease, chronic kidney disease, haemolysis and bone marrow failure or infiltration. A mixed iron and B12 deficiency can also give a normal MCV.
+
+Human: How do serum ferritin and HbA2 help separate iron deficiency from beta thalassaemia trait?
+Tiny Brain: Iron deficiency anaemia has low serum ferritin, while beta thalassaemia trait has normal or high ferritin. Beta thalassaemia trait shows HbA2 above 3.5 percent on haemoglobin HPLC.
+
+Human: What is the Mentzer index used for in microcytic anaemia?
+Tiny Brain: The Mentzer index is MCV divided by the red cell count in millions per microlitre. A value below 13 suggests thalassaemia trait and above 13 suggests iron deficiency, but it is only a screening clue.
+
+Human: What does the reticulocyte count tell a doctor about an anaemia?
+Tiny Brain: The reticulocyte count shows whether the marrow is responding. A high count suggests haemolysis or recent bleeding, while a low count suggests a production problem such as deficiency or marrow failure.
+
+Human: Which laboratory results suggest that an anaemia is haemolytic?
+Tiny Brain: Haemolysis raises unconjugated bilirubin, LDH and reticulocytes and lowers serum haptoglobin. A direct Coombs test then shows whether the cause is immune.
+
+Human: What causes macrocytosis without megaloblastic change?
+Tiny Brain: Non-megaloblastic macrocytosis is caused by alcohol excess, liver disease, hypothyroidism, a high reticulocyte count and myelodysplasia. Some drugs and pregnancy can also raise the MCV.
+
+Human: How does the joint pattern of rheumatoid arthritis differ from osteoarthritis?
+Tiny Brain: Rheumatoid arthritis is a symmetrical inflammatory arthritis of small hand joints (MCP, PIP) and wrists with morning stiffness over an hour, usually sparing the DIP joints. Osteoarthritis affects weight-bearing joints and DIP and PIP joints, with pain worse after use and stiffness under 30 minutes.
+
+Human: Which hand deformities develop in long-standing rheumatoid arthritis?
+Tiny Brain: Typical deformities are ulnar deviation of the fingers, swan neck and boutonniere deformities and a Z-shaped thumb. Volar subluxation at the MCP joints is also common.
+
+Human: Which blood antibody is most specific for rheumatoid arthritis?
+Tiny Brain: Anti-CCP (anti-cyclic citrullinated peptide) antibody is the most specific test for rheumatoid arthritis. Rheumatoid factor is more common but less specific because it occurs in other diseases and healthy elderly people.
+
+Human: What are the four X-ray features of osteoarthritis remembered as LOSS?
+Tiny Brain: LOSS stands for Loss of joint space, Osteophytes, Subchondral sclerosis and Subchondral cysts. The joint space narrowing is usually uneven.
+
+Human: What are the classic clinical features of systemic lupus erythematosus?
+Tiny Brain: SLE mostly affects young women and causes a butterfly malar rash sparing the nasolabial folds, photosensitivity, mouth ulcers, joint pain and serositis. Kidney involvement and low blood counts are serious features, and ANA with anti-dsDNA antibodies support the diagnosis.
+
+Human: What are the typical features of ankylosing spondylitis?
+Tiny Brain: Ankylosing spondylitis usually affects young men with inflammatory low back pain that is worse in the morning and better with exercise. It causes sacroiliitis, reduced spinal movement on the Schober test, bamboo spine on X-ray and is strongly linked to HLA-B27.
+
+Human: Which joint is classically affected first in acute gout?
+Tiny Brain: The first metatarsophalangeal joint of the big toe is classically involved, called podagra. It becomes suddenly very painful, red, hot and swollen, often at night.
+
+Human: What is reactive arthritis and which triad does it classically cause?
+Tiny Brain: Reactive arthritis is a sterile arthritis that follows a gut or genital infection by a few weeks. The classic triad is arthritis, urethritis and conjunctivitis, and many patients are HLA-B27 positive.
+
+Human: Why is a single hot swollen joint with fever treated as septic arthritis until proven otherwise?
+Tiny Brain: Septic arthritis, usually from Staphylococcus aureus, can destroy joint cartilage within days. Urgent joint aspiration for Gram stain and culture is needed before treatment.
+
+Human: How do ischaemic and haemorrhagic strokes differ?
+Tiny Brain: About 85 percent of strokes are ischaemic, caused by a thrombus or embolus blocking a brain artery. Haemorrhagic strokes are due to bleeding into the brain or subarachnoid space, often from hypertension or an aneurysm, and a CT scan tells them apart.
+
+Human: What is a lacunar stroke?
+Tiny Brain: A lacunar stroke is a small deep infarct from blockage of a tiny penetrating artery, mainly due to hypertension and diabetes. It causes pure motor or pure sensory deficits without cortical signs such as aphasia or neglect.
+
+Human: How does a subarachnoid haemorrhage typically present?
+Tiny Brain: It presents with a sudden thunderclap headache described as the worst ever, with vomiting, neck stiffness and sometimes collapse. It is usually from a ruptured berry aneurysm and is confirmed by CT, or by lumbar puncture showing xanthochromia if CT is normal.
+
+Human: What are the signs of lateral medullary (Wallenberg) syndrome?
+Tiny Brain: Wallenberg syndrome from vertebral or PICA occlusion causes loss of pain and temperature on the same side of the face and the opposite side of the body. It also causes ipsilateral Horner syndrome, ataxia, vertigo, hoarseness and difficulty swallowing.
+
+Human: What are the classic clinical features of acute meningitis?
+Tiny Brain: Meningitis causes fever, severe headache, neck stiffness, photophobia, vomiting and altered consciousness. A non-blanching purpuric rash suggests meningococcal disease and is an emergency.
+
+Human: How are Kernig sign and Brudzinski sign elicited?
+Tiny Brain: For Kernig sign, the hip is flexed to 90 degrees and extending the knee causes pain and resistance. For Brudzinski sign, bending the neck forward causes involuntary flexion of the hips and knees, and both indicate meningeal irritation.
+
+Human: What CSF findings are typical of acute bacterial meningitis?
+Tiny Brain: CSF is turbid with high opening pressure, a high white cell count mainly neutrophils and high protein. Glucose is very low, usually less than 40 percent of blood glucose.
+
+Human: What does the CSF show in viral meningitis?
+Tiny Brain: CSF in viral meningitis is clear with a mild rise in lymphocytes and mildly raised protein. Glucose is normal, which helps separate it from bacterial and tuberculous meningitis.
+
+Human: What CSF findings suggest tuberculous meningitis?
+Tiny Brain: TB meningitis gives clear or slightly hazy CSF that may form a cobweb clot, with lymphocytes, very high protein and low glucose. Raised ADA and a positive CBNAAT support the diagnosis.
+
+Human: What are the normal values of cerebrospinal fluid on lumbar puncture in adults?
+Tiny Brain: Normal CSF is clear with an opening pressure of about 10 to 20 cm of water and fewer than 5 white cells per cubic millimetre, all lymphocytes. Protein is about 15 to 45 mg/dL and glucose is about two-thirds of blood glucose.
+
+Human: When should a CT scan be done before lumbar puncture in suspected meningitis?
+Tiny Brain: CT first is advised if there is papilloedema, a focal neurological deficit, new seizures, reduced consciousness or immune suppression. These suggest raised intracranial pressure with risk of brain herniation, but antibiotics should not be delayed while waiting.
+
+Human: How is cryptococcal meningitis diagnosed and who gets it?
+Tiny Brain: Cryptococcal meningitis mainly affects people with advanced HIV and low CD4 counts. It is diagnosed by cryptococcal antigen in CSF or blood and India ink staining, and the opening pressure is often very high.
+
+Human: How do focal seizures differ from generalised seizures?
+Tiny Brain: Focal seizures start in one area of one hemisphere and may occur with or without impaired awareness. Generalised seizures involve both hemispheres from the start, and a focal seizure can spread to become bilateral tonic-clonic.
+
+Human: What happens during a generalised tonic-clonic seizure?
+Tiny Brain: The person suddenly loses consciousness, stiffens (tonic phase) and then has rhythmic jerking (clonic phase), often with tongue biting and incontinence. Afterwards there is drowsiness and confusion called the postictal state.
+
+Human: What are absence seizures and what does the EEG show?
+Tiny Brain: Absence seizures are brief staring spells of a few seconds in children, with no fall and no postictal confusion. They can be triggered by hyperventilation and the EEG shows 3 Hz spike and wave discharges.
+
+Human: What is juvenile myoclonic epilepsy?
+Tiny Brain: Juvenile myoclonic epilepsy starts in adolescence with early morning jerks of the arms, often with tonic-clonic seizures. Sleep deprivation and alcohol trigger attacks and treatment is usually lifelong.
+
+Human: How is status epilepticus defined in current practice?
+Tiny Brain: Status epilepticus is a seizure lasting more than 5 minutes, or repeated seizures without regaining consciousness in between. It is an emergency because prolonged seizures can damage the brain.
+
+Human: How can an epileptic seizure be told apart from a simple faint?
+Tiny Brain: A faint usually follows standing, pain or emotion with light-headedness and pallor, lasts seconds and recovery is quick. A seizure is suggested by tongue biting on the side, prolonged jerking, and confusion lasting minutes afterwards.
+
+Human: What are febrile seizures in young children?
+Tiny Brain: Febrile seizures occur with fever in children aged about 6 months to 5 years without brain infection. Simple febrile seizures are generalised, last under 15 minutes and do not recur within 24 hours, and they have an excellent outlook.
+
+Human: What first aid should be given to someone having a seizure?
+Tiny Brain: Keep the person safe, cushion the head, loosen tight clothing and turn them on their side once jerking stops. Never put anything in the mouth, time the seizure, and call an ambulance if it lasts over 5 minutes or another follows.
+
+Human: What are the cardinal features of Parkinson disease?
+Tiny Brain: The cardinal features are a resting pill-rolling tremor, rigidity (cogwheel type), slowness of movement (bradykinesia) and later postural instability. Patients have a mask-like face, small handwriting and a shuffling gait.
+
+Human: How does Bell palsy differ from facial weakness caused by a stroke?
+Tiny Brain: Bell palsy is a lower motor neuron facial palsy affecting the whole half of the face including the forehead. A stroke causes upper motor neuron weakness of the lower face that spares the forehead because the forehead has nerve supply from both sides.
+
+Human: What are the features of Guillain-Barre syndrome?
+Tiny Brain: Guillain-Barre syndrome causes rapidly ascending symmetrical weakness with lost reflexes, often after a gut or chest infection. CSF shows high protein with normal cells, and breathing muscle weakness can be life-threatening.
+
+Human: What are the typical features of myasthenia gravis?
+Tiny Brain: Myasthenia gravis causes muscle weakness that worsens with use and through the day, often starting with drooping eyelids and double vision. Most patients have antibodies against acetylcholine receptors, and the ice pack test can improve ptosis.
+
+Human: What are the common surgical causes of an acute abdomen in adults?
+Tiny Brain: Common causes are acute appendicitis, acute cholecystitis, perforated peptic ulcer, acute pancreatitis, intestinal obstruction and ureteric colic. In women of reproductive age, ruptured ectopic pregnancy and ovarian torsion must also be considered.
+
+Human: What is the difference between guarding and board-like rigidity on abdominal examination?
+Tiny Brain: Guarding is tightening of the abdominal muscles when the area is pressed, which can be partly voluntary. Board-like rigidity is a constant involuntary spasm of the whole abdominal wall and suggests generalised peritonitis, as in a perforated ulcer.
+
+Human: What does rebound tenderness indicate in a patient with abdominal pain?
+Tiny Brain: Rebound tenderness is pain felt when the examining hand is quickly released after pressing the abdomen. It indicates inflammation of the parietal peritoneum, and gentle percussion tenderness is a kinder way to test the same thing.
+
+Human: Why must every woman of child-bearing age with acute abdominal pain have a pregnancy test?
+Tiny Brain: A ruptured ectopic pregnancy can mimic appendicitis or other surgical emergencies and can cause fatal internal bleeding. A quick urine or serum hCG test helps rule it in or out early.
+
+Human: What are the common causes of small bowel and large bowel obstruction?
+Tiny Brain: Small bowel obstruction is most often due to adhesions from previous surgery and obstructed hernias, with abdominal tuberculosis also important in India. Large bowel obstruction is most often due to colorectal cancer, followed by sigmoid volvulus.
+
+Human: How can small bowel obstruction be distinguished from large bowel obstruction on a plain abdominal X-ray?
+Tiny Brain: Dilated small bowel loops lie centrally and show valvulae conniventes that cross the whole width of the bowel, and are abnormal above 3 cm in diameter. Dilated large bowel lies peripherally with haustra that only partly cross, and is abnormal above 6 cm, or 9 cm for the caecum.
+
+Human: What is the coffee bean sign on abdominal X-ray?
+Tiny Brain: The coffee bean or bent inner tube sign is a huge dilated loop of sigmoid colon pointing towards the right upper abdomen. It is typical of sigmoid volvulus, which is common in elderly constipated patients.
+
+Human: How does paralytic ileus differ clinically from mechanical bowel obstruction?
+Tiny Brain: Paralytic ileus causes a silent distended abdomen without colicky pain, often after abdominal surgery or with low potassium. Mechanical obstruction gives colicky pain with loud high-pitched or tinkling bowel sounds.
+
+Human: What is the drip and suck regime for bowel obstruction?
+Tiny Brain: Drip and suck means a nasogastric tube to decompress the stomach plus intravenous fluids, with the patient kept nil by mouth. It is used for adhesive small bowel obstruction without strangulation, and surgery is needed if the patient does not settle or worsens.
+
+Human: Which signs suggest that obstructed bowel has become strangulated?
+Tiny Brain: Signs of strangulation are constant rather than colicky pain, fever, rapid pulse, local tenderness and guarding. Rising white cell count and lactate support it, and urgent surgery is needed.
+
+Human: How does intussusception present in an infant?
+Tiny Brain: Intussusception usually affects infants aged 6 to 18 months with episodes of screaming and drawing up the legs, vomiting and red currant jelly stools. A sausage-shaped mass may be felt, ultrasound shows a target sign, and air or saline enema can often reduce it.
+
+Human: What are the typical features of a perforated peptic ulcer?
+Tiny Brain: A perforated peptic ulcer causes sudden severe epigastric pain that spreads over the whole abdomen, with board-like rigidity and shock. Patients often have a history of ulcer symptoms or NSAID use, and an anterior duodenal ulcer is the commonest site.
+
+Human: What is a Graham omental patch repair?
+Tiny Brain: A Graham patch is the standard operation for a perforated duodenal ulcer, in which a piece of omentum is stitched over the perforation to seal it. It is followed by thorough peritoneal washout and treatment of H. pylori.
+
+Human: How does the pain of a duodenal ulcer differ from that of a gastric ulcer?
+Tiny Brain: Duodenal ulcer pain typically comes when hungry or at night and is relieved by food. Gastric ulcer pain is often worse after meals with weight loss, and gastric ulcers are biopsied to exclude cancer.
+
+Human: What are the clinical features of gastric outlet obstruction in adults?
+Tiny Brain: Patients have projectile vomiting of large amounts of stale undigested food without bile, weight loss and visible gastric peristalsis. A succussion splash is heard and blood tests show hypochloraemic hypokalaemic metabolic alkalosis.
+
+Human: Why does paradoxical aciduria occur in severe pyloric obstruction?
+Tiny Brain: Vomiting causes loss of acid and fluid, so the kidney holds on to sodium and later exchanges it for hydrogen ions when potassium runs low. This makes the urine acidic even though the blood is alkalotic, and it is corrected with saline and potassium.
+
+Human: How does infantile hypertrophic pyloric stenosis present?
+Tiny Brain: It typically presents at 3 to 6 weeks of age, more often in first-born boys, with forceful projectile non-bilious vomiting after feeds and a hungry baby. An olive-shaped mass may be felt, ultrasound confirms it and the treatment is Ramstedt pyloromyotomy.
+
+Human: What are the main types of gallstones?
+Tiny Brain: Gallstones are cholesterol stones, pigment stones and mixed stones, with mixed stones being the most common. Black pigment stones occur with chronic haemolysis such as sickle cell disease, and brown stones form in infected bile ducts.
+
+Human: What are the classic five Fs risk factors for gallstones?
+Tiny Brain: The five Fs are female, fat, fertile, forty and fair. Other risk factors are rapid weight loss, pregnancy, diabetes, oral contraceptives and haemolytic diseases.
+
+Human: How does biliary colic differ from acute cholecystitis?
+Tiny Brain: Biliary colic is right upper abdominal or epigastric pain lasting less than about 6 hours without fever, caused by a stone briefly blocking the cystic duct. Acute cholecystitis has longer pain, fever, a positive Murphy sign, raised white cells and a thickened gallbladder wall on ultrasound.
+
+Human: What is the first-choice investigation for suspected gallstones and why are plain X-rays poor at showing them?
+Tiny Brain: Abdominal ultrasound is the first-choice test, showing stones as bright echoes with an acoustic shadow. Only about 10 to 15 percent of gallstones contain enough calcium to appear on a plain X-ray.
+
+Human: What complications can gallstones cause?
+Tiny Brain: Gallstones can cause acute cholecystitis, empyema or mucocele of the gallbladder, obstructive jaundice, cholangitis and acute pancreatitis. Rare complications are gallstone ileus, Mirizzi syndrome and an increased risk of gallbladder cancer.
+
+Human: What does Courvoisier's law state?
+Tiny Brain: Courvoisier's law states that a palpable non-tender gallbladder in a jaundiced patient is unlikely to be due to gallstones. It suggests a tumour blocking the lower bile duct, such as cancer of the head of the pancreas.
+
+Human: What is Mirizzi syndrome?
+Tiny Brain: Mirizzi syndrome is obstructive jaundice caused by a large stone in the gallbladder neck or cystic duct pressing on the common hepatic duct. It makes cholecystectomy technically difficult.
+
+Human: What is gallstone ileus and what is Rigler's triad?
+Tiny Brain: Gallstone ileus is small bowel obstruction caused by a large gallstone that has eroded into the bowel, usually impacting at the terminal ileum. Rigler's triad on X-ray is small bowel obstruction, air in the biliary tree and an ectopic gallstone.
+
+Human: What are the main causes and diagnostic findings of acute pancreatitis?
+Tiny Brain: Gallstones and alcohol are the two main causes of acute pancreatitis. It causes severe epigastric pain radiating to the back, eased by leaning forward, and serum lipase or amylase above three times normal supports the diagnosis.
+
+Human: What are Cullen sign and Grey Turner sign?
+Tiny Brain: Cullen sign is bruising around the umbilicus and Grey Turner sign is bruising in the flanks. Both suggest retroperitoneal bleeding, classically in severe haemorrhagic pancreatitis.
+
+Human: Which operation is the standard treatment for symptomatic gallstones?
+Tiny Brain: Laparoscopic cholecystectomy is the standard treatment for symptomatic gallstones. Removing the gallbladder prevents recurrent attacks and complications.
+
+Human: How is a solitary thyroid nodule investigated?
+Tiny Brain: The work-up starts with serum TSH and a neck ultrasound, followed by fine needle aspiration cytology (FNAC) of suspicious nodules. A radionuclide scan is useful if TSH is low to look for a hot nodule.
+
+Human: What is the Bethesda system for reporting thyroid FNAC?
+Tiny Brain: The Bethesda system sorts thyroid cytology into six categories from I (non-diagnostic) and II (benign) up to VI (malignant). Each category carries a known cancer risk that guides follow-up or surgery.
+
+Human: Which features of a thyroid swelling raise suspicion of cancer?
+Tiny Brain: Warning features are a hard, fixed or rapidly growing nodule, hoarse voice, enlarged neck lymph nodes and past neck radiation. Male sex, extremes of age and microcalcifications on ultrasound also increase suspicion.
+
+Human: Why does a thyroglossal cyst move up when the tongue is stuck out?
+Tiny Brain: A thyroglossal cyst is a remnant of the thyroglossal duct and is attached to the hyoid bone and the tongue base. It is a midline neck swelling and is removed by Sistrunk operation, which includes the middle of the hyoid.
+
+Human: What is Pemberton sign in a patient with a goitre?
+Tiny Brain: Pemberton sign is facial congestion, breathlessness or distended neck veins when the patient raises both arms above the head. It suggests a retrosternal goitre obstructing the thoracic inlet.
+
+Human: Why is a tense neck haematoma after thyroidectomy an emergency?
+Tiny Brain: Bleeding under the strap muscles can compress the airway and cause laryngeal oedema within hours of surgery. The wound stitches must be opened at once to release the clot, even at the bedside, before returning to theatre.
+
+Human: What are the typical clinical features of a fibroadenoma of the breast?
+Tiny Brain: A fibroadenoma is a smooth, firm, rubbery, painless lump that moves easily under the fingers, called a breast mouse. It usually occurs in women aged 15 to 30 and is benign.
+
+Human: Which clinical signs suggest that a breast lump is cancer?
+Tiny Brain: Worrying features are a hard, irregular, painless lump that is fixed to skin or muscle, nipple retraction, bloody nipple discharge and peau d'orange skin. Enlarged hard axillary lymph nodes also raise suspicion, and any new lump should be checked by a doctor.
+
+Human: What causes peau d'orange in breast cancer?
+Tiny Brain: Peau d'orange is orange-peel skin caused by blocked skin lymphatics leading to oedema. The skin swells around tethered hair follicles and sweat ducts, which appear as small pits.
+
+Human: What is fibrocystic disease or fibroadenosis of the breast?
+Tiny Brain: Fibroadenosis is a benign condition of women aged about 30 to 45 with cyclical breast pain and lumpiness, worse before periods. It is hormone related and does not need surgery once cancer is excluded.
+
+Human: How is a lactational breast abscess managed?
+Tiny Brain: A breast abscess during breastfeeding is usually caused by Staphylococcus aureus. It is treated with antibiotics and ultrasound-guided needle aspiration or drainage, and the mother is encouraged to keep feeding or expressing milk.
+
+Human: What does BI-RADS mean in breast imaging reports?
+Tiny Brain: BI-RADS is a standard scoring system for mammogram and breast ultrasound reports from 0 (incomplete) to 6 (proven cancer). Category 4 and 5 lesions are suspicious and need a biopsy.
+
+Human: Why does an eczema-like rash on one nipple in an older woman need a biopsy?
+Tiny Brain: Paget disease of the nipple is an eczema-like red, scaly or crusting rash of the nipple that starts on the nipple and spreads to the areola. It usually indicates an underlying ductal carcinoma, so a biopsy is needed.
+
+Human: What causes primary varicose veins of the legs?
+Tiny Brain: Primary varicose veins are caused by weak or incompetent valves, most often at the saphenofemoral junction, so blood flows back and the superficial veins dilate. Risk factors include long hours of standing, pregnancy, obesity and family history.
+
+Human: Where does the great saphenous vein run and where does it join the femoral vein?
+Tiny Brain: The great saphenous vein starts in front of the medial malleolus and runs up the medial leg and thigh. It joins the femoral vein at the saphenofemoral junction about 2.5 to 4 cm below and lateral to the pubic tubercle.
+
+Human: What skin changes and complications occur with long-standing varicose veins?
+Tiny Brain: Long-standing venous hypertension causes ankle swelling, brown pigmentation, venous eczema and hardened skin called lipodermatosclerosis. It can lead to venous ulcers near the medial malleolus, bleeding and superficial thrombophlebitis.
+
+Human: Which investigation is used to map varicose veins before treatment?
+Tiny Brain: Colour duplex Doppler ultrasound is the investigation of choice. It shows which valves leak and confirms that the deep veins are open before superficial veins are treated.
+
+Human: What treatments are available for varicose veins?
+Tiny Brain: Mild cases are treated with graded compression stockings, leg elevation and exercise. Definitive options are endovenous laser or radiofrequency ablation, foam sclerotherapy and surgery with saphenofemoral ligation and stripping.
+
+Human: What does the Perthes test show in a patient with varicose veins?
+Tiny Brain: In the Perthes test a tourniquet is tied below the knee and the patient walks or exercises. If the superficial veins empty, the deep veins are open, but pain and more swelling suggest deep vein blockage.
+
+Human: How does a venous leg ulcer differ from an arterial ulcer?
+Tiny Brain: A venous ulcer is usually shallow with sloping edges above the medial malleolus, with swelling and pigmentation around it. An arterial ulcer is painful and punched out on the toes, heel or pressure points, with cold skin and weak or absent pulses.
+
+Human: What is the ankle-brachial pressure index and why is it checked?
+Tiny Brain: ABPI is the ankle systolic pressure divided by the arm systolic pressure, measured with a Doppler probe. A value below 0.9 indicates peripheral arterial disease, and it must be checked before compression bandaging for a leg ulcer.
+
+Human: What are the boundaries of Hesselbach's triangle?
+Tiny Brain: Hesselbach's triangle is bounded by the inferior epigastric vessels laterally, the lateral border of rectus abdominis medially and the inguinal ligament below. A direct inguinal hernia comes through this weak area.
+
+Human: Where is the deep inguinal ring located on the surface?
+Tiny Brain: The deep inguinal ring lies about 1.25 cm above the midpoint of the inguinal ligament. Pressing here after reducing the hernia (ring occlusion test) controls an indirect but not a direct hernia.
+
+Human: How is an inguinal hernia distinguished from a femoral hernia by its relation to the pubic tubercle?
+Tiny Brain: An inguinal hernia emerges above and medial to the pubic tubercle. A femoral hernia emerges below and lateral to the pubic tubercle.
+
+Human: How does an infantile umbilical hernia differ from a paraumbilical hernia in adults?
+Tiny Brain: Infantile umbilical hernias come through the umbilical scar, rarely strangulate and most close by themselves by 2 to 3 years. Paraumbilical hernias in adults, often obese women, pass through the linea alba next to the umbilicus and have a narrow neck that can strangulate.
+
+Human: What is a Richter hernia?
+Tiny Brain: In a Richter hernia only part of the circumference of the bowel wall is trapped in the hernia sac. It can strangulate and perforate without causing complete bowel obstruction, so it is easily missed.
+
+Human: What is an obturator hernia and what is the Howship-Romberg sign?
+Tiny Brain: An obturator hernia passes through the obturator canal and mostly affects thin elderly women, often presenting as bowel obstruction. Howship-Romberg sign is pain down the inner thigh to the knee from pressure on the obturator nerve.
+
+Human: What is an incisional hernia and what increases its risk?
+Tiny Brain: An incisional hernia develops through a weakened surgical scar on the abdominal wall. Risk factors include wound infection, obesity, chronic cough, poor nutrition, steroids and poor closure technique.
+
+Human: What is a sliding inguinal hernia?
+Tiny Brain: In a sliding hernia, part of the wall of the hernia sac is formed by an organ such as the caecum, sigmoid colon or bladder. The surgeon must take care not to injure that organ while opening the sac.
+
+Human: What is the Lichtenstein repair for an inguinal hernia?
+Tiny Brain: Lichtenstein repair is an open tension-free repair in which a synthetic mesh is placed over the posterior wall of the inguinal canal. It has a low recurrence rate and is widely used for adult inguinal hernias.
+
+Human: What does the small c in the cABCDE approach to major trauma stand for?
+Tiny Brain: The small c stands for catastrophic external haemorrhage, which is controlled first with direct pressure or a tourniquet. Then come airway with cervical spine protection, breathing, circulation, disability and exposure.
+
+Human: Which immediately life-threatening chest injuries must be found in the primary survey?
+Tiny Brain: The key injuries are airway obstruction, tension pneumothorax, open (sucking) pneumothorax, massive haemothorax, flail chest and cardiac tamponade. They must be treated as soon as they are found, before detailed imaging.
+
+Human: What is a flail chest?
+Tiny Brain: A flail chest occurs when two or more adjacent ribs are broken in two or more places, so a segment of chest wall moves separately. The segment moves inwards on breathing in (paradoxical movement), and the bruised lung beneath causes most of the breathing problem.
+
+Human: What does a FAST scan look at in a trauma patient?
+Tiny Brain: FAST (focused assessment with sonography for trauma) is a bedside ultrasound looking for free fluid or blood. It checks the pericardium, the space around the liver and right kidney (Morison's pouch), around the spleen and the pelvis.
+
+Human: How is a massive haemothorax defined?
+Tiny Brain: A massive haemothorax is more than 1500 mL of blood drained immediately from the chest, or continued drainage of about 200 mL per hour. It usually needs surgical exploration (thoracotomy).
+
+Human: What are Battle sign and raccoon eyes in head injury?
+Tiny Brain: Battle sign is bruising behind the ear over the mastoid and raccoon eyes are bruising around both eyes. Both suggest a fracture of the base of the skull, which may also cause CSF leaking from the nose or ear.
+
+Human: How does an extradural haematoma differ from an acute subdural haematoma?
+Tiny Brain: An extradural haematoma is usually from a torn middle meningeal artery after a temporal skull fracture, often with a lucid interval and a lens-shaped (biconvex) clot on CT. A subdural haematoma comes from torn bridging veins, often in elderly or alcoholic people, and looks crescent-shaped on CT.
+
+Human: What are the clinical features of a fracture?
+Tiny Brain: Features include pain, swelling, tenderness, bruising, deformity, abnormal movement, crepitus and loss of function. An X-ray in two planes including the joints above and below confirms it.
+
+Human: What are the stages of bone fracture healing?
+Tiny Brain: Healing goes through haematoma formation, inflammation, soft callus, hard (bony) callus and remodelling. Remodelling can continue for months to years, shaping the bone back towards normal.
+
+Human: What are the three basic principles of fracture management?
+Tiny Brain: The three principles are reduce (realign the fragments), hold (immobilise with a cast, splint or fixation) and rehabilitate (restore movement and strength). Open fractures also need antibiotics, tetanus cover and wound cleaning.
+
+Human: How do Monteggia and Galeazzi fracture-dislocations differ?
+Tiny Brain: A Monteggia injury is a fracture of the upper ulna with dislocation of the radial head. A Galeazzi injury is a fracture of the lower radial shaft with dislocation of the distal radioulnar joint.
+
+Human: What is a greenstick fracture?
+Tiny Brain: A greenstick fracture is an incomplete fracture in a child where the soft bone bends and cracks on one side only, like a green twig. It is common in the forearm and usually heals well.
+
+Human: What is the Salter-Harris classification?
+Tiny Brain: Salter-Harris classifies fractures involving the growth plate in children into types I to V. Higher types, especially those crossing the joint surface or crushing the growth plate, carry more risk of growth disturbance.
+
+Human: What is fat embolism syndrome after a fracture?
+Tiny Brain: Fat embolism syndrome usually occurs 24 to 72 hours after a long bone or pelvic fracture. It causes breathlessness with low oxygen, confusion and a petechial rash over the chest, armpits and conjunctiva.
+
+Human: Why is a pelvic ring fracture dangerous in a trauma patient?
+Tiny Brain: Pelvic fractures can tear large veins and arteries and cause massive hidden bleeding into the pelvis and shock. A pelvic binder is applied early to close the pelvic ring and reduce the bleeding.
+
+Human: What are Jefferson and hangman fractures of the cervical spine?
+Tiny Brain: A Jefferson fracture is a burst fracture of the ring of C1 (atlas) from an axial load such as diving into shallow water. A hangman fracture is a fracture through both pedicles (pars) of C2 (axis) from hyperextension, as in car crashes.
+
+Human: What is a march fracture?
+Tiny Brain: A march fracture is a stress fracture of a metatarsal, most often the second, from repeated loading such as long marches or running. Early X-rays can be normal, and an MRI or later X-ray shows the fracture or callus.
+
+Human: What is a Barton fracture of the wrist?
+Tiny Brain: A Barton fracture is an intra-articular fracture of the rim of the distal radius with subluxation of the carpus along with the fragment. It is unstable and usually needs surgical fixation.
+
+Human: What is a pathological fracture?
+Tiny Brain: A pathological fracture occurs through bone already weakened by disease, often with minor trauma. Causes include osteoporosis, bone metastases, myeloma, bone cysts and infection.
+
+Human: Which burn patients should be referred to a specialised burns unit?
+Tiny Brain: Referral is advised for large burns (roughly over 15 percent in adults or 10 percent in children), full-thickness burns and burns of the face, hands, feet, genitals or major joints. Electrical, chemical, inhalation and circumferential burns, and burns at extremes of age, also need specialist care.
+
+Human: What is an escharotomy and when is it needed?
+Tiny Brain: An escharotomy is a cut through the stiff dead burned skin (eschar) to release pressure. It is needed for circumferential full-thickness burns of a limb or the chest that cut off circulation or restrict breathing.
+
+Human: What urine output is used to judge fluid resuscitation in burns?
+Tiny Brain: Fluids are adjusted to keep urine output at about 0.5 mL/kg per hour in adults and about 1 mL/kg per hour in children. A urinary catheter is used to measure it accurately.
+
+Human: What is the first aid for a chemical burn of the skin?
+Tiny Brain: Remove contaminated clothing and wash the area with plenty of running water for at least 20 minutes, or longer for alkalis. Alkali burns penetrate deeper than acid burns, and medical help should be sought.
+
+Human: Why are electrical burns more dangerous than they look?
+Tiny Brain: Current passes through deep tissues, so muscles and nerves may be badly damaged under small entry and exit wounds. It can cause heart rhythm problems, muscle breakdown with dark urine and kidney injury, and compartment syndrome.
+
+Human: What is the Lund and Browder chart?
+Tiny Brain: The Lund and Browder chart is a body diagram that estimates burn area more accurately than the rule of nines. It adjusts the percentages of head and legs for the patient's age.
+
+Human: What are Curling ulcer and Cushing ulcer?
+Tiny Brain: A Curling ulcer is an acute stress ulcer of the stomach or duodenum in patients with major burns. A Cushing ulcer is a similar stress ulcer occurring after head injury or raised intracranial pressure.
+
+Human: What are Jackson's three zones of a burn wound?
+Tiny Brain: The central zone of coagulation is dead tissue, the middle zone of stasis has poor blood flow but can be saved, and the outer zone of hyperaemia usually recovers. Good fluid resuscitation helps prevent the zone of stasis from dying.
+
+Human: What is the most common type of kidney stone?
+Tiny Brain: Calcium oxalate stones are the most common type of urinary stone. Other types are calcium phosphate, uric acid, struvite (infection) and cystine stones.
+
+Human: What are the typical features of ureteric colic?
+Tiny Brain: Ureteric colic is severe colicky loin pain radiating to the groin or genitals, and the patient cannot lie still. Nausea, vomiting and blood in the urine are common.
+
+Human: What is the best imaging test for a suspected kidney stone?
+Tiny Brain: Non-contrast CT of the kidneys, ureters and bladder (NCCT KUB) is the most accurate test for stones. Ultrasound is preferred in pregnancy and children to avoid radiation.
+
+Human: Which urinary stones are radiolucent and what is a staghorn calculus?
+Tiny Brain: Pure uric acid and xanthine stones are radiolucent on plain X-ray. A staghorn calculus is a large branched stone filling the renal pelvis and calyces, usually struvite from infection with urease-producing bacteria such as Proteus.
+
+Human: How does stone size guide the treatment of kidney and ureteric stones?
+Tiny Brain: Stones under about 5 mm usually pass on their own with pain relief and fluids. Larger kidney stones are treated by shock wave lithotripsy (ESWL) or, for big stones over about 2 cm, by percutaneous nephrolithotomy (PCNL), while ureteric stones are often removed by ureteroscopy.
+
+Human: Why is an obstructed infected kidney a urological emergency?
+Tiny Brain: Infection behind a blocking stone can quickly lead to septic shock and loss of the kidney. Urgent drainage with a ureteric stent or a percutaneous nephrostomy is needed along with antibiotics.
+
+Human: At which three sites of the ureter do stones commonly get stuck?
+Tiny Brain: Stones lodge at the pelviureteric junction, where the ureter crosses the iliac vessels at the pelvic brim, and at the vesicoureteric junction. The vesicoureteric junction is the narrowest point.
+
+Human: How does testicular torsion present and why is it urgent?
+Tiny Brain: Testicular torsion causes sudden severe testicular pain in a teenage boy, often with vomiting, a high-riding testis with a horizontal lie and absent cremasteric reflex. The testis can die within about 6 hours, so emergency surgery should not wait for scans.
+
+Human: What is Prehn sign in scrotal pain?
+Tiny Brain: Prehn sign is relief of pain when the scrotum is lifted, which suggests epididymitis. Lifting does not ease the pain in testicular torsion, but the sign is not reliable enough to rule out torsion.
+
+Human: What symptoms does benign prostatic hyperplasia cause?
+Tiny Brain: BPH causes lower urinary tract symptoms in older men such as weak stream, hesitancy, dribbling, incomplete emptying, frequency and getting up at night to pass urine. It can lead to acute urinary retention, and on rectal examination the prostate feels smooth, firm and enlarged with a preserved median groove.
+
+Human: How many weeks make up each trimester of pregnancy?
+Tiny Brain: The first trimester runs up to about 13 completed weeks, the second from 14 to 27 weeks, and the third from 28 weeks until delivery. A full-term pregnancy lasts about 40 weeks from the first day of the last menstrual period.
+
+Human: How are preterm, term and post-term births defined by gestational age?
+Tiny Brain: Birth before 37 completed weeks is preterm, between 37 and 41 weeks plus 6 days is term, and at 42 weeks or later is post-term. Term is further split into early term, full term and late term.
+
+Human: Which ultrasound measurement gives the most accurate gestational age in early pregnancy?
+Tiny Brain: The crown-rump length (CRL) measured between about 7 and 13 weeks is the most accurate way to date a pregnancy, usually within 5 to 7 days. Later in pregnancy, biparietal diameter, head and abdominal circumference and femur length are used but are less precise.
+
+Human: At what levels is the uterine fundus felt at 12, 20 and 36 weeks of pregnancy?
+Tiny Brain: The fundus is just palpable above the pubic symphysis at 12 weeks, reaches the umbilicus at about 20 weeks and the xiphisternum at about 36 weeks. From 24 weeks, symphysis-fundal height in centimetres roughly equals the weeks of gestation.
+
+Human: What are Hegar, Chadwick and Goodell signs of pregnancy?
+Tiny Brain: Hegar sign is softening of the lower uterine segment, Chadwick sign is a bluish colour of the vagina and cervix, and Goodell sign is softening of the cervix. They are probable signs seen in early pregnancy, while seeing the fetus on ultrasound or hearing the fetal heart are positive signs.
+
+Human: How does beta-hCG normally rise in a healthy early pregnancy?
+Tiny Brain: In a healthy early intrauterine pregnancy, serum beta-hCG roughly doubles every 48 hours in the first weeks. A slower rise or a fall suggests an ectopic pregnancy or a failing pregnancy.
+
+Human: What does fetal lie mean in obstetrics?
+Tiny Brain: Lie is the relation of the long axis of the fetus to the long axis of the mother's uterus. It can be longitudinal (most common), transverse or oblique.
+
+Human: What does fetal presentation mean and what types are there?
+Tiny Brain: Presentation is the part of the fetus lying over the pelvic inlet. It can be cephalic (vertex, brow or face), breech or shoulder, and vertex is the normal presentation.
+
+Human: What do fetal attitude, denominator and position mean?
+Tiny Brain: Attitude is the relation of fetal parts to each other, normally full flexion. The denominator is a fixed point on the presenting part, such as the occiput for vertex, and position is where that denominator points in the maternal pelvis, for example left occipito-anterior.
+
+Human: What are the four Leopold manoeuvres in abdominal examination of pregnancy?
+Tiny Brain: The fundal grip identifies which pole of the fetus lies at the fundus, and the lateral grip finds the back and limbs. Pawlik's grip and the deep pelvic grip assess the presenting part and whether it has engaged.
+
+Human: What are the types of breech presentation?
+Tiny Brain: In frank breech the hips are flexed and knees extended, and it is the most common type. Complete breech has both hips and knees flexed, while footling breech has one or both feet coming first.
+
+Human: What is external cephalic version for a breech baby?
+Tiny Brain: External cephalic version is turning a breech baby to head-down by gentle pressure on the mother's abdomen, usually at about 36 to 37 weeks. It is done in hospital with fetal monitoring and reduces the need for caesarean section.
+
+Human: What does engagement of the fetal head mean?
+Tiny Brain: The head is engaged when its widest diameter, the biparietal diameter, has passed through the pelvic inlet. On abdominal examination this means two-fifths or less of the head is still palpable.
+
+Human: What are the cardinal movements of labour in a vertex presentation?
+Tiny Brain: The fetal head goes through engagement, descent, flexion, internal rotation and extension as it is born. After birth of the head come restitution, external rotation and expulsion of the shoulders and body.
+
+Human: What does the Bishop score assess before induction of labour?
+Tiny Brain: The Bishop score rates cervical dilatation, effacement (length), consistency, position and the station of the presenting part. A score of 8 or more means a favourable cervix with a good chance of successful induction.
+
+Human: How is true labour distinguished from false labour?
+Tiny Brain: True labour has regular painful contractions that become stronger and closer together and cause progressive cervical dilatation, often with a show. False labour pains are irregular, mainly felt in the lower abdomen, ease with rest and do not change the cervix.
+
+Human: When does the active phase of the first stage of labour begin according to WHO 2018?
+Tiny Brain: WHO 2018 guidance places the start of the active first stage at 5 cm cervical dilatation, instead of the older 3 to 4 cm cut-off. Before that the woman is in the latent phase, which can be long and variable.
+
+Human: What are the signs that the placenta has separated in the third stage of labour?
+Tiny Brain: Signs of separation are a small gush of blood, lengthening of the umbilical cord outside the vulva and the uterus becoming firm, globular and rising in the abdomen. The placenta is then delivered by controlled cord traction.
+
+Human: How does placenta previa differ from placental abruption clinically?
+Tiny Brain: Placenta previa causes painless, recurrent bright red bleeding with a soft non-tender uterus and often a high or abnormal fetal presentation. Placental abruption causes painful bleeding with a tense, tender, woody-hard uterus, fetal distress and shock out of proportion to visible blood loss.
+
+Human: Why is a vaginal examination avoided in a woman with suspected placenta previa?
+Tiny Brain: A finger examination can disturb a placenta lying over the cervix and provoke torrential bleeding. Placental location is checked first with ultrasound, and any examination is done only in theatre ready for caesarean section.
+
+Human: How is low-lying placenta distinguished from placenta previa on ultrasound?
+Tiny Brain: Placenta previa means the placenta covers the internal cervical os. A low-lying placenta lies within 2 cm of the os without covering it, and many low placentas move up by the third trimester.
+
+Human: What are the risk factors for placental abruption?
+Tiny Brain: Risk factors include hypertension and pre-eclampsia, abdominal trauma, smoking, cocaine use and a previous abruption. Sudden decompression of the uterus after membrane rupture in polyhydramnios or after delivery of a first twin also increases risk.
+
+Human: What is a Couvelaire uterus?
+Tiny Brain: A Couvelaire uterus occurs in severe abruption when blood seeps into the uterine muscle, making the uterus look bluish and bruised. It is also called uteroplacental apoplexy, and the uterus usually still contracts.
+
+Human: What serious maternal complications can follow placental abruption?
+Tiny Brain: Abruption can cause haemorrhagic shock, disseminated intravascular coagulation (DIC), postpartum haemorrhage and acute kidney injury. The baby may suffer hypoxia or die in the uterus.
+
+Human: What is the placenta accreta spectrum and who is at risk?
+Tiny Brain: In placenta accreta the placenta attaches abnormally to the uterine muscle, in increta it invades the muscle and in percreta it goes through it. The biggest risk is placenta previa in a woman with previous caesarean scars, and it can cause massive bleeding at delivery.
+
+Human: What is vasa previa and why is it dangerous for the baby?
+Tiny Brain: In vasa previa, fetal blood vessels run in the membranes across or near the cervical os, unprotected by placenta or cord. When the membranes rupture these vessels can tear and the baby can bleed to death quickly.
+
+Human: How do primary and secondary postpartum haemorrhage differ in timing and cause?
+Tiny Brain: Primary PPH occurs within 24 hours of delivery and is mostly due to uterine atony. Secondary PPH occurs from 24 hours up to 12 weeks after delivery and is usually due to retained placental tissue or infection.
+
+Human: Which is the single most common cause of postpartum haemorrhage?
+Tiny Brain: Uterine atony, meaning the uterus fails to contract well after delivery, causes most cases of PPH. Prolonged labour, overdistended uterus from twins or polyhydramnios, and infection increase the risk.
+
+Human: What are the first steps in managing a woman with heavy bleeding after childbirth?
+Tiny Brain: Call for help, massage the uterus to make it contract, give a uterotonic such as oxytocin and start intravenous fluids through wide-bore lines. Check that the placenta is complete, look for tears, and use bimanual uterine compression if bleeding continues.
+
+Human: Why should tranexamic acid be given early in postpartum haemorrhage?
+Tiny Brain: The WOMAN trial showed that tranexamic acid reduces deaths from bleeding in PPH when given within 3 hours of birth. Given later it is not helpful, so it is started as soon as PPH is diagnosed.
+
+Human: What procedures are used when postpartum haemorrhage does not respond to drugs?
+Tiny Brain: Options include intrauterine balloon tamponade, B-Lynch compression sutures and ligation of the uterine or internal iliac arteries. Hysterectomy is the last resort to save the mother's life.
+
+Human: What are the severe features of pre-eclampsia?
+Tiny Brain: Severe features include blood pressure of 160/110 mmHg or more, severe headache, visual disturbance, upper abdominal pain and pulmonary oedema. Lab features are platelets below 100,000, raised liver enzymes and rising creatinine.
+
+Human: What does HELLP syndrome stand for?
+Tiny Brain: HELLP stands for Haemolysis, Elevated Liver enzymes and Low Platelets. It is a severe form of pre-eclampsia that often causes right upper abdominal pain and needs delivery.
+
+Human: Which drug is used to prevent and treat eclamptic fits and how is its toxicity monitored?
+Tiny Brain: Magnesium sulphate is the drug of choice, given by the Pritchard or Zuspan regimen in hospital. Before each dose the knee jerk, breathing rate and urine output are checked, and calcium gluconate is the antidote for toxicity.
+
+Human: What is the only definitive cure for pre-eclampsia?
+Tiny Brain: Delivery of the baby and placenta is the definitive cure. The timing depends on gestational age and severity, balancing maternal safety against fetal maturity.
+
+Human: How is gestational hypertension different from chronic hypertension in pregnancy?
+Tiny Brain: Gestational hypertension is new high blood pressure after 20 weeks without proteinuria or organ damage. Chronic hypertension is present before pregnancy or detected before 20 weeks.
+
+Human: Which blood pressure medicines are considered safe in pregnancy and which are avoided?
+Tiny Brain: Labetalol, nifedipine and methyldopa are commonly used in pregnancy. ACE inhibitors and angiotensin receptor blockers are avoided because they harm the fetal kidneys, and treatment choice should always be made by a doctor.
+
+Human: What are the IADPSG cut-offs for gestational diabetes on a 75 g OGTT?
+Tiny Brain: Gestational diabetes is diagnosed if any value is met: fasting 92 mg/dL or more, 1-hour 180 mg/dL or more, or 2-hour 153 mg/dL or more. In India the single-step DIPSI test is also widely used.
+
+Human: What problems can gestational diabetes cause for the baby?
+Tiny Brain: GDM can cause a large baby (macrosomia), shoulder dystocia and birth injury, excess amniotic fluid and stillbirth. After birth the baby may have low blood sugar, breathing difficulty and jaundice.
+
+Human: Why do women who had gestational diabetes need a sugar test after delivery?
+Tiny Brain: Women with GDM have a high lifetime risk of developing type 2 diabetes. An OGTT is advised about 6 to 12 weeks after delivery and then regular screening, along with healthy weight and exercise.
+
+Human: What is shoulder dystocia and which manoeuvres are tried first?
+Tiny Brain: Shoulder dystocia is when the baby's shoulder gets stuck behind the mother's pubic bone after the head is born. The McRoberts manoeuvre (sharp flexing of the mother's thighs) and suprapubic pressure are tried first.
+
+Human: What is the most common site of an ectopic pregnancy?
+Tiny Brain: Most ectopic pregnancies occur in the fallopian tube, and the ampulla is the most common part. Isthmic ectopics tend to rupture earlier because the tube is narrow there.
+
+Human: What are the risk factors for ectopic pregnancy?
+Tiny Brain: Risk factors include pelvic inflammatory disease, a previous ectopic pregnancy, tubal surgery, assisted reproduction such as IVF and smoking. Pregnancy that occurs with an IUCD in place is more likely to be ectopic.
+
+Human: How does a ruptured ectopic pregnancy present?
+Tiny Brain: Classic features are missed period, lower abdominal pain and vaginal spotting. Rupture causes sudden severe pain, fainting, shoulder tip pain from blood under the diaphragm and shock, which is a surgical emergency.
+
+Human: What is the discriminatory zone of beta-hCG in suspected ectopic pregnancy?
+Tiny Brain: The discriminatory zone is the hCG level, usually about 1500 to 3500 IU/L, above which an intrauterine gestational sac should be seen on transvaginal ultrasound. An empty uterus above this level strongly suggests an ectopic pregnancy.
+
+Human: Which ectopic pregnancies can be treated with methotrexate instead of surgery?
+Tiny Brain: Medical treatment suits a haemodynamically stable woman with an unruptured ectopic, low and stable hCG (often below 5000 IU/L), no fetal heartbeat and a small mass. She must be able to come back for repeated hCG checks.
+
+Human: What are threatened, inevitable, incomplete, complete and missed miscarriage?
+Tiny Brain: In threatened miscarriage there is bleeding with a closed os and a live fetus, while in inevitable miscarriage the os is open. Incomplete means some tissue remains, complete means all products have passed and the os has closed, and missed means the fetus has died without symptoms.
+
+Human: What are the features of a hydatidiform mole?
+Tiny Brain: A molar pregnancy causes vaginal bleeding, a uterus larger than dates, severe vomiting and sometimes early pre-eclampsia, with very high hCG. Ultrasound shows a snowstorm or bunch of grapes appearance, and a complete mole is usually 46,XX of paternal origin.
+
+Human: What are the Rotterdam criteria for diagnosing PCOS?
+Tiny Brain: PCOS is diagnosed when two of three features are present: irregular or absent ovulation, clinical or biochemical high androgens, and polycystic ovaries on ultrasound. Other causes such as thyroid disease and high prolactin must be excluded first.
+
+Human: What are the common symptoms of polycystic ovary syndrome?
+Tiny Brain: PCOS causes irregular or missed periods, acne, excess facial and body hair, scalp hair thinning, weight gain and difficulty conceiving. Dark velvety skin on the neck (acanthosis nigricans) shows insulin resistance.
+
+Human: What long-term health risks are linked to PCOS?
+Tiny Brain: PCOS raises the risk of type 2 diabetes, abnormal cholesterol, fatty liver and sleep apnoea. Long gaps without periods increase the risk of endometrial hyperplasia and cancer, so regular review is advised.
+
+Human: What is the first-line approach to managing PCOS?
+Tiny Brain: Lifestyle change with diet and exercise is first-line, and losing 5 to 10 percent of body weight can restore regular cycles. Doctors may use combined pills for cycles and acne, and letrozole for women trying to conceive.
+
+Human: What does the Pearl index measure in contraception?
+Tiny Brain: The Pearl index is the number of unintended pregnancies per 100 women using a method for one year. A lower Pearl index means a more effective method.
+
+Human: How long does a Copper T 380A work and what other IUCD is offered in India?
+Tiny Brain: The Copper T 380A is effective for 10 years. India's family planning programme also offers Cu IUCD 375, which works for 5 years.
+
+Human: When can a postpartum IUCD be inserted?
+Tiny Brain: A PPIUCD can be inserted within 10 minutes of delivery of the placenta, during a caesarean section, or within 48 hours of delivery. Insertion at these times is safe and convenient, though expulsion is slightly more common.
+
+Human: What are Antara and Chhaya in India's family planning programme?
+Tiny Brain: Antara is an injectable contraceptive (DMPA) given every three months. Chhaya is centchroman (ormeloxifene), a non-hormonal once-a-week pill taken twice weekly for the first three months.
+
+Human: Who should not use combined oral contraceptive pills?
+Tiny Brain: Combined pills are avoided in women with past blood clots, breast cancer, migraine with aura, active liver disease or uncontrolled high blood pressure. They are also avoided in smokers over 35 and in the first weeks after childbirth, so a doctor should advise on the choice.
+
+Human: Why is a man not sterile immediately after vasectomy?
+Tiny Brain: Sperm already stored beyond the cut vas deferens can remain for several weeks. Another method must be used until a semen test, usually at about 3 months, shows no sperm.
+
+Human: Why is the progestogen-only pill suitable for breastfeeding mothers?
+Tiny Brain: The progestogen-only pill does not contain oestrogen, so it does not reduce milk supply. It must be taken at the same time every day to work well.
+
+Human: Why is a copper IUD the most effective method of emergency contraception?
+Tiny Brain: A copper IUD inserted within 5 days of unprotected sex prevents more than 99 percent of pregnancies, better than emergency pills. It can then be kept as long-term contraception.
+
+Human: How is visual inspection with acetic acid (VIA) done for cervical screening?
+Tiny Brain: In VIA, 3 to 5 percent acetic acid is applied to the cervix and looked at after one minute with a good light. A dense white (acetowhite) area near the transformation zone is a positive test needing further care.
+
+Human: What is VILI in cervical cancer screening?
+Tiny Brain: VILI is visual inspection with Lugol's iodine. Normal glycogen-rich cells stain mahogany brown, while abnormal areas stay mustard yellow.
+
+Human: Which women are screened for cervical cancer under India's national NCD programme and how often?
+Tiny Brain: India's programme screens women aged 30 to 65 years, mainly by VIA, about once every 5 years. Screen-positive women are referred for further tests and treatment such as thermal ablation or cryotherapy.
+
+Human: Which HPV types cause most cervical cancers and what does WHO recommend for screening?
+Tiny Brain: HPV types 16 and 18 cause about 70 percent of cervical cancers. WHO prefers HPV DNA testing as the primary screening test, repeated every 5 to 10 years from age 30.
+
+Human: What do ASCUS, LSIL and HSIL mean on a Pap smear report?
+Tiny Brain: ASCUS means atypical squamous cells of undetermined significance, LSIL means low-grade squamous intraepithelial lesion and HSIL means high-grade lesion. These Bethesda terms guide whether a woman needs HPV testing, repeat smear or colposcopy.
+
+Human: Which HPV vaccine was developed in India and who is it for?
+Tiny Brain: Cervavac, made by the Serum Institute of India, is India's indigenous quadrivalent HPV vaccine against types 6, 11, 16 and 18. It is mainly aimed at girls aged 9 to 14 years, before exposure to HPV.
+
+Human: What is the transformation zone of the cervix?
+Tiny Brain: The transformation zone is the area where the columnar epithelium of the canal changes to the squamous epithelium of the outer cervix. Most cervical precancers and cancers start here, so screening samples must include it.
+
+Human: What symptoms can suggest cervical cancer?
+Tiny Brain: Symptoms include bleeding after sex, bleeding between periods or after menopause, and a foul-smelling watery vaginal discharge. Early cancer often has no symptoms, which is why regular screening matters.
+
+Human: What does the PALM-COEIN classification of abnormal uterine bleeding mean?
+Tiny Brain: PALM lists structural causes: Polyp, Adenomyosis, Leiomyoma (fibroid) and Malignancy or hyperplasia. COEIN lists non-structural causes: Coagulopathy, Ovulatory dysfunction, Endometrial, Iatrogenic and Not yet classified.
+
+Human: What are the types of uterine fibroids and what is red degeneration?
+Tiny Brain: Fibroids are classified as submucous, intramural or subserous by their position, and intramural is most common. Red degeneration is painful bleeding into a fibroid, typically during the second trimester of pregnancy.
+
+Human: How is menopause defined clinically?
+Tiny Brain: Menopause is diagnosed after 12 months in a row without a period, with no other cause. In India the average age is about 46 to 48 years, a little earlier than in Western countries.
+
+Human: Why must bleeding after menopause always be checked by a doctor?
+Tiny Brain: Postmenopausal bleeding can be the first sign of endometrial or cervical cancer. A transvaginal ultrasound showing endometrial thickness over 4 mm is usually followed by an endometrial biopsy.
+
+Human: How is the Moro reflex elicited in a newborn and when does it disappear?
+Tiny Brain: The Moro reflex is triggered by letting the baby's head drop slightly backwards, causing the arms to spread out and then come together as if hugging, often with crying. It disappears by about 4 to 6 months, and an asymmetric Moro suggests a brachial plexus injury or fractured clavicle.
+
+Human: When do the rooting and sucking reflexes of a newborn disappear?
+Tiny Brain: Rooting, where the baby turns towards a touch on the cheek, and the sucking reflex help with feeding. They fade by about 4 months as feeding becomes voluntary.
+
+Human: When do the palmar and plantar grasp reflexes normally go away?
+Tiny Brain: The palmar grasp usually disappears by about 3 to 6 months, before the baby starts reaching for objects voluntarily. The plantar grasp lasts longer and disappears by about 9 to 12 months, before walking.
+
+Human: What is the asymmetric tonic neck reflex in infants?
+Tiny Brain: When the baby's head is turned to one side, the arm on that side straightens and the opposite arm bends, called the fencing posture. It normally disappears by about 4 to 6 months.
+
+Human: When does the parachute reflex appear in a baby?
+Tiny Brain: The parachute reflex appears at about 8 to 9 months, when the baby throws out the arms to protect itself when tipped forward. Unlike primitive reflexes, it stays for life.
+
+Human: What does persistence of primitive reflexes beyond the expected age suggest?
+Tiny Brain: Primitive reflexes that persist well beyond their usual age suggest a problem with brain development, such as cerebral palsy. Such a child should be assessed by a paediatrician.
+
+Human: Why is jaundice appearing within the first 24 hours of life always considered abnormal?
+Tiny Brain: Physiological jaundice never appears on the first day, so early jaundice points to a serious cause such as Rh or ABO haemolytic disease, G6PD deficiency or infection. The baby needs urgent bilirubin testing and treatment.
+
+Human: How does breastfeeding jaundice differ from breast milk jaundice?
+Tiny Brain: Breastfeeding jaundice occurs in the first week when the baby is not getting enough milk, so feeding support is the answer. Breast milk jaundice appears after the first week, can last several weeks in a thriving baby and is harmless, so breastfeeding continues.
+
+Human: What is kernicterus in a newborn?
+Tiny Brain: Kernicterus is brain damage caused by very high unconjugated bilirubin depositing in the basal ganglia. Early signs are lethargy, poor feeding and floppiness, followed by a high-pitched cry and arching of the back, with later deafness and cerebral palsy.
+
+Human: How does phototherapy lower bilirubin in jaundiced babies?
+Tiny Brain: Blue light of about 460 to 490 nm changes bilirubin in the skin into water-soluble forms such as lumirubin. These can be passed in bile and urine without needing conjugation by the liver.
+
+Human: What is Kramer's rule for neonatal jaundice?
+Tiny Brain: Kramer's rule uses the fact that jaundice spreads from head to toe as bilirubin rises. Yellow palms and soles suggest a high level, roughly above 15 mg/dL, but a blood test is still needed to decide on treatment.
+
+Human: Why must prolonged jaundice with pale stools in a baby be investigated quickly?
+Tiny Brain: Jaundice lasting beyond 14 days in a term baby with pale stools and dark urine suggests biliary atresia. Kasai surgery works best if done before about 60 days of age, and hypothyroidism and infection are other causes to exclude.
+
+Human: What are the clinical features of measles in a child?
+Tiny Brain: Measles starts with high fever and the 3 Cs: cough, coryza (runny nose) and conjunctivitis, with Koplik spots inside the cheeks. On about day 4 a red rash begins behind the ears and spreads down the body, and vitamin A is given to reduce complications.
+
+Human: What are Koplik spots?
+Tiny Brain: Koplik spots are small white spots like grains of salt on a red base on the inner cheek opposite the molar teeth. They appear a day or two before the measles rash and are diagnostic of measles.
+
+Human: What are the serious complications of measles?
+Tiny Brain: Measles can cause pneumonia, diarrhoea, ear infection, corneal damage and worsening of malnutrition. Rare complications are encephalitis and subacute sclerosing panencephalitis (SSPE) years later.
+
+Human: How does rubella present in a child and why is it dangerous in pregnancy?
+Tiny Brain: Rubella is a mild illness with low fever, a pink rash that fades in about 3 days and swollen nodes behind the ears and at the back of the neck. Infection in early pregnancy can cause congenital rubella syndrome with cataract, deafness and heart defects such as PDA.
+
+Human: What are the characteristic features of chickenpox?
+Tiny Brain: Chickenpox gives an itchy rash that appears in crops, so spots, blisters and crusts are seen together, mostly on the trunk. It is caused by varicella zoster virus, and aspirin should not be given because of the risk of Reye syndrome.
+
+Human: What is roseola infantum?
+Tiny Brain: Roseola, caused by human herpesvirus 6, affects babies with 3 to 4 days of high fever. As the fever falls a pink rash appears on the trunk, and febrile seizures may occur.
+
+Human: What is the slapped cheek disease and why does it matter?
+Tiny Brain: Erythema infectiosum, or fifth disease, is caused by parvovirus B19 and gives bright red cheeks followed by a lacy rash on the limbs. It can cause aplastic crisis in children with sickle cell disease and fetal hydrops in pregnancy.
+
+Human: What are the features of scarlet fever?
+Tiny Brain: Scarlet fever follows a group A streptococcal throat infection and causes a red sandpaper-like rash, strawberry tongue and flushed face with pale skin around the mouth. Skin peeling of fingers and toes follows, and it is treated with antibiotics.
+
+Human: What is hand, foot and mouth disease?
+Tiny Brain: It is a common viral infection of young children, usually from coxsackievirus A16 or enterovirus 71. It causes fever with painful mouth ulcers and small blisters on the palms, soles and buttocks, and usually settles within a week.
+
+Human: What are WHO treatment plans A, B and C for diarrhoea?
+Tiny Brain: Plan A is for no dehydration, with extra fluids, ORS and zinc at home. Plan B is for some dehydration, with ORS given under supervision at a health facility over 4 hours, and Plan C is for severe dehydration with urgent intravenous fluids such as Ringer lactate.
+
+Human: How is the skin pinch test interpreted in a child with diarrhoea?
+Tiny Brain: The skin of the abdomen is pinched and released. If it goes back very slowly, taking more than 2 seconds, it suggests severe dehydration, while a slow return suggests some dehydration.
+
+Human: Why is zinc given to children with diarrhoea?
+Tiny Brain: Zinc for 14 days reduces the duration and severity of diarrhoea and lowers the chance of another episode in the next few months. It is given along with ORS as advised by a health worker.
+
+Human: What are the diagnostic criteria for Kawasaki disease?
+Tiny Brain: Kawasaki disease is diagnosed with fever lasting 5 days or more plus at least 4 of 5 features: red eyes without pus, red cracked lips or strawberry tongue, a rash, swollen red hands and feet with later peeling, and a swollen neck node. It mostly affects children under 5.
+
+Human: What is the most serious complication of Kawasaki disease and how is it reduced?
+Tiny Brain: The most serious complication is coronary artery aneurysm, which can lead to heart attack. Early treatment with intravenous immunoglobulin and aspirin under specialist care reduces this risk, and echocardiography is used to check the coronaries.
+
+Human: How does nephrotic syndrome typically present in a young child?
+Tiny Brain: It commonly affects children aged 2 to 6 years with puffy eyes in the morning that spread to generalised swelling. Tests show heavy proteinuria, low serum albumin and high cholesterol, and most cases are minimal change disease that responds to steroids.
+
+Human: What do steroid-sensitive, frequently relapsing and steroid-resistant mean in childhood nephrotic syndrome?
+Tiny Brain: Steroid-sensitive means urine protein clears within 4 weeks of daily steroids. Frequently relapsing means two or more relapses within 6 months of the first response, and steroid-resistant means protein persists despite 4 weeks of full steroids, needing a kidney biopsy.
+
+Human: What complications can occur in children with nephrotic syndrome?
+Tiny Brain: Children are prone to infections such as peritonitis and cellulitis, blood clots, low blood volume and acute kidney injury. Steroid side effects are another important problem.
+
+Human: What are the features of post-streptococcal glomerulonephritis in a child?
+Tiny Brain: It appears about 1 to 3 weeks after a strep throat or 3 to 6 weeks after skin infection, with cola-coloured urine, puffy face, high blood pressure and reduced urine. Serum C3 is low and recovers within about 8 weeks, and most children recover fully.
+
+Human: What do the pink, yellow and green colours mean in IMNCI charts?
+Tiny Brain: Pink means a severe classification needing urgent referral to hospital, often after a first dose of treatment. Yellow means specific treatment at the health facility and green means home care with advice.
+
+Human: What age groups does IMNCI use for case management?
+Tiny Brain: IMNCI uses one chart for young infants aged up to 2 months and another for children aged 2 months to 5 years. Each age group has its own danger signs and classifications.
+
+Human: What are the WHO growth standards and how is a child's growth judged on them?
+Tiny Brain: WHO growth standards are charts based on healthy breastfed children from six countries, showing how children should grow. Weight, height and weight-for-height are plotted as Z-scores, and values below minus 2 standard deviations are abnormal.
+
+Human: What does it mean when a child's growth line crosses centile lines downward?
+Tiny Brain: Crossing two major centile lines downward on serial plotting suggests growth faltering. It needs assessment for poor feeding, infection or illness even if the child is still above the lowest line.
+
+Human: How fast does head circumference grow in the first year of life?
+Tiny Brain: Head circumference is about 33 to 35 cm at birth and grows about 2 cm per month in the first 3 months, 1 cm per month from 3 to 6 months and 0.5 cm per month from 6 to 12 months. It reaches about 45 to 46 cm at one year.
+
+Human: What is the expected length of a child at birth, one year and four years?
+Tiny Brain: Average length is about 50 cm at birth and about 75 cm at one year. Height reaches about 100 cm by 4 years, which is double the birth length.
+
+Human: When do the anterior and posterior fontanelles close?
+Tiny Brain: The posterior fontanelle closes by about 2 to 3 months, while the anterior fontanelle closes between 12 and 18 months. Delayed closure can occur with rickets, hypothyroidism and raised intracranial pressure.
+
+Human: When do milk teeth erupt in babies?
+Tiny Brain: The first teeth, usually the lower central incisors, appear at about 6 to 7 months. All 20 milk teeth are usually present by about 2.5 years, and no teeth by 13 months is considered delayed.
+
+Human: How is mid-parental target height calculated for a child?
+Tiny Brain: For boys, add the father's and mother's heights in centimetres, add 13 and divide by 2. For girls, subtract 13 instead, and the child's adult height usually falls within about 8.5 cm of this value.
+
+Human: How is bone age measured in a child with short stature?
+Tiny Brain: Bone age is measured from an X-ray of the left hand and wrist, comparing the ossification centres with standard atlases. Delayed bone age is seen in constitutional delay and hypothyroidism.
+
+Human: At what ages is the rotavirus vaccine given under India's UIP?
+Tiny Brain: Rotavirus vaccine is given by mouth at 6, 10 and 14 weeks of age. It protects against severe rotavirus diarrhoea, a major cause of child deaths.
+
+Human: What is the PCV schedule in India's immunization programme?
+Tiny Brain: Pneumococcal conjugate vaccine is given as two primary doses at 6 weeks and 14 weeks and a booster at 9 months. It protects against pneumococcal pneumonia, meningitis and blood infection.
+
+Human: How is fractional IPV given under India's UIP?
+Tiny Brain: Fractional IPV is one-fifth of the full dose given intradermally on the right upper arm. It is given at 6 and 14 weeks, and a third dose at 9 months was added in 2023.
+
+Human: When are Td doses given to adolescents under the national schedule?
+Tiny Brain: Td (tetanus and adult diphtheria) vaccine is given at 10 years and again at 16 years. This replaced the older TT doses at these ages.
+
+Human: Why should the hepatitis B birth dose be given within 24 hours?
+Tiny Brain: Giving hepatitis B vaccine within 24 hours of birth prevents infection passed from the mother during delivery. Babies infected at birth have a very high chance of lifelong chronic hepatitis B and later liver cancer.
+
+Human: Where is the Japanese encephalitis vaccine given in India and at what ages?
+Tiny Brain: JE vaccine is given only in endemic districts, as two doses at 9 to 12 months and 16 to 24 months. Some high-burden districts also ran catch-up campaigns for older children and adults.
+
+Human: Up to what age can a missed BCG vaccine be given under the UIP?
+Tiny Brain: If BCG was not given at birth, it can be given up to one year of age. It is given intradermally on the left upper arm.
+
+Human: Which conditions are not valid reasons to delay a child's vaccination?
+Tiny Brain: A mild cold, low-grade fever, mild diarrhoea, malnutrition, prematurity and being on antibiotics are not reasons to skip vaccines. A severe allergic reaction to a previous dose of the same vaccine is a true contraindication, so parents should discuss concerns with a doctor.
+
+Human: What blood sugar level defines hypoglycaemia in a newborn and which babies are at risk?
+Tiny Brain: Neonatal hypoglycaemia is commonly defined as blood glucose below 45 mg/dL. Babies of diabetic mothers, preterm, small or large for date babies and sick or cold babies are at higher risk, so early breastfeeding is important.
+
+Human: What is the warm chain for newborn babies?
+Tiny Brain: The warm chain is a set of steps to prevent newborn hypothermia, including a warm delivery room, immediate drying, skin-to-skin contact and early breastfeeding. Bathing is delayed and the baby is kept clothed and covered, with warm transport if referral is needed.
+
+Human: How does croup differ from acute epiglottitis in children?
+Tiny Brain: Croup, usually from parainfluenza virus, causes a barking cough, hoarse voice and stridor with a steeple sign on neck X-ray. Epiglottitis, classically from H. influenzae type b, causes high fever, drooling and a child sitting forward, and the throat should not be examined as it can block the airway.
+
+Human: What is bronchiolitis in infants?
+Tiny Brain: Bronchiolitis is a viral infection of the small airways, mostly due to respiratory syncytial virus, in children under 2 years. It starts like a cold and then causes cough, fast breathing, wheeze and crackles, and feeding difficulty or low oxygen needs hospital care.
+
+Human: What is cerebral palsy?
+Tiny Brain: Cerebral palsy is a permanent but non-progressive disorder of movement and posture caused by injury to the developing brain before, during or soon after birth. Spastic cerebral palsy is the most common type, and therapy aims to improve function.
+
+Human: What are the clinical signs of rickets in a child?
+Tiny Brain: Rickets causes widening of the wrists, rachitic rosary (beading of the rib ends), bowed legs or knock knees, and a Harrison sulcus. Other signs are delayed fontanelle closure, delayed teething and frontal bossing, and it is mostly due to vitamin D deficiency.
+
+Human: What are the typical physical features of Down syndrome in a newborn?
+Tiny Brain: Features include upslanting eyes with epicanthic folds, flat facial profile, small ears, single palmar crease, sandal gap between toes and low muscle tone. Heart defects such as atrioventricular septal defect are common, so an echocardiogram is done.
+
+Human: Why is newborn screening for congenital hypothyroidism important?
+Tiny Brain: Most babies with congenital hypothyroidism look normal at birth but develop intellectual disability if untreated. A heel-prick TSH test allows treatment within the first weeks, which gives normal development.
+
+Human: What are the stages of acute otitis media?
+Tiny Brain: Acute otitis media passes through stages of tubal blockage, hyperaemia, exudation, suppuration with a bulging eardrum and then perforation with discharge. It ends with resolution or complications.
+
+Human: Why do young children get middle ear infections more often than adults?
+Tiny Brain: A child's Eustachian tube is shorter, wider and more horizontal, so infection spreads easily from the nose and throat to the middle ear. Frequent colds, enlarged adenoids and bottle feeding while lying down add to the risk.
+
+Human: How does safe CSOM differ from unsafe CSOM?
+Tiny Brain: Safe (tubotympanic) CSOM has a central perforation with profuse mucoid discharge and rarely causes serious complications. Unsafe (atticoantral) CSOM has an attic or marginal perforation with scanty foul-smelling discharge and cholesteatoma, which can erode bone.
+
+Human: What is a cholesteatoma in the ear?
+Tiny Brain: A cholesteatoma is a growth of keratinising squamous skin in the middle ear and mastoid. It slowly erodes the ossicles and surrounding bone and usually needs surgery.
+
+Human: What complications can follow chronic suppurative otitis media?
+Tiny Brain: Complications include mastoiditis, facial nerve palsy, labyrinthitis with vertigo and hearing loss, and lateral sinus thrombosis. Intracranial spread can cause meningitis and brain abscess.
+
+Human: What is glue ear or otitis media with effusion?
+Tiny Brain: Glue ear is thick fluid in the middle ear without signs of acute infection, common in young children. It causes hearing loss and speech delay, the eardrum looks dull and retracted, and persistent cases may need grommet insertion.
+
+Human: What are the clinical features of acute tonsillitis?
+Tiny Brain: Acute tonsillitis causes sore throat, fever, pain on swallowing and enlarged red tonsils, often with white exudate. The jugulodigastric lymph nodes below the angle of the jaw are swollen and tender.
+
+Human: What are the Centor criteria in sore throat?
+Tiny Brain: The Centor criteria give one point each for fever, tonsillar exudate, tender swollen front neck nodes and absence of cough. Higher scores suggest a streptococcal cause, and age adjustment is added in the McIsaac version.
+
+Human: When is tonsillectomy recommended?
+Tiny Brain: Tonsillectomy is considered after frequent tonsillitis, such as 7 episodes in one year, 5 per year for two years or 3 per year for three years. Other reasons are recurrent quinsy, sleep apnoea from large tonsils and suspected tumour.
+
+Human: What is quinsy and how does it present?
+Tiny Brain: Quinsy is a peritonsillar abscess, a pus collection beside the tonsil, usually after tonsillitis. It causes severe one-sided throat pain, difficulty opening the mouth (trismus), a hot potato voice and the uvula pushed to the other side, and it needs drainage.
+
+Human: What is Little's area and why do most nosebleeds start there?
+Tiny Brain: Little's area is on the front part of the nasal septum where several arteries join to form Kiesselbach's plexus. It is exposed to dry air and finger picking, so it is the site of most nosebleeds in children and young adults.
+
+Human: Which arteries form Kiesselbach's plexus on the nasal septum?
+Tiny Brain: Kiesselbach's plexus is formed by the anterior ethmoidal, sphenopalatine, greater palatine and septal branch of the superior labial arteries. They meet in Little's area.
+
+Human: What is the correct first aid for a nosebleed?
+Tiny Brain: Sit up, lean slightly forward and pinch the soft part of the nose firmly for 10 to 15 minutes while breathing through the mouth. Do not tilt the head back, and seek medical care if bleeding continues beyond 20 minutes or follows injury.
+
+Human: How does posterior epistaxis differ from anterior epistaxis?
+Tiny Brain: Posterior epistaxis comes from the back of the nose, often from the sphenopalatine artery area (Woodruff plexus), mainly in older people with high blood pressure. It is heavier, blood runs down the throat and it often needs posterior nasal packing or surgery.
+
+Human: What does a negative Rinne test indicate?
+Tiny Brain: A negative Rinne test means bone conduction is heard better than air conduction in that ear. It indicates conductive hearing loss, though a severe one-sided nerve deafness can give a false negative result.
+
+Human: To which side is the Weber test heard in conductive and in sensorineural hearing loss?
+Tiny Brain: In conductive hearing loss, the Weber sound is heard louder in the affected ear. In sensorineural hearing loss, it is heard louder in the better (normal) ear.
+
+Human: Which tuning fork frequency is preferred for Rinne and Weber testing and why?
+Tiny Brain: A 512 Hz tuning fork is preferred. Lower frequencies produce vibrations that can be felt rather than heard, and higher ones fade too quickly.
+
+Human: What does an air-bone gap on pure tone audiometry mean?
+Tiny Brain: An air-bone gap means air conduction thresholds are worse than bone conduction thresholds. It indicates conductive hearing loss from problems in the outer or middle ear.
+
+Human: What is the typical audiogram finding in noise-induced hearing loss?
+Tiny Brain: Noise-induced hearing loss shows a dip or notch at about 4000 Hz on the audiogram, called the boilermaker's notch. It is prevented by limiting loud noise and using ear protection.
+
+Human: What are the features of otosclerosis?
+Tiny Brain: Otosclerosis is fixation of the stapes footplate, usually in young women, causing slowly progressive conductive deafness and tinnitus. Patients may hear better in noisy places (paracusis Willisii), the audiogram shows Carhart's notch at 2000 Hz and treatment is stapedotomy or a hearing aid.
+
+Human: What is the classic tetrad of Meniere disease?
+Tiny Brain: Meniere disease causes episodes of vertigo lasting minutes to hours, fluctuating sensorineural hearing loss, tinnitus and a feeling of fullness in the ear. It is due to excess endolymph in the inner ear.
+
+Human: What is benign paroxysmal positional vertigo and how is it diagnosed?
+Tiny Brain: BPPV causes brief spinning vertigo lasting seconds when the head moves, such as turning in bed. It is caused by loose crystals in the semicircular canal, diagnosed with the Dix-Hallpike test and treated with the Epley repositioning manoeuvre.
+
+Human: What is adenoid facies?
+Tiny Brain: Adenoid facies is the face of a child with long-standing mouth breathing due to enlarged adenoids. It includes an open mouth, elongated face, high-arched palate, crowded teeth and a dull expression.
+
+Human: What should parents suspect if a small child has a foul-smelling discharge from one nostril?
+Tiny Brain: One-sided foul-smelling nasal discharge in a young child strongly suggests a foreign body in the nose. It should be removed by a doctor, and a button battery is an emergency because it causes rapid tissue damage.
+
+Human: What is myopia and how is it corrected?
+Tiny Brain: In myopia (short-sightedness) parallel light rays focus in front of the retina, so distant objects look blurred. It is corrected with concave (minus) lenses, and time outdoors may help slow its progression in children.
+
+Human: What is hypermetropia and how is it corrected?
+Tiny Brain: In hypermetropia (long-sightedness) light rays focus behind the retina, so near vision is affected more. It is corrected with convex (plus) lenses, and uncorrected cases in children can cause squint and lazy eye.
+
+Human: What is astigmatism?
+Tiny Brain: Astigmatism occurs when the cornea or lens is curved unequally in different directions, so light does not focus at a single point. It causes blurred or distorted vision and is corrected with cylindrical lenses.
+
+Human: What is presbyopia and when does it start?
+Tiny Brain: Presbyopia is the age-related loss of focusing power for near objects as the lens becomes less flexible. It usually starts after 40 years, and people need convex reading glasses.
+
+Human: How is a Snellen chart reading such as 6/6 or 6/60 interpreted?
+Tiny Brain: The top number is the testing distance in metres and the bottom number is the distance at which a normal eye can read that line. So 6/6 is normal vision and 6/60 means the person reads at 6 metres only the top letter that a normal eye reads at 60 metres.
+
+Human: Why is the pinhole test used during visual acuity testing?
+Tiny Brain: Looking through a pinhole lets only central rays enter, reducing the blur from refractive errors. If vision improves with the pinhole, the problem is likely refractive and correctable with glasses.
+
+Human: How is blindness defined in India after the 2017 revision?
+Tiny Brain: India now defines blindness as presenting visual acuity worse than 3/60 in the better eye, matching the WHO definition. The older cut-off of 6/60 was dropped, and the programme is called NPCBVI.
+
+Human: What are the main types of age-related cataract?
+Tiny Brain: Age-related cataracts are nuclear, cortical and posterior subcapsular. Posterior subcapsular cataract is linked to steroid use and diabetes and especially affects reading and bright-light vision.
+
+Human: What symptoms does a cataract cause?
+Tiny Brain: Cataract causes gradual painless blurring of vision, glare from headlights and sunlight, and faded colours. Nuclear cataract may cause a temporary improvement in reading without glasses, called second sight.
+
+Human: How is cataract surgery done today?
+Tiny Brain: The cloudy lens is removed and replaced with an artificial intraocular lens. Common methods are phacoemulsification using ultrasound and manual small incision cataract surgery (SICS), which is widely used in India.
+
+Human: What is leukocoria and why is it urgent in a child?
+Tiny Brain: Leukocoria is a white pupil reflex instead of the normal red reflex, often noticed in flash photographs. It can be due to congenital cataract or retinoblastoma, a life-threatening eye cancer, so an eye specialist must see the child urgently.
+
+Human: What are the features of primary open-angle glaucoma?
+Tiny Brain: Primary open-angle glaucoma is painless and slowly destroys peripheral vision, so many people notice it late. It is often linked to raised eye pressure above 21 mmHg and shows cupping of the optic disc, so regular eye checks after 40 are advised.
+
+Human: How does acute angle-closure glaucoma present?
+Tiny Brain: It causes sudden severe eye pain, a red eye, blurred vision with coloured haloes around lights, headache and vomiting. The cornea is hazy, the pupil is mid-dilated and fixed and the eye feels stony hard, and it needs emergency treatment including laser iridotomy.
+
+Human: What is normal intraocular pressure and how is it measured?
+Tiny Brain: Normal intraocular pressure is about 10 to 21 mmHg. It is measured by tonometry, and Goldmann applanation tonometry is the standard method.
+
+Human: What are the signs of congenital glaucoma in an infant?
+Tiny Brain: Congenital glaucoma causes watering of the eye, fear of light, frequent blinking and enlarged eyes called buphthalmos (ox eye). The cornea may look hazy, and early surgery is needed to save vision.
+
+Human: Which visual field defects are typical of glaucoma?
+Tiny Brain: Early glaucoma causes arcuate (Bjerrum) scotomas and a nasal step. Advanced disease leaves only a small central island, called tunnel vision.
+
+Human: How do bacterial, viral and allergic conjunctivitis differ?
+Tiny Brain: Bacterial conjunctivitis gives thick sticky yellow discharge, viral conjunctivitis gives watery discharge with a swollen node in front of the ear and spreads easily, and allergic conjunctivitis causes intense itching with stringy discharge. Viral cases are often due to adenovirus.
+
+Human: What is vernal keratoconjunctivitis?
+Tiny Brain: Vernal keratoconjunctivitis is a seasonal allergic eye disease of young boys in warm climates. It causes severe itching and cobblestone papillae under the upper lid, with Horner-Trantas dots at the edge of the cornea.
+
+Human: Which signs in a red eye need urgent review by an eye doctor?
+Tiny Brain: Warning signs are severe eye pain, reduced vision, light sensitivity, redness concentrated around the cornea (ciliary flush) and an abnormal pupil. These suggest keratitis, uveitis or acute glaucoma rather than simple conjunctivitis.
+
+Human: How does ciliary congestion differ from conjunctival congestion?
+Tiny Brain: Conjunctival congestion is bright red, more towards the edges of the eye and the vessels move with the conjunctiva. Ciliary congestion is a deep purple-red ring around the cornea and points to serious inner eye disease such as iritis or keratitis.
+
+Human: What is trachoma and what is the SAFE strategy?
+Tiny Brain: Trachoma is a chronic eye infection by Chlamydia trachomatis that scars the eyelids, turns lashes inwards and can blind. The SAFE strategy is Surgery for in-turned lashes, Antibiotics, Facial cleanliness and Environmental improvement.
+
+Human: What are the stages and signs of diabetic retinopathy?
+Tiny Brain: Non-proliferative retinopathy shows microaneurysms (the earliest sign), dot and blot haemorrhages, hard exudates and cotton wool spots. Proliferative retinopathy shows new fragile vessels that can bleed, and macular oedema can cause vision loss at any stage.
+
+Human: How often should people with diabetes have their eyes screened for retinopathy?
+Tiny Brain: Type 2 diabetics should have a dilated eye examination at diagnosis and then at least once a year. Type 1 diabetics usually start yearly screening about 5 years after diagnosis.
+
+Human: How is diabetic retinopathy treated?
+Tiny Brain: Proliferative retinopathy is treated with panretinal laser photocoagulation, and macular oedema with anti-VEGF injections into the eye. Good control of sugar, blood pressure and cholesterol slows progression.
+
+Human: What changes are seen in hypertensive retinopathy?
+Tiny Brain: Changes include narrowed arteries, silver or copper wiring, AV nipping, flame-shaped haemorrhages and cotton wool spots. Swelling of the optic disc (papilloedema) marks the most severe grade in malignant hypertension.
+
+Human: What symptoms warn of a retinal detachment?
+Tiny Brain: Warning symptoms are sudden flashes of light, a shower of new floaters and a shadow or curtain spreading across vision. It is an emergency that needs urgent eye surgery to save sight.
+
+Human: What is the cherry red spot in central retinal artery occlusion?
+Tiny Brain: In central retinal artery occlusion the retina turns pale and swollen, and the thin fovea shows the normal red choroid beneath, giving a cherry red spot. It causes sudden painless loss of vision in one eye and is an emergency.
+
+Human: What is amblyopia and why must it be treated early?
+Tiny Brain: Amblyopia (lazy eye) is reduced vision in an eye that did not develop normal vision in childhood, often due to squint or unequal glasses power. It responds best to glasses and patching of the good eye before about 7 to 8 years of age.
+
+Human: What features suggest a fungal corneal ulcer?
+Tiny Brain: Fungal keratitis often follows injury with vegetable matter, such as in farmers during harvest. The ulcer has feathery edges, satellite lesions and often a hypopyon, and it needs urgent eye care.
+
+Human: What is the first aid for a chemical splash in the eye?
+Tiny Brain: Wash the eye immediately with plenty of clean running water for at least 15 to 20 minutes, holding the lids open. Then go to an eye doctor urgently, as alkali injuries are especially damaging.
+

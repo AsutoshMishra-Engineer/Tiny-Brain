@@ -1,0 +1,1047 @@
+Human: How do you apply `New Cartesian Sign Convention` for Spherical Mirrors & Lenses?
+Tiny Brain: Place the object cleanly to the LEFT of the mirror pole (`or optical center O`) so incident light travels strictly LEFT-to-RIGHT! Distances measured **along** light (`right of O`) are **POSITIVE**, distances **against** light (`left of O`, like object distance `u`) are **NEGATIVE**, upward heights `h` are positive, and focal length `f` is **negative for concave mirror / diverging lens** and **positive for convex mirror / converging lens**!
+
+Human: Why is `Mirror Formula` (`1/v + 1/u = 1/f`) Plus While `Lens Formula` (`1/v - 1/u = 1/f`) Minus?
+Tiny Brain: A mirror **reflects** light back into the same medium, so real images sit on the SAME negative `u` side (`requiring plus 1/v + 1/u`), whereas a convex lens **transmits** real images onto the OPPOSITE positive side (`giving minus 1/v - 1/u`)! Linear magnification flips oppositely too: **`m = -v/u`** for mirrors and **`m = +v/u`** for thin lenses!
+
+Human: How do you compute `Equivalent Focal Length` of `Two Thin Lenses in Contact` vs `Separated by Distance d`?
+Tiny Brain: Pressed directly in contact (`d = 0`), lens powers simply add: **`P_eq = P_1 + P_2`** (`so 1/f_eq = 1/f_1 + 1/f_2`, e.g. converging `+4D` plus diverging `-1.5D` equals net converging `+2.5D`)! When separated by air gap `d`, ray bending shifts slightly giving **`1/f_eq = 1/f_1 + 1/f_2 - d/(f_1 * f_2)`**!
+
+Human: How does `Refraction Through a Glass Prism` (`Angle of Deviation delta`) Reach `Minimum Deviation`?
+Tiny Brain: Tracing a light ray through a triangular prism of apex angle `A` obeys **`delta = i + e - A`** and **`r_1 + r_2 = A`**. Deviation drops cleanly to its sharp **Minimum `delta_m`** only at symmetric traversal (`i = e` and `r_1 = r_2 = A/2`), yielding exact refractive index **`mu = sin((A + delta_m)/2) / sin(A/2)`** (`and small-angle thin prisms simplify to delta = (mu - 1)*A`)!
+
+Human: Why do `Diamonds Sparkle` (`Critical Angle` & `Total Internal Reflection` Conditions)?
+Tiny Brain: Total Internal Reflection (`TIR`) occurs **ONLY when light travels from DENSER to RARER medium** AND strikes past the critical angle **`sin(i_c) = 1 / mu`**! Diamond's huge refractive index (`mu = 2.42`) crushes its critical angle down to just **`24.4 degrees`**, trapping entering rays in repeated internal bounces before flashing out cleanly through top facets!
+
+Human: What is `Rayleigh Scattering` (`Blue Sky & Red Sunsets`) vs `Large-Particle Mie Scattering` (`White Clouds`)?
+Tiny Brain: Tiny atmospheric nitrogen/oxygen molecules (`size << light wavelength lambda`) scatter short-wavelength **violet/blue light `~16x` stronger than red** (**Rayleigh `Intensity ~ 1 / lambda^4`**), painting noon skies blue and long-horizon sunsets crimson red! Conversely, huge cloud water droplets (`size >> lambda`) scatter ALL visible wavelengths equally, appearing bright white!
+
+Human: How do `Simple` vs `Compound Microscope` Magnification Formulas Work (`Normal vs Near Point`)?
+Tiny Brain: A single convex lens (**Simple Microscope**) magnifies **`M = D/f`** (`relaxed infinity`) up to **`1 + D/f`** (`near point D = 25 cm`). A **Compound Microscope** multiplies Objective linear gain (`-L / f_o` roughly `v_o / u_o`) by Eyepiece angular gain (`D / f_e` or `1 + D/f_e`), needing BOTH **`f_o` and `f_e` ultra-short** for `1000x` cell viewing!
+
+Human: Why does an `Astronomical Telescope` Need a Huge `Objective` & How `Cassegrain Reflecting` Beats Refracting?
+Tiny Brain: Telescope angular magnification is **`M = f_o / f_e`** (`requiring LONG focal length f_o and SHORT f_e`) AND wide aperture `D_o` collects faint starlight while boosting resolving power (`1.22*lambda / D_o`)! Mirror-based **Cassegrain Reflecting Telescopes** crush refracting lenses because mirrors suffer **ZERO chromatic aberration**, support cleanly from behind without glass sag, and cost far less!
+
+Human: How do `Human Eye Defects` (`Myopia, Hypermetropia, Presbyopia, Astigmatism`) Get Corrected?
+Tiny Brain: **Myopia** (`nearsightedness`: eyeball too long, sharp distant rays focus early in front of retina) needs a **Concave diverging lens** (`negative power`); **Hypermetropia** (`farsightedness`: rays focus behind retina) needs a **Convex converging lens** (`positive power`)! Aging loss of ciliary accommodation (**Presbyopia**) uses **bifocals**, and uneven corneal curvature (**Astigmatism**) uses **Cylindrical lenses**!
+
+Human: What is `Huygens Principle` Wavefront Derivation of `Reflection` vs `Snell's Refraction`?
+Tiny Brain: Every point along a primary **Wavefront** acts as a source of secondary spherical **Wavelets** advancing at speed `v*t`, whose forward tangent envelope draws the new wavefront! Matching distances covered (`v_1*t / sin(i) = v_2*t / sin(r)`) proves **`sin(i)/sin(r) = v_1/v_2 = mu_2/mu_1`** AND shows light slows down inside denser glass!
+
+Human: What is `Young's Double-Slit Experiment` (`YDSE`: `Fringe Width, Path Difference, White Light`)?
+Tiny Brain: Two coherent slits spaced `d` apart illuminate a screen at distance `D` with crisp equally spaced bright/dark bands of fringe width **`beta = lambda * D / d`**! Inserting thin mica glass (`thickness t, index mu`) in front of ONE slit shifts the entire pattern cleanly by **`(mu - 1)*t*D / d`**, while white light paints ONE pure **white center** flanked by colored rainbow fringes!
+
+Human: What is `Interference` (`Coherent Slits`) vs `Single-Slit Diffraction` Intensity Pattern?
+Tiny Brain: **YDSE Interference** (`two narrow slits`) produces equally bright, uniformly spaced maxima (`width lambda*D/d`). **Single-Slit Diffraction** (`width a`) lets halves of ONE slit cancel at **`a * sin(theta) = n * lambda`** (`notice n*lambda gives DARK minima here!`), producing a **2x-wide blazing central bright lobe** bordered by rapidly fading side fringes!
+
+Human: What is `Brewster's Angle` (`Polarization by Reflection`) & `Malus's Law`?
+Tiny Brain: When unpolarized light reflects off glass at **Brewster's angle `tan(i_p) = mu`**, the reflected and refracted rays sit **perpendicular (`90 degrees` apart)**, leaving the reflected glare **100% plane-polarized**! Passing polarized light (`I_0`) through a second rotated analyzer sheet obeys **Malus's Law `I = I_0 * cos^2(theta)`**, killing glare cleanly when crossed at `90 degrees`!
+
+Human: Why is `Gauss's Law in Electrostatics` (`oint E.dA = q_in / eps_0`) Independent of Gaussian Surface Size?
+Tiny Brain: Electric field falls off as **`1 / r^2`** while spherical surface area expands as **`4*pi*r^2`**, canceling `r` completely so total outward flux depends **SOLELY on net enclosed charge `q_in`** (`zero sensitivity to outside charges or crazy potato shapes`)! A dipole (`+q` and `-q`) inside ANY closed shell always yields **zero net electric flux**!
+
+Human: What is `Electric Field` & `Potential` Inside vs Outside a `Uniformly Charged Spherical Shell`?
+Tiny Brain: By spherical symmetry, **Electric Field INSIDE** a hollow conducting or uniformly charged shell is **identically ZERO (`E = 0`)** (`electrostatic shielding inside cars during lightning!`), jumping outside to **`k*Q / r^2`**! Crucially, **Electric Potential `V` INSIDE stays constant (`NOT zero!`) equal to its surface value `V = k*Q / R`** (`since -dV/dr = 0` means zero work moving test charges inside)!
+
+Human: How do `Electric Dipole` `Axial` vs `Equatorial Field` & `Torque in Uniform E-Field` Behave?
+Tiny Brain: At distance `r >> 2a`, an electric dipole (`p = q*2a`) gives **Axial field `2*k*p / r^3`** (pointing along `p`, **twice as strong** as **Equatorial field `-k*p / r^3`** pointing antiparallel to `p`)! Inside a uniform field `E`, net translational force is zero while torque **`tau = p x E = p*E*sin(theta)`** twists `p` toward `E`, storing potential energy **`U = -p . E`**!
+
+Human: Why does `Inserting a Dielectric Slab` Affect a Capacitor Differently With `Battery Connected` vs `Disconnected`?
+Tiny Brain: **Battery Connected (`Constant V`)**: inserting dielectric (`K`) raises capacitance `C' = K*C`, pulling EXTRA charge `Q' = K*Q` and **INCREASING stored energy `U' = K*U`**! **Battery Disconnected (`Isolated Constant Q`)**: charge is trapped, so voltage drops `V' = V/K`, electric field drops `E' = E/K`, and **energy DECREASES `U' = U/K`** (`work pulled the slab inward`)!
+
+Human: What is `Drift Velocity` (`v_d`), `Mobility`, & Microscopic `Ohm's Law` (`j = sigma * E`)?
+Tiny Brain: Inside copper wires, free electrons zip randomly at `~10^6 m/s`, yet an applied electric field superimposes a tiny snail-like average **Drift Velocity `v_d = -(e*E/m)*tau` (`~0.1 mm/s`)**! Because electric field waves race through the whole circuit near light speed, bulbs light instantly as current obeys **`I = n*e*A*v_d`** and **`rho = m / (n*e^2*tau)`**!
+
+Human: Why does `Temperature` Increase Resistance in `Metals` (`Positive alpha`) Yet Decrease It in `Semiconductors`?
+Tiny Brain: In **Metals (`Cu, Al`)**, carrier density `n` is already gigantic and fixed, so heating shakes lattice ions violently and slashes relaxation time **`tau`**, raising resistivity! In **Semiconductors (`Si, Ge`)** and **electrolytes**, heating breaks covalent bonds to trigger an **exponential surge in carrier concentration `n`**, easily beating shorter `tau` so resistivity plunges (`negative alpha`)!
+
+Human: How do `Internal Resistance r` & `Terminal Voltage V = E - I*r` Differ During `Discharging` vs `Charging`?
+Tiny Brain: When a battery supplies current (`discharging`), internal resistance `r` eats part of its EMF, dropping terminal voltage to **`V = E - I*r` (`V < E`)**! During **charging** (current forced backward into `+` terminal by a stronger charger), terminal voltage MUST exceed EMF cleanly: **`V = E + I*r` (`V > E`)**!
+
+Human: How does a `Wheatstone Bridge` & `Meter Bridge` Measure Unknown Resistance Without Current Draw?
+Tiny Brain: Adjusting resistors across four arms until the central galvanometer shows **ZERO deflection (`V_B = V_D`)** locks ratios **`R_1 / R_2 = R_3 / R_4`** cleanly independent of battery voltage drops! A `100-cm` **Meter Bridge** slides a jockey along uniform wire until null point `l`, giving unknown **`X = R * (100 - l) / l`** (`most accurate when l stays near 50 cm`)!
+
+Human: How do `Series` vs `Parallel` Combinations of `Non-Identical Cells` Compute Equivalent EMF?
+Tiny Brain: **In Series** (`correctly aligned`): EMFs and internal resistances simply add (`E_eq = E_1 + E_2`, `r_eq = r_1 + r_2`; reverse flipped polarity subtracts `E_1 - E_2`)! **In Parallel**: weighted conductance averages them neatly via **`E_eq / r_eq = E_1/r_1 + E_2/r_2`** and **`1/r_eq = 1/r_1 + 1/r_2`**!
+
+Human: What is `Biot-Savart Law` (`dB = (mu_0/4pi) * I (dl x r) / r^3`) for `Circular Loop Center vs Axis`?
+Tiny Brain: Wrapping current `I` around a circular coil of `N` turns and radius `R` yields a crisp center field **`B_center = (mu_0 * N * I) / (2 * R)`** along the right-hand-curl thumb axis! Moving distance `x` out along the perpendicular center axis weakens it smoothly to **`B_axis = (mu_0 * N * I * R^2) / (2 * (R^2 + x^2)^(3/2))`**!
+
+Human: How does `Ampere's Circuital Law` (`oint B.dl = mu_0 * I_enc`) Give `Long Solenoid` vs `Toroid` Fields?
+Tiny Brain: Inside a long tightly wound **Solenoid** (`n = N/L` turns/meter), a rectangular Amperian loop gives uniform interior field **`B = mu_0 * n * I`** (`halving right at the open flat ends to 0.5*mu_0*n*I`, near zero outside)! Bending that solenoid into a closed doughnut (**Toroid**) traps magnetic flux strictly inside the core (`B = mu_0 * N * I / (2*pi*r)`) with **zero outside leakage**!
+
+Human: How do `Charged Particles Move` in a Uniform Magnetic Field (`Circular` vs `Helical` Path)?
+Tiny Brain: Since magnetic force **`F = q*(v x B)`** stays strictly perpendicular to velocity `v`, magnetic fields NEVER change particle speed or kinetic energy! Launching `q` perpendicular (`theta = 90 deg`) curves into a circle of radius **`r = mv / (qB)`** (`period T = 2*pi*m / (qB)` **independent of speed!**), while slanted entry (`0 < theta < 90`) stretches into a **Helix of pitch `v*cos(theta)*T`**!
+
+Human: Why do `Two Parallel Same-Direction Currents Attract` While Opposite Currents Repel (`Ampere Definition`)?
+Tiny Brain: By right-hand rule + `F = I*(L x B)`, Wire 1 makes a magnetic field pointing INTO the page at Wire 2 (`which pulls Wire 2 leftward toward Wire 1` when currents flow parallel!). Conversely, opposite currents push outward (`repel`), providing the classic force-per-length **`F/L = (mu_0 * I_1 * I_2) / (2 * pi * d)`**!
+
+Human: How do you Convert a `Moving-Coil Galvanometer` into an `Ammeter` vs `Voltmeter`?
+Tiny Brain: To measure large **Current (`Ammeter`)**, wire a **tiny low-resistance Shunt `S` in PARALLEL** (`S = I_g * G / (I - I_g)`) so excess current bypasses the delicate coil cleanly (`ideal ammeter has ZERO resistance`)! To measure **Voltage (`Voltmeter`)**, wire a **huge Multiplier resistance `R` in SERIES** (`R = (V / I_g) - G`) so minimal current leaks (`ideal voltmeter has INFINITE resistance`)!
+
+Human: How do `Diamagnetic`, `Paramagnetic`, & `Ferromagnetic` Materials Behave (`Curie Law` & `Hysteresis`)?
+Tiny Brain: **Diamagnetic (`Bi, Cu, Water, Superconductors`)** own paired electrons and are **weakly repelled** (`chi < 0`, temperature-independent). **Paramagnetic (`Al, O2, Na`)** align weakly toward `B` inversely with Kelvin temperature (**Curie's Law `chi = C / T`**), while **Ferromagnetic (`Fe, Ni, Co`)** form strongly aligned **Weiss domains** (`chi >> 1000`) showing **Hysteresis memory** (`soft iron` low retentivity for transformers; `alnico` high coercivity for permanent magnets)!
+
+Human: What is `Faraday's Law` (`e = -dPhi/dt`) & `Lenz's Law` (`Conservation of Energy` Proof)?
+Tiny Brain: **Faraday's Law** states induced EMF equals negative rate of magnetic flux change (`Phi = B*A*cos(theta)`  -  changeable via `B`, area `A`, OR coil rotation `theta`). **Lenz's Law (`minus sign`)** forces induced current to **oppose whatever change created it**: if pushing a magnet N-pole didn't create a repelling N-face against your hand, free perpetual-motion electrical energy would violate conservation!
+
+Human: What is `Motional EMF` (`B * l * v`) Across a Sliding Rod or Rotating Spokes?
+Tiny Brain: Sweeping a metal rod of length `L` perpendicular across magnetic field `B` at speed `v` pushes free conduction electrons to one end until **`e = B * L * v`** builds! Spinning a wheel spoke (or helicopter blade `radius R`) about one pivoted hub at angular speed `omega` averages speed `omega*R / 2`, generating exact EMF **`e = (1/2) * B * omega * R^2`**!
+
+Human: How do `Self-Inductance L` & `Mutual Inductance M` (`Coaxial Solenoids`) Store Energy?
+Tiny Brain: Changing coil current induces back-EMF **`e = -L*(dI/dt)`**, storing magnetic energy **`U = (1/2) * L * I^2`** (`L_solenoid = mu_0 * n^2 * A * l`). Wrapping two coaxial solenoids (`lengths l`, inner radius `r_1`) links flux cleanly giving **`M = mu_0 * N_1 * N_2 * (pi * r_1^2) / l`** (`always bounded by M = k * sqrt(L_1 * L_2)` with coupling `k <= 1`)!
+
+Human: Why is `RMS AC Current` (`I_0 / sqrt(2)`) Used Instead of `Average Current` Over a Full Cycle?
+Tiny Brain: Pure sinusoidal AC `I_0 * sin(omega*t)` spends equal positive and negative halves, making **full-cycle Average Current identically ZERO** (`though half-cycle average is 2*I_0/pi = 0.637*I_0`)! Because Joule heating **`I^2 * R`** depends on current squared (positive both ways), **RMS (`I_0 / sqrt(2) = 0.707*I_0`)** equals the exact DC current delivering identical heating power (`India mains 220 V RMS peaks at ~311 V`)!
+
+Human: How do `Phasors` Explain `AC Power Factor` (`P = V_rms * I_rms * cos phi`) & `Wattless Current`?
+Tiny Brain: In a pure resistor, `V` and `I` oscillate in step (`phi = 0 -> cos phi = 1`), burning maximum real heat. In an ideal **pure Inductor (`current lags 90 deg`)** or **pure Capacitor (`current leads 90 deg`)**, `cos(90 deg) = 0`: they borrow power on one quarter-cycle and return `100%` cleanly on the next (`zero real Watts = **Wattless Current**`)!
+
+Human: Why does an `AC Transformer` Never Work on Steady `DC` & How `4 Losses` Are Cut?
+Tiny Brain: Steady DC produces constant non-changing magnetic flux (`dPhi/dt = 0`), inducing **ZERO secondary EMF** and likely burning out the low-resistance primary coil! Real AC transformers minimize `4` losses cleanly: **Laminated silicon-steel sheets** choke **Eddy currents**, **soft iron** shrinks **Hysteresis area**, thick copper cuts **`I^2 R` heating**, and coaxial windings minimize **Flux leakage**!
+
+Human: What is `Maxwell's Displacement Current` (`I_d = eps_0 * dPhi_E/dt`) Solving Ampere's Capacitor Paradox?
+Tiny Brain: When an AC capacitor charges, conduction current `I_c` flows along outer wires yet **stops dead inside the empty vacuum gap** between plates! Maxwell saved Ampere's Law by showing the **changing Electric Flux** inside the gap generates an equal **Displacement Current `I_d = eps_0 * dPhi_E/dt = I_c`**, establishing symmetric electromagnetic waves traveling at **`c = 1 / sqrt(mu_0 * eps_0)`**!
+
+Human: How do `E`, `B`, & `Propagation Direction` Relate Inside an `Electromagnetic Wave`?
+Tiny Brain: Accelerated charges launch transverse **`E` and `B` waves oscillating strictly in phase perpendicular to each other AND perpendicular to velocity (`direction = E x B`)**, with instantaneous magnitudes locked at **`E_0 / B_0 = c`**! Exactly half the wave's energy rides in electric field (`1/2 eps_0 E^2`) and half in magnetic field (`B^2 / 2*mu_0`), exerting radiation pressure **`I / c`** (`absorbing`) or **`2*I / c`** (`mirror`)!
+
+Human: Why do `Radio`, `Infrared`, `UV`, & `X-Rays` Occupy Specific Roles in Daily Tech?
+Tiny Brain: **Radio/Microwaves** (`long wavelength`: ionospheric bounce & radar/5G dish beams); **Infrared** (`"heat waves"`: TV remotes, night thermal cams, greenhouse warmth); **UV** (`kills germs in RO purifiers, triggers skin melanin/Vitamin D`); **X-rays** (`Roentgen`: penetrate flesh while stopped by dense bone calcium); and **Gamma rays** (`nuclear decay`, radiotherapy for cancer cells)!
+
+Human: How does `Einstein's Photoelectric Equation` (`K_max = h*nu - phi_0`) Refute Classical Wave Light?
+Tiny Brain: Wave theory wrongly predicted dim red light left shining for hours should eventually boil electrons out! **Millikan & Einstein (`1905`)** proved emission is **instantaneous (`~10^-9 s`)**: increasing **Intensity** raises photon count (**Photocurrent `I`**), while increasing **Frequency `nu` past Threshold `nu_0`** linearly raises **Stopping Potential `e*V_0 = h*nu - phi_0`** (`slope = h/e` identical for EVERY metal)!
+
+Human: How do `de Broglie Wavelength` (`lambda = h / p`) & `Davisson-Germer` Confirm Matter Waves?
+Tiny Brain: Accelerating an electron (`charge e, mass m`) through potential `V` gives kinetic energy `eV = p^2 / 2m`, locking its de Broglie matter wavelength cleanly at **`lambda = h / sqrt(2*m*e*V) ~ 12.27 / sqrt(V) Angstroms`**! In `1927`, **Davisson & Germer** bounced slow `54 V` electrons off nickel crystals and saw sharp Bragg diffraction peaks matching `1.67 Angstrom` waves!
+
+Human: What did `Rutherford's Alpha-Scattering Experiment` (`Impact Parameter b`) Prove Over Thomson's Plum Pudding?
+Tiny Brain: Firing `5.5 MeV` alpha particles at ultra-thin gold foil let **`99.86%` pass undeflected**, proving atoms are overwhelmingly empty space, while **`~1 in 8,000` bounced straight back `180 degrees`**! At closest head-on approach (`r_0 = 2*k*Z*e^2 / K_alpha`), electrostatic repulsion traps ALL positive charge and `99.9%` mass inside a tiny **`~10^-14 m` nucleus**!
+
+Human: How do `Bohr's Hydrogen Formulas` (`Radius, Speed, Energy`) Scale With `n` & `Atomic Number Z`?
+Tiny Brain: Quantizing angular momentum **`m*v*r = n*h/(2*pi)`** gives hydrogen-like ions: radius **`r_n = 0.529 * n^2 / Z Angstroms`**, electron speed **`v_n = (c / 137) * Z / n`**, and total bound energy **`E_n = -13.6 * Z^2 / n^2 eV`** (`Kinetic Energy K = -E`, `Potential Energy U = 2*E` cleanly by Virial Theorem)!
+
+Human: Which `Hydrogen Spectral Series` (`Lyman to Pfund`) Fall in `UV`, `Visible`, & `Infrared` Bands?
+Tiny Brain: Jumping downward from higher shell `n_2` onto ground **`n_1 = 1`** emits **UV (`Lyman`)**; landing on **`n_1 = 2`** emits **Visible (`Balmer`: H-alpha red `656 nm`, H-beta cyan `486 nm`)**; and landing on **`n_1 = 3` (`Paschen`), `4` (`Brackett`), or `5` (`Pfund`)** emits **Infrared photons**! Maximum distinct emission lines from level `n` down to ground equals **`n*(n - 1)/2`**!
+
+Human: Why is `Nuclear Density` Independent of `Mass Number A` & What Causes `Binding Energy Peak at Fe-56`?
+Tiny Brain: Since nuclear radius scales as **`R = R_0 * A^(1/3)`** (`R_0 ~ 1.2 fm`), nuclear volume `(4/3)*pi*R_0^3 * A` grows strictly proportional to `A`  -  making **EVERY nucleus (`Hydrogen to Uranium`) share the exact SAME density `~2.3 x 10^17 kg/m^3`**! **Binding Energy per nucleon** peaks near **`8.8 MeV` at `Fe-56` (`Ni-62`)**, explaining why BOTH **light Nuclear Fusion (`H -> He`)** AND **heavy Nuclear Fission (`U-235 -> Ba + Kr`)** release huge `E = Delta m * c^2` energy!
+
+Human: How do `Alpha, Beta-Minus, Beta-Plus, & Gamma Decay` Shift Atomic (`Z`) and Mass (`A`) Numbers?
+Tiny Brain: **Alpha decay** ejects a `He-4` nucleus, dropping **`Z by 2` and `A by 4`** (`Z -> Z-2, A -> A-4`). **Beta-minus** turns a neutron into a proton + electron + antineutrino (**`Z -> Z+1`, `A` unchanged**); **Beta-plus** emits a positron + neutrino (**`Z -> Z-1`, `A` unchanged**); and **Gamma decay** radiates pure high-energy photons with **ZERO `Z` or `A` change**!
+
+Human: How do `Half-Life` (`T_1/2`), `Mean Life` (`tau`), & `Activity` (`A = lambda * N`) Relate?
+Tiny Brain: Radioactive decay obeys **`N(t) = N_0 * e^(-lambda*t)`**, giving **`Half-life T_1/2 = ln(2)/lambda = 0.693 / lambda`** while **`Mean life tau = 1 / lambda = 1.44 * T_1/2`**! After **`n` half-lives**, remaining nuclei equal **`N_0 / 2^n`**  -  and decay rate (`Activity` in **Becquerel = 1 decay/s**) drops smoothly at the exact same rate!
+
+Human: How does `n-Type` vs `p-Type Extrinsic Doping` Shift Majority Carriers in `Silicon`?
+Tiny Brain: Doping tetravalent `Si` (`4` valence electrons) with **Pentavalent Group-15 (`P, As, Sb`)** donates spare loose electrons (**`n-Type`**: `n_e >> n_h`), whereas **Trivalent Group-13 (`B, Al, In`)** creates empty valence gaps (**`p-Type` holes**: `n_h >> n_e`)! Thermal equilibrium in ALL semiconductors ALWAYS locks **`n_e * n_h = n_i^2`**!
+
+Human: How does a `p-n Junction Diode` Behave Under `Forward` vs `Reverse Bias` (`Depletion Width & Knee`)?
+Tiny Brain: **Forward Bias** (`p -> +, n -> -`) pushes majority carriers together, shrinking the **Depletion Layer** and barrier height so current surges exponentially once applied voltage passes the **Knee (`~0.7 V` for Si, `~0.3 V` for Ge)**! **Reverse Bias** (`p -> -, n -> +`) widens the depletion barrier (`blocking current cleanly except microampere minority leakage`), enabling **Half-Wave (`f_out = f_in`) & Full-Wave (`f_out = 2*f_in`) Rectifiers**!
+
+Human: How do `Zener Diode`, `Photodiode`, `LED`, & `Solar Cell` Use `p-n` Junction Biases Differently?
+Tiny Brain: **Zener Diode** operates heavily doped in **Reverse Breakdown (`constant V_Z` voltage regulator)**; **Photodiode** sits in **Reverse Bias** (`tiny minority photocurrent grows cleanly proportional to light intensity!`); **LED** runs in **Forward Bias** (`direct-bandgap GaAsP emits photons on recombination`); and **Solar Cell** needs **ZERO external bias** (`open-circuit voltage + short-circuit current`)!
+
+Human: How does `Work-Energy Theorem` Hold Even for `Non-Constant Variable Forces & Friction`?
+Tiny Brain: **`W_total = Delta K = K_f - K_i`** holds **100% universally** for ALL forces combined (`conservative gravity + non-conservative friction + spring forces`) across curved paths and non-inertial reference frames (`if pseudo-force work is included`)! Unlike conservation of mechanical energy (`K + U = const`, valid ONLY without dissipation), `W_net = Delta K` never breaks!
+
+Human: Why does a `Rolling Solid Sphere` Beat a `Hollow Cylinder` Down an Inclined Plane?
+Tiny Brain: Dividing translational kinetic energy + rotational kinetic energy gives pure rolling acceleration **`a = g * sin(theta) / (1 + I / (m*R^2))`**! Because a **Solid Sphere** packs mass closest to center (**`I/mR^2 = 2/5 = 0.4`**), more potential energy feeds straight-line speed than a Disc (`0.5`), Hollow Sphere (`0.67`), or Ring/Hollow Cylinder (`1.0`), winning the race **independent of total mass or radius**!
+
+Human: How do `Newton's Shell Theorems` Make Earth's Gravity Drop Linearly Inside Tunnels?
+Tiny Brain: Outside Earth (`r >= R`), uniform spherical shells attract like a point mass at the center (**`g ~ 1 / r^2`**). Digging inside (`r < R`), outer shells pull symmetrically to ZERO while only enclosed inner mass `(r/R)^3 * M` attracts, dropping gravity **linearly **`g(r) = g_surface * (r / R)`** -> zero at center**, turning a straight Earth tunnel into exact **Simple Harmonic Motion (`T = 84.6 min`)**!
+
+Human: How do `Escape Velocity` (`sqrt(2gR)`) & `Orbital Velocity` (`sqrt(gR)`) Compare?
+Tiny Brain: Orbiting closely right above Earth needs horizontal **Orbital speed `v_o = sqrt(GM/R) ~ 7.92 km/s`**, whereas escaping Earth's gravity permanently to infinity needs **`v_e = sqrt(2*GM/R) = sqrt(2) * v_o ~ 11.2 km/s`** (`~41.4%` faster  -  notice BOTH are **100% independent of satellite mass `m` and launch angle** if air drag is ignored)!
+
+Human: What is `Kepler's Three Laws` Explained via `Angular Momentum` & `Virial Energy`?
+Tiny Brain: **Law 1**: Planets orbit the Sun in **Ellipses** (`Sun at one focus`). **Law 2**: Equal areas swept in equal times (**`dA/dt = L / 2m = const`**) simply expresses **conservation of Angular Momentum (`central gravity = zero torque`)**! **Law 3**: **`T^2 proportional to a^3`** drops out cleanly by balancing centripetal acceleration against inverse-square gravity!
+
+Human: How do `Stress-Strain Curves` Separate `Elastic Modulus`, `Yield Point`, `Elastomers`, & `Brittle Glass`?
+Tiny Brain: **Young's Modulus `Y = Stress / Strain`** measures steep initial Hookean stiffness (**Steel >> Rubber**!). Mild steel stretches slightly past **Proportional Limit -> Yield Point (`permanent plastic set`) -> Ultimate Tensile Strength -> Necking Fracture**; **Brittle cast iron/glass** snaps abruptly near elastic limit (`tiny plastic zone`); **Elastomers (`rubber, aorta`)** stretch `500%+` cleanly without linear Hookean plateaus!
+
+Human: How do `Surface Tension` (`2T/R` vs `4T/R`) & `Capillary Rise` (`h = 2T*cos(theta) / (rho*g*r)`) Work?
+Tiny Brain: Inside liquid **Air Bubbles or Drops** (`1` air-liquid skin), excess pressure equals **`2T / R`**; inside hollow **Soap Bubbles** (`2` inner + outer skins!), pressure doubles to **`4T / R`** (`meaning small bubbles blow INTO big bubbles when connected!`). Wetting liquids (`theta < 90 deg`, water-glass) climb thin tubes up to **`h = 2T*cos(theta) / (rho*g*r)`**, while non-wetting mercury (`theta ~ 135 deg`) dips downward!
+
+Human: What is `Adiabatic` (`P*V^gamma = const`) vs `Isothermal` (`PV = const`) Work & Curve Steepness?
+Tiny Brain: On a `P-V` graph, **Adiabatic curves (`slope = -gamma * P/V`)** plunge **steeper (`gamma > 1`)** than **Isothermal (`slope = -P/V`)**! Expanding isothermally absorbs heat so pressure stays higher (**more positive work**); compressing adiabatically heats gas internally (`zero Q escape`), demanding **more compression work**!
+
+Human: What is `Degree of Freedom f`, `Equipartition` (`f/2 * R*T`), & `Gamma = 1 + 2/f` for Gases?
+Tiny Brain: At room temperature (`300 K`), **Monatomic (`He, Ar`)** has `f = 3` translational (`C_v = 3R/2, gamma = 1.67`); **Diatomic rigid (`N2, O2`)** adds `2` rotational (`f = 5 -> C_v = 5R/2, gamma = 1.40`); **Nonlinear Polyatomic (`CH4, H2O`)** has `f = 6` (`gamma = 1.33`, rising further once high-temperature vibrational modes unfreeze)!
+
+Human: How do `Phase Differences` & `Path Differences` (`Delta phi = (2*pi/lambda) * Delta x`) Solve Standing Waves & Beats?
+Tiny Brain: Two slightly mismatched frequencies `f_1, f_2` (`e.g. tuning guitars`) superpose into smooth volume pulses at **Beat Frequency `|f_1 - f_2|`**! Meanwhile, **Organ Pipes** closed at one end resonate ONLY at **Odd Harmonics (`1:3:5`, fundamental `v / 4L`)**, whereas **Open pipes (`both ends antinodes`)** ring ALL integer harmonics (`1:2:3`, `v / 2L`  -  an octave higher)!
+
+Human: How does `Doppler Effect` in Sound Shift Frequency for `Moving Source` vs `Moving Observer`?
+Tiny Brain: Sound travels inside air (`medium matters!`), yielding **`f' = f * (v +- v_o) / (v -+ v_s)`**: **Approach pushes observed frequency UP** (`+v_o` numerator for approaching observer, `-v_s` denominator for approaching siren); **Receding drops pitch DOWN** (`ambulance siren drops suddenly as it passes you`)!
+
+Human: How do `Electric Circuit Kirchoff` & `RC Charging / Discharging` Time Constants (`tau = RC`) Work?
+Tiny Brain: Charging an uncharged capacitor through resistor `R` approaches full battery voltage exponentially as **`q(t) = C*V * (1 - e^(-t / R*C))`**! After ONE **Time Constant `tau = R*C`**, charge reaches **`63.2%`** (`and discharging drops cleanly down to 36.8%`!), while steady-state DC treats fully charged capacitors as **Open Circuits (`0` current)**!
+
+Human: How do `Convex` & `Concave` Mirrors Form Images Across All Object Positions (`Focus to Infinity`)?
+Tiny Brain: **Concave mirrors** form **inverted Real images** everywhere outside `F` (shrunk past `C`, equal at `C`, magnified between `C` & `F`), jumping to **upright Virtual magnified** ONLY inside `F` (`shaving/dentist mirrors`)! **Convex mirrors** ALWAYS produce **upright, Virtual, diminished** images cleanly inside `F` (`wide-angle car side-view mirrors`)!
+
+Human: What is `Power of Accommodation`, `Far Point`, & `Near Point` of a Healthy Eye?
+Tiny Brain: Ciliary muscles squeeze the flexible eye lens rounder (shortening focal length `f`) to read close up (**Near Point `25 cm`**) and relax flat (`max f`) to view distant stars (**Far Point = Infinity**)! Over time, hardening lenses push Near Point past `25 cm` (`requiring reading glasses`) cleanly without touching distant vision!
+
+Human: How do `Lenses in Air vs Water` Flip or Change Focal Length (`Lensmaker's Formula`)?
+Tiny Brain: By **Lensmaker's Formula `1/f = (mu_lens/mu_med - 1) * (1/R_1 - 1/R_2)`**, dipping glass (`mu = 1.5`) into water (`mu = 1.33`) shrinks `(1.5/1.33 - 1) ~ 0.128` vs `0.5` in air  -  stretching focal length **roughly `4x` weaker**! Submerging glass inside denser liquid (`CS2, mu = 1.65 > 1.5`) flips sign negative, turning a convex glass lens **diverging**!
+
+Human: How do `Electromagnetic Induction` Eddy Currents Drive `Induction Stoves` & `Train Brakes`?
+Tiny Brain: Rapidly alternating magnetic fields induce swirling loops of current (**Eddy Currents**) inside solid metal plates! **Induction cooktops** use iron pot resistance (`I^2 R`) to heat food cleanly without hot burners, while magnetic **Eddy Brakes** oppose wheel rotation smoothly with **zero physical pad wear**!
+
+Human: What is `RMS Speed`, `Most Probable Speed`, & `Mean Speed` Ratio in Ideal Gases?
+Tiny Brain: From Maxwell's speed distribution at Kelvin temperature `T`: **`v_mp = sqrt(2RT/M)` (`~1.414`)**, **`v_avg = sqrt(8RT / pi*M)` (`~1.596`)**, and **`v_rms = sqrt(3RT/M)` (`~1.732`)**, keeping strict order **`v_rms > v_avg > v_mp`** (`ratio 1.732 : 1.596 : 1.414`)!
+
+Human: How do `Bernoulli's` & `Torricelli's Theorem` Give Water Tank Hole Exit Speed (`v = sqrt(2gh)`)?
+Tiny Brain: Piercing a small hole at depth `h` below an open water surface puts BOTH tank top and exiting jet at atmospheric pressure `P_atm`, collapsing Bernoulli's equation cleanly to **`v = sqrt(2*g*h)`** (`exact same speed as dropping a stone freely from height h`  -  hitting maximum horizontal range right at midpoint `h = H/2`)!
+
+Human: How do `Specific Heat` (`Q = m*c*Delta T`) & `Latent Heat` (`Q = m*L`) Solve `Calorimetry` Mixtures?
+Tiny Brain: Dropping hot iron or ice into warm water uses **Principle of Calorimetry (`Heat Lost = Heat Gained`)** cleanly! Watch ice carefully: `0 degrees C` ice MUST first absorb **Latent Heat of Fusion (`80 cal/g` = `334 J/g`)** BEFORE warming `1 cal/g-C` toward equilibrium, whereas `100 degrees C` steam packs a massive **`540 cal/g`** latent burn punch!
+
+Human: Why do `Real & Apparent Thermal Expansion` Make Overflow Experiments Tricky (`gamma_app = gamma_liq - gamma_vessel`)?
+Tiny Brain: Heating water inside a copper flask expands **BOTH** the liquid (`gamma_real`) AND the container volume (`gamma_vessel = 3*alpha`) simultaneously! Therefore, measured overflow only reflects **Apparent expansion `gamma_app = gamma_real - 3*alpha`**, and anomalous water (`0 -> 4 degrees C`) actually **contracts to peak density at `4 degrees C`** so lakes freeze top-down cleanly saving fish!
+
+Human: What is `Terminal Velocity` (`Stokes' Law F = 6*pi*eta*r*v`) for Falling Raindrops?
+Tiny Brain: A sphere falling through honey or air balances downward gravity against buoyancy + viscous Stokes drag (`6*pi*eta*r*v`), locking onto constant **Terminal Velocity `v_T = (2/9) * r^2 * (rho_s - rho_f) * g / eta`**! Because **`v_T ~ r^2`**, tiny `10-micron` cloud mist floats peacefully in air while `2-mm` raindrops fall `40,000x` faster!
+
+Human: Why does `SHM Acceleration` Always Point Opposite Displacement (`a = -omega^2 * x`) & How Pendulums Scale?
+Tiny Brain: Any restoring pull proportional to displacement drives **Simple Harmonic Motion (`x = A*sin(omega*t + phi)`)**: kinetic energy peaks at center (`v_max = omega*A`), potential energy peaks at extremes (`a_max = omega^2*A`), and total mechanical energy stays `(1/2)*k*A^2`! A simple pendulum swings with **`T = 2*pi*sqrt(L / g)`** (`independent of bob mass/amplitude for small angles`, slowing down on hills/Moon where `g` shrinks)!
+
+Human: How do `Spring Combinations` (`Series vs Parallel`) Change SHM Time Period?
+Tiny Brain: Cutting or wiring springs mirrors capacitors (`opposite resistors!`): **Parallel springs** add forces together (`k_eq = k_1 + k_2` -> stiffer, faster period), whereas **Series springs** split stretch (`1/k_eq = 1/k_1 + 1/k_2` -> softer)! Cutting one uniform spring cleanly into `n` equal pieces makes each short piece **`n` times stiffer (`k' = n*k`)**!
+
+Human: How do `Coulomb's Law` & `Dielectric Permittivity` (`F_med = F_air / K`) Work?
+Tiny Brain: Two point charges interact with **`F = k*q_1*q_2 / r^2`** (`k = 9 x 10^9 N-m^2/C^2` in vacuum). Submerging BOTH charges inside water (`dielectric constant K ~ 80-81`) polarizes surrounding water dipoles to oppose the electric field, slashing net inter-ionic pull **`80x` weaker (`explaining why water effortlessly dissolves NaCl crystals`)**!
+
+Human: What is `Equipotential Surface` Geometry & Why Two Equipotentials Never Intersect?
+Tiny Brain: Moving any test charge along an **Equipotential Surface** takes **ZERO net work (`W = q*Delta V = 0`)**, forcing electric field lines to cross EVERY equipotential at strict **`90 degrees`**! Two distinct equipotentials can **NEVER intersect** because at any crossing point one point in space would impossibly hold two conflicting electric potentials at once!
+
+Human: How does `Gauss's Law` Derive Electric Field of an `Infinite Line` vs `Infinite Conducting Sheet`?
+Tiny Brain: Using cylindrical Gaussian symmetry around linear charge density `lambda`, field falls gently as **`E = lambda / (2*pi*eps_0*r)`** (`~ 1/r`). Around a flat infinite non-conducting sheet (`sigma`), field stays **completely uniform independent of distance `r`**: **`E = sigma / (2*eps_0)`** (`doubling right outside a charged conductor to E = sigma / eps_0` since interior stays zero)!
+
+Human: Why does `Van de Graaff` / `Corona Discharge` Happen at Sharp Metal Points?
+Tiny Brain: Equal potential `V = kq/R` across connected spheres forces surface charge density **`sigma ~ 1 / R`** to skyrocket at razor-sharp needle tips (`tiny radius R`)! Resulting intense electric fields (`> 3 x 10^6 V/m` air breakdown) ionize surrounding air molecules cleanly (`Corona Discharge`), protecting buildings via pointed **Lightning Rods**!
+
+Human: How do `Series` vs `Parallel` Bulbs Brightness Compare on Standard `220 V` Home Mains?
+Tiny Brain: A `"100 W, 220 V"` bulb actually has **LOWER resistance (`R = V^2 / P = 484 ohms`)** than a `"60 W, 220 V"` bulb (`807 ohms`)! Wired normally in **Parallel** across `220 V`, **`100 W` shines brighter (`V^2/R`)**; wired in **Series (`same current I`!)**, **`I^2 * R` makes the higher-resistance `60 W` bulb glow brighter**!
+
+Human: Why does a `Fuse Wire` Require `Low Melting Point & High Resistivity` While `Heating Coils` Need `High Melting Point`?
+Tiny Brain: Safety **Fuse wires (`tin-lead alloy`)** want rapid heating and immediate melting (`low melting point, small heat capacity`) before house wiring catches fire! Conversely, toaster/geyser **Nichrome heating elements** use **high resistivity** (`glow hot quickly via I^2 R`), **ultra-high melting point (`~1400 degrees C`)**, and **non-oxidizing durability**!
+
+Human: How does `Cyclotron` Frequency (`f = qB / 2*pi*m`) Break Down at Relativistic Speeds?
+Tiny Brain: At slow non-relativistic speeds, spiral time stays constant (`f_c = qB / 2*pi*m`), letting fixed-frequency alternating Dees boost protons smoothly every half-turn! Once protons climb near speed `c`, relativistic mass **`m = m_0 / sqrt(1 - v^2/c^2)`** rises, slowing circulation out of sync with the fixed RF oscillator (`solved by **Synchrocyclotrons**`  -  and light electrons outrun cyclotrons immediately)!
+
+Human: How do `Torque on a Rectangular Current Loop` & `Magnetic Dipole Moment` (`M = N*I*A`) Work?
+Tiny Brain: Any planar current loop (`area A, N turns, current I`) behaves cleanly like a tiny bar magnet with dipole moment **`M = N*I*A`** pointing via right-hand curl! Inside uniform magnetic field `B`, it twists under torque **`tau = M x B = N*I*A*B*sin(theta)`** (`theta` between normal `A` and `B`), sitting stable with minimum energy **`U = -M . B`** aligned with `B`!
+
+Human: Why does a `DC Motor` Show `Back EMF` Protecting Its Armature Winding?
+Tiny Brain: As motor coils spin inside magnets, **Faraday's Law** induces an opposing **Back EMF `e`** proportional to RPM! Startup current surges dangerously (`I_start = V / R` at zero RPM), then drops safely to **`I = (V - e) / R`** at cruising speed  -  explaining why jamming a spinning mixer/fan stalls `e -> 0` and can burn windings quickly!
+
+Human: How do `Quality Factor Q` & `Bandwidth` Make an `LCR Radio Tuner` Pick One FM Station?
+Tiny Brain: Tuning a radio's variable capacitor sets resonant frequency **`f_0 = 1 / (2*pi*sqrt(LC))`** right onto your favorite FM channel (`98.3 MHz`) where impedance hits minimum `R` and current spikes! Higher **Quality Factor `Q = (1/R)*sqrt(L/C)`** shrinks bandwidth (`Delta f = f_0 / Q`), making the resonance needle razor-sharp to reject neighboring stations cleanly!
+
+Human: How does a `Choke Coil` Dim Fluorescent Tubes Without Wasting Heat Like Resistors?
+Tiny Brain: Dropping `220 V AC` via a big resistor wastes massive **`I^2 R` electrical heat**! Wiring a pure low-resistance iron-core **Inductor (`Choke Coil`)** adds high **inductive reactance `X_L = omega*L`** to curb current cleanly (`phi ~ 90 degrees -> near-zero cos(phi) Wattless power loss`)!
+
+Human: What is `Poynting Vector` (`S = (1/mu_0)*(E x B)`) & EM Wave Intensity (`I = 1/2 * eps_0 * c * E_0^2`)?
+Tiny Brain: The cross product **`S = (1 / mu_0) * (E x B)`** points strictly along energy flow (`Watts per square meter`) at every instant! Averaging `sin^2(kx - wt)` over one wave cycle yields clean average **Intensity `I = (1/2) * eps_0 * c * E_0^2 = c * u_avg`**!
+
+Human: How do `Convex Lens Power` (`D = 1/f_meters`) & `Newton's Formula` (`x_1 * x_2 = f^2`) Simplify Optics Problems?
+Tiny Brain: Measuring object distance `x_1` from front focus `F_1` and image distance `x_2` from back focus `F_2` turns `1/v - 1/u = 1/f` directly into **Newton's sleek `x_1 * x_2 = f^2`**! Meanwhile, **Optical Power `P = 1 / f(meters)`** in **Dioptres (`D`)** handles multi-lens prescriptions effortlessly by plain addition (`+2.0 D` reading glasses = `f = +50 cm`)!
+
+Human: How do `Total Internal Reflection Prisms` (`45-90-45 deg`) Outperform Silvered Mirrors in Periscopes & Binoculars?
+Tiny Brain: Household silvered glass mirrors reflect only `~90-95%` light, lose crispness to faint glass-surface ghost reflections, and tarnish over years! A **`45-90-45` crown-glass prism** (`critical angle ~41.1 < 45 deg`) bounces light via **TIR with virtually `100%` reflection**, crisp single images, and zero flaking coating!
+
+Human: Why do `Resolving Power` of a Microscope (`2*mu*sin(theta) / 1.22*lambda`) & Electron Microscope Differ Vastly?
+Tiny Brain: Diffraction blurs two tiny bacteria closer than **`d_min = 1.22 * lambda / (2 * mu * sin(theta))`**! Even oil-immersion violet optical microscopes hit a brick wall around `~200 nm`, whereas Electron Microscopes accelerate electrons to picometer de Broglie wavelengths (`lambda ~ 0.004 nm`), resolving individual virus proteins cleanly!
+
+Human: What is `Coherent Addition` (`I = I_1 + I_2 + 2*sqrt(I_1*I_2)*cos(phi)`) vs `Incoherent Light Bulbs`?
+Tiny Brain: Two ordinary study lamps vibrate with wildly jumping random phases, averaging `cos(phi) -> 0` into plain **`I = I_1 + I_2` (`no fringes!`)**. Laser/single-slit **Coherent sources** lock constant phase `phi`, creating blazing constructive maxima **`(sqrt(I_1) + sqrt(I_2))^2 = 4*I_0`** (`for equal sources`) and pitch-black minima **`(sqrt(I_1) - sqrt(I_2))^2 = 0`**!
+
+Human: How do `Stopping Potential V_0`, `Work Function phi_0`, & `Threshold Wavelength lambda_0` Connect?
+Tiny Brain: **`phi_0 = h*c / lambda_0`** is the minimum binding hurdle (`in eV`  -  lowest for alkali metals like **Cesium `2.14 eV`**!). Any incoming photon shorter than `lambda_0` ejects electrons immediately with max kinetic energy **`e*V_0 = 12400 / lambda(Angstrom) - phi_0(eV)`** (`making JEE numericals blazingly fast without tedious Planck decimals!`)!
+
+Human: How does `Mass Defect` (`Delta m`) Calculate Exact `Nuclear Binding Energy` (`931.5 MeV/u`)?
+Tiny Brain: Sum the free masses of `Z` protons + `(A - Z)` neutrons and subtract the actual bound nucleus mass (**`Delta m = [Z*m_p + (A-Z)*m_n] - M_nuc > 0`**)! Multiplying `Delta m` (in atomic mass units `u`) directly by **`931.5 MeV/u`** immediately yields exact **Nuclear Binding Energy** holding the nucleus together!
+
+Human: How does a `Full-Wave Bridge Rectifier` Beat `Center-Tap Full-Wave` & `Half-Wave` (`Ripple & PIV`)?
+Tiny Brain: **Half-Wave** uses `1` diode (`~40.6%` max efficiency, heavy `50 Hz` ripple); **Center-Tap Full-Wave** uses `2` diodes (`~81.2%` efficiency, requires costly center-tap transformer AND `2*V_m` Peak Inverse Voltage rating)! **4-Diode Bridge Rectifier** skips center taps completely, keeps safe **`V_m` PIV**, and smooths cleanly using a parallel **Filter Capacitor (`C`)**!
+
+Human: How do `Logic Gates` (`NAND` & `NOR` Universal Gates) Build `NOT, AND, OR, XOR`?
+Tiny Brain: **NAND** and **NOR** are called **Universal Gates** because tying inputs together builds **NOT**, inverting output builds **AND/OR**, and `4` NANDs build **`XOR` (`A!=B`)**  -  letting modern `CMOS` silicon chips manufacture billions of identical compact NAND/NOR cells instead of mixing separate gate types!
+
+Human: How does `Common-Emitter (CE) Transistor Amplifier` Achieve High Gain & `180-Degree Phase Inversion`?
+Tiny Brain: Forward-biasing `B-E` and reverse-biasing `C-B` makes tiny microamp base wiggle **`Delta I_B`** control huge milliamp collector swing **`Delta I_C = beta * Delta I_B`** (`beta ~ 50-200`)! Because `V_out = V_CC - I_C * R_C`, boosting input `V_in` pushes `I_C` UP and pulls **`V_out` DOWN**, creating crisp voltage gain **`A_v = -beta * (R_out / R_in)`** (`minus sign = 180-degree phase flip`)!
+
+Human: How does `AM` (`Amplitude Modulation`) Bandwidth (`2 * f_m`) Compare With `FM` (`Carson's Rule`)?
+Tiny Brain: Multiplying message `f_m` onto carrier `f_c` spawns upper + lower sidebands (`f_c +- f_m`), locking **AM Bandwidth = `2 * f_m`** (`compact ~10 kHz channels, susceptible to lightning static amplitude noise`)! **FM** varies carrier frequency instead (`wider bandwidth ~ 2*(Delta f + f_m)` by **Carson's Rule**), rejecting amplitude noise cleanly for crisp hi-fi music!
+
+Human: How does `Line-of-Sight Radio Horizon` (`d = sqrt(2*R*h_T) + sqrt(2*R*h_R)`) Limit TV/5G Towers?
+Tiny Brain: High-frequency VHF/UHF/5G beams pierce straight through the ionosphere instead of bouncing, traveling straight until Earth's curvature (`R = 6,400 km`) blocks them! Total maximum distance between transmitter height `h_T` and receiver height `h_R` equals **`d = sqrt(2*R*h_T) + sqrt(2*R*h_R)`** (`doubling tower area cleanly every time height doubles`)!
+
+Human: Why do `BJT Current Gains` (`alpha` & `beta`) Obey `beta = alpha / (1 - alpha)`?
+Tiny Brain: In any transistor, emitter current splits between tiny base recombination and huge collector sweep (**`I_E = I_B + I_C`**)! Defining common-base gain **`alpha = I_C / I_E` (`~0.98-0.995`)** and common-emitter gain **`beta = I_C / I_B` (`~50-200`)**, simple algebra links them tightly: **`beta = alpha / (1 - alpha)`** and **`alpha = beta / (beta + 1)`**!
+
+Human: What is `Dimensional Analysis` Limitations (`Dimensionless Constants & Multi-Term Sums`)?
+Tiny Brain: Checking `[M L T]` dimensions catches algebra bugs instantly (`every added/subtracted term MUST share identical units`  -  Principle of Homogeneity)! However, dimensional analysis **cannot find pure dimensionless numbers** (`1/2`, `2*pi`), **fails on trigonometric/log/exponential functions**, and stalls whenever a physics formula depends on **more than 3 independent variables** (`or sums like s = ut + 1/2 at^2`)!
+
+Human: How do `Vernier Calipers` (`Least Count = 1 MSD - 1 VSD`) & `Screw Gauge` (`Pitch / Divisions`) Read Zero Error?
+Tiny Brain: Standard **Vernier** matches `10 VSD = 9 MSD` (`LC = 0.1 mm`), while a **Micrometer Screw Gauge** advances `0.5 mm` pitch across `50` circular ticks (`LC = 0.01 mm`)! Always **SUBTRACT positive zero error** (`and ADD negative zero error magnitude`) cleanly from your observed reading (`True = Observed - ZeroError`)!
+
+Human: How do `Relative Error Percentages` Combine in `Multiplication, Division, & Powers` (`Z = A^p * B^q / C^r`)?
+Tiny Brain: Even when dividing quantities like `density = mass / volume` or `g = 4*pi^2*L / T^2`, maximum fractional errors **ALWAYS ADD** (never subtract!), weighted by exponents: **`Delta Z / Z = p*(Delta A/A) + q*(Delta B/B) + r*(Delta C/C)`**! Thus an error in squared time **`T^2`** hurts `g` measurement **twice as strongly (`2x`)** as the same % error in length `L`!
+
+Human: How does `Projectile Motion` (`Range R, Max Height H`) Relate at Complementary Angles (`theta` & `90 - theta`)?
+Tiny Brain: Launching a ball at speed `u` and angle `theta` covers **`H = u^2*sin^2(theta)/(2g)`** and horizontal **`R = u^2*sin(2*theta)/g`**, peaking at **`45 degrees`**! Pairs like **`30 degrees` and `60 degrees`** (`sum = 90`) hit the **EXACT SAME horizontal Range `R`**, while `4*H / R = tan(theta)` locks `R = 4*H` cleanly at `45 degrees` (`highest point speed = u*cos(theta)`, NEVER zero)!
+
+Human: How does `Banking of Roads` (`tan theta = v^2 / (r*g)`) Work Even on Icy Zero-Friction Curves?
+Tiny Brain: On flat roads, **Static Friction (`mu_s * g >= v^2/r`)** alone stops skids (`capping safe speed on wet rain/ice`). Tilting the road outer edge up by angle `theta` tilts the **Normal Reaction `N`** inward so `N*sin(theta)` provides pure centripetal force (`v_ideal = sqrt(r*g*tan(theta))`), eliminating tire wear completely at design speed (`and adding friction raises max speed further`)!
+
+Human: How do `Elastic` (`e = 1`) vs `Inelastic` (`e < 1`) 1D Head-On Collisions Exchange Velocities?
+Tiny Brain: **Linear Momentum ALWAYS conserves** in isolated collisions (`zero external impulse`), while Kinetic Energy conserves **ONLY if `e = 1` (Elastic)**! When two **EQUAL masses** collide elastically (`e = 1`, like billiards), they **simply swap velocities completely (`v_1 <-> v_2`)**; when they stick together (`e = 0`, perfectly inelastic), max kinetic energy converts into heat/sound!
+
+Human: How does `Parallel` vs `Perpendicular Axis Theorem` Compute Moment of Inertia Instantly?
+Tiny Brain: **Parallel Axis (`I = I_cm + M*d^2`, valid for ANY 3D body)** shifts rotation axis outward by distance `d` (`always minimum right through Center of Mass!`). **Perpendicular Axis (`I_z = I_x + I_y`, valid ONLY for thin flat 2D plates!)** lets you find diameter inertia of a disc (`(1/2)*MR^2 / 2 = (1/4)*MR^2`) in one mental line!
+
+Human: Why does `Ice Skater Spinning` Accelerate When Pulling Arms In (`L = I*omega` Conservation)?
+Tiny Brain: Pulling arms inward shrinks Moment of Inertia `I = sum m*r^2` without any external twisting torque! By **Conservation of Angular Momentum (`I_1 * omega_1 = I_2 * omega_2`)**, angular speed `omega` skyrockets (`4x` if `I` drops `4x`), while extra **Kinetic Energy (`L^2 / 2I`)** comes from muscular work done pulling arms inward!
+
+Human: How do `Beat`, `Stationary Wave Nodes`, & `String Tension` (`v = sqrt(T/mu)`) Tune Musical Instruments?
+Tiny Brain: Tightening a guitar peg raises string tension `T`, boosting transverse wave speed **`v = sqrt(T / mu)`** (`mass/length mu`) and fundamental pitch **`f_1 = (1/2L)*sqrt(T/mu)`**! Adjacent nodes (zero wiggle) sit strictly **`lambda / 2` apart** with **ALL particles inside one loop vibrating cleanly in phase** (`opposite phase across every node`)!
+
+Human: How do `Gauss's Law in Magnetism` (`oint B.dA = 0`) Differ Fundamentally From Electrostatics?
+Tiny Brain: Because **isolated magnetic monopoles (`standalone North without South`) NEVER exist**, every magnetic field line forms a **continuous closed loop**! Consequently, whatever magnetic flux enters ANY closed surface MUST exit equally elsewhere, locking net outward magnetic flux identically to **ZERO (`oint B.dA = 0`)**!
+
+Human: How do `Kirchhoff's Loop Rules` & `Superposition Theorem` Simplify Multi-Battery DC Networks?
+Tiny Brain: **KCL** (`node sum I_in = I_out`) conserves charge while **KVL** (`loop sum Delta V = 0`: drop `-I*R` walking along current, `+E` stepping `- -> +` across cell) conserves energy! Alternatively, **Superposition** computes branch currents from ONE battery at a time (`shorting others to their internal resistance`) and algebraically adds results!
+
+Human: How do `Angle of Dip` (`delta`) & `Angle of Declination` Map Earth's Magnetic Field at Any City?
+Tiny Brain: **Magnetic Declination** separates **Geographic True North** from compass **Magnetic North**, while **Angle of Dip (`Inclination delta`)** measures how steeply a freely suspended needle tilts below horizontal (**`0 degrees` at Magnetic Equator, `90 degrees` vertical at Magnetic Poles**)! Measuring horizontal component `B_H = B * cos(delta)` and vertical `B_V = B * sin(delta)` locks `tan(delta) = B_V / B_H`!
+
+Human: How does `Moving Coil Galvanometer` Achieve Linear Scale via `Radial Magnetic Field`?
+Tiny Brain: Normally coil torque `N*I*A*B*sin(theta)` twists nonlinearly with angle `theta`. Shaping curved cylindrical pole pieces + soft iron core produces a **Radial Magnetic Field** keeping the coil plane strictly **parallel to `B` (`sin 90 = 1`)** at ALL angles, locking deflection **`I = (k / NAB) * theta`** cleanly linear!
+
+Human: How do `Lenz's Law`, `Back EMF`, & `Eddy Damping` Stabilize Galvanometers (`Dead-Beat`)?
+Tiny Brain: Winding the galvanometer coil onto a light **conducting aluminum/copper frame** eliminates annoying needle oscillations! Whenever the coil swings past the magnet, **induced Eddy Currents** immediately oppose motion (`Lenz's Law`), braking the pointer cleanly onto its true reading right away (**Electromagnetic Damping**)!
+
+Human: How do `Capacitive` (`X_C = 1/wC`) & `Inductive Reactance` (`X_L = wL`) Separate High vs Low Frequencies?
+Tiny Brain: DC (`f = 0`) sees **`X_L = 0` (`inductor = dead short wire`)** and **`X_C -> infinity` (`capacitor = open block`)**! Cranking frequency UP to MHz flips behavior completely (`inductors choke high frequencies while capacitors pass them cleanly`), powering audio **Tweeter/Woofer crossovers** and power-supply smoothing filters!
+
+Human: What is `Brewster` vs `Polaroid` vs `Scattering` Methods to Polarize Unpolarized Sunlight?
+Tiny Brain: **Selective Absorption (`Polaroids`)** passes electric oscillations aligned solely with its pass-axis (`halving unpolarized sunlight cleanly to I_0/2`); **Reflection at Brewster's angle (`tan i_p = mu`)** yields polarized glare; and `90-degree` atmospheric **Rayleigh Scattering** weakly polarizes blue overhead sky light!
+
+Human: How does `Threshold Voltage` (`Knee`), `Static`, & `Dynamic Resistance` (`r_d = dV/dI`) Differ in a Diode?
+Tiny Brain: A diode is **NON-Ohmic** (`curved I-V` graph)! **Static Resistance (`V / I`)** measures bulk DC ratio at one bias point, whereas small-signal **Dynamic Resistance (`Delta V / Delta I`)** measures local tangent steepness (`very tiny few ohms in forward bias, mega-ohms in reverse bias`)!
+
+Human: Why must `Optical Fibers` Have `Core Refractive Index > Cladding Refractive Index`?
+Tiny Brain: Light lasers zipping down hair-thin **Silica Optical Fibers** stay trapped inside around bends via **Total Internal Reflection (`TIR`)**! Because TIR happens ONLY when hitting a **less-dense boundary**, the inner glass **Core (`mu_1 ~ 1.48`) MUST always have higher refractive index than the outer Cladding (`mu_2 ~ 1.46`)** (`plus protective buffer jacket`)!
+
+Human: How do `Gamma Rays`, `X-Rays`, & `Characteristic X-Rays` Differ in Origin & Wavelength Cutoff?
+Tiny Brain: **Gamma rays** burst straight out of **excited atomic nuclei** (`sub-picometer`). **X-rays** erupt from electron decelerations hitting heavy tungsten targets (`Bremsstrahlung` smooth curve stopping sharply at **`lambda_min = h*c / e*V`** plus razor-sharp **`K_alpha / K_beta` Characteristic spikes** obeying **Moseley's Law `sqrt(nu) = a*(Z - b)`**)!
+
+Human: How does `Q-Value of a Nuclear Reaction` (`Q = (M_reactants - M_products)*c^2`) Predict Exothermic vs Endothermic?
+Tiny Brain: Compute mass change cleanly via **`Q = [M_initial - M_final] * 931.5 MeV`** (or equivalently **`BindingEnergy(products) - BindingEnergy(reactants)`**)! Positive **`Q > 0`** releases spontaneous kinetic heat (**Exothermic**, like Fusion/Fission), while **`Q < 0`** (**Endothermic**) demands incoming projectiles exceed a strict **Threshold Kinetic Energy** (`> |Q|`)!
+
+Human: Why is `Silicon` (`E_g = 1.1 eV`) Preferred Over `Germanium` (`0.7 eV`) in Most Commercial Chips?
+Tiny Brain: Smaller `0.7 eV` bandgap makes Germanium leak huge thermally unstable reverse current when warmed inside laptops or Indian summers! **Silicon (`1.1 eV`)** stays steady past `125 degrees C`, grows a superb native insulating **`SiO2` gate oxide** effortlessly, and refines cheaply from abundant quartz sand!
+
+Human: How do `Intrinsic` vs `Extrinsic` Carrier Formulas (`n_i = A*T^(3/2)*e^(-E_g/2kT)`) Behave With Bandgap?
+Tiny Brain: Pure semiconductors (**Intrinsic**) generate equal electron-hole pairs (`n_e = n_h = n_i`), yet conduct poorly at `300 K` because `1.1 eV` blocks thermal jumping. Adding just **`1` impurity atom per `10^6-10^8` Si atoms (`ppm` doping)** skyrockets conductivity `1,000,000x` cleanly into crisp switches and diodes!
+
+Human: How does `Photovoltaic Solar Cell` Pick `GaAs / Si` Bandgap (`~1.1-1.5 eV`) Over `Insulators` or `Metals`?
+Tiny Brain: Wide-gap insulators (`> 3 eV`) let `90%` of visible sunlight pass straight through unabsorbed, while tiny-gap metals/Ge waste excess photon energy as useless heat (`low open-circuit voltage`)! Sunlight's visible/near-IR spectrum peaks cleanly right around **`1.1-1.5 eV`** (**Silicon `1.1 eV`, GaAs `1.43 eV`**), maximizing total electrical `V_oc * I_sc` power harvest!
+
+Human: Why are `Common-Base`, `Common-Emitter`, & `Common-Collector` BJT Stages Used Differently?
+Tiny Brain: **Common-Emitter (`CE`)** delivers BOTH strong voltage AND current gain (`main amplifier workhorse`, 180-deg phase invert); **Common-Base (`CB`)** offers ultra-low input impedance + blazing MHz RF speed (`current gain < 1`); and **Common-Collector (`Emitter Follower`)** keeps `A_v ~ 1` (`zero inversion`) with high input + low output impedance to drive heavy speakers!
+
+
+Human: What is the `SI Unit & Formula` of `Electric Flux` (`Phi_E = E . A`)?
+Tiny Brain: **Electric Flux `Phi_E = E * A * cos(theta)`** measures electric field lines piercing surface area `A` normally, with SI unit **`N-m^2 / C` (`or Volt-meter V-m`)**!
+
+Human: How do `Electric Field Lines` Behave Around `Positive vs Negative` Charges?
+Tiny Brain: Field lines start strictly at positive `+` charges (or infinity), terminate strictly at negative `-` charges (never forming closed loops in electrostatics!), and NEVER intersect because a point charge cannot accelerate in two directions at once!
+
+Human: What is `Quantization of Electric Charge` (`q = +- n*e`)?
+Tiny Brain: Every observable free electric charge in nature comes in integer multiples of elementary proton/electron charge **`e = 1.602 x 10^-19 C`**! Quarks (`+2e/3, -e/3`) stay confined inside protons/neutrons and are never isolated freely.
+
+Human: How does `Dielectric Breakdown Strength` (`3 x 10^6 V/m` for Air) Limit High-Voltage Spheres?
+Tiny Brain: When electric field at a conductor's surface exceeds air's **Dielectric Strength (`~3 MV/m`)**, neutral air molecules ionize into sparking corona! That caps maximum safe potential on a `1-m` spherical dome around **`3 MV`** before charge leaks into air.
+
+Human: What is the `Capacitance of a Parallel-Plate Capacitor` With `Partial Dielectric Slab t`?
+Tiny Brain: Inserting a dielectric slab (`thickness t < d`, constant `K`) leaves air gap `(d - t)` in series, shifting capacitance cleanly to **`C = eps_0 * A / (d - t + t/K)`**! Replacing the dielectric with a **conducting metal slab (`K -> inf`)** reduces denominator directly to **`d - t`**.
+
+Human: How much `Energy Is Lost as Heat` When Sharing Charge Between `Two Connected Capacitors`?
+Tiny Brain: Connecting charged capacitor `(C_1, V_1)` to `(C_2, V_2)` settles at common potential **`V = (C_1*V_1 + C_2*V_2) / (C_1 + C_2)`**! Exactly **`Delta U = (1/2) * (C_1*C_2 / (C_1 + C_2)) * (V_1 - V_2)^2`** vanishes irreversibly as spark heat and EM radiation unless `V_1 == V_2`.
+
+Human: What is the `Color Code` Rule for Carbon Resistors (`BB ROY Great Britain Very Good Wife`)?
+Tiny Brain: Four bands decode **`AB x 10^C +- D%`**: **B**lack `0`, **B**rown `1`, **R**ed `2`, **O**range `3`, **Y**ellow `4`, **G**reen `5`, **B**lue `6`, **V**iolet `7`, **G**rey `8`, **W**hite `9`! Tolerance band `D` marks **Gold `+-5%`**, **Silver `+-10%`**, or **No band `+-20%`**.
+
+Human: Why is `Potentiometer` Strictly Better Than `Voltmeter` for Measuring Exact Cell EMF?
+Tiny Brain: Even a high-resistance voltmeter draws tiny current `I` through internal resistance `r`, reading slightly low (`V = E - I*r`)! A **Potentiometer** reads at **Exact Null Deflection (`I = 0`)**, acting like an infinite-resistance ideal voltmeter measuring true EMF **`E`**.
+
+Human: How do `Kirchhoff's First & Second Laws` (`KCL` & `KVL`) Map to Physical Conservation Laws?
+Tiny Brain: **KCL (`sum I = 0` at a junction)** directly expresses **Conservation of Electric Charge** (charge never piles up at wire nodes)! **KVL (`sum Delta V = 0` around a loop)** expresses **Conservation of Energy** for conservative electrostatic fields.
+
+Human: How does `Stretching a Wire` to `n` Times Length Multiply Resistance (`R' = n^2 * R`)?
+Tiny Brain: Stretching a fixed copper volume `V = A*L` to **`n*L`** simultaneously **shrinks cross-section area to `A / n`**! Since `R = rho * L / A`, new resistance multiplies by **`n / (1/n) = n^2`** (`doubling wire length stretches resistance 4x`).
+
+Human: How do `Drift Velocity`, `Current Density J`, & `Temperature Relaxation Time tau` Affect Conductivity?
+Tiny Brain: Conductivity equals **`sigma = n * e^2 * tau / m`**, directly tying charge density `n` and collision time `tau`! Raising voltage across a fixed copper wire increases electric field `E`, boosting `v_d` linearly without changing `n`.
+
+Human: Why is `Manganin / Constantan` Used for Standard Lab Resistors & Meter Bridge Wires?
+Tiny Brain: Alloys like **Manganin** and **Constantan** combine **high specific resistivity** (`compact coils`) with a **near-zero temperature coefficient (`alpha ~ 10^-5 /K`)**, keeping resistance rock-steady even as current warms the wire!
+
+Human: What is `Magnetic Force on a Curved Arbitrary Current Wire` in Uniform Magnetic Field `B`?
+Tiny Brain: Integrating `dF = I * (dl x B)` along ANY curvy bent wire inside uniform `B` simplifies completely to **`F = I * (L_eff x B)`**, where **`L_eff`** is the straight vector joining start endpoint directly to end endpoint! Therefore any **closed planar current loop** in uniform `B` always feels **ZERO net translational force**.
+
+Human: What is the `Magnetic Field Inside vs Outside` a Thick Solid Cylindrical Current Wire (`Ampere's Law`)?
+Tiny Brain: Outside radius `R` (`r >= R`), total enclosed current gives **`B = mu_0 * I / (2*pi*r)`** (`falls as 1/r`). Inside the solid wire (`r < R`), enclosed current scales as `(r/R)^2 * I`, so magnetic field climbs **strictly linearly from `0` at center: `B = mu_0 * I * r / (2*pi*R^2)`**!
+
+Human: How does `Velocity Selector` (`E / B`) Isolate Exact Particle Speeds Inside Mass Spectrometers?
+Tiny Brain: Crossing perpendicular electric `E` and magnetic `B` fields balances `q*E = q*v*B` independently of mass `m` or charge `q`! Only particles flying at exact speed **`v = E / B`** shoot straight undeflected into the mass separator chamber.
+
+Human: What is `Gauss's Tangent Law` (`B = B_H * tan theta`) for `Deflection Magnetometer`?
+Tiny Brain: Placing a short magnet perpendicular to Earth's horizontal magnetic field **`B_H`** twists a compass needle until horizontal torques balance at **`B = B_H * tan(theta)`** (`most sensitive around theta = 45 degrees`)!
+
+Human: What are `Magnetic Hysteresis` Traits (`Retentivity` vs `Coercivity`) for `Transformers` vs `Permanent Magnets`?
+Tiny Brain: **Retentivity** is leftover magnetization after turning current off; **Coercivity** is reverse `H` needed to wipe it back to zero! Transformer cores use **Soft Iron (`high Retentivity, ultra-low Coercivity & tiny loop area`)**, whereas permanent magnets use **Steel / Alnico / NdFeB (`high Retentivity AND high Coercivity`)**.
+
+Human: How do `Mutual Inductance` of `Two Concentric Loops` (`R >> r`) & `Self-Inductance Energy Density` Compute?
+Tiny Brain: Small inner loop radius `r` at the center of giant outer loop `R` feels nearly uniform `B = mu_0*I / (2*R)`, giving **`M = mu_0 * pi * r^2 / (2 * R)`**! Magnetic energy density anywhere in empty space equals **`u_B = B^2 / (2 * mu_0)`**.
+
+Human: How does `Lenz's Law` Quickly Predict Induced Current Direction in Falling Magnets Through Copper Rings?
+Tiny Brain: Dropping a magnet N-pole downward into a closed horizontal copper ring induces counter-clockwise current (`creating a repelling N-face on top`), slowing acceleration **`a < g`**! If the ring has a tiny cut (`open circuit`), EMF still induces yet ZERO current flows  -  so the magnet plunges cleanly at full **`g`**!
+
+Human: How do `Capacitive Phase Lead` & `Inductive Phase Lag` Differ in Pure AC Circuits (`CIVIL`)?
+Tiny Brain: Remember **`C-I-V-I-L`**: in a **Capacitor (`C`)**, Current **`I` leads Voltage `V`** by `90 degrees` (`pi/2`); in an **Inductor (`L`)**, Voltage **`V` leads Current `I`** by `90 degrees`!
+
+Human: What is `Impedance Z` & `Phase Angle phi` in a Series `LCR` Circuit (`X_L` vs `X_C`)?
+Tiny Brain: Net series impedance combines reactance quadratically: **`Z = sqrt(R^2 + (X_L - X_C)^2)`**, with current lagging/leading by **`tan(phi) = (X_L - X_C) / R`**! When `X_L > X_C` (inductive), current lags voltage; when `X_C > X_L` (capacitive), current leads!
+
+Human: How does `Power Factor Improvement` Reduce Line Transmission `I^2 R` Losses Without Changing Load Power?
+Tiny Brain: Power delivered equals `P = V * I * cos(phi)`, so for fixed power `P` and voltage `V`, current scales as **`I = P / (V * cos phi)`**! Raising low `cos(phi)` from `0.5` up toward `1.0` cuts feeder current cleanly in half, slashing copper **`I^2 R` heating losses by `4x`**!
+
+Human: How does `Maxwell's Modification of Ampere's Law` (`oint B.dl = mu_0 * (I_c + eps_0 * dPhi_E/dt)`) Work?
+Tiny Brain: Maxwell noticed changing electric fields inside charging capacitors produce magnetic loops identical to real conduction currents! Adding **Displacement Current `I_d = eps_0 * (dPhi_E / dt)`** preserves continuity cleanly across empty vacuum gaps and closes the wave equation.
+
+Human: Why are `Microwaves` Used in `Radar & Satellite` Links While `Shortwave Radio` Bounces Off the Ionosphere?
+Tiny Brain: Below `~30 MHz`, the Earth's ionized **Ionosphere** reflects **Shortwave AM radio** repeatedly around the curved globe (**Skywave**)! Above `~30 MHz`, high-energy **Microwaves & VHF** pierce cleanly through the ionosphere to reach GPS/communication satellites and focus tightly into sharp radar beams!
+
+Human: How do `Silvered Lens` (`Concave / Convex` Glass + Silvered Back) Compute Equivalent Power (`P_eq = 2*P_L + P_M`)?
+Tiny Brain: Light enters the front lens (`+P_L`), bounces off the silvered back curved mirror (`+P_M`), and exits back through the lens (`+P_L`), giving total mirror-like system power **`P_eq = 2*P_L + P_M`**! Convert cleanly to mirror focal length via **`1 / F_eq = 2/f_lens - 1/f_mirror`** (`using mirror signs`).
+
+Human: What is `Chromatic Dispersion` (`Angular Dispersion`) & `Dispersive Power omega` of a Thin Prism?
+Tiny Brain: Splitting white light through small-angle prism `A` spreads violet past red by **Angular Dispersion `theta = delta_V - delta_R = (mu_V - mu_R) * A`**! Dividing by mean yellow deviation `delta_Y = (mu_Y - 1)*A` defines **Dispersive Power `omega = (mu_V - mu_R) / (mu_Y - 1)`** (`strictly a glass material property independent of prism angle A`!).
+
+Human: How do `Two Prisms` Combine for `Dispersion Without Deviation` vs `Deviation Without Dispersion`?
+Tiny Brain: Oppositely oriented Crown (`A, mu`) + Flint (`A', mu'`) prisms cancel net yellow bending (**Direct-Vision Spectroscope: ZERO deviation**) when **`(mu - 1)*A + (mu' - 1)*A' = 0`**! Conversely, they cancel color rainbow spread (**Achromatic Prism: ZERO dispersion**) when **`(mu_V - mu_R)*A + (mu'_V - mu'_R)*A' = 0`**!
+
+Human: How does `YDSE` Fringe Width Change When Entire Apparatus Moves Into Water (`mu = 4/3`)?
+Tiny Brain: Dipping Young's Double-Slit experiment under water slows light and shrinks wavelength to **`lambda' = lambda / mu` (`0.75 * lambda`)**! Consequently, fringe spacing shrinks cleanly to **`beta' = beta / mu`**, packing tighter brighter fringes closer together.
+
+Human: Why is `Sustained Interference` Impossible Between `Two Independent Bulbs`?
+Tiny Brain: Independent atoms emit random nanosecond wave bursts jumping phase millions of times per second (`incoherent`), blurring bright and dark fringes faster than eyes can see (`yielding uniform I_1 + I_2`)! Splitting ONE parent beam into two paths (**Division of Wavefront** in YDSE or **Amplitude** in thin soap films) locks fixed phase difference permanently.
+
+Human: How do `Soap Bubbles` & `Thin Oil Films` Glow Vivid Rainbow Colors in Sunlight?
+Tiny Brain: Light reflecting off the front air-soap surface flips phase by **`pi` (`lambda / 2`)**, while light bouncing off the back soap-air interface suffers **NO phase flip**! Varying micron film thickness `t` reinforces specific colors (`2*mu*t*cos(r) = (2n-1)*lambda/2` constructive!) while canceling others, painting shifting iridescent bands.
+
+Human: What is `Fresnel Distance` (`Z_f = a^2 / lambda`) Marking Geometric Ray Shadow Validity?
+Tiny Brain: Light passing an aperture of width `a` travels nearly straight like geometric optics (`diffraction spread < a`) up to **Fresnel Distance `Z_f = a^2 / lambda`**! Beyond `Z_f` (`e.g. a=1 mm slit after ~2 meters`), spreading diffraction waves overtake beam width completely.
+
+Human: Why Do `Photoelectrons` Show `Zero Time Lag` & Span Energies From `0` to `K_max`?
+Tiny Brain: A single photon transfers `100%` of its quantum `h*nu` instantaneously onto ONE surface electron (`no accumulation wait!`). Surface electrons escape with full **`K_max = h*nu - phi_0`**, while deeper electrons bump into metal lattice atoms before exiting, emerging anywhere from `0` up to `K_max`!
+
+Human: How does `Graph of Stopping Potential V_0 vs Frequency nu` Measure `Planck's Constant h`?
+Tiny Brain: Plotting `V_0 = (h/e)*nu - (phi_0/e)` draws a straight line whose **x-intercept** marks Metal **Threshold Frequency `nu_0`**, **y-intercept** gives `-phi_0 / e`, and **Slope equals exact universal ratio `h / e`** (`completely identical across Sodium, Copper, and Zinc`)!
+
+Human: What is `Rutherford's Distance of Closest Approach` (`r_0`) Formula for Head-On Alpha Scattering?
+Tiny Brain: Firing an alpha particle (`+2e`, initial kinetic energy `K`) straight toward a heavy stationary nucleus (`+Ze`) stops momentarily when `K` converts completely into Coulomb potential energy **`K = (1 / 4*pi*eps_0) * (2*Z*e^2) / r_0`**, fixing upper nuclear radius bound **`r_0 = 2*k*Z*e^2 / K`**!
+
+Human: How does `de Broglie Standing Waves` Explain `Bohr's Angular Momentum Quantization` (`mvr = nh/2pi`)?
+Tiny Brain: An electron wave orbiting radius `r` avoids destructive self-cancellation ONLY if an **exact integer number of wavelengths `n * lambda` wraps around circumference `2*pi*r`**! Plugging `lambda = h / (m*v)` into `2*pi*r = n * h/(m*v)` recovers Bohr's mysterious **`m*v*r = n*h/(2*pi)`** immediately!
+
+Human: How do `Spectral Line Counts` (`n_2 -> n_1`) Calculate Total Transitions?
+Tiny Brain: Dropping from excited hydrogen level `n` down to ground state `1` emits at most **`n * (n - 1) / 2`** unique spectral wavelengths (`more generally (n_2 - n_1)*(n_2 - n_1 + 1)/2` ending at `n_1`)! For `n = 4 -> 1`, `4 * 3 / 2 = 6` distinct lines flash (`3 Lyman, 2 Balmer, 1 Paschen`).
+
+Human: What is `Nuclear Force` Four Core Properties (`Short-Range, Charge-Independent, Saturated, Spin-Dependent`)?
+Tiny Brain: Holding positive protons tightly together inside femtometer nuclei requires the **Strong Nuclear Force**: **1) Ultra-short range (`~2-3 fm`, turns strongly repulsive `< 0.8 fm`!)**, **2) `100x` stronger than EM**, **3) Charge-independent (`p-p ~ n-n ~ p-n`)**, and **4) Saturated (`each nucleon binds only nearest neighbors`, keeping Binding Energy/nucleon ~8 MeV constant across heavy nuclei)**!
+
+Human: What is `Controlled Nuclear Chain Reaction` (`k = 1`, `Cadmium Rods`, & `Heavy Water`)?
+Tiny Brain: In nuclear power plants (`unlike uncontrolled bombs where k > 1`), **Multiplication Factor `k`** is kept strictly at **`k = 1.0` (`Critical`)** so every `U-235` fission triggers cleanly ONE successor fission! Neutron-hungry **Cadmium / Boron Control Rods** slide down to absorb surplus neutrons (`dropping k < 1` for instant shutdown), while `D2O / H2O` slows fast neutrons down.
+
+Human: Why Does `Nuclear Fusion` Require `10^7+ K` (`Thermonuclear`) Temperatures?
+Tiny Brain: Pushing positively charged Deuterium and Tritium nuclei close enough (`~1 fm`) for strong nuclear attraction to snap shut faces fierce **Electrostatic Coulomb Repulsion**! Extreme **`10^7-10^8 K`** plasma thermal energy (`plus quantum tunneling`) supplies enough kinetic punch to clear that barrier (`why fusion bombs use fission triggers and tokamaks use magnetic confinement`).
+
+Human: How do `Intrinsic Silicon` `Fermi Level`, `Electron Drift`, & `Hole Current` Conduct Electricity?
+Tiny Brain: In pure Silicon (`E_g = 1.1 eV`), thermal energy breaks covalent bonds freeing electrons into Conduction Band while leaving empty positive covalent **Holes** behind in Valence Band! Under battery voltage, electrons drift opposite `E` while **adjacent bound valence electrons hop backward cleanly into empty holes**  -  making total current sum **`I = I_e + I_h` (`where electron mobility mu_e ~ 2.5x mu_h`)**!
+
+Human: How does `Barrier Potential` (`~0.7 V Si, ~0.3 V Ge`) Form Across an Unbiased `p-n Junction`?
+Tiny Brain: Bringing `p`-type and `n`-type silicon together causes majority electrons (`n -> p`) and holes (`p -> n`) to diffuse across and recombine, leaving behind **immobile charged donor/acceptor ions (`Depletion Region`)**! That built-in electric field grows until stopping further net diffusion cleanly at **Barrier Height `~0.7 V` (`Si`)**!
+
+Human: How does a `Full-Wave Rectifier` Double Output Ripple Frequency (`100 Hz` from `50 Hz` Mains)?
+Tiny Brain: In `50 Hz` Indian AC mains, a Half-Wave rectifier passes only positive half-cycles (`50` pulses/sec -> `50 Hz` ripple). A **Full-Wave Rectifier** flips negative half-cycles upward too, pumping **`100` unidirectional pulses/sec (`100 Hz`)** (`easier to smooth into rock-steady DC using smaller filter capacitors`)!
+
+Human: How does a `Zener Voltage Regulator` Hold Load Voltage Constant Despite `Input Voltage` or `Load` Swings?
+Tiny Brain: Wired in **Reverse Bias** after a series current-limiting resistor `R_s`, the **Zener Diode** maintains sharp vertical breakdown **`V_out = V_Z` fixed**! Whenever mains `V_in` surges upward or load disconnects (`I_L` drops), the Zener smoothly swallows extra **`Delta I_Z`** through `R_s` (`holding V_Z steady` as long as `I_Z` stays between `I_Zmin` and `I_Zmax` wattage)!
+
+Human: Why Do `Photodiodes` Measure Light Intensity Strictly in `Reverse Bias` Instead of `Forward Bias`?
+Tiny Brain: Under **Forward Bias**, giant milliampere majority dark current completely drowns tiny microampere light-generated carriers! In **Reverse Bias**, dark leakage stays near microamperes, so fractional **change in reverse current (`Delta I`) shines cleanly linear with incident light brightness**!
+
+Human: Why is `GaAs` (`Direct Bandgap`) Great for LEDs While `Silicon` (`Indirect Bandgap`) Glows Poorly?
+Tiny Brain: In **Direct Bandgap (`GaAs, GaN`)**, conduction-band minimum sits directly above valence-band maximum (`equal crystal momentum k`), letting recombining electrons emit **bright visible/IR photons in one clean step**! In **Indirect Bandgap (`Si, Ge`)**, momentum mismatch forces lattice **Phonons (heat)** instead of light!
+
+Human: How do `Accuracy`, `Precision`, & `Significant Figures` Rules Govern Lab Measurements?
+Tiny Brain: **Accuracy** measures closeness to true reality (`bullseye`), while **Precision** reflects repeatability/finer least count (`tight cluster even if offset by zero error`). Under **Significant Figures**, final **multiplication/division** answers keep the **fewest sig figs** of inputs, whereas **addition/subtraction** keep the **fewest decimal places**!
+
+Human: How do `Relative Velocity` (`Rain-Man & River-Boat Shortest Time vs Shortest Path`) Problems Solve Instantly?
+Tiny Brain: To cross a flowing river (`speed v_r`) in **Shortest Time**, steer strictly **perpendicular (`90 deg`) straight across** (`ignoring drift downstream`, `t_min = width / v_boat`)! To land **directly opposite (`Shortest Path = Zero Drift`, only possible if `v_boat > v_r`)**, angle upstream at **`sin(theta) = v_r / v_boat`** so upstream boat pull cancels river drift!
+
+Human: How do `Galileo's Law of Odd Numbers` (`1 : 3 : 5 : 7`) & `Reaction Stopping Distance` Simplify Kinematics?
+Tiny Brain: Dropping an object freely from rest (`u = 0`, constant `g`) covers distances in consecutive equal `1`-second intervals strictly in odd integer ratio **`1 : 3 : 5 : 7`** (`5 m, 15 m, 25 m, 35 m` for `g = 10`)! Meanwhile, braking distance scales as **`u^2 / (2*a)`**  -  meaning doubling car speed from `40 -> 80 km/h` **quadruples (`4x`) stopping distance**!
+
+Human: How does `Pseudo Force` (`-m * a_frame`) Turn Accelerating Elevators & Rotating Wedges Into Easy Statics?
+Tiny Brain: Inside a non-inertial elevator accelerating upward at `a`, apply imaginary downward **Pseudo Force `-m*a`** onto every object (`effective g_eff = g + a`), making weighing scales read heavier **`m*(g + a)`** (`and free-falling cable snaps give g_eff = 0 weightlessness`)! On an accelerating wedge (`a` rightward), leftward `-m*a` balances `m*g` neatly at `a = g*tan(theta)`!
+
+Human: How do `Angle of Friction` (`tan lambda = mu_s`) & `Angle of Repose` (`tan theta_r = mu_s`) Equal Each Other?
+Tiny Brain: **Angle of Friction** tilts the total contact reaction away from normal by `tan(lambda) = mu_s`; **Angle of Repose** tilts a wooden plank until a resting brick barely starts sliding (`m*g*sin theta = mu_s*m*g*cos theta` -> **`tan(theta_r) = mu_s`**)! Thus **Angle of Repose ALWAYS equals Angle of Limiting Friction**, and pulling horizontally is easier at optimal angle `theta = lambda` (`F_min = mu*m*g / sqrt(1 + mu^2)`)!
+
+Human: Why Does `Vertical Circular Motion` (`Loop-the-Loop`) Require `sqrt(5*g*R)` at Bottom?
+Tiny Brain: For a stone or roller coaster to barely clear the top of vertical circle radius `R` without cable slack (`Tension >= 0`), top speed must stay **`v_top >= sqrt(g*R)`**! Adding vertical `2*R` energy drop (`1/2 m v_bot^2 = 1/2 m (gR) + mg(2R)`) locks minimum bottom launch speed at **`v_bot >= sqrt(5*g*R)`** (`note rigid rod/tube only needs sqrt(4*g*R) since rod pushes up at zero speed!`)!
+
+Human: How do `Center of Mass` (`V_cm, a_cm = F_ext/M`) Simplify Explosion & Man-on-Plank Problems?
+Tiny Brain: Internal fireworks explosions or walking across a frictionless ice boat create ZERO external horizontal impulse, so **Center of Mass velocity stays 100% frozen**! On a stationary boat (`mass M`, length `L`), walking a man (`mass m`) from stern to bow shifts the boat backward cleanly by **`x = m*L / (M + m)`** (`preserving m*x_man + M*x_boat = 0`)!
+
+Human: How do `Stefan's Law` (`T^4`) & `Newton's Law of Cooling` Approximate Room Heat Loss?
+Tiny Brain: Exact radiation emits `P = epsilon * sigma * A * (T^4 - T_0^4)`. When object excess temperature `(T - T_0)` stays small compared to ambient `T_0` (`e.g. warm tea cooling in a room`), binomial expansion `(T_0 + dT)^4 - T_0^4 ~ 4*T_0^3 * dT` linearizes directly into **Newton's Law of Cooling (`-dT/dt proportional to (T - T_0)`)**!
+
+Human: How do `Gravitational Potential` (`-GM/r`) & `Satellite Binding Energy` (`+GMm / 2r`) Compare?
+Tiny Brain: Orbiting at radius `r`: Kinetic Energy **`K = +GMm / (2r)`**, Potential Energy **`U = -GMm / r`**, and Total Bound Energy **`E = K + U = -GMm / (2r)`** (`notice K = -E and U = 2*E` identically like Bohr's atom!)! Therefore **Binding Energy** needed to tear an orbiting satellite free to infinity equals **`+GMm / (2r)`** (`half escape energy from rest at r`).
+
+Human: How do `Pascal's Law`, `Hydraulic Lift`, & `Apparent Weight in Accelerated Liquid Tanks` Work?
+Tiny Brain: Incompressible confined fluid transmits applied pressure **equally undiminished everywhere** (`F_out / A_out = F_in / A_in`, multiplying force cleanly inside **Hydraulic Brakes/Lifts**)! Accelerating an open water tank horizontally at `a` tilts the free water surface backward at slope **`tan(theta) = a / g`** perpendicular to effective gravity!
+
+Human: How do `Surface Energy` (`Delta U = T * Delta A`) & `Coalescing Mercury Drops` Release Heat?
+Tiny Brain: Surface Tension `T` equals **Surface Energy per unit area (`J/m^2`)**! Merging **`n` identical small droplets** (`radius r`) into one giant drop (`radius R = n^(1/3)*r`) shrinks total exposed surface area (`n*4pi*r^2 -> 4pi*n^(2/3)*r^2`), **releasing excess surface energy (`T * Delta A`) as heat that slightly warms the big drop**!
+
+Human: How do `Resonance Tube` (`End Correction e = 0.6*r`) & `Kundt's Tube` Measure Sound Speed?
+Tiny Brain: Acoustic pressure waves bulge slightly past the open rim of a vertical water resonance tube by **End Correction `e ~ 0.3 * D` (`0.6 * r`)**! Eliminating unknown `e` cleanly subtracts first resonance length `l_1 = lambda/4 - e` from second `l_2 = 3*lambda/4 - e`, giving exact wavelength **`lambda = 2 * (l_2 - l_1)`** -> `v = 2 * f * (l_2 - l_1)`!
+
+Human: How do `Electric Dipole Potential` (`k*p*cos(theta) / r^2`) & `Zero-Work Equatorial Plane` Behave?
+Tiny Brain: Distant potential from dipole `p` drops as **`1 / r^2`** (`faster than monopole 1/r!`): **`V = k*p*cos(theta) / r^2`**! Along the perpendicular **Equatorial Bisector (`theta = 90 deg`, `cos 90 = 0`)**, potential is **identically ZERO everywhere**, so dragging any test charge along that bisector costs ZERO net work even though electric field `E` there isn't zero!
+
+Human: How do `Moving-Coil` vs `Hot-Wire Ammeters` Read `DC + AC Ripple` Differently?
+Tiny Brain: A **PMMC Moving-Coil Galvanometer** responds to linear torque (`BINA`), reading **Average DC value** (`reading ZERO on symmetric pure AC`!). **Hot-Wire** & **Moving-Iron** meters deflect proportional to `I^2` heating/attraction (`I_rms`), accurately measuring **AC RMS AND combined `DC + AC` via `sqrt(I_dc^2 + I_ac_rms^2)`**!
+
+Human: How do `Wavefront Shapes` (`Spherical, Cylindrical, Planar`) Drop Amplitude & Intensity With Distance?
+Tiny Brain: Point lamps spread energy over spherical `4*pi*r^2` (`Intensity ~ 1/r^2`, Wave Amplitude **`~ 1/r`**); linear tube-lights spread over cylindrical `2*pi*r*L` (`Intensity ~ 1/r`, Amplitude **`~ 1/sqrt(r)`**); and collimated **Plane Waves** (`far starlight / ideal laser`) keep constant Intensity and Amplitude with `r`!
+
+Human: How do you find equivalent capacitance in series vs parallel?
+Tiny Brain: In series, reciprocals add (`1/C_eq = 1/C1 + 1/C2`) so the total is smaller than the smallest capacitor while charge remains identical on every plate. In parallel, capacitances add directly (`C_eq = C1 + C2`) because every branch sees the full battery voltage.
+
+Human: Why does a dielectric slab increase capacitor capacitance?
+Tiny Brain: Polarized dielectric dipoles create an opposing internal electric field that reduces net voltage `V` by factor `K` (`E_net = E0/K`). Since stored charge `Q` stays constant on an isolated plate, capacitance rises by factor `K` (`C = K * C0`).
+
+Human: What is the energy density of an electric field inside a parallel plate capacitor?
+Tiny Brain: Electrostatic energy stored per unit volume equals `u_E = (1/2) * epsilon_0 * E^2` in vacuum or `(1/2) * K * epsilon_0 * E^2` inside a linear dielectric. Total stored energy `U = (1/2) * C * V^2` resides throughout the field between the plates.
+
+Human: Why does a battery push constant drift velocity instead of endless acceleration in copper?
+Tiny Brain: Free electrons accelerate under the electric field only over a tiny mean free time `tau` before scattering off vibrating lattice ions. Those rapid collisions convert gained kinetic energy into Joule heat, yielding steady average drift speed `v_d = e*E*tau / m`.
+
+Human: How does temperature affect resistivity of metals vs semiconductors?
+Tiny Brain: In metals, heating intensifies lattice vibrations and cuts relaxation time `tau`, raising resistivity cleanly. In semiconductors, heating exponentially frees more electron-hole carriers `n`, dropping resistivity sharply.
+
+Human: What is the Wheatstone bridge balance condition?
+Tiny Brain: A Wheatstone bridge shows zero galvanometer current when opposite resistance products match (`R1 * R4 = R2 * R3`), meaning `R1/R2 = R3/R4`. At balance, both bridge midpoints sit at equal electric potential.
+
+Human: Why is a potentiometer preferred over a voltmeter for measuring EMF?
+Tiny Brain: At its null point, a potentiometer draws zero current from the cell under test, so internal resistance `r` causes no terminal voltage drop. A standard voltmeter draws small current and therefore reads slightly less than true EMF (`V = E - I*r`).
+
+Human: What is the Lorentz force on a moving charge in electric and magnetic fields?
+Tiny Brain: Total electromagnetic force equals `F = q * (E + v x B)`, combining electrostatic push along `E` with a sideways magnetic deflection perpendicular to both velocity `v` and magnetic field `B`. Because magnetic force stays perpendicular to motion, magnetic fields never do work or change kinetic speed.
+
+Human: How does radius of a charged particle's circular path in a magnetic field depend on momentum?
+Tiny Brain: Equating centripetal force `mv^2/r` to `qvB` gives orbital radius `r = mv / (qB) = p / (qB)`. Notably, angular frequency and time period `T = 2*pi*m / (qB)` are completely independent of speed or radius for non-relativistic charges.
+
+Human: When does a charged particle move in a helical path inside a uniform magnetic field?
+Tiny Brain: If velocity enters at an oblique angle `theta` neither `0` nor `90` degrees to `B`, the perpendicular component `v*sin(theta)` drives circular gyration while the parallel component `v*cos(theta)` coasts uniformly forward. Combining both produces a uniform helix of pitch `p = v*cos(theta) * T`.
+
+Human: What does Ampere's Circuital Law state and when is it easy to apply?
+Tiny Brain: The closed-loop line integral of magnetic field equals `mu_0` times enclosed current (`integral B.dl = mu_0 * I_enc`). It solves long straight wires, toroids, and infinite solenoids effortlessly whenever symmetry keeps `B` constant along the chosen Amperian loop.
+
+Human: How does a moving-coil galvanometer convert into an ammeter vs voltmeter?
+Tiny Brain: Attaching a tiny low-resistance shunt in parallel converts a galvanometer into an ammeter without blocking circuit current. Connecting a large high-resistance multiplier in series turns it into a high-impedance voltmeter so it draws negligible branch current.
+
+Human: Compare diamagnetic, paramagnetic, and ferromagnetic materials briefly.
+Tiny Brain: Diamagnetic substances weakly repel external fields (`chi < 0`), paramagnetic substances weakly align (`chi` small positive, following Curie law `1/T`), and ferromagnetic materials form aligned multi-atom domains yielding huge permanent or soft magnetization below Curie temperature `T_c`.
+
+Human: What is Faraday's law combined with Lenz's law?
+Tiny Brain: Induced EMF equals the negative time rate of magnetic flux change (`E = -dPhi_B/dt`), where the minus sign expresses Lenz's law. Induced currents always flow to oppose whichever flux change created them, strictly preserving energy conservation.
+
+Human: What is motional EMF across a metal rod sliding perpendicular to a uniform magnetic field?
+Tiny Brain: Moving free charges inside conductor length `l` at speed `v` across magnetic field `B` builds an induced EMF `E = B*l*v`. If `B`, `v`, and `l` are mutually perpendicular, reversing motion reverses polarity immediately.
+
+Human: How do eddy currents work in induction brakes and metal detectors?
+Tiny Brain: Changing magnetic flux through bulk metal sheets induces swirling closed loops of current called eddy currents. Magnetic braking uses their opposing Lorentz drag for smooth contactless stopping, while laminating transformer cores slashes wasteful eddy heating.
+
+Human: Distinguish self-inductance `L` from mutual inductance `M`.
+Tiny Brain: Self-inductance `L = Phi/I` opposes current changes inside a single coil via back-EMF `-L*(dI/dt)`. Mutual inductance `M = k * sqrt(L1 * L2)` couples flux from one primary coil into an adjacent secondary coil, powering transformers.
+
+Human: Why is AC power transmitted at high voltage over long grid lines?
+Tiny Brain: Since delivered power equals `P = V*I` and line resistive heating scales as `I^2 * R`, stepping voltage up tenfold cuts current tenfold and slashes heat loss by `100` times. Transformers then step voltage back down safely near homes.
+
+Human: What is resonance in a series LCR circuit and what is its quality factor `Q`?
+Tiny Brain: At resonant frequency `omega_0 = 1 / sqrt(LC)`, inductive and capacitive reactances cancel (`X_L = X_C`), making impedance purely resistive (`Z = R`) and current maximum. Quality factor `Q = (1/R) * sqrt(L/C)` measures sharpness of that resonant peak.
+
+Human: What is displacement current introduced by Maxwell?
+Tiny Brain: Maxwell added displacement current `I_d = epsilon_0 * (dPhi_E / dt)` inside charging capacitor gaps where conduction current is zero. This missing term made Ampere's law consistent and revealed how changing electric and magnetic fields propagate together as light waves.
+
+Human: How do electromagnetic waves propagate in vacuum?
+Tiny Brain: Transverse oscillating `E` and `B` fields oscillate perpendicular to each other and to propagation direction `c = E0 / B0 = 1 / sqrt(mu_0 * epsilon_0)`. Vacuum electromagnetic waves carry energy density half in `E` and half in `B` without any medium.
+
+Human: Why does the sign convention matter in the mirror and lens maker equations?
+Tiny Brain: Assigning origin at the optical pole or center and treating distances along incident light as positive prevents sign mix-ups between real and virtual images. Using `1/f = 1/v + 1/u` for mirrors and `1/f = 1/v - 1/u` for thin lenses works universally with Cartesian signs.
+
+Human: Explain Total Internal Reflection and two practical applications.
+Tiny Brain: When light travels from a denser to a rarer medium above critical angle `sin(i_c) = n2/n1`, refraction vanishes and `100%` of light reflects back. Optical fibers guide internet laser pulses across oceans and prisms steer binocular beams cleanly via this effect.
+
+Human: What is the power of a thin lens combination in contact?
+Tiny Brain: Lens power `P = 1/f` (measured in Dioptres for focal length in meters) adds algebraically when thin lenses touch (`P = P1 + P2`). Converging convex lenses carry positive power while diverging concave lenses carry negative power.
+
+Human: How do compound microscopes and astronomical telescopes achieve high angular magnification?
+Tiny Brain: A compound microscope pairs a short-focal objective with a magnified eyepiece (`M ~ (L/f_o)*(1 + D/f_e)`). An astronomical telescope pairs a wide long-focal objective with a short eyepiece (`M = f_o / f_e`) to collect faint distant starlight.
+
+Human: State Huygens' principle for wave optics propagation.
+Tiny Brain: Every point on a primary wavefront acts as a source of tiny secondary spherical wavelets spreading forward at wave speed `v`. The new wavefront at any later instant is the forward tangent envelope touching all those secondary wavelets.
+
+Human: What condition creates bright vs dark fringes in Young's Double Slit Experiment?
+Tiny Brain: Bright constructive fringes form where path difference equals integer wavelengths `d*sin(theta) = n*lambda`, while dark destructive fringes appear at half-integer shifts `(n + 1/2)*lambda`. Fringe width `beta = lambda*D / d` stays uniform near the center.
+
+Human: How does single-slit diffraction differ visually from double-slit interference?
+Tiny Brain: Single-slit diffraction produces a bright wide central maximum twice as wide as dim fading side bands, with minima at `a*sin(theta) = n*lambda`. Double-slit patterns produce equally spaced bright fringes modulated inside that outer diffraction envelope.
+
+Human: What is Brewster's angle in light polarization?
+Tiny Brain: When unpolarized light hits a transparent surface at Brewster's angle `tan(i_p) = n`, reflected and refracted rays turn `90` degrees apart. Consequently, the reflected ray becomes completely plane-polarized parallel to the reflecting surface.
+
+Human: List the four key laws observed in Einstein's photoelectric experiment.
+Tiny Brain: Photoemission stops below threshold frequency `nu_0` regardless of light intensity, happens instantaneously without lag, scales photocurrent linearly with intensity, and raises stopping potential `V_s` linearly with frequency (`e*V_s = h*nu - phi_0`).
+
+Human: What is de Broglie wavelength for a particle accelerated through voltage `V`?
+Tiny Brain: Every moving particle carries matter wavelength `lambda = h / p`, turning for electrons under accelerating potential `V` volts into `lambda ~ 1.227 / sqrt(V)` nanometers. This wave nature underlies electron microscopes resolving individual atoms.
+
+Human: State Bohr's three postulates for the hydrogen atom.
+Tiny Brain: Electrons revolve in discrete stationary orbits without radiating, obey angular momentum quantization `m*v*r = n*h/(2*pi)`, and emit or absorb photon energy `h*nu = E_2 - E_1` only during transitions between allowed levels.
+
+Human: Compare Lyman, Balmer, and Paschen spectral series in hydrogen.
+Tiny Brain: Transitions ending on ground state `n=1` form ultraviolet Lyman lines, endings on `n=2` form visible Balmer lines, and transitions landing on `n=3` form infrared Paschen lines. Each series converges toward a tight short-wavelength series limit.
+
+Human: What is nuclear binding energy per nucleon and why does iron peak?
+Tiny Brain: Mass defect `delta_m` converted via `E = delta_m * c^2` measures nuclear stability, peaking around `8.8 MeV/nucleon` near Iron-56. Light nuclei release energy by fusing upward while heavy uranium releases energy by splitting downward toward that iron peak.
+
+Human: Distinguish alpha, beta, and gamma radioactive decays.
+Tiny Brain: Alpha decay ejects a Helium-4 nucleus dropping atomic number by `2` and mass by `4`, beta-minus flips a neutron into a proton plus electron and antineutrino (`Z+1`), and gamma decay sheds excess nuclear excitation via high-energy photons without changing `Z` or `A`.
+
+Human: How do intrinsic and extrinsic semiconductors differ in conductivity?
+Tiny Brain: Intrinsic pure silicon conducts weakly with strictly equal electrons and holes (`n_e = n_h`). Doping with pentavalent phosphorus creates n-type majority electrons, while trivalent boron creates p-type majority holes, boosting conductivity millions-fold.
+
+Human: Explain forward vs reverse bias behavior of a p-n junction diode.
+Tiny Brain: Forward bias (`p` to positive) narrows the depletion barrier and passes exponential current above knee voltage (`~0.7 V` for silicon). Reverse bias widens the depletion region, blocking current except for tiny microampere saturation leakage until breakdown.
+
+Human: How does a Zener diode regulate DC voltage?
+Tiny Brain: Deliberately operated in reverse Zener breakdown with a series current-limiting resistor, a Zener diode holds nearly constant terminal voltage across load variations. Whenever input voltage spikes, extra shunt current drains through the Zener safely.
+
+Human: Compare full-wave bridge rectifiers with half-wave rectifiers.
+Tiny Brain: Half-wave rectifiers use one diode and waste negative AC half-cycles at ripple frequency `f`, giving `40.6%` max efficiency. Full-wave bridge rectifiers flip both half-cycles using four diodes, doubling efficiency to `81.2%` and doubling ripple frequency to `2f` for easier filtering.
+
+Human: What is the truth table difference between NAND and NOR universal gates?
+Tiny Brain: A NAND gate outputs `0` only when all inputs are `1`, acting as `NOT(AND)`, whereas a NOR gate outputs `1` only when all inputs are `0`, acting as `NOT(OR)`. Because both can synthesize NOT, AND, and OR, every digital logic chip can be built using just NANDs or NORs.
+
+Human: State the conservation of mechanical energy for conservative vs non-conservative forces.
+Tiny Brain: When only conservative forces like gravity or ideal springs act, kinetic plus potential energy (`K + U`) stays constant at every point. Non-conservative friction drains total mechanical energy into thermal heat equal to work done against friction.
+
+Human: What distinguishes elastic, inelastic, and perfectly inelastic collisions?
+Tiny Brain: Linear momentum stays conserved in every isolated collision, while kinetic energy is conserved only in elastic collisions (`e = 1`). In perfectly inelastic collisions (`e = 0`), colliding objects stick together and lose maximum kinetic energy into deformation heat.
+
+Human: How is center of mass position calculated for discrete particles vs continuous rods?
+Tiny Brain: Center of mass averages positions weighted by mass (`r_cm = sum(m_i * r_i) / sum(m_i)`), becoming integral `(1/M) * integral(r dm)` for continuous bodies. A thin symmetric uniform rod always balances right at its geometric midpoint `L/2`.
+
+Human: State both Parallel Axis and Perpendicular Axis theorems for moment of inertia.
+Tiny Brain: Parallel Axis Theorem gives `I = I_cm + M*d^2` for shifting any axis by distance `d` from the center of mass. Perpendicular Axis Theorem applies strictly to flat planar laminae, equating out-of-plane `I_z = I_x + I_y`.
+
+Human: Why does a solid sphere beat a hollow cylinder rolling down the same incline?
+Tiny Brain: Solid spheres store less rotational energy per unit speed (`I = 2/5 * MR^2` vs cylinder `MR^2`), leaving a larger share of gravitational potential energy for forward translational speed. Acceleration down angle `theta` equals `g*sin(theta) / (1 + I/(M*R^2))`.
+
+Human: How does escape velocity differ from low-Earth orbital velocity?
+Tiny Brain: Low-Earth circular orbital speed equals `v_o = sqrt(GM/R) ~ 7.9 km/s`, whereas Earth escape speed equals `v_e = sqrt(2*GM/R) = sqrt(2) * v_o ~ 11.2 km/s`. Neither launch speed depends on the spacecraft's own mass.
+
+Human: State Kepler's three laws of planetary motion cleanly.
+Tiny Brain: Planets sweep elliptical orbits with the Sun at one focus, trace equal areas in equal time intervals due to angular momentum conservation (`dA/dt = constant`), and satisfy period squared proportional to semi-major axis cubed (`T^2 ~ a^3`).
+
+Human: How does apparent weightlessness happen inside an orbiting space station?
+Tiny Brain: Astronauts still experience nearly `90%` of surface gravity in low orbit, NOT zero gravity! Because both astronaut and station accelerate downward together in perpetual free fall around curved Earth, contact normal force vanishes to zero.
+
+Human: What is Hooke's law limit and Young's modulus `Y`?
+Tiny Brain: Within the elastic proportionality limit, longitudinal stress (`F/A`) is directly proportional to fractional strain (`dL/L`), with slope called Young's modulus `Y = Stress / Strain`. High-`Y` steel stretches far less than rubber under identical load.
+
+Human: How does excess pressure inside a soap bubble compare to a raindrop?
+Tiny Brain: A liquid drop has one air-liquid surface giving excess pressure `2T / R`, whereas a hollow soap bubble has two surfaces (`inner` and `outer`), doubling excess pressure to `4T / R`. Smaller bubbles therefore hold higher internal pressure and blow air into larger connected bubbles.
+
+Human: What does Stokes' law say about terminal velocity of a falling sphere in fluid?
+Tiny Brain: Viscous drag force on a small smooth sphere equals `F_v = 6*pi*eta*r*v`. A falling raindrop reaches steady terminal velocity `v_t` proportional to radius squared (`r^2`) when upward viscous drag plus buoyancy balances downward weight.
+
+Human: State Bernoulli's principle and one everyday lift example.
+Tiny Brain: Along streamline incompressible inviscid flow, pressure plus kinetic plus potential energy per unit volume remains constant (`P + 1/2*rho*v^2 + rho*g*h = constant`). Faster air sweeping over a curved airplane wing lowers top pressure, lifting the wing upward.
+
+Human: What is anomalous thermal expansion of water between `0 C` and `4 C`?
+Tiny Brain: Unlike most liquids, cooling water from `4 C` down to `0 C` makes it expand and become less dense due to open hydrogen-bonded ice cages forming. Because `4 C` water is densest, lake surfaces freeze on top while liquid `4 C` water stays insulated underneath for fish.
+
+Human: Distinguish isothermal and adiabatic thermodynamic processes cleanly.
+Tiny Brain: Isothermal processes keep temperature constant (`P*V = constant`) by trading heat slowly with surroundings (`Delta U = 0, Q = W`). Adiabatic processes exchange zero heat (`Q = 0, P*V^gamma = constant`), changing internal temperature directly via expansion or compression work.
+
+Human: State the Carnot cycle efficiency formula and why `100%` efficiency is impossible.
+Tiny Brain: Maximum theoretical heat-engine efficiency between hot source `T_H` and cold sink `T_C` (in Kelvin) equals `eta = 1 - T_C / T_H`. Achieving `100%` would require a sink at impossible absolute zero (`0 K`), violating the Second Law of Thermodynamics.
+
+Human: How does rms speed of ideal gas molecules vary with temperature and molar mass?
+Tiny Brain: Root-mean-square molecular speed equals `v_rms = sqrt(3*R*T / M)`, rising with the square root of Kelvin temperature and falling for heavier molar mass `M`. Thus light hydrogen escapes Earth's upper atmosphere far faster than heavy oxygen.
+
+Human: What is the Principle of Superposition for mechanical waves and beats?
+Tiny Brain: Net displacement at any point equals the algebraic vector sum of individual overlapping wave displacements. Superposing two slightly different frequencies `f1` and `f2` produces periodic volume swells called beats at beat frequency `|f1 - f2|`.
+
+Human: Compare fundamental frequencies of closed vs open organ pipes.
+Tiny Brain: An open organ pipe forms antinodes at both ends and supports all integer harmonics `n * (v / 2L)`. A closed pipe (`one end closed`) enforces a node at the closed tip and outputs only odd harmonics `(2k+1) * (v / 4L)`, halving its fundamental pitch.
+
+Human: What causes the Doppler shift in sound frequency?
+Tiny Brain: Relative motion between sound source and listener compresses or stretches wavefront spacing in air (`f' = f * (v +- v_o) / (v -+ v_s)`). Approaching ambulances pitch higher while receding sirens drop noticeably in pitch.
+
+Human: How do you find equivalent spring constant for springs in series vs parallel?
+Tiny Brain: Connecting springs in parallel shares displacement so stiffness adds directly (`k_eq = k1 + k2`). Connecting springs in series shares force so reciprocals add (`1/k_eq = 1/k1 + 1/k2`), yielding a softer spring system with slower oscillation period.
+
+Human: What makes Simple Harmonic Motion sinusoidal and independent of small amplitude?
+Tiny Brain: Whenever restoring force stays linearly opposite displacement (`F = -k*x`), acceleration satisfies `d^2x/dt^2 = -omega^2 * x`, producing cosine/sine motion of period `T = 2*pi * sqrt(m/k)`. Amplitude scales energy (`1/2 k A^2`) without altering period!
+
+Human: When does a simple pendulum fail to stay strictly isochronous?
+Tiny Brain: A simple pendulum's `T = 2*pi * sqrt(L/g)` holds accurately only for tiny swing angles where `sin(theta) ~ theta`. At large swing angles, restoring torque falls slightly short of linear proportionality, stretching period slightly longer.
+
+Human: Why do skydivers reach terminal velocity instead of hitting ground at free-fall speeds?
+Tiny Brain: Air drag scales roughly with speed squared (`v^2`), rising rapidly as the skydiver accelerates until upward drag equals body weight. At that force equilibrium, net acceleration hits zero and downward speed locks steadily near `55 m/s`.
+
+Human: How does rolling friction allow a car wheel to accelerate forward?
+Tiny Brain: Engine torque pushes the bottom tire patch backward against the road, so static friction from asphalt pushes the tire forward without slipping. On frictionless ice, wheels spin uselessly in place with zero forward reaction.
+
+Human: What is the difference between scalar dot product `A.B` and vector cross product `A x B`?
+Tiny Brain: Dot product `A*B*cos(theta)` returns a scalar measuring parallel alignment like mechanical work `F.ds`. Cross product `A*B*sin(theta) n_hat` returns a perpendicular vector measuring rotational twist like torque `r x F` (`using right-hand rule`).
+
+Human: How do you resolve projectile range for complementary launch angles `theta` and `90 - theta`?
+Tiny Brain: Ignoring air resistance, complementary angles `theta` and `90 - theta` share identical horizontal range `R = u^2 * sin(2*theta) / g` because `sin(2*(90-theta)) = sin(2*theta)`. Maximum height and time of flight stay longer on the steeper trajectory, while maximum range occurs at `45` degrees.
+
+Human: State the Work-Energy Theorem and its advantage over `F = ma` kinematics.
+Tiny Brain: Total work done by all net forces equals change in kinetic energy (`W_net = K_f - K_i`). Work-Energy cleanly bypasses time and curved path details whenever you only relate speed changes directly to positions!
+
+Human: How does apparent frequency of light change in relativistic Doppler effect vs sound?
+Tiny Brain: Sound Doppler depends asymmetrically on who moves relative to the air medium, whereas light needs no medium and depends purely on relative source-observer speed `v` plus time dilation! Receding galaxies shift light symmetrically toward redder longer wavelengths (`redshift z`).
+
+Human: What is the difference between resolving power of a microscope and a telescope?
+Tiny Brain: Microscope resolving power improves by enlarging refractive index `n*sin(theta)` or shortening illuminating wavelength `lambda` (`RP = 2*n*sin(theta)/lambda`), whereas telescope resolving power scales directly with objective mirror diameter `D` (`RP = D / (1.22*lambda)`). Bigger aperture telescopes beat atmospheric blur and diffraction simultaneously.
+
+Human: Why does a rainbow form a circular arc around the antisolar point?
+Tiny Brain: Sunlight entering spherical raindrops refracts, reflects once internally off the back wall, and refracts out toward your eye at a sharply concentrated minimum deviation angle near `42` degrees for red and `40` degrees for violet. Every raindrop sitting `42` degrees off your shadow center shines red right to you!
+
+Human: What is a convex mirror used for in car rear-view mirrors?
+Tiny Brain: Convex mirrors always produce virtual, upright, diminished images regardless of object distance, packing a much wider field of view into a small glass panel. That explains the warning that vehicles appear smaller and slightly farther away than they seem.
+
+Human: Distinguish RMS AC voltage (`230 V`) from Peak AC voltage (`325 V`).
+Tiny Brain: Household Indian mains rated `230 V` RMS delivers the exact same average heating power in a resistor as `230 V` DC. However, instantaneous sinusoidal voltage swings all the way up to peak `V_0 = sqrt(2) * 230 ~ 325 V` twice every `50 Hz` cycle!
+
+Human: Why does an inductor block high-frequency AC while passing DC smoothly?
+Tiny Brain: Inductive reactance `X_L = 2*pi*f*L` rises proportionally with frequency `f`, opposing rapid current reversals strongly via Lenz back-EMF. For steady `0 Hz` DC, ideal reactance vanishes (`X_L = 0`), leaving only tiny wire resistance.
+
+Human: Why does a capacitor pass AC signals while blocking steady DC?
+Tiny Brain: Capacitive reactance `X_C = 1 / (2*pi*f*C)` drops low at high frequencies as plates rapidly charge and discharge back and forth. Under steady `0 Hz` DC, reactance becomes infinite once charged, breaking the DC path cleanly.
+
+Human: Explain the principle of conservation of linear momentum using rocket propulsion.
+Tiny Brain: With zero external horizontal push, forward rocket momentum plus backward exhaust gas momentum sum to zero at every instant. Throwing even light exhaust gases rearward at fierce speeds accelerates massive rockets upward even in empty space!
+
+Human: What is Gauss's Law for Magnetism (`integral B.dA = 0`) telling us?
+Tiny Brain: Net outward magnetic flux through any closed Gaussian surface always equals zero because magnetic field lines form unbroken closed loops with no isolated magnetic monopoles! Cutting a bar magnet simply exposes new paired North and South poles on every piece.
+
+Human: How does dielectric breakdown create lightning inside storm clouds?
+Tiny Brain: Collision charging builds multi-megavolt potential differences between cloud bases and ground until local air fields exceed `~3 x 10^6 V/m`. That sudden electric field rips electrons off air molecules into an avalanche ionized plasma arc called lightning!
+
+Human: Why do transformer cores use thin laminated soft silicon steel strips?
+Tiny Brain: Silicon steel minimizes hysteresis loop energy loss per AC magnetization cycle via narrow easy domain flipping, while insulating varnished laminations slice bulk eddy-current paths into tiny loops. Together they lift large power transformer efficiencies past `98%`!
+
+Human: How do you quickly compute net capacitance or resistance of an infinite ladder network?
+Tiny Brain: Adding one more repeating unit to an infinite ladder leaves total equivalent value `X` unchanged! Setting the input network consisting of one unit connected to `X` equal to `X` yields a tidy quadratic equation for exact `X`.
+
+Human: What happens to focal length of a glass convex lens (`n=1.5`) immersed in water (`n=1.33`)?
+Tiny Brain: Because relative refractive index drops from `1.5/1.0 = 1.5` down to `1.5/1.33 ~ 1.128`, light bends far less weakly through glass inside water. By the lens maker's formula, focal length expands nearly fourfold (`f_water ~ 4 * f_air`)!
+
+Human: Why are lightning rods pointed with sharp tips rather than smooth round balls?
+Tiny Brain: Electric charge crowds densely onto tiny radius curvature tips (`sigma ~ 1/R`), pushing electric field near sharp metal spikes straight past air's ionization limit! That corona discharge safely bleeds or channels storm charge down thick copper ground cables.
+
+Human: How do optical fibers avoid signal leakage even when bent?
+Tiny Brain: Fiber glass cores carry slightly higher refractive index (`n1 > n2`) than surrounding glass cladding so light hitting walls past critical angle undergoes continuous Total Internal Reflection. Bending smoothly keeps internal bounce angles safely shallow without losing rays.
+
+Human: Explain why diffraction is clearly noticeable for sound around doors but rare for light.
+Tiny Brain: Strong wave bending requires obstacle gaps comparable in size to wavelength `lambda`. Sound waves span roughly `0.1` to `10` meters matching doorways effortlessly, whereas visible light sits around `500 nm` (`thousands of times thinner than a hair`) and passes nearly straight through!
+
+Human: What determines color of thin soap bubbles in sunlight?
+Tiny Brain: Light rays reflecting off front and back soap film faces interfere constructively or destructively depending on local film thickness and viewing angle (`2*mu*t*cos(r)`). Varying thickness amplifies select visible wavelengths while canceling complementary colors into swirling rainbow bands!
+
+Human: How does a photovoltaic solar cell differ in bias from an LED?
+Tiny Brain: An LED injects carriers under forward bias across a direct-bandgap p-n junction so electron-hole recombination emits photons. A solar cell works at zero external bias (`extracting photogenerated current`) as absorbed sunlight creates electron-hole pairs swept apart by the built-in depletion field!
+
+Human: What is binding energy difference between nuclear fission and nuclear fusion?
+Tiny Brain: Fission splits heavy unstable nuclei (`like Uranium-235`) into medium fragments releasing `~1 MeV/nucleon`, while fusion squeezes ultra-light hydrogen isotopes (`Deuterium-Tritium`) into tight Helium-4 releasing `~4-7 MeV/nucleon` cleanly! High Coulomb repulsion makes controlled terrestrial fusion far harder to ignite.
+
+Human: Why do stars twinkle at night while planets usually shine steadily?
+Tiny Brain: Distant stars act like razor-thin point sources whose single light ray dances rapidly through shifting turbulent air pockets (`scintillation`). Nearby planets subtend wider tiny discs, averaging out atmospheric flicker across multiple adjacent rays into calm steady brightness!
+
+Human: Distinguish conservative electric field from induced non-conservative electric field cleanly.
+Tiny Brain: Electrostatic charges create conservative electric fields whose closed-loop line integral vanishes (`integral E.dl = 0`), allowing scalar potential `V`! Time-varying magnetic fields induce swirling non-conservative electric fields (`integral E.dl = -dPhi_B/dt != 0`) with closed loop field lines.
+
+Human: Why does capacitance of a spherical isolated conductor scale linearly with radius `R`?
+Tiny Brain: Raising sphere potential to `V = Q / (4*pi*epsilon_0*R)` makes ratio `C = Q / V = 4*pi*epsilon_0 * R` directly proportional to radius `R`. Earth itself (`R = 6,400 km`) only holds about `711 microfarads` of isolated capacitance!
+
+Human: What happens when you connect two charged capacitors `C1` and `C2` in parallel?
+Tiny Brain: Total charge `Q1 + Q2` stays strictly conserved as charges redistribute to common voltage `V_common = (C1*V1 + C2*V2) / (C1 + C2)`. Notice total electrostatic energy ALWAYS drops (`loss = 1/2 * (C1*C2/(C1+C2)) * (V1 - V2)^2`), burned off as spark heat or EM radiation!
+
+Human: How does Kirchhoff's Junction Rule differ fundamentally from Kirchhoff's Loop Rule?
+Tiny Brain: Junction Rule (`sum I_in = sum I_out`) directly expresses conservation of electric charge so zero current piles up at wire nodes. Loop Rule (`sum Delta V = 0`) expresses conservation of energy around any closed static DC loop!
+
+Human: Why do terminal voltage and EMF differ during discharging vs charging of a real cell?
+Tiny Brain: During normal discharge, internal resistance `r` drops potential below EMF (`V = E - I*r`). When an external charger drives reverse current INTO the positive terminal, terminal voltage climbs ABOVE EMF (`V = E + I*r`)!
+
+Human: When does a battery deliver maximum electrical power to an external load resistor `R`?
+Tiny Brain: By the Maximum Power Transfer Theorem (`dP/dR = 0`), external load power `I^2 * R = E^2 * R / (R + r)^2` peaks cleanly at `P_max = E^2 / (4r)` strictly when external load matches internal resistance (`R = r`), giving `50%` power efficiency!
+
+Human: Why is copper wire chosen for household wiring while nichrome is chosen for heater coils?
+Tiny Brain: Copper carries tiny resistivity (`1.7 x 10^-8 ohm-m`) so connecting cables drop negligible heat (`I^2 R`). Nichrome alloy pairs huge resistivity (~60x copper) with high melting point and oxidation resistance, glowing red-hot safely inside toasters and irons!
+
+Human: What is a superconductor's critical magnetic field `H_c(T)` vs critical temperature `T_c`?
+Tiny Brain: Cooling below `T_c` switches certain metals to strictly zero DC electrical resistance (`infinite persistence currents`). Pushing either external magnetic field above `H_c` OR electric current past critical `I_c` breaks Cooper pairing and flips the material abruptly back to normal resistive behavior!
+
+Human: Compare Biot-Savart Law and Ampere's Law intuitively like Coulomb vs Gauss Law.
+Tiny Brain: Biot-Savart integrates tiny current elements `dB = (mu_0/4*pi) * (I dl x r_hat)/r^2` accurately for ANY shape (`like Coulomb's Law`). Ampere's Law exploits global current symmetry around closed loops (`like Gauss's Law`) to extract `B` in seconds for symmetric wires and solenoids!
+
+Human: How does magnetic field vary along the axis vs center of a finite vs infinite solenoid?
+Tiny Brain: Inside a long ideal solenoid (`L >> R`), field runs uniformly parallel along the axis at `B = mu_0 * n * I` (`n = turns/meter`) and nearly vanishes outside! At the exact open rim mouth end, half the turns lie missing ahead, halving end field cleanly to `(1/2)*mu_0*n*I`.
+
+Human: Why do parallel currents ATTRACT each other while antiparallel currents REPEL?
+Tiny Brain: Right-hand rule points wire 1's magnetic field sideways through wire 2 such that `I2 * (dl x B1)` pulls directly toward wire 1 (`attractive force per length mu_0*I1*I2 / (2*pi*d)`). Reversing either current flips cross product outward (`repulsive`)  -  defining the SI Ampere cleanly!
+
+Human: State what torque `tau = M x B` does to a current loop inside a uniform magnetic field.
+Tiny Brain: Uniform fields exert ZERO net translational force on any closed rigid current loop, yet produce aligning rotational torque `tau = N*I*A*B*sin(theta) = M x B`! Maximum torque acts when the loop plane lies parallel to `B` (`dipole vector M perpendicular to B`).
+
+Human: How does a cyclotron accelerate protons smoothly and why does it fail on relativistic electrons?
+Tiny Brain: Perpendicular `B` bends ions in constant-frequency semicircles (`f = qB / (2*pi*m)`) synchronized cleanly to alternating RF Dee voltage gaps! Light electrons hit relativistic speeds fast (`mass gamma*m grows`), drifting out of phase unless radio frequency sweeps downward (`Synchrocyclotron`).
+
+Human: Define Angle of Dip (`Inclination`) and Angle of Declination in Earth's Magnetism.
+Tiny Brain: Declination measures the horizontal compass tilt between true Geographic North and Magnetic North meridians. Angle of Dip measures the vertical tilt of total geomagnetic field below horizontal (`0` degrees at magnetic equator, `90` degrees straight vertical at magnetic poles).
+
+Human: Compare soft iron (`transformer cores`) vs steel/alnico (`permanent magnets`) hysteresis loops.
+Tiny Brain: Soft iron shows a razor-thin narrow hysteresis loop (`high permeability, high retentivity, tiny coercivity`), magnetizing easily with minimal AC core heat loss! Permanent magnets use tall fat hysteresis loops (`high retentivity + huge coercivity`) so jarring shocks or stray fields never demagnetize them.
+
+Human: Why does a spark jump across light switches right when you turn OFF a heavy inductive motor?
+Tiny Brain: Opening switch contacts forces motor current `I` to plunge toward zero over microseconds (`huge negative dI/dt`). Inductor back-EMF `L*(dI/dt)` spikes thousands of volts right across the narrow air gap, ionizing a bright electrical arc!
+
+Human: Explain Quality Factor `Q`, Power Factor `cos(phi)`, and `Wattless Current` in AC circuits.
+Tiny Brain: Average AC power consumes only resistive voltage `P = V_rms * I_rms * cos(phi)`, where `cos(phi) = R / Z` is Power Factor! Pure inductors and capacitors (`phi = +- 90 deg`) swap energy back and forth symmetrically twice per cycle with ZERO net consumed power (`Wattless component I_rms * sin(phi)`).
+
+Human: What is the working principle of an AC generator vs a Transformer?
+Tiny Brain: An AC generator mechanically spins armature coils across magnetic flux `Phi = N*B*A*cos(omega*t)`, outputting alternating EMF `N*B*A*omega*sin(omega*t)`. A stationary Transformer shares alternating flux between coupled windings on a laminated soft-iron core (`V_s / V_p = N_s / N_p = I_p / I_s` for ideal efficiency).
+
+Human: Rank the seven regions of the Electromagnetic Spectrum by increasing frequency cleanly.
+Tiny Brain: Rising smoothly from lowest frequency/longest wavelength to highest photon energy: Radio -> Microwave -> Infrared -> Visible (`400-700 nm`) -> Ultraviolet -> X-rays -> Gamma rays! All seven travel identically at speed `c = 3 x 10^8 m/s` in vacuum.
+
+Human: Why do red danger lights penetrate fog better than blue lights?
+Tiny Brain: Tiny fog mist droplets and air molecules scatter short blue wavelengths strongly away (`Rayleigh scattering ~ 1/lambda^4`), obscuring distant blue beacons in milky glare. Long red waves (~700 nm) suffer roughly `5-10x` weaker scattering, punching cleanly straight through rain and mist!
+
+Human: How do you quickly relate Object speed `v_o` vs Image speed `v_i` in spherical mirrors vs plane mirrors?
+Tiny Brain: In a flat plane mirror moving at speed `v`, image shifts at `2*v` (`opposite object distance equality`). Along principal axis of spherical mirror `1/v + 1/u = 1/f`, differentiating directly yields longitudinal image speed `v_i = -(v/u)^2 * v_o = -m^2 * v_o`!
+
+Human: What happens to focal length and aperture brightness if half of a convex lens is painted black?
+Tiny Brain: Every unblocked part of a lens focuses light to the exact same focal point `f`, so the **FULL** sharp real image still forms intact! However, blocking half the aperture slices incoming photon area by `50%`, making the image half as bright.
+
+Human: Compare chromatic aberration vs spherical aberration in lenses vs concave mirrors.
+Tiny Brain: Spherical mirrors reflect all colors identically (`ZERO chromatic aberration!`), suffering only spherical margin focus blur (`cured by parabolic mirrors`). Glass lenses disperse blue more sharply than red (`chromatic aberration`, fixed via crown-flint achromatic doublets).
+
+Human: Distinguish angular dispersion from dispersive power `omega` of a glass prism.
+Tiny Brain: Angular dispersion equals angle spread `(delta_V - delta_R) = (n_V - n_R)*A` between violet and red rays leaving a thin prism. Dispersive power `omega = (n_V - n_R) / (n_Y - 1)` divides by mean yellow deviation, depending purely on glass chemistry rather than prism apex angle `A`!
+
+Human: Explain why oil slicks shine bright iridescence while thick window glass stays completely transparent.
+Tiny Brain: Window glass thickness spans millions of wavelengths so differing color fringes overlap randomly into smooth white reflection (`incoherent washes out`). Ultrathin sub-micron oil films match visible light wavelengths `lambda`, letting specific colors reinforce cleanly (`2*mu*t*cos r = (n + 1/2)*lambda`)!
+
+Human: What is Malus's Law `I = I_0 * cos^2(theta)` for crossed Polaroids?
+Tiny Brain: Unpolarized light passing the first Polaroid drops intensity cleanly in half (`I_0 / 2`) linearly polarized along its pass axis. Rotating a second analyzer by angle `theta` cuts transmitted intensity further to `(I_0/2) * cos^2(theta)`  -  dropping completely dark at `90` degrees!
+
+Human: Explain Einstein's photon explanation of Stopping Potential independence from light brightness.
+Tiny Brain: Cranking beam brightness merely packs MORE photons per second (`boosting photocurrent linearly`), without increasing single-photon energy `h*nu`! Maximum photoelectron kinetic energy `K_max = h*nu - phi_0` (`and stopping voltage V_s`) jumps strictly with higher photon frequency `nu` alone!
+
+Human: Why did Rutherford's gold-foil experiment overthrow Thomson's plum-pudding atom overnight?
+Tiny Brain: Over `99.8%` of positive alpha projectiles zipped nearly undeflected right through solid gold foil (`proving atoms are almost empty space!`), yet ~1 in `8,000` bounced straight back past `90` degrees! Only a tiny hyper-dense positive core (`radius ~ 10^-15 m`) could muster enough Coulomb spike to bounce heavy alphas backward.
+
+Human: How did Sommerfeld and de Broglie explain WHY only integer `2*pi*r = n*lambda` Bohr orbits survive?
+Tiny Brain: Treating circling electrons as standing de Broglie matter waves around circumference `2*pi*r` explains quantization intuitively: fractional wavelengths destructively cancel themselves to zero within one turn! Only whole-integer loops `2*pi*r = n*(h/mv)` close constructively in phase, immediately matching `m*v*r = n*h/(2*pi)`!
+
+Human: Why does nuclear density stay constant (`~2.3 x 10^17 kg/m^3`) from Helium all the way up to Uranium?
+Tiny Brain: Nuclear empirical radius grows tightly as `R = R_0 * A^(1/3)` (`R_0 ~ 1.2 fm`), making spherical volume `4/3 pi R^3` scale linearly with mass number `A`! Dividing mass `A*m_p` by volume `~ A` cancels nucleon count `A` completely, leaving liquid-drop density roughly constant across all elements!
+
+Human: Compare `Q`-value (`energy release`) of fission vs fusion reactions using mass defect `Delta m`.
+Tiny Brain: Reaction energy equals `Q = (sum m_reactants - sum m_products) * 931.5 MeV/u` (or total `BE_products - BE_reactants`). Positive `Q > 0` runs exoergically spontaneously once started (`fission/fusion`), whereas negative `Q < 0` demands projectile threshold kinetic energy strictly above `|Q|`!
+
+Human: How does a Silicon Solar Cell convert photon energy straight into DC circuit current?
+Tiny Brain: Incident solar photons exceeding silicon bandgap `1.1 eV` lift valence electrons straight into conduction bands across a wide shallow `p-n` junction! Built-in depletion field separates photo-electrons toward `n` and holes toward `p` without external bias, driving load current cleanly!
+
+Human: Explain why a Transistor acts as an amplifier in Common Emitter (`CE`) mode.
+Tiny Brain: Applying tiny AC wiggle `delta I_B` (`microamps`) onto forward-biased base-emitter junction controls `beta` (`~50-200x`) larger collector output current `delta I_C = beta * delta I_B` flowing across large load resistor `R_L`! Inverted voltage gain equals `-beta * (R_out / R_in)`, amplifying weak microphone signals powerfully.
+
+Human: Compare Half-Adder vs Full-Adder combinational digital gates (`XOR`, `AND`, `OR`).
+Tiny Brain: A Half-Adder sums two 1-bit inputs `(A, B)` cleanly via `Sum = A XOR B` and `Carry = A AND B`. A Full-Adder absorbs a third incoming `Carry_in` (`Sum = A XOR B XOR C_in`, `C_out = AB + BC_in + AC_in`) so cascading `N` Full-Adders adds arbitrary multi-bit integers cleanly!
+
+Human: Distinguish Scalar vs Vector vs Tensor physical quantities briefly using Stress and Inertia.
+Tiny Brain: Scalars carry pure magnitude invariant under axes rotation (`mass, temperature`), Vectors track `3` directional components transforming smoothly (`force, velocity`), and Rank-2 Tensors (`Moment of Inertia tensor, Stress tensor`) relate one vector input linearly to a tilted vector output (`3x3` component matrix under coordinate rotations)!
+
+Human: How do Pseudo-forces (`Centrifugal`, `Coriolis`) restore `F = ma` inside non-inertial frames?
+Tiny Brain: Inside a frame accelerating at `a_frame`, Newton's law bends unless you add imaginary backward pseudo-force `-m * a_frame` onto every mass! Inside rotating frames like Earth (`omega`), adding outward centrifugal `m*omega^2*r` and sideways Coriolis `2*m*(v x omega)` explains hurricane cyclone spin directly!
+
+Human: State Work-Energy theorem carefully when spring stiffness OR variable force acts along a curve.
+Tiny Brain: Variable work adds tiny dot steps `W = integral F.dr = area under Force-Displacement curve`. For spring `F = -k*x`, stretching from `x1` to `x2` stores elastic change `1/2 * k * (x2^2 - x1^2)` strictly equal to external work minus zero friction loss!
+
+Human: Why does a banked circular road let race cars speed around turns WITHOUT relying on friction?
+Tiny Brain: Tilting asphalt inward at angle `theta` slants contact Normal reaction `N` inward so its horizontal component `N*sin(theta)` supplies exact centripetal force `mv^2/r` while vertical `N*cos(theta)` supports weight `mg`! Dividing yields frictionless ideal speed `v = sqrt(r*g*tan theta)`.
+
+Human: Compare Moment of Inertia `I` of Ring, Disc, Hollow Sphere, and Solid Sphere around center axis.
+Tiny Brain: Mass pushed far out to rims resists angular spin hardest: Thin Ring carries `MR^2`, Solid Disc carries `(1/2)*MR^2`, Hollow Spherical Shell carries `(2/3)*MR^2`, and Solid Sphere packs mass tightly inward down to `(2/5)*MR^2`!
+
+Human: Explain why ice skaters spin blazingly fast simply by pulling outstretched arms inward.
+Tiny Brain: With zero external rotational twist (`tau_ext = 0`), angular momentum `L = I * omega` remains strictly conserved! Pulling heavy arms inward shrinks Moment of Inertia `I` sharply (`mr^2`), automatically multiplying spin speed `omega` inversely (`rotational kinetic energy rises from muscle inward pull work`)!
+
+Human: How does gravitational field and potential inside a hollow thin spherical shell behave?
+Tiny Brain: Gravitational force from opposite sides of a uniform spherical shell cancels vectorially to ZERO everywhere inside the hollow cavity (`g_inside = 0`)! Because zero work moves masses inside zero-field space, gravitational potential stays flat constant `-GM / R` matching its outer rim!
+
+Human: Contrast variation of `g` with altitude `h` vs depth `d` below Earth's crust cleanly.
+Tiny Brain: Climbing altitude `h << R` outside Earth weakens gravity twice as fast (`g_h = g*(1 - 2h/R)`) via inverse-square `R + h` distance! Descending depth `d` drops only the outer shell pull (`leaving smaller active core`), lowering gravity half as rapidly: `g_d = g*(1 - d/R)` linearly to zero at center!
+
+Human: What are Polar vs Geostationary satellites and their distinct Indian ISRO uses (`INSAT`, `Cartosat`)?
+Tiny Brain: Geostationary satellites hover fixed `~35,786 km` above the equator orbiting in `24` hours (`continuous TV broadcast, INSAT weather monitoring`). Low-Earth Polar satellites skim `~600-800 km` pole-to-pole scanning shifting Earth strips daily (`Cartosat mapping, spy imaging, remote crop sensing`)!
+
+Human: Distinguish Breaking Stress (`UTS`) vs Elastic Limit (`Yield Strength`) vs Ductile/Brittle metals.
+Tiny Brain: Yield Limit marks where permanent plastic stretch begins (`failing Hooke return`), while Ultimate Tensile Strength (`UTS`) peaks just before necking fracture! Ductile steel stretches far in plastic zone (`huge toughness absorption`) whereas brittle cast iron or glass snaps cleanly almost right at elastic limit!
+
+Human: How does Venturi meter measure pipe water flow speed using Bernoulli's equation?
+Tiny Brain: Narrowing a smooth horizontal pipe throat accelerates water speed (`continuity A1*v1 = A2*v2`), sharply dropping static throat pressure (`Bernoulli`)! Reading vertical pressure height difference `h` across a U-tube manometer calculates exact volumetric flow rate directly cleanly!
+
+Human: Why do wet clothes cling tightly to flat glass and water climb tall narrow xylem tubes?
+Tiny Brain: Strong Adhesive attraction between polar water and hydrophilic glass/cellulose pulls a concave upward meniscus curved toward air! Surface tension across concave radius `r` creates upward pressure suction `2T*cos(theta)/r`, lifting sap (`h = 2T*cos theta / (rho*g*r)`) centimeters to meters without pumps!
+
+Human: Contrast Newton's Law of Cooling (`tiny T_obj - T_env`) with exact Stefan-Boltzmann `T^4` radiation.
+Tiny Brain: True glowing emitters obey nonlinear Stefan-Boltzmann cooling (`P = e*sigma*A*(T^4 - T_0^4)`). When hot cups sit only slightly warmer than room air (`Delta T << T_0`), expanding `(T_0 + Delta T)^4 ~ T_0^4 + 4*T_0^3 * Delta T` linearizes cooling exponentially to Newton's Law (`-dT/dt = k*(T - T_0)`)!
+
+Human: Why does Mayer's formula give `C_p - C_v = R` for ideal gases (`never equal`)?
+Tiny Brain: Heating 1 mole by `1 K` at fixed volume puts `100%` of heat into internal energy (`C_v`), requiring zero outward expansion work! Heating by `1 K` at fixed pressure forces gas to expand against room pressure (`P*Delta V = R*Delta T`), requiring extra piston work `+R` per mole!
+
+Human: Calculate degrees of freedom `f` and adiabatic gamma (`C_p / C_v`) for Monatomic vs Diatomic gases cleanly.
+Tiny Brain: By Equipartition (`1/2 k_B T` per quadratic mode), Monatomic gases (`He, Ar`) move in `3` translations (`f = 3 -> gamma = 5/3 = 1.67`), while room-temperature Diatomic gases (`N2, O2`) add `2` perpendicular rotations (`f = 5 -> gamma = 7/5 = 1.40`)! Vibrations unlock only at fierce red-hot temperatures (`+2`).
+
+Human: Distinguish Second Law Kelvin-Planck vs Clausius statements cleanly.
+Tiny Brain: Kelvin-Planck forbids building any cyclic engine converting heat `100%` into mechanical work without exhausting waste heat to a cold sink! Clausius forbids transferring heat spontaneously from cold fridge interiors to warm kitchens without spending external electrical compressor work  -  both statements are logically equivalent!
+
+Human: What happens when a violin string vibrates at its 3rd harmonic (`second overtone`)?
+Tiny Brain: String length `L` splits cleanly into `3` half-wavelength loops (`4` fixed nodes including both bridge ends, `3` oscillating antinodes)! Vibrating frequency triples fundamental pitch (`f_3 = 3 * (v / 2L)`), adding rich bright timbre atop the base note!
+
+Human: Explain Standing Wave (`Stationary Wave`) Energy Storage vs Traveling Wave Transport cleanly.
+Tiny Brain: Traveling waves ferry net mechanical energy forward continuously (`every point hits peak crest equally`). Standing waves trap energy locally inside each half-loop between rigid zero-amplitude Nodes (`where kinetic whips into elastic potential every half-period`) without net energy crossing nodes!
+
+Human: Why does speed of sound (`v = sqrt(gamma*R*T / M)`) stay almost unchanged if barometric air pressure doubles at fixed `T`?
+Tiny Brain: In an ideal gas at constant temperature, doubling air pressure `P` simultaneously doubles air density `rho` by Boyle's Law! Inside Laplace sound formula `v = sqrt(gamma*P / rho)`, ratio `P/rho = RT/M` stays strictly locked, making humidity and temperature control sound speed  -  NOT pressure!
+
+Human: How does a stretched wire Sonometer find unknown AC mains frequency (`50 Hz`) using tuning forks or electromagnets?
+Tiny Brain: Passing `50 Hz` AC through a brass electromagnet pulls an adjacent iron wire twice per AC cycle (`100 Hz` forced vibration) or shakes magnetized steel at `50 Hz`! Adjusting bridge length `L` until paper riders bounce off cleanly pins natural frequency `1/(2L)*sqrt(T/mu)` directly onto resonance!
+
+Human: What is Parallax Error in Vernier Calipers and Screw Gauge vs Zero Error subtraction?
+Tiny Brain: Parallax bends readings whenever your eye aligns obliquely off the scale face rather than straight vertical above tick marks. Zero Error occurs if closed jaws fail to align `0` on `0`  -  remember always `True Reading = Observed Reading - (Signed Zero Error)`!
+
+Human: State Significant Figures rules cleanly for Multiplication/Division vs Addition/Subtraction.
+Tiny Brain: Adding or subtracting keeps ONLY as many **decimal places** as the least-precise decimal reading (`12.1 + 0.043 = 12.1`). Multiplying or dividing keeps ONLY as many **total significant digits** as the factor carrying fewest sig-figs (`2.1 * 3.1416 = 6.6`)!
+
+Human: How do fractional errors propagate in formula `Z = A^a * B^b / C^c`?
+Tiny Brain: Never subtract denominator error percentages (`errors always reinforce conservatively!`)  -  sum relative errors weighted by absolute exponents: `Delta Z / Z = |a|*(Delta A / A) + |b|*(Delta B / B) + |c|*(Delta C / C)`! Smallest fractional exponent uncertainty still wins when one variable dominates `C^3` cubed!
+
+Human: Explain Vector Triangle Law & Parallelogram Law Resultant Magnitude `R = sqrt(A^2 + B^2 + 2AB cos theta)`.
+Tiny Brain: Placing two forces head-to-tail (or co-initial diagonals) gives resultant squared by Law of Cosines `A^2 + B^2 + 2AB*cos(theta)`! Resultant ranges strictly from `|A - B|` (`antiparallel 180 deg`) up to `A + B` (`parallel 0 deg`), tilting closer to the stronger vector (`tan alpha = B*sin theta / (A + B*cos theta)`).
+
+Human: Compare `Instantaneous Velocity` (`tangent slope`) with `Average Velocity` (`chord slope`) on `x-t` graphs.
+Tiny Brain: Average velocity divides total straight displacement by elapsed interval (`slope of secant chord connecting endpoints`), caring nothing for U-turns in between. Instantaneous velocity zooms interval `dt -> 0` to give exact tangent slope `dx/dt` at that single instant!
+
+Human: Why does a tossed ball's acceleration stay `-9.8 m/s^2` downward EVEN right at its highest standstill peak?
+Tiny Brain: Velocity hits instantaneous `0 m/s` for one zero-duration moment at apex, yet velocity is STILL actively shifting from positive upward to negative downward right across that instant! Gravity never switches off at the top, keeping downward acceleration steady at `g`!
+
+Human: Explain the `River-Boat / Rain-Umbrella` relative velocity vector trick cleanly (`v_AB = v_A - v_B`).
+Tiny Brain: Relative velocity of `A` seen by moving `B` equals `v_A - v_B` (`flip observer vector -v_B onto target v_A!`). To cross a flowing river via **Shortest Path (`straight across`)**, boat velocity `v_b` must exceed river `v_r` tilting upstream at `sin(theta) = v_r / v_b` (`whereas aiming straight 90 deg crosses in Shortest Time`!).
+
+Human: How do you find Radius of Curvature `R_c` at any curved projectile trajectory peak or angle `alpha`?
+Tiny Brain: Gravity provides downward normal acceleration perpendicular to velocity tangent (`a_n = g*cos(alpha)`). Setting `a_n = v^2 / R_c` gives instantaneous curvature `R_c = v^2 / (g*cos alpha)`! At flat top apex (`alpha=0, v = u*cos theta`), radius reaches minimum tight bend `(u*cos theta)^2 / g`!
+
+Human: Distinguish Static Friction `f_s <= mu_s * N` from Kinetic Friction `f_k = mu_k * N` smoothly.
+Tiny Brain: Kinetic friction stays roughly steady (`mu_k * N`) once sliding begins, whereas Static Friction self-adjusts dynamically (`0` up to peak limit `mu_s * N`) matching whatever sideways push is applied! Trying to push slightly below `mu_s * N` yields zero sliding and friction equal strictly to push  -  NEVER `mu_s * N`!
+
+Human: Compare Conservative Potential Energy `U(x)` Equilibrium types (`Stable, Unstable, Neutral`).
+Tiny Brain: Equilibrium requires zero net force (`F = -dU/dx = 0`, flat tangent slope on `U(x)` graph)! Valley minimums (`d^2U/dx^2 > 0`) pull back gently (**Stable**), hilltops (`d^2U/dx^2 < 0`) tip away exponentially (**Unstable**), and flat plateaus (`d^2U/dx^2 = 0`) stay put wherever nudged (**Neutral**)!
+
+Human: How do you quickly compute vertical circular loop-the-loop minimum launch speeds at the bottom?
+Tiny Brain: Keeping taut string or rail normal contact right past top peak demands `v_top >= sqrt(g*R)` (`gravity supplies centripetal alone`). By Energy Conservation (`1/2 m v_bottom^2 = 1/2 m v_top^2 + 2mgR`), minimum bottom speed jumps cleanly to `sqrt(5*g*R)` (`whereas rigid rod needs only sqrt(4*g*R)` since rods don't slack!).
+
+Human: Contrast `Head-on Elastic Collision` speed swap (`m1 = m2`) with bouncing off a heavy truck (`m2 >> m1`).
+Tiny Brain: When equal billiard balls collide head-on elastically (`e = 1`), they cleanly exchange 100% of their velocities! When a light tennis ball hits a massive stationary brick wall or truck head-on (`m1 << m2`), the truck stays unmoved while the ball rebounds elastically back at equal incoming speed (`-u`), or at `2*V + u` off an oncoming `V` bat!
+
+Human: Explain Moment of Inertia via Radius of Gyration `K` (`I = M * K^2`) practically.
+Tiny Brain: Radius of Gyration `K = sqrt(I / M)` measures the effective ring radius at which squeezing all body mass would preserve identical rotational resistance `I`! Unlike shape constants, `K` shifts whenever you move the rotation axis (`via Parallel Axis Theorem`).
+
+Human: How does Rolling without Slipping link translational speed `v_cm` and angular spin `omega` cleanly?
+Tiny Brain: Zero slip against stationary ground means contact bottom point rests instantaneously still (`v_bottom = v_cm - omega*R = 0`), locking `v_cm = omega * R` and acceleration `a_cm = alpha * R`! Meanwhile the top rim point whips forward at double speed `2 * v_cm`!
+
+Human: Distinguish Torsional Oscillation of a disk (`I`) hung from a twisted steel wire (`C`).
+Tiny Brain: Twisting angle `theta` builds proportional restoring twist torque `tau = -C * theta` (`analogous to linear spring -k*x`), driving harmonic angular oscillations of period `T = 2*pi * sqrt(I / C)`! Measuring `T` cleanly determines irregular moments of inertia without messy integrals.
+
+Human: Compare Escape Speed from Earth Surface (`11.2 km/s`) vs launching from height `h = R`.
+Tiny Brain: Escape kinetic energy must zero total negative gravitational energy (`1/2 m v_e^2 - GMm/r = 0`). Launching from double center distance (`r = 2R`) cuts starting potential depth in half, shrinking escape speed cleanly to `11.2 / sqrt(2) ~ 7.9 km/s`!
+
+Human: How does Pressure Depth formula `P = P_0 + rho*g*h` behave inside an accelerating elevator?
+Tiny Brain: Accelerating fluid upward at `a` increases effective weight to `g_eff = g + a`, boosting bottom pressure cleanly to `P_0 + rho*(g + a)*h`! Conversely inside a freely falling tank (`a = g`), `g_eff` drops to `0`, making fluid pressure completely uniform everywhere (`zero buoyant force`!).
+
+Human: Explain Coefficient of Viscosity `eta` differences between Liquids vs Gases as temperature rises.
+Tiny Brain: Heating honey breaks sticky intermolecular liquid cohesion, dropping liquid viscosity sharply (`flows faster`)! Heating ideal gases, conversely, whips fast molecules colliding furiously between adjacent shear layers, raising gas viscosity proportionally to `sqrt(T)`!
+
+Human: Compare Thermal Conductivity (`Conduction`), Convection buoyancy loops, and Vacuum Radiation cleanly.
+Tiny Brain: Conduction vibrates lattice electrons/phonons forward without bulk atom travel (`Fourier's Law dQ/dt = k*A*dT/dx`), Convection carries bulk warm fluid upward via gravity buoyancy, and Radiation beams infrared photons directly through empty space at light speed (`only way sunlight warms Earth`)!
+
+Human: What is Wien's Displacement Law (`lambda_max * T = b`) for estimating star temperatures (`Sun vs Rigel`)?
+Tiny Brain: Peak blackbody emission wavelength shifts inversely with surface Kelvin temperature (`lambda_max * T ~ 2.898 x 10^-3 m*K`). Cool giant Betelgeuse (`~3,500 K`) peaks red (`~800 nm`), our yellow-white Sun (`~5,800 K`) peaks near `500 nm` green-yellow, and ultra-hot Rigel (`~12,000 K`) glows fierce blue-white!
+
+Human: Explain the `Root Mean Square` vs `Average` vs `Most Probable Speed` hierarchy (`v_rms > v_avg > v_mp`).
+Tiny Brain: In skewed Maxwell-Boltzmann speed distributions (`fast high-speed tail`), squaring speeds weights outliers heavily upward: Most Probable `sqrt(2RT/M)` (`1.414`) < Mean `sqrt(8RT/pi*M)` (`1.596`) < RMS `sqrt(3RT/M)` (`1.732`)! Always check `1.41 : 1.60 : 1.73` ratio instantly!
+
+Human: Distinguish Work Done in Isometric (`Isochoric`), Isobaric, Isothermal, and Adiabatic expansion cleanly.
+Tiny Brain: Isochoric fixed volume performs ZERO piston work (`W = 0`), Isobaric performs flat rectangle `P*(V2 - V1)`, Isothermal traces gentler `nRT ln(V2/V1)` stealing room heat, while steep Adiabatic `P*V^gamma = k` drops pressure faster (`performing LESS work than Isothermal expansion to same V2`)!
+
+Human: How does a Heat Pump / Refrigerator Coefficient of Performance (`COP`) beat `100%` legally?
+Tiny Brain: Unlike heat engines (`efficiency < 1`), Refrigerators don't generate heat  -  they PUMP existing indoor heat outdoors using compressor work `W` (`COP = Q_cold / W = T_cold / (T_hot - T_cold)` for Carnot)! Moving `4 J` out of a room using `1 J` wall power gives legal `COP = 4`!
+
+Human: Compare Longitudinal Sound Waves (`air/solids`) vs Transverse Shear Waves (`strings/light`).
+Tiny Brain: Longitudinal waves vibrate particles back-and-forth parallel to travel direction via compression/rarefaction (`requiring bulk elasticity in solids, liquids, and gases`). Transverse waves vibrate perpendicular to travel direction (`requiring shear modulus found only in rigid solids/stretched strings or vacuum EM fields`, never bulk air)!
+
+Human: Why can you hear someone calling behind a brick pillar clearly (`diffraction`) yet miss their shadow flashlight beam?
+Tiny Brain: Sound waves (`wavelength ~ 0.3 to 3 m`) compare cleanly to meter-wide pillars, bending smoothly around edges into geometric shadows! Light rays (`wavelength ~ 500 nm`) run `~10^6` times shorter than brick pillars, casting crisp straight geometric shadows with zero audible-scale bending.
+
+Human: Explain the Electroscope Gold-Leaf divergence test for positive vs negative induced charge!
+Tiny Brain: Touching or holding a charged rod near the brass knob pushes like charges straight down into both thin gold leaves, forcing them to repel apart! Bringing a SAME-sign rod closer forces leaves even wider apart, whereas an OPPOSITE-sign rod pulls leaves partially downward!
+
+Human: Why is Electric Field inside ANY hollow electrostatic metallic conductor shield strictly ZERO (`Faraday Cage`)?
+Tiny Brain: Free metal electrons glide instantly across exterior surfaces under any stray external field until their induced surface charge cancels EVERY interior electric field line down to exact `0` (`E_inside = 0`)! Sitting inside a grounded metal car or Faraday shield safely protects occupants from lightning strikes.
+
+Human: How does an Electric Dipole behave in Uniform vs Non-Uniform External Electric Fields?
+Tiny Brain: In a **uniform** field `E`, opposing forces `+qE` and `-qE` cancel completely (`F_net = 0`), leaving only aligning torque `tau = p x E`! In a **non-uniform** field (`like charged balloon vs neutral wall`), stronger pull on the nearer induced pole creates genuine net translational attraction (`F_net != 0`)!
+
+Human: What is `Poynting Vector` (`S = (1/mu_0) * (E x B)`) physically measuring in Electromagnetism?
+Tiny Brain: Pointing perpendicular to both `E` and `B` along wave propagation, Poynting Vector `S` measures exact instantaneous electromagnetic energy power crossing per unit area (`Watts / m^2`)! Amazingly, even simple DC circuit power travels OUTSIDE copper wires straight through surrounding `E x B` air space into resistors!

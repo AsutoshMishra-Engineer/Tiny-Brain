@@ -360,7 +360,7 @@ class DirectClient:
             for item in app_module.engine.stream(req.prompt, req.max_tokens, req.temperature, req.top_k,
                                                   req.use_knowledge, req.allow_generated):
                 if isinstance(item, Answer):
-                    final = app_module._response(req, item).model_dump()
+                    final = app_module._response(req, item, app_module.engine).model_dump()
                     chunks.append(f"data: {json_lib.dumps({'done': True, **final})}\n\n")
                 else:
                     chunks.append(f"data: {json_lib.dumps({'text': item})}\n\n")

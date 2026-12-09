@@ -24,6 +24,19 @@
   --color-scrollbar: #dcd9d2;
   --color-code-bg: #f6f5f2;
   --color-code-text: #2d2b27;
+
+  /* Answer highlights: key terms, inline code, marker highlight and callout tones.
+     Every text colour keeps at least 4.5:1 contrast on the light canvas. */
+  --hl-strong: #1f4fa8;
+  --hl-code: #b42357;
+  --hl-mark-bg: rgba(250, 204, 21, .34);
+  --hl-marker: #c2643f;
+  --tone-info: #2563eb;      --tone-info-bg: rgba(37, 99, 235, .06);
+  --tone-tip: #15803d;       --tone-tip-bg: rgba(21, 128, 61, .07);
+  --tone-important: #7c3aed; --tone-important-bg: rgba(124, 58, 237, .06);
+  --tone-warn: #b45309;      --tone-warn-bg: rgba(217, 119, 6, .08);
+  --tone-danger: #c62828;    --tone-danger-bg: rgba(220, 38, 38, .06);
+  --tone-summary: #0f766e;   --tone-summary-bg: rgba(15, 118, 110, .07);
   --color-error: #d92d20;
 
   /* Type */
@@ -62,6 +75,17 @@ html.dark {
   --color-scrollbar: #3a3935;
   --color-code-bg: #181816;
   --color-code-text: #e6e4dc;
+
+  --hl-strong: #9bbcff;
+  --hl-code: #f39bb8;
+  --hl-mark-bg: rgba(250, 204, 21, .22);
+  --hl-marker: #e08a66;
+  --tone-info: #7aa7ff;      --tone-info-bg: rgba(96, 145, 255, .09);
+  --tone-tip: #5fd08a;       --tone-tip-bg: rgba(74, 200, 120, .08);
+  --tone-important: #b99cff; --tone-important-bg: rgba(160, 120, 255, .09);
+  --tone-warn: #f3b44f;      --tone-warn-bg: rgba(243, 170, 60, .09);
+  --tone-danger: #ff8a80;    --tone-danger-bg: rgba(255, 110, 100, .08);
+  --tone-summary: #4fd1c1;   --tone-summary-bg: rgba(60, 200, 185, .08);
 }
 
 /* ---------------------------------------------------------------- base */
@@ -271,6 +295,56 @@ body .tb-msg-ai .markdown-content blockquote {
   padding-left: 12px;
   color: var(--color-secondary);
 }
+
+/* ---------------------------------------------------------------- answer highlights */
+/* Key terms (**bold**) stand out in a calm blue; headings, table headers and callout labels keep
+   their own colour so the page does not turn into a rainbow. */
+body .tb-msg-ai .markdown-content .tb-strong { font-weight: 600; color: var(--hl-strong); }
+body .tb-msg-ai .markdown-content :is(h1, h2, h3, h4, th) .tb-strong { color: inherit; }
+body .tb-msg-ai .markdown-content .code-inline { color: var(--hl-code); }
+body .tb-msg-ai .markdown-content .tb-mark {
+  background: linear-gradient(transparent 12%, var(--hl-mark-bg) 12%, var(--hl-mark-bg) 88%, transparent 88%);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+body .tb-msg-ai .markdown-content li::marker { color: var(--hl-marker); }
+body .tb-msg-ai .markdown-content ol > li::marker { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Callouts: Note, Tip, Important, Warning, Caution and Summary boxes. */
+body .tb-msg-ai .markdown-content .tb-callout {
+  --tone: var(--tone-info);
+  --tone-bg: var(--tone-info-bg);
+  margin: 12px 0;
+  padding: 10px 14px 11px;
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
+  border-left: 3px solid var(--tone);
+  border-radius: var(--radius-md);
+  background: var(--tone-bg);
+}
+body .tb-msg-ai .markdown-content .tb-callout-tip { --tone: var(--tone-tip); --tone-bg: var(--tone-tip-bg); }
+body .tb-msg-ai .markdown-content .tb-callout-important { --tone: var(--tone-important); --tone-bg: var(--tone-important-bg); }
+body .tb-msg-ai .markdown-content .tb-callout-warn { --tone: var(--tone-warn); --tone-bg: var(--tone-warn-bg); }
+body .tb-msg-ai .markdown-content .tb-callout-danger { --tone: var(--tone-danger); --tone-bg: var(--tone-danger-bg); }
+body .tb-msg-ai .markdown-content .tb-callout-summary { --tone: var(--tone-summary); --tone-bg: var(--tone-summary-bg); }
+body .tb-msg-ai .markdown-content .tb-callout-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--tone);
+  margin-bottom: 3px;
+}
+body .tb-msg-ai .markdown-content .tb-callout-body {
+  font-size: 15px;
+  line-height: 25px;
+  color: var(--color-primary);
+}
+body .tb-msg-ai .markdown-content .tb-callout-body > :first-child { margin-top: 0; }
 .tb-sources {
   display: flex;
   flex-wrap: wrap;

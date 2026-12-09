@@ -1,0 +1,1041 @@
+Human: How do `Discriminant` (`D = b^2 - 4ac`), `Symmetric Root Identities`, & `Location of Roots` Solve Quadratics?
+Tiny Brain: For `a*x^2 + b*x + c = 0`, `D > 0` gives real distinct roots, `D = 0` repeated roots, and `D < 0` conjugate complex pairs (`alpha + i*beta`); Vieta locks **`alpha + beta = -b/a`** and **`alpha * beta = c/a`**! To trap BOTH roots strictly inside `(k_1, k_2)` for JEE **Location of Roots**, enforce `3` clean checks: **`D >= 0`**, **`a * f(k_i) > 0`**, AND **vertex `-b/2a` sits inside `(k_1, k_2)`**!
+
+Human: How do `De Moivre's Theorem` & `Cube Roots of Unity` (`1, omega, omega^2`) Simplify Complex Geometry?
+Tiny Brain: Writing `z = r*(cos theta + i*sin theta) = r*e^(i*theta)` elevates powers smoothly via **`z^n = r^n * (cos n*theta + i*sin n*theta)`** (`De Moivre`)! Solving `z^3 = 1` yields **`1, omega, omega^2`** (`omega = -1/2 + i*sqrt(3)/2`), locking **`1 + omega + omega^2 = 0`**, **`omega^3 = 1`**, and forming an **equilateral triangle** centered at origin (`120 degrees` apart)!
+
+Human: How do `Complex Rotation Formula` (`Coni Method`) & `Argand Loci` (`Circle, Perpendicular Bisector, Ellipse`) Work?
+Tiny Brain: Rotating vector `(z_1 - z_0)` counterclockwise by angle `alpha` onto `(z_2 - z_0)` scales cleanly as **`(z_2 - z_0) / |z_2 - z_0| = ((z_1 - z_0)/|z_1 - z_0|) * e^(i*alpha)`**! Meanwhile, `|z - z_1| = |z - z_2|` draws the **perpendicular bisector** of `z_1 z_2`, `|z - z_1| + |z - z_2| = 2a` draws an **Ellipse**, and **`arg((z - z_1)/(z - z_2)) = +-pi/2`** draws a **Circle on diameter `z_1 z_2`**!
+
+Human: How do `AM >= GM >= HM` Inequality & `Weighted AM-GM` Find Exact Minima Without Calculus?
+Tiny Brain: For ALL strictly positive numbers `x_1, ..., x_n > 0`, **`(x_1+...+x_n)/n >= (x_1*...*x_n)^(1/n) >= n / (1/x_1+...+1/x_n)`**, hitting exact **Equality IF AND ONLY IF `x_1 = x_2 = ... = x_n`**! Example: minimizing `a*x + b/x^2` cleanly splits into `(a*x/2) + (a*x/2) + b/x^2` (`Weighted AM-GM` cancels `x` completely into a one-line constant bound)!
+
+Human: How do `Arithmetic-Geometric Progression` (`AGP`), `Telescoping Series`, & `Sigma k, k^2, k^3` Sum Cleanly?
+Tiny Brain: Sum an **AGP** (`sum (a + k*d)*r^k`) by writing `S`, shifting **`r*S`**, and subtracting `S - r*S` to collapse everything into one crisp geometric series! Factoring general terms cleanly via partial fractions **`1 / (k*(k+1)) = 1/k - 1/(k+1)`** cancels middle terms pairwise (**Method of Differences / Telescoping**), leaving only the first and last terms!
+
+Human: How do `Permutations With Repeats`, `Circular Seating` (`(n-1)!`), & `Beggar's Stars-and-Bars` Count Cases?
+Tiny Brain: Arranging `n` objects along a round **Circle** (`no fixed start!`) divides linear `n!` by `n` giving **`(n - 1)!`** (`or (n-1)!/2 for bead necklaces` flipping upside down!). Meanwhile, distributing `n` identical coins among `r` distinct friends (`allowing empty >= 0` -> **`C(n + r - 1, r - 1)`**; `mandatory >= 1` -> **`C(n - 1, r - 1)`**) solves integer sum `x_1+...+x_r = n` instantly!
+
+Human: How do `Multinomial Theorem`, `Greatest Binomial Term`, & `Alternating Binomial Sums` Evaluate?
+Tiny Brain: Expanding `(x_1 + x_2 + ... + x_k)^n` weights every tuple `n_1 + ... + n_k = n` by **`n! / (n_1! * n_2! * ... * n_k!)`**! For `(1 + x)^n`, plugging `x = 1` gives `sum C(n, r) = 2^n`, plugging `x = -1` proves **`sum(Even) = sum(Odd) = 2^(n-1)`**, and differentiating/integrating `(1 + x)^n` knocks out weighted series like `sum r*C(n, r) = n*2^(n-1)` in two lines!
+
+Human: How do `Compound Angles`, `Product-to-Sum`, & `Max/Min of a*sin(x) + b*cos(x)` Simplify Trigonometry?
+Tiny Brain: Expression **`a*sin(x) + b*cos(x)`** ALWAYS stays tightly trapped inside **`[-sqrt(a^2 + b^2), +sqrt(a^2 + b^2)]`** (`never exceeding Euclidean length!`)! Converting products **`2*sin(A)*cos(B) = sin(A+B) + sin(A-B)`** vs **`2*cos(A)*cos(B) = cos(A+B) + cos(A-B)`** swaps sticky trigonometric multiplies straight into integrable or telescoping sums!
+
+Human: How do `Principal Value Ranges` & `Conversion Rules` Govern `Inverse Trigonometric Functions` (`sin^-1, tan^-1`)?
+Tiny Brain: Restricting domains keeps inverses single-valued: **`sin^-1(x)` & `tan^-1(x)`** live in **`[-pi/2, +pi/2]`** (Q4 & Q1), while **`cos^-1(x)` & `cot^-1(x)`** live in **`[0, pi]`** (Q1 & Q2  -  giving **`cos^-1(-x) = pi - cos^-1(x)`** vs `sin^-1(-x) = -sin^-1(x)`!)! Caution: `sin^-1(sin x)` equals `x` **ONLY inside `[-pi/2, pi/2]`**, wrapping symmetrically via triangle-wave periodicity elsewhere!
+
+Human: How do `Sine Rule`, `Cosine Rule`, & `Solution of Triangles` (`R, r, Hero's Area`) Solve Geometry?
+Tiny Brain: **`a / sin(A) = b / sin(B) = c / sin(C) = 2*R`** links side lengths straight to **Circumradius `R = abc / (4*Delta)`**! Meanwhile, **Cosine Rule `cos(A) = (b^2 + c^2 - a^2)/(2bc)`** finds angles from 3 sides, **Inradius `r = Delta / s`** (`s = (a+b+c)/2`), and **`tan((B-C)/2) = ((b-c)/(b+c)) * cot(A/2)`** (**Napier's Analogy**) avoids ambiguous sine roots!
+
+Human: How do `Orthocenter, Circumcenter, Centroid`, & `Euler Line` (`O - G - H = 1 : 2`) Align in Any Triangle?
+Tiny Brain: In EVERY non-equilateral triangle, **Orthocenter `H`** (`altitudes`), **Centroid `G`** (`medians`, exact `(x_1+x_2+x_3)/3`), and **Circumcenter `O`** (`perpendicular bisectors`) sit **strictly collinear along the `Euler Line`**, with **`G` always dividing `OH` internally in exact `1 : 2` ratio (`HG = 2 * GO`)**! (`Incenter I` joins them ONLY in isosceles/equilateral triangles!)
+
+Human: How do `Family of Lines` (`L_1 + lambda*L_2 = 0`), `Angle Bisectors`, & `Pair of Lines` Work?
+Tiny Brain: Any line passing cleanly through the intersection of `L_1 = 0` and `L_2 = 0` writes immediately as **`L_1 + lambda*L_2 = 0`** without even solving `(x, y)` first! For homogeneous second-degree **`ax^2 + 2hxy + by^2 = 0`**, lines are real iff `h^2 >= ab`, perpendicular iff **`a + b = 0`**, and angle satisfies **`tan theta = 2*sqrt(h^2 - ab) / |a + b|`**!
+
+Human: How do `Radical Axis` (`S_1 - S_2 = 0`), `Orthogonal Circles`, & `Length of Tangent` (`sqrt(S_1)`) Solve Circles?
+Tiny Brain: Evaluating circle equation `S(x, y) = x^2+y^2+2gx+2fy+c` at an exterior point `P(x_1, y_1)` instantly gives tangent length **`L = sqrt(S_1)`**! Subtracting two circles **`S_1 - S_2 = 0`** gives their **Radical Axis** (`locus of equal tangent lengths`, strictly perpendicular to line of centers), while two circles cut cleanly at **`90 degrees` (`Orthogonal`) iff `2*g_1*g_2 + 2*f_1*f_2 = c_1 + c_2`**!
+
+Human: How do `Tangent T = 0`, `Chord of Contact T = 0`, & `Chord with Midpoint T = S_1` Unify All Conic Sections?
+Tiny Brain: Replace `x^2 -> x*x_1`, `y^2 -> y*y_1`, `2x -> x + x_1`, `2xy -> x*y_1 + y*x_1` in ANY second-degree curve (`Circle, Parabola, Ellipse, Hyperbola`) to get expression `T`! Magic rule across ALL conics: **`T = 0`** gives the **Tangent** if `(x_1, y_1)` sits ON the curve AND the **Chord of Contact** if OUTSIDE, while **`T = S_1`** gives the unique **Chord bisected at `(x_1, y_1)`**!
+
+Human: How do `Parabola` (`y^2 = 4ax`: `Parametric (at^2, 2at)`, `Focal Chord t_1*t_2 = -1`, `Reflective Property`) Work?
+Tiny Brain: Any chord joining `t_1` and `t_2` on `y^2 = 4ax` passes through focus `(a, 0)` **IFF `t_1 * t_2 = -1`** (`tangent intersection at (a*t_1*t_2, a*(t_1+t_2)) = (-a, ...)` proves focal-chord tangents ALWAYS meet at **90 degrees right on the Directrix `x = -a`**)! Plus every incoming horizontal light ray bounces straight through Focus `(a, 0)` (**dish antennas & car headlights**)!
+
+Human: How do `Ellipse` (`x^2/a^2 + y^2/b^2 = 1`) & `Hyperbola` (`x^2/a^2 - y^2/b^2 = 1`) Eccentricities & Auxiliary Circles Compare?
+Tiny Brain: For **Ellipse (`0 < e < 1`)**, **`b^2 = a^2 * (1 - e^2)`**, sum of focal distances `PF_1 + PF_2 = 2a`, and **`Director Circle x^2 + y^2 = a^2 + b^2`** traces `90-degree` perpendicular tangents! For **Hyperbola (`e > 1`)**, **`b^2 = a^2 * (e^2 - 1)`**, **`|PF_1 - PF_2| = 2a`**, **Rectangular Hyperbola** (`a = b` -> **`e = sqrt(2)`**), and **`Director Circle x^2 + y^2 = a^2 - b^2`**!
+
+Human: How do `Adjoint` (`A * adj(A) = |A| * I`), `Symmetric / Skew-Symmetric`, & `Cramer's Rule` Handle Matrices?
+Tiny Brain: Every square matrix obeys **`A * adj(A) = |A| * I_n`**, instantly giving **`|adj(A)| = |A|^(n - 1)`** and **`adj(adj(A)) = |A|^(n - 2) * A`**! Every odd-order **Skew-Symmetric matrix (`A^T = -A`)** ALWAYS has **determinant ZERO (`|-A| = (-1)^n |A| = -|A|`)**, while EVERY square matrix splits uniquely into symmetric `(A + A^T)/2` + skew-symmetric `(A - A^T)/2`!
+
+Human: How do `Row-Reduced Echelon Rank` & `Consistency Conditions` (`Rouche-Capelli`) Solve `AX = B`?
+Tiny Brain: Comparing coefficient matrix rank `r(A)` against augmented rank `r([A | B])` classifies ANY linear system cleanly: **Inconsistent (`no solution`) iff `r(A) < r([A | B])`**; **Unique solution iff `r(A) = r([A | B]) = n`**; and **Infinite solutions iff `r(A) = r([A | B]) < n`** (`so homogeneous AX = 0 has nontrivial zero-determinant solutions iff |A| = 0`)!
+
+Human: How do `Cayley-Hamilton` & `Diagonalizable Matrix Power` Shortcuts Compute `A^50` in JEE Maths?
+Tiny Brain: Never multiply a `3x3` matrix `50` times by hand! Either spot a clean **nilpotent/idempotent** pattern (`A^2 = I` or `A^2 = A`), decompose **`A = P * D * P^-1 -> A^50 = P * D^50 * P^-1`** using eigenvalues, OR substitute **`A` into its own characteristic cubic `p(A) = 0`** to reduce `A^50` down to a linear combination of `I, A, A^2`!
+
+Human: How do `One-One (Injective)`, `Onto (Surjective)`, & `Even/Odd / Periodic Functions` Test Inverse Existence?
+Tiny Brain: A function `f: A -> B` owns a true **Inverse `f^-1`** **IF AND ONLY IF it is Bijective (`1-1 AND Onto`)**: test `1-1` fast via horizontal lines (`or monotonic strict f'(x) > 0 / < 0 everywhere`), and test `Onto` by proving **`Range(f) == Codomain(B)`**! Note **composite `(g o f)^-1 = f^-1 o g^-1` reverses order**, and `(sin x)^2` has period `pi` (`half sin x's 2*pi`)!
+
+Human: How do `Standard Limits` (`(1 + x)^(1/x) -> e`, `(sin x)/x -> 1`, `L'Hopital` vs `Taylor Series`) Avoid Traps?
+Tiny Brain: Indeterminate **`1^infinity`** (`(1 + f(x))^g(x)` as `f -> 0, g -> inf`) collapses immediately to **`exp(lim f(x) * g(x))`** cleanly without taking messy logarithms! Beware overusing **L'Hopital** blindly (`cycles on circular roots, fails when limits oscillate like x^2 sin(1/x)`): **3-term Taylor expansions (`sin x ~ x - x^3/6`, `cos x ~ 1 - x^2/2`, `e^x ~ 1+x+x^2/2`)** kill `0/0` forms in seconds!
+
+Human: How do `Continuity` vs `Differentiability` (`Sharp Corners |x - a|`, `Piecewise Jumps`) Differ?
+Tiny Brain: Continuity at `x = a` needs **`LHL = RHL = f(a)`** (`no holes or jumps`), whereas Differentiability demands **`LHD = RHD` finite** (`smooth shared tangent, zero sharp V-kinks or vertical cusps`)! **Differentiability ALWAYS implies Continuity (`contrapositive: discontinuous => non-differentiable`)**, yet continuous functions like `|x - 2|`, `x*|x|` (`careful: x*|x| IS differentiable at 0!`), or `|sin x|` break slopes at zeros!
+
+Human: How do `Rolle's Theorem` & `Lagrange Mean Value Theorem (LMVT)` Guarantee Tangent Slopes?
+Tiny Brain: If `f` is **continuous on closed `[a, b]`** and **differentiable on open `(a, b)`**, **LMVT** guarantees at least ONE point `c in (a, b)` whose **instant tangent matches average secant slope: `f'(c) = (f(b) - f(a)) / (b - a)`**! Adding **`f(a) = f(b)`** simplifies LMVT into **Rolle's Theorem (`f'(c) = 0`)**, proving at least one root of `f'` sits strictly between ANY two distinct roots of `f`!
+
+Human: How do `Chain Rule`, `Logarithmic Differentiation` (`u(x)^v(x)`), & `Implicit / Parametric Derivatives` Work?
+Tiny Brain: Never use naive power rule `x^n` or exponential `a^x` on variable-base variable-exponent **`y = f(x)^g(x)`**! Rewrite immediately as **`y = exp(g(x) * ln f(x))`** (`or take ln both sides first`) before differentiating! For parametric `(x(t), y(t))`, `dy/dx = (dy/dt) / (dx/dt)`, while **second derivative needs an extra chain factor: `d^2y/dx^2 = d/dt(dy/dx) / (dx/dt)`**!
+
+Human: How do `First` vs `Second Derivative Tests` & `Inflection Points` Find Local Extrema?
+Tiny Brain: **Critical points** sit where **`f'(x) = 0` OR `f'(x)` is undefined** (`cusps like |x|`!). If **`f'(c) = 0`**: **`f''(c) < 0` => Local Maximum**, **`f''(c) > 0` => Local Minimum**, and if `f''(c) = 0`, check sign flip of **`f'(x)` across `c`** directly! Where **`f''(x)` crosses zero flipping concavity** (`cup <-> cap`, e.g. `x^3` at `0`), you get an **Inflection Point**!
+
+Human: How do `Substitution`, `Integration by Parts` (`ILATE` & `e^x (f(x) + f'(x))`), & `Partial Fractions` Integrate?
+Tiny Brain: Look for **`integral e^x * (f(x) + f'(x)) dx = e^x * f(x) + C`** (`instant shortcut!`  -  e.g. `e^x * (sin x + cos x) -> e^x sin x`)! Under **Integration by Parts (`integral u dv = u*v - integral v du`)**, pick first function `u` using **ILATE (`Inverse trig, Log, Algebraic, Trig, Exponential`)** so differentiating `u` simplifies logs/inverse trig cleanly!
+
+Human: How do `King's Property` (`int_a^b f(x) dx = int_a^b f(a + b - x) dx`) & `Walli's Formula` Crack Definite Integrals?
+Tiny Brain: **King's Property (`x -> a + b - x`)** crushes ugly trigonometric definite integrals (`e.g. int_0^(pi/2) sin^n / (sin^n + cos^n) dx`): add `I + I = int_0^(pi/2) 1 dx -> I = pi/4` in 2 lines! Meanwhile, **Odd functions (`f(-x) = -f(x)`)** integrate to **`0` across `[-a, +a]`**, and **Leibniz Rule** differentiates integrals with variable limits **`d/dx int_{g(x)}^{h(x)} f(t) dt = f(h)*h' - f(g)*g'`**!
+
+Human: How do `Variable Separable`, `Homogeneous`, & `Linear First-Order ODE` (`dy/dx + P*y = Q`) Solve?
+Tiny Brain: Spot the three NCERT differential equation pillars cleanly: **Variable Separable** isolates `g(y) dy = f(x) dx`; **Homogeneous (`dy/dx = f(y/x)`)** substitutes **`y = v*x -> dy/dx = v + x*dv/dx`**; and **Linear First-Order (`dy/dx + P(x)*y = Q(x)`)** multiplies directly by **Integrating Factor `IF = e^(int P(x) dx)`**, collapsing into **`y * IF = int (Q * IF) dx + C`**!
+
+Human: How do `Order` vs `Degree` of a Differential Equation Catch Polynomial Traps?
+Tiny Brain: **Order** is simply the highest derivative (`y'''` -> Order `3`, ALWAYS defined). **Degree** is the positive integer power of that highest derivative **ONLY AFTER clearing all fractions/radicals AND ensuring ALL derivatives sit strictly as polynomials** (`so y'' + sin(y') = 0 has Order 2 yet Degree **NOT DEFINED** because y' sits trapped inside sin()`)!
+
+Human: How do `Dot` (`a.b`) vs `Cross` (`a x b`) vs `Scalar Triple Product` (`[a b c]`) Solve 3D Geometry?
+Tiny Brain: **Dot product (`|a||b|cos theta`)** checks **perpendicularity (`a . b = 0`)** & **projection `a . b_hat`**; **Cross product (`|a x b| = parallelogram area`)** builds a **common normal vector perpendicular to two directions**! The `3x3` determinant **Scalar Triple Product `[a b c] = a . (b x c)`** equals signed **parallelepiped volume** (`[a b c] = 0` proves **3 vectors are strictly Coplanar**)!
+
+Human: How do `Shortest Distance Between Skew Lines` & `Line-Plane Angles` Use Vectors in 3D?
+Tiny Brain: Two 3D lines `r = a_1 + lambda*b_1` and `r = a_2 + mu*b_2` rarely cross  -  their **Shortest Skew Distance** projects connector `(a_2 - a_1)` cleanly onto common perpendicular `b_1 x b_2`: **`d = |(a_2 - a_1) . (b_1 x b_2)| / |b_1 x b_2|`** (`0` means coplanar intersecting)! Notice **line-to-plane angle uses `sin(theta) = |b . n| / (|b||n|)`** (`sine, NOT cosine!` because `n` is perpendicular to plane)!
+
+Human: How do `Bayes' Theorem` & `Total Probability` Reverse Medical / Factory Defect Probabilities?
+Tiny Brain: Forward testing knows `P(Positive | Disease)`, yet patients need reverse **`P(Disease | Positive)`**! **Bayes' Theorem** weights prior prevalence cleanly against false positives: **`P(E_k | A) = P(E_k)*P(A | E_k) / sum_j P(E_j)*P(A | E_j)`** (`explaining why rare diseases still yield many false alarms even on 99%-accurate tests`)!
+
+Human: How do `Binomial Distribution` (`Mean = np, Var = npq`) & `Random Variable Variance` (`E[X^2] - (E[X])^2`) Work?
+Tiny Brain: Repeating `n` independent Bernoulli coin/pass trials (`success p`, `failure q = 1 - p`) gives **`P(X = k) = C(n, k) * p^k * q^(n - k)`** with crisp **`Mean = n*p`** and **`Variance = n*p*q`** (`always Mean > Variance since q < 1`)! For any discrete table `(x_i, p_i)`, compute variance cleanly via **`sum(x_i^2 * p_i) - (sum x_i * p_i)^2`**!
+
+Human: How do `Corner-Point Method` & `Unbounded Feasible Region` Solve `Class 12 Linear Programming (LPP)`?
+Tiny Brain: Plot every linear inequality cleanly to shade the **Feasible Region** and list its **Corner Points `(x_i, y_i)`** (`where max/min of Z = ax + by MUST occur if bounded`)! Careful on **Unbounded regions**: test your candidate minimum/maximum `M` by plotting open half-plane **`ax + by < M` (or `> M`)**  -  **optimal solution exists IFF this open half-plane shares ZERO points with the feasible region**!
+
+Human: What is `Remainder Theorem`, `Factor Theorem`, & `Euclid's Division / HCF-LCM` in Class 10 Maths?
+Tiny Brain: Dividing polynomial `p(x)` by `(x - a)` ALWAYS leaves exact remainder **`p(a)`** (**Remainder Theorem** -> `(x - a)` is a factor iff **`p(a) = 0`**)! For two positive integers `(a, b)`, **`HCF(a, b) * LCM(a, b) = a * b`** cleanly (`warning: this product rule breaks for 3+ numbers unless using full prime exponents`)!
+
+Human: How do `Quadratic Formula` & `Consistent / Parallel Pair of Linear Lines` (`a1/a2` Ratios) Work in Class 10?
+Tiny Brain: Comparing coefficients of `a1*x + b1*y + c1 = 0` and `a2*x + b2*y + c2 = 0`: **`a1/a2 != b1/b2`** gives **1 Unique Intersecting Solution** (`Consistent`); **`a1/a2 = b1/b2 != c1/c2`** gives **Parallel Lines / ZERO Solution** (`Inconsistent`); and **`a1/a2 = b1/b2 = c1/c2`** gives **Coincident Overlapping Lines / Infinite Solutions**!
+
+Human: How do `BPT (Thales Theorem)`, `AAA Similarity`, & `Similar Triangle Area Ratio` Work in Class 10?
+Tiny Brain: Drawing a line parallel to one side of a triangle slices the other two sides in **exact equal ratio (`AD/DB = AE/EC`  -  Basic Proportionality Theorem)**! Whenever two triangles are **Similar (`AAA / SAS / SSS`)**, perimeters scale linearly (`s_1/s_2`), whereas **Areas scale as the SQUARE of corresponding sides/altitudes/medians (`Area_1 / Area_2 = (s_1 / s_2)^2`)**!
+
+Human: How do `Section Formula` (`Internal Ratio m:n`) & `Tangent Perpendicularity` (`OP perp PT`) Solve Class 10 Geometry?
+Tiny Brain: Point `P` dividing `(x_1, y_1)` and `(x_2, y_2)` internally in **`m : n`** sits at **`((m*x_2 + n*x_1)/(m+n), (m*y_2 + n*y_1)/(m+n))`** (`crossing ratio carefully!`). On circles, radius `OP` meets tangent strictly at **`90 degrees`**, and two tangents drawn from external point `P` always have **EXACT EQUAL lengths (`PA = PB`)**!
+
+Human: How do `Sector Area`, `Segment Area`, & `Frustum / Combination Solids` Formulas Work in Mensuration?
+Tiny Brain: A circular slice of central angle `theta` degrees has **Arc Length `(theta/360) * 2*pi*r`** and **Sector Area `(theta/360) * pi*r^2`** (`subtracting (1/2)*r^2*sin(theta)` leaves **Minor Segment Area**)! For combined cones/cylinders/hemispheres (`gulab jamun, rocket capsules`), **Surface Area** adds ONLY **visible exposed outer skins** (`never buried circular glue faces!`), whereas **Total Volume** simply adds all individual volumes!
+
+Human: How do `Mean, Median (Grouped Data)`, `Mode`, & `Empirical Relation` (`3 Median = Mode + 2 Mean`) Work?
+Tiny Brain: For grouped class-interval tables: **Mode = `l + ((f_1 - f_0) / (2*f_1 - f_0 - f_2)) * h`** (`around modal max-frequency class`) and **Median = `l + ((n/2 - cf) / f) * h`** (`using cumulative frequency cf BEFORE median class`)! Across moderately skewed distributions, **Empirical Rule locks `3 * Median = Mode + 2 * Mean`**!
+
+Human: How does `Variance & Standard Deviation` Shift Under `Addition` vs `Multiplication` of Data?
+Tiny Brain: Adding a constant `+k` (`e.g. `+5` grace marks to every student`) shifts **Mean (`+k`)**, yet **Variance and Standard Deviation (`sigma`) stay 100% UNCHANGED** (`spread doesn't move when shifting everyone equally!`)! Multiplying every score by `c` (`c*x_i`) multiplies **`Mean` and `SD` by `|c|`** and multiplies **Variance by `c^2`**!
+
+Human: How do `Inverse of a Matrix` (`Row Operations`) & `Skew-Symmetric Diagonal = 0` Work?
+Tiny Brain: Every diagonal entry of a **Skew-Symmetric matrix (`a_ij = -a_ji`)** obeys `a_ii = -a_ii`, forcing **every main-diagonal entry strictly ZERO**! Using elementary row transformations (`A = I * A`), ONLY perform **Row** operations cleanly until left `A` turns into `I`, transforming right `I` directly into **`A^-1`**!
+
+Human: How does `Area Under Curve` (`y vs x` & `y^2 = 4ax` vs Line) Handle `Negative Below-Axis Regions`?
+Tiny Brain: Signed definite integral `int f(x) dx` subtracts regions dipping BELOW the x-axis! When computing **Total Geometric Area** enclosed by `y = sin(x)` on `[0, 2*pi]`, split at x-intercepts (`roots`) and take **absolute magnitudes `int |f(x)| dx`** (`e.g. 2 + 2 = 4, NOT 0`), integrating along `dy` whenever horizontal right-minus-left slices run cleaner than vertical!
+
+Human: How do `Equivalence Relations` (`Reflexive, Symmetric, Transitive`) Partition Sets?
+Tiny Brain: A relation `R` on set `A` is an **Equivalence Relation** iff it satisfies all `3`: **Reflexive** (`(a, a) in R`), **Symmetric** (`(a, b) => (b, a)`), and **Transitive** (`(a, b) & (b, c) => (a, c)`  -  e.g. `"a - b divisible by 5"` on `Z`)! Every equivalence relation slices `A` cleanly into **disjoint Equivalence Classes** (`like remainders 0, 1, 2, 3, 4 mod 5`), while counting total relations on `n` items = `2^(n^2)`!
+
+Human: How do `Scalar` vs `Vector Projection` & `Area of Triangle Using 3D Vertices` Work?
+Tiny Brain: Projecting vector `a` onto direction `b` gives **Scalar Projection `(a . b) / |b|`** (`signed length`) and **Vector Projection `((a . b) / |b|^2) * b`**! Given triangle corners `A, B, C` in 3D space, vector area equals exactly **`(1/2) * |(B - A) x (C - A)|`** (`zero means A, B, C sit collinear`)!
+
+Human: How do `Normal` & `Intercept Form` of Planes & `Distance From Point to Plane` Work in 3D?
+Tiny Brain: Plane `Ax + By + Cz = D` carries normal vector `n = (A, B, C)`, giving perpendicular distance from `(x_0, y_0, z_0)` cleanly as **`|Ax_0 + By_0 + Cz_0 - D| / sqrt(A^2 + B^2 + C^2)`**! Cutting intercepts `(a, b, c)` on axes simplifies straight into **`x/a + y/b + z/c = 1`**, while any plane passing through the intersection of `P_1` and `P_2` writes immediately as **`P_1 + lambda*P_2 = 0`**!
+
+Human: How does `Bayes` Differ From `Independent Events` (`P(A cap B) = P(A)*P(B)`) & `Mutually Exclusive`?
+Tiny Brain: **Mutually Exclusive (`Disjoint`: `P(A cap B) = 0`)** means two outcomes can **NEVER happen together** (`rolling 2 vs 5 on 1 die`), whereas **Independent (`P(A cap B) = P(A)*P(B)`)** means knowing `A` happened gives **zero clue** about `B` (`two separate coin tosses`)! Two nonzero-probability events can **NEVER be both Mutually Exclusive and Independent simultaneously**!
+
+Human: How do `Partial Fractions` Handle `Linear`, `Repeated`, & `Irreducible Quadratic` Factors in Integration?
+Tiny Brain: First verify numerator degree `<` denominator degree (**long-divide first if `>=`**!). Then decompose denominators cleanly: distinct `(x - a)` gets `A / (x - a)`, **repeated `(x - a)^2`** gets **`A/(x-a) + B/(x-a)^2`**, and unfactorable quadratic **`(x^2 + bx + c)`** demands a linear top **`(Bx + C) / (x^2 + bx + c)`**!
+
+Human: How does `Newton's Cooling` / `Radioactive / Compound Growth ODE` Solve Rate Word Problems?
+Tiny Brain: Whenever growth (`bacteria, compound interest`) or cooling excess (`dT/dt = -k*(T - T_room)`) changes proportional to present amount **`dN/dt = k*N`**, separation immediately gives **`N(t) = N_0 * e^(k*t)`** (`or T(t) - T_room = (T_0 - T_room)*e^(-k*t)`)! Plugging two timed observations solves constants `N_0` and `k` cleanly!
+
+Human: How do `Parametric Differentiation` & `Tangent/Normal Equations` Find Closest Curve Points?
+Tiny Brain: At curve point `(x_0, y_0)` with derivative `m = f'(x_0)`, **Tangent** has slope `m` while **Normal** (`perpendicular`) has slope **`-1 / m`** (`avoiding vertical division by zero`)! Crucial optimization gem: the **shortest distance** between a point/line and a smooth parabola/circle ALWAYS falls cleanly along a **common Normal** perpendicular to the curve!
+
+Human: How does `Monotonicity` (`f'(x) > 0`) Prove Hard `Transcendental Inequalities` (`tan x > x`, `e^x > 1 + x`)?
+Tiny Brain: To prove `g(x) > h(x)` for `x > 0` without guessing numbers, construct **`F(x) = g(x) - h(x)`**, show `F(0) = 0`, and check **`F'(x) > 0` for all `x > 0`**! Since strictly increasing curves starting at `0` stay strictly positive, **`tan(x) > x > sin(x)`** on `(0, pi/2)` and **`x^(1/x)` peaks cleanly at `x = e` (`proving e^pi > pi^e`!)**!
+
+Human: How do `Dirac / Step / Greatest Integer [x]` Functions Break Continuity & Integrals?
+Tiny Brain: The **Greatest Integer Function `[x]` (`floor`)** jumps discontinuously upward at **EVERY integer `n` (`[n-] = n - 1` vs `[n+] = n`)**, leaving zero slope between integers and non-differentiability at every integer! Integrating `int_0^3 [x] dx` splits simply per integer interval (`0*1 + 1*1 + 2*1 = 3`), and similarly split **`|x - a|` at `x = a`** before integrating!
+
+Human: How does `Determinant Differentiation` & `Cyclic Determinants` (`1, a, a^2`) Factor Cleanly?
+Tiny Brain: To differentiate a `3x3` determinant `D(x)`, sum `3` determinants differentiating **ONE row (or column) at a time** while holding the other two rows fixed! Meanwhile, a **Vandermonde determinant** (`rows [1, 1, 1], [a, b, c], [a^2, b^2, c^2]`) factors instantly into **`(a - b)*(b - c)*(c - a)`** (`vanishing iff any two variables tie`)!
+
+Human: How do `Logarithmic Properties` (`Change of Base`, `ln(x)` Domain) Avoid Extraneous Roots?
+Tiny Brain: Remember **`log_b(a) = ln(a) / ln(b)`** (`yielding reciprocal log_b(a) * log_a(b) = 1`) and **`a^(log_b c) = c^(log_b a)`**! ALWAYS verify candidate solutions against **strict domain guards BEFORE squaring/combining logs**: **`argument > 0`** AND **`base > 0` with `base != 1`** (`dropping invalid negative roots immediately`)!
+
+Human: How do `Tautochrone / Parametric Cycloid` & `Circle Parametric (R cos t, R sin t)` Simplify Geometry?
+Tiny Brain: Writing `x = a + R*cos(theta), y = b + R*sin(theta)` replaces ugly `sqrt(R^2 - x^2)` radicals cleanly with `1`-variable trig! Similarly, **`(a*sec t, b*tan t)`** parameterizes the Hyperbola (`sec^2 - tan^2 = 1`), **`(a*cos t, b*sin t)`** parameterizes the Ellipse (`cos^2 + sin^2 = 1`), and **`(at^2, 2at)`** turns parabola chord slopes cleanly into **`2 / (t_1 + t_2)`**!
+
+Human: How does `Sign Scheme (Wavy Curve Method)` Solve High-Degree Rational Inequalities Instantly?
+Tiny Brain: Factor numerator and denominator completely into `(x - r_i)^k_i` (`ensuring leading x coefficients stay positive`!), mark all **roots & holes** on a number line, start **`+` at far right (`+infinity`)**, and march leftward: **FLIP sign across odd-exponent roots (`1, 3, 5...`)** and **KEEP SAME sign across even-exponent roots (`2, 4, ...`)** while excluding denominator zeros!
+
+Human: What is `Pigeonhole Principle` & `Inclusion-Exclusion` Tricks Used in JEE Permutation Problems?
+Tiny Brain: Counting valid **Onto (`Surjective`) functions** from an `n`-element set onto a `k`-element target (`where no target slot stays empty`) uses Inclusion-Exclusion directly: **`sum_{j=0}^{k} (-1)^j * C(k, j) * (k - j)^n`**! Setting `n = k` gives `n!`, while **Derangements (`D_n`: zero letters in right envelopes)** simplify to **`n! * (1 - 1/1! + 1/2! - ... + (-1)^n/n!)`** (`D_3=2, D_4=9, D_5=44`)!
+
+Human: How do `Vectors` Prove `Triangle Concurrent Altitudes, Medians, & Angle Bisectors` Geometrically?
+Tiny Brain: Putting **Circumcenter `O` at origin** (`|a| = |b| = |c| = R`) places **Centroid at `(a + b + c) / 3`** and **Orthocenter cleanly at `a + b + c`** (`since (H - a) . (b - c) = (b + c).(b - c) = |b|^2 - |c|^2 = 0`!)  -  proving **`H = 3G`** in 2 lines! Meanwhile, **Incenter** weights opposite side lengths **`(a*A + b*B + c*C) / (a + b + c)`**!
+
+Human: How does `Area of Ellipse` (`pi * a * b`) & `Simpson's / Trapezoidal Approximation` Compare?
+Tiny Brain: Stretching a unit circle (`pi*r^2`) along `x` by `a` and `y` by `b` scales area directly to **`pi * a * b`** (`integrating 4*(b/a) int_0^a sqrt(a^2 - x^2) dx`)! Numerically, **Trapezoidal Rule** connects points with straight chords (`O(h^2)` exact on lines), whereas **Simpson's 1/3rd Rule (`h/3 * [y_0 + 4*y_odd + 2*y_even + y_n]`, even `n`)** fits parabolas cleanly hitting **`O(h^4)`** (`exact up to cubics`)!
+
+Human: How do `Homogeneous Function Euler Theorem` (`x*df/dx + y*df/dy = n*f`) Simplify Multivariable Calculus?
+Tiny Brain: If scaling all inputs by `t` scales output as **`f(t*x, t*y) = t^n * f(x, y)`** (**degree `n` homogeneous**, like `(x^3 + y^3)/(x - y)` of degree `2`!), **Euler's Theorem** immediately gives **`x * df/dx + y * df/dy = n * f`** without brute-forcing ugly quotient partial derivatives (`and second-order x^2 f_xx + 2xy f_xy + y^2 f_yy = n(n - 1)f`)!
+
+
+Human: How do `Conjugate Complex Zeros`, `Vieta Cubic/Quartic Rules`, & `Remainder Polynomial Tricks` Solve Equations?
+Tiny Brain: For polynomial `a*x^3 + b*x^2 + c*x + d = 0`: **`sum r_i = -b/a`**, **`sum r_i r_j = +c/a`**, and **`r_1*r_2*r_3 = -d/a`**! Whenever coefficients are **100% Real**, complex roots (`alpha + i*beta`) MUST come in **conjugate pairs**, AND irrational roots (`a + sqrt(b)`) under rational coefficients come in **`a +- sqrt(b)` pairs**!
+
+Human: How do `Binomial Expansion of (x + y)^n +- (x - y)^n` & `Fractional-Part Tricks` Work?
+Tiny Brain: Adding `(x + y)^n + (x - y)^n` doubles ONLY **even-index terms** (`killing odd powers`), while subtracting doubles **odd-index terms**! Setting `(sqrt(2) + 1)^n` + `(sqrt(2) - 1)^n` turns irrational fractional powers cleanly into **exact integers**, proving `(5 + 2*sqrt(6))^n`'s integral part parity instantly!
+
+Human: How do `Logarithmic` & `Exponential Inequalities` Reverse Direction When `0 < Base < 1`?
+Tiny Brain: When base **`a > 1`**, `log_a(x)` and `a^x` strictly increase (`preserve < / > signs`). When **`0 < a < 1` (`like 1/2 or 0.3`)**, BOTH `log_a(x)` and `a^x` **strictly DECREASE  -  ALWAYS FLIP `<` to `>`** when dropping the base (`plus verify log argument > 0`)!
+
+Human: How do `Harmonic Mean` & `Cauchy-Schwarz Inequality` (`(sum a_i b_i)^2 <= sum a_i^2 * sum b_i^2`) Bound Expressions?
+Tiny Brain: **Cauchy-Schwarz** bounds ANY dot product cleanly: **`(a_1 b_1 + ... + a_n b_n)^2 <= (a_1^2 + ... + a_n^2)*(b_1^2 + ... + b_n^2)`**! Trick (**Titu's Lemma**): `(a_1^2/b_1 + a_2^2/b_2) >= (a_1 + a_2)^2 / (b_1 + b_2)` (`for b_i > 0`) solves fraction minimization in one effortless line!
+
+Human: How do `Greatest Binomial Coefficient` (`Middle Term`) & `Divisibility Modulo` (`7^100 mod 11`) Compute Remainders?
+Tiny Brain: Expand `(1 + x)^n`: the **largest binomial coefficient `C(n, r)`** ALWAYS sits right at middle **`r = n/2`** (even `n`) or **`(n+-1)/2`** (odd `n`). Finding `7^100 mod 50` rewrites `7^2 = 49 = 50 - 1`, expanding `(50 - 1)^50` cleanly to remainder **`(-1)^50 = 1`** without long division!
+
+Human: How do `Number of Non-Negative Integral Solutions` With Upper Caps (`Inclusion-Exclusion`) Solve Dice Sums?
+Tiny Brain: Rolling `3` standard dice (`1 <= x_i <= 6`) to sum `11` first gives everyone `1` (`y_i >= 0, sum = 8` -> `C(10, 2) = 45`), then **subtracts invalid cases where any `y_i >= 6`** (`3 * C(4, 2) = 18`) cleanly via **Inclusion-Exclusion** (`giving exact 45 - 18 = 27 ways`)!
+
+Human: How do `Circle Power of Point`, `Common Tangents` (`Direct vs Transverse`), & `Orthogonal System` Count Tangents?
+Tiny Brain: Compare center distance `d` against `|r_1 - r_2|` & `r_1 + r_2`: **`d > r_1 + r_2`** (`disjoint outside`): **`4` common tangents** (`2 direct + 2 transverse`); **`d = r_1 + r_2`** (external touch): **`3`**; **`|r_1 - r_2| < d < r_1 + r_2`** (intersect): **`2`**; **`d = |r_1 - r_2|`** (internal touch): **`1`**; and **`d < |r_1 - r_2|`** (nested inside): **`0`**!
+
+Human: How do `Radical Center` & `Coaxial System of Circles` (`S + lambda*L = 0`) Find Passing Circles?
+Tiny Brain: Every circle passing through the intersection of circle `S = 0` and line `L = 0` writes immediately as **`S + lambda*L = 0`** (`zero quadratic clutter!`), and touching a line at fixed point `(x_1, y_1)` uses point-circle **`(x - x_1)^2 + (y - y_1)^2 + lambda*L = 0`**! Meanwhile, the `3` pairwise Radical Axes of `3` circles ALWAYS concur at **ONE Radical Center** (`equal tangents to all 3`)!
+
+Human: How do `Normal Equations` of `Parabola` (`y = mx - 2am - am^3`) Yield `Co-Normal Points` Properties?
+Tiny Brain: Parameterizing Parabola `y^2 = 4ax` normals by slope `m` (`y = m*x - 2am - am^3`) forms a cubic in `m`, proving **at most `3` Normals pass through ANY point `(h, k)`** (`with m_1 + m_2 + m_3 = 0` so algebraic **sum of ordinates `y_1 + y_2 + y_3 == 0`** identically!), and **Centroid of the `3` feet lies strictly on the x-axis**!
+
+Human: How do `Auxiliary Circle` (`Foot of Perpendicular from Focus`), `Reflection`, & `Asymptotes` Behave in Hyperbolas?
+Tiny Brain: Dropping perpendiculars from either Focus `(+-ae, 0)` onto **ANY Tangent** to an Ellipse OR Hyperbola ALWAYS lands strictly ON the **Auxiliary Circle `x^2 + y^2 = a^2`** (`and product of perpendicular distances from BOTH foci onto ANY tangent stays constant b^2`!)! On Hyperbola `x^2/a^2 - y^2/b^2 = 1`, asymptotes `x^2/a^2 - y^2/b^2 = 0` differ from the curve strictly by a constant!
+
+Human: How do `Direction Cosines` (`l^2 + m^2 + n^2 = 1`) & `Cube Diagonal Angle` (`cos^-1(1/3)`) Work in 3D?
+Tiny Brain: Unit direction cosines `(cos alpha, cos beta, cos gamma)` along x/y/z axes ALWAYS satisfy **`l^2 + m^2 + n^2 = 1`** (`hence sin^2 alpha + sin^2 beta + sin^2 gamma = 2`)! Consequently, any two body diagonals of a cube (`vectors (+1, +1, +1)` and `(+1, -1, +1)`) meet cleanly at **`cos(theta) = 1/3`** (`~70.53 degrees`)!
+
+Human: How do `Image of a Point` & `Foot of Perpendicular` Across a `Line` or `3D Plane` Calculate in One Step?
+Tiny Brain: Dropping `(x_1, y_1, z_1)` onto plane `Ax + By + Cz + D = 0` plugs cleanly into one symmetric ratio: **`(x - x_1)/A = (y - y_1)/B = (z - z_1)/C = -k * (Ax_1 + By_1 + Cz_1 + D) / (A^2 + B^2 + C^2)`**! Use **`k = 1` for Foot of Perpendicular** and **`k = 2` directly for Mirror Reflection Image** (`same k=1 vs k=2 trick works for 2D lines ax + by + c = 0`)!
+
+Human: How do `3D Sphere` Diameter Form & `Plane-Sphere Intersection Circle` Radius Work?
+Tiny Brain: A 3D sphere on endpoints `(x_1, y_1, z_1)` and `(x_2, y_2, z_2)` writes directly as **`(x-x_1)(x-x_2) + (y-y_1)(y-y_2) + (z-z_1)(z-z_2) = 0`** (`P_A . P_B = 0`). Slicing sphere radius `R` with plane at perpendicular center distance `d` creates a circle of exact Pythagorean radius **`r_circle = sqrt(R^2 - d^2)`**!
+
+Human: How does `Tangent Line Through External Point` vs `Common Tangent Slope Method` Handle Conics?
+Tiny Brain: Writing slope-form tangents **`y = m*x + c`** immediately handles external point `(h, k)` cleanly across ALL conics without messy derivatives: Parabola uses **`c = a/m`**; Ellipse uses **`c = +-sqrt(a^2*m^2 + b^2)`**; Hyperbola uses **`c = +-sqrt(a^2*m^2 - b^2)`**; and Circle uses **`c = +-r*sqrt(1 + m^2)`**!
+
+Human: How do `Periodicity Rules` (`T_f / |a|`, `LCM of Periods`) & `Functional Equations` (`f(x+y)=f(x)f(y)`) Solve?
+Tiny Brain: If `f(x)` has fundamental period `T`, then `f(a*x + b)` compresses period cleanly to **`T / |a|`**, while summing `f(x) + g(x)` yields **`LCM(T_1, T_2)`** (`undefined if ratio T_1/T_2 is irrational like sin(x) + sin(pi*x)`!). Continuous functional laws snap immediately: `f(x+y) = f(x)+f(y) -> k*x`; **`f(x+y) = f(x)*f(y) -> a^x`**; **`f(xy) = f(x)+f(y) -> k*ln(x)`**; and **`f(xy) = f(x)*f(y) -> x^n`**!
+
+Human: How do `Inverse of Piecewise / Composite Bijections` & `Symmetry About Line y = x` Behave?
+Tiny Brain: Graphs of `y = f(x)` and `y = f^-1(x)` mirror cleanly across diagonal **`y = x`**, meaning ANY crossing between strictly increasing `f` and `f^-1` MUST lie right ON **`f(x) = x`** (`watch out for strictly DECREASING f, which can also cross off-diagonal symmetric pairs where f(a) = b and f(b) = a!`)! Also remember differentiating `f^-1` at `y = f(x)` simply gives **`(f^-1)'(y) = 1 / f'(x)`**!
+
+Human: How does `Sandwich (Squeeze) Theorem` (`g(x) <= f(x) <= h(x)`) Evaluate Tricky Floor & Oscillating Limits?
+Tiny Brain: Whenever a function oscillates fast (`x^2 * sin(1/x)`) or traps floors (`[x] + [2x] + ... + [nx] / n^2`), bracket using clean inequalities **`x - 1 < [x] <= x`** (`so sum kx - n < sum [kx] <= sum kx`), divide by `n^2`, and squeeze BOTH outer bounds cleanly to the exact limit (`1/2`)!
+
+Human: How do `Newton-Leibniz` Definite-Limit Sums (`lim_{n->inf} (1/n) sum f(r/n) = int_0^1 f(x) dx`) Work?
+Tiny Brain: Whenever a giant `n`-term limit carries **`1/n`** outside and **`r/n`** inside a sum (`r = a*n .. b*n`), swap **`r/n -> x`**, **`1/n -> dx`**, lower limit `a`, upper limit `b`, and convert straight into clean definite integral **`int_a^b f(x) dx`** (`often converting product limits via ln first!`)!
+
+Human: How does `Parametric / Trigonometric Substitution` (`sqrt(a^2 - x^2)`, `sqrt(x^2 + a^2)`, `sqrt(x^2 - a^2)`) Work?
+Tiny Brain: Kill ugly square roots instantly using exact trig swaps: **`sqrt(a^2 - x^2)` -> `x = a*sin(theta)`** (`gives a cos theta`); **`sqrt(a^2 + x^2)` -> `x = a*tan(theta)`** (`gives a sec theta`); **`sqrt(x^2 - a^2)` -> `x = a*sec(theta)`** (`gives a tan theta`); and **`sqrt((a - x)/(a + x))` -> `x = a*cos(2*theta)`**!
+
+Human: How do `Reduction Formulas` (`int sin^n x dx` & `Walli's [0, pi/2]`) Evaluate High Powers Instantly?
+Tiny Brain: Evaluating **`int_0^(pi/2) sin^n(x) dx`** or **`cos^n(x) dx`** skips messy expansion cleanly via **Walli's Product**: multiply **`[(n-1)*(n-3)*... / n*(n-2)*...]`** down to `1` (`multiply by extra pi/2 ONLY if n is EVEN`, `1` if `n` is odd)! For `sin^p * cos^q`, put `(p-1)*(p-3)*... * (q-1)*(q-3)*...` over `(p+q)*(p+q-2)*...` (`extra pi/2 ONLY when BOTH p and q are EVEN`)!
+
+Human: How do `Integration of Rational Trig` (`1 / (a + b cos x)` & `tan(x/2) = t`) & `1 / (x^4 + x^2 + 1)` Work?
+Tiny Brain: Any rational blend of `sin x` and `cos x` turns purely algebraic via **Weierstrass `t = tan(x/2)` (`dx = 2 dt / (1 + t^2)`)** (`use t = tan x directly whenever ONLY even powers sin^2, cos^2 appear!`). Classics like **`(x^2 +- 1) / (x^4 + k*x^2 + 1)`** divide top & bottom by `x^2` and substitute **`u = x -+ 1/x`**!
+
+Human: How do `Bernoulli's Differential Equation` (`dy/dx + P*y = Q*y^n`) & `Exact M dx + N dy = 0` Solve?
+Tiny Brain: Divide **Bernoulli `dy/dx + P*y = Q*y^n`** by `y^n` and substitute **`v = y^(1 - n)`**, turning it straight into an easy standard **Linear 1st-Order ODE**! If written **`M(x, y) dx + N(x, y) dy = 0`**, check **`dM/dy == dN/dx`** (**Exact!** -> integrate `M` w.r.t `x` + terms of `N` free of `x` = `C`)!
+
+Human: How do `Orthogonal Trajectories` (`Replace dy/dx with -dx/dy`) Cut Curve Families at `90 Degrees`?
+Tiny Brain: Want curves crossing every member of a family `f(x, y, c) = 0` at strict **`90 degrees`** (`electric field lines vs equipotentials!`)? First differentiate to eliminate parameter `c` (`getting ODE F(x, y, dy/dx) = 0`), **swap `dy/dx -> -dx/dy`** (`perpendicular negative reciprocal slope!`), and integrate back!
+
+Human: How do `System of Linear Equations` (`Homogeneous vs Non-Homogeneous Cramer`) Find Parameter `k` for Solutions?
+Tiny Brain: Given `3x3` system `AX = B`: compute `Delta = det(A)` FIRST! If **`Delta != 0`**, **Unique Solution** (`x = Delta_x / Delta`) always holds; if **`Delta = 0`**, plug into `Delta_x, Delta_y, Delta_z`: **AT LEAST ONE non-zero `Delta_i != 0` gives NO Solution**, whereas ALL zero (`and non-parallel planes`) gives **Infinite Solutions** (`check planes aren't parallel inconsistent with 0=1!`)!
+
+Human: How do `Trace`, `Transpose`, `Inverse` (`(AB)^-1 = B^-1 A^-1`), & `Orthogonal Matrices` (`A^T A = I`) Behave?
+Tiny Brain: Product reversal rules apply across ALL inversions & transposes: **`(AB)^T = B^T A^T`**, **`(AB)^-1 = B^-1 A^-1`**, and **`adj(AB) = adj(B) * adj(A)`**! **`Trace(A*B) == Trace(B*A)`** (`cyclic invariant`), while **Orthogonal matrices (`Q^T = Q^-1`)** ALWAYS preserve vector lengths and lock **`det(Q) = +-1`**!
+
+Human: How do `Vector Triple Product` (`a x (b x c) = (a.c)b - (a.b)c`) & `Reciprocal Vector Triads` Simplify?
+Tiny Brain: Memorize **"BAC - CAB"**: **`a x (b x c) = (a . c)*b - (a . b)*c`**, remembering the outer vector lies inside the plane spanned by `b` and `c` (`and cross product is NOT associative!`)! By **Lagrange's Identity**, **`|a x b|^2 + (a . b)^2 = |a|^2 * |b|^2`**, cleanly avoiding messy angles!
+
+Human: How do `Shortest Distance Between Point & Curve`, `Tangent Coincidence`, & `Maxima-Minima Constraints` Solve?
+Tiny Brain: Optimizing `f(x, y)` subject to `g(x, y) = 0` (`e.g. largest rectangle inscribed inside ellipse x^2/a^2 + y^2/b^2 = 1`) either eliminates via parametric trig (`(a cos t, b sin t)` -> `Area = 2*a*b*sin(2t)` peaking immediately at `t = 45 deg -> 2ab`!) OR equates tangent slopes (`Lagrange multipliers`) in seconds!
+
+Human: How do `Poisson Approx to Binomial`, `Conditional Probability Chain Rule`, & `Gambler / Markov Absorption` Work?
+Tiny Brain: Multiplying sequential dependent draws (`two aces without replacement`) chains cleanly via **`P(A cap B cap C) = P(A) * P(B | A) * P(C | A cap B)`**! When `n` trials grow huge (`>= 100`) and single-trial `p` stays tiny (`np = lambda` finite), Binomial probabilities simplify straight to **`Poisson(lambda): e^-lambda * lambda^k / k!`** (`mean = variance = lambda`)!
+
+Human: How do `Set Cardinality` (`Union, Symmetric Difference`), `Cartesian Product`, & `Relation Counts` Count Fast?
+Tiny Brain: For finite set `|A| = m`, `|B| = n`: total **Functions `A -> B`** = **`n^m`**, **One-One (`Injective`, `m <= n`)** = **`P(n, m)`**, **Binary Relations `A -> B`** = **`2^(m*n)`**, **Reflexive Relations on `A`** = **`2^(m*(m-1))`**, and **Symmetric Relations on `A`** = **`2^(m*(m+1)/2)`** (`diagonal + upper triangle`)!
+
+Human: How do `Mean Value` (`Intermediate Value Theorem`) Guarantee Equation Roots in Intervals?
+Tiny Brain: If `f(x)` is **continuous on `[a, b]`** and flips signs across endpoints (**`f(a) * f(b) < 0`**), **Intermediate Value Theorem** guarantees **AT LEAST ONE real root `c in (a, b)`** (`and if f'(x) keeps strict single sign on (a, b)`, that root is **100% UNIQUE**)!
+
+Human: How do `Tangent Line Linear Approximation` (`Delta y ~ f'(x) * Delta x`) Estimate Values Quickly?
+Tiny Brain: Want `sqrt(25.3)` or `(0.999)^4` without calculators? Split into clean base `x = 25` + tiny step `dx = +0.3`, then add linear tangent nudge **`f(x + dx) ~ f(x) + f'(x)*dx`**: `5 + (1/(2*5))*0.3 = 5.03` (`matches true 5.02991 to 4 decimals`!)!
+
+Human: How do `Conic Tangents at Infinity / Director Circles` & `Focus-Directrix Ratio e` Classify `Ax^2 + 2hxy + by^2 + ...`?
+Tiny Brain: Given general conic `ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0`: first check `Delta = abc + 2fgh - af^2 - bg^2 - ch^2 == 0` (**Pair of Straight Lines**!). If `Delta != 0`: **`h^2 - ab < 0`** = **Ellipse** (`Circle` if `a=b, h=0`), **`h^2 - ab == 0`** = **Parabola**, and **`h^2 - ab > 0`** = **Hyperbola** (`Rectangular` if `a + b == 0`)!
+
+Human: How do `Mathematical Induction` & `Strong Induction` Prove Infinite Statements Rigorously?
+Tiny Brain: Weak **Induction** verifies Base Case `P(1)` and shows `P(k) => P(k + 1)` (`like dominoes tipping sequentially`). **Strong Induction** assumes **ALL prior cases `P(1), P(2), ..., P(k)`** simultaneously to prove `P(k + 1)`  -  essential whenever recursive splits jump backward unevenly (`like Fundamental Theorem of Arithmetic factoring composite n -> a*b` or Fibonacci bounds)!
+
+Human: How do `Symmetric` vs `Anti-Symmetric` Relations & `Partial Orders (POSET)` Differ?
+Tiny Brain: **Symmetric** says `(a, b) => (b, a)` (`brother` / `equals`). **Anti-Symmetric** forbids distinct mutual swaps (`if (a, b) & (b, a) both hold, then a MUST == b`  -  allowing self-loops like `<=` or `"divides"`!). A relation that is **Reflexive + Anti-Symmetric + Transitive** defines a **Partial Order (`POSET`)**, visualized cleanly via **Hasse Diagrams**!
+
+Human: How do `Euler's Formula for Complex Trig` (`sin x = (e^(ix)-e^(-ix))/2i`, `cos x = (e^(ix)+e^(-ix))/2`) Derive Identities?
+Tiny Brain: Replacing `sin(x)` and `cos(x)` with complex exponentials **`e^(+-ix)`** turns tedious multi-angle proofs (`sin^4 x` linearization, `sum_{k=0}^n cos(a + k*d)`) into trivial high-school **Geometric Progression sums** before taking Real or Imaginary parts cleanly at the end!
+
+Human: How do `Angle Between Lines in 3D`, `Collinearity`, & `Skew Line Coplanarity Condition` Check Fast?
+Tiny Brain: Two 3D lines `(x - x_1)/l_1 = ...` and `(x - x_2)/l_2 = ...` share a common plane (**Intersecting or Parallel  -  NOT Skew!**) **IF AND ONLY IF the `3x3` determinant `[(x_2-x_1, y_2-y_1, z_2-z_1); (l_1, m_1, n_1); (l_2, m_2, n_2)] == 0`**!
+
+Human: How do `Subtangent, Subnormal`, & `Angle of Intersection of Two Curves` Compute in Calculus?
+Tiny Brain: Where curves `y = f_1(x)` and `y = f_2(x)` cross, their intersection angle obeys **`tan(theta) = |(m_1 - m_2) / (1 + m_1 * m_2)|`** (`orthogonal iff m_1 * m_2 = -1`, like `x*y = c` vs `x^2 - y^2 = k`!). Along a single curve at `(x, y)` with slope `m = dy/dx`, **Length of Subtangent = `|y / m|`** and **Length of Subnormal = `|y * m|`** (`constant 2a` everywhere on parabola `y^2 = 4ax`)!
+
+Human: How do `Area Bounded by Symmetric Curves` (`|x| + |y| = a`, `x^(2/3) + y^(2/3) = a^(2/3) Astroid`) Solve Fast?
+Tiny Brain: Plot **`|x| + |y| = a`** immediately by mirror-flipping `x + y = a` across all `4` quadrants into a tilted **Square of side `a*sqrt(2)` (`Area = 2*a^2`)**! Meanwhile, parameterizing the four-cusped **Astroid** (`x = a*cos^3 t, y = a*sin^3 t`) evaluates enclosed area cleanly to **`(3/8) * pi * a^2`** (`perimeter = 6*a`)!
+
+Human: How do `Matrix Rank Properties` (`rank(AB) <= min(rank A, rank B)`) & `Sylvester's Rank Inequality` Work?
+Tiny Brain: Multiplying matrices **can NEVER create new rank**: **`rank(A*B) <= min(rank(A), rank(B))`**, and multiplying by any invertible square matrix keeps rank unchanged! Meanwhile, **Sylvester's Rank Inequality** bounds the drop from below for `A_{m x n}, B_{n x p}`: **`rank(A*B) >= rank(A) + rank(B) - n`**!
+
+Human: How do `Probability Distribution Symmetry` & `Uniform / Normal Standard Z-Score` Solve Continuous Bounds?
+Tiny Brain: On continuous distributions, **exact point probability `P(X == c)` is ALWAYS `0`** (`integrate 0-width point = 0`, so `P(a <= X <= b) == P(a < X < b)`!)! Converting Normal `N(mu, sigma^2)` via **`Z = (X - mu) / sigma`** lets students apply the **`68 - 95 - 99.7` Empirical Rule** cleanly (`+-1, 2, 3 sigma`) without integrating `e^(-x^2/2)`!
+
+Human: How do you quickly check if a relation `R` is reflexive, symmetric, and transitive (`equivalence`)?
+Tiny Brain: A relation `R` on set `A` is reflexive if `(a,a) in R` for every element, symmetric if `(a,b) in R` forces `(b,a) in R`, and transitive if `(a,b), (b,c) in R` guarantees `(a,c) in R`. Equivalence relations partition `A` cleanly into mutually disjoint equivalence classes.
+
+Human: Distinguish one-one (`injective`), onto (`surjective`), and invertible (`bijective`) functions.
+Tiny Brain: Injectivity means distinct inputs always yield distinct outputs (`horizontal line hits at most once`), while surjectivity means range equals the entire codomain (`every target element gets hit`). Only bijective (`one-one AND onto`) functions possess a unique inverse `f^(-1)`.
+
+Human: What is the principal value branch range of `arcsin(x)`, `arccos(x)`, and `arctan(x)`?
+Tiny Brain: Standard principal ranges keep trigonometric inverses uniquely single-valued: `arcsin(x)` spans `[-pi/2, pi/2]`, `arccos(x)` spans `[0, pi]`, and `arctan(x)` stays strictly inside open interval `(-pi/2, pi/2)`.
+
+Human: State two critical properties that turn determinant evaluation from tedious expansion into seconds.
+Tiny Brain: Swapping two rows flips determinant sign (`two identical rows => det = 0`), and adding any multiple of one row to another leaves determinant unchanged! Using row operations to zero below the main diagonal lets you simply multiply diagonal entries.
+
+Human: How do you find `A^(-1)` using adjoint vs elementary row operations?
+Tiny Brain: Using the adjugate matrix gives `A^(-1) = adj(A) / det(A)` whenever `det(A) != 0` (`instant swap-negate trick for 2x2`). For `3x3` or larger matrices, augmenting `[A | I]` and row-reducing left half to `I` turns the right half directly into `A^(-1)`!
+
+Human: When does linear system `AX = B` have unique, infinite, or zero solutions?
+Tiny Brain: If `det(A) != 0`, `X = A^(-1) B` gives a unique solution (`Cramer's rule applies`). When `det(A) == 0`, compute `adj(A)*B`: nonzero implies inconsistent no-solution parallel planes, whereas `adj(A)*B = 0` yields consistent infinite line/plane solutions (`check rank mismatch cleanly`).
+
+Human: What is Rolle's Theorem vs Lagrange's Mean Value Theorem (`LMVT`) visually?
+Tiny Brain: For continuous differentiable curves on `[a, b]`, LMVT guarantees some interior point `c` whose tangent slope matches the chord connecting endpoints (`f'(c) = (f(b)-f(a))/(b-a)`). Rolle's Theorem is its flat special case (`f(a) = f(b)`) forcing a horizontal tangent `f'(c) = 0`.
+
+Human: How do first and second derivative tests separate local maxima, minima, and inflection points?
+Tiny Brain: At critical point `f'(c) = 0`, `f''(c) < 0` curves downward (`local maximum`) while `f''(c) > 0` cups upward (`local minimum`). If `f''(c) = 0`, check sign changes of `f'(x)` across `c`: no sign flip indicates a flat inflection point!
+
+Human: Explain logarithmic differentiation and when it turns nightmare derivatives trivial.
+Tiny Brain: Whenever you face variable powers like `x^(sin x)` or giant products/quotients, taking natural log first (`ln y = sin(x) * ln(x)`) turns exponents into ordinary products before differentiating both sides implicitly (`y'/y`)!
+
+Human: What is parametric differentiation `dy/dx` and `d^2y/dx^2` common student trap?
+Tiny Brain: First derivative splits neatly as `dy/dx = (dy/dt) / (dx/dt)`, whereas second derivative is NOT `(d^2y/dt^2)/(d^2x/dt^2)`! You must differentiate `dy/dx` with respect to `t` FIRST and divide once more by `dx/dt` (`d/dt(dy/dx) / (dx/dt)`).
+
+Human: State the six essential standard integrals involving `sqrt(x^2 +- a^2)` and `a^2 - x^2`.
+Tiny Brain: Reciprocal `dx / (x^2 + a^2)` integrates to `(1/a)*arctan(x/a)`, `dx / sqrt(a^2 - x^2)` gives `arcsin(x/a)`, and `dx / sqrt(x^2 +- a^2)` yields `ln|x + sqrt(x^2 +- a^2)|`! Meanwhile `dx / (x^2 - a^2)` factors via partial fractions into `(1/2a)*ln|(x-a)/(x+a)|`.
+
+Human: What is the `King's Property` of definite integration and why do JEE/CBSE exams love it?
+Tiny Brain: Substituting `t = a + b - x` proves `integral_a^b f(x) dx = integral_a^b f(a + b - x) dx` without computing messy antiderivatives! Adding original integral `I` to its flipped copy often cancels numerator and denominator to `1`, letting you integrate constants in seconds.
+
+Human: How does `LIATE` guide choosing first function `u` in Integration by Parts?
+Tiny Brain: Recall `integral u dv = u*v - integral v du` and rank `u` by `L`ogarithmic, `I`nverse trig, `A`lgebraic, `T`rigonometric, `E`xponential (`LIATE`)! Putting `ln(x)` or `x^n` as `u` reduces complexity or clears logs cleanly on the first step.
+
+Human: State the standard formula and trick for `integral e^x * [f(x) + f'(x)] dx`.
+Tiny Brain: Recognizing derivative `f'(x)` paired beside `f(x)` inside `integral e^x * [f(x) + f'(x)] dx` gives exact instant answer `e^x * f(x) + C`! Verify quickly by differentiating `e^x * f(x)` with product rule.
+
+Human: How do you find the area enclosed between two intersecting curves `y = f(x)` and `y = g(x)`?
+Tiny Brain: First equate `f(x) = g(x)` to locate intersection abscissas `x = a` and `x = b`, then integrate absolute vertical strip height `integral_a^b |f(x) - g(x)| dx` (`upper minus lower`)! Splitting intervals at any interior crossings prevents positive and negative loops from canceling.
+
+Human: Distinguish order vs degree of an ordinary differential equation.
+Tiny Brain: Order equals the highest derivative present (`y'' -> order 2`), whereas degree equals the positive integer power of that highest derivative ONLY after clearing fractional powers, radicals, or trig wrappers around derivatives (`sin(y')` leaves degree undefined!).
+
+Human: How do you recognize and solve a First-Order Linear Differential Equation?
+Tiny Brain: Rewrite the equation cleanly in standard form `dy/dx + P(x)*y = Q(x)`, compute Integrating Factor `IF = e^(integral P(x) dx)`, and multiply through to obtain instant exact solution `y * IF = integral Q(x) * IF dx + C`!
+
+Human: When does substitution `y = v*x` solve a differential equation effortlessly?
+Tiny Brain: Whenever right-hand side `dy/dx = f(x, y)` stays homogeneous of degree zero (`f(k*x, k*y) = f(x, y)`, every numerator/denominator term shares matching total degree), setting `y = v*x` and `dy/dx = v + x*(dv/dx)` separates variables `v` and `x` immediately!
+
+Human: State dot and cross product tests for perpendicular and parallel vectors.
+Tiny Brain: Two non-zero vectors `a` and `b` are perpendicular iff `a . b = 0`, and parallel iff `a x b = 0` (`equivalently a = lambda * b`). Magnitude `|a x b|` equals area of the spanned parallelogram (`1/2 |a x b|` gives triangle area).
+
+Human: What is Scalar Triple Product `[a b c]` geometrically and algebraically?
+Tiny Brain: Evaluated via `3x3` coordinate determinant `a . (b x c)`, scalar triple product equals signed volume of the parallelepiped edged by `a, b, c` (`divide by 6 for tetrahedron`)! Consequently, `[a b c] = 0` tests cleanly whether three vectors lie coplanar.
+
+Human: How do Direction Cosines `(l, m, n)` satisfy `l^2 + m^2 + n^2 = 1`?
+Tiny Brain: Defining `l = cos(alpha), m = cos(beta), n = cos(gamma)` as cosines of a line's angles against `X, Y, Z` axes yields components of a unit direction vector! Therefore `l^2 + m^2 + n^2 = 1` always holds identically, whereas proportional Direction Ratios `(a, b, c)` need normalization by `sqrt(a^2+b^2+c^2)`.
+
+Human: How do you find the shortest distance between two skew lines in `3D`?
+Tiny Brain: Given lines `r = a1 + lambda*b1` and `r = a2 + mu*b2`, project connecting vector `(a2 - a1)` onto their shared normal `b1 x b2` (`d = |(a2 - a1) . (b1 x b2)| / |b1 x b2|`)! If skew lines happen to intersect cleanly, numerator drops to `0`.
+
+Human: Write the perpendicular distance from point `(x1, y1, z1)` to plane `Ax + By + Cz + D = 0`.
+Tiny Brain: Substitute point coordinates directly into the plane equation over normal vector magnitude: `d = |A*x1 + B*y1 + C*z1 + D| / sqrt(A^2 + B^2 + C^2)`. For two parallel planes `Ax+By+Cz+D1=0` and `+D2=0`, separation equals `|D1 - D2| / sqrt(A^2 + B^2 + C^2)`.
+
+Human: How do you find equation of the line of intersection of two planes `P1 = 0` and `P2 = 0`?
+Tiny Brain: Because the shared intersection line sits perpendicular to both plane normals `n1` and `n2`, its direction vector is immediately `n1 x n2`! Setting `z = 0` (or `y = 0`) solves two linear equations to pinpoint one point `(x0, y0, 0)` on the line.
+
+Human: What is the Corner Point Method in `Class 12` Linear Programming?
+Tiny Brain: Linear objective `Z = a*x + b*y` over linear half-plane constraints always attains extrema at vertices (`corner points`) of the shaded feasible convex polygon! Evaluate `Z` at every corner; for unbounded regions, verify `Z > M` (or `< m`) shares zero open overlap with the feasible zone.
+
+Human: State Bayes' Theorem clearly for reverse probability updates (`post-test likelihood`).
+Tiny Brain: Given partition hypotheses `E_1, ..., E_n` and observed evidence `A`, posterior probability equals `P(E_i | A) = [P(E_i)*P(A | E_i)] / sum_j P(E_j)*P(A | E_j)`. It cleanly weights prior likelihood by how well each hypothesis explains new evidence!
+
+Human: Contrast Conditional Probability `P(A|B)` with Independent Events `P(A intersect B)`.
+Tiny Brain: Conditional probability narrows sample space to `B` (`P(A|B) = P(A intersect B) / P(B)`). Events `A` and `B` are statistically independent iff knowing `B` adds zero information (`P(A|B) = P(A)`, so `P(A intersect B) = P(A)*P(B)`)  -  totally distinct from mutually exclusive (`disjoint`) events!
+
+Human: When does Binomial Distribution `B(n, p)` apply and what are its mean and variance?
+Tiny Brain: Repeat `n` independent Bernoulli yes/no trials with fixed success chance `p` (`with replacement`); `P(X = k) = nCk * p^k * (1-p)^(n-k)`. Mean equals `n*p`, variance equals `n*p*(1-p)`, and variance strictly stays smaller than mean!
+
+Human: How do Vieta's Formulas link polynomial roots directly to coefficients?
+Tiny Brain: For quadratic `ax^2 + bx + c = 0`, root sum equals `-b/a` and root product equals `c/a`. In general degree-`n` polynomials, alternating ratios `(-1)^k * a_{n-k} / a_n` give exact symmetric sums taken `k` roots at a time without ever factoring roots!
+
+Human: What is the Nature of Roots test (`Discriminant D = b^2 - 4ac`) for real quadratics?
+Tiny Brain: `D > 0` yields two distinct real roots (`crossing x-axis twice`), `D = 0` yields one repeated tangent root (`vertex touches x-axis`), and `D < 0` yields conjugate complex roots! Additionally, integer-coefficient quadratics keep irrational roots `p + sqrt(q)` strictly paired as conjugates.
+
+Human: How does De Moivre's Theorem simplify `(cos theta + i sin theta)^n` and `n`-th roots of unity?
+Tiny Brain: Writing `z = r*(cos theta + i sin theta) = r*e^(i*theta)` multiplies angles directly (`(r*e^(i*theta))^n = r^n * (cos n*theta + i sin n*theta)`)! The `n`-th roots of unity form vertices of a regular `n`-gon on the unit circle summing identically to zero (`1 + omega + ... + omega^(n-1) = 0`).
+
+Human: Relate Arithmetic (`AM`), Geometric (`GM`), and Harmonic (`HM`) means of positive numbers.
+Tiny Brain: For positive reals, `AM >= GM >= HM` always holds (`equality iff all terms match`) and `GM^2 = AM * HM` for two numbers! Specifically `AM = (a+b)/2 >= sqrt(ab) = GM >= 2ab/(a+b) = HM`, solving quick inequality minima without calculus.
+
+Human: How do you sum Arithmetico-Geometric Progressions (`AGP`) in 3 lines?
+Tiny Brain: Write `S = sum (a + k*d)*r^k`, multiply every term by common ratio `r` shifted one column right, and subtract `S - r*S`! All middle differences collapse into one clean geometric series summed directly by `a*(1 - r^n)/(1 - r)`.
+
+Human: Explain the difference between Permutation `nPr` and Combination `nCr` quickly.
+Tiny Brain: Combination `nCr = n! / (r! (n-r)!)` selects unordered groups (`committee of 3 out of 10`), whereas Permutation `nPr = n! / (n-r)!` picks AND orders positions (`president, VP, secretary`). Divide ordered sequences by `r!` whenever arrangement order stops mattering!
+
+Human: What is Stars and Bars (`Beggar's Method`) for distributing identical items into distinct boxes?
+Tiny Brain: Number of non-negative integer solutions `x_1 + ... + x_r = n` equals `(n + r - 1) C (r - 1)` because you arrange `n` identical stars and `r - 1` divider bars! Requiring every box receive at least one item simply pre-allocates `1` each (`(n - 1) C (r - 1)`).
+
+Human: How do you find the greatest term or middle term in Binomial expansion `(a + b)^n`?
+Tiny Brain: For integer `n`, even powers hold one middle term `T_{n/2 + 1}` while odd powers hold two equal-coefficient middle terms `(n+1)/2` and `(n+3)/2`. General ratio `|T_{r+1} / T_r| >= 1` pinpoints numerically largest term for specific `a` and `b` values!
+
+Human: State condition for three points or line `y = mx + c` to touch circle `x^2 + y^2 = r^2`.
+Tiny Brain: Line `y = mx + c` is strictly tangent to circle `x^2 + y^2 = r^2` iff perpendicular distance from center `(0, 0)` equals radius `r`, giving `c = +- r * sqrt(1 + m^2)`! Any smaller `|c|` cuts a chord while larger misses completely.
+
+Human: Compare Eccentricity `e` across Circle, Ellipse, Parabola, and Hyperbola.
+Tiny Brain: Conic eccentricity `e = PF / PM` measures shape flatness cleanly: `e = 0` forms a Circle, `0 < e < 1` forms a closed Ellipse, `e = 1` defines a Parabola, and `e > 1` opens out into two-branched Hyperbola (`e = sqrt(2)` for rectangular `x^2 - y^2 = a^2`).
+
+Human: Write tangent condition `T = 0`, chord of contact `T = 0`, and midpoint chord `T = S1` rules.
+Tiny Brain: Replacing `x^2 -> x*x1`, `y^2 -> y*y1`, and `2x -> x+x1` generates expression `T` from quadratic conic `S = 0`! Setting `T = 0` gives the tangent AT curve point `(x1, y1)` OR chord of contact FROM outside `(x1, y1)`, while `T = S1` yields a chord bisected right at interior `(x1, y1)`!
+
+Human: How does Reflection Property of Parabolas, Ellipses, and Hyperbolas work?
+Tiny Brain: Parallel rays hitting a parabolic dish bounce straight through its single focus (`satellite dishes`), rays launched from one elliptical focus bounce strictly onto the other focus (`whispering galleries`), and hyperbola rays aim outward directly from the second focus (`Cassegrain telescopes`)!
+
+Human: Distinguish Section Formula (`Internal vs External`) in coordinate geometry.
+Tiny Brain: Point `P` dividing segment `AB` in ratio `m:n` internally places at `(m*B + n*A) / (m + n)` (`weighted closer to B if m > n`). Dividing externally flips the sign (`(m*B - n*A) / (m - n)`), landing collinear outside segment `AB`!
+
+Human: How do you test if two points lie on the same vs opposite sides of line `ax + by + c = 0`?
+Tiny Brain: Plug coordinates `(x1, y1)` and `(x2, y2)` into `L(x, y) = ax + by + c`! Matching signs (`L1 * L2 > 0`) confirm both points lie on the same half-plane side, while opposite signs (`L1 * L2 < 0`) confirm the line cuts strictly between them.
+
+Human: State the standard Squeeze (`Sandwich`) Theorem and one famous trig limit it proves.
+Tiny Brain: If `g(x) <= f(x) <= h(x)` near `a` and both outer functions converge to identical limit `L`, `f(x)` is squeezed into `L` too! Bounding sector triangles (`cos x < sin(x)/x < 1`) uses this directly to prove `lim_{x->0} sin(x)/x = 1`.
+
+Human: When is L'Hopital's Rule legal and when can blind application fail?
+Tiny Brain: Differentiate numerator and denominator separately ONLY on true `0/0` or `infinity/infinity` indeterminate forms where `g'(x) != 0` near limit `a` (`always verify form first!`). It loops endlessly on `sqrt(x^2 + 1) / x` at infinity where algebra (`divide by x`) solves instantly!
+
+Human: What are the three crucial checks for continuity vs differentiability at corner points like `|x|`?
+Tiny Brain: Continuity at `c` requires Left-hand limit `=` Right-hand limit `= f(c)` (`no holes or jumps`). Differentiability additionally demands Left derivative `=` Right derivative (`smooth curve with zero sharp kinks`)  -  every differentiable function is continuous, while `|x|` is continuous at `0` yet non-differentiable!
+
+Human: How do you find area bounded between parabola `y^2 = 4ax` and its latus rectum `x = a`?
+Tiny Brain: Exploiting vertical symmetry across the x-axis doubles upper half area: `2 * integral_0^a 2*sqrt(a*x) dx = (8/3) * a^2`! Always check axis symmetry before integrating conics to halve algebra work cleanly.
+
+Human: What is the difference between Family of Curves `y = mx + c` (`2` parameters) vs its differential equation order?
+Tiny Brain: Eliminating `k` truly independent arbitrary constants by repeated differentiation always yields an Ordinary Differential Equation of exact order `k`! Count independent constants carefully (`c1*e^(x+c2) = (c1*e^c2)*e^x` carries only `1` true parameter, giving order `1`!).
+
+Human: How do you compute standard deviation quickly using assumed mean shift `d_i = x_i - A`?
+Tiny Brain: Variance measures spread around the mean, so shifting all readings uniformly by constant `-A` leaves variance and standard deviation completely unchanged (`Var(x - A) = Var(x)`)! Scaling every number by constant `k`, however, scales standard deviation by `|k|` and variance by `k^2`.
+
+Human: What does Skew-Symmetric matrix (`A^T = -A`) force on its diagonal entries and odd-order determinant?
+Tiny Brain: Since `a_ii = -a_ii`, every main-diagonal entry of a real skew-symmetric matrix MUST equal `0`! Moreover, taking determinant of odd-order `n` (`3x3, 5x5`) yields `det(A) = det(A^T) = (-1)^n * det(A) = -det(A)`, forcing `det(A) = 0` always!
+
+Human: When does `AB = BA` fail for matrices and what does `(AB)^T` equal?
+Tiny Brain: Matrix multiplication is generally non-commutative (`AB != BA`) because row-by-column dot products order transforms sequentially! Transpose and Inverse reverse order (`socks-and-shoes rule`): `(AB)^T = B^T * A^T` and `(AB)^(-1) = B^(-1) * A^(-1)`.
+
+Human: How do you quickly invert or find powers of diagonalizable `2x2` matrices using Cayley-Hamilton?
+Tiny Brain: Every square matrix satisfies its own characteristic equation `det(A - lambda*I) = 0`! For `2x2` matrix `A`, `A^2 - trace(A)*A + det(A)*I = 0` immediately lets you rewrite `A^(-1) = (trace*I - A) / det(A)` or shrink `A^10` cleanly!
+
+Human: Explain the subtle difference between Variance `sigma^2` and Mean Deviation about Mean.
+Tiny Brain: Mean Deviation averages absolute gaps `sum |x_i - x_bar| / n`, staying insensitive to extreme outliers though awkward in calculus due to sharp corners. Variance squares gaps `sum (x_i - x_bar)^2 / n`, penalizing outliers heavily while remaining smooth and mathematically tractable!
+
+Human: How do you compute distance of a point `(x0, y0)` from line `ax + by + c = 0` measured along slope `m`?
+Tiny Brain: Never blindly plug perpendicular distance formula when an oblique line direction is specified! Write parametric line coordinates `(x0 + r*cos theta, y0 + r*sin theta)` using `tan theta = m`, substitute straight into `ax + by + c = 0`, and solve directly for distance `|r|`.
+
+Human: What is the Homogenization trick for finding angle between lines joining origin to curve intersections?
+Tiny Brain: To find the pair of straight lines connecting `(0, 0)` to where line `lx + my = n` cuts conic `ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0`, multiply linear `gx, fy` terms by `(lx + my)/n` and constant `c` by `((lx + my)/n)^2`! Zeroing degree-2 coefficients cleanly checks perpendicularity (`coeff(x^2) + coeff(y^2) = 0`).
+
+Human: How do you test whether `3` points `(x1, y1), (x2, y2), (x3, y3)` are collinear cleanly?
+Tiny Brain: Either check matching slope `(y2 - y1)/(x2 - x1) = (y3 - y2)/(x3 - x2)` (watching vertical divide-by-zero!), OR verify signed triangle determinant area `(1/2)*det = 0`! Determinants cleanly catch vertical lines without division errors.
+
+Human: State the Reflection / Image formula of point `(x1, y1)` across line `ax + by + c = 0`.
+Tiny Brain: Both Foot of Perpendicular `(x, y)` and Mirror Image `(x', y')` follow one tidy ratio formula: `(x - x1)/a = (y - y1)/b = -k * (a*x1 + b*y1 + c) / (a^2 + b^2)`, using `k = 1` for Foot and `k = 2` for Image!
+
+Human: What is Radical Axis of two circles `S1 = 0` and `S2 = 0`?
+Tiny Brain: Setting equal tangent lengths from moving point `P` (`sqrt(S1) = sqrt(S2)`) subtracts equations (`S1 - S2 = 0`, matching `x^2 + y^2` coefficients first!) into a straight line strictly perpendicular to the line joining circle centers! When two circles intersect, Radical Axis is their shared common chord.
+
+Human: Compare `Number of Tangents` from point `(x1, y1)` based on Power of Point `S1`.
+Tiny Brain: For unit-leading circle `S(x, y) = 0`, evaluate `S1 = S(x1, y1)`: `S1 > 0` puts point outside (`two real tangents` of length `sqrt(S1)`), `S1 = 0` puts it right on the rim (`one tangent`), and `S1 < 0` puts it strictly inside (`zero real tangents`).
+
+Human: How do you tell an Ellipse (`x^2/a^2 + y^2/b^2 = 1`) horizontal major axis from vertical?
+Tiny Brain: Compare denominators directly: whichever denominator (`x^2` vs `y^2`) is larger defines the major axis direction! Foci sit along the major axis at distance `c = sqrt(|a^2 - b^2|)` from center, keeping focal sum `PF1 + PF2 = 2*major_semi_axis` constant.
+
+Human: Explain Asymptotes and Eccentricity of a Conjugate Hyperbola (`x^2/a^2 - y^2/b^2 = -1`).
+Tiny Brain: Hyperbola `x^2/a^2 - y^2/b^2 = 1` and its conjugate `x^2/a^2 - y^2/b^2 = -1` share exact identical asymptote lines `y = +- (b/a)*x`! Their eccentricities satisfy the neat harmonic link `1 / e1^2 + 1 / e2^2 = 1`.
+
+Human: How do you find Domain of composite functions involving square roots, logs, and denominators?
+Tiny Brain: Intersect every domain rule simultaneously: expressions under even roots (`sqrt(g)`) need `g >= 0`, denominators need `h != 0`, and logarithms `log_b(u)` require argument `u > 0` alongside positive base `b > 0, b != 1`!
+
+Human: How do Odd and Even functions simplify definite integrals over symmetric interval `[-a, a]`?
+Tiny Brain: If `f(-x) = -f(x)` (`Odd` like `sin x, x^3`), symmetric areas cancel completely (`integral_{-a}^a f(x) dx = 0`)! If `f(-x) = f(x)` (`Even` like `cos x, x^2`), simply double the right half (`2 * integral_0^a f(x) dx`).
+
+Human: State Leibniz's Rule for differentiating a definite integral with variable limits.
+Tiny Brain: `d/dx [integral_{g(x)}^{h(x)} f(t) dt] = f(h(x)) * h'(x) - f(g(x)) * g'(x)`! Plug upper limit inside integrand multiplied by upper derivative, then subtract lower limit plugged in multiplied by lower derivative (`valid directly when f ignores x`).
+
+Human: When does an improper integral `integral_1^infinity (1 / x^p) dx` converge (`p-test`)?
+Tiny Brain: By direct antiderivative `x^(1-p)/(1-p)`, area toward infinity converges to finite `1/(p - 1)` ONLY when exponent `p > 1` (`like 1/x^2`)! At boundary `p = 1` (`1/x`) or `p < 1`, tail diverges to infinity via `ln(x)`.
+
+Human: How does `a cos(x) + b sin(x)` simplify directly to find maximum and minimum values?
+Tiny Brain: Factoring out `R = sqrt(a^2 + b^2)` turns `a cos(x) + b sin(x)` into single cosine/sine `R * sin(x + alpha)`, locking global range strictly inside `[-sqrt(a^2+b^2), +sqrt(a^2+b^2)]` instantly!
+
+Human: What is the Triangle Inequality in Complex Numbers (`|z1 + z2|`) visually on Argand Plane?
+Tiny Brain: Representing `z1` and `z2` as head-to-tail vectors shows `||z1| - |z2|| <= |z1 + z2| <= |z1| + |z2|` (`third triangle edge stays shorter than sum and longer than difference of other two`)! Maximum `|z1 + z2|` hits when vectors align (`arg(z1) = arg(z2)`).
+
+Human: How do you interpret `|z - z0| = r` vs `arg((z - z1)/(z - z2)) = pi/2` geometrically?
+Tiny Brain: `|z - z0| = r` traces a circle centered at `z0` of radius `r`, while `|z - z1| = |z - z2|` traces their perpendicular bisector line! Setting angle difference `arg((z - z1)/(z - z2)) = +- pi/2` traces a circle with segment `z1 z2` as diameter (`Thales' semicircle`).
+
+Human: What is the `n` factorial trailing-zeros (`Legendre Formula`) trick in number theory?
+Tiny Brain: Every trailing zero needs factor `10 = 2 * 5`, and `5` is always scarcer than `2` inside `n!`! Sum integer quotients `floor(n/5) + floor(n/25) + floor(n/125) + ...` to count exact trailing zeros of `100!` (`24` zeros) in five seconds!
+
+Human: How does Pigeonhole Principle guarantee collisions or remainder repeats immediately?
+Tiny Brain: Placing `n + 1` pigeons into `n` boxes guarantees at least one box contains `2` or more pigeons! For example, picking `n + 1` integers guarantees two share identical remainder mod `n`, making their difference strictly divisible by `n`.
+
+Human: Distinguish Inclusion-Exclusion Principle for `2` vs `3` overlapping sets cleanly.
+Tiny Brain: Subtract single overlaps added twice (`|A U B| = |A| + |B| - |A intersect B|`). For three sets, subtract pairwise intersections and add back triple core `|A intersect B intersect C|` (`sum singles - sum pairs + triple`), avoiding overcounting cyclic loops!
+
+Human: How do you test independence of three vectors or rank of a `3x3` matrix rapidly?
+Tiny Brain: Compute `3x3` determinant: non-zero proves full rank `3` (`linearly independent basis`). If determinant equals `0`, scan `2x2` minors (`nonzero => rank 2 planar`) down to non-zero entries (`rank 1 line`).
+
+Human: What is Cramer's Rule condition and why do numerical solvers avoid it for big `N`?
+Tiny Brain: For invertible `n x n` system `Ax = b`, Cramer expresses each unknown `x_i = det(A_i) / det(A)` directly via replacing column `i` with `b`. Because computing `n + 1` determinants costs `O(n!)` or heavy LU passes, Gaussian elimination wins decisively above `3x3`.
+
+Human: How do you solve modular linear recurrence `x_{n+1} = a*x_n + b` or `Fibonacci` rapidly with `2x2` matrices?
+Tiny Brain: Expressing `[F_{n+1}, F_n]^T = [[1, 1], [1, 0]]^n * [1, 0]^T` transforms sequential step loops into `2x2` Binary Matrix Exponentiation (`O(log n)` time), computing `F_{10^18} mod 10^9+7` in just `60` tiny matrix multiplications!
+
+Human: State the Binomial Approximation `(1 + x)^n ~ 1 + n*x` and when it stays safe.
+Tiny Brain: Whenever `|x| << 1` (`tiny fraction`) and `n*x` remains small, `(1 + x)^n` linearizes cleanly to `1 + n*x` even for negative or fractional `n` (`like 1/sqrt(1+x) ~ 1 - x/2`)! Physics error propagation relies on this rule constantly.
+
+Human: Why is `ln(1 + x)` Taylor series valid only on `(-1, 1]` while `e^x` converges everywhere?
+Tiny Brain: Logarithm hits a branch singularity at `x = -1` (`ln 0 = -infinity`), capping power series convergence radius strictly at `|x| <= 1` (`Ratio Test`). Entire exponential `e^x = sum x^n / n!` has zero complex singularities anywhere, giving infinite convergence radius!
+
+Human: How do you compute angle between two curves `y = f(x)` and `y = g(x)` at intersection `(x0, y0)`?
+Tiny Brain: Find tangent slopes `m1 = f'(x0)` and `m2 = g'(x0)` at their crossing point `(x0, y0)`, then apply `tan(theta) = |(m1 - m2) / (1 + m1*m2)|`! Orthogonal intersection holds whenever `m1 * m2 = -1` (`or one vertical / one horizontal`).
+
+Human: What is the geometric interpretation of `integral f^(-1)(y) dy` in Class 12 JEE integrals?
+Tiny Brain: Integrating inverse function `f^(-1)` along `y` adds up the complementary rectangle area above curve `y = f(x)`! Consequently, `integral_a^b f(x) dx + integral_{f(a)}^{f(b)} f^(-1)(y) dy = b*f(b) - a*f(a)` (`L-shaped rectangle minus inner`)!
+
+Human: Distinguish Sample Mean/Variance (`divide by n-1`) from Population Variance (`divide by n`).
+Tiny Brain: True population variance divides squared deviations from exact mean `mu` by `N`. Because a finite sample mean `x_bar` already sits closer to its own sample points than `mu` does, dividing sample variance by `n - 1` (`Bessel's correction`) restores an unbiased estimator!
+
+Human: How does Chebyshev's Inequality bound outliers without assuming Normal Bell Curve?
+Tiny Brain: For ANY probability distribution with finite variance `sigma^2`, at least `1 - 1/k^2` fraction of data lies strictly within `k` standard deviations of mean (`<= 1/4` outside `2*sigma`, `<= 1/9` outside `3*sigma`)  -  far looser than Normal `99.7%` yet universally ironclad!
+
+Human: Why does multiplying every term of a Geometric Progression by `r` or inverting every term stay a GP?
+Tiny Brain: Inverting GP `a, ar, ar^2` produces `1/a, (1/a)*(1/r), (1/a)*(1/r)^2`, keeping constant ratio `1/r` intact! Taking positive logarithms (`log a + k*log r`) converts any positive GP cleanly into an Arithmetic Progression!
+
+Human: How do you count total onto (`surjective`) functions from set size `m` onto set size `n`?
+Tiny Brain: Applying Inclusion-Exclusion subtracts functions missing `>=1` codomain targets: `sum_{k=0}^n (-1)^k * nCk * (n - k)^m`! Notice `m < n` always yields `0` onto maps by Pigeonhole Principle.
+
+Human: State the quick rule for partial fractions when denominator holds repeated or irreducible quadratic factors.
+Tiny Brain: Linear factor `(x - a)^k` gets `k` separate numerators `A_1/(x-a) + ... + A_k/(x-a)^k`, while unfactorable quadratic `(x^2 + bx + c)` requires linear numerator `(Px + Q)/(x^2 + bx + c)`! Always long-divide first if numerator degree `>=` denominator degree.
+
+Human: What is Descartes' Rule of Signs for counting maximum positive and negative real roots?
+Tiny Brain: Count adjacent sign flips among non-zero coefficients of `P(x)` (`maximum positive roots`, minus even `2k` for conjugate complex pairs), and repeat on `P(-x)` for maximum negative real roots! Combined with `P(0) = 0`, it pins root counts tightly.
+
+Human: How does `Area under Velocity-Time graph` differ from `Distance` vs `Displacement`?
+Tiny Brain: Signed integral `integral v(t) dt` adds forward area minus backward area to give net Displacement (`change in position`), whereas integrating magnitude `integral |v(t)| dt` keeps all intervals positive to give total Distance traveled!
+
+Human: Explain why Variance of independent random variable sum `Var(X - Y) = Var(X) + Var(Y)` ADDS instead of subtracting!
+Tiny Brain: Variance scales with constant squares (`Var(aX + bY) = a^2*Var(X) + b^2*Var(Y)` when independent), so `(-1)^2 = +1`! Subtracting two independent noisy measurements makes total uncertainty BIGGER (`never smaller`) because independent errors can reinforce each other.
+
+Human: How do you find equation of plane passing through line intersection `P1 + lambda*P2 = 0` and external point?
+Tiny Brain: Parameterize the entire pencil of planes sharing that intersection line as `P1 + lambda*P2 = 0` (`single scalar unknown lambda`), plug the external point `(x0, y0, z0)` directly to solve `lambda`, and substitute back cleanly!
+
+Human: State the Orthogonal Projection vector formula of `a` along vs perpendicular to `b`.
+Tiny Brain: Parallel shadow of `a` along unit direction `b_hat` equals `((a . b) / |b|^2) * b`, while the perpendicular component sitting orthogonal to `b` equals `a - projection`! Notice checking `(a - proj) . b == 0` verifies zero error instantly.
+
+Human: How does Law of Total Probability split messy events cleanly before Bayes updates?
+Tiny Brain: Whenever sample space splits into mutually exclusive exhaustive cases `B_1, B_2, ..., B_k`, total chance `P(A) = sum_i P(B_i) * P(A | B_i)` weights each scenario's path separately! This denominator forms the exact normalizing constant of Bayes' Theorem.
+
+Human: Distinguish Local Extrema from Global Extrema on a closed bounded interval `[a, b]`.
+Tiny Brain: Continuous functions on closed `[a, b]` ALWAYS reach absolute max and min (`Extreme Value Theorem`) either at interior critical points (`f'=0` or `f'` undefined) OR right at boundary endpoints `x=a` and `x=b`! Compare values across all candidates  -  never forget endpoints!
+
+Human: How do you spot Symmetric vs Skew-Symmetric decomposition of any square matrix `A`?
+Tiny Brain: Every square matrix `A` splits uniquely into symmetric `(1/2)*(A + A^T)` plus skew-symmetric `(1/2)*(A - A^T)` halves! Simply check transposing each piece (`+` and `-`) to verify uniqueness immediately.
+
+Human: What is an Idempotent matrix (`A^2 = A`) vs Orthogonal matrix (`A^T * A = I`)?
+Tiny Brain: Orthogonal matrices preserve vector lengths and angles (`det = +-1`, inverse is simply `A^T`, like rotations/reflections)! Idempotent matrices (`A^2 = A`) act as projection operators whose eigenvalues equal strictly `0` or `1`.
+
+Human: Explain how Homogeneous linear system `AX = 0` differs from `AX = B` (`non-zero B`).
+Tiny Brain: `AX = 0` is ALWAYS consistent because trivial `X = 0` works every time (`det(A) != 0` forces `X = 0` uniquely; `det(A) = 0` yields infinitely many non-trivial solutions)! Only non-homogeneous `AX = B` can ever be strictly inconsistent (`0` solutions).
+
+Human: How does `sin(x)/x` vs `tan(x)/x` behave for tiny radian angles in Class 11-12 physics/maths?
+Tiny Brain: Near `0`, Maclaurin expansions give `sin(x) ~ x - x^3/6`, `tan(x) ~ x + x^3/3`, and `cos(x) ~ 1 - x^2/2` (`strictly in radians, NOT degrees`)! Remembering second-order `x^2` and `x^3` terms prevents catastrophic `0/0` cancellations when L'Hopital gets clumsy.
+
+Human: What happens when integrating rational function `(x^2 + 1) / (x^4 + 1)`?
+Tiny Brain: Divide both numerator and denominator by `x^2` to expose `(1 + 1/x^2) / (x^2 + 1/x^2)`! Substituting `u = x - 1/x` turns numerator straight into `du` and denominator into `u^2 + 2`, yielding `(1/sqrt(2)) * arctan((x - 1/x)/sqrt(2))` cleanly!
+
+Human: How do you find absolute maximum & minimum of `|z|` cleanly when `|z - (3 + 4i)| <= 2` (`complex triangle`)?
+Tiny Brain: Notice `|z - z0| <= r` defines a closed disk centered at `(3, 4)` (`distance 5 from origin`) of radius `2`! By Triangle Inequality, minimum `|z|` sits along the ray facing origin (`|5 - 2| = 3`) and maximum `|z|` sits straight opposite (`5 + 2 = 7`)!
+
+Human: Explain why `Cube Roots of Unity (1, omega, omega^2)` turn giant cyclic powers trivial!
+Tiny Brain: Since `omega^3 = 1` and `1 + omega + omega^2 = 0`, any complex power `omega^n` reduces instantly to `omega^(n mod 3)` (`just checking remainder mod 3`)! Furthermore, `(a + b*omega + c*omega^2)` squares/factors symmetrically (`x^3 - 1 = (x-1)(x-omega)(x-omega^2)`).
+
+Human: How do you quickly compute Argument `arg(z)` in ALL four quadrants without `arctan(y/x)` sign bugs?
+Tiny Brain: Never stop blindly at `theta = arctan(y/x)`! Compute positive acute reference `alpha = arctan(|y/x|)` first, then place properly inside Quadrant I (`+alpha`), Quadrant II (`pi - alpha`), Quadrant III (`-(pi - alpha)`), or Quadrant IV (`-alpha`) cleanly matching `(-pi, pi]`!
+
+Human: What is Rotation Theorem (`Coni Method`) for rotating complex segment `z2 - z1` around `z1`?
+Tiny Brain: Rotating vector `(z2 - z1)` counter-clockwise by angle `theta` and scaling length `|z3 - z1| / |z2 - z1|` writes simply `(z3 - z1) / (z2 - z1) = (|z3 - z1| / |z2 - z1|) * e^(i*theta)`! Setting `theta = pi/3` (`length 1`) locates equilateral triangle third vertices in two seconds!
+
+Human: State the **Algebraic Condition** for equation `ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0` to represent Pair of Straight Lines!
+Tiny Brain: Second-degree equation represents two straight lines iff determinant `abc + 2fgh - af^2 - bg^2 - ch^2 = 0` (`3x3` symmetric matrix `[[a,h,g],[h,b,f],[g,f,c]]` det vanishes) AND real intersection check `h^2 >= ab` holds! Angle between lines satisfies `tan(theta) = 2*sqrt(h^2 - ab) / |a + b|`.
+
+Human: How do you recognize quickly whether a `2nd`-degree curve is Circle, Parabola, Ellipse, or Hyperbola?
+Tiny Brain: With determinant `Delta != 0`: check quadratic `h^2 - ab` (`< 0` closed Ellipse  -  Circle when `a=b, h=0`; `= 0` Parabola; `> 0` Hyperbola  -  Rectangular Hyperbola when `a + b = 0`)! Always verify `Delta != 0` first so degenerate crossing lines don't fool you!
+
+Human: How does **Director Circle** apply to Circle, Ellipse, and Hyperbola tangents cleanly?
+Tiny Brain: Locus of perpendicular tangent intersections around any central conic is its concentric **Director Circle**! For circle `x^2+y^2=r^2` it is `x^2+y^2 = 2r^2`, for ellipse `x^2/a^2+y^2/b^2=1` it is `x^2+y^2 = a^2 + b^2`, and for hyperbola (`a > b`) it shrinks to `x^2 + y^2 = a^2 - b^2`!
+
+Human: State **Parametric Coordinates** & **Normal Foot Chord** rules for Standard Parabola `y^2 = 4ax` (`t` parameter)!
+Tiny Brain: Point `(a*t^2, 2*a*t)` smoothly sweeps `y^2 = 4ax`: chord linking `t1, t2` passes focal `(a, 0)` iff **`t1 * t2 = -1`**! Tangent slope equals `1/t` (`t*y = x + a*t^2`), while Normal at `t1` cuts curve again at `t2 = -t1 - 2/t1` (`never passing two perpendicular normals on same branch unless t^2=2`).
+
+Human: How do you find **Shortest Distance** between two non-intersecting curves `y = f(x)` and line/circle?
+Tiny Brain: Shortest segment joining two smooth disjoint curves ALWAYS runs strictly **along their shared Common Normal**! Therefore simply match curve tangent slope `dy/dx` parallel to the given line's slope (or draw radial normal straight through the circle center) cleanly!
+
+Human: Compare **Auxiliary Circle (`x^2 + y^2 = a^2`)** & **Eccentric Angle `phi`** for Ellipse `x^2/a^2 + y^2/b^2 = 1`!
+Tiny Brain: Parameterizing ellipse points as **`(a cos phi, b sin phi)`** lifts vertical height cleanly off the circumscribed Auxiliary Circle (`(a cos phi, a sin phi)` -> true geometric angle `phi`, NOT polar angle `theta`)! Tangents from focus hit tangent feet directly onto the Auxiliary Circle every single time!
+
+Human: What are the **Four Concyclic Points** condition on Parabola `y^2 = 4ax` (`sum of parameters`)?
+Tiny Brain: Whenever a circle cuts parabola `y^2 = 4ax` at four points with parameters `t1, t2, t3, t4`, algebraic expansion forces `y^3` vanish -> **`t1 + t2 + t3 + t4 = 0` ALWAYS**! Similarly on Rectangular Hyperbola `x*y = c^2` (`c t, c/t`), orthocenter of ANY inscribed triangle sits right back ON the hyperbola (`-c/t1t2t3`)!
+
+Human: State the **Euler Line** relationship (`Centroid G`, `Circumcenter O`, `Orthocenter H`) for ANY triangle!
+Tiny Brain: In EVERY non-equilateral triangle, Orthocenter `H`, Centroid `G`, and Circumcenter `O` stay strictly collinear with **`G` dividing `HO` internally in exact `2 : 1` ratio (`HG = 2 * GO`)**! Vectorially setting origin at Circumcenter gives instant formula **`H = A + B + C`** (`meanwhile Nine-Point center bisects HO`)!
+
+Human: Relate **Inradius (`r`)**, **Area (`Delta`)**, **Semiperimeter (`s`)**, and **Circumradius (`R`)** of a triangle cleanly!
+Tiny Brain: Triangle Area equals `Delta = r * s = (a*b*c) / (4*R) = (1/2)*a*b*sin(C)`! By Sine Rule `a/sin(A) = b/sin(B) = c/sin(C) = 2R`, locking `r = 4R * sin(A/2)*sin(B/2)*sin(C/2)` (`checking always R >= 2r by Euler Inequality`)!
+
+Human: Explain **Radical Center** & **Orthogonal Circles Condition (`2 g1 g2 + 2 f1 f2 = c1 + c2`)**!
+Tiny Brain: Three non-coaxial circles' pairwise Radical Axes intersect at ONE common **Radical Center** carrying equal tangent lengths to ALL three circles! Two circles intersect orthogonally (`90` deg tangents) iff Pythagoras holds on centers: `d^2 = r1^2 + r2^2` -> **`2 g1 g2 + 2 f1 f2 = c1 + c2`**!
+
+Human: How does **Coaxial System (`S + lambda L = 0`)** write ANY circle passing through intersections cleanly?
+Tiny Brain: Equation of ANY circle passing through intersection of circle `S = 0` and line `L = 0` writes instantly as **`S + lambda * L = 0`** (`single scalar parameter lambda`), or `S1 + lambda * S2 = 0` (`excluding lambda = -1`) for two circles  -  saving messy point-solving completely!
+
+Human: Compare **Binomial Coefficients Sum Rules**: alternating `nC0 - nC1 + ...`, square-sum `sum (nCk)^2`, and weighted `sum k*nCk`!
+Tiny Brain: Setting `x = 1` gives `sum nCk = 2^n`, setting `x = -1` proves EVEN-index sum equals ODD-index sum (`2^(n-1)` each)! Multiplying `(1+x)^n * (x+1)^n` compares `x^n` to prove **`sum (nCk)^2 = (2n)Cn`**, while differentiating `n*(1+x)^(n-1)` at `x=1` gives **`sum k*nCk = n * 2^(n-1)`**!
+
+Human: How do you count **Derangements `D_n`** (`no letter enters its own addressed envelope`) cleanly?
+Tiny Brain: Inclusion-Exclusion forbids fixed points: **`D_n = n! * [1 - 1/1! + 1/2! - 1/3! + ... + (-1)^n / n!]`** (`closest integer to n! / e`)! Quickly check small `n`: `D_1 = 0`, `D_2 = 1`, `D_3 = 2`, `D_4 = 9`, `D_5 = 44` (`recurrence D_n = (n-1)*(D_{n-1} + D_{n-2})`)!
+
+Human: Distinguish **Distinct vs Identical** distributions (`Balls into Boxes` 4-case cheatsheet)!
+Tiny Brain: Assigning `n` items into `r` **distinct** boxes (`none empty`): **Distinct items** yield surjective `sum (-1)^k rCk (r-k)^n` (`Stirling * r!`), **Identical items** yield Stars-and-Bars `(n-1)C(r-1)`! When **boxes are Identical** (`unordered`), sum Stirling Partition numbers `S(n, k)` or Integer Partitions `p(n)`!
+
+Human: How do you compute **Multinomial Coefficient** & largest/number of terms in `(x + y + z)^n`?
+Tiny Brain: Coefficient of `x^a * y^b * z^c` (`a+b+c = n`) equals `n! / (a! * b! * c!)`. Total distinct uncollapsable terms inside `(x_1 + ... + x_k)^n` counts non-negative exponent tuples via Stars-and-Bars: **`(n + k - 1) C (k - 1)`** (`(n+1)(n+2)/2` for trinomial `k=3`)!
+
+Human: State **Wilson's Theorem (`(p-1)! = -1 mod p`)** & **Quadratic Residue / Modulo Remainder (`mod p`)** Tricks!
+Tiny Brain: Prime `p` divides `(p - 1)! + 1` ALWAYS (`converse fails for composites except p=4`)  -  pairing each `[2..p-2]` with its distinct inverse leaves only `1` and `-1`! Meanwhile, Fermat `a^(p-1) = 1 (mod p)` slashes huge exponents `3^2025 mod 7` via `2025 mod 6` cleanly!
+
+Human: How does **Method of Differences (`T_n = V_n - V_{n-1}` Telescoping)** crush complicated series instantly?
+Tiny Brain: Whenever general denominator or product looks factorizable into consecutive arithmetic terms `k*(k+1)*(k+2)`, split **`1 / [k(k+1)(k+2)] = (1/2) * [1/(k(k+1)) - 1/((k+1)(k+2))]`**! Every interior block cancels pairwise cleanly, leaving strictly first term minus last term!
+
+Human: Explain **Cauchy-Schwarz Inequality** (`(sum a_i b_i)^2 <= (sum a_i^2)(sum b_i^2)`) trick in JEE algebra!
+Tiny Brain: Derived trivially from dot product `|a.b| <= |a||b|`, Cauchy-Schwarz bounds linear expressions under fixed squares (`max/min of ax+by+cz given x^2+y^2+z^2=R^2`), or switches to **Titu's Lemma (`sum x_i^2 / a_i >= (sum x_i)^2 / sum a_i`)** for fraction minima effortlessly!
+
+Human: When does **Rational Root Theorem** & **Remainder/Factor Theorem** crack degree-3/4 equations cleanly?
+Tiny Brain: If integer polynomial `a_n x^n + ... + a_0 = 0` holds rational root `p/q` (`gcd=1`), numerator `p` MUST divide constant `a_0` and denominator `q` MUST divide leading `a_n`! Plugging simple factor candidates (`+-1, +-2, +-1/2...`) catches one root immediately, dropping cubics cleanly to quadratics!
+
+Human: Compare **Common Roots** (`1 common root` vs `BOTH roots identical`) of two quadratics cleanly!
+Tiny Brain: If `a1 x^2 + b1 x + c1 = 0` and `a2 x^2 + b2 x + c2 = 0` share **BOTH** roots (`infinite intersections -> identical curves`), coefficients scale strictly proportional **`a1/a2 = b1/b2 = c1/c2`**! If they share **ONE** common root `alpha`, eliminate `alpha^2` first via cross-multiplication (`(c1a2 - c2a1)^2 = (b1c2 - b2c1)(a1b2 - a2b1)`).
+
+Human: How do you locate quadratic roots relative to fixed number `k` (**Location of Roots** visual method)?
+Tiny Brain: Never memorize messy isolated inequalities  -  sketch upward parabola `a > 0` visually! Both roots exceed `k` iff **`D >= 0`, vertex `-b/(2a) > k`, AND endpoint `a*f(k) > 0`**, whereas placing `k` strictly *between* both roots only requires **`a * f(k) < 0`** alone!
+
+Human: Distinguish **Trigonometric General Solutions** (`sin x = sin a`, `cos x = cos a`, `tan x = tan a`)!
+Tiny Brain: `sin(x) = sin(alpha)` allows BOTH direct and `pi`-supplement reflections (`x = n*pi + (-1)^n * alpha`), `cos(x) = cos(alpha)` mirrors symmetrically (`x = 2n*pi +- alpha`), and periodic `tan(x) = tan(alpha)` cycles every half-turn (`x = n*pi + alpha`, watching `cos x != 0` forbidden points)!
+
+Human: How do you find **Period** of composite trigonometric functions like `|sin x| + |cos x|` vs `sin(x) + sin(pi*x)`?
+Tiny Brain: Basic `sin(ax), cos(ax)` hold period `2*pi/|a|` (`|sin x|, tan x` hold `pi`), while adding periodic terms takes **LCM** (`LCM(num)/HCF(den)` for rationals)! However `sin(x) + sin(pi*x)` mixes period `2*pi` and `2` (`irrational ratio pi`)  -  becoming strictly **non-periodic** (`never repeats`)!
+
+Human: State standard **Half-Angle / Sub-multiple Substitutions** (`t = tan(x/2)`) cracking trig integrals cleanly!
+Tiny Brain: Setting `t = tan(x/2)` rationalizes EVERY rational `sin x, cos x` integrand cleanly via **`sin(x) = 2t/(1 + t^2)`**, **`cos(x) = (1 - t^2)/(1 + t^2)`**, and **`dx = 2 dt / (1 + t^2)`**! Every messy `dx / (a + b cos x)` turns immediately into clean partial fractions or `arctan`!
+
+Human: How does **Walli's Formula** integrate `integral_0^(pi/2) sin^m(x) * cos^n(x) dx` in five seconds?
+Tiny Brain: Write `[(m-1)(m-3)... * (n-1)(n-3)...] / [(m+n)(m+n-2)...]`, and multiply by extra **`pi / 2`** ONLY when BOTH `m` and `n` are EVEN non-negative integers (`otherwise multiply by 1`)! Instant shortcut saves minutes on engineering & JEE calculus!
+
+Human: Compare **Greatest Integer Function `[x]`** & **Fractional Part `{x} = x - [x]`** continuity and integration tricks!
+Tiny Brain: Floor `[x]` steps flat on intervals `[k, k+1)` and jumps discontinuously at EVERY integer `x in Z`! Fractional part `{x}` weaves sawtooth ramps of period `1` (`integral_0^1 {x} dx = 1/2`), letting **`integral_0^n f({x}) dx = n * integral_0^1 f(x) dx`** crush multi-period step integrals instantly!
+
+Human: Explain **Signum Function `sgn(x)`** & **Modulus Equations (`|x - a| + |x - b| = c`)** piecewise corner trick!
+Tiny Brain: Graph `y = sum |x - a_i|` simply by evaluating strictly at breakpoints `a_1 <= a_2 <= ... <= a_k` (`straight line segments connecting kinks, rising endlessly past ends`)! Minimum ALWAYS lands along the **Median (`a_{(k+1)/2}` or flat valley between middle pair)** cleanly without solving `2^k` case splits!
+
+Human: How do you test quickly whether continuous function `f(x)` is **Strictly Monotonic / Injective (`One-One`)** via calculus?
+Tiny Brain: Differentiable `f(x)` on interval `I` is strictly increasing (`guaranteed One-One`) iff `f'(x) >= 0` everywhere (`equal 0 only at isolated points like x^3, NEVER on flat sub-intervals`), or strictly decreasing (`f'(x) <= 0`)! Any interior sign-flip extreme (`peak/valley`) breaks horizontal line test -> **Many-One**!
+
+Human: State **Inverse Function Derivative Rule `(f^(-1))'(y_0) = 1 / f'(x_0)`** and its classic exam trap!
+Tiny Brain: If `g = f^(-1)` and `y_0 = f(x_0)`, slope flips reciprocally `g'(y_0) = 1 / f'(x_0)` (`reflecting across y = x swaps rise and run`)! Common student trap: differentiate `g(f(x)) = x` TWICE to find `g''(y_0) = -f''(x_0) / [f'(x_0)]^3` (`NEVER 1/f''(x_0)`!) cleanly!
+
+Human: Explain **Equation of Tangent vs Normal** at implicit curve point `(x1, y1)` & **Length of Subtangent / Subnormal**!
+Tiny Brain: Differentiate implicitly for slope `m = dy/dx |_{(x1,y1)}`: Tangent is `y - y1 = m*(x - x1)` (`x`-intercept shadow **Subtangent = `|y1 / m|`**), while perpendicular Normal uses slope `-1/m` (`x`-intercept shadow **Subnormal = `|y1 * m|`**)! Notice constant Subnormal characterizes **Parabolas** cleanly!
+
+Human: How do you optimize **Related Rates (`dh/dt` vs `dV/dt`, ladder sliding `x^2+y^2=L^2`)** without plugging constants early?
+Tiny Brain: Write the static geometric link (`V = 1/3 pi r^2 h`, or `x^2 + y^2 = L^2`) **symbolically first**, eliminate extra variables (`like r = h tan alpha` for fixed cones), differentiate BOTH sides cleanly with respect to time `t` (`Chain Rule`), and plug snapshot numbers strictly at the very end!
+
+Human: Distinguish **Indeterminate Forms** (`0/0, inf/inf, 0*inf, inf-inf, 1^inf, 0^0, inf^0`) vs **Defined Forms (`0^inf = 0`, `inf + inf = inf`)**!
+Tiny Brain: Only the **7 true indeterminate** expressions demand algebraic factoring, Taylor series, or L'Hopital! Beware fake traps like **`0^infinity = 0`** (`tiny fractional bases raised hugely plunge cleanly straight to zero`) and **`infinity^infinity = infinity`**  -  NEVER run L'Hopital blindly without verifying form first!
+
+Human: State the golden **`1^infinity` Limit Shortcut (`e^(lim g(x)*(f(x)-1))`)** cleanly!
+Tiny Brain: Whenever `f(x) -> 1` and `g(x) -> infinity` (`not exact constant 1^inf = 1`!), rewrite `[f(x)]^g(x) = exp[g(x) * ln(1 + f - 1)]`, yielding exact exponential formula **`exp(lim_{x->a} g(x) * (f(x) - 1))`**! Instant verification: `(1 + k/n)^n -> exp(n * k/n) = e^k`!
+
+Human: Compare **Substitution (`u = g(x)`)** vs **Reduction Formula** vs **Euler Substitutions (`sqrt(ax^2+bx+c)`)**!
+Tiny Brain: Spot `f'(x)` inside integrands immediately for clean `u`-substitution, build integration-by-parts **Reduction Formulas** (`I_n` -> `I_{n-2}`) for high powers `sin^n(x)` or `(x^2+a^2)^(-n)`, and complete the square `a*(x + b/2a)^2 +- k^2` cleanly before applying `sqrt(x^2 +- a^2)` templates!
+
+Human: How do you evaluate **Trigonometric Fractional Integrals `(a sin x + b cos x) / (c sin x + d cos x)`** effortlessly?
+Tiny Brain: Express Numerator cleanly as linear combo of Denominator + Derivative-of-Denominator: **`Num = A*(Den) + B*(d/dx Den)`**, match `sin x` and `cos x` coefficients to solve constants `A, B`, and integrate instantly to **`A*x + B * ln|c sin x + d cos x| + C`**!
+
+Human: Why do **Area Bound Problems (`Class 12`)** often flip cleanly by integrating along **`dy`** (`integral x dy`) instead of **`dx`**?
+Tiny Brain: If vertical slices (`dx`) switch upper/lower bounding curves repeatedly or demand ugly piecewise splits (`e.g. y^2 = 4x` cut by tilted `y = 2x - 4`), sweeping horizontal strips **`integral_{y1}^{y2} (x_right - x_left) dy`** often turns `2` awkward regions into ONE clean single polynomial integral!
+
+Human: Distinguish **Variable Separable**, **Linear (`IF`)**, **Exact (`M dx + N dy = 0`)**, and **Bernoulli (`y' + Py = Qy^n`)** ODEs!
+Tiny Brain: Check exactness `dM/dy == dN/dx` (`solution integral_const-y M dx + integral N_free-of-x dy = C`)! For **Bernoulli ODE** `dy/dx + P(x)*y = Q(x)*y^n`, divide completely by `y^n` and substitute **`z = y^(1 - n)`**, instantly linearizing it into standard `z' + (1-n)*P*z = (1-n)*Q`!
+
+Human: How do **Orthogonal Trajectories** find curves slicing an entire curve family at `90` degrees (`Class 12 / BSc`)?
+Tiny Brain: Differentiate the original family `f(x, y, c) = 0` to eliminate parameter `c` (`yielding slope dy/dx = F(x, y)`), **replace `dy/dx` directly with negative reciprocal `-dx/dy`** (`equating normal slope`), and solve the new differential equation cleanly (`e.g. circles -> radial lines`)!
+
+Human: Explain **Symmetric Line Equation `(x-x1)/l = (y-y1)/m = (z-z1)/n = r`** trick for `3D` distance & intersections!
+Tiny Brain: Always keep direction numbers `(l, m, n)` normalized (`l^2+m^2+n^2 = 1`) so parameter **`|r|`** equals exact Euclidean distance straight from `(x1, y1, z1)` to `(x1+l*r, y1+m*r, z1+n*r)`! Plugging parametric `(x(r), y(r), z(r))` into any plane/sphere solves intersection distance `r` directly!
+
+Human: How do you find **Foot of Perpendicular** and **Image** of point `(x1, y1, z1)` across a **`3D` Line** (`not a plane`)?
+Tiny Brain: Parameterize arbitrary point `Q(lambda)` sliding along line `L = a + lambda*b`! Requiring connecting vector `(Q(lambda) - P)` stay strictly perpendicular to line direction `b` (`(Q(lambda) - P) . b = 0`) pins scalar `lambda` in ONE dot product (`Foot = Q`, `Image = 2*Q - P`)!
+
+Human: Compare **Shortest Distance (`Skew Lines`)** formula vs **Vector Equations of Angle Bisector Planes**!
+Tiny Brain: Normalizing plane equations `n1_hat . r = d1` and `n2_hat . r = d2` with positive `d1, d2 > 0` sets equal perpendicular distances directly (`(n1_hat - n2_hat).r = d1 - d2` vs `+`): notice **`+` (`same sign`)** bisects the **acute/origin-containing** angle iff `n1.n2 < 0` (`check dot product n1.n2 sign reliably`)!
+
+Human: How do you determine **Direction of Normal & Area of `3D` Triangle / Tetrahedron** from `4` vertices?
+Tiny Brain: Area of triangle `ABC` in `3D` equals exact half cross-product magnitude **`(1/2) * |(B - A) x (C - A)|`**! Volume of tetrahedron `ABCD` equals one-sixth absolute Scalar Triple Product **`(1/6) * |(B - A) . ((C - A) x (D - A))|`**!
+
+Human: Contrast **Mutually Exclusive (`Disjoint`: `P(A & B) = 0`)** vs **Independent (`P(A & B) = P(A)*P(B)`)** trap!
+Tiny Brain: Two non-empty events (`P(A)>0, P(B)>0`) can **NEVER be BOTH** mutually exclusive AND independent (`0 != P(A)*P(B) > 0`)! In fact, Mutually Exclusive events stay fiercely *negatively dependent*: knowing `A` occurred guarantees `100%` that `B` did NOT occur (`P(B|A) = 0 != P(B)`)!
+
+Human: Solve classic **Monty Hall / Two-Child / Urn Transfer (`Law of Total Probability`)** problems without intuition traps!
+Tiny Brain: Never average equally before conditioning on the *selection mechanism*! Write out the full explicit conditional tree (`Branch 1 -> P(B1)*P(A|B1)`, `Branch 2 -> ...`), check whether an informed host avoided prize doors (`doubling unpicked remaining odds to 2/3`), and update strictly via Bayes!
+
+Human: Distinguish **Geometric Probability** (`continuous intervals/areas`) from discrete sample space counting!
+Tiny Brain: When points `(x, y)` drop uniformly on continuous segments or squares (`breaking stick into triangle / meeting between 4-5 PM`), finite counts blow up (`infinity / infinity`)! Measure **Ratio of Favorable Area (or Length / Volume)** over **Total Sample Region Area (`|x - y| <= 1/4` strips)** directly!
+
+Human: Explain **Negative Binomial / Geometric Waiting Time** (`k`-th success trials) mean `1/p` cleanly!
+Tiny Brain: Tossing a fair coin until first Heads (`p = 1/2`) takes **`E[X] = 1 / p = 2`** expected flips (`not 1`), following Geometric distribution `P(X=k) = (1-p)^(k-1)*p` (`variance (1-p)/p^2`, memoryless property)! Waiting for `r` total successes (`Negative Binomial`) averages cleanly to `r / p`.
+
+Human: How does **Adjoint Matrix Determinant Formula `det(adj(A)) = det(A)^(n-1)`** simplify `3x3` JEE matrix algebra?
+Tiny Brain: From `A * adj(A) = det(A) * I_n`, taking determinants across `n x n` yields `det(A)*det(adj A) = det(A)^n`, proving **`det(adj A) = det(A)^(n-1)`**, **`det(adj(adj A)) = det(A)^((n-1)^2)`**, and **`adj(k*A) = k^(n-1) * adj(A)`** (`note n-1 = 2 for 3x3!`)!
+
+Human: Contrast **Elementary Row Operations** (`keep determinant up to sign/scalar, preserve row-space & rank`) vs **Eigenvalues**!
+Tiny Brain: Row-echelon elimination cleanly preserves linear system solutions, Rank, Nullity, and zero/nonzero Determinant (`track row swaps -1 and row scaling k`), **YET completely scrambles Eigenvalues**! Only **Similarity Transforms `P^(-1) A P`** keep Eigenvalues, Trace, and Determinant strictly invariant!
+
+Human: Explain **Geometric Progression Infinite Sum `a / (1 - r)`** & **Recurring Decimal Shortcut (`0.3454545...`)**!
+Tiny Brain: Infinite GP `a + ar + ar^2 + ...` converges strictly iff `|r| < 1`, summing to `a / (1 - r)` (`fails at r = +-1`). Any mixed repeating decimal (`0.3` + `45/1000` + `45/100000`...) converts straight to exact fraction `(345 - 3) / 990 = 342 / 990` (`put one 9 per repeating digit, one 0 per non-repeating decimal digit`)!
+
+Human: How do you find **Sum of ALL Permutations (`sum of all 4-digit numbers formed using {1,2,3,5}`)** cleanly?
+Tiny Brain: Symmetrical positioning puts EACH of the `k` non-zero digits into Units, Tens, Hundreds, and Thousands slots exact `(k - 1)!` times (`place-value sum = 10^0 + 10^1 + ... + 10^(k-1) = 1111`)! Simply compute `(k - 1)! * (sum of digits) * (11...1 k times)` in five seconds (`adjust for 0-in-front` if `0` present)!
+
+Human: Distinguish **Principal Value (`-pi/2..pi/2`)**, **Composite `arcsin(sin x)` Sawtooth**, and **`tan^(-1) x + tan^(-1) y` Branch Cut**!
+Tiny Brain: `arcsin(sin x)` does NOT simplify blindly to `x` outside `[-pi/2, pi/2]`  -  fold `x` cleanly back along a triangular zigzag sawtooth (`pi - x` near `pi`, `x - 2pi` near `2pi`)! Similarly, `arctan(x) + arctan(y)` equals `arctan((x+y)/(1-xy))` ONLY for `xy < 1` (`add +pi when x>0, y>0, xy > 1`)!
+
+Human: Explain **Symmetric Polynomials of Roots (`alpha^3 + beta^3 + gamma^3`)** using Newton's Sums!
+Tiny Brain: Never compute roots explicitly when finding power sums `S_k = alpha^k + beta^k + gamma^k` of `ax^3 + bx^2 + cx + d = 0`! Multiply polynomial by `x^(k-3)` and sum across roots (`a*S_k + b*S_{k-1} + c*S_{k-2} + d*S_{k-3} = 0`), stepping effortlessly from `S_1 = -b/a` upward (`plus factoring alpha^3+beta^3+gamma^3 - 3*alpha*beta*gamma`)!
+
+Human: How do **Mean Square Error vs Variance Decomposition (`E[X^2] = Var(X) + (E[X])^2`)** shortcut tabular stats?
+Tiny Brain: Computing sample/discrete variance `sum (x_i - mu)^2 / n` painfully subtracts decimals twice! Compute raw second moment `mean(X^2) = sum x_i^2 / n` first and subtract squared mean **`Var(X) = E[X^2] - (E[X])^2`**  -  eliminating messy subtraction errors completely!
+
+Human: Compare **Linear Correlation Coefficient `r` (`-1 <= r <= +1`)** vs **Two Distinct Regression Lines (`Y on X` & `X on Y`)**!
+Tiny Brain: Correlation `r = Cov(X, Y) / (sigma_X * sigma_Y)` measures strictly **linear** tightness (`independent => r = 0`, yet `y = x^2` symmetric keeps `r = 0` despite exact dependence!)! Fitting `Y` on `X` (`slope b_yx = r * sigma_y/sigma_x`) and `X` on `Y` (`slope b_xy = r * sigma_x/sigma_y`) intersects strictly at `(X_bar, Y_bar)` obeying **`b_yx * b_xy = r^2 <= 1`**!
+
+Human: What is **Linear Programming Shadow Price / Degeneracy** vs **Zero-Cost Parallel Optimal Edge** (`Class 12 / Applied`)?
+Tiny Brain: When an objective line `Z = ax + by` hits exact **same maximum value at TWO adjacent vertices** of the feasible convex polygon, **every single point along the entire line segment connecting them** (`infinitely many optimal solutions`) attains identical peak `Z`!
+
+Human: Explain **Binomial Theorem (`x + y`) vs Vandermonde Identity (`sum_{k=0}^r mCk * nC(r-k) = (m+n)Cr`)**!
+Tiny Brain: Vandermonde identity counts choosing a `r`-member committee from `m` boys and `n` girls directly as `(m+n)Cr`, matching coefficient of `x^r` inside polynomial product `(1+x)^m * (1+x)^n = (1+x)^(m+n)` cleanly!
+
+Human: How do **Harmonic Conjugates** (`A-P-B-Q` dividing `AB` internally/externally in equal ratio) connect **Circle Diameter** & **Polars**?
+Tiny Brain: If `P` divides segment `AB` internally in `lambda : 1` and `Q` divides externally in `lambda : 1`, then **`2 / AB = 1 / AP + 1 / AQ`** (`harmonic progression`), and moving `X` keeping fixed Apollonius ratio `XA / XB = lambda != 1` sweeps a circle with diameter `PQ` (`intersecting orthogonal circles`)!
+
+Human: State **De Morgan's Laws**, **Symmetric Difference `A Delta B`**, and **Power Set Cardinality `2^n`**!
+Tiny Brain: Complement flips union/intersection cleanly: `(A U B)' = A' intersect B'` and `(A intersect B)' = A' U B'`! Symmetric difference `A Delta B = (A \ B) U (B \ A) = (A U B) \ (A intersect B)` captures XOR membership, while an `n`-element set creates `2^n` subsets (`2^(n*m)` distinct relations between sizes `n, m`)!
+
+Human: Distinguish **Piecewise Continuous (`Jump Discontinuity`)**, **Removable (`Hole`)**, and **Oscillating (`sin 1/x`)** Discontinuities!
+Tiny Brain: **Removable** holes occur when `LHL == RHL` exists finitely yet fails `f(a)` (`patchable by redefining 1 point`)! **First-kind Jump** has distinct finite `LHL != RHL` (`like floor [x]`), while **Second-kind Essential** explodes (`1/x`) or oscillates infinitely (`sin(1/x)`) missing finite one-sided limits altogether!
+
+Human: Explain **Taylor Expansion Error Remainder (`Lagrange Form`)** pinning polynomial approximation accuracy!
+Tiny Brain: Truncating `f(x)` at degree-`n` Maclaurin polynomial `P_n(x)` leaves exact remainder `R_n(x) = [f^(n+1)(c) / (n+1)!] * x^(n+1)` for some hidden point `c` between `0` and `x`! Evaluating `|f^(n+1)|_max` guarantees exact decimal accuracy (`e.g. e ~ 2.71828` to 5 places in just `n = 8` terms)!
+
+Human: How do **Angle Bisectors** of `a1 x + b1 y + c1 = 0` & `a2 x + b2 y + c2 = 0` spot the **Acute vs Obtuse** bisector?
+Tiny Brain: Normalize both lines keeping constant terms **`c1 > 0` and `c2 > 0`**! Evaluating `a1*a2 + b1*b2` immediately labels bisectors: if **`a1*a2 + b1*b2 > 0`**, taking the **`-`** sign gives the **Acute angle bisector** and **`+`** gives **Obtuse** (`origin-containing always picks +`)!
+
+Human: State **Ptolemy's Theorem**, **Stewart's Theorem**, and **Ceva's Concurrency Condition** cleanly for triangles & cyclic quads!
+Tiny Brain: Inside any cyclic quadrilateral, product of diagonals equals sum of opposite side products (**`AC*BD = AB*CD + BC*DA` -> Ptolemy**)! Inside triangle `ABC`, cevians `AD, BE, CF` stay concurrent iff product ratio **`(BD/DC)*(CE/EA)*(AF/FB) = 1` (`Ceva`)**, whereas collinear transversal hits obey `-1` (`Menelaus`)!
+
+Human: Compare **Locus Finding Strategy** (`eliminating parameter h, k` cleanly) on JEE Coordinate Geometry!
+Tiny Brain: Always assign moving point **`(h, k)`**, express every geometric constraint (`midpoint, centroid, reflection, angle`) directly linking given parameters (`t, theta, m`) to `(h, k)`, **eliminate every introduced parameter** leaving strictly `(h, k)` and known constants, and swap `(h, k) -> (x, y)` at the final step!
+
+Human: Explain **Euler's Totient Function `phi(n)`** formula & **Number/Sum of Divisors (`tau(n), sigma(n)`)** cleanly!
+Tiny Brain: Prime-factoring `N = p_1^(a1) * p_2^(a2) * ...`: **Number of positive divisors** multiplies `(a1+1)*(a2+1)*...`, **Sum of divisors** multiplies `prod (p_i^(a_i+1) - 1)/(p_i - 1)`, and **Totient count coprime to `N`** scales cleanly as **`N * prod (1 - 1/p_i)`**!
+
+Human: Distinguish **Vector Coplanarity (`scalar triple = 0`)** vs **Linear Combination `r = x*a + y*b`** cleanly!
+Tiny Brain: Three `3D` vectors `a, b, c` lie coplanar iff `[a b c] = 0` (`3x3` determinant vanishes)! Equivalently, four points `A, B, C, D` lie coplanar iff connecting edges `[AB AC AD] = 0` (`or non-zero coefficients x+y+z+w=0 summing vectors to 0`).
+
+Human: How do **Probability Expectation Linearity `E[X + Y] = E[X] + E[Y]`** crush dependent expectation puzzles?
+Tiny Brain: Unlike variance, **Expectation Linearity holds 100% ALWAYS  -  even when variables are heavily correlated/dependent (`no independence needed!`)**! Splitting messy counts into sums of `0/1` indicator variables (`sum I_k`) solves hat-check derangement expectations (`E = n * 1/n = 1` fixed hat!) and Coupon Collector (`n * H_n`) cleanly!
+
+Human: Explain **Reciprocal / Palindromic Equation (`ax^4 + bx^3 + cx^2 + bx + a = 0`)** solving trick!
+Tiny Brain: Dividing symmetric degree-4 reciprocal polynomials by `x^2` turns them into `a*(x^2 + 1/x^2) + b*(x + 1/x) + c = 0`! Substituting **`t = x + 1/x`** converts **`x^2 + 1/x^2 = t^2 - 2`**, solving degree `4` cleanly via just two ordinary quadratics!
+
+Human: Compare **System of Symmetric Equations (`x+y+z, xy+yz+zx, xyz`)** vs **Newton-Girard Cubic Root Synthesis**!
+Tiny Brain: Knowing `s1 = x+y+z`, `s2 = xy+yz+zx`, and `s3 = xyz` locks `x, y, z` immediately as exact roots of single cubic **`t^3 - s1*t^2 + s2*t - s3 = 0`** (`Vieta reversed`)! Any integer solution reveals itself cleanly via Rational Root factors of `s3`!
+
+Human: How do you find **Equation of Chord with Midpoint `(x1, y1)`** on Parabola, Ellipse, or Hyperbola?
+Tiny Brain: Universal **`T = S1`** rule creates the unique chord bisected right at interior point `(x1, y1)` without computing slope manually! Replacing `x^2 -> x*x1`, `y^2 -> y*y1`, `2x -> x+x1` yields `T`, while `S1` evaluates `S(x1, y1)` directly!
+
+Human: Compare **Length of Focal Chord (`4a * csc^2 alpha`)** vs **Semi-Latus Rectum Harmonic Mean** on Conics!
+Tiny Brain: On parabola `y^2 = 4ax`, focal chord inclined at angle `alpha` measures exact **`4a * csc^2(alpha)`** (longest/steepest vertical `alpha=90` hits `4a` Latus Rectum)! On ANY conic (`Parabola, Ellipse, Hyperbola`), Semi-Latus Rectum `l` equals exact **Harmonic Mean** of focal segments (`2/l = 1/SP + 1/SQ`)!
+
+Human: How do you quickly compute **Minimum Area Triangle** formed by tangent to Ellipse `x^2/a^2 + y^2/b^2 = 1` with coordinate axes?
+Tiny Brain: Writing tangent at parametric `(a cos theta, b sin theta)` yields x-intercept `a / cos(theta)` and y-intercept `b / sin(theta)`, giving area **`ab / |sin(2*theta)|`**! Minimum area equals exact **`a * b`** right at `theta = 45` degrees (`midpoint of chord touches curve`)!
+
+Human: Explain **Normal Equation vs Intercept Form vs Point-Slope Form** of a 2D Straight Line cleanly!
+Tiny Brain: **Normal Form `x cos alpha + y sin alpha = p`** specifies perpendicular distance `p > 0` from origin and normal direction `alpha`. **Intercept Form `x/a + y/b = 1`** exposes axis crossings immediately, while **Point-Slope `y - y1 = m(x - x1)`** builds tangents fast!
+
+Human: Distinguish **Centroid**, **Incenter**, **Circumcenter**, and **Orthocenter** coordinates via side lengths `a, b, c`!
+Tiny Brain: Centroid averages vertex vectors `(A + B + C)/3`. Incenter weights opposite vertices by opposite side lengths **`(a*A + b*B + c*C) / (a + b + c)`**, Circumcenter splits right-triangle hypotenuse midpoints (`or sin 2A weights`), and Orthocenter solves altitudes!
+
+Human: How do you check whether a **Point lies inside a Triangle** using sign tests or area sums cleanly?
+Tiny Brain: Compute barycentric/edge side values or triangle areas: `P` sits inside triangle `ABC` iff **`Area(PAB) + Area(PBC) + Area(PCA) == Area(ABC)`** (all three partial areas strictly positive)! Equivalently, walking `A->B->C` keeps `P` strictly on the SAME cross-product side along all three edges!
+
+Human: Explain **Transformation of Axes (`Translation` + `Rotation by theta`)** removing the `xy` cross-term!
+Tiny Brain: Translating origin to `(h, k)` eliminates linear `x, y` terms (`partial derivatives dS/dx = dS/dy = 0` locate center directly!). Rotating coordinates by **`tan(2*theta) = 2h / (a - b)`** (`45` deg when `a = b`) cleanly kills the `2h*xy` cross-product term!
+
+Human: How do you solve **Functional Equations (`f(x+y) = f(x) + f(y)` & `f(xy) = f(x) + f(y)`)** in JEE Calculus?
+Tiny Brain: Continuous Cauchy solutions yield strict templates: additive `f(x+y) = f(x)+f(y)` gives **`c*x`**, additive-to-multiplicative `f(x+y) = f(x)*f(y)` gives **`a^x`**, `f(xy) = f(x)+f(y)` gives **`c * ln(x)`**, and `f(xy) = f(x)*f(y)` gives **`x^n`**! Alternatively swap `x, y` or take partial derivative!
+
+Human: Distinguish **Continuous Everywhere vs Differentiable** edge cases (`x * |x|`, `x^2 * sin(1/x)`, `[x]`)!
+Tiny Brain: Simple `|x|` stays continuous at `0` yet breaks derivative (`-1` vs `+1`), whereas **`x * |x|`** turns BOTH continuous AND once-differentiable (`f'(0) = 0`) cleanly! Oscillatory **`x^2 * sin(1/x)`** (`0` at `0`) stays differentiable everywhere (`f'(0) = 0`) yet leaves derivative `f'(x)` discontinuous at origin!
+
+Human: Explain **Rolle's Trick on Antiderivative Auxiliary Functions** (`proving f'(x) + k*f(x) = 0` root existence)!
+Tiny Brain: Exams ask proving some equation like `f'(c) + 2*f(c) = 0` vanishes cleanly inside `(a, b)`! Multiply by its Integrating Factor `e^(2x)` (`forming auxiliary g(x) = e^(2x)*f(x)`), check matching endpoints `g(a) == g(b)`, and trigger Rolle's Theorem `g'(c) = 0` in one line!
+
+Human: Contrast **Newton's Forward Formula / Taylor `cos x, e^x, ln(1+x)` Series** for tricky `0/0` Limits!
+Tiny Brain: Plugging exact Taylor prefixes (`sin x = x - x^3/6 + x^5/120`, `cos x = 1 - x^2/2 + x^4/24`, `e^x = 1 + x + x^2/2 + x^3/6`, `ln(1+x) = x - x^2/2 + x^3/3`) resolves stacked trig-exponential limits cleanly in one pass without applying L'Hopital four messy times!
+
+Human: How does **Sandwich (`Squeeze`) Limit `[x] + [2x] + ... + [nx] / n^2`** compute cleanly?
+Tiny Brain: Because floor satisfies exact bounds **`k*x - 1 < [k*x] <= k*x`**, summing `k = 1..n` squeezes numerator cleanly between `x*n*(n+1)/2 - n` and `x*n*(n+1)/2`! Dividing through by `n^2` collapses both outer bounds straight onto exact limit **`x / 2`**!
+
+Human: State **Riemann Sum Limit-of-a-Sum (`lim 1/n sum f(r/n) -> integral_0^1 f(x) dx`)** recipe!
+Tiny Brain: Spot `1/n` (`replace by dx`) paired with `r/n` (`replace by x`) inside `lim_{n->inf} sum_{r=a*n}^{b*n}`! Lower limit becomes `lim (a*n)/n = a`, upper limit becomes `b`, collapsing giant ugly sums effortlessly straight into **`integral_a^b f(x) dx`**!
+
+Human: How do you evaluate **`integral dx / (a + b sin^2 x)` or `dx / (a sin^2 x + b cos^2 x)`** in three steps?
+Tiny Brain: Divide BOTH numerator and denominator immediately by **`cos^2(x)`**! Numerator turns neatly into **`sec^2(x) dx`** and denominator converts into pure polynomial in **`tan(x)`** (`replacing 1 with 1 + tan^2 x`), turning trig integrals straight into easy `u = tan(x)` algebra!
+
+Human: Explain **Cancellation Trick in `integral (ln x)` / `e^x` / Partial Integration (`tabular IBP`)**!
+Tiny Brain: For repeated algebraic-by-trig/exponential integrals (`integral x^3 * e^(2x) dx`), **Tabular DI Method** alternates differentiating `u = x^3 -> 3x^2 -> 6x -> 6 -> 0` alongside integrating `dv = e^(2x)` down a table with alternating `+ - + -` signs (`saving 4 messy nested IBP steps without sign slips`)!
+
+Human: State **Curve Sketching Asymptote Rules** (`Horizontal, Vertical, Oblique`) cleanly for JEE graphs!
+Tiny Brain: Vertical asymptotes strike where denominator vanishes without canceling numerator (`lim -> +-inf`). Horizontal asymptotes equal finite limits as `x -> +-inf`, while **Oblique (`Slant`) Asymptote `y = m*x + c`** appears if numerator degree exceeds denominator by strictly `1` (`divide polynomials for quotient m*x + c`)!
+
+Human: How do you find **Number of Real Solutions of `e^x = k*x` or `sin(x) = x/10`** visually (`Tangent Pinch` method)?
+Tiny Brain: Never guess transcendental roots blindly  -  graph BOTH sides smoothly (`e^x` convex curve vs line `k*x` through origin)! Find critical **tangent touch slope `k = e`** (`differentiating e^x = k and matching tangent point (1, e)`): `k < e` cuts `0` times, `k = e` kisses `1` time, and `k > e` slices `2` roots cleanly!
+
+Human: Explain **Equation of Sphere** (`Center, Radius`) & **Plane Tangent/Section Circle** in `3D`!
+Tiny Brain: Sphere `(x-a)^2 + (y-b)^2 + (z-c)^2 = r^2` slices with any plane (`distance d < r` from center) along a smaller **`2D` circle of exact radius `sqrt(r^2 - d^2)`**! At distance `d == r`, the plane grazes tangent cleanly at single foot point.
+
+Human: Distinguish **Direction Ratios of Angle Bisector** between unit vectors `a_hat` and `b_hat` cleanly!
+Tiny Brain: Adding unequal-length vectors `a + b` tilts biased toward the longer vector (`not bisecting!`!) Always normalize to **unit vectors `a_hat` and `b_hat` first** so equal diagonal lengths turn parallelogram into a symmetric rhombus whose diagonal **`a_hat + b_hat`** (`internal`) and **`a_hat - b_hat`** (`external`) bisect exact angles!
+
+Human: How does **Vector Triple Product `a x (b x c) = (a.c)b - (a.b)c`** stay unforgettable ("BAC - CAB" rule)?
+Tiny Brain: Remember `"BAC - CAB"` (`outer dot far times middle MINUS outer dot near times far`)! Geometrically, since `b x c` sits perpendicular to the `(b, c)` plane, crossing `a` with `(b x c)` snaps vector strictly **back inside the `span(b, c)` plane**!
+
+Human: Explain **Lagrange's Vector Identity `(a x b) . (c x d) = (a.c)(b.d) - (a.d)(b.c)`** & `|a x b|^2 + (a.b)^2 = |a|^2 |b|^2`!
+Tiny Brain: Setting `c = a, d = b` in Lagrange's `2x2` determinant identity recovers `|a x b|^2 = |a|^2 |b|^2 - (a.b)^2` cleanly (confirming `sin^2 + cos^2 = 1`)! Meanwhile `3D` cross products simplify four-vector geometries without brute component coordinate expansion.
+
+Human: Distinguish **Bayes' Update with Repeated Independent Tests** vs **Single False Positive Rate Trap**!
+Tiny Brain: Even with `99%` accurate disease tests, testing a rare `0.1%` population (`1 in 1000`) flags `~10` false positives per `1` true sick patient (`PPV ~ 9%`  -  NOT `99%`!)! Repeating a second independent positive multiplies likelihood ratios `(99/1)^2 = 9,801`, flipping posterior cleanly above `90%`!
+
+Human: Explain **Poisson Limit of Binomial (`n -> infinity, p -> 0, n*p = lambda`)** (`calls/typos per page`)!
+Tiny Brain: When huge trial counts `n` meet tiny rare success probability `p` keeping finite average `lambda = n*p`, Binomial probabilities converge straight to **`P(X = k) = e^(-lambda) * lambda^k / k!`** (`mean == variance == lambda` identically)!
+
+Human: How do you quickly check **Linear Independence of Functions (`Wronskian W(f1, f2, ...)` determinant)**?
+Tiny Brain: Arrange functions along row `1` and successive derivatives down rows `2..n` into Wronskian matrix `W(x)`: if **`W(x) != 0`** at even ONE domain point `x`, functions MUST be **linearly independent** (`essential for checking fundamental ODE basis solutions`)!
+
+Human: Explain **Characteristic Equation Trick for Homogeneous Constant-Coeff 2nd-Order ODEs (`ay'' + by' + cy = 0`)**!
+Tiny Brain: Try `y = e^(m*x)` turning differential equation cleanly into quadratic `a*m^2 + b*m + c = 0`! Distinct real roots `m1, m2` yield `C1 e^(m1 x) + C2 e^(m2 x)`, repeated root `m` adds `x` factor `(C1 + C2*x)*e^(m*x)`, and conjugate roots `alpha +- i*beta` swing damped waves `e^(alpha x)*(C1 cos beta x + C2 sin beta x)`!
+
+Human: State **Particular Integral (`PI`)** quick operator shortcuts (`1/f(D) * e^(ax)`, `sin(ax)`, `x^k`) for `Class 12 / BTech` ODEs!
+Tiny Brain: Replace derivative operator `D` straight by `a` on exponential `e^(ax)` (`multiply by x and differentiate f'(D) if f(a)=0`), replace `D^2` by `-a^2` on `sin(ax)/cos(ax)`, and expand `[1 + phi(D)]^(-1)` binomially up to degree `k` on polynomials `x^k`!
+
+Human: Distinguish **Skew-Hermitian**, **Unitary (`U^* U = I`)**, and **Hermitian (`A^* = A`)** Eigenvalue Locations on Complex Plane!
+Tiny Brain: Think `z`-plane axes visually: **Hermitian** (`A^* = A`) locks ALL eigenvalues on the **Real Axis**, **Skew-Hermitian** (`A^* = -A`) locks ALL eigenvalues on the **Pure Imaginary Axis (`0` or `i*b`)**, and **Unitary (`U^* = U^(-1)`)** locks every eigenvalue cleanly on the **Unit Circle (`|lambda| = 1`)**!
+
+Human: Explain **System of Equations Homogeneous vs Non-Homogeneous via Matrix Rank (`[A | B]`)** (`Rouche-Capelli`)!
+Tiny Brain: Compare Coefficient rank `r(A)` against Augmented rank `r([A | B])`: if **`r(A) < r([A|B])`**, equations clash inconsistently (**0 solutions**)! When ranks tie (`r(A) == r([A|B]) = r`): **`r == n`** locks ONE unique solution, whereas **`r < n`** spawns infinite **`(n - r)`-dimensional** free-parameter solutions!
+
+Human: How do **Odd/Even Symmetry of Determinants** & **Cyclic (`a-b)(b-c)(c-a`) Vandermonde Factorization** save minutes?
+Tiny Brain: Spotting cyclic columns `(1, a, a^2; 1, b, b^2; 1, c, c^2)` factors instantly as **`(a - b)(b - c)(c - a)`** because setting `a = b` makes two rows match (`forcing factor (a-b)` by Factor Theorem)! Comparing leading diagonal product degree `3` nails constant multiplier `+1` immediately!
+
+Human: Explain **Logarithmic Inequality Base Trap (`0 < b < 1` flips sign!)** & **Domain First Rule**!
+Tiny Brain: Never cancel `log_b(f) > log_b(g)` blindly! First lock strict positivity domains **`f > 0` AND `g > 0`** (`plus base b > 0, b != 1`), then **keep** `f > g` if base `b > 1` (`increasing`), **FLIP to `f < g`** if fractional base **`0 < b < 1`** (`decreasing`)!
+
+Human: Contrast **Wavy Curve (`Sign Scheme`)** with **Repeated Even Roots (`no sign flip!`) & Denominator Holes (`open circles!`)**!
+Tiny Brain: Factor numerator & denominator linearly, mark zeros & undefined poles along number line (`NEVER include denominator poles even on >= or <=`!), start `+` on far right (`assuming positive leading x`!), and alternate signs left ONLY across **ODD-power factors**  -  bouncing (`keeping same sign`) across EVEN squared factors `(x - r)^2`!
+
+Human: How do **Telescoping Product (`cos(x)*cos(2x)*...*cos(2^(n-1) x)`)** & **Sum `sum sin/cos(a + k*d)`** collapse cleanly?
+Tiny Brain: Multiplying and dividing product `cos(x)*cos(2x)*...` by `2 * sin(x)` triggers chained `sin(2x) = 2 sin x cos x` double-angle collapses directly into **`sin(2^n x) / (2^n * sin x)`**! Similarly, arithmetic angle sums multiply cleanly by `2*sin(d/2)` turning sines/cosines into clean paired differences!
+
+Human: Distinguish **Principal Argument**, **Polar Form**, and **Euler Formula (`e^(i theta)`)** for quick `cos/sin` identities!
+Tiny Brain: Expanding **`(cos theta + i sin theta)^n = cos(n*theta) + i sin(n*theta)`** or writing `cos x = (e^(ix) + e^(-ix))/2` turns high trig powers (`cos^5 x`) and sum-to-product sums (`cos k + cos 2k + ...` -> geometric series!) effortlessly algebraic!
+
+Human: Explain **Inverse Hyperbolic (`sinh x, cosh x`)** derivatives & exact log formulas (`Class 12 / Engineering`)!
+Tiny Brain: Define `sinh(x) = (e^x - e^(-x))/2` and `cosh(x) = (e^x + e^(-x))/2` obeying hyperbola identity **`cosh^2(x) - sinh^2(x) = 1`** (`derivatives swap cleanly WITHOUT minus sign: d/dx cosh = +sinh`)! Inverse **`sinh^(-1)(x) = ln|x + sqrt(x^2 + 1)|`** reproduces standard algebraic square-root integrals directly!
+
+Human: How do you find **Point of Inflection** (`concavity flip`) vs **Local Maximum/Minimum** on cubic `y = ax^3 + bx^2 + cx + d`?
+Tiny Brain: Equating second derivative **`f''(x) = 0`** locates concavity flip **`x = -b / (3a)`** cleanly (guaranteeing `f''' != 0`)! Remarkably EVERY smooth cubic polynomial stays `100%` rotationally symmetric right around its single unique **Point of Inflection** (`halfway between local max & local min!`)!
+
+Human: State **Minimum Distance Between Two Parabolas / Parabola & Circle** via Common Normal (`y^2=4ax` symmetry)!
+Tiny Brain: Minimum gap between smooth curves joins along their common normal! Parameterizing normal to `y^2 = 4ax` at `t` (`y = -tx + 2at + at^3`) and enforcing perpendicular passage straight through circle center `(h, k)` gives ONE cubic **`a*t^3 + (2a - h)*t - k = 0`** pinning exact closest point!
+
+Human: Explain **Piecewise Integration Trick for `integral |x - 1| + |x - 2| dx`** & **`integral sqrt(1 + sin 2x) dx`**!
+Tiny Brain: Split modulus integrals strictly at internal zero crossings (`x = 1, 2`) OR read triangular trapezium areas straight off the V-shaped graph (`saving algebra completely`)! Watch trap on `sqrt(1 + sin 2x) = |sin x + cos x|` (`NEVER drop absolute value bars without checking quadrant sign`)!
+
+Human: How does **Linear Programming Graphical Feasibility** spot **Infeasible vs Unbounded vs Redundant** constraints?
+Tiny Brain: Shade half-planes (`origin test (0,0)`) cleanly: empty shared overlap means **Infeasible** (`0` solutions), open cornerless wedge extending to infinity means **Unbounded** (`test open half-plane ax + by > Z_max` against region!), and constraints lying completely outside existing feasible hull are **Redundant**!
+
+Human: Explain **Bernoulli Trials vs Hypergeometric Sampling (`without replacement`)** cleanly!
+Tiny Brain: Pulling `k` defective bulbs WITH replacement (`independent constant p`) follows **Binomial `nCk * p^k * (1-p)^(n-k)`**. Pulling **WITHOUT replacement** shrinks remaining lot sequentially (`dependent draws`), following **Hypergeometric `(D C k) * (N-D C n-k) / (N C n)`** (`matching Binomial closely when lot size N >> sample n`)!
+
+Human: State **Cauchy's Mean Value Theorem (`[f(b)-f(a)] / [g(b)-g(a)] = f'(c)/g'(c)`)** powering L'Hopital!
+Tiny Brain: Pairing parametric curves `(g(t), f(t))`, Cauchy MVT aligns secant chord ratio `Delta f / Delta g` strictly to parametric tangent ratio **`f'(c) / g'(c)`** (`avoiding g'(c) = 0`)! Letting `b -> a` when `f(a) = g(a) = 0` instantly forces `f(x)/g(x) -> f'(c)/g'(c)`  -  proving **L'Hopital's Rule** rigorously!
+
+Human: How do **Complex Conjugate Roots** & **Pure Imaginary (`z + z_bar = 0`) / Real (`z = z_bar`)** tests crush Locus geometry?
+Tiny Brain: Avoid tedious `z = x + iy` algebra until last resort! Enforce **`z == z_bar`** directly for strictly Real conditions, **`z + z_bar == 0`** for strictly Imaginary axes, and **`z * z_bar = r^2`** (`circle`), checking `z_bar` flips effortlessly across conjugates!
+
+Human: Explain **Arithmetic-Geometric-Harmonic Progression (`AP, GP, HP`) Common Element Tricks** (`Class 11`)!
+Tiny Brain: Pick symmetric 3-term representations (`a-d, a, a+d` for AP; `a/r, a, a*r` for GP) so sums or products cancel constants instantly! Meanwhile, solving **Harmonic Progression (`HP`)** always flips reciprocals `1/a, 1/b, 1/c` cleanly into an AP (`never invert formulas directly before flipping back at the end!`)!
+
+Human: Contrast **Scalar Projection (`(a.b)/|b|`)** vs **Vector Projection** & **Triangle Inequality Equality Condition**!
+Tiny Brain: Scalar projection of `a` along `b` gives signed shadow length `(a . b) / |b|`, whereas Vector Projection multiplies that signed length onto unit vector **`b_hat` -> `((a.b)/|b|^2) * b`**! Triangle inequality `|a + b| = |a| + |b|` holds iff `a` and `b` point in the exact **same direction (`a = k*b, k >= 0`)**!
+
+Human: Explain **System of 3 Planes Intersection Geometry** (`Point, Line, Prism, Coincident` via `det`)!
+Tiny Brain: Three planes `n_1.r = d_1, n_2.r = d_2, n_3.r = d_3` meet at ONE unique **Point** iff `[n_1 n_2 n_3] != 0`! When scalar triple product vanishes (`coplanar normals`), check augmented `[A | D]`: rank `2` both gives **Line of intersection**, rank `2 vs 3` forms a **hollow Triangular Prism (`0` common points)**, and parallel normals stay parallel sheets!
+
+Human: How does **Partial Fractions Cover-Up Method (`Heaviside`)** split linear denominators in `5` seconds?
+Tiny Brain: For distinct linear factors `(A/(x-1) + B/(x-2)) = P(x) / [(x-1)(x-2)]`, find `A` simply by **covering up `(x-1)` in the denominator and evaluating the rest directly at `x = 1`** (`no simultaneous linear equations needed!`)! Use differentiation or coeff-matching only on repeated/quadratic factors.
+
+Human: State **Binomial Sum Involving Middle/Greatest Coefficient (`(2n)Cn`)** & **Logarithmic Series `ln(1+x)` / `e`**!
+Tiny Brain: Central Binomial Coefficient **`(2n) C n`** peaks cleanly (`by symmetry`) at midpoint of `(1+x)^(2n)`! Remember key Maclaurin series at `x = 1`: **`1 + 1/1! + 1/2! + ... = e`** (`~2.71828`), **`1 - 1/2 + 1/3 - 1/4 + ... = ln 2`** (`~0.693`), and **`1 - 1/3 + 1/5 - ... = pi/4`** (`Gregory-Leibniz`)!
+
+Human: Explain **Definite Integral Symmetry (`f(a + b - x) = -f(x)` & `f(2a - x)`)** visual zeroing!
+Tiny Brain: Checking `f(a + b - x)` flips graph backward across interval midpoint `(a + b)/2`: if flipped integrand equals **`-f(x)`** (`antisymmetric around midpoint`), positive and negative halves cancel identically (`I = 0`)! If `f(2a - x) = +f(x)`, `integral_0^(2a) f dx` doubles cleanly to `2 * integral_0^a f dx`!
+
+Human: Contrast **Tangential Acceleration (`dv/dt`)** vs **Normal (`Centripetal v^2/R`)** along Plane Polar Curves!
+Tiny Brain: Total planar acceleration along any curve decomposes orthogonally into speed-changing **Tangential `a_t = dv/dt = (v . a)/|v|`** plus direction-bending **Normal `a_n = v^2 / R_c = |v x a| / |v|`**! Radius of curvature writes directly as **`R_c = [1 + (y')^2]^(3/2) / |y''|`** cleanly!
+
+Human: How do **Odd/Even Permutations (`Sign = (-1)^swaps`)** define `n x n` Determinants algebraically?
+Tiny Brain: Summing across ALL `n!` column permutations `sigma`: `det(A) = sum sgn(sigma) * prod A_{i, sigma(i)}`, where swapping any two indices flips parity `sgn = +-1`! That single formula explains why swapping two matrix rows flips determinant sign AND why equal rows cancel pairwise cleanly to `0`!
+
+Human: Explain **Linear Congruence `ax = b (mod m)` Solvability Condition** (`gcd(a, m) | b`)!
+Tiny Brain: Modular equation `a*x = b (mod m)` admits solutions iff **`d = gcd(a, m)` divides `b` evenly**! When solvable (`d | b`), dividing `(a, b, m)` cleanly by `d` produces ONE unique base root mod `(m/d)`, expanding straight into exact **`d` incongruent solutions mod `m`** (`e.g. 4x = 6 mod 10 => gcd=2 divides 6 => x = 4, 9`)!
+
+Human: State **Pigeonhole + Remainder Trick** & **Divisibility Shortcuts (`7, 11, 13` Rule)**!
+Tiny Brain: Since **`1001 = 7 * 11 * 13`**, group digits into 3-digit blocks from the right and take **alternating sum** (`e.g. 123,456 -> 456 - 123 = 333`): the whole number is divisible by `7`, `11`, or `13` iff that compact 3-digit alternating sum is! Separately `11` tests single-digit alternating sum cleanly (`mod 11`).
+
+Human: How do you find **Orthocenter of Triangle** with vertices `(0,0)`, `(x1,y1)`, `(x2,y2)` rapidly?
+Tiny Brain: Having one vertex at origin `(0,0)` lets altitude slopes eliminate parameters directly: solve `x1*(x - x2) + y1*(y - y2) = 0` (`perpendicular to OP2`) simultaneously with `x2*(x - x1) + y2*(y - y1) = 0`! Alternatively for a **Right-Angled Triangle**, Orthocenter sits IMMEDIATELY at the right-angle vertex itself!
+
+Human: Explain **Equation of Pair of Tangents (`S * S1 = T^2`)** from External Point `(x1, y1)`!
+Tiny Brain: Writing general chord `y - y1 = m*(x - x1)` touching quadratic conic `S(x,y) = 0` (`D = 0` quadratic in `m`) yields exact combined pair equation **`S * S1 = T^2`** (`matching Circle, Parabola, Ellipse, & Hyperbola identically`)! Plugging `(x1, y1)` outside instantly gives BOTH tangent slopes without solving contact points!
+
+Human: How do you find **Length of Intercept** cut by Circle `x^2 + y^2 + 2gx + 2fy + c = 0` on X-axis vs Y-axis?
+Tiny Brain: Setting `y = 0` shrinks the circle cleanly onto quadratic `x^2 + 2gx + c = 0`, whose root gap `|x1 - x2|` equals **`2 * sqrt(g^2 - c)`** (`X-intercept`)! Similarly `Y-intercept` equals **`2 * sqrt(f^2 - c)`** (`vanishing cleanly when g^2 = c or f^2 = c`, proving axis tangency)!
+
+Human: Distinguish **Inverse of `2x2` Block Diagonal & Diagonal Matrix** vs **Elementary Matrix Row Inversion**!
+Tiny Brain: Inverting diagonal matrix `diag(d1, d2, d3)` simply takes reciprocals `diag(1/d1, 1/d2, 1/d3)` (`requiring all d_i != 0`)! Similarly, block-diagonal matrices `diag(A, B)` invert cleanly block-by-block **`diag(A^(-1), B^(-1))`**, while multiplying ANY matrix `A` on the left by row-operation Elementary matrix `E` executes that exact row op!
+
+Human: Explain **Binomial Theorem Fractional Index `(1 + x)^(-n)`** General Term & Negative Expansion!
+Tiny Brain: For valid `|x| < 1`, `(1 - x)^(-1) = 1 + x + x^2 + x^3 + ...`, `(1 - x)^(-2) = 1 + 2x + 3x^2 + 4x^3 + ...`, and universally **`(1 - x)^(-n) = sum_{r=0}^inf (n + r - 1) C (n - 1) * x^r`**! Remembering `(1 - x)^(-n)` coefficient matches Stars-and-Bars `(n+r-1) C r` crushes multinomial counting tricks effortlessly!
+
+Human: How do you quickly test whether Line `(x-x1)/l1 = (y-y1)/m1 = (z-z1)/n1` is **Coplanar** with another `3D` Line?
+Tiny Brain: Two `3D` lines `r = a1 + t*b1` and `r = a2 + s*b2` lie strictly coplanar (`either intersecting OR parallel`) iff vector connecting points `(a2 - a1)` lies flat inside `span(b1, b2)` -> **`Scalar Triple Product [(a2 - a1) b1 b2] == 0`**! Non-zero determinant guarantees strictly Skew non-intersecting lines!
+
+Human: Explain **Quadratic Equation Common Imaginary Roots / Cyclic `a + b + c = 0` Shortcut**!
+Tiny Brain: Spotting cyclic quadratic **`(b - c)x^2 + (c - a)x + (a - b) = 0`** or **`a(b-c)x^2 + b(c-a)x + c(a-b) = 0`** gives root **`x = 1` IMMEDIATELY** by summing coefficients (`zero!` -> Factor Theorem)! Product of roots `c/a` immediately hands you the exact second root in two seconds without expanding discriminant `D`!
+
+Human: How does **Reflection Across `y = x`** switch Domain, Range, and Derivative cleanly for `f^(-1)`?
+Tiny Brain: Mirroring curve `y = f(x)` across `y = x` swaps coordinates `(a, b) <-> (b, a)`, meaning strictly `Domain(f^(-1)) = Range(f)` and `Range(f^(-1)) = Domain(f)`! Any intersections of `f(x)` and `f^(-1)(x)` ALWAYS sit on **`y = x`** UNLESS `f` decreases strictly (`allowing off-diagonal pairs like (a, b), (b, a)`!).
+
+Human: State **Parametric Polar Conversion (`x = r cos theta, y = r sin theta`)** & **Arc Length `integral sqrt(1 + (y')^2) dx`**!
+Tiny Brain: Arc length of smooth curve `y = f(x)` from `a` to `b` sums infinitesimal hypotenuse steps **`integral_a^b sqrt(1 + (dy/dx)^2) dx`**, flipping cleanly for parametric `(x(t), y(t))` to **`integral sqrt((dx/dt)^2 + (dy/dt)^2) dt`**! Rotating around X-axis multiplies `2*pi*|y|*ds` for exact Surface Area!
+
+Human: Compare **Mean, Median, Mode Empirical Link** (`Mode ~ 3*Median - 2*Mean`) & **Quartiles / Percentiles**!
+Tiny Brain: In moderately skewed bell data, Mean chases extreme skew tails farthest while Median holds middle ground (`Mode ~ 3*Median - 2*Mean`)! Quartiles `Q1, Q2 (Median), Q3` split sorted observations into four `25%` quarters (`Interquartile Range IQR = Q3 - Q1` stays completely immune to wild outliers!).
+
+Human: Explain **Bayes Medical Screening + Double-Dice / Urn Conditional Independence** Trap!
+Tiny Brain: Tossing two dice knowing `"at least one shows 6"` restricts sample space to `11` outcomes `(6,x)` or `(x,6)`, giving conditional `P(sum = 8 | at least one 6) = 2 / 11` (`NOT 1/6!`)! Always explicitly list exact surviving denominator outcomes before dividing conditional probabilities cleanly!
+
+Human: How do you quickly compute **`lim_{x->0} [cos(ax) - cos(bx)] / x^2`** and **`(1 - cos kx) / x^2`**?
+Tiny Brain: Memorize `lim_{x->0} (1 - cos u) / u^2 = 1/2` (`from half-angle 2*sin^2(u/2)`), turning `(1 - cos kx)/x^2 -> k^2 / 2` instantly! Subtracting `(cos ax - cos bx)/x^2 = [(1 - cos bx) - (1 - cos ax)]/x^2` immediately evaluates to **`(b^2 - a^2) / 2`** in one mental glance!
+
+Human: Distinguish **Odd-Degree Real Polynomial Root Guarantee (`Intermediate Value Theorem`)** from Even-Degree!
+Tiny Brain: Every real polynomial of **ODD degree (`3, 5, 7...`)** sweeps from `-infinity` at one tail to `+infinity` at the opposite tail (`always opposite signs!`), guaranteeing **at least ONE real root** via Intermediate Value Theorem (`never all complex`)! Even-degree quadratics like `x^2 + 1 = 0` can float cleanly above the x-axis with zero real roots!
+
+Human: Explain **Equation of Family of Circles Through 2 Fixed Points `(x1, y1)` and `(x2, y2)`**!
+Tiny Brain: Write the diameter circle `S_diam = (x-x1)(x-x2) + (y-y1)(y-y2) = 0` AND straight chord line `L = 0` joining `(x1, y1)` and `(x2, y2)`, then combine **`S_diam + lambda * L = 0`**! Varying single scalar `lambda` sweeps EVERY possible circle passing cleanly through both endpoints!
+
+Human: How do you maximize/minimize **Distance Sum `PA + PB`** (`mirror bounce`) vs **Difference `|PA - PB|`** (`collinear`)?
+Tiny Brain: Given fixed `A, B` on the SAME side of line `L`, reflect `B -> B'` across `L` so minimum **`PA + PB = A B'`** strikes where segment `AB'` crosses `L` (`equal incidence/reflection angles`!)! Conversely, **maximizing `|PA - PB|`** hits straight along line `AB` crossing `L` (`Triangle Inequality |PA - PB| <= AB`)!
+
+Human: Explain **Linear Differential Equation With Constant Coefficients (`Complementary Function + Particular Integral`)**!
+Tiny Brain: Total general solution splits cleanly as `y = y_CF + y_PI`, where **Complementary Function `y_CF`** solves homogeneous `L(y) = 0` carrying all `n` arbitrary constants (`C1, C2`), and **Particular Integral `y_PI`** is ANY single constant-free curve satisfying `L(y_PI) = g(x)` (`matching undetermined coefficients`)!
+
+Human: Distinguish **Variance of First `n` Natural Numbers (`(n^2 - 1) / 12`)** & **Arithmetic Progression Variance**!
+Tiny Brain: Memorize **`Var(1, 2, ..., n) = (n^2 - 1) / 12`** cleanly (`mean = (n+1)/2`, raw `E[X^2] - E[X]^2`)! Because Variance stays invariant under uniform shift `a` and scales strictly by `d^2` (`common difference squared`), variance of ANY `n`-term AP `a, a+d, ..., a+(n-1)d` equals **`d^2 * (n^2 - 1) / 12`** immediately!
+
+Human: Explain **Complex Cube Root Factorizations (`a^3 + b^3 + c^3 - 3abc`)** & **De Moivre Root Sums**!
+Tiny Brain: Remember `a^3 + b^3 + c^3 - 3abc = (a+b+c)*(a + b*omega + c*omega^2)*(a + b*omega^2 + c*omega)` (`turning cyclic cube sums cleanly into real factors 1/2*(a+b+c)*[(a-b)^2+(b-c)^2+(c-a)^2]`!)! Whenever `a + b + c = 0`, immediately substitute **`a^3 + b^3 + c^3 == 3*a*b*c`**!
+
+Human: How does **Cauchy-Schwarz / AM-GM Split Weighted Terms (`maximize x^3 * y^4` given `3x + 4y = 14`)**?
+Tiny Brain: Split `3x` into THREE identical `x` pieces (`or (3x)/3`!) and `4y` into FOUR `y` pieces (`sum = 14` across `7` equal terms!): by AM-GM, product `x^3 * y^4` peaks strictly when ALL split pieces match **`x == y == 2`**! Always match exponents to denominator weights so pieces stay symmetric!
+
+Human: Contrast **Parametric Area of Ellipse (`pi*a*b`)** vs **Astroid `x^(2/3)+y^(2/3)=a^(2/3)` (`3*pi*a^2/8`)**!
+Tiny Brain: Standard ellipse `x = a cos t, y = b sin t` encloses **`pi * a * b`** (`reduces neatly to pi*r^2 when a=b`). Parameterizing Astroid via **`x = a cos^3 t, y = a sin^3 t`** converts messy fractional-exponent area straight into Walli's integral, giving exact symmetric star area **`(3/8) * pi * a^2`** (`and arc length 6a`)!
+
+Human: Explain **Inverse Trig Derivative Sign Flips (`d/dx arccsc(x)` vs `arcsin(x)`)** & Domain Check!
+Tiny Brain: `d/dx arcsin(x) = +1 / sqrt(1 - x^2)` (`increasing cleanly on (-1, 1)`), while `arccos(x)` carries minus `-1 / sqrt(1 - x^2)`! Beware **`d/dx arcsec(x) = +1 / (|x| * sqrt(x^2 - 1))`**: the **`|x|`** absolute value ensures `arcsec` keeps POSITIVE slope across BOTH `x > 1` AND negative `x < -1` branches!
+
+Human: How do **Symmetric Matrix Skew-Factorizations** prove **`A * A^T` ALWAYS Symmetric Positive Semidefinite**?
+Tiny Brain: For ANY real rectangular `m x n` matrix `A`, checking transpose `(A * A^T)^T = (A^T)^T * A^T = A * A^T` proves symmetry immediately! Taking quadratic dot product `x^T (A A^T) x = (A^T x)^T (A^T x) = ||A^T x||^2 >= 0` guarantees ALL eigenvalues of `A A^T` (`and A^T A`) stay **strictly real and non-negative (`>= 0`)**!
+
+Human: Distinguish **Piecewise Function Differentiability Shortcuts** (checking `f'(a-)` vs `f'(a+)` safely ONLY when continuous!)
+Tiny Brain: Wait before shortcut-differentiating piecewise formulas at join `x = a`! First check **Continuity (`LHL == RHL == f(a)`)**: if `f` jumps discontinuously (`1` vs `2`), `f'` doesn't exist EVEN IF slopes look equal (`x+1` for `x<=0`, `x+2` for `x>0` has slope `1` both sides yet discontinuous at `0`!)! Once continuous, matching finite derivative limits confirms differentiability cleanly!
+
+Human: Explain **Number of Solutions of Matrix Equation `A^2 = I` (`Involutory`)** vs **`A^k = 0` (`Nilpotent`)**!
+Tiny Brain: **Involutory** matrices (`A^2 = I`, like reflections) have eigenvalues strictly `+1` or `-1` and always stay invertible (`A^(-1) = A`). **Nilpotent** matrices (`A^k = 0`, strictly upper-triangular) have ALL eigenvalues equal to `0` (`zero Trace, zero Determinant`) and vanish completely by power `n` (`order n x n`)!
+
+Human: State the **Vector Cross-Product Area of Quadrilateral (`(1/2) * |d1 x d2|`)** cleanly!
+Tiny Brain: Even for skewed/non-rectangular planar quadrilaterals with diagonals vector `d1 = AC` and `d2 = BD`, summing two triangle halves collapses cleanly into **`Area = (1/2) * |d1 x d2|`**! Perpendicular diagonals (`Rhombus, Kite`) maximize area straight to `(1/2)*d1*d2`.
+
+Human: Explain **Harmonic Mean Rate Shortcuts** (`Avg Speed 2*v1*v2/(v1+v2)` vs `Half-Time Arithmetic Mean`)!
+Tiny Brain: Driving equal **Distances** at speeds `v1` and `v2` averages by **Harmonic Mean `2*v1*v2 / (v1 + v2)`** (`never arithmetic average!`), weighted strictly lower toward the slower uphill crawl! Driving for equal **Times** (`t1 = t2`), conversely, simply takes ordinary **Arithmetic Mean `(v1 + v2) / 2`**!
+
+Human: How do **Odd/Even Properties of `arctan(x) + arccot(x) = pi/2`** & **`arcsin(x) + arccos(x) = pi/2`** crush Integrals?
+Tiny Brain: Replace awkward combinations `arcsin(x) + arccos(x)` immediately with constant **`pi / 2`** (`valid everywhere on [-1, 1]`), and `arctan(x) + arccot(x) = pi / 2` everywhere on `(-inf, inf)`! Inside `King's Property` integrals like `integral (arcsin x)^2 / ...`, pairing complementary angles collapses integrands rapidly!
+
+Human: Distinguish **Linear Combination of Normals (`aX + bY ~ Normal`)** vs **Chi-Square Degrees of Freedom**!
+Tiny Brain: Any linear sum of independent Normal variables **`a*X + b*Y`** stays strictly Normal (`Mean = a*mu_X + b*mu_Y`, **`Variance = a^2*sigma_X^2 + b^2*sigma_Y^2`**  -  ALWAYS ADD squared weights!). Squaring and summing `k` independent standard Normals `Z_i^2` shifts family into skewed **`Chi-Square(k)`** (`mean k, variance 2k`).
+
+Human: Explain **Locus of Midpoint of Variable Chord Passing Fixed Focal Point** & **Circle of Apollonius**!
+Tiny Brain: Tracing midpoint `(h, k)` of chords of `S(x,y) = 0` passing through fixed point `(p, q)` uses chord-with-midpoint `T(p,q) = S1` (`plugging fixed point (p,q) into T = S(h,k)` directly in ONE line!)! Meanwhile `PA / PB = lambda` (`!= 1`) forms a clean **Circle of Apollonius** symmetric between internal/external section points!
+
+Human: Summarize **JEE Golden Integration Pick Order** when facing an unfamiliar integral cleanly!
+Tiny Brain: Check in crisp sequence: `(1)` Direct Substitution (`u = inner` matching `du`), `(2)` Symmetry / `King's Property (a+b-x)` (`especially symmetric/trig bounds`), `(3)` Trig Simplification (`t = tan x/2`, `dividing cos^2 x`), `(4)` Algebraic Partial Fractions (`divide if deg >=`), `(5)` `LIATE` Integration by Parts / `e^x[f + f']`!

@@ -70,7 +70,7 @@ def test_kirchoff_typo_reaches_the_theory_answer():
 UNRELATED = ["how do I bake a cake", "who won the football world cup", "blorp zingle frab",
              "what is quantum gravity", "what is the weather today", "tell me a joke about cats",
              "how tall is mount everest", "best pizza near me", "what is love", "how do i become rich",
-             "explain the french revolution", "sing me a song", "what is grammar", "what is a cat"]
+             "explain how to knit a wool sweater", "sing me a song", "what is grammar", "what is a cat"]
 
 
 @pytest.mark.parametrize("query", UNRELATED)

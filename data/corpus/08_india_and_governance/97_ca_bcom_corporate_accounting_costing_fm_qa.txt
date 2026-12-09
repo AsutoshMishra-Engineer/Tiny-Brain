@@ -1,0 +1,1031 @@
+# B.Com, CA and CMA level corporate accounting, Ind AS, cost and management accounting and financial management Q&A with worked examples.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: What are the two kinds of amalgamation recognised under AS 14?
+Tiny Brain: AS 14 recognises amalgamation in the nature of merger and amalgamation in the nature of purchase. A merger is a genuine pooling of assets, liabilities and shareholders, while a purchase is like one company buying another.
+
+Human: Which five conditions must be met for an amalgamation to count as a merger under AS 14?
+Tiny Brain: All assets and liabilities of the transferor must pass to the transferee, and holders of at least 90 percent of the face value of equity shares (other than those already held by the transferee) must become its equity shareholders. The consideration must be paid only in equity shares, except cash for fractional shares, the business must be continued, and book values must not be changed except to bring uniform accounting policies. If any one condition fails, it is an amalgamation in the nature of purchase.
+
+Human: How does the pooling of interests method record an amalgamation in the transferee's books?
+Tiny Brain: Assets, liabilities and reserves of the transferor are recorded at their existing carrying amounts, so the reserves keep their identity. The difference between the share capital issued and the share capital of the transferor is adjusted in reserves, and no goodwill is created.
+
+Human: How does the purchase method of AS 14 treat the excess of purchase consideration over net assets taken over?
+Tiny Brain: Under the purchase method, assets and liabilities are recorded at carrying amounts or fair values, and only the statutory reserves of the transferor are carried forward. Any excess of purchase consideration over net assets is goodwill, and any shortfall is credited to capital reserve.
+
+Human: Over what period was goodwill arising on amalgamation amortised under AS 14?
+Tiny Brain: AS 14 required goodwill on amalgamation to be amortised on a systematic basis, normally over a period not exceeding five years. A longer period was allowed only if it could be justified.
+
+Human: Why is an Amalgamation Adjustment Reserve debited when statutory reserves are carried forward in a purchase-type amalgamation?
+Tiny Brain: Statutory reserves such as an export profit reserve must be kept alive for legal reasons even under the purchase method. The transferee credits the statutory reserve and debits Amalgamation Adjustment Reserve (earlier called Amalgamation Adjustment Account), which is shown as a negative item under reserves until the legal requirement ends.
+
+Human: What is purchase consideration in amalgamation accounting as defined by AS 14?
+Tiny Brain: Purchase consideration is the total of shares and other securities issued and cash or other assets paid by the transferee to the shareholders of the transferor. Payments made to debenture holders or creditors of the transferor are not part of purchase consideration.
+
+Human: What are the methods of calculating purchase consideration in an amalgamation?
+Tiny Brain: The common methods are the lump sum method, the net assets method, the net payment method and the intrinsic value or share exchange method. ICAI problems usually ask for either the net assets method or the net payment method.
+
+Human: Calculate purchase consideration by the net assets method if agreed assets are INR 10,00,000 and liabilities taken over are INR 3,00,000.
+Tiny Brain: Under the net assets method, purchase consideration equals agreed value of assets taken over minus liabilities taken over. Here it is INR 10,00,000 minus INR 3,00,000, which is INR 7,00,000.
+
+Human: Find purchase consideration by the net payment method if the transferee issues 10,000 equity shares of INR 10 at INR 12 and pays INR 30,000 in cash.
+Tiny Brain: The net payment method adds up everything paid to the transferor's shareholders. Shares are worth 10,000 x 12 = INR 1,20,000 and cash is INR 30,000, so purchase consideration is INR 1,50,000.
+
+Human: How is the share exchange ratio found using intrinsic values in an amalgamation?
+Tiny Brain: The share exchange ratio equals the value of one transferor share divided by the value of one transferee share. If the transferor share is worth INR 30 and the transferee share INR 40, the ratio is 30/40 = 3:4, so 3 transferee shares are issued for every 4 transferor shares.
+
+Human: What is the purpose of the Realisation Account in the books of the transferor company?
+Tiny Brain: The Realisation Account closes the transferor's books by collecting all assets taken over on the debit side and liabilities taken over and purchase consideration on the credit side. Its final balance is the profit or loss on realisation, which is transferred to the equity shareholders account.
+
+Human: Which closing entries does the transferor company pass after receiving purchase consideration?
+Tiny Brain: The transferor debits Shares in Transferee and Bank and credits the Transferee Company account on receipt. It then transfers share capital, reserves and realisation profit to Equity Shareholders account and finally debits that account to distribute the shares and cash received.
+
+Human: How are inter-company debts between transferor and transferee cancelled on amalgamation?
+Tiny Brain: Once the companies combine, a debt owed by one to the other becomes an amount owed to itself. The transferee passes Sundry Creditors Dr to Sundry Debtors, or Bills Payable Dr to Bills Receivable, for the mutual amount.
+
+Human: What is the difference between amalgamation, absorption and external reconstruction?
+Tiny Brain: In amalgamation two or more companies are wound up and a new company takes over their businesses. In absorption an existing company takes over one or more others, and in external reconstruction one company is wound up and a new company is formed to take over the same business.
+
+Human: Which method of accounting does Ind AS 103 require for business combinations?
+Tiny Brain: Ind AS 103 requires the acquisition method for all business combinations within its scope. Combinations of entities under common control are accounted for by the pooling of interests method under Appendix C of Ind AS 103.
+
+Human: What are the four steps of the acquisition method under Ind AS 103?
+Tiny Brain: The steps are identifying the acquirer, determining the acquisition date, and recognising and measuring identifiable assets acquired, liabilities assumed and any non-controlling interest. The final step is recognising and measuring goodwill or a gain on bargain purchase.
+
+Human: How is goodwill calculated under Ind AS 103 with a worked example?
+Tiny Brain: Goodwill equals consideration transferred plus non-controlling interest plus fair value of any previously held interest, minus fair value of net identifiable assets. If consideration is INR 80 lakh, net assets are INR 75 lakh and NCI is 20 percent of net assets (INR 15 lakh), goodwill is 80 + 15 - 75 = INR 20 lakh.
+
+Human: Is goodwill under Ind AS 103 amortised every year?
+Tiny Brain: No, goodwill acquired in a business combination under Ind AS is not amortised. It is tested for impairment at least annually under Ind AS 36.
+
+Human: How is a gain on bargain purchase treated under Indian Ind AS 103?
+Tiny Brain: The acquirer first reassesses whether all assets and liabilities were correctly identified and measured. If a gain remains and there is clear evidence of the reasons, it is recognised in OCI and accumulated in equity as capital reserve, otherwise it goes directly to capital reserve, which is an Indian carve-out from IFRS 3.
+
+Human: What are the two ways to measure non-controlling interest under Ind AS 103?
+Tiny Brain: NCI can be measured at fair value, which gives full goodwill, or at the proportionate share of the acquiree's identifiable net assets, which gives partial goodwill. The choice is made separately for each business combination.
+
+Human: How are acquisition-related costs like legal and valuation fees treated under Ind AS 103?
+Tiny Brain: Acquisition-related costs are expensed in profit or loss in the period they are incurred. Costs to issue debt or equity securities are instead treated under Ind AS 32 and Ind AS 109.
+
+Human: How is contingent consideration measured in a business combination under Ind AS 103?
+Tiny Brain: Contingent consideration is recognised at its acquisition-date fair value as part of consideration transferred. Later changes in fair value that are not measurement period adjustments are generally recognised in profit or loss if classified as a liability.
+
+Human: What is the measurement period in Ind AS 103 business combinations?
+Tiny Brain: The measurement period is the time after acquisition during which provisional amounts can be adjusted for new information about facts at the acquisition date. It cannot exceed one year from the acquisition date.
+
+Human: How is a previously held stake treated when control is gained in a step acquisition under Ind AS 103?
+Tiny Brain: The previously held equity interest is remeasured to fair value at the date control is obtained. Any resulting gain or loss is recognised in profit or loss, or in OCI if it was an equity investment designated at FVOCI.
+
+Human: What is a reverse acquisition under Ind AS 103?
+Tiny Brain: A reverse acquisition happens when the entity that issues shares (the legal acquirer) is identified as the acquiree for accounting purposes. It often occurs when a private operating company merges into a smaller listed shell so that the private company's owners gain control.
+
+Human: What is internal reconstruction of a company?
+Tiny Brain: Internal reconstruction is reorganising a company's capital structure without winding it up or forming a new company. It usually reduces share capital or claims of creditors to write off accumulated losses and overvalued assets.
+
+Human: Which section of the Companies Act 2013 governs reduction of share capital?
+Tiny Brain: Section 66 of the Companies Act 2013 deals with reduction of share capital. It requires a special resolution of shareholders and confirmation by the National Company Law Tribunal (NCLT).
+
+Human: What is the Capital Reduction Account and how is its balance used?
+Tiny Brain: The Capital Reduction or Reconstruction Account is credited with amounts sacrificed by shareholders and creditors. It is debited to write off accumulated losses, fictitious assets and overvalued assets, and any balance left is transferred to capital reserve.
+
+Human: Pass the entry for reducing 10,000 equity shares of INR 100 each to INR 40 each in a capital reduction scheme.
+Tiny Brain: Debit Equity Share Capital (INR 100) account INR 10,00,000 and credit Equity Share Capital (INR 40) account INR 4,00,000 and Capital Reduction account INR 6,00,000. The INR 6,00,000 is then used to write off losses and overvalued assets.
+
+Human: Does sub-division or consolidation of shares need NCLT approval?
+Tiny Brain: No, sub-division and consolidation of shares are alterations of capital under Section 61 and need only an ordinary resolution if the articles allow. They do not reduce capital, so only the number and face value of shares change.
+
+Human: How is sub-division of shares recorded in the books?
+Tiny Brain: If 10,000 shares of INR 100 are split into 1,00,000 shares of INR 10, debit Equity Share Capital (INR 100) and credit Equity Share Capital (INR 10) with INR 10,00,000. Total capital stays the same.
+
+Human: How does internal reconstruction differ from external reconstruction?
+Tiny Brain: In internal reconstruction the same company continues and only its capital and liabilities are reorganised. In external reconstruction the existing company is liquidated and a new company is formed to take over its business.
+
+Human: What sacrifices can debenture holders and creditors make in a reconstruction scheme?
+Tiny Brain: They may agree to reduce the amount owed, lower the interest rate, give up arrears of interest or accept shares in place of their claims. Their sacrifice is credited to the Capital Reduction Account.
+
+Human: What is a surrender of shares scheme in internal reconstruction?
+Tiny Brain: Shareholders surrender a part of their shares to the company, which then reissues them to creditors or debenture holders in settlement of claims. Shares not reissued are cancelled and their value goes to the Capital Reduction Account.
+
+Human: When is a company a holding company under Section 2(46) of the Companies Act 2013?
+Tiny Brain: A company is a holding company of another if it controls the composition of its board of directors, or exercises or controls more than half of its total voting power, alone or with its subsidiaries. The other company is its subsidiary under Section 2(87).
+
+Human: What three elements define control under Ind AS 110?
+Tiny Brain: An investor controls an investee if it has power over the investee, exposure or rights to variable returns from its involvement, and the ability to use its power to affect those returns. All three elements must be present.
+
+Human: What is cost of control in consolidation of a holding company?
+Tiny Brain: Cost of control compares the holding company's cost of investment with its share of the subsidiary's equity on the acquisition date. If cost is higher the difference is goodwill, and if lower it is capital reserve.
+
+Human: Calculate goodwill if H buys 80 percent of S for INR 5,00,000 when S has capital INR 4,00,000 and reserves INR 1,00,000.
+Tiny Brain: H's share of S's equity at acquisition is 80 percent of INR 5,00,000, which is INR 4,00,000. Goodwill is INR 5,00,000 minus INR 4,00,000, which is INR 1,00,000.
+
+Human: What is the difference between pre-acquisition and post-acquisition profits in consolidation?
+Tiny Brain: Pre-acquisition profits are profits of the subsidiary earned before the holding company bought its shares and are treated as capital profits used in calculating goodwill or capital reserve. Post-acquisition profits are revenue profits, and the holding company's share is added to consolidated reserves.
+
+Human: How is non-controlling interest calculated in a consolidated balance sheet with an example?
+Tiny Brain: NCI equals the minority's share of the subsidiary's share capital plus pre-acquisition and post-acquisition reserves. If S has capital INR 4,00,000, pre-acquisition reserves INR 1,00,000 and post-acquisition profit INR 50,000, a 20 percent NCI is 20 percent of INR 5,50,000, which is INR 1,10,000.
+
+Human: Where is non-controlling interest shown in the consolidated balance sheet under Ind AS?
+Tiny Brain: NCI is shown within equity, separately from the equity attributable to owners of the parent. It is not shown as a liability.
+
+Human: How is unrealised profit on intra-group stock removed in consolidation with an example?
+Tiny Brain: The full unrealised profit on goods still held within the group is eliminated from consolidated inventory and profits. If S sold goods to H at cost plus 25 percent and INR 50,000 of these goods remain unsold, unrealised profit is 50,000 x 25/125 = INR 10,000.
+
+Human: How is a dividend paid by a subsidiary out of pre-acquisition profits treated by the holding company?
+Tiny Brain: It is a return of part of the purchase price, not income. The holding company credits it to the cost of investment, which reduces goodwill or increases capital reserve.
+
+Human: How are profits split into pre and post acquisition when shares are bought in the middle of the year?
+Tiny Brain: Unless told otherwise, the year's profit is assumed to accrue evenly and is split on a time basis. If shares are bought on 1 October and the year's profit is INR 1,20,000, then INR 60,000 is pre-acquisition and INR 60,000 is post-acquisition.
+
+Human: How does revaluation of a subsidiary's assets at acquisition affect consolidation?
+Tiny Brain: A revaluation gain at the acquisition date is a capital profit and enters the goodwill or capital reserve calculation. Extra depreciation on the revalued amount reduces post-acquisition profits.
+
+Human: How are mutual owings between holding and subsidiary treated in consolidation?
+Tiny Brain: Intra-group debtors and creditors, loans and bills are cancelled against each other because the group cannot owe itself. Only the balances owed to and by outsiders appear in the consolidated balance sheet.
+
+Human: How is an associate accounted for under Ind AS 28?
+Tiny Brain: An associate is an entity over which the investor has significant influence, usually presumed at 20 percent or more of voting power. It is accounted for by the equity method, where the investment starts at cost and is adjusted for the investor's share of post-acquisition profits and dividends.
+
+Human: What is the difference between a joint operation and a joint venture under Ind AS 111?
+Tiny Brain: In a joint operation the parties have rights to the assets and obligations for the liabilities, so each records its share of assets, liabilities, income and expenses. In a joint venture the parties have rights to the net assets and use the equity method.
+
+Human: From which sources can a company buy back its shares under Section 68?
+Tiny Brain: Under Section 68 a buyback can be financed out of free reserves, securities premium account, or proceeds of an earlier issue of shares or other specified securities. A buyback of a kind of shares cannot be made from the proceeds of an earlier issue of the same kind.
+
+Human: What are the size limits for a buyback of shares under the Companies Act 2013?
+Tiny Brain: A board resolution can approve a buyback up to 10 percent of paid-up equity capital plus free reserves, and a special resolution allows up to 25 percent. Within this, equity shares bought back in a financial year cannot exceed 25 percent of paid-up equity capital.
+
+Human: What debt-equity test must be passed after a buyback of shares?
+Tiny Brain: After the buyback, total secured and unsecured debt must not exceed twice the paid-up capital and free reserves, a ratio of 2:1. For example, a company with debt of INR 12,00,000 must keep at least INR 6,00,000 of paid-up capital plus free reserves after the buyback.
+
+Human: Why is a Capital Redemption Reserve created on a buyback under Section 69?
+Tiny Brain: When shares are bought back out of free reserves or securities premium, an amount equal to the nominal value of shares bought back must be transferred to Capital Redemption Reserve. This protects creditors by keeping the capital base intact.
+
+Human: Show the accounting for buying back 10,000 shares of INR 10 at INR 25 out of free reserves.
+Tiny Brain: The total payment is 10,000 x 25 = INR 2,50,000, of which INR 1,00,000 is face value and INR 1,50,000 is premium on buyback charged to securities premium or free reserves. Since it is funded by free reserves, INR 1,00,000 is also transferred from free reserves to Capital Redemption Reserve.
+
+Human: What time limits apply to a buyback of shares in India?
+Tiny Brain: A buyback must be completed within one year of the resolution, and shares bought back must be extinguished within seven days of completion. The company cannot make a further issue of the same kind of shares for six months, except bonus issues and conversions, and no new buyback offer can come within one year of the previous one.
+
+Human: How is a buyback of shares taxed in India from 1 October 2024?
+Tiny Brain: From 1 October 2024 the buyback tax on companies under Section 115QA was removed, and the amount received by shareholders is taxed as deemed dividend in their hands. The cost of shares bought back is treated as a capital loss for the shareholder.
+
+Human: Out of which reserves can a company issue bonus shares under Section 63?
+Tiny Brain: Bonus shares can be issued out of free reserves, securities premium account or capital redemption reserve account. They cannot be issued out of revaluation reserve and cannot be issued in lieu of dividend.
+
+Human: What are the journal entries for issuing fully paid bonus shares?
+Tiny Brain: First debit the reserve being used (for example General Reserve) and credit Bonus to Shareholders account. Then debit Bonus to Shareholders and credit Equity Share Capital account.
+
+Human: How are partly paid shares made fully paid through a bonus?
+Tiny Brain: The company makes a final call on the partly paid shares and adjusts it against the bonus amount instead of collecting cash. Entries are Equity Share Final Call Dr to Equity Share Capital, then Bonus to Shareholders Dr to Equity Share Final Call, and only free reserves can be used here, not securities premium.
+
+Human: How do you calculate the theoretical ex-rights price and value of a right?
+Tiny Brain: Ex-rights price equals (old shares x cum-rights price + new shares x issue price) divided by total shares. With a 1 for 4 rights issue at INR 75 and a market price of INR 100, it is (400 + 75)/5 = INR 95, so each existing share's right is worth INR 5 and each new share's right is worth INR 20.
+
+Human: What does renunciation of rights mean in a rights issue?
+Tiny Brain: Renunciation means an existing shareholder gives up or sells the right to subscribe to new shares in favour of another person. The shareholder receives the value of the right instead of buying the shares.
+
+Human: How does a bonus issue affect EPS under Ind AS 33?
+Tiny Brain: A bonus issue increases the number of shares without any new resources, so the weighted shares are adjusted as if the bonus had happened at the start of the earliest period shown. The EPS of earlier periods is also restated for comparability.
+
+Human: In what order does a liquidator pay claims under the Companies Act 2013?
+Tiny Brain: The liquidator first pays winding-up costs and remuneration, then overriding preferential claims of workmen's dues and secured creditors on a pari passu basis under Section 326. Next come preferential creditors under Section 327, then unsecured creditors, then preference shareholders and finally equity shareholders.
+
+Human: What is the distribution waterfall under Section 53 of the Insolvency and Bankruptcy Code?
+Tiny Brain: Section 53 of IBC pays insolvency resolution and liquidation costs first, then workmen's dues for 24 months and secured creditors who relinquished security, then other employees' dues for 12 months, then unsecured financial creditors. Government dues for two years and unpaid secured creditors come next, then other debts, then preference shareholders and lastly equity shareholders.
+
+Human: How is liquidator's remuneration calculated when it is a percentage of payments to unsecured creditors?
+Tiny Brain: Since remuneration and the payment both come out of the same cash, divide the available cash by (1 + rate). If INR 1,03,000 is left for unsecured creditors and remuneration is 3 percent of the amount paid to them, they get 1,03,000/1.03 = INR 1,00,000 and the liquidator gets INR 3,000.
+
+Human: What is a Liquidator's Final Statement of Account?
+Tiny Brain: It is a cash account prepared by the liquidator showing all receipts from assets realised and calls collected, and all payments in the legal order of priority. It is not a double-entry ledger account and ends with a nil balance.
+
+Human: Who are B list contributories in a company liquidation?
+Tiny Brain: B list contributories are past members who transferred partly paid shares within one year before winding up began. They are liable only for debts incurred while they were members and only if present members cannot pay.
+
+Human: What is the Statement of Affairs and Deficiency Account in liquidation?
+Tiny Brain: The Statement of Affairs shows estimated realisable values of assets and the amounts of liabilities in their order of priority at the start of winding up. The Deficiency Account explains how the deficiency or surplus for shareholders arose from past losses and capital items.
+
+Human: How do you value an equity share by the net assets method?
+Tiny Brain: Value per share equals net assets available to equity shareholders divided by the number of equity shares. If net assets are INR 12,00,000, preference capital is INR 2,00,000 and there are 50,000 equity shares, the value is 10,00,000/50,000 = INR 20.
+
+Human: How do you value a share by the yield method or dividend yield basis?
+Tiny Brain: Value equals (expected rate of return / normal rate of return) x paid-up value of the share. If the expected dividend rate is 15 percent, the normal rate is 12 percent and the paid-up value is INR 100, the value is 15/12 x 100 = INR 125.
+
+Human: How is a share valued by the earning capacity method?
+Tiny Brain: First the capitalised value of the business is found as expected profit divided by the normal rate of return, and then preference claims are removed. The remaining value is divided by the number of equity shares.
+
+Human: How is the fair value of a share found in ICAI valuation problems?
+Tiny Brain: Fair value is the simple average of the intrinsic value from the net assets method and the yield value. For example, an intrinsic value of INR 120 and a yield value of INR 100 give a fair value of INR 110.
+
+Human: How are partly paid equity shares valued under the net assets method?
+Tiny Brain: Add notional calls on the partly paid shares to net assets, divide by total shares to get the value of a fully paid share, and then deduct the unpaid amount per share. A share with INR 2 unpaid is worth the fully paid value minus INR 2.
+
+Human: How is a share valued using the price-earnings ratio method?
+Tiny Brain: Value per share equals expected EPS multiplied by a suitable price-earnings ratio of comparable companies. With EPS of INR 8 and a P/E ratio of 15, the value is INR 120.
+
+Human: How is goodwill valued by the annuity method with an example?
+Tiny Brain: Goodwill equals super profit multiplied by the present value annuity factor for the given years and discount rate. With super profit of INR 50,000 for 3 years at 10 percent (factor 2.4869), goodwill is INR 1,24,345.
+
+Human: How is average capital employed calculated for goodwill valuation?
+Tiny Brain: Average capital employed is often found as closing capital employed minus half of the current year's profit after tax. It can also be the average of opening and closing capital employed.
+
+Human: What adjustments are made to past profits to find future maintainable profit?
+Tiny Brain: Past profits are adjusted for abnormal gains and losses, non-recurring items, changes in depreciation or managerial remuneration, and income from non-trading assets. The adjusted profit after tax is then used to value goodwill or shares.
+
+Human: Can internally generated goodwill be recognised under Ind AS 38?
+Tiny Brain: No, Ind AS 38 does not allow internally generated goodwill to be recognised as an asset. Only goodwill acquired in a business combination is recognised under Ind AS 103.
+
+Human: What are the five steps of revenue recognition under Ind AS 115?
+Tiny Brain: The five steps are identify the contract, identify the performance obligations, determine the transaction price, allocate the price to the performance obligations, and recognise revenue when or as each obligation is satisfied. This model replaced the older AS 9 and AS 7 approach for Ind AS companies.
+
+Human: What is a performance obligation under Ind AS 115?
+Tiny Brain: A performance obligation is a promise in a contract to transfer a distinct good or service, or a series of substantially similar distinct goods or services. A good or service is distinct if the customer can benefit from it on its own and it is separately identifiable in the contract.
+
+Human: How is the transaction price allocated between a phone and a service plan under Ind AS 115?
+Tiny Brain: The price is allocated in proportion to standalone selling prices. If a bundle sells for INR 30,000 and the standalone prices are INR 27,000 for the phone and INR 9,000 for the service, the phone gets 30,000 x 27/36 = INR 22,500 and the service gets INR 7,500.
+
+Human: When is revenue recognised over time rather than at a point in time under Ind AS 115?
+Tiny Brain: Revenue is recognised over time if the customer receives and consumes benefits as the entity performs, the work creates or enhances an asset the customer controls, or the asset has no alternative use and the entity has an enforceable right to payment for work done. Otherwise revenue is recognised at the point in time control passes.
+
+Human: How is variable consideration estimated under Ind AS 115?
+Tiny Brain: Variable consideration such as discounts, rebates or bonuses is estimated using the expected value method or the most likely amount method. It is included only to the extent that a significant reversal of revenue is highly unlikely, which is called the constraint.
+
+Human: What is a significant financing component in Ind AS 115?
+Tiny Brain: When payment timing gives the customer or the seller a significant financing benefit, the transaction price is adjusted for the time value of money. A practical expedient lets entities ignore it when the gap between payment and transfer is one year or less.
+
+Human: What is the difference between a contract asset, a receivable and a contract liability?
+Tiny Brain: A receivable is an unconditional right to consideration, while a contract asset is a right that depends on something other than time, such as finishing more work. A contract liability arises when the customer has paid in advance before the entity performs.
+
+Human: How does Ind AS 115 decide whether an entity is a principal or an agent?
+Tiny Brain: An entity is a principal if it controls the good or service before transfer to the customer and records gross revenue. An agent only arranges for another party to supply and records only its commission or fee as revenue.
+
+Human: Can a sales commission paid to win a contract be capitalised under Ind AS 115?
+Tiny Brain: Yes, incremental costs of obtaining a contract, such as a commission paid only when the contract is signed, are capitalised if the entity expects to recover them. They are amortised as the related goods or services are transferred, and can be expensed if the amortisation period is one year or less.
+
+Human: How are customer loyalty points accounted for under Ind AS 115?
+Tiny Brain: Loyalty points that give a material right are a separate performance obligation. Part of the sale price is allocated to the points based on their standalone selling price and recognised as revenue when the points are redeemed or expire.
+
+Human: What is the difference between an assurance-type and a service-type warranty under Ind AS 115?
+Tiny Brain: An assurance-type warranty only promises that the product works as agreed and is accounted for as a provision under Ind AS 37. A service-type warranty gives extra service beyond that and is a separate performance obligation with its own share of revenue.
+
+Human: What is a bill-and-hold arrangement under Ind AS 115?
+Tiny Brain: In a bill-and-hold arrangement the seller bills the customer but keeps the goods until the customer asks for delivery. Revenue is recognised only if the customer has obtained control, the goods are separately identified and ready, and there is a substantive reason for the arrangement.
+
+Human: What model does Ind AS 116 use for lessee accounting?
+Tiny Brain: Ind AS 116 uses a single on-balance-sheet model for lessees. The lessee recognises a right-of-use asset and a lease liability for almost all leases, with depreciation and interest expense in profit or loss.
+
+Human: How is the lease liability first measured under Ind AS 116 with an example?
+Tiny Brain: The lease liability is the present value of unpaid lease payments, discounted at the rate implicit in the lease or, if not available, the lessee's incremental borrowing rate. Three annual payments of INR 1,00,000 in arrears at 10 percent give a liability of about INR 2,48,685.
+
+Human: What is the first year interest and closing lease liability on a INR 2,48,685 lease liability at 10 percent with a INR 1,00,000 payment?
+Tiny Brain: Interest for year one is 10 percent of INR 2,48,685, which is about INR 24,869. The closing liability is 2,48,685 + 24,869 - 1,00,000 = INR 1,73,554.
+
+Human: Which leases are exempt from right-of-use accounting under Ind AS 116?
+Tiny Brain: A lessee may choose not to recognise short-term leases of 12 months or less and leases of low-value assets. Payments on these are expensed on a straight-line or other systematic basis.
+
+Human: How does a lessor classify leases under Ind AS 116?
+Tiny Brain: A lessor still classifies each lease as a finance lease or an operating lease. It is a finance lease if substantially all risks and rewards of ownership pass to the lessee, otherwise it is an operating lease.
+
+Human: When does a contract contain a lease under Ind AS 116?
+Tiny Brain: A contract contains a lease if it conveys the right to control the use of an identified asset for a period in exchange for consideration. Control means the customer gets substantially all economic benefits and can direct how the asset is used.
+
+Human: Over what period is a right-of-use asset depreciated under Ind AS 116?
+Tiny Brain: If ownership passes or a purchase option is reasonably certain, it is depreciated over the asset's useful life. Otherwise it is depreciated over the shorter of the lease term and the useful life.
+
+Human: Why did Ind AS 116 increase the reported EBITDA of many Indian companies?
+Tiny Brain: Under Ind AS 116 operating lease rent is replaced by depreciation and interest, both of which are excluded from EBITDA. As a result EBITDA rises even though total cash paid stays the same, while reported debt also increases.
+
+Human: How is a sale and leaseback treated under Ind AS 116?
+Tiny Brain: If the transfer qualifies as a sale under Ind AS 115, the seller-lessee derecognises the asset, records a right-of-use asset for the part retained and recognises gain only on the rights transferred. If it is not a sale, the asset stays on the books and the cash received is treated as a financial liability.
+
+Human: What are the three classification categories for financial assets under Ind AS 109?
+Tiny Brain: Financial assets are measured at amortised cost, at fair value through OCI, or at fair value through profit or loss. The category depends on the entity's business model and whether the cash flows are solely payments of principal and interest (the SPPI test).
+
+Human: When is a debt instrument measured at amortised cost under Ind AS 109?
+Tiny Brain: It is measured at amortised cost if it is held in a business model whose aim is to collect contractual cash flows and the cash flows pass the SPPI test. If the aim is both to collect and to sell, it is measured at FVOCI.
+
+Human: What is the expected credit loss model under Ind AS 109?
+Tiny Brain: The expected credit loss model provides for losses before a default happens. Stage 1 assets carry a 12-month ECL, while Stage 2 assets with significant increase in credit risk and Stage 3 credit-impaired assets carry lifetime ECL.
+
+Human: What is the simplified approach for trade receivables under Ind AS 109?
+Tiny Brain: For trade receivables without a significant financing component, the entity always provides lifetime expected credit loss. It often uses a provision matrix with loss rates based on how many days the receivables are overdue.
+
+Human: What is the effective interest method under Ind AS 109?
+Tiny Brain: The effective interest rate exactly discounts the estimated future cash flows of a financial instrument to its initial carrying amount. Interest income or expense each year equals this rate multiplied by the opening amortised cost, so any discount or premium is spread over the life.
+
+Human: What happens when equity shares are designated at FVOCI under Ind AS 109?
+Tiny Brain: The designation is an irrevocable election made at initial recognition for equity investments not held for trading. Fair value changes go to OCI and are never recycled to profit or loss, even on sale, though dividends go to profit or loss.
+
+Human: How are convertible debentures split into liability and equity under Ind AS 32?
+Tiny Brain: The liability part is the present value of interest and principal discounted at the market rate for similar non-convertible debt. The equity part is the residual, for example INR 10,00,000 issue proceeds minus a INR 9,20,000 liability gives INR 80,000 equity.
+
+Human: What are the three types of hedge accounting under Ind AS 109?
+Tiny Brain: They are fair value hedges, cash flow hedges and hedges of a net investment in a foreign operation. In a cash flow hedge the effective portion of the gain or loss goes to OCI in a cash flow hedge reserve.
+
+Human: What is the difference between timing differences under AS 22 and temporary differences under Ind AS 12?
+Tiny Brain: AS 22 follows the income statement approach and looks at timing differences between accounting income and taxable income. Ind AS 12 follows the balance sheet approach and looks at temporary differences between the carrying amount of an asset or liability and its tax base.
+
+Human: Calculate deferred tax when book depreciation is INR 1,00,000, tax depreciation is INR 1,50,000 and the tax rate is 25 percent.
+Tiny Brain: Taxable income is lower than book profit by INR 50,000 this year, and the difference will reverse later. The company creates a deferred tax liability of 50,000 x 25 percent = INR 12,500.
+
+Human: When can a deferred tax asset be recognised on carried forward losses?
+Tiny Brain: Under AS 22 a DTA on unabsorbed depreciation or carried forward losses needs virtual certainty supported by convincing evidence of future taxable income. Under Ind AS 12 it is recognised to the extent it is probable that future taxable profit will be available.
+
+Human: What are permanent differences in deferred tax accounting?
+Tiny Brain: Permanent differences are items that are counted for accounting or tax purposes but never reverse, such as penalties that are disallowed or income that is fully exempt. No deferred tax is created on them.
+
+Human: What is the tax base of an asset under Ind AS 12?
+Tiny Brain: The tax base of an asset is the amount that will be deductible for tax against future taxable benefits from the asset. For a machine, it is usually its written down value as per the Income Tax Act.
+
+Human: Which tax rate is used to measure deferred tax assets and liabilities?
+Tiny Brain: Deferred tax is measured at the tax rates expected to apply when the difference reverses, based on rates enacted or substantively enacted by the balance sheet date. Deferred tax is not discounted.
+
+Human: How are interest paid and dividend paid classified in a cash flow statement under Ind AS 7?
+Tiny Brain: For a non-financial company, Ind AS 7 allows interest paid to be shown in operating or financing activities and dividends paid in financing or operating activities, applied consistently. Under AS 3 a non-financial company shows both interest paid and dividend paid in financing activities.
+
+Human: How is profit on sale of a fixed asset treated in the indirect method cash flow statement?
+Tiny Brain: The profit is deducted from net profit in operating activities because it is not an operating cash flow. The full sale proceeds are shown as an inflow under investing activities, so an asset with book value INR 40,000 sold for INR 50,000 shows INR 10,000 deducted and INR 50,000 in investing.
+
+Human: How do you find the purchase of fixed assets for a cash flow statement from opening and closing balances?
+Tiny Brain: Use the asset account: opening balance plus purchases minus book value of assets sold minus depreciation equals closing balance. With opening INR 5,00,000, assets sold at book value INR 40,000, depreciation INR 60,000 and closing INR 6,00,000, purchases are INR 2,00,000.
+
+Human: How is income tax paid calculated for the cash flow statement from the provision for tax account?
+Tiny Brain: Tax paid equals opening provision plus the provision made this year minus closing provision. With opening INR 30,000, current provision INR 50,000 and closing INR 40,000, tax paid is INR 40,000.
+
+Human: How are non-cash transactions like issue of shares for assets shown in a cash flow statement?
+Tiny Brain: Transactions that do not involve cash, such as buying assets by issuing shares or converting debt into equity, are excluded from the cash flow statement. They are disclosed separately in the notes.
+
+Human: How are unrealised foreign exchange gains treated in a cash flow statement?
+Tiny Brain: Unrealised exchange gains or losses are not cash flows, so they are adjusted in operating activities. The effect of exchange rate changes on cash held in foreign currency is shown separately to reconcile opening and closing cash.
+
+Human: When is a bank overdraft included in cash and cash equivalents?
+Tiny Brain: A bank overdraft repayable on demand is included in cash and cash equivalents when it forms an integral part of the entity's cash management. Otherwise it is treated as a financing activity.
+
+Human: What reconciliation of financing liabilities does Ind AS 7 require?
+Tiny Brain: Ind AS 7 requires disclosure of changes in liabilities from financing activities, showing both cash changes and non-cash changes. Non-cash changes include new leases, exchange differences and changes from acquiring subsidiaries.
+
+Human: How is cash paid to acquire a subsidiary shown in a cash flow statement?
+Tiny Brain: The total cash paid for acquiring a subsidiary, net of the subsidiary's own cash acquired, is shown as one line under investing activities. Cash from losing control of a subsidiary is shown the same way as an investing inflow.
+
+Human: What is job costing and which industries use it?
+Tiny Brain: Job costing collects costs separately for each job or customer order, which is identified by a job number. It is used by printing presses, repair workshops, furniture makers and engineering firms that work to customer specifications.
+
+Human: What does a job cost sheet show?
+Tiny Brain: A job cost sheet records direct materials, direct labour and direct expenses charged to a job, plus overheads absorbed at predetermined rates. It is compared with the quoted price to find the profit or loss on the job.
+
+Human: What is batch costing and how is the economic batch quantity calculated?
+Tiny Brain: Batch costing treats a group of identical units as one cost unit, as in medicines or toys. Economic batch quantity is the square root of (2 x annual demand x set-up cost per batch / carrying cost per unit per year).
+
+Human: What is process costing and where is it used?
+Tiny Brain: Process costing is used where production moves through continuous stages, as in sugar, cement, chemicals and textiles. Costs are collected for each process and the output of one process becomes the input of the next.
+
+Human: How is normal loss treated in a process account with an example?
+Tiny Brain: Normal loss is an expected loss, so its scrap value is credited to the process and the remaining cost is spread over good units. If 1,000 units cost INR 20,000, normal loss is 10 percent with scrap value INR 2 per unit, and output is 900 units, cost per unit is (20,000 - 200)/900 = INR 22.
+
+Human: How is abnormal loss valued and recorded in process costing?
+Tiny Brain: Abnormal loss is valued at the same cost per unit as good output and credited to the process account. In the example with cost per unit INR 22, if output is 850 instead of 900, abnormal loss is 50 units x 22 = INR 1,100, and after scrap of INR 100 the net INR 1,000 goes to Costing Profit and Loss.
+
+Human: What is abnormal gain in process costing and how is it recorded?
+Tiny Brain: Abnormal gain arises when actual loss is less than normal loss, and it is valued at the normal cost per unit and debited to the process account. If expected output is 900 units at INR 22 but actual is 950, the abnormal gain is 50 x 22 = INR 1,100, reduced by INR 100 of scrap value not received.
+
+Human: What are equivalent units of production in process costing?
+Tiny Brain: Equivalent units convert partly finished work into the number of fully finished units it represents. If 1,000 units are complete and 200 are 50 percent complete for conversion, equivalent units for conversion are 1,000 + 100 = 1,100, while materials added at the start give 1,200.
+
+Human: What is the difference between FIFO and weighted average methods in process costing?
+Tiny Brain: Under FIFO, opening work in progress is completed first and its cost is kept separate, so the cost per unit reflects only current period work. Under weighted average, opening WIP costs are added to current costs and one average rate is used for all units.
+
+Human: Why are inter-process profits removed in process accounts?
+Tiny Brain: When one process transfers output to the next at a price above cost, the transfer includes an unrealised profit. Stock values in later processes must be reduced to actual cost so that profit is not taken before goods are sold outside.
+
+Human: What is operating costing and how is passenger-km calculated?
+Tiny Brain: Operating or service costing is used for transport, hospitals and hotels, where the cost unit is a composite unit like passenger-km. A 50-seat bus running 100 km a day for 25 days at 80 percent occupancy gives 50 x 100 x 25 x 80 percent = 1,00,000 passenger-km.
+
+Human: What is notional profit in contract costing?
+Tiny Brain: Notional profit is the value of work certified minus the cost of work certified on an incomplete contract. Only a part of it is taken to profit and loss, the rest is kept as a reserve against future risks.
+
+Human: How much profit is taken on an incomplete contract under the traditional contract costing rules?
+Tiny Brain: If work is less than 25 percent complete, no profit is taken, and from 25 to 50 percent, one-third of notional profit times cash received over work certified is taken. From 50 to 90 percent, two-thirds is used, so a notional profit of INR 1,20,000 with 80 percent cash received gives 2/3 x 1,20,000 x 80 percent = INR 64,000.
+
+Human: What is retention money in contract costing?
+Tiny Brain: Retention money is the part of the certified amount that the contractee holds back, for example 20 percent, as security against defects. It is paid to the contractor after the defect liability period ends.
+
+Human: What is an escalation clause in a contract?
+Tiny Brain: An escalation clause allows the contract price to be increased if prices of materials or labour rise beyond a stated level during the contract. It protects the contractor from inflation risk.
+
+Human: What is a cost-plus contract?
+Tiny Brain: In a cost-plus contract the price is the actual cost incurred plus an agreed percentage or fixed fee as profit. It is used for defence and government work where cost is hard to estimate in advance.
+
+Human: Which standard now governs revenue on construction contracts for Ind AS companies?
+Tiny Brain: Ind AS 115 now governs revenue from construction contracts, replacing Ind AS 11. Revenue is usually recognised over time using an input or output method to measure progress.
+
+Human: What are joint products and the split-off point?
+Tiny Brain: Joint products are two or more products of similar importance made from the same raw material and process, such as petrol and diesel from crude oil. The split-off point is the stage where they become separately identifiable.
+
+Human: What are the methods of apportioning joint costs to joint products?
+Tiny Brain: Joint costs are apportioned by the physical units method, the sales value at split-off method, the net realisable value method or the constant gross margin method. The sales value and NRV methods are most common because they match costs to earning power.
+
+Human: Apportion a joint cost of INR 60,000 between A and B using physical units and sales value methods.
+Tiny Brain: Suppose A is 2,000 kg with sales value INR 80,000 and B is 3,000 kg with sales value INR 40,000. By physical units A gets 60,000 x 2/5 = INR 24,000 and B INR 36,000, while by sales value A gets 60,000 x 2/3 = INR 40,000 and B INR 20,000.
+
+Human: How do you decide whether to process a joint product further after split-off?
+Tiny Brain: Process further only if the extra revenue from further processing is more than the extra cost of further processing. Joint costs before the split-off are sunk and ignored in this decision.
+
+Human: How are by-products accounted for in cost accounting?
+Tiny Brain: By-products are products of small value made along with main products, like molasses in sugar. Their value may be treated as other income, deducted from the cost of the main product at net realisable value, or deducted using the reverse cost method.
+
+Human: What is activity based costing?
+Tiny Brain: Activity based costing assigns overheads to products through the activities that cause them, such as machine set-ups, inspections and purchase orders. Each activity has a cost pool and a cost driver, which gives more accurate product costs than a single plant-wide rate.
+
+Human: How is overhead charged to a product using an activity based costing rate with an example?
+Tiny Brain: Divide the cost pool by the total cost driver volume to get the activity rate, then multiply by the product's use of the driver. If set-up costs are INR 1,20,000 for 60 set-ups, the rate is INR 2,000 per set-up, and a product using 15 set-ups is charged INR 30,000.
+
+Human: What is the cost hierarchy used in activity based costing?
+Tiny Brain: Activities are classified as unit-level, batch-level, product-level and facility-level. For example, machine running is unit-level, set-ups are batch-level, product design is product-level and factory rent is facility-level.
+
+Human: Why does traditional absorption costing distort costs compared with activity based costing?
+Tiny Brain: Traditional costing spreads overheads using one volume base such as labour hours, so high-volume simple products are overcosted. Low-volume complex products are undercosted because they use more set-ups and support activities than their volume suggests.
+
+Human: What is target costing in cost management?
+Tiny Brain: Target costing starts with a market price and deducts the desired profit to find the maximum allowable cost. The product is then designed so that its cost does not exceed this target cost.
+
+Human: What is life cycle costing?
+Tiny Brain: Life cycle costing tracks all costs of a product over its whole life, from research and design through production and marketing to disposal. It helps judge whether a product is profitable over its entire life, not just in one year.
+
+Human: What is throughput accounting and how is throughput defined?
+Tiny Brain: Throughput accounting is based on the theory of constraints and treats only direct materials as truly variable. Throughput equals sales minus direct material cost, and the aim is to maximise throughput per unit of the bottleneck resource.
+
+Human: What is Kaizen costing?
+Tiny Brain: Kaizen costing aims at small continuous cost reductions during the manufacturing stage of a product. It is a Japanese approach that sets cost reduction targets every period.
+
+Human: How is under or over absorption of overheads calculated with an example?
+Tiny Brain: Overhead absorbed equals the predetermined rate times actual base, and it is compared with actual overhead. If budgeted overhead is INR 5,00,000 for 25,000 hours (INR 20 per hour), actual hours are 24,000 and actual overhead is INR 5,10,000, absorbed overhead is INR 4,80,000 and under-absorption is INR 30,000.
+
+Human: How is under-absorbed overhead disposed of in cost accounts?
+Tiny Brain: If the amount is small or due to abnormal causes, it is written off to Costing Profit and Loss. If it is large and due to wrong estimates, a supplementary rate is used to spread it over cost of sales, finished goods and work in progress.
+
+Human: What is the difference between primary and secondary distribution of overheads?
+Tiny Brain: Primary distribution allocates and apportions overheads to all production and service departments on suitable bases like floor area or horsepower. Secondary distribution reapportions service department costs to production departments.
+
+Human: What methods are used to reapportion service department costs when services are reciprocal?
+Tiny Brain: The repeated distribution method and the simultaneous equation method handle services that departments give to each other. The trial and error method is another option, while the direct method ignores reciprocal services.
+
+Human: What is the machine hour rate method of overhead absorption?
+Tiny Brain: The machine hour rate is the overhead cost of running a machine for one hour, including power, depreciation, repairs and supervision. It is used where machines rather than workers do most of the work.
+
+Human: Calculate wages under the Halsey plan for a worker allowed 10 hours who finishes in 8 hours at INR 50 per hour.
+Tiny Brain: Halsey earnings equal time taken x rate plus 50 percent of time saved x rate. That is 8 x 50 + 50 percent x 2 x 50 = 400 + 50 = INR 450.
+
+Human: Calculate wages under the Rowan plan for a worker allowed 10 hours who finishes in 8 hours at INR 50 per hour.
+Tiny Brain: Rowan earnings equal time taken x rate plus (time saved / time allowed) x time taken x rate. That is 400 + (2/10) x 8 x 50 = 400 + 80 = INR 480.
+
+Human: What is labour turnover and how is it measured?
+Tiny Brain: Labour turnover is the rate at which workers leave and are replaced in a period. It is measured by the separation method, the replacement method or the flux method, for example separations divided by average number of workers x 100.
+
+Human: How are the reorder level, minimum level and maximum level of stock calculated?
+Tiny Brain: Reorder level is maximum usage x maximum lead time, minimum level is reorder level minus normal usage x average lead time, and maximum level is reorder level plus reorder quantity minus minimum usage x minimum lead time. With usage of 400 to 600 per week (normal 500), lead time 4 to 6 weeks and reorder quantity 3,000, these are 3,600, 1,100 and 5,000 units.
+
+Human: What is the danger level of stock in inventory control?
+Tiny Brain: Danger level is the stock at which emergency purchase action is needed. It is usually average usage multiplied by the lead time for emergency purchases.
+
+Human: What is ABC analysis in inventory management?
+Tiny Brain: ABC analysis groups items by annual consumption value. A items are about 10 percent of items but 70 percent of value and get tight control, while C items are many in number but low in value and get simple control.
+
+Human: How is the material cost variance split into price and usage variances?
+Tiny Brain: Material cost variance equals standard cost of standard quantity for actual output minus actual cost. It splits into price variance, AQ x (SP - AP), and usage variance, SP x (SQ - AQ).
+
+Human: How are material mix and material yield variances calculated?
+Tiny Brain: Material mix variance equals SP x (revised standard quantity - actual quantity), where revised standard quantity is the total actual input in the standard mix. Material yield variance equals SP x (standard quantity for actual output - revised standard quantity), and mix plus yield equals the usage variance.
+
+Human: Work out material mix and yield variances when standard is 60 kg A at INR 10 and 40 kg B at INR 5 for 90 kg output and actual is 70 kg A and 50 kg B giving 99 kg.
+Tiny Brain: Revised standard quantity for 120 kg input is A 72 and B 48, and standard quantity for 99 kg output is A 66 and B 44. Mix variance is 10 x (72 - 70) + 5 x (48 - 50) = INR 10 favourable, and yield variance is 10 x (66 - 72) + 5 x (44 - 48) = INR 80 adverse.
+
+Human: In the mix example with actual prices of INR 11 for A and INR 4 for B, what are the price, usage and total material variances?
+Tiny Brain: Price variance is 70 x (10 - 11) + 50 x (5 - 4) = INR 20 adverse, and usage variance is 10 x (66 - 70) + 5 x (44 - 50) = INR 70 adverse. Total material cost variance is 880 - 970 = INR 90 adverse, which equals 20 + 70.
+
+Human: How can material yield variance be calculated using standard cost per unit of output?
+Tiny Brain: Yield variance equals standard cost per unit of output x (actual output - standard output from actual input). In the mix example, standard cost per kg of output is 800/90, standard output from 120 kg is 108 kg, and actual is 99 kg, so the variance is 9 x 800/90 = INR 80 adverse.
+
+Human: What is labour idle time variance and why is it always adverse?
+Tiny Brain: Idle time variance equals idle hours x standard rate per hour. It is always adverse because the company pays for hours in which no output is produced.
+
+Human: Calculate labour rate, idle time and efficiency variances when standard hours are 1,000 at INR 20 and 1,100 hours are paid at INR 22 with 50 idle hours.
+Tiny Brain: Rate variance is 1,100 x (20 - 22) = INR 2,200 adverse and idle time variance is 50 x 20 = INR 1,000 adverse. Efficiency variance is 20 x (1,000 - 1,050) = INR 1,000 adverse, so total labour cost variance is 20,000 - 24,200 = INR 4,200 adverse.
+
+Human: What is labour mix or gang composition variance?
+Tiny Brain: Labour mix variance arises when the actual combination of skilled, semi-skilled and unskilled workers differs from the standard combination. It equals standard rate x (revised standard hours - actual hours worked) for each grade.
+
+Human: How are variable overhead expenditure and efficiency variances calculated?
+Tiny Brain: Variable overhead expenditure variance equals actual hours x standard rate minus actual variable overhead. Variable overhead efficiency variance equals standard rate x (standard hours for actual output - actual hours).
+
+Human: What are the fixed overhead cost, expenditure and volume variances?
+Tiny Brain: Fixed overhead cost variance equals overhead absorbed minus actual overhead. It splits into expenditure variance (budgeted minus actual overhead) and volume variance (absorbed minus budgeted overhead).
+
+Human: Work out fixed overhead variances when budgeted overhead is INR 1,00,000 for 10,000 hours, actual overhead is INR 1,05,000, actual hours are 9,500 and standard hours for output are 9,000.
+Tiny Brain: The rate is INR 10 per hour, so absorbed overhead is INR 90,000 and cost variance is INR 15,000 adverse, made of expenditure INR 5,000 adverse and volume INR 10,000 adverse. Volume splits into efficiency 10 x (9,000 - 9,500) = INR 5,000 adverse and capacity 10 x (9,500 - 10,000) = INR 5,000 adverse.
+
+Human: What is the fixed overhead calendar variance?
+Tiny Brain: Calendar variance arises when the actual number of working days differs from the budgeted days. It equals the standard fixed overhead per day x (actual days - budgeted days) and is part of the volume variance.
+
+Human: How are sales price and sales volume variances calculated?
+Tiny Brain: Sales price variance equals actual quantity x (actual price - budgeted price), and sales volume variance equals budgeted price x (actual quantity - budgeted quantity). If 1,000 units were budgeted at INR 50 and 1,100 were sold at INR 48, price variance is INR 2,200 adverse and volume variance is INR 5,000 favourable.
+
+Human: What are sales mix and sales quantity variances?
+Tiny Brain: Sales mix variance shows the effect of selling products in a proportion different from the budgeted mix. Sales quantity variance shows the effect of the change in total units sold at the budgeted mix, and the two together make the sales volume variance.
+
+Human: What is the difference between planning and operational variances?
+Tiny Brain: Planning variances arise because the original standard was unrealistic, such as a market price change nobody could control. Operational variances compare actual results with a revised realistic standard and show the performance of managers.
+
+Human: What is an operating statement reconciling budgeted and actual profit?
+Tiny Brain: An operating statement starts with budgeted profit and adds favourable variances and deducts adverse variances for sales, materials, labour and overheads. The final figure equals actual profit, which shows managers where the profit difference came from.
+
+Human: How do you find the P/V ratio and fixed cost from sales and profit of two periods?
+Tiny Brain: P/V ratio equals change in profit divided by change in sales, and fixed cost equals sales x P/V ratio minus profit. If sales of INR 2,00,000 give profit of INR 20,000 and sales of INR 3,00,000 give INR 50,000, P/V ratio is 30 percent, fixed cost is INR 40,000 and break-even sales are INR 1,33,333.
+
+Human: What is the relation between profit, margin of safety and P/V ratio?
+Tiny Brain: Profit equals margin of safety in sales value x P/V ratio. With margin of safety of INR 50,000 and P/V ratio of 40 percent, profit is INR 20,000.
+
+Human: What is the angle of incidence in a break-even chart?
+Tiny Brain: The angle of incidence is the angle at which the sales line cuts the total cost line at the break-even point. A large angle means profit grows quickly after break-even, showing a high margin of contribution.
+
+Human: How do you decide whether to make or buy a component using marginal costing?
+Tiny Brain: When there is spare capacity and fixed costs will not change, compare the purchase price with the variable cost of making. If direct material is INR 25, labour INR 15 and variable overhead INR 5 (total INR 45) and the supplier charges INR 50, making saves INR 5 per unit, even if fixed overhead of INR 10 is allocated.
+
+Human: How does an opportunity cost change a make or buy decision when capacity is fully used?
+Tiny Brain: If making the part means giving up another product, the lost contribution of that product is added to the variable cost of making. The part should be bought if the purchase price is lower than variable cost plus this opportunity cost.
+
+Human: How do you rank products when labour hours are the key factor?
+Tiny Brain: Rank products by contribution per unit of the key factor, not by contribution per unit. If product P earns INR 40 contribution using 4 hours (INR 10 per hour) and Q earns INR 30 using 2 hours (INR 15 per hour), Q should get priority.
+
+Human: How is the shutdown point calculated in marginal costing?
+Tiny Brain: Shutdown point equals avoidable fixed costs divided by contribution per unit, where avoidable fixed costs are total fixed costs minus fixed costs that continue even after shutdown. If fixed costs are INR 3,00,000, shutdown costs still payable are INR 1,00,000 and contribution is INR 20, the shutdown point is 2,00,000/20 = 10,000 units.
+
+Human: Should a firm accept a special order below its normal selling price?
+Tiny Brain: With spare capacity, a special order can be accepted if its price is above variable cost and it does not affect regular sales. Any extra fixed costs and the risk of upsetting regular customers should also be considered.
+
+Human: How do you decide whether to drop a product line using contribution?
+Tiny Brain: A product line should be kept if it earns a positive contribution towards fixed costs that would remain after dropping it. It should be dropped only if the fixed costs saved are more than the contribution lost.
+
+Human: How is the cost indifference point between two production methods found?
+Tiny Brain: Cost indifference point equals difference in fixed costs divided by difference in variable cost per unit. If plan A has fixed cost INR 50,000 and variable cost INR 10, and plan B has INR 80,000 and INR 7, the point is 30,000/3 = 10,000 units, above which plan B is cheaper.
+
+Human: How is the composite break-even point found for a sales mix of two products?
+Tiny Brain: Find contribution per batch in the sales mix and divide fixed costs by it. If A gives INR 20 and B gives INR 35 contribution with a mix of 2:1, one batch earns INR 75, so fixed costs of INR 1,50,000 need 2,000 batches, which is 4,000 units of A and 2,000 units of B.
+
+Human: Why does profit differ between absorption costing and marginal costing when stock changes?
+Tiny Brain: Absorption costing carries fixed overhead in closing stock, while marginal costing charges all fixed overhead to the period. If closing stock rises by 500 units and the fixed overhead rate is INR 8, absorption costing profit is higher by INR 4,000.
+
+Human: Can a firm sell below total cost during a depression?
+Tiny Brain: Yes, in the short run a firm may sell at any price above variable cost, because each sale still contributes to unavoidable fixed costs. It reduces losses compared with shutting down, as long as the low price does not spoil the normal market.
+
+Human: What is a flexible budget and how is it prepared?
+Tiny Brain: A flexible budget shows costs at different levels of activity by separating fixed, variable and semi-variable costs. With fixed cost INR 50,000, variable cost INR 20 per unit and semi-variable cost of INR 10,000 plus INR 5 per unit, the budget at 8,000 units is 50,000 + 1,60,000 + 50,000 = INR 2,60,000.
+
+Human: Why is a flexible budget better than a fixed budget for control?
+Tiny Brain: A fixed budget is set for one activity level, so comparing it with actual cost at a different level is misleading. A flexible budget adjusts allowed costs to actual output, so variances show real efficiency.
+
+Human: What is zero-based budgeting and what are its steps?
+Tiny Brain: Zero-based budgeting requires every activity to be justified from zero each year instead of adding to last year's figures. Managers prepare decision packages, rank them by cost and benefit, and fund them in order until the budget runs out.
+
+Human: What are the main advantages and limitations of zero-based budgeting?
+Tiny Brain: Zero-based budgeting removes wasteful spending and makes managers question every activity. Its limitations are the heavy time and paperwork and the difficulty of ranking decision packages fairly.
+
+Human: What is incremental budgeting and how is it different from zero-based budgeting?
+Tiny Brain: Incremental budgeting takes last year's budget and adds or subtracts a percentage for expected changes. It is quick but carries old inefficiencies forward, which zero-based budgeting tries to remove.
+
+Human: What is a rolling or continuous budget?
+Tiny Brain: A rolling budget is kept up to date by adding a new period, such as a month or quarter, as soon as the current one ends. The budget always covers a full future period, often twelve months.
+
+Human: What is a principal budget factor?
+Tiny Brain: A principal budget factor is the factor that limits the activities of the business, such as sales demand, raw material or machine capacity. It is budgeted first because all other budgets depend on it.
+
+Human: How is a production budget derived from a sales budget?
+Tiny Brain: Units to be produced equal budgeted sales plus desired closing stock minus opening stock of finished goods. If sales are 10,000 units, closing stock is 2,000 and opening stock is 1,500, production is 10,500 units.
+
+Human: How is the raw material purchase budget calculated?
+Tiny Brain: Material to purchase equals material needed for production plus desired closing material stock minus opening material stock. It is then multiplied by the expected price to get the purchase budget in value.
+
+Human: What is a master budget?
+Tiny Brain: A master budget combines all functional budgets into a budgeted profit and loss account, a budgeted balance sheet and a cash budget. It is approved by the top management and board.
+
+Human: What is performance budgeting in the public sector?
+Tiny Brain: Performance budgeting links spending to the programmes, activities and measurable results it is meant to achieve. It shifts focus from how much is spent to what is achieved with the money.
+
+Human: How are the efficiency, activity and capacity ratios calculated in budgetary control?
+Tiny Brain: Efficiency ratio is standard hours for actual output divided by actual hours, activity ratio is standard hours divided by budgeted hours, and capacity ratio is actual hours divided by budgeted hours. With budgeted 10,000, actual 9,500 and standard 9,000 hours, they are 94.74 percent, 90 percent and 95 percent, and activity equals efficiency x capacity.
+
+Human: What is participative budgeting?
+Tiny Brain: Participative or bottom-up budgeting lets the managers who will carry out the budget help set it. It improves motivation and acceptance, but may lead to budgetary slack if managers set easy targets.
+
+Human: What is transfer pricing between divisions of a company?
+Tiny Brain: A transfer price is the price at which one division of a company sells goods or services to another division. It affects the profit of each division and should support goal congruence for the whole company.
+
+Human: What are the main methods of setting a transfer price?
+Tiny Brain: Transfer prices may be market-based, cost-based (variable cost, full cost or cost plus), negotiated between divisions, or based on dual pricing. Market price is preferred when a perfect external market exists.
+
+Human: What is the general rule for the minimum transfer price?
+Tiny Brain: The minimum transfer price equals marginal cost plus the opportunity cost to the selling division. If variable cost is INR 40 and the outside price is INR 60, the minimum price is INR 60 when the seller is at full capacity and INR 40 when it has spare capacity.
+
+Human: What is dual pricing in transfer pricing?
+Tiny Brain: In dual pricing the selling division records the transfer at market price or cost plus, while the buying division records it at variable cost. Both divisions are motivated, but the extra profit must be eliminated when company results are combined.
+
+Human: What is goal congruence in transfer pricing?
+Tiny Brain: Goal congruence means that when each divisional manager acts to improve their own division's profit, the decision also improves the company's total profit. A poorly set transfer price can make a division refuse a transfer that would help the company.
+
+Human: How does the Income Tax Act regulate transfer pricing between associated enterprises?
+Tiny Brain: Sections 92 to 92F of the Income Tax Act require international transactions and specified domestic transactions between associated enterprises to be at arm's length price. Methods include comparable uncontrolled price, resale price, cost plus, profit split and transactional net margin.
+
+Human: What does Section 148 of the Companies Act 2013 say about cost records and cost audit?
+Tiny Brain: Section 148 lets the central government require specified classes of companies to maintain cost records and get them audited. The Companies (Cost Records and Audit) Rules 2014 list the industries and turnover limits, and the audit is done by a practising cost accountant.
+
+Human: Why is a reconciliation of cost and financial profit prepared?
+Tiny Brain: Profit in cost accounts and financial accounts may differ because of items shown in only one set, such as interest received or donations, and different stock valuations or overhead absorption. The reconciliation explains each difference and checks the accuracy of both records.
+
+Human: What is uniform costing and inter-firm comparison?
+Tiny Brain: Uniform costing means several firms in the same industry use the same costing principles and methods. This makes inter-firm comparison of costs and efficiency meaningful, often through a trade association.
+
+Human: What is a cost driver?
+Tiny Brain: A cost driver is any factor whose change causes a change in the cost of an activity. For example, the number of purchase orders drives purchasing cost and the number of set-ups drives set-up cost.
+
+Human: Why is time value of money the basic idea of financial management?
+Tiny Brain: A rupee today is worth more than a rupee in future because it can be invested to earn a return, and future cash is uncertain and loses value to inflation. So cash flows at different dates must be compounded or discounted to one date before they are compared.
+
+Human: What is the future value of INR 10,000 invested for 2 years at 10 percent compounded annually?
+Tiny Brain: Future value equals present value x (1 + r) to the power n. Here it is 10,000 x 1.1 x 1.1 = INR 12,100.
+
+Human: What is the present value of INR 12,100 receivable after 2 years at a 10 percent discount rate?
+Tiny Brain: Present value equals future value divided by (1 + r) to the power n. Here it is 12,100 / 1.21 = INR 10,000.
+
+Human: How is the present value of an ordinary annuity calculated?
+Tiny Brain: Present value of an annuity equals the yearly cash flow x the present value annuity factor, which is [1 - (1 + r) to the power -n] / r. Three yearly receipts of INR 1,00,000 at 10 percent have a present value of 1,00,000 x 2.4869 = INR 2,48,690.
+
+Human: How does an annuity due differ from an ordinary annuity in present value?
+Tiny Brain: In an annuity due each payment comes at the start of the period, so its present value equals the ordinary annuity value x (1 + r). Three payments of INR 1,00,000 at the start of each year at 10 percent are worth 2,48,690 x 1.1 = about INR 2,73,559.
+
+Human: What is the present value of a perpetuity and a growing perpetuity?
+Tiny Brain: A perpetuity of C per year is worth C / r, so INR 5,000 a year at 10 percent is worth INR 50,000. A growing perpetuity is worth next year's cash flow / (r - g), so INR 10 growing at 2 percent at a 12 percent rate is worth INR 100.
+
+Human: How do you convert a nominal rate of 12 percent compounded quarterly into an effective annual rate?
+Tiny Brain: Effective annual rate equals (1 + nominal rate / m) to the power m minus 1, where m is the number of compounding periods. For 12 percent compounded quarterly it is 1.03 to the power 4 minus 1, which is about 12.55 percent.
+
+Human: What does the rule of 72 tell an investor?
+Tiny Brain: The rule of 72 estimates the years needed to double money by dividing 72 by the annual interest rate in percent. At 8 percent money doubles in about 72/8 = 9 years.
+
+Human: What is a sinking fund factor?
+Tiny Brain: A sinking fund factor gives the equal amount to be set aside each period to reach a target amount in future. It is the reciprocal of the future value annuity factor, r / [(1 + r) to the power n - 1].
+
+Human: How is the EMI on a loan calculated using time value of money?
+Tiny Brain: EMI equals P x r x (1 + r) to the power n divided by [(1 + r) to the power n - 1], where r is the monthly rate and n is the number of months. It is simply the loan amount divided by the present value annuity factor.
+
+Human: What is continuous compounding?
+Tiny Brain: With continuous compounding, interest is added at every instant, and future value equals P x e to the power (r x t). INR 100 at 10 percent for one year grows to about INR 110.52 under continuous compounding.
+
+Human: How is the value of a bond calculated with an example?
+Tiny Brain: Bond value equals the present value of coupons plus the present value of the redemption amount at the required yield. A 3-year INR 1,000 bond with a 10 percent coupon at a 12 percent yield is worth 100 x 2.4018 + 1,000 x 0.7118, which is about INR 952.
+
+Human: What is cost of capital in financial management?
+Tiny Brain: Cost of capital is the minimum rate of return a firm must earn on its investments to keep the value of the firm unchanged. It is the required return of the people who provide its debt and equity funds.
+
+Human: How is cost of equity calculated using CAPM?
+Tiny Brain: Under CAPM, cost of equity equals risk-free rate + beta x (market return - risk-free rate). With a risk-free rate of 7 percent, market return of 12 percent and beta of 1.2, cost of equity is 7 + 1.2 x 5 = 13 percent.
+
+Human: How is cost of equity calculated with the dividend growth model?
+Tiny Brain: Cost of equity equals next year's dividend divided by current price, plus the growth rate. If the last dividend was INR 2, growth is 5 percent and the price is INR 30, then D1 is INR 2.10 and Ke = 2.10/30 + 5 percent = 12 percent.
+
+Human: How do flotation costs change the cost of new equity shares?
+Tiny Brain: For a new issue, the net proceeds after flotation cost replace the market price in the formula, Ke = D1 / (P0 - F) + g. With D1 of INR 2.10, price INR 30, flotation cost INR 2 and growth 5 percent, Ke is 2.10/28 + 5 percent = 12.5 percent.
+
+Human: What is the earnings price approach to cost of equity?
+Tiny Brain: Under the earnings price approach, cost of equity equals EPS divided by market price per share. With EPS of INR 5 and a price of INR 40, cost of equity is 12.5 percent, which works best when all earnings are paid out and there is no growth.
+
+Human: Why do retained earnings have a cost even though no payment is made?
+Tiny Brain: Retained earnings belong to shareholders, who could have invested the money elsewhere if it had been paid as dividend. Their cost is the opportunity cost, usually taken as equal to cost of equity without flotation cost.
+
+Human: How is the after-tax cost of irredeemable debt calculated?
+Tiny Brain: Cost of irredeemable debt equals interest x (1 - tax rate) divided by net proceeds. A 10 percent debenture of INR 100 issued at INR 95 with 30 percent tax costs 7/95, which is about 7.37 percent.
+
+Human: How is the cost of redeemable debt found using the approximation formula?
+Tiny Brain: Kd equals [I(1 - t) + (RV - NP)/n] divided by [(RV + NP)/2]. With interest INR 10, tax 30 percent, redemption value INR 105, net proceeds INR 95 and 5 years, Kd is (7 + 2)/100 = 9 percent.
+
+Human: Why is cost of debt taken after tax but cost of preference capital is not?
+Tiny Brain: Interest on debt is a tax-deductible expense, so the government effectively bears part of the cost. Preference dividend is paid out of after-tax profit and is not deductible, so no tax adjustment is made.
+
+Human: How is the cost of irredeemable and redeemable preference shares calculated?
+Tiny Brain: For irredeemable preference shares Kp equals preference dividend divided by net proceeds, so a 9 percent INR 100 share issued at INR 96 costs 9.375 percent. For redeemable shares Kp equals [PD + (RV - NP)/n] / [(RV + NP)/2], so PD 10, RV 100, NP 95 and 5 years give 11/97.5, about 11.28 percent.
+
+Human: How is the weighted average cost of capital calculated with a simple example?
+Tiny Brain: WACC is the sum of each source's cost multiplied by its weight in total capital. With 60 percent equity at 14 percent and 40 percent debt at 7 percent after tax, WACC is 8.4 + 2.8 = 11.2 percent.
+
+Human: Should book value weights or market value weights be used for WACC?
+Tiny Brain: Market value weights are preferred because they reflect the current value of the claims of investors and the current cost of raising funds. Book value weights are easier to find and stable, but they can be far from economic reality.
+
+Human: What is marginal cost of capital and a breaking point?
+Tiny Brain: Marginal cost of capital is the cost of raising one more rupee of new capital, which rises once cheaper sources run out. If retained earnings of INR 5,00,000 are available and equity is 50 percent of the target structure, the breaking point is 5,00,000/0.5 = INR 10,00,000 of total new capital.
+
+Human: How is an unlevered beta derived from a levered beta?
+Tiny Brain: Unlevered beta equals levered beta divided by [1 + (1 - t) x D/E]. With levered beta 1.5, D/E of 1 and tax at 25 percent, unlevered beta is 1.5/1.75, about 0.86.
+
+Human: What is the difference between systematic and unsystematic risk?
+Tiny Brain: Systematic risk comes from market-wide factors like interest rates and inflation and cannot be diversified away, and beta measures it. Unsystematic risk is specific to one company, such as a strike, and can be removed by diversification.
+
+Human: What is the security market line in CAPM?
+Tiny Brain: The security market line plots required return against beta, starting at the risk-free rate with a slope equal to the market risk premium. A share plotting above the line is undervalued because it offers more return than its risk requires.
+
+Human: What does the net income approach of Durand say about capital structure?
+Tiny Brain: The net income approach assumes cost of debt and cost of equity stay constant as debt rises. Since debt is cheaper, more debt lowers WACC and raises firm value, so the best structure has maximum debt.
+
+Human: Find firm value under the net income approach with EBIT INR 2,00,000, debt INR 5,00,000 at 10 percent and cost of equity 15 percent.
+Tiny Brain: Net income is 2,00,000 - 50,000 = INR 1,50,000, so equity value is 1,50,000/0.15 = INR 10,00,000 and firm value is INR 15,00,000. Overall cost of capital is 2,00,000/15,00,000, about 13.33 percent.
+
+Human: What does the net operating income approach say about capital structure?
+Tiny Brain: The NOI approach says overall cost of capital stays constant whatever the debt level, so firm value does not depend on capital structure. Cheaper debt is fully offset by a rise in cost of equity.
+
+Human: Find cost of equity under the NOI approach with EBIT INR 2,00,000, overall rate 12.5 percent and debt INR 5,00,000 at 10 percent.
+Tiny Brain: Firm value is 2,00,000/0.125 = INR 16,00,000, so equity value is INR 11,00,000. Cost of equity is (2,00,000 - 50,000)/11,00,000, about 13.64 percent.
+
+Human: What is the traditional approach to capital structure?
+Tiny Brain: The traditional approach says moderate debt first lowers WACC because cheap debt outweighs the small rise in cost of equity. Beyond a point, risk raises both costs sharply, so there is an optimal capital structure where WACC is lowest.
+
+Human: What are Modigliani-Miller propositions I and II without taxes?
+Tiny Brain: Proposition I says firm value depends only on its operating income and business risk, not on how it is financed. Proposition II says cost of equity rises linearly with debt, Ke = Ko + (Ko - Kd) x D/E, so with Ko 12 percent, Kd 8 percent and D/E of 0.5, Ke is 14 percent.
+
+Human: How does the arbitrage process support the MM capital structure theory?
+Tiny Brain: If a levered firm is valued higher than an identical unlevered firm, investors sell the levered firm's shares, borrow personally in the same proportion and buy the unlevered firm's shares. They earn the same income with less investment, and this selling and buying brings the two values back to equal.
+
+Human: How does corporate tax change the MM theory of capital structure?
+Tiny Brain: With taxes, interest saves tax, so value of a levered firm equals value of an unlevered firm plus tax rate x debt. If the unlevered firm is worth INR 10,00,000, debt is INR 4,00,000 and tax is 30 percent, the levered firm is worth INR 11,20,000.
+
+Human: What are the trade-off theory and pecking order theory of capital structure?
+Tiny Brain: Trade-off theory says firms balance the tax benefit of debt against bankruptcy and agency costs to find a target debt level. Pecking order theory says firms prefer internal funds first, then debt, and issue equity only as a last resort because of information asymmetry.
+
+Human: How is the EBIT-EPS indifference point between two financing plans calculated?
+Tiny Brain: Set EPS of both plans equal: (EBIT - I1)(1 - t)/N1 = (EBIT - I2)(1 - t)/N2 and solve for EBIT. For an all-equity plan with 1,00,000 shares versus 50,000 shares plus INR 5,00,000 debt at 10 percent, EBIT = 2 x (EBIT - 50,000), so the indifference point is EBIT of INR 1,00,000.
+
+Human: What is the financial break-even point of a company?
+Tiny Brain: Financial break-even is the EBIT at which EPS is zero, equal to interest plus preference dividend / (1 - tax rate). With interest of INR 40,000, preference dividend of INR 14,000 and 30 percent tax, it is 40,000 + 20,000 = INR 60,000.
+
+Human: How are operating, financial and combined leverage calculated with an example?
+Tiny Brain: DOL equals contribution / EBIT, DFL equals EBIT / EBT and DCL equals DOL x DFL or contribution / EBT. With sales INR 10,00,000, variable cost INR 6,00,000, fixed cost INR 2,00,000 and interest INR 1,00,000, contribution is 4,00,000, EBIT 2,00,000 and EBT 1,00,000, so DOL is 2, DFL is 2 and DCL is 4.
+
+Human: What does a combined leverage of 4 mean for EPS?
+Tiny Brain: A combined leverage of 4 means a 1 percent change in sales causes a 4 percent change in EPS in the same direction. So a 10 percent rise in sales lifts EPS by 40 percent, while a 10 percent fall cuts it by 40 percent.
+
+Human: How is degree of financial leverage calculated when there is preference dividend?
+Tiny Brain: DFL equals EBIT divided by [EBIT - interest - preference dividend / (1 - t)]. With EBIT INR 2,00,000, interest INR 50,000, preference dividend INR 21,000 and tax 30 percent, DFL is 2,00,000/1,20,000, about 1.67.
+
+Human: How is operating leverage related to the margin of safety ratio?
+Tiny Brain: Degree of operating leverage equals the reciprocal of the margin of safety ratio. A firm with a 25 percent margin of safety has a DOL of 4, so firms close to break-even have high operating risk.
+
+Human: What does operating leverage measure and what does financial leverage measure?
+Tiny Brain: Operating leverage comes from fixed operating costs and measures business risk, the sensitivity of EBIT to sales. Financial leverage comes from fixed financing charges and measures financial risk, the sensitivity of EPS to EBIT.
+
+Human: How is the payback period calculated for uneven cash inflows?
+Tiny Brain: Add the yearly inflows until the cumulative total equals the investment, then take the fraction of the next year needed. For a cost of INR 1,00,000 with inflows of 30,000, 40,000 and 50,000, the first two years recover 70,000 and the rest takes 30,000/50,000, so payback is 2.6 years.
+
+Human: What are the advantages and limitations of the payback period method?
+Tiny Brain: Payback is simple and shows how quickly money is recovered, which matters for liquidity and risky projects. It ignores the time value of money and all cash flows after the payback period, so it does not measure profitability.
+
+Human: What is the payback reciprocal and when is it useful?
+Tiny Brain: The payback reciprocal is 1 divided by the payback period, and it roughly estimates IRR when cash flows are even and the project life is at least twice the payback period. A 4-year payback gives a reciprocal of 25 percent.
+
+Human: How is discounted payback period calculated?
+Tiny Brain: Discounted payback uses present values of cash inflows instead of actual inflows to find the recovery time. If a INR 1,00,000 project has discounted inflows of 40,000, 35,000 and 50,000, the first two years recover 75,000 and the rest takes 25,000/50,000, so discounted payback is 2.5 years.
+
+Human: How is accounting rate of return calculated on average investment?
+Tiny Brain: ARR equals average annual profit after tax divided by average investment x 100. A machine costing INR 2,00,000 with no salvage has an average investment of INR 1,00,000, so an average profit of INR 30,000 gives an ARR of 30 percent.
+
+Human: How is average investment found for ARR when there is salvage value and working capital?
+Tiny Brain: Average investment equals (cost - salvage)/2 + salvage + working capital. For a cost of INR 2,20,000, salvage of INR 20,000 and working capital of INR 30,000, it is 1,00,000 + 20,000 + 30,000 = INR 1,50,000.
+
+Human: Calculate the NPV of a project costing INR 1,00,000 with inflows of INR 40,000 for 3 years at 10 percent.
+Tiny Brain: Present value of inflows is 40,000 x 2.4869 = INR 99,476. NPV is 99,476 - 1,00,000 = INR -524, so the project should be rejected.
+
+Human: How is IRR estimated by interpolation between two discount rates?
+Tiny Brain: IRR equals the lower rate + [NPV at lower rate / (NPV at lower rate - NPV at higher rate)] x difference in rates. If NPV is +5,000 at 10 percent and -3,000 at 14 percent, IRR is 10 + (5,000/8,000) x 4 = 12.5 percent.
+
+Human: How is the profitability index calculated and interpreted?
+Tiny Brain: Profitability index equals present value of cash inflows divided by present value of cash outflows. If inflows are worth INR 1,20,000 and the outlay is INR 1,00,000, PI is 1.2, and a PI above 1 means the project has a positive NPV.
+
+Human: Why can NPV and IRR give conflicting rankings for mutually exclusive projects?
+Tiny Brain: Conflicts arise from differences in project size, timing of cash flows or project life. NPV assumes cash flows are reinvested at the cost of capital while IRR assumes reinvestment at the IRR itself, so NPV is preferred for choosing between them.
+
+Human: What is Fisher's rate of intersection in capital budgeting?
+Tiny Brain: Fisher's rate is the discount rate at which two projects have the same NPV, where their NPV profiles cross. If the cost of capital is below this rate, NPV and IRR give conflicting rankings.
+
+Human: Why can a project have multiple IRRs?
+Tiny Brain: A project with non-conventional cash flows, where the sign changes more than once, can have more than one IRR. For example, a large closing cost after years of inflows may give two IRRs, and in such cases NPV or MIRR should be used.
+
+Human: What is modified internal rate of return and how is it calculated?
+Tiny Brain: MIRR assumes inflows are reinvested at the cost of capital, and equals (terminal value of inflows / present value of outflows) to the power 1/n minus 1. If INR 1,00,000 invested produces a terminal value of INR 1,46,410 after 4 years, MIRR is 1.4641 to the power 0.25 minus 1, which is 10 percent.
+
+Human: When can NPV and profitability index rank projects differently?
+Tiny Brain: NPV and PI can conflict when projects differ in size, because a small project can have a higher PI but a lower total NPV. Without capital rationing NPV should be followed, while with rationing PI helps rank divisible projects.
+
+Human: How are projects selected under capital rationing when they are divisible?
+Tiny Brain: Rank divisible projects by profitability index and accept them in order until the budget is used. With a INR 3,00,000 budget, B (cost 1,00,000, PI 1.4), A (cost 2,00,000, PI 1.3) and C (cost 1,00,000, PI 1.2) are ranked B, A, C, so B and A are taken for a total NPV of INR 1,00,000.
+
+Human: How are indivisible projects chosen under capital rationing?
+Tiny Brain: When projects cannot be split, test all feasible combinations that fit within the budget. Choose the combination with the highest total NPV, even if it leaves some funds unused.
+
+Human: What is the difference between hard and soft capital rationing?
+Tiny Brain: Hard capital rationing is imposed from outside, when the firm cannot raise funds in the market. Soft capital rationing is imposed by management itself, for example through internal budget limits.
+
+Human: How is the equivalent annual annuity used to compare projects with unequal lives?
+Tiny Brain: Equivalent annual annuity equals NPV divided by the present value annuity factor for the project's life. A machine with NPV INR 50,000 over 3 years at 10 percent has an EAA of 50,000/2.4869, about INR 20,105, and the higher EAA is chosen.
+
+Human: Which cash flows are relevant in capital budgeting?
+Tiny Brain: Only incremental after-tax cash flows caused by the project are relevant, including opportunity costs and changes in working capital. Sunk costs, allocated fixed costs that do not change and interest on project financing are excluded.
+
+Human: How is depreciation tax shield calculated in capital budgeting?
+Tiny Brain: Depreciation is not a cash flow, but it reduces tax, so the tax saved is a cash inflow. Depreciation of INR 50,000 at a 30 percent tax rate gives a tax shield of INR 15,000.
+
+Human: What is included in the terminal cash flow of a project?
+Tiny Brain: Terminal cash flow includes the after-tax salvage value of assets and the recovery of working capital at the end of the project. Tax on profit or loss on the sale of assets must be adjusted.
+
+Human: How does inflation affect discount rates in capital budgeting?
+Tiny Brain: Nominal cash flows must be discounted at the nominal rate and real cash flows at the real rate. By the Fisher relation, (1 + nominal) = (1 + real) x (1 + inflation), so a 10 percent real rate with 5 percent inflation gives 1.1 x 1.05 = 15.5 percent nominal.
+
+Human: What is the certainty equivalent approach to risk in capital budgeting?
+Tiny Brain: Each risky cash flow is multiplied by a certainty equivalent coefficient to convert it into a safe amount, which is then discounted at the risk-free rate. A risky INR 1,00,000 with a coefficient of 0.8 at a 6 percent risk-free rate has a present value of 80,000/1.06, about INR 75,472.
+
+Human: What is a risk-adjusted discount rate?
+Tiny Brain: A risk-adjusted discount rate adds a risk premium to the risk-free rate, and riskier projects are discounted at a higher rate. It is simple but assumes risk grows steadily over time.
+
+Human: How do sensitivity analysis and scenario analysis help in capital budgeting?
+Tiny Brain: Sensitivity analysis changes one variable at a time, such as price or cost, to see how much NPV changes and which variable is most critical. Scenario analysis changes several variables together to show NPV under best, base and worst cases.
+
+Human: How is project cash inflow calculated from profit after tax?
+Tiny Brain: Annual cash inflow equals profit after tax plus depreciation, or EBIT x (1 - t) plus depreciation when interest is excluded. Interest is kept out because the cost of financing is already included in the discount rate.
+
+Human: How is the replacement decision for an old machine evaluated?
+Tiny Brain: Compare the incremental cash flows from the new machine with those from keeping the old one, after counting the sale value of the old machine and the tax effects. Replace only if the incremental NPV is positive.
+
+Human: What is the operating cycle and how is it calculated?
+Tiny Brain: The operating cycle is the time from buying raw materials to collecting cash from customers. Gross operating cycle equals raw material + WIP + finished goods + receivables periods, so 30 + 15 + 25 + 40 = 110 days, and net operating cycle deducts the 35-day payables period to give 75 days.
+
+Human: How is the cash conversion cycle calculated?
+Tiny Brain: Cash conversion cycle equals days inventory outstanding + days sales outstanding - days payables outstanding. With 60 inventory days, 45 receivable days and 30 payable days, the cycle is 75 days.
+
+Human: How is the raw material storage period found in operating cycle calculations?
+Tiny Brain: Raw material storage period equals average raw material stock divided by average daily consumption of raw material. Average stock is usually the mean of opening and closing raw material stock.
+
+Human: How is the receivables collection period calculated?
+Tiny Brain: Receivables collection period equals average trade receivables divided by average daily credit sales. With average receivables of INR 1,00,000 and credit sales of INR 9,12,500 a year (INR 2,500 a day), it is 40 days.
+
+Human: What are permanent and temporary working capital?
+Tiny Brain: Permanent working capital is the minimum level of current assets always needed for normal operations. Temporary or fluctuating working capital is the extra amount needed for seasonal peaks or special needs.
+
+Human: What are the matching, conservative and aggressive approaches to financing working capital?
+Tiny Brain: The matching or hedging approach funds permanent needs with long-term sources and temporary needs with short-term sources. The conservative approach uses more long-term funds and is safe but costly, while the aggressive approach uses more short-term funds and is cheap but risky.
+
+Human: Why is working capital estimated on a cash cost basis?
+Tiny Brain: The cash cost basis values receivables and stocks at cash cost, excluding depreciation and profit margin, because these do not need funds. It gives a more realistic estimate of funds actually tied up than the total cost or sales basis.
+
+Human: What is overtrading in working capital management?
+Tiny Brain: Overtrading means a business expands sales without enough working capital to support it. It leads to delayed payments, heavy short-term borrowing and possible insolvency even when the business is profitable.
+
+Human: What is the annual cost of not taking a cash discount of 2/10 net 30?
+Tiny Brain: The cost equals discount / (100 - discount) x 365 / (credit period - discount period). For 2/10 net 30 it is 2/98 x 365/20, about 37.24 percent a year, so taking the discount is usually better than paying later.
+
+Human: How do you evaluate a proposal to relax credit policy?
+Tiny Brain: Compare the extra contribution from higher sales with the extra costs of bad debts, collection and the cost of funds tied up in receivables. If extra sales of INR 2,00,000 at a 25 percent P/V ratio add INR 50,000, and bad debts rise INR 10,000 and financing costs INR 15,000, the net gain is INR 25,000.
+
+Human: What is the difference between factoring with recourse and without recourse?
+Tiny Brain: In factoring with recourse, the seller bears the loss if a customer does not pay. In factoring without recourse, the factor bears the bad debt risk and charges a higher fee.
+
+Human: What is forfaiting in export finance?
+Tiny Brain: Forfaiting is the purchase of an exporter's medium-term receivables, such as bills of exchange, by a forfaiter without recourse. It converts a credit sale into a cash sale for the exporter.
+
+Human: What is an ageing schedule of receivables?
+Tiny Brain: An ageing schedule groups receivables by how long they have been outstanding, such as 0 to 30 days, 31 to 60 days and over 90 days. It shows whether collections are slowing and helps estimate expected credit losses.
+
+Human: What is the TReDS platform for MSME receivables in India?
+Tiny Brain: TReDS, the Trade Receivables Discounting System regulated by RBI, is an online platform where MSMEs upload invoices on large buyers. Banks and financiers bid to discount these invoices without recourse to the MSME, so the MSME gets cash early.
+
+Human: Work out EOQ, number of orders and total ordering and carrying cost for demand of 10,000 units, ordering cost INR 250 and holding cost INR 5 per unit.
+Tiny Brain: EOQ is the square root of 2 x 10,000 x 250 / 5, which is 1,000 units, so 10 orders are placed a year. Ordering cost is 10 x 250 = INR 2,500 and carrying cost is 1,000/2 x 5 = INR 2,500, which are equal at the EOQ.
+
+Human: What assumptions does the Economic Order Quantity model make?
+Tiny Brain: The EOQ model assumes constant and known demand, fixed ordering cost per order, constant carrying cost per unit and no quantity discounts. It also assumes instant replenishment and no stockouts.
+
+Human: How do you decide whether to accept a quantity discount over the EOQ?
+Tiny Brain: Compare total cost, which is purchase cost plus ordering cost plus carrying cost, at the EOQ and at the minimum quantity needed for the discount. Accept the discount if total cost at the larger quantity is lower.
+
+Human: What is safety stock and why is it held?
+Tiny Brain: Safety stock is extra inventory kept to guard against higher than expected demand or delays in supply. It equals (maximum usage x maximum lead time) minus (average usage x average lead time).
+
+Human: What are VED and FSN analysis in inventory control?
+Tiny Brain: VED analysis classifies spare parts as vital, essential or desirable based on how critical they are to production. FSN analysis groups items as fast-moving, slow-moving or non-moving based on how often they are used.
+
+Human: What is just-in-time inventory management?
+Tiny Brain: Just-in-time aims to receive materials only when they are needed for production, keeping stock close to zero. It needs reliable suppliers and stable production, and it cuts carrying costs and waste.
+
+Human: How does the Baumol model find the optimal cash balance?
+Tiny Brain: Baumol's model treats cash like inventory, with optimal cash C equal to the square root of 2 x T x F / i, where T is annual cash need, F is the cost per transaction and i is the interest rate. With T of INR 30,00,000, F of INR 150 and i of 9 percent, the optimal balance is INR 1,00,000.
+
+Human: What is the Miller-Orr model of cash management?
+Tiny Brain: The Miller-Orr model allows cash to move randomly between a lower limit and an upper limit. When cash hits the upper limit, the excess is invested to bring it back to the return point, and when it hits the lower limit, securities are sold to restore it.
+
+Human: How are the spread and return point found in the Miller-Orr model?
+Tiny Brain: Spread equals 3 x (3/4 x transaction cost x variance of daily cash flows / daily interest rate) to the power 1/3. The return point equals the lower limit plus one-third of the spread, and the upper limit equals the lower limit plus the spread.
+
+Human: What is float in cash management?
+Tiny Brain: Float is the difference between the bank balance and the book balance caused by cheques in transit or awaiting clearing. Firms try to reduce collection float and may use payment float carefully.
+
+Human: What is a cash budget and why is it prepared?
+Tiny Brain: A cash budget estimates cash receipts and payments for each month or week of a future period. It shows when the firm will have surplus cash to invest or a shortage that needs borrowing.
+
+Human: What is commercial paper as a source of working capital in India?
+Tiny Brain: Commercial paper is an unsecured short-term promissory note issued by highly rated companies to raise funds, with a maturity of 7 days to one year under RBI rules. It is issued at a discount and is usually cheaper than bank borrowing.
+
+Human: What are the main forms of bank finance for working capital in India?
+Tiny Brain: Banks give working capital as cash credit, overdraft, bill discounting, working capital demand loans and letters of credit. Cash credit is a drawing limit against stock and receivables, and interest is charged only on the amount used.
+
+Human: What did the Tandon Committee recommend for working capital finance?
+Tiny Brain: The Tandon Committee of RBI, in 1975, suggested the maximum permissible bank finance methods so that borrowers fund part of current assets from long-term sources. Under the second method, banks finance 75 percent of current assets minus current liabilities other than bank borrowing.
+
+Human: What is Walter's model of dividend policy and its formula?
+Tiny Brain: Walter's model says dividend policy affects share value depending on the firm's return r compared with cost of equity Ke. Price equals [D + (r/Ke) x (E - D)] / Ke, so with E INR 10, D INR 4, r 15 percent and Ke 10 percent, price is (4 + 1.5 x 6)/0.10 = INR 130.
+
+Human: What dividend payout does Walter's model suggest for growth, normal and declining firms?
+Tiny Brain: When r is greater than Ke, a growth firm should retain all earnings and pay no dividend. When r is less than Ke, it should pay 100 percent, and when r equals Ke, payout does not affect value.
+
+Human: What are the limitations of Walter's dividend model?
+Tiny Brain: Walter's model assumes all investment is financed by retained earnings, with no debt or new equity. It also assumes r and Ke stay constant, which is unrealistic as the firm grows.
+
+Human: What is Gordon's dividend growth model of share price?
+Tiny Brain: Gordon's model values a share as P0 = E1 x (1 - b) / (Ke - b x r), where b is the retention ratio and b x r is the growth rate. With E1 INR 10, b 0.6, r 15 percent and Ke 12 percent, growth is 9 percent, dividend is INR 4 and price is 4/0.03, about INR 133.33.
+
+Human: What is the bird in the hand argument in Gordon's dividend theory?
+Tiny Brain: Gordon argued that investors prefer a certain dividend today to uncertain capital gains in future. So they discount distant earnings at a higher rate, and a higher payout can raise the share price even when r equals Ke.
+
+Human: What does the Modigliani-Miller dividend irrelevance theory say?
+Tiny Brain: MM say that in perfect markets with no taxes, the value of a firm depends on its investment decisions and earnings, not on how earnings are split into dividends and retentions. A dividend paid today is exactly offset by a lower share price at the end of the year.
+
+Human: How is the year-end share price found under the MM dividend model?
+Tiny Brain: MM's formula is P0 = (D1 + P1) / (1 + Ke), so P1 = P0 x (1 + Ke) - D1. With P0 INR 100 and Ke 10 percent, P1 is INR 105 if a INR 5 dividend is paid and INR 110 if no dividend is paid.
+
+Human: How many new shares must be issued under the MM dividend model to fund investment?
+Tiny Brain: New shares equal (investment - retained earnings) divided by year-end price P1. With 1,00,000 shares, earnings of INR 10,00,000, a INR 5 dividend, investment of INR 12,00,000 and P1 of INR 105, the firm retains INR 5,00,000 and must issue 7,00,000/105, about 6,667 shares.
+
+Human: What assumptions does the MM dividend irrelevance theory rely on?
+Tiny Brain: It assumes perfect capital markets, no taxes, no flotation or transaction costs, a fixed investment policy and certainty about future profits. In real markets taxes, issue costs and information gaps make dividends matter.
+
+Human: What is Lintner's model of dividend behaviour?
+Tiny Brain: Lintner found that firms have a long-run target payout ratio and adjust dividends slowly towards it. Managers avoid cutting dividends, so dividends are smoother than earnings.
+
+Human: What is the residual theory of dividends?
+Tiny Brain: Under the residual theory, a firm first uses earnings to fund all positive NPV projects and pays only what is left as dividends. Dividends then vary with investment needs from year to year.
+
+Human: What is a stable dividend policy and why do firms prefer it?
+Tiny Brain: A stable dividend policy pays a constant amount or steadily rising dividend per share regardless of yearly swings in earnings. Investors value the steady income, and it signals management's confidence in the future.
+
+Human: What is the difference between a stock split and a bonus issue?
+Tiny Brain: A stock split reduces the face value per share and increases the number of shares, with no change in reserves or capital. A bonus issue capitalises reserves into share capital while the face value per share stays the same.
+
+Human: How is the sustainable growth rate of a firm calculated?
+Tiny Brain: Sustainable growth rate equals retention ratio x return on equity. A firm that retains 60 percent of earnings and earns 15 percent ROE can grow at 9 percent without new equity.
+
+Human: What is the signalling and clientele effect in dividend policy?
+Tiny Brain: The signalling effect means a dividend rise tells investors that management expects higher future earnings, so the price often rises. The clientele effect means different investor groups prefer different payout levels, such as retirees wanting high dividends.
+
+Human: How are dividends taxed in India after dividend distribution tax was abolished?
+Tiny Brain: From financial year 2020-21, dividend distribution tax was abolished and dividends are taxed in the hands of shareholders at their slab rates. Companies deduct TDS under Section 194 when dividends exceed the threshold limit.
+
+Human: What are dividend payout ratio and retention ratio?
+Tiny Brain: Dividend payout ratio equals dividend per share divided by EPS, and retention ratio equals 1 minus the payout ratio. A company with EPS of INR 20 paying INR 8 has a payout of 40 percent and a retention ratio of 60 percent.
+
+Human: What is economic value added and how is it calculated?
+Tiny Brain: Economic value added equals NOPAT minus WACC x capital employed, and it shows profit after charging for the cost of all capital. With NOPAT of INR 30 lakh, capital of INR 2 crore and WACC of 12 percent, EVA is 30 - 24 = INR 6 lakh.
+
+Human: What is market value added?
+Tiny Brain: Market value added equals the market value of a firm's debt and equity minus the capital invested by investors. A positive MVA means management has created wealth for shareholders.
+
+Human: How does the DuPont analysis break down return on equity?
+Tiny Brain: DuPont analysis splits ROE into net profit margin x asset turnover x equity multiplier. A 10 percent margin, asset turnover of 1.5 and equity multiplier of 2 give an ROE of 30 percent.
+
+Human: What is the difference between wealth maximisation and profit maximisation?
+Tiny Brain: Profit maximisation focuses on accounting profit and ignores timing, risk and the time value of money. Wealth maximisation aims to increase the market value of shares, which considers the size, timing and risk of cash flows, so it is the accepted goal of financial management.
+
+Human: What is the lease versus buy decision in financial management?
+Tiny Brain: The firm compares the present value of after-tax lease payments with the present value of the after-tax cost of buying with borrowed money. Cash flows are discounted at the after-tax cost of debt, and the option with the lower present value of cost is chosen.
+
+Human: What is the difference between a finance lease and an operating lease in financial management?
+Tiny Brain: A finance lease runs for most of the asset's life and transfers most risks and rewards to the lessee, so it is like buying with a loan. An operating lease is shorter, cancellable and the lessor keeps the risks, maintenance and residual value.
+
+Human: What is venture capital financing?
+Tiny Brain: Venture capital is equity funding given to young, high-risk, high-growth companies in exchange for a stake. Venture capitalists also give advice and exit later through an IPO or sale to earn a capital gain.
+
+Human: What is securitisation in finance?
+Tiny Brain: Securitisation means pooling illiquid assets like loans or receivables and selling them as tradable securities to investors. The originator gets cash immediately and investors receive the cash flows from the pooled assets.
+
+Human: What is a zero coupon bond and how is its cost calculated?
+Tiny Brain: A zero coupon bond pays no interest and is issued at a deep discount, repaid at face value on maturity. Its cost or yield equals (face value / issue price) to the power 1/n minus 1, so a INR 1,000 bond issued at INR 826.45 for 2 years yields 10 percent.
+
+Human: What is the yield to maturity of a bond?
+Tiny Brain: Yield to maturity is the discount rate at which the present value of all coupons and the redemption value equals the current bond price. It is the bond's IRR if held till maturity and coupons are reinvested at the same rate.
+
+Human: How is portfolio beta calculated?
+Tiny Brain: Portfolio beta is the weighted average of the betas of the securities, using the proportion of money invested in each. If 60 percent is in a share with beta 1.2 and 40 percent in one with beta 0.7, portfolio beta is 0.72 + 0.28 = 1.0.
+
+Human: What is the cost of debt for a firm with a loss and no tax to pay?
+Tiny Brain: If a firm pays no tax because of losses, interest gives no tax saving now, so the cost of debt equals the pre-tax interest rate. The tax adjustment is applied only when the firm can actually use the deduction.
+

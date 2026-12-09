@@ -2,8 +2,10 @@
 # Loads question/answer pairs from the corpus text files and finds the best answer for a
 # question using TF-IDF similarity. Pure Python, no extra dependencies.
 
+from array import array
 import math
 import re
+import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -327,20 +329,30 @@ class KnowledgeBase:
         for i, p in enumerate(pairs):
             self.exact[normalize_query(p.question)] = i
 
-        q_tokens = [tokenize(p.question) for p in pairs]
-        a_tokens = [tokenize(p.answer) for p in pairs]
+        q_tokens = [[sys.intern(t) for t in tokenize(p.question)] for p in pairs]
+        a_tokens = [[sys.intern(t) for t in tokenize(p.answer)] for p in pairs]
         df = Counter()
-        for toks in q_tokens + a_tokens:
+        for toks in q_tokens:
+            df.update(set(toks))
+        for toks in a_tokens:
             df.update(set(toks))
         self.n_docs = max(1, 2 * len(pairs))
         self.word_df = df
-        self.idf = {t: math.log((self.n_docs + 1) / (c + 1)) + 1.0 for t, c in df.items()}
+        self.idf = {sys.intern(t): math.log((self.n_docs + 1) / (c + 1)) + 1.0 for t, c in df.items()}
         # Words never seen in the corpus get the highest weight: "capital of brazil" must not
         # match "capital of india" just because "brazil" is unknown.
         self.unseen_idf = math.log(self.n_docs + 1) + 1.0
         self.q_vecs = [self._vector(t) for t in q_tokens]
         self.a_vecs = [self._vector(t) for t in a_tokens]
-        self.pair_tokens = [set(q) | set(a) for q, a in zip(q_tokens, a_tokens)]
+        postings: Dict[str, array] = {}
+        for i, (qv, av) in enumerate(zip(self.q_vecs, self.a_vecs)):
+            for t in qv.keys() | av.keys():
+                arr = postings.get(t)
+                if arr is None:
+                    arr = array("I")
+                    postings[t] = arr
+                arr.append(i)
+        self._postings = postings
         self._words_by_len: Dict[int, List[str]] = defaultdict(list)
         for w in self.idf.keys():
             self._words_by_len[len(w)].append(w)
@@ -383,7 +395,7 @@ class KnowledgeBase:
         counts = Counter(tokens)
         vec = {t: (1 + math.log(c)) * self.idf.get(t, self.unseen_idf) for t, c in counts.items()}
         norm = math.sqrt(sum(v * v for v in vec.values())) or 1.0
-        return {t: v / norm for t, v in vec.items()}
+        return {sys.intern(t): v / norm for t, v in vec.items()}
 
     @staticmethod
     def _cosine(a: Dict[str, float], b: Dict[str, float]) -> float:
@@ -419,7 +431,8 @@ class KnowledgeBase:
         """Share of the query's weight whose words appear in pair i (question or answer)."""
         q_vec = self._vector(tokenize(query))
         total = sum(q_vec.values()) or 1.0
-        return sum(v for t, v in q_vec.items() if t in self.pair_tokens[i]) / total
+        qv, av = self.q_vecs[i], self.a_vecs[i]
+        return sum(v for t, v in q_vec.items() if t in qv or t in av) / total
 
     def fill_facts(self, answer: str) -> str:
         return PLACEHOLDER_RE.sub(lambda m: str(self.facts.get(m.group(1), m.group(0))), answer)
@@ -428,9 +441,16 @@ class KnowledgeBase:
         q_vec = self._vector(tokenize(query))
         if not q_vec:
             return []
+        cands = set()
+        postings = self._postings
+        for t in q_vec:
+            arr = postings.get(t)
+            if arr is not None:
+                cands.update(arr)
         scored = []
-        for i in range(len(self.pairs)):
-            s = 0.8 * self._cosine(q_vec, self.q_vecs[i]) + 0.2 * self._cosine(q_vec, self.a_vecs[i])
+        q_vecs, a_vecs = self.q_vecs, self.a_vecs
+        for i in cands:
+            s = 0.8 * self._cosine(q_vec, q_vecs[i]) + 0.2 * self._cosine(q_vec, a_vecs[i])
             if s > 0:
                 scored.append((s, i))
         scored.sort(reverse=True)

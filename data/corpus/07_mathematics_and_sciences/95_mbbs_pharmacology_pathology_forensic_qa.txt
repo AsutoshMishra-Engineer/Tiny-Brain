@@ -1,0 +1,1464 @@
+# Tiny Brains MBBS second year knowledge base: specific pharmacology, systemic pathology and forensic medicine with toxicology Q&A.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: What is the difference between direct acting and indirect acting cholinergic agonists?
+Tiny Brain: Direct acting cholinergic drugs like bethanechol and pilocarpine bind muscarinic receptors themselves. Indirect acting drugs like neostigmine inhibit acetylcholinesterase so that natural acetylcholine builds up at the synapse.
+
+Human: Why is bethanechol used in postoperative urinary retention?
+Tiny Brain: Bethanechol is a muscarinic agonist that resists breakdown by cholinesterase and acts mainly on the bladder and gut. It contracts the detrusor muscle and helps the bladder empty when there is no mechanical obstruction.
+
+Human: How does pilocarpine eye drop help in angle closure glaucoma?
+Tiny Brain: Pilocarpine stimulates M3 receptors on the sphincter pupillae and causes miosis. This pulls the iris away from the drainage angle and opens the trabecular meshwork so aqueous humour drains better.
+
+Human: What does the mnemonic DUMBELS describe in cholinergic toxicity?
+Tiny Brain: DUMBELS stands for diarrhoea, urination, miosis, bronchorrhoea and bradycardia, emesis, lacrimation and salivation. These are the muscarinic signs of excess acetylcholine, as seen in organophosphate poisoning.
+
+Human: Which signs of organophosphate poisoning are nicotinic rather than muscarinic?
+Tiny Brain: Nicotinic signs include muscle fasciculations, cramps, weakness and later paralysis, along with tachycardia and hypertension from ganglionic stimulation. Atropine does not reverse these, which is why oximes are added.
+
+Human: What is aging of the enzyme in organophosphate poisoning?
+Tiny Brain: Aging is the loss of an alkyl group from the organophosphate bound to acetylcholinesterase, which makes the bond permanent. After aging, oximes like pralidoxime can no longer regenerate the enzyme, so they work best when given early.
+
+Human: What is the end point of atropinisation in organophosphate poisoning management?
+Tiny Brain: Atropine is titrated until the chest is clear of secretions, heart rate is above about 80 per minute, systolic pressure is adequate and the skin is dry. Pupil size is not used as the end point because miosis may persist.
+
+Human: What is the intermediate syndrome after organophosphate poisoning?
+Tiny Brain: Intermediate syndrome appears 1 to 4 days after poisoning, after the cholinergic crisis settles. It causes weakness of neck flexors, proximal limb muscles and respiratory muscles and may need ventilator support.
+
+Human: What is organophosphate induced delayed polyneuropathy?
+Tiny Brain: It is a distal sensory and motor neuropathy that appears 2 to 3 weeks after exposure to some organophosphates. It is caused by inhibition of neuropathy target esterase and is not prevented by atropine or oximes.
+
+Human: Why are oximes not useful in carbamate poisoning like carbaryl?
+Tiny Brain: Carbamates bind acetylcholinesterase reversibly and the enzyme recovers on its own within hours. Oximes give little benefit and may even worsen carbaryl poisoning, so atropine and supportive care are the mainstay.
+
+Human: What is edrophonium and what was it used for?
+Tiny Brain: Edrophonium is a very short acting anticholinesterase. It was used in the Tensilon test to diagnose myasthenia gravis and to separate myasthenic crisis from cholinergic crisis.
+
+Human: How does pyridostigmine differ from neostigmine in myasthenia gravis?
+Tiny Brain: Both are quaternary anticholinesterases that do not enter the brain. Pyridostigmine has a longer duration of action and fewer side effects, so it is preferred for oral maintenance therapy in myasthenia.
+
+Human: Which anticholinesterases are used in Alzheimer disease?
+Tiny Brain: Donepezil, rivastigmine and galantamine are centrally acting cholinesterase inhibitors. They raise acetylcholine in the brain and give modest improvement in memory and cognition.
+
+Human: What are the clinical uses of atropine apart from poisoning?
+Tiny Brain: Atropine is used as a preanaesthetic to reduce secretions, to treat sinus bradycardia and heart block, and in the eye for cycloplegic refraction in children. It is also used to counter muscarinic effects of neostigmine during reversal of muscle relaxants.
+
+Human: Why is atropine contraindicated in narrow angle glaucoma?
+Tiny Brain: Atropine causes mydriasis, which crowds the iris into the drainage angle. This blocks aqueous outflow and can precipitate an acute rise in intraocular pressure.
+
+Human: What are the features of atropine poisoning summarised by the classic phrase hot as a hare?
+Tiny Brain: The phrase is hot as a hare, dry as a bone, red as a beet, blind as a bat and mad as a hatter. It describes fever, dry skin and mouth, flushing, dilated pupils with blurred vision and delirium.
+
+Human: Why is hyoscine used for motion sickness?
+Tiny Brain: Hyoscine is an antimuscarinic that crosses the blood brain barrier well and blocks cholinergic pathways from the vestibular apparatus to the vomiting centre. It is given as a transdermal patch before travel to prevent motion sickness.
+
+Human: Why is ipratropium preferred over atropine in asthma and COPD?
+Tiny Brain: Ipratropium and tiotropium are quaternary antimuscarinics given by inhalation, so they act locally and are poorly absorbed. They dilate bronchi without drying secretions or causing central and cardiac side effects like atropine.
+
+Human: Which antimuscarinic drugs are used in overactive bladder?
+Tiny Brain: Oxybutynin, tolterodine, solifenacin and darifenacin are used for urge incontinence. They relax the detrusor muscle, and dry mouth and constipation are their common side effects.
+
+Human: Which mydriatic is shortest acting and preferred for fundus examination?
+Tiny Brain: Tropicamide is the shortest acting antimuscarinic mydriatic, lasting a few hours. It is often combined with phenylephrine for routine dilated fundus examination.
+
+Human: How do alpha 1, alpha 2, beta 1 and beta 2 receptors differ in their main actions?
+Tiny Brain: Alpha 1 receptors cause vasoconstriction and mydriasis, while alpha 2 receptors reduce noradrenaline release from nerve endings. Beta 1 receptors increase heart rate and force, and beta 2 receptors relax bronchial, uterine and vascular smooth muscle.
+
+Human: Why is noradrenaline preferred as the vasopressor in septic shock?
+Tiny Brain: Noradrenaline is a strong alpha 1 agonist with some beta 1 action, so it raises vascular resistance and blood pressure without much tachycardia. Guidelines recommend it as the first line vasopressor in septic shock.
+
+Human: Why is dobutamine used in acute heart failure and stress echocardiography?
+Tiny Brain: Dobutamine is mainly a beta 1 agonist that increases cardiac contractility with little rise in heart rate or blood pressure. It improves cardiac output in acute heart failure and is used to stress the heart during echocardiography.
+
+Human: What is the role of isoprenaline in heart block?
+Tiny Brain: Isoprenaline is a non-selective beta agonist that increases heart rate and AV conduction. It can be used as a temporary measure in complete heart block or bradycardia until pacing is available.
+
+Human: Why do salbutamol inhalers cause tremor and low potassium?
+Tiny Brain: Salbutamol stimulates beta 2 receptors on skeletal muscle, causing tremor. Beta 2 stimulation also drives potassium into cells, so high doses can lower serum potassium.
+
+Human: What is the difference between short acting and long acting beta 2 agonists in asthma?
+Tiny Brain: Short acting agonists like salbutamol relieve acute bronchospasm within minutes and last a few hours. Long acting agonists like salmeterol and formoterol last about 12 hours and should be used with an inhaled corticosteroid, never alone in asthma.
+
+Human: Which drugs are used as tocolytics to delay preterm labour?
+Tiny Brain: Nifedipine, atosiban, indomethacin and beta 2 agonists like ritodrine and terbutaline relax the uterus. Nifedipine is widely preferred because beta agonists cause more maternal tachycardia and pulmonary oedema.
+
+Human: Why is clonidine called a centrally acting antihypertensive?
+Tiny Brain: Clonidine stimulates alpha 2 receptors in the brainstem and reduces sympathetic outflow. Sudden stopping causes rebound hypertension, so it must be tapered.
+
+Human: Why is methyldopa used for hypertension in pregnancy?
+Tiny Brain: Methyldopa is converted to alpha methyl noradrenaline, which stimulates central alpha 2 receptors and lowers sympathetic tone. It has a long safety record in pregnancy, though it can cause sedation and a positive Coombs test.
+
+Human: Why is phenoxybenzamine used before surgery for phaeochromocytoma?
+Tiny Brain: Phenoxybenzamine is an irreversible non-selective alpha blocker that prevents dangerous surges of blood pressure from released catecholamines. A beta blocker is added only after alpha blockade is established to avoid unopposed alpha vasoconstriction.
+
+Human: Why should a beta blocker never be started before an alpha blocker in phaeochromocytoma?
+Tiny Brain: Blocking beta 2 mediated vasodilation leaves alpha 1 vasoconstriction unopposed. This can cause a severe hypertensive crisis, so alpha blockade must come first.
+
+Human: What is phentolamine used for?
+Tiny Brain: Phentolamine is a short acting reversible alpha blocker. It is used to control hypertensive episodes in phaeochromocytoma and to limit tissue damage after noradrenaline extravasation.
+
+Human: How do cardioselective beta blockers differ from non-selective ones?
+Tiny Brain: Cardioselective beta blockers like metoprolol, atenolol and bisoprolol block beta 1 receptors more than beta 2 at usual doses. Non-selective drugs like propranolol and timolol block both, so they are more likely to cause bronchospasm.
+
+Human: Which beta blockers also block alpha receptors?
+Tiny Brain: Labetalol and carvedilol block both alpha 1 and beta receptors, so they also dilate blood vessels. Labetalol is used in hypertension of pregnancy and carvedilol in heart failure.
+
+Human: What is intrinsic sympathomimetic activity in a beta blocker?
+Tiny Brain: Intrinsic sympathomimetic activity means the beta blocker is a partial agonist, as with pindolol. Such drugs cause less resting bradycardia but are not preferred after myocardial infarction.
+
+Human: Why can beta blockers mask hypoglycaemia in diabetic patients?
+Tiny Brain: Warning symptoms of hypoglycaemia like tremor, palpitations and anxiety are mediated by adrenaline acting on beta receptors. Beta blockers suppress these signs and also delay glucose recovery, though sweating is usually preserved.
+
+Human: Why is timolol used in open angle glaucoma?
+Tiny Brain: Timolol is a non-selective beta blocker eye drop that reduces aqueous humour production by the ciliary body. It can still be absorbed systemically and worsen asthma or bradycardia.
+
+Human: Which beta blockers have shown survival benefit in chronic heart failure?
+Tiny Brain: Carvedilol, metoprolol succinate, bisoprolol and nebivolol have proven mortality benefit in heart failure with reduced ejection fraction. They are started at low doses and increased slowly once the patient is stable.
+
+Human: What are the first line drug classes for essential hypertension?
+Tiny Brain: The main first line classes are ACE inhibitors or ARBs, calcium channel blockers and thiazide type diuretics like chlorthalidone. Beta blockers are used when there is a specific indication such as angina, heart failure or after a heart attack.
+
+Human: Which antihypertensives are safe in pregnancy and which are contraindicated?
+Tiny Brain: Labetalol, nifedipine and methyldopa are commonly used in pregnancy. ACE inhibitors, ARBs and direct renin inhibitors are contraindicated because they harm fetal kidneys and cause oligohydramnios.
+
+Human: What is angioedema with ACE inhibitors and why does it happen?
+Tiny Brain: ACE inhibitors block breakdown of bradykinin, and the excess bradykinin can cause sudden swelling of the lips, tongue and airway. It is rare but potentially fatal, and ARBs cause it much less often.
+
+Human: Why do ACE inhibitors cause hyperkalaemia?
+Tiny Brain: ACE inhibitors lower angiotensin II and therefore reduce aldosterone secretion. Less aldosterone means less potassium excretion by the kidney, especially in renal impairment or with potassium sparing diuretics.
+
+Human: How do ARBs like losartan differ from ACE inhibitors?
+Tiny Brain: ARBs block the AT1 receptor directly instead of stopping angiotensin II formation. They do not increase bradykinin, so dry cough is much less common, while their other effects and cautions are similar.
+
+Human: What is aliskiren?
+Tiny Brain: Aliskiren is a direct renin inhibitor that blocks the first step of the renin angiotensin system. It lowers blood pressure but is not combined with ACE inhibitors or ARBs because of kidney and potassium risks.
+
+Human: Why does hydralazine cause a lupus like syndrome?
+Tiny Brain: Hydralazine is metabolised by acetylation, and slow acetylators accumulate the drug and develop antinuclear antibodies. This drug induced lupus shows anti-histone antibodies and usually resolves after stopping the drug.
+
+Human: Why is minoxidil used topically for hair loss?
+Tiny Brain: Minoxidil is a potassium channel opener and arteriolar dilator first used for severe hypertension. A side effect was hypertrichosis, so a topical form is now used to promote hair growth in androgenic alopecia.
+
+Human: Why is sodium nitroprusside used in hypertensive emergencies and what is its main toxicity?
+Tiny Brain: Sodium nitroprusside dilates both arteries and veins within seconds and its effect stops quickly, so it is easy to titrate by infusion. Prolonged use can cause cyanide and thiocyanate toxicity.
+
+Human: Which calcium channel blockers cause ankle oedema and why?
+Tiny Brain: Dihydropyridines like amlodipine and nifedipine dilate arterioles more than venules. This raises capillary pressure in the legs and causes ankle oedema that does not respond well to diuretics.
+
+Human: Why should verapamil not be combined with a beta blocker?
+Tiny Brain: Verapamil and beta blockers both depress SA node, AV conduction and contractility. Together they can cause severe bradycardia, heart block and heart failure.
+
+Human: What is the difference between stable angina and variant angina in drug choice?
+Tiny Brain: Stable angina is due to fixed atherosclerotic narrowing and responds to nitrates, beta blockers and calcium channel blockers. Variant or Prinzmetal angina is due to coronary spasm, where calcium channel blockers and nitrates help but beta blockers may worsen spasm.
+
+Human: Why is a nitrate free interval needed with long acting nitrates?
+Tiny Brain: Continuous nitrate exposure causes tolerance because the vessels lose their response, partly through depletion of sulfhydryl groups. A daily nitrate free gap of about 8 to 12 hours restores sensitivity.
+
+Human: What is Monday disease in nitrate workers?
+Tiny Brain: Workers exposed to nitrates in explosive factories develop tolerance during the week. After a weekend away they get headache and dizziness on Monday, and sudden withdrawal can even cause angina.
+
+Human: How does ranolazine work in chronic angina?
+Tiny Brain: Ranolazine blocks the late sodium current in heart muscle cells, which reduces calcium overload and wall tension. It relieves angina without much change in heart rate or blood pressure.
+
+Human: How does ivabradine reduce heart rate?
+Tiny Brain: Ivabradine blocks the funny current (If) in the SA node, which slows the pacemaker rate. It lowers heart rate without reducing contractility and is used in angina and heart failure.
+
+Human: How does nicorandil act as an antianginal?
+Tiny Brain: Nicorandil opens potassium channels and also has a nitrate like action. It dilates both arteries and veins and is used in angina not controlled by other drugs.
+
+Human: What is the Vaughan Williams classification of antiarrhythmic drugs?
+Tiny Brain: Class I drugs block sodium channels, class II are beta blockers, class III block potassium channels and prolong repolarisation, and class IV are calcium channel blockers. Drugs like adenosine and digoxin are grouped separately.
+
+Human: How do class Ia, Ib and Ic antiarrhythmics differ?
+Tiny Brain: Class Ia drugs like quinidine and procainamide prolong the action potential, class Ib drugs like lignocaine shorten it, and class Ic drugs like flecainide have little effect on its duration. Ic drugs block sodium channels most strongly.
+
+Human: Why is lignocaine used for ventricular arrhythmias after myocardial infarction?
+Tiny Brain: Lignocaine is a class Ib sodium channel blocker that acts mostly on depolarised, ischaemic tissue. It has little effect on normal atrial tissue, so it was used for ventricular arrhythmias rather than atrial ones.
+
+Human: What is cinchonism?
+Tiny Brain: Cinchonism is the toxicity of quinine and quinidine. It causes tinnitus, deafness, headache, blurred vision and nausea.
+
+Human: What are the major adverse effects of amiodarone?
+Tiny Brain: Amiodarone can cause pulmonary fibrosis, hypothyroidism or hyperthyroidism, corneal microdeposits, photosensitivity with blue grey skin and liver damage. Patients on long-term therapy need thyroid, liver and lung monitoring.
+
+Human: Why does amiodarone affect the thyroid gland?
+Tiny Brain: Amiodarone contains a large amount of iodine and is structurally similar to thyroxine. It can block T4 to T3 conversion and cause either hypothyroidism or hyperthyroidism.
+
+Human: Why is adenosine used for paroxysmal supraventricular tachycardia?
+Tiny Brain: Adenosine briefly blocks the AV node by activating A1 receptors, which terminates re-entry circuits through the node. Its half-life is only seconds, so side effects like flushing and chest tightness pass quickly.
+
+Human: What is torsades de pointes and which drugs cause it?
+Tiny Brain: Torsades de pointes is a polymorphic ventricular tachycardia seen with a long QT interval. It is caused by class Ia and III antiarrhythmics, some macrolides, fluoroquinolones, antipsychotics and ondansetron, and is treated with intravenous magnesium.
+
+Human: What is the role of sotalol among antiarrhythmics?
+Tiny Brain: Sotalol is a beta blocker with class III potassium channel blocking action. It prolongs the QT interval and can cause torsades, so ECG monitoring is needed when it is started.
+
+Human: Which drugs reduce mortality in heart failure with reduced ejection fraction?
+Tiny Brain: ACE inhibitors or ARBs or sacubitril-valsartan, beta blockers, mineralocorticoid antagonists like spironolactone and SGLT2 inhibitors all reduce mortality. These four groups are often called the four pillars of heart failure therapy.
+
+Human: How does sacubitril-valsartan help in heart failure?
+Tiny Brain: Sacubitril inhibits neprilysin, which normally breaks down natriuretic peptides, so these peptides rise and promote vasodilation and sodium loss. Valsartan blocks angiotensin II receptors, and the combination is called an ARNI.
+
+Human: Why do loop diuretics help symptoms but not survival in heart failure?
+Tiny Brain: Loop diuretics remove excess fluid and relieve breathlessness and oedema quickly. They do not block the harmful neurohormonal activation that drives heart failure progression, so they do not reduce mortality.
+
+Human: Which factors increase the risk of digoxin toxicity?
+Tiny Brain: Hypokalaemia, hypomagnesaemia, hypercalcaemia, renal impairment and old age increase digoxin toxicity. Drugs like verapamil, amiodarone and quinidine also raise digoxin levels.
+
+Human: What is the antidote for severe digoxin toxicity?
+Tiny Brain: Digoxin specific antibody fragments (Fab) bind the drug and are used for life threatening toxicity. Correction of potassium and treatment of arrhythmias are also needed.
+
+Human: Why do diuretics like furosemide cause ototoxicity?
+Tiny Brain: Loop diuretics affect ion transport in the inner ear endolymph. The risk is higher with rapid intravenous doses and when combined with aminoglycosides.
+
+Human: Which electrolyte and metabolic changes are caused by thiazide diuretics?
+Tiny Brain: Thiazides cause hypokalaemia, hyponatraemia, hypomagnesaemia and metabolic alkalosis. They also raise uric acid, glucose and lipids and reduce urinary calcium.
+
+Human: Why are thiazides used in nephrogenic diabetes insipidus?
+Tiny Brain: Thiazides cause mild volume depletion, which increases proximal tubular reabsorption of sodium and water. Less fluid reaches the distal nephron, so urine volume falls paradoxically.
+
+Human: What is acetazolamide and where is it used?
+Tiny Brain: Acetazolamide is a carbonic anhydrase inhibitor that causes bicarbonate loss in urine. It is used in glaucoma, acute mountain sickness and some cases of epilepsy, and it causes metabolic acidosis.
+
+Human: What is mannitol used for in medicine?
+Tiny Brain: Mannitol is an osmotic diuretic that draws water out of tissues. It is used to reduce raised intracranial pressure and intraocular pressure, but it is avoided in heart failure and pulmonary oedema.
+
+Human: Why does spironolactone cause gynaecomastia?
+Tiny Brain: Spironolactone also blocks androgen receptors and affects sex hormone metabolism. This anti-androgen action causes gynaecomastia and menstrual changes, and eplerenone is more selective and causes it less.
+
+Human: How do unfractionated heparin and low molecular weight heparin differ?
+Tiny Brain: Unfractionated heparin activates antithrombin to inhibit both thrombin and factor Xa and needs aPTT monitoring. Low molecular weight heparins like enoxaparin act mainly on factor Xa, have predictable effects and usually need no routine monitoring.
+
+Human: What is heparin induced thrombocytopenia?
+Tiny Brain: It is an immune reaction in which antibodies form against heparin-platelet factor 4 complexes, usually 5 to 10 days after starting heparin. Platelets fall but patients paradoxically develop thrombosis, so heparin is stopped and a non-heparin anticoagulant is used.
+
+Human: Why is INR used to monitor warfarin?
+Tiny Brain: Warfarin prolongs prothrombin time by lowering vitamin K dependent factors. INR standardises the prothrombin time across laboratories, and a target of 2 to 3 is used for most indications.
+
+Human: What is warfarin skin necrosis?
+Tiny Brain: Warfarin first lowers protein C, which has a short half-life, before the clotting factors fall. This brief hypercoagulable state can cause skin necrosis, so heparin cover is given when warfarin is started.
+
+Human: Why is warfarin avoided in pregnancy?
+Tiny Brain: Warfarin crosses the placenta and can cause fetal warfarin syndrome with nasal hypoplasia and bone stippling. Heparins do not cross the placenta, so they are preferred in pregnancy.
+
+Human: How do direct oral anticoagulants like dabigatran and rivaroxaban work?
+Tiny Brain: Dabigatran directly inhibits thrombin, while rivaroxaban, apixaban and edoxaban directly inhibit factor Xa. They do not need routine INR monitoring and have fewer food interactions than warfarin.
+
+Human: What are the reversal agents for dabigatran and factor Xa inhibitors?
+Tiny Brain: Idarucizumab is an antibody fragment that reverses dabigatran. Andexanet alfa reverses factor Xa inhibitors, and prothrombin complex concentrate is used where it is not available.
+
+Human: Which antiplatelet drugs block the platelet P2Y12 receptor?
+Tiny Brain: Clopidogrel, prasugrel and ticagrelor block the P2Y12 ADP receptor on platelets. Clopidogrel and prasugrel are prodrugs, while ticagrelor acts directly and reversibly.
+
+Human: How do glycoprotein IIb/IIIa inhibitors work?
+Tiny Brain: Abciximab, eptifibatide and tirofiban block the glycoprotein IIb/IIIa receptor, which is the final common pathway for platelet aggregation by fibrinogen. They are used intravenously during high risk coronary interventions.
+
+Human: Why is clopidogrel less effective in some patients?
+Tiny Brain: Clopidogrel needs activation by the liver enzyme CYP2C19. People with poor metaboliser variants of this enzyme, or those taking strong inhibitors like omeprazole, form less active drug.
+
+Human: How does tenecteplase differ from streptokinase?
+Tiny Brain: Tenecteplase is a fibrin specific plasminogen activator given as a single bolus. Streptokinase is non-fibrin specific, antigenic and can cause allergy and hypotension, so it is not repeated within months.
+
+Human: What are absolute contraindications to thrombolysis?
+Tiny Brain: They include any previous intracranial haemorrhage, ischaemic stroke within 3 months, active internal bleeding, suspected aortic dissection and a known brain tumour or vascular malformation. Recent major surgery or head injury also rules it out.
+
+Human: What is the antidote for bleeding due to thrombolytic drugs?
+Tiny Brain: Tranexamic acid and epsilon aminocaproic acid are antifibrinolytics that block plasminogen activation. Fresh frozen plasma and cryoprecipitate are also used to replace fibrinogen and clotting factors.
+
+Human: What is the mechanism of ezetimibe?
+Tiny Brain: Ezetimibe blocks the NPC1L1 transporter in the intestine and reduces cholesterol absorption. It is often added to statins to lower LDL cholesterol further.
+
+Human: What are the serious adverse effects of statins?
+Tiny Brain: Statins can cause myopathy and rarely rhabdomyolysis, along with raised liver enzymes. The muscle risk is higher with fibrates like gemfibrozil and drugs that inhibit CYP3A4.
+
+Human: How do PCSK9 inhibitors lower LDL cholesterol?
+Tiny Brain: PCSK9 is a protein that destroys LDL receptors on liver cells. Antibodies like evolocumab and alirocumab block PCSK9, so more LDL receptors remain to clear LDL from blood.
+
+Human: Why does niacin cause flushing?
+Tiny Brain: Niacin releases prostaglandin D2 in the skin, which dilates blood vessels and causes flushing and itching. Taking aspirin beforehand reduces this effect.
+Human: What is the difference between bactericidal and bacteriostatic antibiotics with examples?
+Tiny Brain: Bactericidal drugs like penicillins, aminoglycosides and fluoroquinolones kill bacteria. Bacteriostatic drugs like tetracyclines, macrolides and sulfonamides stop multiplication and rely on host immunity to clear the infection.
+
+Human: What is concentration dependent killing versus time dependent killing of antibiotics?
+Tiny Brain: Aminoglycosides and fluoroquinolones kill better at higher peak levels, so once daily dosing suits them. Beta-lactams kill best when levels stay above the MIC for a long time, so they need frequent dosing or infusions.
+
+Human: What is the post antibiotic effect?
+Tiny Brain: Post antibiotic effect is the continued suppression of bacterial growth after drug levels fall below the MIC. Aminoglycosides and fluoroquinolones have a long post antibiotic effect, which supports less frequent dosing.
+
+Human: What is the Jarisch-Herxheimer reaction?
+Tiny Brain: It is fever, chills, headache and worsening rash that occur within hours of starting treatment for syphilis or other spirochaete infections. It is caused by release of bacterial products from killed organisms and is usually self limiting.
+
+Human: Why is benzathine penicillin given in rheumatic fever prophylaxis?
+Tiny Brain: Benzathine penicillin is a long acting depot form that gives low penicillin levels for about 3 to 4 weeks after one deep intramuscular injection. This prevents repeated streptococcal throat infections that cause recurrent rheumatic fever.
+
+Human: Which penicillin is resistant to staphylococcal penicillinase?
+Tiny Brain: Methicillin, cloxacillin, oxacillin and flucloxacillin have bulky side chains that resist penicillinase. Staphylococci resistant to them are called MRSA and need drugs like vancomycin or linezolid.
+
+Human: What is the mechanism of MRSA resistance?
+Tiny Brain: MRSA carries the mecA gene, which codes for an altered penicillin binding protein called PBP2a. This protein has low affinity for beta-lactams, so most penicillins and cephalosporins fail.
+
+Human: What are extended spectrum beta-lactamases?
+Tiny Brain: ESBLs are enzymes made by gram negative bacteria like E. coli and Klebsiella that destroy third generation cephalosporins. Carbapenems are usually used for serious ESBL infections.
+
+Human: Which cephalosporin is active against MRSA?
+Tiny Brain: Ceftaroline and ceftobiprole are fifth generation cephalosporins that bind PBP2a. They are the only beta-lactams with useful activity against MRSA.
+
+Human: What is the disulfiram like reaction with some cephalosporins?
+Tiny Brain: Cephalosporins with a methylthiotetrazole side chain, like cefoperazone, inhibit aldehyde dehydrogenase. Drinking alcohol then causes flushing, headache and vomiting, and these drugs can also cause bleeding by affecting vitamin K.
+
+Human: What are carbapenems and what is carbapenem resistance?
+Tiny Brain: Carbapenems like imipenem and meropenem are the broadest beta-lactams and are reserved for serious resistant infections. Carbapenemases like NDM-1, first described in bacteria linked to India, destroy them.
+
+Human: Why is imipenem combined with cilastatin?
+Tiny Brain: Imipenem is broken down in the kidney by dehydropeptidase I. Cilastatin inhibits this enzyme, raising urinary levels and preventing kidney toxicity.
+
+Human: What is aztreonam and why is it useful in penicillin allergy?
+Tiny Brain: Aztreonam is a monobactam active only against aerobic gram negative bacteria including Pseudomonas. It has very little cross allergy with penicillins.
+
+Human: Which antibiotic is the drug of choice for pseudomembranous colitis?
+Tiny Brain: Pseudomembranous colitis is caused by Clostridioides difficile toxin after antibiotic use, classically clindamycin. Oral vancomycin or fidaxomicin is used, and oral metronidazole is an alternative for mild disease.
+
+Human: How does linezolid act and what are its side effects?
+Tiny Brain: Linezolid binds the 50S ribosomal subunit and blocks formation of the initiation complex. It can cause thrombocytopenia, optic neuropathy and serotonin syndrome with SSRIs because it is a weak MAO inhibitor.
+
+Human: What is the mechanism of action of colistin and its toxicity?
+Tiny Brain: Colistin is a polymyxin that acts like a detergent on the outer membrane of gram negative bacteria. It is a last resort drug for multidrug resistant infections and can cause nephrotoxicity and neurotoxicity.
+
+Human: How does daptomycin kill bacteria and why is it not used in pneumonia?
+Tiny Brain: Daptomycin inserts into the gram positive cell membrane and depolarises it. It is inactivated by lung surfactant, so it does not work for pneumonia.
+
+Human: Why is nitrofurantoin used only for lower urinary tract infections?
+Tiny Brain: Nitrofurantoin reaches high levels in urine but very low levels in blood and tissues. It works for cystitis but not for pyelonephritis or systemic infection.
+
+Human: Which antibiotics cause tendon rupture?
+Tiny Brain: Fluoroquinolones like ciprofloxacin and levofloxacin can cause tendinitis and Achilles tendon rupture. The risk is higher in elderly people and those on corticosteroids.
+
+Human: Why do tetracyclines cause tooth discolouration and how should they be taken?
+Tiny Brain: Tetracyclines bind calcium in developing teeth and bone, causing yellow brown staining. They also chelate calcium, iron and antacids in the gut, so they should not be taken with milk or iron tablets.
+
+Human: What is the mechanism of resistance to aminoglycosides?
+Tiny Brain: The most common mechanism is bacterial enzymes that add acetyl, phosphate or adenyl groups to the aminoglycoside. Amikacin resists many of these enzymes, so it is used for resistant infections.
+
+Human: Why is streptomycin not used alone and what is its main toxicity?
+Tiny Brain: Resistance develops quickly when streptomycin is given alone. Its main toxicity is damage to the vestibular part of the eighth nerve, causing vertigo and imbalance.
+
+Human: How does rifampicin act and why does it turn urine orange?
+Tiny Brain: Rifampicin inhibits bacterial DNA dependent RNA polymerase. It is a red orange pigment, so urine, tears and sweat turn orange red, which is harmless but can stain contact lenses.
+
+Human: Why does rifampicin reduce the effect of oral contraceptives?
+Tiny Brain: Rifampicin is a powerful inducer of liver enzymes like CYP3A4. It speeds up breakdown of oral contraceptives, warfarin and many antiretrovirals, so other contraception is advised.
+
+Human: What is the mechanism of action of isoniazid?
+Tiny Brain: Isoniazid is a prodrug activated by the mycobacterial enzyme KatG. It inhibits mycolic acid synthesis in the cell wall, and mutations in katG or inhA cause resistance.
+
+Human: Which anti-TB drug causes hyperuricaemia and gout?
+Tiny Brain: Pyrazinamide reduces uric acid excretion by the kidney and can cause hyperuricaemia and gouty arthritis. It is also the most hepatotoxic first line drug at higher doses.
+
+Human: Which anti-TB drug causes optic neuritis with red green colour blindness?
+Tiny Brain: Ethambutol causes dose related optic neuritis, first seen as loss of red green discrimination. Visual acuity and colour vision are checked, and it is used with caution in young children who cannot report vision problems.
+
+Human: How does bedaquiline work against drug resistant TB?
+Tiny Brain: Bedaquiline is a diarylquinoline that inhibits mycobacterial ATP synthase. It is a key drug in all oral regimens for MDR-TB and can prolong the QT interval.
+
+Human: What is the anti-TB treatment regimen for drug sensitive TB under the national programme?
+Tiny Brain: Drug sensitive TB is treated with isoniazid, rifampicin, pyrazinamide and ethambutol for 2 months in the intensive phase. This is followed by isoniazid, rifampicin and ethambutol for 4 months in the continuation phase, using daily fixed dose combinations.
+
+Human: What is Nikshay Poshan Yojana?
+Tiny Brain: It is a scheme under India's National TB Elimination Programme that gives a monthly cash transfer to TB patients for nutrition support. The money is sent directly to the patient's bank account during treatment.
+
+Human: Which drugs are used in multibacillary leprosy?
+Tiny Brain: Multibacillary leprosy is treated with rifampicin, dapsone and clofazimine as multidrug therapy for 12 months. Clofazimine causes reddish black skin discolouration.
+
+Human: How do NRTIs like tenofovir and zidovudine act?
+Tiny Brain: Nucleoside reverse transcriptase inhibitors are incorporated into viral DNA and cause chain termination because they lack a 3 prime OH group. Zidovudine causes anaemia, and tenofovir can affect kidneys and bones.
+
+Human: How do NNRTIs differ from NRTIs?
+Tiny Brain: NNRTIs like efavirenz and nevirapine bind directly to a site on reverse transcriptase away from the active site and do not need phosphorylation. Efavirenz causes vivid dreams and dizziness, and nevirapine can cause severe rash and hepatitis.
+
+Human: What is the mechanism of integrase inhibitors like dolutegravir?
+Tiny Brain: Integrase inhibitors block the viral integrase enzyme that inserts HIV DNA into the host genome. Dolutegravir is now part of the preferred first line regimen TLD in India, combined with tenofovir and lamivudine.
+
+Human: Why is ritonavir added in small doses to protease inhibitors?
+Tiny Brain: Ritonavir strongly inhibits CYP3A4, which raises blood levels of other protease inhibitors like lopinavir and atazanavir. This boosting allows lower doses and less frequent dosing.
+
+Human: Why is abacavir given only after HLA-B*5701 testing?
+Tiny Brain: People carrying the HLA-B*5701 allele have a high risk of a severe hypersensitivity reaction to abacavir. Testing before starting therapy avoids this reaction.
+
+Human: What is post exposure prophylaxis for HIV?
+Tiny Brain: Post exposure prophylaxis is a 28 day course of antiretroviral drugs started as early as possible after a risky exposure, ideally within 2 hours and no later than 72 hours. It is given under medical supervision after risk assessment.
+
+Human: What is immune reconstitution inflammatory syndrome?
+Tiny Brain: IRIS is a paradoxical worsening of an infection like TB or cryptococcosis after starting antiretroviral therapy. It occurs because the recovering immune system mounts a strong inflammatory response against the hidden infection.
+
+Human: How do neuraminidase inhibitors like oseltamivir work in influenza?
+Tiny Brain: Oseltamivir blocks the viral neuraminidase enzyme, which is needed to release new virus particles from infected cells. It works best when started within 48 hours of symptoms.
+
+Human: Which drugs are used for chronic hepatitis C now?
+Tiny Brain: Direct acting antivirals like sofosbuvir with daclatasvir or velpatasvir cure most hepatitis C infections in 12 weeks. Sofosbuvir inhibits the viral NS5B polymerase.
+
+Human: Which drugs are used for chronic hepatitis B?
+Tiny Brain: Tenofovir and entecavir are preferred oral drugs because of high potency and low resistance. They suppress the virus but rarely cure it, so treatment is usually long term.
+
+Human: What is the mechanism and toxicity of amphotericin B?
+Tiny Brain: Amphotericin B binds ergosterol in fungal membranes and forms pores. It causes infusion reactions, nephrotoxicity, hypokalaemia and hypomagnesaemia, which liposomal forms reduce.
+
+Human: How does griseofulvin act and where is it used?
+Tiny Brain: Griseofulvin binds tubulin and disrupts the mitotic spindle in dermatophytes. It is deposited in keratin and is used for tinea capitis, and it is an enzyme inducer.
+
+Human: How do echinocandins like caspofungin work?
+Tiny Brain: Echinocandins inhibit synthesis of beta 1,3 glucan in the fungal cell wall. They are used for invasive candidiasis and as salvage therapy for aspergillosis.
+
+Human: Which drug is used for severe falciparum malaria in India?
+Tiny Brain: Intravenous or intramuscular artesunate is the drug of choice for severe malaria. It is followed by a full course of oral artemisinin combination therapy once the patient can swallow.
+
+Human: Which ACT is used for falciparum malaria in most of India and the northeast?
+Tiny Brain: Artesunate with sulfadoxine-pyrimethamine is used in most of India. In the northeastern states artemether-lumefantrine is used because of resistance to sulfadoxine-pyrimethamine.
+
+Human: Why is G6PD testing done before primaquine or tafenoquine?
+Tiny Brain: These drugs cause oxidant stress on red cells. In G6PD deficiency they can cause severe haemolysis, so testing is advised before radical cure of vivax malaria.
+
+Human: What are the side effects of long-term chloroquine and hydroxychloroquine use?
+Tiny Brain: Long-term use can cause retinopathy with a bull's eye maculopathy, so regular eye checks are needed. Chloroquine can also cause itching, especially in African patients, and QT prolongation.
+
+Human: Why is primaquine single dose given in falciparum malaria?
+Tiny Brain: A single low dose of primaquine kills the gametocytes of P. falciparum. This reduces transmission to mosquitoes in the community.
+
+Human: What is the mechanism of albendazole?
+Tiny Brain: Albendazole binds beta tubulin of worms and blocks microtubule formation and glucose uptake. It is used for roundworm, hookworm, hydatid disease and neurocysticercosis.
+
+Human: How does ivermectin act and where is it used?
+Tiny Brain: Ivermectin activates glutamate gated chloride channels in worm nerve and muscle, causing paralysis. It is used for strongyloidiasis, onchocerciasis, scabies and in mass drug administration for filariasis.
+
+Human: Which drugs are used in mass drug administration for lymphatic filariasis in India?
+Tiny Brain: India uses diethylcarbamazine with albendazole, and in some districts a triple drug regimen of ivermectin, DEC and albendazole. The aim is to stop transmission by clearing microfilariae from the community.
+
+Human: What is the drug of choice for kala-azar in India?
+Tiny Brain: A single dose of liposomal amphotericin B is preferred in the Indian programme. Miltefosine and paromomycin combinations are alternatives, and miltefosine is teratogenic.
+
+Human: How do benzodiazepines differ in duration of action with examples?
+Tiny Brain: Midazolam and triazolam are short acting, lorazepam and alprazolam are intermediate, and diazepam and chlordiazepoxide are long acting with active metabolites. Long acting drugs cause more hangover sedation in the elderly.
+
+Human: Why are lorazepam and oxazepam preferred in liver disease?
+Tiny Brain: Lorazepam, oxazepam and temazepam are directly conjugated by glucuronidation and have no active metabolites. Glucuronidation is relatively preserved in liver disease, so they accumulate less than diazepam.
+
+Human: How do Z drugs like zolpidem differ from benzodiazepines?
+Tiny Brain: Zolpidem, zaleplon and eszopiclone act on the benzodiazepine site of GABA-A receptors containing the alpha 1 subunit. They are mainly hypnotics with little muscle relaxant or anticonvulsant effect.
+
+Human: Why are barbiturates more dangerous in overdose than benzodiazepines?
+Tiny Brain: At high doses barbiturates open GABA-A chloride channels directly, without needing GABA. This causes severe respiratory and cardiovascular depression, while benzodiazepines have a ceiling effect.
+
+Human: Why are barbiturates contraindicated in acute intermittent porphyria?
+Tiny Brain: Barbiturates induce the enzyme ALA synthase in the liver, which increases porphyrin precursor production. This can precipitate a severe attack with abdominal pain and neuropathy.
+
+Human: What is the drug of choice for status epilepticus?
+Tiny Brain: An intravenous benzodiazepine like lorazepam, or diazepam or midazolam, is given first. If seizures continue, drugs like fosphenytoin, levetiracetam or valproate are given next.
+
+Human: Which antiepileptic is the drug of choice for absence seizures?
+Tiny Brain: Ethosuximide is preferred for pure absence seizures and works by blocking T type calcium channels in the thalamus. Valproate is used when absence occurs with generalised tonic clonic seizures.
+
+Human: Why does phenytoin show zero order kinetics at higher doses?
+Tiny Brain: The liver enzymes that metabolise phenytoin become saturated near therapeutic levels. A small dose increase can then cause a large rise in blood level and toxicity, so levels are monitored.
+
+Human: What are the side effects of phenytoin apart from gum hypertrophy?
+Tiny Brain: Phenytoin can cause hirsutism, coarse facial features, nystagmus, ataxia, megaloblastic anaemia, osteomalacia and fetal hydantoin syndrome. It also induces liver enzymes.
+
+Human: Why is valproate avoided in women who may become pregnant?
+Tiny Brain: Valproate has the highest teratogenic risk among antiepileptics, causing neural tube defects and poorer cognitive development in children. It also causes weight gain, hair loss, tremor and rarely liver failure.
+
+Human: Why should HLA-B*1502 be tested before carbamazepine in Asians?
+Tiny Brain: People of Asian ancestry with HLA-B*1502 have a high risk of Stevens-Johnson syndrome and toxic epidermal necrolysis from carbamazepine. Carbamazepine also causes hyponatraemia and is the drug of choice for trigeminal neuralgia.
+
+Human: What is the mechanism of levetiracetam?
+Tiny Brain: Levetiracetam binds the synaptic vesicle protein SV2A and reduces neurotransmitter release. It has few drug interactions but can cause irritability and mood changes.
+
+Human: Which drug is used for infantile spasms in West syndrome?
+Tiny Brain: ACTH or oral corticosteroids are used, and vigabatrin is preferred when spasms are due to tuberous sclerosis. Vigabatrin can cause permanent visual field defects.
+
+Human: How do typical and atypical antipsychotics differ?
+Tiny Brain: Typical antipsychotics like haloperidol mainly block D2 receptors and cause more extrapyramidal side effects. Atypical drugs like risperidone and olanzapine also block 5-HT2A receptors and cause fewer movement problems but more weight gain and diabetes.
+
+Human: What is neuroleptic malignant syndrome?
+Tiny Brain: It is a rare life threatening reaction to antipsychotics with high fever, severe muscle rigidity, altered consciousness and autonomic instability. Creatine kinase is raised, the drug is stopped, and dantrolene or bromocriptine may be used.
+
+Human: What is tardive dyskinesia?
+Tiny Brain: Tardive dyskinesia is involuntary movements of the mouth, tongue and face that appear after long-term antipsychotic use. It is thought to be due to supersensitive dopamine receptors and may be permanent.
+
+Human: How are acute dystonia and akathisia from antipsychotics treated?
+Tiny Brain: Acute dystonia responds quickly to anticholinergics like benztropine or promethazine by injection. Akathisia, a feeling of restlessness, is treated with dose reduction, propranolol or a benzodiazepine.
+
+Human: Why does clozapine need regular blood counts?
+Tiny Brain: Clozapine can cause agranulocytosis, a dangerous fall in neutrophils. Regular white cell counts are mandatory, and it can also cause seizures, myocarditis and hypersalivation.
+
+Human: Why do antipsychotics cause hyperprolactinaemia?
+Tiny Brain: Dopamine from the hypothalamus normally inhibits prolactin release through D2 receptors. Blocking these receptors raises prolactin, causing galactorrhoea, amenorrhoea and gynaecomastia, especially with risperidone.
+
+Human: What makes aripiprazole different from other antipsychotics?
+Tiny Brain: Aripiprazole is a partial agonist at D2 receptors. It causes little weight gain and lowers rather than raises prolactin.
+
+Human: How do tricyclic antidepressants work and why are they dangerous in overdose?
+Tiny Brain: Tricyclics like amitriptyline block reuptake of noradrenaline and serotonin. In overdose they block sodium channels in the heart and cause broad QRS arrhythmias, seizures and anticholinergic features, treated with sodium bicarbonate.
+
+Human: How do SNRIs like venlafaxine differ from SSRIs?
+Tiny Brain: SNRIs inhibit reuptake of both serotonin and noradrenaline. They are used in depression, anxiety and neuropathic pain, and venlafaxine can raise blood pressure at higher doses.
+
+Human: What is the SSRI discontinuation syndrome?
+Tiny Brain: Stopping short acting SSRIs like paroxetine suddenly can cause dizziness, irritability, flu like symptoms and electric shock sensations. Tapering the dose prevents it, and fluoxetine causes it least because of its long half-life.
+
+Human: Why do antidepressants take weeks to show benefit?
+Tiny Brain: Reuptake inhibition occurs within hours, but the mood effect needs adaptive changes like receptor downregulation and neuroplasticity. These take about 2 to 4 weeks, so patients are warned not to stop early.
+
+Human: What are the signs of lithium toxicity?
+Tiny Brain: Lithium toxicity causes coarse tremor, vomiting, diarrhoea, ataxia, confusion and in severe cases seizures and coma. Dehydration, diuretics, NSAIDs and ACE inhibitors raise lithium levels.
+
+Human: What are the long-term side effects of lithium?
+Tiny Brain: Lithium can cause hypothyroidism, nephrogenic diabetes insipidus, weight gain and a fine tremor. In pregnancy it is linked to Ebstein anomaly of the heart.
+
+Human: What is the mechanism of action of opioid analgesics?
+Tiny Brain: Opioids act on mu, kappa and delta receptors, which are G protein coupled. They close calcium channels before the synapse and open potassium channels after it, reducing pain transmission.
+
+Human: Which opioid effects do not show tolerance?
+Tiny Brain: Tolerance does not develop to miosis and constipation. Tolerance does develop to analgesia, euphoria, sedation and respiratory depression.
+
+Human: Why is pethidine avoided with MAO inhibitors and in renal failure?
+Tiny Brain: Pethidine with MAO inhibitors can cause serotonin syndrome like excitement, hyperthermia and convulsions. Its metabolite norpethidine accumulates in renal failure and causes seizures.
+
+Human: What is the use of methadone and buprenorphine in opioid dependence?
+Tiny Brain: Methadone is a long acting full mu agonist and buprenorphine is a partial agonist. Both are used in supervised substitution therapy to reduce craving and withdrawal.
+
+Human: Why is tramadol different from other opioids?
+Tiny Brain: Tramadol is a weak mu agonist that also blocks reuptake of serotonin and noradrenaline. It can cause seizures and serotonin syndrome, and it has misuse potential.
+
+Human: How does naloxone differ from naltrexone?
+Tiny Brain: Naloxone is a short acting opioid antagonist given by injection or nasal spray to reverse overdose. Naltrexone is long acting and taken orally to prevent relapse in opioid and alcohol dependence.
+
+Human: What is the mechanism of action of local anaesthetics?
+Tiny Brain: Local anaesthetics block voltage gated sodium channels from inside the nerve membrane, stopping impulse conduction. Small thin fibres for pain are blocked before larger motor fibres.
+
+Human: Why is adrenaline added to lignocaine and where is it avoided?
+Tiny Brain: Adrenaline constricts vessels, which slows absorption, prolongs the block and reduces toxicity and bleeding. It is avoided in areas with end arteries like fingers, toes, penis and ear lobes.
+
+Human: Why is bupivacaine not used for intravenous regional anaesthesia?
+Tiny Brain: Bupivacaine is highly cardiotoxic and can cause resistant ventricular arrhythmias and cardiac arrest if it enters the circulation. Lipid emulsion infusion is used to treat severe local anaesthetic toxicity.
+
+Human: How do ester and amide local anaesthetics differ?
+Tiny Brain: Esters like procaine and cocaine are broken down by plasma cholinesterase and cause more allergy. Amides like lignocaine and bupivacaine are metabolised in the liver and have an "i" before "caine" in their names.
+
+Human: What is the minimum alveolar concentration of an inhaled anaesthetic?
+Tiny Brain: MAC is the alveolar concentration that prevents movement in response to skin incision in 50 percent of patients. A lower MAC means a more potent agent.
+
+Human: Why does nitrous oxide cause diffusion hypoxia?
+Tiny Brain: When nitrous oxide is stopped, it diffuses rapidly from blood into the alveoli and dilutes the oxygen there. Giving 100 percent oxygen for a few minutes at the end of anaesthesia prevents this.
+
+Human: Why is ketamine called a dissociative anaesthetic?
+Tiny Brain: Ketamine blocks NMDA receptors and produces a state where the patient feels detached from surroundings, with analgesia and amnesia. It raises blood pressure and keeps airway reflexes, but can cause emergence hallucinations.
+
+Human: Why is propofol popular for induction of anaesthesia?
+Tiny Brain: Propofol gives smooth rapid induction and quick clear headed recovery with little nausea. It causes pain on injection and hypotension, and prolonged high dose infusions can cause propofol infusion syndrome.
+
+Human: What is malignant hyperthermia and how is it treated?
+Tiny Brain: Malignant hyperthermia is an inherited reaction to halothane like inhalational agents and succinylcholine due to a ryanodine receptor defect. Calcium release in muscle causes rigidity, high fever and acidosis, and dantrolene is the specific treatment.
+
+Human: How is non-depolarising neuromuscular block reversed?
+Tiny Brain: Neostigmine with glycopyrrolate reverses drugs like vecuronium and atracurium by raising acetylcholine at the motor end plate. Sugammadex reverses rocuronium and vecuronium by encapsulating the drug.
+
+Human: Why is atracurium preferred in liver and renal failure?
+Tiny Brain: Atracurium and cisatracurium are broken down in plasma by Hofmann elimination, which does not depend on the liver or kidney. Atracurium releases some histamine and its metabolite laudanosine can cause seizures in high amounts.
+
+Human: Why does succinylcholine cause hyperkalaemia?
+Tiny Brain: Succinylcholine depolarises muscle and lets potassium leak out of cells. In burns, crush injury and denervation, extra receptors spread over the muscle and potassium can rise dangerously.
+
+Human: What is scoline apnoea?
+Tiny Brain: Scoline apnoea is prolonged paralysis after succinylcholine in people with atypical or low plasma cholinesterase. They need ventilation until the drug wears off.
+Human: Why is propylthiouracil preferred in the first trimester of pregnancy?
+Tiny Brain: Carbimazole and methimazole in early pregnancy are linked to aplasia cutis and other birth defects. Propylthiouracil is used in the first trimester, then switched because it can cause severe liver injury.
+
+Human: What is the most serious adverse effect of antithyroid drugs?
+Tiny Brain: Agranulocytosis is the most serious adverse effect of carbimazole and propylthiouracil. Patients are told to report sore throat or fever at once so a blood count can be checked.
+
+Human: Why is propranolol given in thyrotoxicosis and thyroid storm?
+Tiny Brain: Propranolol quickly controls tremor, palpitations and anxiety caused by excess sympathetic sensitivity. It also slightly reduces conversion of T4 to T3.
+
+Human: How does radioactive iodine treat hyperthyroidism?
+Tiny Brain: Iodine-131 is taken up by the thyroid and its beta radiation destroys thyroid tissue over weeks to months. It is contraindicated in pregnancy and breastfeeding, and many patients later become hypothyroid.
+
+Human: What is the Wolff-Chaikoff effect?
+Tiny Brain: A large dose of iodide temporarily inhibits thyroid hormone synthesis and release. This is used before thyroid surgery with Lugol iodine to reduce gland vascularity, but the effect escapes after about 10 to 14 days.
+
+Human: Why should levothyroxine be taken on an empty stomach?
+Tiny Brain: Food, calcium, iron and antacids reduce absorption of levothyroxine from the gut. It is usually taken in the morning 30 to 60 minutes before breakfast.
+
+Human: How do DPP-4 inhibitors like sitagliptin work?
+Tiny Brain: DPP-4 inhibitors block the enzyme that breaks down incretin hormones like GLP-1. Higher GLP-1 increases insulin and lowers glucagon only when glucose is high, so hypoglycaemia is rare.
+
+Human: How do GLP-1 receptor agonists help diabetes and obesity?
+Tiny Brain: Drugs like liraglutide and semaglutide stimulate glucose dependent insulin release, suppress glucagon, slow gastric emptying and reduce appetite. They cause weight loss, and nausea is the common side effect.
+
+Human: Why is metformin stopped before iodinated contrast in renal impairment?
+Tiny Brain: Contrast can worsen kidney function, and metformin then accumulates. High metformin levels increase the risk of lactic acidosis, so it is held around the procedure in patients at risk.
+
+Human: Which vitamin deficiency is linked to long-term metformin use?
+Tiny Brain: Long-term metformin reduces absorption of vitamin B12 in the ileum. Levels should be checked periodically, especially if neuropathy or anaemia develops.
+
+Human: How do pioglitazone and other glitazones work?
+Tiny Brain: Glitazones activate PPAR gamma receptors and increase insulin sensitivity in fat and muscle. They cause fluid retention and weight gain and are avoided in heart failure.
+
+Human: What is euglycaemic diabetic ketoacidosis with SGLT2 inhibitors?
+Tiny Brain: SGLT2 inhibitors lower glucose through the urine, so ketoacidosis can develop while blood sugar is near normal. It is more likely during fasting, surgery or acute illness.
+
+Human: What is the mechanism of acarbose?
+Tiny Brain: Acarbose inhibits alpha glucosidase enzymes in the small intestine and slows carbohydrate digestion. It lowers post meal glucose and commonly causes flatulence.
+
+Human: What is the Somogyi effect?
+Tiny Brain: The Somogyi effect is morning hyperglycaemia caused by rebound after unnoticed night time hypoglycaemia from excess insulin. Counter regulatory hormones push sugar up, and the treatment is reducing the evening dose.
+
+Human: What is the dawn phenomenon in diabetes?
+Tiny Brain: The dawn phenomenon is early morning rise in blood sugar due to growth hormone and cortisol released before waking. Unlike the Somogyi effect there is no preceding hypoglycaemia.
+
+Human: Which corticosteroid has the most mineralocorticoid action and where is it used?
+Tiny Brain: Fludrocortisone has strong mineralocorticoid action with little anti-inflammatory effect. It is used to replace aldosterone in Addison disease and congenital adrenal hyperplasia.
+
+Human: Which corticosteroid has no mineralocorticoid action?
+Tiny Brain: Dexamethasone and betamethasone are potent long acting glucocorticoids with almost no salt retaining action. Dexamethasone is used for cerebral oedema and to mature fetal lungs before preterm delivery.
+
+Human: How does the dexamethasone suppression test help diagnose Cushing syndrome?
+Tiny Brain: In a normal person a low dose of dexamethasone suppresses morning cortisol. Failure to suppress suggests Cushing syndrome, and the high dose test helps separate a pituitary cause from adrenal or ectopic causes.
+
+Human: How do bisphosphonates like alendronate work and how should they be taken?
+Tiny Brain: Bisphosphonates bind bone mineral and inhibit osteoclasts, reducing bone loss in osteoporosis. Oral forms are taken on an empty stomach with water while staying upright for 30 minutes to avoid oesophagitis.
+
+Human: What is osteonecrosis of the jaw?
+Tiny Brain: It is exposed dead bone in the jaw linked to bisphosphonates and denosumab, mostly with high intravenous doses in cancer patients. Dental work before starting therapy reduces the risk.
+
+Human: How do selective oestrogen receptor modulators like tamoxifen and raloxifene differ?
+Tiny Brain: Tamoxifen blocks oestrogen in breast tissue but stimulates the endometrium, so it raises endometrial cancer risk. Raloxifene acts like oestrogen on bone without stimulating the endometrium and is used for osteoporosis.
+
+Human: How do aromatase inhibitors like letrozole work?
+Tiny Brain: Aromatase inhibitors block conversion of androgens to oestrogens in peripheral tissues. They are used in hormone receptor positive breast cancer after menopause and for ovulation induction.
+
+Human: What is the mechanism of mifepristone and misoprostol in medical abortion?
+Tiny Brain: Mifepristone blocks progesterone receptors, which detaches the pregnancy and softens the cervix. Misoprostol is a prostaglandin E1 analogue that causes uterine contractions to expel the products.
+
+Human: How does oxytocin differ from methylergometrine in obstetrics?
+Tiny Brain: Oxytocin causes rhythmic uterine contractions and is used for induction of labour and postpartum haemorrhage. Methylergometrine causes sustained contraction and is used only after delivery, and it is avoided in hypertension.
+
+Human: Why are GnRH analogues given continuously in prostate cancer?
+Tiny Brain: Continuous GnRH agonists like leuprolide first cause a flare, then downregulate pituitary receptors and lower testosterone. Pulsatile GnRH instead stimulates the pituitary and is used for infertility.
+
+Human: How does finasteride treat benign prostatic hyperplasia?
+Tiny Brain: Finasteride inhibits 5 alpha reductase and lowers dihydrotestosterone in the prostate. The gland shrinks over months, and it also lowers PSA, which must be considered in screening.
+
+Human: How does desmopressin differ from vasopressin?
+Tiny Brain: Desmopressin is a synthetic analogue that acts mainly on V2 receptors in the kidney with little vasoconstriction. It is used in central diabetes insipidus, bedwetting and mild haemophilia A or von Willebrand disease.
+
+Human: What is octreotide used for?
+Tiny Brain: Octreotide is a long acting somatostatin analogue. It is used in acromegaly, carcinoid tumours, VIPomas and bleeding oesophageal varices.
+
+Human: Which drug is used for prolactinoma?
+Tiny Brain: Cabergoline and bromocriptine are dopamine agonists that suppress prolactin and shrink prolactinomas. Cabergoline is preferred because it is better tolerated and given once or twice a week.
+
+Human: Which drugs cause Stevens-Johnson syndrome most often?
+Tiny Brain: Common culprits are sulfonamides including cotrimoxazole, carbamazepine, phenytoin, lamotrigine, allopurinol, nevirapine and NSAIDs of the oxicam type. The drug must be stopped at once.
+
+Human: What is DRESS syndrome?
+Tiny Brain: DRESS means drug reaction with eosinophilia and systemic symptoms. It appears 2 to 8 weeks after drugs like anticonvulsants or allopurinol and causes rash, fever, eosinophilia and organ involvement such as hepatitis.
+
+Human: Which drugs commonly cause drug induced lupus?
+Tiny Brain: Hydralazine, procainamide, isoniazid, minocycline and TNF inhibitors can cause drug induced lupus. Kidney and brain involvement is rare, and anti-histone antibodies are typical.
+
+Human: Which drugs cause gynaecomastia?
+Tiny Brain: Spironolactone, digoxin, cimetidine, ketoconazole, oestrogens, anti-androgens and antipsychotics can cause gynaecomastia. Chronic alcohol use also causes it through liver damage.
+
+Human: Which drugs cause pulmonary fibrosis?
+Tiny Brain: Bleomycin, busulfan, amiodarone, methotrexate and nitrofurantoin are classic causes of drug induced lung fibrosis. Breathlessness and dry cough on these drugs need evaluation.
+
+Human: Which drugs cause photosensitivity?
+Tiny Brain: Tetracyclines especially doxycycline, fluoroquinolones, sulfonamides, amiodarone, thiazides and psoralens cause photosensitivity. Patients are told to use sun protection.
+
+Human: Which drugs cause disulfiram like reactions with alcohol?
+Tiny Brain: Metronidazole, tinidazole, some cephalosporins like cefoperazone, chlorpropamide and griseofulvin can cause flushing, vomiting and palpitations with alcohol. Disulfiram itself blocks aldehyde dehydrogenase so acetaldehyde builds up.
+
+Human: Which drugs cause QT prolongation commonly?
+Tiny Brain: Class Ia and III antiarrhythmics, macrolides, fluoroquinolones, haloperidol, methadone, ondansetron and some antifungals prolong QT. Combining them, or giving them with low potassium or magnesium, raises the risk of torsades.
+
+Human: What is the interaction between allopurinol and azathioprine?
+Tiny Brain: Allopurinol inhibits xanthine oxidase, which also breaks down azathioprine and 6-mercaptopurine. Their levels rise sharply and can cause severe bone marrow suppression, so the dose must be greatly reduced.
+
+Human: Why do NSAIDs reduce the effect of antihypertensives and diuretics?
+Tiny Brain: NSAIDs block renal prostaglandins, which cause sodium and water retention and vasoconstriction. They blunt the effect of ACE inhibitors, diuretics and beta blockers and can harm kidneys when combined with them.
+
+Human: What is the triple whammy in kidney injury?
+Tiny Brain: The triple whammy is the combination of an ACE inhibitor or ARB, a diuretic and an NSAID. Together they reduce kidney blood flow and filtration and can cause acute kidney injury, especially in the elderly.
+
+Human: Why should grapefruit juice be avoided with some drugs?
+Tiny Brain: Grapefruit juice inhibits CYP3A4 in the intestinal wall. It raises levels of drugs like simvastatin, some calcium channel blockers and cyclosporine and can cause toxicity.
+
+Human: What is the interaction between sildenafil and alpha blockers?
+Tiny Brain: Both drugs lower blood pressure by dilating vessels. Together they can cause marked postural hypotension, so they are started carefully and spaced apart.
+
+Human: Why are aminoglycosides and loop diuretics a risky combination?
+Tiny Brain: Both are ototoxic, and together they greatly raise the risk of permanent hearing loss. Aminoglycosides are also nephrotoxic, so kidney function and drug levels are monitored.
+
+Human: What is the interaction between levodopa and pyridoxine?
+Tiny Brain: Pyridoxine increases peripheral breakdown of levodopa by dopa decarboxylase, so less reaches the brain. This interaction is prevented when levodopa is given with carbidopa.
+
+Human: Which drugs worsen myasthenia gravis?
+Tiny Brain: Aminoglycosides, fluoroquinolones, macrolides, magnesium, beta blockers, quinine and some muscle relaxants can worsen neuromuscular weakness. Doctors check drug lists carefully in myasthenic patients.
+
+Human: What is the most common cause of sudden cardiac death in young athletes?
+Tiny Brain: Hypertrophic cardiomyopathy is the most common cause in many series. It shows asymmetric septal hypertrophy and myocyte disarray on histology and is often due to mutations in beta myosin heavy chain.
+
+Human: What are the histological features of dilated cardiomyopathy?
+Tiny Brain: Dilated cardiomyopathy shows enlarged flabby chambers with hypertrophied and stretched myocytes and interstitial fibrosis. Causes include genetic mutations, alcohol, myocarditis, peripartum state and doxorubicin.
+
+Human: What are Anitschkow cells in rheumatic heart disease?
+Tiny Brain: Anitschkow cells are activated macrophages within Aschoff bodies with chromatin condensed into a wavy ribbon. They are called caterpillar cells and are typical of acute rheumatic carditis.
+
+Human: Which valve is most commonly affected in chronic rheumatic heart disease?
+Tiny Brain: The mitral valve is most commonly affected, followed by the aortic valve. Chronic disease causes fish mouth or buttonhole mitral stenosis with fused commissures.
+
+Human: What are the vegetations of infective endocarditis compared with Libman-Sacks endocarditis?
+Tiny Brain: Infective endocarditis forms large friable vegetations containing organisms that can destroy the valve and embolise. Libman-Sacks endocarditis in SLE forms small sterile vegetations on both sides of the valve.
+
+Human: Which organism causes acute versus subacute infective endocarditis?
+Tiny Brain: Staphylococcus aureus causes acute endocarditis on normal valves, including in intravenous drug users on the tricuspid valve. Viridans streptococci cause subacute endocarditis on previously damaged valves.
+
+Human: What is the most common primary tumour of the heart in adults?
+Tiny Brain: Myxoma is the most common primary cardiac tumour in adults and usually arises in the left atrium. It can cause a ball valve obstruction and embolism, while rhabdomyoma is most common in children with tuberous sclerosis.
+
+Human: What is the pathology of aortic dissection?
+Tiny Brain: Blood enters the aortic media through an intimal tear and splits the wall. Hypertension is the main risk factor, and cystic medial degeneration is seen in Marfan syndrome.
+
+Human: What is the difference between syphilitic aortic aneurysm and atherosclerotic aneurysm?
+Tiny Brain: Syphilitic aneurysm affects the ascending aorta due to endarteritis of the vasa vasorum and gives a tree bark appearance. Atherosclerotic aneurysms are most common in the abdominal aorta below the renal arteries.
+
+Human: What is the pathology of Takayasu arteritis compared with giant cell arteritis?
+Tiny Brain: Both are granulomatous large vessel vasculitis. Takayasu arteritis affects the aortic arch in young women and causes pulseless disease, while giant cell arteritis affects temporal arteries in people over 50 and can cause blindness.
+
+Human: What is polyarteritis nodosa?
+Tiny Brain: Polyarteritis nodosa is necrotising vasculitis of medium sized arteries that spares the lungs. It shows lesions of different ages and is linked to hepatitis B infection.
+
+Human: What is Kawasaki disease?
+Tiny Brain: Kawasaki disease is a vasculitis of medium vessels in young children with fever, conjunctivitis, strawberry tongue, rash and swollen hands and feet. Coronary artery aneurysms are the main danger, and IV immunoglobulin with aspirin is given.
+
+Human: What is the pathology of Buerger disease?
+Tiny Brain: Thromboangiitis obliterans is a segmental inflammatory thrombosis of small and medium arteries of the limbs, strongly linked to heavy smoking. It causes painful ischaemia and gangrene of fingers and toes in young men.
+
+Human: What are the different types of emphysema and their causes?
+Tiny Brain: Centriacinar emphysema affects upper lobes and is linked to smoking. Panacinar emphysema affects lower lobes and is linked to alpha 1 antitrypsin deficiency.
+
+Human: What are Curschmann spirals and Charcot-Leyden crystals?
+Tiny Brain: Curschmann spirals are coiled mucus plugs and Charcot-Leyden crystals are made of eosinophil protein. Both are found in the sputum of patients with bronchial asthma.
+
+Human: What is the Reid index in chronic bronchitis?
+Tiny Brain: The Reid index is the ratio of mucous gland thickness to the bronchial wall thickness between epithelium and cartilage. It is normally below 0.4 and rises in chronic bronchitis due to mucous gland hyperplasia.
+
+Human: What are the stages of lobar pneumonia?
+Tiny Brain: The stages are congestion, red hepatisation, grey hepatisation and resolution. Red hepatisation shows red cells and neutrophils filling alveoli, and grey hepatisation shows fibrin with breaking down red cells.
+
+Human: What are hyaline membranes and in which conditions are they seen?
+Tiny Brain: Hyaline membranes are pink layers of fibrin and dead cells lining alveoli. They are seen in adult respiratory distress syndrome and in neonatal respiratory distress syndrome due to surfactant deficiency.
+
+Human: What are asbestos bodies and which tumour does asbestos cause?
+Tiny Brain: Asbestos bodies are golden brown beaded rods made of asbestos fibres coated with iron containing protein. Asbestos causes pleural plaques, lung cancer and malignant mesothelioma.
+
+Human: Which pneumoconiosis increases the risk of tuberculosis?
+Tiny Brain: Silicosis increases the risk of tuberculosis because silica damages macrophages. It shows nodules with eggshell calcification of hilar lymph nodes on X-ray.
+
+Human: What are the histological types of lung cancer and their locations?
+Tiny Brain: Squamous cell carcinoma and small cell carcinoma are usually central and strongly linked to smoking. Adenocarcinoma is usually peripheral and is the most common type, including in non-smokers.
+
+Human: Which paraneoplastic syndromes are linked to small cell lung cancer?
+Tiny Brain: Small cell carcinoma can secrete ACTH causing Cushing syndrome and ADH causing SIADH. It is also linked to Lambert-Eaton myasthenic syndrome.
+
+Human: Why does squamous cell carcinoma of the lung cause hypercalcaemia?
+Tiny Brain: Squamous cell lung cancer can secrete parathyroid hormone related peptide. This peptide acts like parathyroid hormone and raises blood calcium.
+
+Human: What is a Pancoast tumour?
+Tiny Brain: A Pancoast tumour is a lung cancer at the apex that invades nearby structures. It can cause Horner syndrome, shoulder pain and wasting of hand muscles.
+
+Human: What are the histological differences between Crohn disease and ulcerative colitis?
+Tiny Brain: Crohn disease shows transmural inflammation, skip lesions, non-caseating granulomas and fissures. Ulcerative colitis is limited to mucosa and submucosa, starts in the rectum and spreads continuously, with crypt abscesses.
+
+Human: What is Barrett oesophagus?
+Tiny Brain: Barrett oesophagus is replacement of the normal squamous lining of the lower oesophagus by columnar epithelium with goblet cells due to chronic acid reflux. It increases the risk of adenocarcinoma of the oesophagus.
+
+Human: What is the histology of coeliac disease?
+Tiny Brain: Coeliac disease shows villous atrophy, crypt hyperplasia and increased intraepithelial lymphocytes in the duodenum. Anti-tissue transglutaminase antibodies are used for diagnosis.
+
+Human: What is a Krukenberg tumour?
+Tiny Brain: A Krukenberg tumour is metastatic signet ring cell carcinoma in both ovaries, most often from the stomach. Signet ring cells have mucin pushing the nucleus to one side.
+
+Human: What is linitis plastica?
+Tiny Brain: Linitis plastica is a diffuse type gastric cancer that infiltrates the whole wall and makes it thick and rigid like a leather bottle. It is made of signet ring cells and has a poor prognosis.
+
+Human: What is the adenoma carcinoma sequence in colon cancer?
+Tiny Brain: Colon cancer often develops step by step from normal mucosa to adenoma to carcinoma. Mutations accumulate in APC first, then KRAS, and later TP53.
+
+Human: What is familial adenomatous polyposis?
+Tiny Brain: FAP is an autosomal dominant disease due to APC gene mutation that causes hundreds to thousands of colon polyps. Colon cancer is almost certain by middle age without prophylactic colectomy.
+
+Human: What is Hirschsprung disease?
+Tiny Brain: Hirschsprung disease is absence of ganglion cells in the wall of the distal colon due to failed migration of neural crest cells. The aganglionic segment stays contracted, causing obstruction and a dilated colon above it.
+
+Human: What is a carcinoid tumour and carcinoid syndrome?
+Tiny Brain: Carcinoid tumours are neuroendocrine tumours, commonly in the appendix and small intestine, that secrete serotonin. Carcinoid syndrome with flushing, diarrhoea and wheeze usually appears after liver metastasis.
+
+Human: What are Mallory-Denk bodies?
+Tiny Brain: Mallory-Denk bodies are pink clumps of damaged intermediate filaments, mainly keratin, inside liver cells. They are typical of alcoholic hepatitis but also seen in Wilson disease and fatty liver disease.
+
+Human: What are Councilman bodies?
+Tiny Brain: Councilman bodies are pink shrunken apoptotic liver cells seen in viral hepatitis. They were first described in yellow fever.
+
+Human: What are ground glass hepatocytes?
+Tiny Brain: Ground glass hepatocytes have pale finely granular cytoplasm packed with hepatitis B surface antigen. They are typical of chronic hepatitis B infection.
+
+Human: What is the difference between micronodular and macronodular cirrhosis?
+Tiny Brain: Micronodular cirrhosis has nodules smaller than 3 mm and is classic for alcohol. Macronodular cirrhosis has larger nodules and is typical of chronic viral hepatitis.
+
+Human: What is the liver pathology in Wilson disease?
+Tiny Brain: Wilson disease causes copper build up due to ATP7B mutation, leading to fatty change, hepatitis and cirrhosis. It also causes Kayser-Fleischer rings in the cornea and low serum ceruloplasmin.
+
+Human: What is haemochromatosis?
+Tiny Brain: Hereditary haemochromatosis is excess iron absorption, usually due to HFE gene mutation. Iron deposits in liver, pancreas, heart and skin cause cirrhosis, diabetes, cardiomyopathy and bronze skin.
+
+Human: What is the most important tumour marker for hepatocellular carcinoma?
+Tiny Brain: Alpha fetoprotein is the main serum marker for hepatocellular carcinoma. Chronic hepatitis B and C, cirrhosis and aflatoxin exposure are major risk factors.
+
+Human: What is nutmeg liver?
+Tiny Brain: Nutmeg liver is chronic passive congestion of the liver seen in right heart failure. Congested dark central areas alternate with paler areas, giving a cut surface like a nutmeg.
+
+Human: What is the pathology of primary biliary cholangitis?
+Tiny Brain: Primary biliary cholangitis is autoimmune destruction of small intrahepatic bile ducts, mostly in middle aged women. Anti-mitochondrial antibodies are characteristic, and ALP is raised.
+
+Human: What is primary sclerosing cholangitis and its associations?
+Tiny Brain: Primary sclerosing cholangitis is fibrosis of intrahepatic and extrahepatic bile ducts, giving a beaded appearance on imaging. It is strongly linked to ulcerative colitis and p-ANCA, and it raises cholangiocarcinoma risk.
+
+Human: What are the morphological features of acute pancreatitis?
+Tiny Brain: Acute pancreatitis shows enzymatic fat necrosis, interstitial oedema, haemorrhage and destruction of pancreatic tissue. Gallstones and alcohol are the most common causes, and serum lipase is raised.
+Human: What is seen on renal biopsy in minimal change disease?
+Tiny Brain: Light microscopy of minimal change disease looks normal, while electron microscopy shows effacement of podocyte foot processes. It responds well to corticosteroids.
+
+Human: What is the histology of membranous nephropathy?
+Tiny Brain: Membranous nephropathy shows diffuse thickening of the glomerular basement membrane with subepithelial deposits giving a spike and dome pattern on silver stain. Antibodies to the PLA2R antigen are found in most primary cases.
+
+Human: What is crescentic glomerulonephritis?
+Tiny Brain: Crescentic or rapidly progressive glomerulonephritis shows crescents of proliferating parietal cells and macrophages in most glomeruli. Causes include anti-GBM disease, immune complex diseases and ANCA vasculitis, and kidney function falls within weeks.
+
+Human: What is the pattern of immunofluorescence in Goodpasture syndrome?
+Tiny Brain: Goodpasture syndrome shows smooth linear deposits of IgG along the glomerular basement membrane. Antibodies against type IV collagen damage both lungs and kidneys.
+
+Human: What is post streptococcal glomerulonephritis on biopsy?
+Tiny Brain: It shows enlarged hypercellular glomeruli with neutrophils and subepithelial humps on electron microscopy. Granular deposits of IgG and C3 are seen, and serum C3 is low.
+
+Human: What is IgA nephropathy?
+Tiny Brain: IgA nephropathy, or Berger disease, is the most common glomerulonephritis worldwide. It causes recurrent haematuria a day or two after a throat infection, and biopsy shows mesangial IgA deposits.
+
+Human: What is the Kimmelstiel-Wilson lesion?
+Tiny Brain: Kimmelstiel-Wilson lesions are nodular hyaline deposits in the glomerular mesangium. They are characteristic of diabetic nephropathy.
+
+Human: What are the renal changes in benign and malignant hypertension?
+Tiny Brain: Benign hypertension causes hyaline arteriolosclerosis with finely granular shrunken kidneys. Malignant hypertension causes onion skin hyperplastic arteriolosclerosis and fibrinoid necrosis, giving a flea bitten kidney.
+
+Human: What are the features of renal cell carcinoma?
+Tiny Brain: Renal cell carcinoma of clear cell type arises from proximal tubules and is linked to VHL gene loss on chromosome 3. It presents with haematuria, flank pain and a mass, and can cause polycythaemia by making erythropoietin.
+
+Human: What is Wilms tumour?
+Tiny Brain: Wilms tumour or nephroblastoma is the most common kidney cancer of children, usually under 5 years. It contains blastemal, stromal and epithelial elements and is linked to WT1 gene mutation.
+
+Human: What is adult polycystic kidney disease?
+Tiny Brain: Autosomal dominant polycystic kidney disease is caused by PKD1 or PKD2 mutations and causes large kidneys with many cysts. It is associated with berry aneurysms in the brain, liver cysts and mitral valve prolapse.
+
+Human: What is the most common type of bladder cancer and its risk factors?
+Tiny Brain: Urothelial carcinoma is the most common bladder cancer and is linked to smoking, aniline dyes and cyclophosphamide. Schistosoma haematobium infection causes squamous cell carcinoma of the bladder.
+
+Human: What is the most common primary brain tumour in adults?
+Tiny Brain: Glioblastoma is the most common malignant primary brain tumour in adults. It shows necrosis surrounded by pseudopalisading tumour cells and new vessel proliferation, and it can cross the corpus callosum as a butterfly glioma.
+
+Human: What are the histological features of meningioma?
+Tiny Brain: Meningioma arises from arachnoid cap cells and is usually benign and attached to the dura. It shows whorls of cells and psammoma bodies and is more common in women.
+
+Human: What is the most common brain tumour in children?
+Tiny Brain: Pilocytic astrocytoma is the most common in many series, followed by medulloblastoma. Pilocytic astrocytoma is a cerebellar cystic tumour with Rosenthal fibres, while medulloblastoma shows Homer Wright rosettes.
+
+Human: What are the pathological features of Alzheimer disease?
+Tiny Brain: Alzheimer disease shows brain atrophy with neuritic plaques of beta amyloid and neurofibrillary tangles of tau protein. Loss of cholinergic neurons in the nucleus basalis of Meynert contributes to memory loss.
+
+Human: What are Lewy bodies and where are they found?
+Tiny Brain: Lewy bodies are round pink cytoplasmic inclusions made of alpha synuclein. They are found in pigmented neurons of the substantia nigra in Parkinson disease and in the cortex in Lewy body dementia.
+
+Human: What is the pathology of multiple sclerosis?
+Tiny Brain: Multiple sclerosis shows plaques of demyelination in white matter, often around ventricles, with relative preservation of axons. Oligoclonal IgG bands are found in the cerebrospinal fluid.
+
+Human: What is the difference between an epidural haematoma and a subdural haematoma?
+Tiny Brain: Epidural haematoma is usually due to middle meningeal artery tear with skull fracture and shows a lucid interval. Subdural haematoma is from torn bridging veins, often in elderly people and alcoholics after minor injury.
+
+Human: What is the most common cause of non-traumatic subarachnoid haemorrhage?
+Tiny Brain: Rupture of a berry aneurysm in the circle of Willis is the most common cause. It presents with a sudden worst headache of life and neck stiffness.
+
+Human: What is osteosarcoma and its typical site?
+Tiny Brain: Osteosarcoma is the most common primary malignant bone tumour, usually in teenagers around the knee. X-ray shows Codman triangle and sunburst appearance, and it is linked to RB gene mutation and Paget disease.
+
+Human: What is Ewing sarcoma?
+Tiny Brain: Ewing sarcoma is a small round blue cell tumour in the diaphysis of long bones in children. It shows onion skin periosteal reaction and a t(11;22) translocation.
+
+Human: What is a giant cell tumour of bone?
+Tiny Brain: Giant cell tumour occurs in the epiphysis of long bones of young adults, commonly around the knee. It shows a soap bubble appearance on X-ray and many osteoclast like giant cells.
+
+Human: What is osteoid osteoma?
+Tiny Brain: Osteoid osteoma is a small benign bone tumour in young people that causes night pain relieved by aspirin. X-ray shows a small lucent nidus with surrounding sclerosis.
+
+Human: What is the pathology of Paget disease of bone?
+Tiny Brain: Paget disease is disordered bone remodelling with excess osteoclast and then osteoblast activity. Bone shows a mosaic pattern of cement lines, and serum alkaline phosphatase is very high.
+
+Human: What is the difference between osteoporosis and osteomalacia on lab tests?
+Tiny Brain: In osteoporosis serum calcium, phosphate and alkaline phosphatase are usually normal. In osteomalacia calcium and phosphate are low or normal and alkaline phosphatase is raised due to vitamin D deficiency.
+
+Human: What is the most common benign tumour of the breast?
+Tiny Brain: Fibroadenoma is the most common benign breast tumour, usually in young women. It is a mobile, painless lump called a breast mouse and contains both stromal and glandular elements.
+
+Human: What is a phyllodes tumour of the breast?
+Tiny Brain: Phyllodes tumour is a fibroepithelial tumour with leaf like projections and very cellular stroma, usually in older women than fibroadenoma. It can be benign, borderline or malignant and may recur.
+
+Human: What is the most common type of breast cancer?
+Tiny Brain: Invasive ductal carcinoma of no special type is the most common breast cancer. It forms a hard gritty mass due to fibrosis.
+
+Human: What are the features of invasive lobular carcinoma of the breast?
+Tiny Brain: Lobular carcinoma cells infiltrate in single file lines and lose the adhesion protein E-cadherin. It is more often bilateral and can spread to unusual sites like the peritoneum.
+
+Human: What is Paget disease of the nipple?
+Tiny Brain: Paget disease of the nipple is an eczema like lesion of the nipple caused by carcinoma cells spreading into the epidermis. It is almost always linked to an underlying ductal carcinoma.
+
+Human: What are the molecular subtypes of breast cancer?
+Tiny Brain: The main subtypes are luminal A, luminal B, HER2 enriched and triple negative or basal like. Hormone receptor and HER2 status guide treatment such as tamoxifen or trastuzumab.
+
+Human: Which genes are linked to hereditary breast cancer?
+Tiny Brain: BRCA1 and BRCA2 mutations greatly increase the risk of breast and ovarian cancer. BRCA1 tumours are more often triple negative.
+
+Human: What is the most common type of thyroid cancer and its histology?
+Tiny Brain: Papillary carcinoma is the most common thyroid cancer and has the best prognosis. It shows Orphan Annie eye nuclei with clear chromatin, nuclear grooves and psammoma bodies, and spreads to lymph nodes.
+
+Human: How does follicular carcinoma of the thyroid differ from papillary carcinoma?
+Tiny Brain: Follicular carcinoma is diagnosed by capsular or vascular invasion and spreads through blood to bone and lungs. It cannot be diagnosed on FNAC alone, unlike papillary carcinoma.
+
+Human: What is medullary carcinoma of the thyroid?
+Tiny Brain: Medullary carcinoma arises from parafollicular C cells, secretes calcitonin and shows amyloid in the stroma. It can be part of MEN 2 syndromes due to RET gene mutation.
+
+Human: What is anaplastic thyroid carcinoma?
+Tiny Brain: Anaplastic carcinoma is an undifferentiated thyroid cancer of elderly people that grows very fast and invades the neck. It has one of the worst prognoses among human cancers.
+
+Human: What are Hurthle cells?
+Tiny Brain: Hurthle cells are large thyroid follicular cells with abundant pink granular cytoplasm due to many mitochondria. They are seen in Hashimoto thyroiditis and in Hurthle cell neoplasms.
+
+Human: What is the histology of Hashimoto thyroiditis?
+Tiny Brain: Hashimoto thyroiditis shows dense lymphocytic infiltration with germinal centres, follicle destruction and Hurthle cells. It raises the risk of thyroid lymphoma.
+
+Human: What is de Quervain thyroiditis?
+Tiny Brain: De Quervain or subacute granulomatous thyroiditis follows a viral infection and causes a painful tender thyroid with raised ESR. It shows granulomas with giant cells and usually resolves on its own.
+
+Human: What are the different types of Reed-Sternberg cell variants in Hodgkin lymphoma?
+Tiny Brain: Classic Reed-Sternberg cells have two mirror image nuclei with owl eye nucleoli. Lacunar cells are seen in nodular sclerosis and popcorn or LP cells in nodular lymphocyte predominant Hodgkin lymphoma.
+
+Human: Which is the most common type of Hodgkin lymphoma?
+Tiny Brain: Nodular sclerosis is the most common type, often in young women with mediastinal involvement. Reed-Sternberg cells in classic Hodgkin lymphoma are CD15 and CD30 positive.
+
+Human: Which non-Hodgkin lymphoma shows a starry sky appearance?
+Tiny Brain: Burkitt lymphoma shows a starry sky pattern due to macrophages scattered among sheets of tumour cells. It has a very high growth rate and is linked to MYC translocation and Epstein-Barr virus.
+
+Human: Which translocation is characteristic of follicular lymphoma?
+Tiny Brain: Follicular lymphoma has t(14;18), which places BCL2 next to the immunoglobulin heavy chain gene. Excess BCL2 blocks apoptosis.
+
+Human: What is a MALToma?
+Tiny Brain: A MALT lymphoma is a low grade B cell lymphoma, commonly in the stomach, linked to chronic H. pylori infection. Early gastric MALT lymphoma may regress after H. pylori eradication.
+
+Human: What is mycosis fungoides?
+Tiny Brain: Mycosis fungoides is a cutaneous T cell lymphoma with skin patches and plaques. It shows Pautrier microabscesses in the epidermis and cerebriform Sezary cells.
+
+Human: What is the most common testicular tumour and its marker?
+Tiny Brain: Seminoma is the most common testicular germ cell tumour and resembles primordial germ cells with clear cytoplasm. It is very radiosensitive, while yolk sac tumours raise alpha fetoprotein and choriocarcinoma raises hCG.
+
+Human: What are Schiller-Duval bodies?
+Tiny Brain: Schiller-Duval bodies are glomerulus like structures with a central vessel lined by tumour cells. They are characteristic of yolk sac tumour.
+
+Human: What are Call-Exner bodies?
+Tiny Brain: Call-Exner bodies are small fluid filled spaces surrounded by granulosa cells. They are seen in granulosa cell tumour of the ovary, which can produce oestrogen.
+
+Human: What is a dermoid cyst of the ovary?
+Tiny Brain: A dermoid cyst is a mature cystic teratoma containing tissues from all germ layers such as skin, hair, teeth and fat. It is the most common ovarian germ cell tumour and is usually benign.
+
+Human: What are koilocytes and their significance?
+Tiny Brain: Koilocytes are squamous cells with a wrinkled nucleus and a clear halo around it. They indicate human papillomavirus infection, seen in cervical lesions and warts.
+
+Human: What is CIN in cervical pathology?
+Tiny Brain: Cervical intraepithelial neoplasia is dysplasia of the cervical squamous epithelium graded 1 to 3 by how much of the thickness is involved. High risk HPV types 16 and 18 drive progression to invasive cancer.
+
+Human: What is the role of the CA-125 marker?
+Tiny Brain: CA-125 is raised in many epithelial ovarian cancers, especially serous carcinoma. It is used to monitor treatment and recurrence but is not specific because it also rises in endometriosis and pregnancy.
+
+Human: What is the most common type of skin cancer and its typical feature?
+Tiny Brain: Basal cell carcinoma is the most common skin cancer and appears as a pearly nodule with a rolled edge, often on the face. Histology shows palisading basal cells and it rarely metastasises.
+
+Human: What features of a mole suggest melanoma?
+Tiny Brain: The ABCDE rule is used: asymmetry, border irregularity, colour variation, diameter above 6 mm and evolution over time. Depth of invasion, called Breslow thickness, is the main prognostic factor.
+
+Human: What is acanthosis nigricans associated with?
+Tiny Brain: Acanthosis nigricans is velvety dark skin in folds like the neck and armpits. It is linked to insulin resistance and obesity, and sudden onset in adults may signal gastric cancer.
+
+Human: What is the most common salivary gland tumour?
+Tiny Brain: Pleomorphic adenoma is the most common salivary tumour, usually in the parotid. It contains epithelial and myxoid or cartilage like tissue and can recur if not fully removed.
+
+Human: What is Warthin tumour?
+Tiny Brain: Warthin tumour is a benign parotid tumour in elderly male smokers with cystic spaces lined by two layers of oncocytic cells over lymphoid tissue. It can be bilateral.
+
+Human: What is a phaeochromocytoma and its rule of 10?
+Tiny Brain: Phaeochromocytoma is a catecholamine secreting tumour of the adrenal medulla causing episodic headache, sweating and palpitations with hypertension. The old rule of 10 says about 10 percent are bilateral, extra-adrenal or malignant, though hereditary cases are now known to be more common.
+
+Human: What is neuroblastoma?
+Tiny Brain: Neuroblastoma is a tumour of neural crest cells in the adrenal medulla of young children. It shows Homer Wright rosettes, raised urinary VMA and HVA, and N-myc amplification means poor prognosis.
+
+Human: What is retinoblastoma and its genetics?
+Tiny Brain: Retinoblastoma is a malignant eye tumour of young children that causes a white pupillary reflex. It is due to loss of both RB1 alleles and shows Flexner-Wintersteiner rosettes.
+
+Human: What are Russell bodies and Dutcher bodies?
+Tiny Brain: Russell bodies are pink immunoglobulin inclusions in the cytoplasm of plasma cells, and Dutcher bodies are similar inclusions that overlie the nucleus. They are seen in chronic inflammation and plasma cell disorders like myeloma.
+
+Human: What are Heinz bodies and Howell-Jolly bodies?
+Tiny Brain: Heinz bodies are clumps of denatured haemoglobin seen with supravital stain in G6PD deficiency. Howell-Jolly bodies are nuclear remnants in red cells seen after splenectomy or in an absent spleen.
+
+Human: What are Hirano bodies and Pick bodies?
+Tiny Brain: Hirano bodies are pink rod like actin inclusions in the hippocampus seen in Alzheimer disease. Pick bodies are round tau inclusions in frontotemporal dementia.
+
+Human: What is Zenker degeneration?
+Tiny Brain: Zenker degeneration is hyaline necrosis of skeletal muscle, especially the rectus abdominis and diaphragm. It is classically seen in typhoid fever.
+
+Human: What is the pathology of chronic myeloid leukaemia on blood film?
+Tiny Brain: CML shows a very high white cell count with all stages of granulocytes, basophilia and a low leukocyte alkaline phosphatase score. The BCR-ABL fusion gene from the Philadelphia chromosome is targeted by imatinib.
+
+Human: What are the laboratory features of polycythaemia vera?
+Tiny Brain: Polycythaemia vera shows raised haemoglobin and haematocrit, often with high white cells and platelets, and low erythropoietin. Most patients have a JAK2 V617F mutation.
+
+Human: What are the bone marrow features of aplastic anaemia?
+Tiny Brain: Aplastic anaemia shows a hypocellular marrow replaced by fat with pancytopenia in blood. Causes include drugs like chloramphenicol, benzene, viruses and autoimmune damage.
+
+Human: What is the pathology of paroxysmal nocturnal haemoglobinuria?
+Tiny Brain: PNH is an acquired defect in the PIGA gene that leaves red cells without GPI anchored proteins like CD55 and CD59. The cells are destroyed by complement, causing haemolysis, thrombosis and dark morning urine, and flow cytometry confirms it.
+Human: What is the order of appearance of rigor mortis in the body according to Nysten rule?
+Tiny Brain: Rigor mortis first appears in the heart internally and externally in the eyelids, then the face, neck, upper limbs, trunk and lower limbs. It passes off in the same order.
+
+Human: What is the biochemical basis of rigor mortis?
+Tiny Brain: After death ATP in muscle is used up and cannot be regenerated. Actin and myosin then stay locked together as actomyosin, making muscles stiff until decomposition breaks the proteins down.
+
+Human: What are primary and secondary relaxation of muscles after death?
+Tiny Brain: Primary relaxation is the soft flaccid state of muscles soon after death before rigor begins. Secondary relaxation is the softening after rigor passes off, when decomposition begins.
+
+Human: How is cadaveric spasm different from rigor mortis?
+Tiny Brain: Cadaveric spasm is instant stiffening of a group of muscles at the moment of death, with no primary relaxation, often in a hand grasping a weapon or weeds. It records the last act of the person, while rigor mortis develops gradually in all muscles.
+
+Human: What is the medicolegal importance of cadaveric spasm?
+Tiny Brain: A weapon firmly gripped in the hand by cadaveric spasm suggests suicide, because it cannot easily be placed there after death. Grass or weeds gripped in the hand of a drowned body indicate the person was alive on entering the water.
+
+Human: What is heat stiffening and the pugilistic attitude in burnt bodies?
+Tiny Brain: Heat above about 65 degrees C coagulates muscle proteins and causes heat stiffening. Flexor muscles contract more, so burnt bodies take a boxer like pugilistic posture whether the person was alive or dead in the fire.
+
+Human: What conditions make rigor mortis appear early and pass off quickly?
+Tiny Brain: Hot weather, exhaustion, violent exercise before death, convulsions, electrocution and wasting diseases make rigor start early and last a short time. Cold weather and sudden death in healthy muscular people make it start late and last longer.
+
+Human: What is livor mortis and why does it form?
+Tiny Brain: Livor mortis, also called postmortem lividity or hypostasis, is purple discolouration of the dependent parts of a body. Blood settles under gravity in the vessels after circulation stops, and areas pressed against a surface stay pale.
+
+Human: When does postmortem lividity become fixed and why does it matter?
+Tiny Brain: Lividity starts within about 1 to 2 hours and usually becomes fixed by 6 to 8 hours as blood leaks into tissues. If a body shows lividity in non-dependent parts, it suggests the body was moved after fixation.
+
+Human: What does cherry red postmortem lividity suggest?
+Tiny Brain: Cherry red lividity suggests carbon monoxide poisoning due to carboxyhaemoglobin. A bright pink colour is also seen in cyanide poisoning and in bodies kept in cold.
+
+Human: What colour of lividity is seen in poisoning with nitrites or potassium chlorate?
+Tiny Brain: Nitrites, chlorates, aniline and nitrobenzene form methaemoglobin, which gives a chocolate brown or copper brown lividity. Hydrogen sulphide poisoning gives a bluish green colour.
+
+Human: How can postmortem lividity be distinguished from a bruise?
+Tiny Brain: Lividity lies in dependent parts with sharp pale pressure areas and no swelling, and on cutting the blood stays inside vessels and can be washed away. A bruise can be anywhere, may be raised, and on cutting shows blood clotted in the tissues that does not wash off.
+
+Human: What is algor mortis and how is it used to estimate time since death?
+Tiny Brain: Algor mortis is the cooling of the body after death until it matches the surroundings. Rectal or deep body temperature is measured and methods like the Henssge nomogram adjust for body weight, clothing and room temperature to give an estimate.
+
+Human: What is postmortem caloricity?
+Tiny Brain: Postmortem caloricity is a rise or maintenance of body temperature for a short time after death. It occurs in heat stroke, tetanus, strychnine poisoning, septicaemia and cholera due to heavy muscle activity or bacterial action.
+
+Human: What is tache noire?
+Tiny Brain: Tache noire is a brownish black triangular discolouration of the sclera when the eyes remain open after death. It appears within a few hours due to drying of the exposed sclera.
+
+Human: How does vitreous potassium help in estimating time since death?
+Tiny Brain: After death potassium leaks from retinal cells into the vitreous humour and its level rises steadily. Measuring vitreous potassium gives an estimate of the postmortem interval, especially in the first few days.
+
+Human: What is the first external sign of decomposition in a dead body?
+Tiny Brain: The first external sign is greenish discolouration of the skin over the right iliac fossa, where the caecum lies close to the skin. In Indian summer it may appear within 12 to 18 hours due to hydrogen sulphide forming sulphmethaemoglobin.
+
+Human: What is marbling in a decomposing body?
+Tiny Brain: Marbling is a branching greenish brown pattern of superficial veins on the skin caused by haemolysed blood staining the vessel walls. It is usually seen about 1 to 2 days after death in warm conditions.
+
+Human: What is adipocere and under what conditions does it form?
+Tiny Brain: Adipocere is a waxy greyish white substance formed by hydrolysis and hydrogenation of body fat into fatty acids. It forms in warm moist conditions such as bodies in water or damp graves and can preserve features and injuries for identification.
+
+Human: What is mummification of a dead body?
+Tiny Brain: Mummification is drying and shrinkage of a body in hot dry air, so it becomes leathery and brown and resists decomposition. It preserves features and injuries and takes weeks to months to develop.
+
+Human: How is forensic entomology used to estimate time since death?
+Tiny Brain: Flies lay eggs on a body within hours, and the eggs grow through larval maggot and pupal stages at known rates. The stage and size of insects found, along with local temperature, help estimate how long the person has been dead.
+
+Human: What is Casper dictum about decomposition?
+Tiny Brain: Casper dictum says that decomposition proceeds in air, water and earth in the ratio of about 1 to 2 to 8. A body decomposes fastest in air and slowest when buried in soil.
+
+Human: What is the difference between a medicolegal autopsy and a clinical autopsy?
+Tiny Brain: A medicolegal autopsy is ordered by police or a magistrate to find the cause and manner of death in suspicious or unnatural cases, and it does not need relatives' consent. A clinical or pathological autopsy is done to study disease and requires consent of the next of kin.
+
+Human: What is virtual autopsy or virtopsy?
+Tiny Brain: Virtopsy uses CT and MRI scanning of a dead body to detect injuries, fractures and internal changes without a full dissection. AIIMS New Delhi started virtual autopsy facilities in India.
+
+Human: What is exhumation and is there a time limit for it in India?
+Tiny Brain: Exhumation is digging out a buried body for medicolegal examination on the written order of an Executive Magistrate. There is no fixed time limit for exhumation in India.
+
+Human: What is an abrasion in forensic medicine?
+Tiny Brain: An abrasion is a superficial injury that removes the outer layers of skin, the epidermis, due to friction or pressure by a blunt object. It heals without a scar and may show the pattern of the object causing it.
+
+Human: How is the age of an abrasion estimated by its appearance?
+Tiny Brain: A fresh abrasion is bright red, a reddish scab forms within 12 to 24 hours, and the scab turns reddish brown over 2 to 3 days. The scab dries and falls off in about 4 to 7 days leaving a pale area.
+
+Human: What is a patterned abrasion?
+Tiny Brain: A patterned or imprint abrasion reproduces the shape of the object that pressed on the skin, such as a tyre tread, rope or fingernail. It helps link an injury to a weapon or vehicle.
+
+Human: How does the colour of a bruise change with time?
+Tiny Brain: A bruise is red when fresh, turns blue to purple in hours to 3 days, becomes brownish due to haemosiderin, then greenish due to biliverdin around 5 to 6 days and yellow from bilirubin by 7 to 12 days. It usually fades in about 2 weeks, but this timing is only approximate.
+
+Human: What is an ectopic or percolated bruise?
+Tiny Brain: An ectopic bruise appears away from the actual site of impact because blood tracks along tissue planes under gravity. A blow to the forehead can cause a black eye, and this can mislead a person about where the blow fell.
+
+Human: What are the features of a lacerated wound?
+Tiny Brain: A laceration is a tear of skin and deeper tissues by blunt force. It has irregular bruised margins, tissue bridges of vessels and nerves in the depth, and crushed hair bulbs.
+
+Human: What is a split laceration?
+Tiny Brain: A split laceration occurs where skin lies directly over bone, like the scalp, shin or eyebrow, and a blunt blow crushes it against the bone. It can look like an incised wound, but a lens shows bruised margins and tissue bridges.
+
+Human: What are the features of an incised wound?
+Tiny Brain: An incised wound is made by a sharp edged weapon drawn across the skin and is longer than it is deep. Its edges are clean cut and everted, with no tissue bridges, and it bleeds freely.
+
+Human: What is tailing of an incised wound?
+Tiny Brain: Tailing is the shallow scratch like end of an incised wound where the blade leaves the skin. It shows the direction in which the weapon was drawn.
+
+Human: What are hesitation cuts?
+Tiny Brain: Hesitation or tentative cuts are multiple small parallel superficial incised wounds near a deeper wound. They are typical of suicidal cuts on the wrist or neck, made while the person gathers courage.
+
+Human: What are defence wounds and what do they indicate?
+Tiny Brain: Defence wounds are injuries on the palms, fingers, forearms or back of hands received while trying to ward off an attack. Their presence suggests homicide and that the victim was conscious and able to resist.
+
+Human: What are the features of a stab wound?
+Tiny Brain: A stab wound is made by a pointed weapon driven into the body and its depth is greater than its length and breadth. The shape of the wound shows whether the blade had one or two cutting edges.
+
+Human: What is a chop wound?
+Tiny Brain: A chop wound is made by a heavy sharp weapon like an axe, chopper or sword. It has both incised and crushing features and often cuts into bone.
+
+Human: How can an antemortem wound be distinguished from a postmortem wound?
+Tiny Brain: Antemortem wounds show vital reactions like gaping, spurting haemorrhage, clotted blood in tissues, inflammation and healing changes. Postmortem wounds gape little, bleed minimally and show no inflammation or clot infiltration.
+
+Human: What is the legal definition of grievous hurt under BNS 2023?
+Tiny Brain: Under Section 116 of the Bharatiya Nyaya Sanhita, grievous hurt includes emasculation, permanent loss of sight or hearing, loss of a limb or joint, permanent disfigurement of the head or face, and fracture or dislocation of a bone or tooth. It also includes hurt that endangers life or causes severe pain or inability to follow ordinary pursuits for 15 days, reduced from 20 days in the IPC.
+
+Human: What are the features of a firearm entry wound?
+Tiny Brain: An entry wound is usually smaller than the bullet with inverted margins and a ring of abrasion called the abrasion collar. A grease or dirt collar from the bullet surface lies inside the abrasion collar.
+
+Human: How does a firearm exit wound differ from an entry wound?
+Tiny Brain: An exit wound is usually larger, irregular and has everted margins without an abrasion collar, blackening or tattooing. Exit wounds may be absent if the bullet stays in the body.
+
+Human: What are blackening, tattooing and burning around a gunshot wound?
+Tiny Brain: Burning or singeing comes from the flame at very close range, blackening is soot deposited at close range, and tattooing is unburnt powder grains embedded in the skin at a slightly longer range. Their presence and spread help estimate the firing distance, which varies with the weapon.
+
+Human: What does a contact gunshot wound look like?
+Tiny Brain: In a contact wound the muzzle presses on the skin, so gases enter the wound and may cause a star shaped tear over bone with a muzzle imprint around it. Soot and powder lie inside the wound track rather than on the surface.
+
+Human: What is bevelling of the skull in gunshot injuries?
+Tiny Brain: A bullet entering the skull makes a clean hole in the outer table and a wider cone shaped defect in the inner table. At the exit the bevelling is on the outer table, which shows the bullet's direction.
+
+Human: What is Puppe rule in skull fractures?
+Tiny Brain: Puppe rule says a later fracture line stops where it meets an earlier fracture line. It helps determine the order of multiple blows or gunshots to the skull.
+
+Human: How do rifled firearms differ from smooth bore shotguns in forensic examination?
+Tiny Brain: Rifled weapons like pistols and rifles have spiral grooves that spin the bullet and leave unique rifling marks used to match a bullet to a weapon. Shotguns fire many pellets that spread out with distance, so the spread of pellet wounds helps estimate range.
+
+Human: How is gunshot residue detected on a suspect's hands?
+Tiny Brain: Modern labs use scanning electron microscopy with energy dispersive X-ray analysis to find particles containing lead, barium and antimony. The older paraffin or dermal nitrate test is unreliable and no longer recommended.
+
+Human: What are the classical signs of asphyxia at autopsy?
+Tiny Brain: Classical signs include cyanosis, congestion of the face, petechial haemorrhages called Tardieu spots on the eyelids, face and serous membranes, and dark fluid blood. These signs are not specific and must be read with other findings.
+
+Human: How does the ligature mark in hanging differ from that in ligature strangulation?
+Tiny Brain: In hanging the mark is usually oblique, above the thyroid cartilage and incomplete near the knot. In strangulation the mark is usually horizontal, at or below the thyroid cartilage, and goes completely around the neck.
+
+Human: What is the difference between typical and atypical hanging?
+Tiny Brain: In typical hanging the knot lies at the back of the neck over the occiput and the ligature presses symmetrically on both sides. In atypical hanging the knot is at any other place, such as the side of the neck or under the chin.
+
+Human: What is the most reliable sign that hanging occurred while the person was alive?
+Tiny Brain: Dribbling of saliva from the angle of the mouth on the side opposite the knot is considered a sign of antemortem hanging. It happens because pressure on the neck stimulates salivary glands while the person is alive.
+
+Human: What is the classical neck injury in judicial hanging?
+Tiny Brain: Judicial hanging with a long drop causes fracture dislocation of the upper cervical spine, classically fracture of the pedicles of the second cervical vertebra, called hangman's fracture. Death is due to cord injury rather than asphyxia.
+
+Human: What is throttling and what findings suggest it?
+Tiny Brain: Throttling is manual strangulation by pressure of the hands on the neck. It is almost always homicidal and shows crescent fingernail abrasions and bruises on the neck, often with fracture of the hyoid bone or thyroid cartilage.
+
+Human: What are smothering and gagging in forensic medicine?
+Tiny Brain: Smothering is closing the mouth and nostrils with the hand or a pillow, causing asphyxia. Gagging is stuffing cloth or other material into the mouth, and both are usually homicidal in infants, elderly or helpless victims.
+
+Human: What is cafe coronary?
+Tiny Brain: Cafe coronary is sudden death from choking when a large bolus of food blocks the larynx, often in a person who has been drinking alcohol. It looks like a heart attack, so it was named after collapse in restaurants.
+
+Human: What is burking?
+Tiny Brain: Burking is a method of homicide that combines smothering and traumatic asphyxia by kneeling or sitting on the victim's chest. It is named after Burke and Hare, who killed people to sell bodies for dissection.
+
+Human: What is traumatic asphyxia?
+Tiny Brain: Traumatic asphyxia occurs when a heavy weight compresses the chest and abdomen, as in stampedes or building collapses, and prevents breathing. It causes intense congestion and petechiae of the face and neck with a sharp line of demarcation.
+
+Human: What is the significance of froth at the mouth and nose in drowning?
+Tiny Brain: Fine white persistent froth at the mouth and nostrils is a sign that the person breathed water while alive. It forms when air, water and mucus are churned together with surfactant by forceful breathing.
+
+Human: What is the diatom test in drowning?
+Tiny Brain: Diatoms are microscopic algae with silica shells present in natural water. If they are found in bone marrow of the femur, brain or kidney and match the water at the scene, it supports drowning while alive, because circulation is needed to carry them there.
+
+Human: How does freshwater drowning differ from seawater drowning?
+Tiny Brain: In freshwater, water is absorbed into blood, causing haemodilution, haemolysis and high potassium with ventricular fibrillation, so death can occur within a few minutes. In seawater, the hypertonic water draws fluid into the lungs causing pulmonary oedema and haemoconcentration, so death takes somewhat longer.
+
+Human: What is dry drowning?
+Tiny Brain: Dry drowning is death in water with little or no water in the lungs, thought to be due to laryngeal spasm. Immersion syndrome is a different event, where sudden cold water contact causes cardiac arrest by vagal inhibition.
+
+Human: What is washerwoman hands in a body recovered from water?
+Tiny Brain: Washerwoman hands are wrinkled, bleached and sodden skin of palms and soles after prolonged immersion in water. They show only that the body was in water and do not prove that drowning was the cause of death.
+
+Human: What is emphysema aquosum?
+Tiny Brain: Emphysema aquosum is the ballooned, heavy, waterlogged state of the lungs in drowning. The lungs may overlap the heart and show rib impressions and Paltauf haemorrhages under the pleura.
+
+Human: What is Locard exchange principle?
+Tiny Brain: Locard exchange principle says every contact leaves a trace. A criminal leaves something at the scene and takes something away, such as fibres, hair, soil or blood.
+
+Human: Which fingerprint pattern is most common and which is least common?
+Tiny Brain: Loops are the most common fingerprint pattern, followed by whorls, while arches are the least common. Fingerprints are unique to each person, including identical twins, and do not change throughout life.
+
+Human: What is poroscopy?
+Tiny Brain: Poroscopy is the study of the size, shape and arrangement of sweat pores on the ridges of fingerprints. It was introduced by Edmond Locard and helps identification when only a partial print is available.
+
+Human: What are cheiloscopy and rugoscopy?
+Tiny Brain: Cheiloscopy is the study of lip prints and rugoscopy is the study of the ridges on the hard palate. Both patterns are fairly individual and can help identify a person.
+
+Human: Who introduced DNA fingerprinting and why is it useful in forensics?
+Tiny Brain: Alec Jeffreys developed DNA fingerprinting in 1984 using variable repeat regions of DNA. It is used to identify bodies, match suspects to blood or semen and settle disputed paternity.
+
+Human: Which bone is most reliable for determining the sex of a skeleton?
+Tiny Brain: The pelvis is the most reliable bone for sex determination, followed by the skull. A female pelvis has a wider subpubic angle, a wider greater sciatic notch and a broader pelvic inlet.
+
+Human: How are teeth used for age estimation in forensic medicine?
+Tiny Brain: Eruption of temporary and permanent teeth gives a fairly accurate age in children, for example the first permanent molar erupts around 6 years. Third molars erupt from about 17 to 25 years, and in adults Gustafson method uses changes like attrition and root transparency.
+
+Human: How are ossification centres used to estimate age?
+Tiny Brain: Appearance and fusion of ossification centres in bones like the elbow, wrist, knee and pelvis happen at fairly predictable ages. X-rays of these joints help estimate age up to about 25 years, with fusion occurring earlier in girls.
+
+Human: Which method estimates age from the pubic symphysis?
+Tiny Brain: Changes in the surface of the pubic symphysis described by Todd and later Suchey-Brooks help estimate age between about 18 and 50 years. Closure of skull sutures is used as a rough guide in older adults.
+
+Human: How is stature estimated from bones?
+Tiny Brain: Stature is estimated from the length of long bones like the femur, tibia and humerus using regression formulae such as those of Pearson or Trotter and Gleser. Population specific formulae give better results for Indians.
+
+Human: What is the age of criminal responsibility under BNS 2023?
+Tiny Brain: Under the Bharatiya Nyaya Sanhita, nothing done by a child under 7 years is an offence. A child between 7 and 12 years is not liable if they had not attained enough maturity to understand the nature of the act.
+
+Human: Why is age estimation important in medicolegal cases in India?
+Tiny Brain: Age decides whether a person is a juvenile under the Juvenile Justice Act, whether a victim is a child under POCSO and whether consent is legally valid. It also matters for marriage, employment and criminal responsibility.
+
+Human: How is rape defined under BNS 2023?
+Tiny Brain: Rape is defined in Section 63 of the Bharatiya Nyaya Sanhita and punishment is given in Section 64. It covers listed sexual acts by a man without a woman's free consent, or with any woman under 18 years regardless of consent.
+
+Human: What does the law say about medical examination of a rape survivor under BNSS?
+Tiny Brain: Under BNSS Section 184 a registered medical practitioner examines the survivor with her consent, or that of her guardian if she cannot consent, preferably soon after the report. The doctor records injuries, collects samples and sends the report to the investigating officer without delay.
+
+Human: Why is the two finger test banned in India?
+Tiny Brain: The Supreme Court held that the two finger test violates the privacy and dignity of rape survivors and has no scientific basis. It declared the test unconstitutional, and doctors who perform it can be held guilty of misconduct.
+
+Human: What evidence is collected in a sexual assault examination?
+Tiny Brain: Doctors collect clothing, swabs from body orifices and stains, nail scrapings, hair samples and blood for DNA and toxicology. Each sample is sealed, labelled and handed over with a proper chain of custody.
+
+Human: Must a hospital treat a rape or acid attack survivor free of charge in India?
+Tiny Brain: Yes, Indian law requires all public and private hospitals to give immediate free first aid or medical treatment to survivors of rape and acid attack. They must also inform the police.
+
+Human: What is POCSO and how does it relate to medical practice?
+Tiny Brain: The Protection of Children from Sexual Offences Act 2012 protects all persons under 18 years from sexual abuse. Doctors must report any suspected case to police, and failure to report is itself an offence.
+
+Human: What is a police inquest under BNSS 2023?
+Tiny Brain: Under BNSS Section 194, which replaced CrPC Section 174, a police officer investigates suicide, homicide, accidents and suspicious deaths and prepares an inquest report in the presence of witnesses. The body is then sent for postmortem examination if needed.
+
+Human: When is a magistrate inquest mandatory in India?
+Tiny Brain: Under BNSS Section 196, a magistrate inquest is held for deaths in police custody or judicial custody, deaths of women within 7 years of marriage in suspicious circumstances, and exhumation. It is also done for deaths or disappearance of persons in custody and rape in custody.
+
+Human: Which inquest systems are no longer used in India?
+Tiny Brain: The coroner's inquest, used in Mumbai and Kolkata, was abolished. The medical examiner system used in some countries is not followed in India, so police and magistrate inquests are the two types now.
+
+Human: What is a dowry death under BNS 2023?
+Tiny Brain: Dowry death under Section 80 of the Bharatiya Nyaya Sanhita is the death of a woman by burns, injury or unnatural causes within 7 years of marriage when she was harassed for dowry by her husband or his relatives shortly before death. A magistrate inquest and postmortem are mandatory in such cases.
+
+Human: What is a dying declaration and which law governs it now?
+Tiny Brain: A dying declaration is a statement by a person about the cause or circumstances of their own death. It is admissible under Section 26 of the Bharatiya Sakshya Adhiniyam 2023, which replaced Section 32 of the Indian Evidence Act.
+
+Human: What is the role of a doctor in recording a dying declaration?
+Tiny Brain: The doctor certifies that the patient is conscious and mentally fit, called compos mentis, before and after the statement. A magistrate should record it if possible, but if death is imminent the doctor may record it in the patient's own words with witnesses.
+
+Human: How is a dying deposition different from a dying declaration?
+Tiny Brain: A dying deposition is recorded by a magistrate on oath in the presence of the accused or their lawyer, who can cross-examine. It has more legal value than a dying declaration but is rarely used in India.
+
+Human: What is the difference between implied, expressed and informed consent in medical practice?
+Tiny Brain: Implied consent is shown by conduct, like a patient holding out an arm for an injection. Expressed consent is given orally or in writing, and informed consent means it is given after the doctor explains the nature, risks, benefits and alternatives of the procedure.
+
+Human: What is the age for valid consent to medical examination and treatment in India?
+Tiny Brain: A person aged 18 years or above can give valid consent for medical examination and treatment. For children, a parent or guardian gives consent, and in emergencies a doctor may act in good faith to save life without consent.
+
+Human: What is therapeutic privilege?
+Tiny Brain: Therapeutic privilege allows a doctor to withhold some information if disclosing it would cause serious harm to the patient's physical or mental health. It must be used rarely and the reason documented.
+
+Human: What is the Bolam test in medical negligence?
+Tiny Brain: Under the Bolam test, a doctor is not negligent if they acted in line with a practice accepted as proper by a responsible body of medical opinion. Indian courts have applied this principle in negligence cases.
+
+Human: What did the Supreme Court decide in Jacob Mathew versus State of Punjab?
+Tiny Brain: In 2005 the Supreme Court held that criminal prosecution of a doctor for negligence needs gross negligence or recklessness, not a simple error of judgement. It also advised that a credible medical opinion be obtained before prosecuting a doctor.
+
+Human: How does BNS 2023 treat death caused by negligence of a doctor?
+Tiny Brain: Section 106 of the Bharatiya Nyaya Sanhita deals with causing death by a rash or negligent act. It provides a lighter maximum punishment of up to 2 years with fine when the act is by a registered medical practitioner during a medical procedure.
+
+Human: What is res ipsa loquitur in medical negligence?
+Tiny Brain: Res ipsa loquitur means the thing speaks for itself. It applies when negligence is obvious, such as leaving a swab inside the abdomen or operating on the wrong limb, so the patient need not prove it in detail.
+
+Human: Are doctors covered by the Consumer Protection Act in India?
+Tiny Brain: Yes, in Indian Medical Association versus V P Shantha in 1995 the Supreme Court held that paid medical services come under the Consumer Protection Act. Patients can file complaints of deficiency in service before consumer commissions.
+
+Human: Which body regulates professional conduct of doctors in India now?
+Tiny Brain: The National Medical Commission replaced the Medical Council of India in 2020. Its Ethics and Medical Registration Board handles professional conduct, and State Medical Councils act on complaints against registered doctors.
+
+Human: When can a doctor break patient confidentiality?
+Tiny Brain: Doctors may disclose information when required by law, such as notifiable diseases, medicolegal cases or a court order, or to protect others from serious harm. Disclosure in good faith in these situations is called privileged communication.
+
+Human: Is passive euthanasia legal in India?
+Tiny Brain: Yes, the Supreme Court allowed passive euthanasia in the Aruna Shanbaug case in 2011. In Common Cause versus Union of India in 2018 it recognised the right to die with dignity and allowed advance directives or living wills, while active euthanasia remains illegal.
+
+Human: What does the PCPNDT Act prohibit?
+Tiny Brain: The Pre-Conception and Pre-Natal Diagnostic Techniques Act 1994 bans determining or revealing the sex of a fetus. Ultrasound centres must be registered and keep records, and violations are punishable.
+
+Human: What are the time limits for termination of pregnancy under the MTP Amendment Act 2021?
+Tiny Brain: Termination is allowed up to 20 weeks on the opinion of one registered doctor, and up to 24 weeks for special categories like rape survivors and minors with the opinion of two doctors. Beyond 24 weeks it is allowed only for substantial fetal abnormalities on the decision of a medical board.
+
+Human: What does the Transplantation of Human Organs and Tissues Act regulate?
+Tiny Brain: The Act passed in 1994 regulates removal, storage and transplantation of human organs and bans commercial trade in organs. It recognises brain stem death and requires authorisation committees for donation by unrelated living donors.
+
+Human: Which drugs and conditions are central to paracetamol liver injury?
+Tiny Brain: In overdose the normal conjugation pathways saturate and more paracetamol is turned into the toxic metabolite NAPQI by CYP2E1. Once glutathione is used up, NAPQI damages centrilobular zone 3 liver cells, and alcoholics and malnourished people are at higher risk.
+
+Human: What is the Rumack-Matthew nomogram?
+Tiny Brain: It is a graph that plots plasma paracetamol level against hours since a single acute ingestion, starting at 4 hours. Levels above the treatment line indicate risk of liver damage and need for N-acetylcysteine.
+
+Human: How does N-acetylcysteine protect the liver in paracetamol poisoning?
+Tiny Brain: N-acetylcysteine replenishes glutathione, which binds and detoxifies NAPQI. It works best within 8 to 10 hours of ingestion but still helps when given later.
+
+Human: Why does methanol poisoning cause blindness and acidosis?
+Tiny Brain: Methanol is converted by alcohol dehydrogenase to formaldehyde and then formic acid. Formic acid causes high anion gap metabolic acidosis and damages the optic nerve and retina, leading to blurred vision and blindness.
+
+Human: Why is ethanol or fomepizole used in methanol poisoning?
+Tiny Brain: Ethanol and fomepizole block alcohol dehydrogenase, so methanol is not converted to toxic formic acid. Haemodialysis removes methanol and formate, and folinic acid helps break down formate.
+
+Human: What is the cause of hooch tragedies in India?
+Tiny Brain: Hooch tragedies are mass poisonings from illicit liquor contaminated or deliberately mixed with methanol. Victims develop vomiting, abdominal pain, breathlessness and blindness within a day or so, and many die.
+
+Human: What are the features of acute arsenic poisoning?
+Tiny Brain: Acute arsenic poisoning causes burning throat pain, severe vomiting and rice water like diarrhoea, which can mimic cholera. It leads to dehydration, shock and death.
+
+Human: What are the features of chronic arsenic poisoning?
+Tiny Brain: Chronic arsenic poisoning causes raindrop skin pigmentation, thickening of palms and soles, Mees lines on nails and peripheral neuropathy. It also raises the risk of skin, lung and bladder cancer and is a groundwater problem in West Bengal and Bihar.
+
+Human: Why can arsenic be detected in hair and nails long after poisoning?
+Tiny Brain: Arsenic binds to keratin, which is rich in sulphur groups. It stays in hair and nails as they grow, so segmental analysis can show when exposure happened, even after exhumation.
+
+Human: What is the antidote for arsenic poisoning?
+Tiny Brain: Chelating agents like dimercaprol (BAL), DMSA and DMPS bind arsenic and help its excretion. Supportive care with fluids is vital in acute poisoning.
+
+Human: What are the blood findings in chronic lead poisoning?
+Tiny Brain: Lead inhibits delta ALA dehydratase and ferrochelatase, causing microcytic anaemia with basophilic stippling of red cells. Zinc protoporphyrin and urinary delta ALA are raised.
+
+Human: What are the clinical features of chronic lead poisoning?
+Tiny Brain: Features include a blue Burtonian line on the gums, colicky abdominal pain, constipation, wrist drop or foot drop and anaemia. Children may develop encephalopathy and learning problems, and X-rays show dense lead lines at growing bone ends.
+
+Human: Which chelating agents are used for lead poisoning?
+Tiny Brain: Calcium disodium EDTA, succimer (DMSA) and dimercaprol are used. Dimercaprol is given first with EDTA in lead encephalopathy to avoid shifting lead into the brain.
+
+Human: What is dhatura poisoning?
+Tiny Brain: Dhatura seeds contain atropine like alkaloids such as hyoscine and hyoscyamine. Poisoning causes dry mouth, flushing, dilated pupils, fever, delirium and picking at bedclothes, and the seeds resemble chilli seeds.
+
+Human: Why is dhatura called a road poison in India?
+Tiny Brain: Criminals have used dhatura mixed in food or drink to stupefy travellers and then rob them. Physostigmine is the specific antidote for severe central anticholinergic effects.
+
+Human: What is aconite poisoning and how does aconitine act?
+Tiny Brain: Aconite or mitha zahar comes from the roots of the Aconitum plant and contains aconitine. Aconitine keeps sodium channels open in nerves and heart, causing tingling and numbness of the mouth, vomiting and fatal ventricular arrhythmias, with no specific antidote.
+
+Human: What are the big four venomous snakes in India?
+Tiny Brain: The big four are the Indian cobra, common krait, Russell viper and saw scaled viper. Polyvalent anti-snake venom made in India covers all four.
+
+Human: How do elapid and viper envenomation differ clinically?
+Tiny Brain: Elapids like cobra and krait cause neurotoxicity with ptosis, double vision, difficulty swallowing and respiratory paralysis. Vipers cause local swelling and blood clotting failure with bleeding, and Russell viper often causes acute kidney injury.
+
+Human: What is the 20 minute whole blood clotting test in snake bite?
+Tiny Brain: A few millilitres of blood are left undisturbed in a clean dry glass tube for 20 minutes. If the blood has not clotted when the tube is tilted, it suggests viper envenomation with coagulopathy and need for anti-snake venom.
+
+Human: Why is krait bite especially dangerous?
+Tiny Brain: Kraits often bite people sleeping on the floor at night and the bite is nearly painless with little local swelling. Victims may wake with abdominal pain and progress to paralysis, so they may not realise they were bitten.
+
+Human: What is the role of neostigmine in neurotoxic snake bite?
+Tiny Brain: In cobra bites with postsynaptic neuromuscular block, a neostigmine trial with atropine can improve ptosis and weakness. Krait venom acts before the synapse, so neostigmine helps less there.
+
+Human: What is aluminium phosphide poisoning?
+Tiny Brain: Aluminium phosphide or celphos tablets are grain fumigants that release phosphine gas with moisture in the stomach. Phosphine blocks cellular respiration and causes refractory shock and heart damage, and there is no specific antidote.
+
+Human: What are the features of cyanide poisoning?
+Tiny Brain: Cyanide blocks cytochrome oxidase, so cells cannot use oxygen even though blood is well oxygenated. It causes rapid collapse, seizures and lactic acidosis, and a bitter almond smell may be noticed.
+
+Human: What antidotes are used for cyanide poisoning?
+Tiny Brain: Hydroxocobalamin binds cyanide to form cyanocobalamin, which is excreted in urine. The older kit uses sodium nitrite to form methaemoglobin and sodium thiosulphate to turn cyanide into thiocyanate.
+
+Human: Why is carbon monoxide so toxic?
+Tiny Brain: Carbon monoxide binds haemoglobin over 200 times more strongly than oxygen and shifts the oxygen dissociation curve to the left. Tissues become starved of oxygen, and treatment is 100 percent oxygen or hyperbaric oxygen in severe cases.
+
+Human: What is yellow oleander poisoning?
+Tiny Brain: Yellow oleander seeds contain cardiac glycosides like thevetin that act like digoxin. Poisoning causes vomiting, bradycardia, heart block and arrhythmias, and anti-digoxin Fab fragments may help.
+
+Human: What is abrus precatorius and how was it misused?
+Tiny Brain: Abrus precatorius, or rati, has red and black seeds containing the toxin abrin, which stops protein synthesis. Crushed seeds were made into sharp needles called sui and used to poison cattle.
+
+Human: What is strychnine poisoning?
+Tiny Brain: Strychnine from nux vomica seeds blocks glycine receptors in the spinal cord. It causes painful convulsions with arching of the back while the person remains conscious, and death is from exhaustion or asphyxia.
+
+Human: Why is gastric lavage avoided in kerosene and corrosive poisoning?
+Tiny Brain: In kerosene poisoning lavage increases the risk of aspiration and chemical pneumonitis. In corrosive poisoning the weakened stomach or oesophagus may perforate.
+
+Human: Which poisons are not bound by activated charcoal?
+Tiny Brain: Activated charcoal does not bind iron, lithium, alcohols, acids, alkalis, cyanide well and most metals. It is also avoided when the airway is not protected.
+
+Human: Which preservative is commonly used for viscera in poisoning cases?
+Tiny Brain: Saturated common salt solution is the usual preservative for viscera sent for chemical analysis. Rectified spirit is avoided in suspected alcohol, kerosene, phenol and some other poisonings because it interferes with the analysis.
+
+Human: What is vitriolage?
+Tiny Brain: Vitriolage is throwing a corrosive acid like sulphuric acid on another person, usually on the face. It causes deep burns, disfigurement and blindness, and acid attacks are serious offences under Indian law with strict controls on acid sale.
+
+Human: What is the significance of soot in the airways of a burnt body?
+Tiny Brain: Soot in the trachea and bronchi and raised carboxyhaemoglobin in blood show that the person was breathing during the fire. Their absence suggests the person may have been dead before the fire started.
+
+Human: What is the rule of nines in burns?
+Tiny Brain: The rule of nines estimates burnt body surface area in adults by giving 9 percent to the head and each arm, 18 percent to the front and back of the trunk each and to each leg, and 1 percent to the perineum. It helps assess severity and fluid needs.
+
+Human: What are filigree burns in lightning injury?
+Tiny Brain: Filigree or Lichtenberg figures are fern like red branching marks on the skin after a lightning strike. They fade within hours to a day and are considered characteristic of lightning.
+
+Human: What is a Joule burn in electrocution?
+Tiny Brain: A Joule burn is the electric mark at the entry point of current, seen as a small pale raised crater with a ring of hyperaemia. It helps confirm electrocution, though it may be absent with wet skin or broad contact.
+
+Human: What is the hydrostatic test in infanticide cases?
+Tiny Brain: In the hydrostatic or lung float test, the lungs of a dead newborn are placed in water to see if they float. Floating suggests the baby breathed after birth, but putrefaction and artificial respiration can give false results.
+
+Human: What is Spalding sign?
+Tiny Brain: Spalding sign is overlapping of the fetal skull bones seen on X-ray after intrauterine fetal death. It usually appears a few days after death and indicates the baby died before birth.

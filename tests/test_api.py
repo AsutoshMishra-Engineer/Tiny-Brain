@@ -36,8 +36,10 @@ def isolated_state(tmp_path, monkeypatch):
     monkeypatch.setattr(app_module, "RATE_LIMIT", 0)
     monkeypatch.setenv("ADMIN_TOKEN", ADMIN["X-Admin-Token"])
     app_module._hits.clear()
+    app_module._new_sessions.clear()
     yield store
     app_module._hits.clear()
+    app_module._new_sessions.clear()
 
 
 def _sse_events(text):
@@ -456,3 +458,41 @@ def test_huge_number_results_do_not_crash_the_server(client):
         r = client.post("/generate", json={"prompt": prompt})
         assert r.status_code == 200, prompt
     assert "1024" in client.post("/generate", json={"prompt": "2**10"}).json()["completion"]
+
+
+# ---------------------------------------------------------------- hardening, round 2
+
+def test_api_docs_are_disabled_by_default(client):
+    # The route map and schemas are not published unless ENABLE_API_DOCS=1.
+    for path in ("/docs", "/redoc", "/openapi.json"):
+        r = client.get(path)
+        assert r.status_code != 200 or "swagger" not in r.text.lower() and '"openapi"' not in r.text, path
+
+
+def test_new_sessions_per_client_are_limited(client, monkeypatch, isolated_state):
+    # One client cannot flood the store with new session IDs and push other users' chats out.
+    monkeypatch.setattr(app_module, "NEW_SESSIONS_PER_HOUR", 3)
+    monkeypatch.setattr(app_module, "TRUST_PROXY", True)
+    attacker = {"X-Forwarded-For": "203.0.113.50"}
+    for i in range(5):
+        r = client.post("/generate", json={"prompt": "12 * 7", "session_id": f"flood{i}"}, headers=attacker)
+        assert r.status_code == 200 and "84" in r.json()["completion"]  # still answered
+    saved = [sid for sid in isolated_state.conversations if sid.startswith("flood")]
+    assert sorted(saved) == ["flood0", "flood1", "flood2"]
+    # An existing chat keeps saving its turns, and another client is unaffected.
+    client.post("/generate", json={"prompt": "2**10", "session_id": "flood0"}, headers=attacker)
+    assert len(isolated_state.conversations["flood0"]["messages"]) == 4
+    other = client.post("/generate", json={"prompt": "12 * 7", "session_id": "friend"},
+                        headers={"X-Forwarded-For": "198.51.100.7"})
+    assert other.status_code == 200 and "friend" in isolated_state.conversations
+
+
+def test_engine_wait_is_bounded(monkeypatch):
+    # While the engine is still loading, requests get a clean 503 instead of waiting forever.
+    import threading
+    monkeypatch.setattr(app_module, "engine", None)
+    monkeypatch.setattr(app_module, "_engine_ready", threading.Event())
+    monkeypatch.setattr(app_module, "ENGINE_WAIT_SECONDS", 0.05)
+    with pytest.raises(HTTPException) as exc:
+        app_module._get_engine()
+    assert exc.value.status_code == 503

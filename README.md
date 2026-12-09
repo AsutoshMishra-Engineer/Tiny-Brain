@@ -1,6 +1,6 @@
 # Tiny Brain 2.0
 
-A modular, deterministic-first hybrid language engine and autonomous `2.55M`-parameter decoder-only Transformer built from scratch in PyTorch. Designed to run locally on standard CPUs or behind a lightweight FastAPI + static edge architecture with strict printable-ASCII sanitization and zero external API keys required for core operation.
+A modular, deterministic-first hybrid language engine and autonomous `6.05M`-parameter decoder-only Transformer built from scratch in PyTorch. Designed to run locally on standard CPUs or behind a lightweight FastAPI + static edge architecture with strict printable-ASCII sanitization and zero external API keys required for core operation.
 
 ---
 
@@ -24,13 +24,13 @@ Tiny Brain separates factual precision, algorithmic code synthesis, mathematical
   |       AST-sandboxed arithmetic, algebraic equation solving, unit conversion
   |
   +--> 3. Curated Knowledge Base (src/knowledge.py)
-  |       10,461 verified Q&A pairs across 91 files (exact + TF-IDF + fuzzy)
+  |       21,429 verified Q&A pairs across 121 files (exact + inverted-index TF-IDF + fuzzy)
   |
   +--> 4. Code & Theory Synthesizers (src/synthesizer.py, src/theory.py, src/reasoning.py)
   |       84 algorithmic implementations across 10 languages + 48 theory deep-dives
   |
   +--> 5. Neural Fallback (src/model.py -> checkpoints/best_model.pt)
-          2.55M-parameter causal Transformer (off by default unless allow_generated=true)
+          6.05M-parameter causal Transformer (off by default unless allow_generated=true)
 ```
 
 ---
@@ -43,11 +43,11 @@ The bundled neural checkpoint (`checkpoints/best_model.pt`) is a character-level
 
 | Parameter / Component | Value | Notes |
 |---|---|---|
-| **Unique Parameters** | **`2,553,060`** (`~2.55M`) | Weight-tied token embeddings and LM output head (`2,573,460` state dict elements) |
-| **Transformer Layers (`n_layer`)** | `5` | Pre-LayerNorm (`LayerNorm -> Attention/FFN -> Residual`) decoder blocks |
-| **Embedding Dimension (`d_model`)** | `204` | Shared across token, positional (`block_size`), and projection layers |
-| **Attention Heads (`n_head`)** | `6` | `head_dim = 34`; uses `F.scaled_dot_product_attention(..., is_causal=True)` |
-| **Feed-Forward Inner Width** | `816` (`4 * d_model`) | Linear -> `GELU` -> Linear -> Dropout |
+| **Unique Parameters** | **`6,053,760`** (`~6.05M`) | Weight-tied token embeddings and LM output head (`best_model.pt` ~`23.1 MB`) |
+| **Transformer Layers (`n_layer`)** | `6` | Pre-LayerNorm (`LayerNorm -> Attention/FFN -> Residual`) decoder blocks |
+| **Embedding Dimension (`d_model`)** | `288` | Shared across token, positional (`block_size`), and projection layers |
+| **Attention Heads (`n_head`)** | `6` | `head_dim = 48`; uses `F.scaled_dot_product_attention(..., is_causal=True)` |
+| **Feed-Forward Inner Width** | `1,152` (`4 * d_model`) | Linear -> `GELU` -> Linear -> Dropout |
 | **Context Window (`block_size`)** | `128` characters | Maximum autoregressive sequence length |
 | **Vocabulary Size (`vocab_size`)** | `100` tokens (`data/vocab.json`) | `<PAD>`, `<UNK>`, `<BOS>`, `<EOS>` + printable ASCII (`src/tokenizer.py`) |
 
@@ -60,31 +60,31 @@ The bundled neural checkpoint (`checkpoints/best_model.pt`) is a character-level
 | **Batch Size / Train-Val Split** | `32` / `90% - 10%` | `val_fraction = 0.1`, deterministic `seed = 42` |
 | **Regularization** | `dropout = 0.15` | Applied in attention, residual, embedding, and FFN paths |
 | **Early Stopping** | `patience = 5` | Evaluated every `200` steps across `20` validation batches |
-| **Current Checkpoint** | `val_loss = 1.5791` | Saved atomically at step `1127` (`checkpoints/best_model.pt`) |
+| **Current Checkpoint** | `val_loss = 1.8195` | Saved atomically at step `876` over `7,877,845` corpus chars (`checkpoints/best_model.pt`) |
 
 ---
 
 ## Knowledge Base (`data/corpus/`)
 
-The knowledge base contains **`10,461` curated, simplified, and verified Q&A pairs** spanning **`91` modular `.txt` files** across **`8` domain categories** (`0` validation errors, `0` retrieval misses).
+The knowledge base contains **`21,429` curated, simplified, and verified Q&A pairs** spanning **`121` modular `.txt` files** across **`8` domain categories** (`0` validation errors, `0` retrieval misses).
 
 | Category Directory | Files | Q&A Pairs | Domain Coverage |
 |---|---:|---:|---|
-| `01_identity_and_general` | `9` | `1,097` | Assistant identity, study & career skills, psychology, philosophy, world/Indian literature, competitive aptitude |
-| `02_ai_and_machine_learning` | `8` | `791` | Deep learning, Transformers, LLMs, NLP, MLOps, computer vision, data science, cybersecurity |
-| `03_algorithms_and_dsa` | `8` | `972` | Data structures, LeetCode patterns, dynamic programming, theory of computation, compilers, computer architecture |
-| `04_programming_and_software_engineering` | `12` | `982` | Python, JS/TS, mobile, testing, SOLID, behavioral engineering, core Mechanical & Civil engineering |
-| `05_systems_os_dbms_networks` | `14` | `1,238` | OS, DBMS, computer networks, Linux, cloud/DevOps, distributed systems, ECE/EE/Instrumentation |
-| `06_web_apis_and_data` | `8` | `499` | REST, GraphQL, gRPC, full-stack web frameworks, SQL analytics, database engineering |
-| `07_mathematics_and_sciences` | `15` | `2,557` | Class 10-12 NCERT Maths/Physics/Chemistry/Biology, B.Sc core sciences, MBBS medical sciences |
-| `08_india_and_governance` | `17` | `2,325` | Indian Polity, Constitution, History, Geography, Sociology, Commerce/Accountancy, Economics, Business Law, Taxation |
-| **Total** | **`91`** | **`10,461`** | Validated end-to-end via `scripts/validate_corpus.py` |
+| `01_identity_and_general` | `12` | `2,248` | Assistant identity, study & career skills, psychology, philosophy, world/Indian literature, competitive aptitude |
+| `02_ai_and_machine_learning` | `11` | `1,819` | Deep learning, Transformers, LLMs, NLP, MLOps, computer vision, data science, cybersecurity |
+| `03_algorithms_and_dsa` | `10` | `1,659` | Data structures, GATE CS, dynamic programming, theory of computation, compilers, computer architecture |
+| `04_programming_and_software_engineering` | `14` | `1,654` | Python, JS/TS, mobile, testing, SOLID, behavioral engineering, core Mechanical & Civil engineering |
+| `05_systems_os_dbms_networks` | `16` | `1,929` | OS, DBMS, computer networks, Linux, cloud/DevOps, distributed systems, ECE/EE/Instrumentation |
+| `06_web_apis_and_data` | `9` | `844` | REST, GraphQL, gRPC, full-stack web frameworks, cloud engineering, SQL analytics, database internals |
+| `07_mathematics_and_sciences` | `25` | `6,467` | Class 10-12 NCERT Maths/Physics/Chemistry/Biology, B.Sc core sciences, JEE/NEET & MBBS medical sciences |
+| `08_india_and_governance` | `24` | `4,809` | UPSC Indian Polity, Constitution, History, Geography, Environment, Sociology, Commerce, Economics, Tax & Law |
+| **Total** | **`121`** | **`21,429`** | Validated end-to-end via `scripts/validate_corpus.py` |
 
-### Retrieval & Validation Mechanics (`src/knowledge.py`, `scripts/validate_corpus.py`)
+### Retrieval, Memory Optimization & Validation (`src/knowledge.py`, `scripts/validate_corpus.py`)
 - **Normalization & Aliasing**: Lowercases queries, strips punctuation, maps domain shorthands (e.g., `ml`, `dsa`, `k8s`, `dbms`, `upi`), and normalizes copied math notation (`× -> *`, `− -> -`, superscripts).
-- **Scoring Thresholds**: Uses normalized exact match first, then pure-Python TF-IDF (`threshold = 0.5`, `min_coverage = 0.6`), plus strict short-query acceptance (`1-3` tokens with `100%` coverage and clear margin).
-- **Typo Tolerance**: Applies Damerau-Levenshtein single-edit token repair on unknown `5+` char words, followed by `rapidfuzz` word correction (`FUZZY_WORD_CUTOFF = 82`) and core-question matching (`FUZZY_QUESTION_CUTOFF = 88`).
-- **Precomputed Related Index (`web/related.json`)**: `scripts/build_related.py` indexes related follow-up questions (`6,404` entries holding `2+` verified follow-up links).
+- **Inverted-Index TF-IDF & Compact RAM Footprint**: Tokenizes corpus terms with `sys.intern()`, packs sparse document lists into `array("I")` inverted postings, and runs sub-millisecond candidate intersection (`247.6 ms` across `200` ranked lookups). Combined `Engine()` steady working set stays at **`352.7 MB`** (`356.7 MB` peak) with the `6.05M` model + `21,429` KB pairs loaded, fitting cleanly within a `512 MB` container limit.
+- **Scoring & Typo Tolerance**: Uses normalized exact match first, then pure-Python TF-IDF (`threshold = 0.5`, `min_coverage = 0.6`), short-query `100%` coverage checks, Damerau-Levenshtein single-edit token repair on `5+` char words, `rapidfuzz` word correction (`FUZZY_WORD_CUTOFF = 82`), and core-question matching (`FUZZY_QUESTION_CUTOFF = 88`).
+- **Precomputed Related Index (`web/related.json`)**: `scripts/build_related.py` indexes related follow-up questions (`13,987` of `21,429` entries holding `2+` verified follow-up links, `1,801 KB`).
 - **Strict Corpus Validation (`scripts/validate_corpus.py`)**: Enforces printable ASCII only, `1-3` sentences per curated answer, zero duplicate normalized questions across all files, and `100%` exact self-retrieval (`KB.find(q)`).
 
 ---
@@ -157,7 +157,7 @@ python scripts/validate_corpus.py
 # Rebuild precomputed follow-up chips in web/related.json
 python -m scripts.build_related
 
-# Re-train the 2.55M Transformer checkpoint from scratch
+# Re-train the 6.05M Transformer checkpoint from scratch
 python -m src.train --max_steps 2500 --max_minutes 45
 ```
 
@@ -178,7 +178,7 @@ node --test tests/worker_lib.test.mjs
 .
 ├── checkpoints/              # Trained PyTorch weights (best_model.pt, latest_model.pt)
 ├── data/
-│   ├── corpus/               # 8 domain directories, 91 modular .txt files (10,461 Q&A pairs)
+│   ├── corpus/               # 8 domain directories, 121 modular .txt files (21,429 Q&A pairs)
 │   └── vocab.json            # 100-token printable ASCII character vocabulary
 ├── deploy/
 │   ├── app.py                # FastAPI ASGI service, SecurityMiddleware, non-blocking /ping

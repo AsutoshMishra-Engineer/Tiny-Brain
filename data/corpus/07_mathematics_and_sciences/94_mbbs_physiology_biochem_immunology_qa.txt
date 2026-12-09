@@ -1,0 +1,1046 @@
+# MBBS physiology, biochemistry and clinical immunology in depth: mechanisms, numericals, comparisons and clinical correlations for Indian medical students.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: During which phase of the cardiac cycle are all four heart valves closed and ventricular volume constant?
+Tiny Brain: All four valves are closed during isovolumetric contraction and isovolumetric relaxation. In these phases ventricular pressure changes rapidly while the volume of blood in the ventricle stays the same.
+
+Human: Why does the atrial contribution to ventricular filling become important in elderly patients and in atrial fibrillation?
+Tiny Brain: Atrial systole normally adds only about 20 to 30 percent of ventricular filling, but stiff ventricles in the elderly depend more on this atrial kick. Loss of the atrial kick in atrial fibrillation can therefore drop cardiac output noticeably, especially during exercise.
+
+Human: What do the four corners of the left ventricular pressure-volume loop represent?
+Tiny Brain: The bottom right corner is mitral valve closure at end-diastolic volume, the top right is aortic valve opening, the top left is aortic valve closure at end-systolic volume, and the bottom left is mitral valve opening. The width of the loop equals stroke volume and its area equals stroke work.
+
+Human: How does increased preload change the pressure-volume loop of the left ventricle?
+Tiny Brain: Increased preload moves the right side of the loop further right, so end-diastolic volume rises and the loop becomes wider. Stroke volume increases by the Frank-Starling mechanism while end-systolic volume stays roughly the same.
+
+Human: How does increased afterload such as aortic stenosis alter the pressure-volume loop?
+Tiny Brain: The loop becomes taller and narrower because the ventricle must generate higher pressure before the aortic valve opens. End-systolic volume rises, so stroke volume falls if contractility does not change.
+
+Human: What happens to the pressure-volume loop when myocardial contractility increases with an inotrope?
+Tiny Brain: The end-systolic pressure-volume line becomes steeper, so the ventricle empties more and end-systolic volume falls. The loop widens to the left and stroke volume and ejection fraction increase.
+
+Human: How is ejection fraction calculated and what is its normal range?
+Tiny Brain: Ejection fraction equals stroke volume divided by end-diastolic volume, multiplied by 100. With an end-diastolic volume of 120 mL and stroke volume of 70 mL it is about 58 percent, and the normal range is roughly 55 to 70 percent.
+
+Human: What do the a, c and v waves of the jugular venous pulse correspond to?
+Tiny Brain: The a wave is due to right atrial contraction, the c wave to bulging of the tricuspid valve into the atrium during isovolumetric contraction, and the v wave to atrial filling against a closed tricuspid valve. Large cannon a waves occur when the atrium contracts against a closed tricuspid valve, as in complete heart block.
+
+Human: What causes physiological splitting of the second heart sound during inspiration?
+Tiny Brain: Inspiration increases venous return to the right heart and lowers pulmonary vascular resistance, so the pulmonary valve closes later. The aortic component stays the same, so A2 and P2 separate during inspiration.
+
+Human: What is fixed splitting of S2 and in which condition is it heard?
+Tiny Brain: Fixed splitting means the gap between A2 and P2 does not change with breathing. It is the classic sign of an atrial septal defect, where the left to right shunt keeps right ventricular volume high in both phases of respiration.
+
+Human: What produces the third and fourth heart sounds and when are they abnormal?
+Tiny Brain: S3 occurs in early diastole due to rapid ventricular filling and is normal in children but suggests heart failure in older adults. S4 occurs just before S1 when the atrium pushes blood into a stiff ventricle, as in hypertrophy, and is always abnormal.
+
+Human: Why does the ventricular action potential have a plateau phase?
+Tiny Brain: Phase 2 is a plateau because slow inward calcium current through L-type channels balances outward potassium current. This plateau prolongs the refractory period, which prevents tetany of cardiac muscle.
+
+Human: What ionic current is responsible for the pacemaker potential of the SA node?
+Tiny Brain: The funny current, an inward sodium current through HCN channels that opens on hyperpolarisation, causes slow diastolic depolarisation. T-type and then L-type calcium channels carry the cell to threshold, and the upstroke in nodal tissue is due to calcium rather than sodium.
+
+Human: How do sympathetic and vagal stimulation change the SA node firing rate at the ionic level?
+Tiny Brain: Noradrenaline acting on beta1 receptors raises cAMP, increasing funny current and calcium current, which steepens phase 4 and speeds the heart. Acetylcholine opens potassium channels and reduces cAMP, hyperpolarising the cell and flattening phase 4.
+
+Human: What is the normal QRS duration and what does a wide QRS indicate?
+Tiny Brain: Normal QRS duration is about 0.06 to 0.10 seconds. A QRS wider than 0.12 seconds suggests slow ventricular conduction, such as bundle branch block, ventricular rhythm or hyperkalaemia.
+
+Human: Why is a long QT interval dangerous?
+Tiny Brain: A prolonged QT means ventricular repolarisation is delayed, which allows early afterdepolarisations. These can trigger torsades de pointes, a polymorphic ventricular tachycardia that can degenerate into ventricular fibrillation.
+
+Human: Why is the QT interval corrected for heart rate using Bazett formula?
+Tiny Brain: QT shortens as heart rate rises, so a raw value cannot be compared across rates. Bazett formula divides QT by the square root of the RR interval in seconds, and a QTc above about 440 to 460 ms is considered prolonged.
+
+Human: What does the ST segment represent and why is it normally isoelectric?
+Tiny Brain: The ST segment is the period when the whole ventricular muscle is depolarised in the plateau phase. Because there is no voltage difference between cells, it lies on the baseline, and elevation or depression points to injury or ischaemia.
+
+Human: What are the ECG changes of hyperkalaemia in order of severity?
+Tiny Brain: Hyperkalaemia first causes tall peaked T waves, then PR prolongation and flattening of P waves, then widening of QRS. Severe levels give a sine wave pattern followed by ventricular fibrillation or asystole.
+
+Human: What ECG changes are seen in hypokalaemia?
+Tiny Brain: Hypokalaemia causes flattened T waves, ST depression and prominent U waves. The apparent QT, really a QU interval, becomes longer and arrhythmias become more likely, especially with digoxin.
+
+Human: How is the heart rate calculated from an ECG recorded at 25 mm per second?
+Tiny Brain: Divide 300 by the number of large squares between two R waves, or divide 1500 by the number of small squares. For example, 4 large squares between R waves gives a rate of 75 beats per minute.
+
+Human: How is the mean electrical axis of the heart estimated from leads I and aVF?
+Tiny Brain: If the QRS is mainly positive in both lead I and aVF, the axis is normal, between about -30 and +90 degrees. Positive in I but negative in aVF suggests left axis deviation, and negative in I with positive aVF suggests right axis deviation.
+
+Human: How are first, second and third degree heart block distinguished on ECG?
+Tiny Brain: First degree block shows a PR interval longer than 0.20 seconds with every P conducted. Second degree block drops some QRS complexes, either after progressive PR lengthening (Mobitz I) or suddenly (Mobitz II), and third degree block shows P waves and QRS complexes beating independently.
+
+Human: What are the determinants of stroke volume and how does each act?
+Tiny Brain: Stroke volume depends on preload, afterload and contractility. Higher preload and contractility increase stroke volume, and higher afterload reduces it.
+
+Human: What is cardiac index and why is it used instead of cardiac output?
+Tiny Brain: Cardiac index is cardiac output divided by body surface area, with a normal value of about 3 L per minute per square metre. It allows comparison between people of different body sizes.
+
+Human: How does the Fick principle measure cardiac output?
+Tiny Brain: Cardiac output equals oxygen consumption divided by the arteriovenous oxygen content difference. For example, 250 mL per minute of oxygen consumption with a difference of 50 mL per litre gives a cardiac output of 5 L per minute.
+
+Human: Why does cardiac output not keep rising at very high heart rates?
+Tiny Brain: Above about 160 to 180 beats per minute, diastole becomes so short that the ventricles cannot fill properly. Stroke volume then falls more than rate rises, so cardiac output drops, and coronary perfusion during diastole also suffers.
+
+Human: What does the venous return curve show in Guyton's model of circulation?
+Tiny Brain: The venous return curve shows that venous return falls as right atrial pressure rises, reaching zero at the mean systemic filling pressure of about 7 mm Hg. Where it crosses the cardiac function curve gives the actual cardiac output and right atrial pressure.
+
+Human: What is mean systemic filling pressure and what changes it?
+Tiny Brain: Mean systemic filling pressure is the pressure in the circulation if the heart stopped and pressures equalised, normally about 7 mm Hg. It rises with increased blood volume or venoconstriction and falls with haemorrhage or venodilation.
+
+Human: How does the baroreceptor reflex respond when a person stands up suddenly?
+Tiny Brain: Blood pools in the legs, venous return and arterial pressure fall, and carotid sinus firing decreases. The medulla then increases sympathetic outflow and reduces vagal tone, raising heart rate, contractility and vascular resistance within seconds.
+
+Human: Which nerves carry signals from the carotid sinus and aortic arch baroreceptors?
+Tiny Brain: The carotid sinus sends signals through the glossopharyngeal nerve via the nerve of Hering. The aortic arch baroreceptors send signals through the vagus nerve, and both end in the nucleus tractus solitarius.
+
+Human: Why is carotid sinus massage used for supraventricular tachycardia?
+Tiny Brain: Pressing on the carotid sinus makes it fire as if blood pressure were high, increasing vagal output to the heart. This slows AV node conduction and can terminate re-entry tachycardias that pass through the AV node.
+
+Human: Why are baroreceptors not useful for long-term blood pressure control?
+Tiny Brain: Baroreceptors reset to a new pressure within one to two days if pressure stays high. Long-term pressure is controlled mainly by the kidneys through pressure natriuresis and the renin-angiotensin system.
+
+Human: What is the Cushing reflex in raised intracranial pressure?
+Tiny Brain: When intracranial pressure rises, brain perfusion falls and the vasomotor centre triggers a strong sympathetic rise in blood pressure. Baroreceptors then cause reflex bradycardia, and with irregular breathing this triad signals impending brain herniation.
+
+Human: How does Poiseuille law explain why arterioles control vascular resistance?
+Tiny Brain: Poiseuille law states that flow is proportional to the fourth power of the radius. Halving the radius of an arteriole increases resistance 16 times, so small changes in arteriolar tone change flow and pressure greatly.
+
+Human: Why do capillaries have low total resistance despite their tiny radius?
+Tiny Brain: Capillaries are arranged in parallel and there are billions of them. Adding resistances in parallel lowers total resistance, and the large cross-sectional area also makes blood flow slowest in capillaries, which helps exchange.
+
+Human: What is Reynolds number and why does turbulence produce a bruit?
+Tiny Brain: Reynolds number predicts turbulence from velocity, vessel diameter, blood density and viscosity, and values above about 2000 favour turbulent flow. Turbulent flow through a narrowed artery or across a valve creates vibrations heard as a bruit or murmur.
+
+Human: How does Laplace law explain why a dilated heart has to work harder?
+Tiny Brain: Laplace law says wall tension equals pressure times radius divided by wall thickness. A dilated ventricle has a larger radius, so each muscle fibre must generate more tension to produce the same pressure, raising oxygen demand.
+
+Human: What is autoregulation of blood flow and which organs show it strongly?
+Tiny Brain: Autoregulation keeps blood flow nearly constant over a range of mean arterial pressure, roughly 60 to 160 mm Hg. The brain, kidney and heart show it strongly through myogenic and metabolic mechanisms.
+
+Human: Why does hypoxia dilate systemic arterioles but constrict pulmonary arterioles?
+Tiny Brain: In systemic tissues low oxygen releases vasodilators like adenosine to bring more blood to needy tissue. In the lung, hypoxic vasoconstriction diverts blood away from poorly ventilated alveoli to better ventilated ones, improving V/Q matching.
+
+Human: What is the capillary filtration equation and what does each term mean?
+Tiny Brain: Net filtration equals Kf multiplied by [(Pc - Pi) - sigma(pi c - pi i)], where Pc and Pi are capillary and interstitial hydrostatic pressures and the pi terms are oncotic pressures. Kf is the filtration coefficient and sigma is the reflection coefficient for protein.
+
+Human: Why does hypoalbuminaemia in nephrotic syndrome cause oedema?
+Tiny Brain: Low plasma albumin reduces plasma oncotic pressure, so less fluid is pulled back into capillaries. Filtration then exceeds lymphatic drainage, and fluid collects in the interstitium as pitting oedema.
+
+Human: How do lymphatics act as a safety factor against oedema?
+Tiny Brain: Lymph flow can rise 10 to 50 times when interstitial fluid increases, carrying away extra fluid and protein. Removal of protein also lowers interstitial oncotic pressure, which further reduces filtration.
+
+Human: Why does left heart failure cause pulmonary oedema while right heart failure causes ankle oedema?
+Tiny Brain: Left heart failure raises left atrial and pulmonary capillary pressure, pushing fluid into the lungs once pressure passes about 25 mm Hg. Right heart failure raises systemic venous pressure, increasing filtration in dependent tissues like the ankles.
+
+Human: How is renal clearance of a substance calculated?
+Tiny Brain: Clearance equals urine concentration multiplied by urine flow rate, divided by plasma concentration. For example, urine concentration 100 mg/dL, urine flow 1 mL/min and plasma 1 mg/dL give a clearance of 100 mL/min.
+
+Human: What does it mean when a substance's clearance is greater or less than inulin clearance?
+Tiny Brain: If clearance is greater than inulin clearance, the substance is filtered and also secreted, like PAH. If it is less, the substance is filtered and partly reabsorbed, like urea or glucose.
+
+Human: Why does creatinine clearance slightly overestimate the true GFR?
+Tiny Brain: Creatinine is freely filtered but a small amount is also secreted by the proximal tubule. This extra secretion makes its clearance about 10 to 20 percent higher than the actual GFR.
+
+Human: What is filtration fraction and how does efferent arteriolar constriction change it?
+Tiny Brain: Filtration fraction is GFR divided by renal plasma flow, normally about 125 divided by 625, or 20 percent. Efferent constriction raises glomerular pressure and GFR while reducing plasma flow, so filtration fraction rises.
+
+Human: How do afferent and efferent arteriolar constriction differ in their effect on GFR?
+Tiny Brain: Afferent constriction lowers glomerular capillary pressure, so both GFR and renal plasma flow fall. Moderate efferent constriction raises glomerular pressure and GFR, though very strong efferent constriction eventually lowers GFR.
+
+Human: Why can NSAIDs combined with ACE inhibitors cause acute kidney injury?
+Tiny Brain: Prostaglandins dilate the afferent arteriole and angiotensin II constricts the efferent arteriole, which both protect GFR in low flow states. Blocking both with NSAIDs and ACE inhibitors, especially with a diuretic, removes these protections and GFR can fall sharply.
+
+Human: What is tubuloglomerular feedback and how does the macula densa sense it?
+Tiny Brain: The macula densa senses sodium chloride delivery to the distal tubule through the NKCC2 transporter. High delivery causes release of adenosine that constricts the afferent arteriole and lowers GFR of that nephron, while low delivery does the opposite and stimulates renin.
+
+Human: What is the transport maximum for glucose and why does glycosuria start below it?
+Tiny Brain: The tubular transport maximum for glucose is about 375 mg/min, but glycosuria begins at a plasma level of about 180 mg/dL. This difference, called splay, occurs because not all nephrons have the same capacity, so some saturate early.
+
+Human: Which transporter carries most glucose back into the blood in the proximal tubule?
+Tiny Brain: SGLT2 in the early proximal tubule reabsorbs about 90 percent of filtered glucose with sodium. SGLT1 in the later segment takes up the remainder, and glucose exits the cell through GLUT2.
+
+Human: What happens to fluid osmolality as it passes along the loop of Henle?
+Tiny Brain: Fluid entering the loop is isotonic at about 300 mOsm/kg and becomes concentrated up to about 1200 mOsm/kg at the hairpin of the descending limb. The ascending limb pumps out salt without water, so fluid leaving it is hypotonic at about 100 mOsm/kg.
+
+Human: Why is the thick ascending limb called the diluting segment?
+Tiny Brain: The thick ascending limb reabsorbs sodium, potassium and chloride through NKCC2 but is impermeable to water. Salt leaves while water stays, so the tubular fluid becomes dilute.
+
+Human: What role does urea recycling play in concentrating urine?
+Tiny Brain: ADH increases urea permeability of the inner medullary collecting duct through UT-A1 transporters, so urea diffuses into the medulla. Urea contributes about half of the inner medullary osmolality, which helps draw water out of the collecting duct.
+
+Human: Why do the vasa recta not wash out the medullary gradient?
+Tiny Brain: The vasa recta form hairpin loops that act as countercurrent exchangers, with solutes entering descending vessels and leaving ascending ones. Their blood flow is also low, so the gradient built by the loop of Henle is preserved.
+
+Human: How does ADH make the collecting duct permeable to water?
+Tiny Brain: ADH binds V2 receptors on principal cells, raising cAMP and activating protein kinase A. This inserts aquaporin-2 channels into the luminal membrane, and water leaves through aquaporin-3 and 4 on the basolateral side.
+
+Human: How does a water deprivation test distinguish central from nephrogenic diabetes insipidus?
+Tiny Brain: In both types urine stays dilute despite water deprivation. After giving desmopressin, urine osmolality rises sharply in central diabetes insipidus but changes little in nephrogenic diabetes insipidus because the kidney cannot respond to ADH.
+
+Human: What is SIADH and what are its biochemical findings?
+Tiny Brain: SIADH is excess ADH release, often due to small cell lung cancer, CNS disease or drugs, causing water retention. It gives hyponatraemia with low plasma osmolality, inappropriately concentrated urine and urine sodium usually above 30 mmol/L in a euvolaemic patient.
+
+Human: Why must chronic hyponatraemia be corrected slowly?
+Tiny Brain: Brain cells adapt to chronic hyponatraemia by losing osmolytes, so rapid correction shrinks them. This can cause osmotic demyelination syndrome, so sodium is usually raised by no more than about 8 to 10 mmol/L in 24 hours.
+
+Human: What is free water clearance and what does a negative value mean?
+Tiny Brain: Free water clearance is urine flow minus osmolar clearance and shows how much solute-free water the kidney excretes. A negative value means the kidney is conserving water and producing concentrated urine, as under ADH action.
+
+Human: What are the main stimuli for renin release from juxtaglomerular cells?
+Tiny Brain: Renin is released when renal perfusion pressure falls, when sympathetic nerves act on beta1 receptors, and when the macula densa senses low sodium chloride. Angiotensin II and high blood pressure inhibit renin release.
+
+Human: What are the actions of angiotensin II apart from vasoconstriction?
+Tiny Brain: Angiotensin II stimulates aldosterone release, increases proximal tubule sodium reabsorption, causes thirst and ADH release, and constricts the efferent arteriole. It also promotes cardiac and vascular remodelling, which is why blocking it helps in heart failure.
+
+Human: How does aldosterone act on the principal cells of the collecting duct?
+Tiny Brain: Aldosterone binds intracellular mineralocorticoid receptors and increases ENaC sodium channels, ROMK potassium channels and the basolateral Na-K ATPase. Sodium reabsorption creates a negative lumen, which drives potassium and hydrogen ion secretion.
+
+Human: Why does primary hyperaldosteronism cause hypertension with hypokalaemia but little oedema?
+Tiny Brain: Excess aldosterone causes sodium and water retention and potassium loss, giving hypertension and hypokalaemia. After a few days, raised pressure and ANP cause pressure natriuresis, called aldosterone escape, so marked oedema does not develop.
+
+Human: What does atrial natriuretic peptide do to the kidney?
+Tiny Brain: ANP is released when the atria are stretched by volume overload. It dilates the afferent arteriole to increase GFR, inhibits sodium reabsorption in the collecting duct and suppresses renin and aldosterone, causing natriuresis.
+
+Human: Where is ACE located and why are ACE inhibitors linked with angioedema?
+Tiny Brain: ACE is present mainly on the endothelium of lung capillaries and converts angiotensin I to angiotensin II. ACE also breaks down bradykinin, so ACE inhibitors raise bradykinin, which can cause dry cough and angioedema.
+
+Human: How is potassium handled along the nephron?
+Tiny Brain: About 65 percent of filtered potassium is reabsorbed in the proximal tubule and 25 percent in the thick ascending limb. Fine control occurs in the collecting duct, where principal cells secrete potassium under aldosterone and intercalated cells reabsorb it in deficiency.
+
+Human: How does the kidney generate new bicarbonate during acidosis?
+Tiny Brain: Proximal tubule cells metabolise glutamine to ammonium and new bicarbonate, which returns to the blood. The ammonium is excreted, and hydrogen ions are also secreted with phosphate as titratable acid, each step adding a new bicarbonate.
+
+Human: What is the Henderson-Hasselbalch equation for blood pH?
+Tiny Brain: pH equals 6.1 plus the log of bicarbonate divided by 0.03 times PaCO2. With bicarbonate of 24 mmol/L and PaCO2 of 40 mm Hg the ratio is 20 to 1, giving a pH of 7.4.
+
+Human: What is Winter formula and how is it used in metabolic acidosis?
+Tiny Brain: Winter formula predicts the expected PaCO2 as 1.5 times bicarbonate plus 8, plus or minus 2. If measured PaCO2 is higher than predicted there is an added respiratory acidosis, and if lower there is an added respiratory alkalosis.
+
+Human: How much does bicarbonate rise in acute versus chronic respiratory acidosis?
+Tiny Brain: In acute respiratory acidosis, bicarbonate rises about 1 mmol/L for every 10 mm Hg rise in PaCO2 due to cell buffering. In chronic respiratory acidosis, renal compensation raises bicarbonate about 3.5 to 4 mmol/L per 10 mm Hg.
+
+Human: What are common causes of high anion gap metabolic acidosis?
+Tiny Brain: High anion gap acidosis comes from added acids such as lactic acid, ketoacids, uraemia, and poisoning with methanol, ethylene glycol or salicylates. The mnemonic MUDPILES helps recall these causes.
+
+Human: What causes normal anion gap metabolic acidosis?
+Tiny Brain: Normal anion gap or hyperchloraemic acidosis results from loss of bicarbonate, as in diarrhoea, or failure of renal acid excretion, as in renal tubular acidosis. Large volumes of normal saline can also cause it.
+
+Human: What is the delta ratio used for in acid-base analysis?
+Tiny Brain: The delta ratio compares the rise in anion gap with the fall in bicarbonate. A value between 1 and 2 suggests pure high anion gap acidosis, below 1 suggests an added normal gap acidosis, and above 2 suggests an added metabolic alkalosis.
+
+Human: Why does prolonged vomiting cause hypokalaemic metabolic alkalosis?
+Tiny Brain: Vomiting loses hydrochloric acid, raising bicarbonate, and the volume loss activates aldosterone. Aldosterone increases potassium and hydrogen excretion, and low chloride keeps bicarbonate high, so the urine paradoxically becomes acidic.
+
+Human: How do the three types of renal tubular acidosis differ?
+Tiny Brain: Type 1 distal RTA cannot secrete hydrogen ions, so urine pH stays above 5.5 with hypokalaemia and stones. Type 2 proximal RTA fails to reabsorb bicarbonate, and type 4 is due to low aldosterone action and causes hyperkalaemia.
+
+Human: Why does hyperkalaemia occur in metabolic acidosis?
+Tiny Brain: In acidosis, excess hydrogen ions enter cells in exchange for potassium leaving the cells. Plasma potassium rises, roughly by 0.6 mmol/L for every 0.1 fall in pH in inorganic acidosis.
+
+Human: How is functional residual capacity calculated and what determines it?
+Tiny Brain: Functional residual capacity equals expiratory reserve volume plus residual volume, about 2.3 to 2.5 L in an adult. It is the volume where the inward recoil of the lung exactly balances the outward recoil of the chest wall.
+
+Human: Why can residual volume and FRC not be measured with simple spirometry?
+Tiny Brain: Spirometry only measures air that moves in and out, and residual volume never leaves the lungs. FRC and residual volume are measured by helium dilution, nitrogen washout or body plethysmography.
+
+Human: How does total lung capacity change in COPD compared with pulmonary fibrosis?
+Tiny Brain: In COPD air trapping raises residual volume and total lung capacity, giving hyperinflation. In pulmonary fibrosis stiff lungs reduce total lung capacity, vital capacity and residual volume.
+
+Human: What is lung compliance and what is its normal value?
+Tiny Brain: Compliance is the change in lung volume per unit change in transpulmonary pressure, about 200 mL per cm H2O for both lungs together. High compliance means the lung is easy to inflate.
+
+Human: Why is lung compliance increased in emphysema and decreased in fibrosis?
+Tiny Brain: Emphysema destroys elastic fibres in alveolar walls, so the lung inflates easily but recoils poorly. Fibrosis lays down stiff collagen, so the lung needs more pressure to expand.
+
+Human: What is the hysteresis of the lung pressure-volume curve and what causes it?
+Tiny Brain: Hysteresis means the inflation and deflation curves of the lung differ, with more pressure needed to inflate than to keep it inflated. It is due mainly to surface tension and the behaviour of surfactant at the air-liquid interface.
+
+Human: How does surfactant stabilise alveoli of different sizes according to Laplace law?
+Tiny Brain: By Laplace law, pressure equals twice surface tension divided by radius, so small alveoli would collapse into large ones. Surfactant lowers surface tension more in small alveoli because its molecules become concentrated, which equalises pressures and prevents collapse.
+
+Human: What is the main component of surfactant and when does fetal production begin?
+Tiny Brain: The main component is dipalmitoyl phosphatidylcholine, also called lecithin, made by type 2 pneumocytes. Production begins around 24 weeks and becomes adequate after about 35 weeks, and a lecithin to sphingomyelin ratio above 2 suggests lung maturity.
+
+Human: Why are antenatal corticosteroids given to mothers in preterm labour?
+Tiny Brain: Corticosteroids like betamethasone speed up maturation of type 2 pneumocytes and surfactant production in the fetal lung. This lowers the risk of neonatal respiratory distress syndrome and intraventricular haemorrhage.
+
+Human: What is airway resistance and where is it highest in the respiratory tree?
+Tiny Brain: Airway resistance is greatest in the medium-sized bronchi, not the smallest airways. Small airways are so many in parallel that their combined resistance is low.
+
+Human: Why does forced expiration cause dynamic airway compression in COPD?
+Tiny Brain: During forced expiration, pleural pressure becomes positive and squeezes the airways. In COPD, loss of elastic recoil moves the equal pressure point toward smaller airways without cartilage, so they collapse early and trap air.
+
+Human: What is the normal V/Q ratio and how does it differ between lung apex and base?
+Tiny Brain: The average V/Q ratio is about 0.8. At the apex it is about 3 because blood flow is very low, and at the base it is about 0.6 because blood flow rises more than ventilation.
+
+Human: What happens to blood gases in a region with a V/Q ratio of zero compared with infinity?
+Tiny Brain: A V/Q of zero is a shunt, so blood leaving has the gas composition of mixed venous blood. A V/Q of infinity is dead space, so the alveolar gas resembles inspired air because no blood takes oxygen away.
+
+Human: Why does breathing 100 percent oxygen fail to correct hypoxaemia due to a true shunt?
+Tiny Brain: Shunted blood never contacts ventilated alveoli, so extra inspired oxygen cannot reach it. Blood passing normal alveoli is already nearly saturated, so mixing with shunted blood still leaves low arterial PO2.
+
+Human: How is the alveolar gas equation used to find the A-a gradient?
+Tiny Brain: Alveolar PO2 equals FiO2 times (760 minus 47) minus PaCO2 divided by 0.8, which on room air is about 150 minus 50, or 100 mm Hg. Subtracting arterial PO2 gives the A-a gradient, normally below about 10 to 15 mm Hg in young adults.
+
+Human: Which causes of hypoxaemia have a normal A-a gradient?
+Tiny Brain: Hypoventilation and breathing air at high altitude give hypoxaemia with a normal A-a gradient because the lung itself exchanges gas normally. V/Q mismatch, shunt and diffusion defects widen the gradient.
+
+Human: Why is the oxygen dissociation curve sigmoid shaped?
+Tiny Brain: Haemoglobin shows cooperative binding, so once one oxygen binds the molecule shifts from the tense to the relaxed form and binds the next oxygen more easily. This gives a steep middle part for unloading in tissues and a flat top that protects loading in the lungs.
+
+Human: What is P50 of haemoglobin and what does a raised P50 mean?
+Tiny Brain: P50 is the PO2 at which haemoglobin is 50 percent saturated, normally about 26 to 27 mm Hg. A raised P50 means the curve has shifted right and haemoglobin releases oxygen more readily.
+
+Human: How does 2,3-BPG shift the oxygen curve and when does it increase?
+Tiny Brain: 2,3-BPG binds deoxyhaemoglobin and stabilises the tense form, shifting the curve to the right. It increases in chronic hypoxia, high altitude, anaemia and exercise, and fetal haemoglobin binds it poorly.
+
+Human: Why does stored bank blood deliver oxygen poorly right after transfusion?
+Tiny Brain: Stored red cells lose 2,3-BPG over days, shifting their dissociation curve to the left. They hold oxygen tightly until 2,3-BPG is regenerated over about a day in the recipient.
+
+Human: How does carbon monoxide shift the oxygen dissociation curve?
+Tiny Brain: CO binds haemoglobin about 240 times more strongly than oxygen and lowers oxygen content. It also shifts the curve of the remaining haemoglobin to the left, so oxygen is released less easily to tissues.
+
+Human: How much oxygen is carried by haemoglobin and how much is dissolved in plasma?
+Tiny Brain: Each gram of haemoglobin carries about 1.34 mL of oxygen when fully saturated, so 15 g/dL carries about 20 mL per 100 mL of blood. Dissolved oxygen is only 0.003 mL per mm Hg per 100 mL, about 0.3 mL at a PO2 of 100.
+
+Human: In what three forms is carbon dioxide carried in blood and in what proportions?
+Tiny Brain: About 70 percent of CO2 travels as bicarbonate, 20 to 23 percent as carbamino compounds mainly with haemoglobin, and 7 to 10 percent dissolved. Carbonic anhydrase in red cells makes bicarbonate formation rapid.
+
+Human: Why is the CO2 dissociation curve almost linear unlike the oxygen curve?
+Tiny Brain: CO2 content rises nearly in proportion to PCO2 over the physiological range because bicarbonate formation does not saturate. This makes CO2 content far more sensitive to ventilation changes than oxygen content.
+
+Human: Which brainstem centres control the rhythm of breathing?
+Tiny Brain: The pre-Botzinger complex in the ventral medulla generates the basic rhythm, with the dorsal respiratory group driving inspiration. The pontine pneumotaxic centre limits inspiration, and the apneustic centre prolongs it.
+
+Human: Why do central chemoreceptors respond to PaCO2 but not directly to blood hydrogen ions?
+Tiny Brain: Hydrogen ions cross the blood-brain barrier poorly, while CO2 diffuses easily into CSF. In CSF, CO2 forms carbonic acid and hydrogen ions that stimulate the medullary chemoreceptors.
+
+Human: Why can high-flow oxygen worsen hypercapnia in some COPD patients?
+Tiny Brain: High oxygen releases hypoxic pulmonary vasoconstriction, worsening V/Q mismatch, and the Haldane effect releases CO2 from haemoglobin. Reduced hypoxic drive plays a smaller role, so oxygen is titrated to a saturation of about 88 to 92 percent.
+
+Human: What is the Hering-Breuer inflation reflex?
+Tiny Brain: Stretch receptors in the airway smooth muscle send signals through the vagus when the lungs inflate a lot. This stops inspiration early, and in adults it mainly acts at large tidal volumes such as during exercise.
+
+Human: How does the body acclimatise to high altitude?
+Tiny Brain: Low PO2 stimulates peripheral chemoreceptors, causing hyperventilation and respiratory alkalosis, which the kidney corrects by excreting bicarbonate. Over weeks, erythropoietin raises haemoglobin, 2,3-BPG increases and capillary density rises.
+
+Human: Why is acetazolamide used to prevent acute mountain sickness?
+Tiny Brain: Acetazolamide inhibits carbonic anhydrase in the kidney, causing bicarbonate loss and a mild metabolic acidosis. This acidosis stimulates breathing and speeds acclimatisation to low oxygen.
+
+Human: What is periodic Cheyne-Stokes breathing and when is it seen?
+Tiny Brain: Cheyne-Stokes breathing is a cycle of gradually increasing then decreasing breaths followed by apnoea. It occurs in heart failure due to slow circulation time and in brain damage that increases chemoreceptor sensitivity.
+
+Human: What are the physiological changes in breathing during moderate exercise?
+Tiny Brain: Ventilation rises in proportion to oxygen use, so arterial PO2, PCO2 and pH stay nearly normal in moderate exercise. Neural signals from the motor cortex and joint receptors drive much of this rise rather than changes in blood gases.
+
+Human: What is the ventilatory or lactate threshold in exercise?
+Tiny Brain: It is the exercise intensity above which lactate builds up faster than it is cleared, usually at 50 to 70 percent of VO2 max. Buffering of lactic acid releases extra CO2, so ventilation rises out of proportion to oxygen consumption.
+
+Human: What is VO2 max and what limits it in a healthy person?
+Tiny Brain: VO2 max is the highest rate of oxygen use during maximal exercise, around 35 to 45 mL/kg/min in untrained young adults. It is limited mainly by maximal cardiac output, not by lung ventilation.
+
+Human: What cardiovascular adaptations occur with endurance training?
+Tiny Brain: Endurance training enlarges the left ventricle cavity and increases stroke volume, so resting heart rate falls, sometimes below 50 per minute. Muscle capillaries and mitochondria increase, raising oxygen extraction and VO2 max.
+
+Human: How is blood flow redistributed during heavy exercise?
+Tiny Brain: Sympathetic vasoconstriction reduces flow to the gut, kidney and inactive muscle. Local metabolites like adenosine, potassium, CO2 and lactate dilate arterioles in active muscle, which may receive over 80 percent of cardiac output.
+
+Human: How does the hypothalamus control the anterior pituitary compared with the posterior pituitary?
+Tiny Brain: The hypothalamus controls the anterior pituitary through releasing hormones carried in the hypophyseal portal veins. The posterior pituitary is neural tissue that stores ADH and oxytocin made in supraoptic and paraventricular nuclei and transported down axons.
+
+Human: Why is prolactin the only anterior pituitary hormone that rises after pituitary stalk section?
+Tiny Brain: Prolactin is mainly under inhibitory control by dopamine from the hypothalamus. Cutting the stalk removes dopamine, so prolactin rises while other anterior pituitary hormones fall.
+
+Human: Why do dopamine antagonists like haloperidol cause galactorrhoea?
+Tiny Brain: Dopamine acting on D2 receptors of lactotrophs suppresses prolactin release. Blocking these receptors raises prolactin, which can cause galactorrhoea, amenorrhoea and reduced libido.
+
+Human: How does somatostatin regulate growth hormone and what mediates GH effects on growth?
+Tiny Brain: Somatostatin from the hypothalamus inhibits GH release, while GHRH and ghrelin stimulate it. Most growth effects are mediated by IGF-1 made in the liver, which also gives negative feedback to the pituitary.
+
+Human: Why is GH secretion suppression with oral glucose used to diagnose acromegaly?
+Tiny Brain: Normally a 75 g glucose load suppresses GH to very low levels. In acromegaly the tumour secretes GH autonomously, so GH fails to suppress, and IGF-1 is also raised.
+
+Human: What are the steps in thyroid hormone synthesis?
+Tiny Brain: Iodide is trapped by the sodium-iodide symporter, oxidised by thyroid peroxidase and attached to tyrosine on thyroglobulin to form MIT and DIT. Coupling of these gives T4 and T3, which are released after thyroglobulin is broken down in lysosomes.
+
+Human: Why is T3 more active than T4 and where is T4 converted to T3?
+Tiny Brain: T3 binds the nuclear thyroid receptor about 10 times more strongly than T4. Most T3 is made by peripheral deiodination of T4 by deiodinases in liver, kidney and muscle.
+
+Human: How does excess iodide physiologically shut down thyroid hormone synthesis for a few days?
+Tiny Brain: In the Wolff-Chaikoff effect, a large dose of iodide temporarily inhibits organification of iodine and thyroid hormone synthesis. This is why Lugol iodine is used before thyroid surgery and in thyroid storm, though the thyroid escapes the effect in a few days.
+
+Human: What is sick euthyroid syndrome?
+Tiny Brain: In severe illness, peripheral conversion of T4 to T3 falls and reverse T3 rises, giving low T3 with normal or low TSH. The thyroid is normal and the pattern recovers when the illness improves.
+
+Human: How do TSH and free T4 levels differ between primary and secondary hypothyroidism?
+Tiny Brain: In primary hypothyroidism the gland fails, so free T4 is low and TSH is high. In secondary hypothyroidism due to pituitary disease, both TSH and free T4 are low or TSH is inappropriately normal.
+
+Human: How does ACTH control the adrenal cortex and what is its diurnal pattern?
+Tiny Brain: ACTH binds MC2 receptors and stimulates cortisol synthesis by increasing cholesterol entry into mitochondria. Cortisol peaks in the early morning around waking and is lowest near midnight.
+
+Human: How does the dexamethasone suppression test separate the causes of Cushing syndrome?
+Tiny Brain: A low dose that fails to suppress cortisol confirms Cushing syndrome. With high dose dexamethasone, pituitary Cushing disease usually suppresses, while ectopic ACTH and adrenal tumours do not.
+
+Human: Why does Addison disease cause hyperpigmentation but secondary adrenal insufficiency does not?
+Tiny Brain: In Addison disease low cortisol removes feedback, so the pituitary makes much more POMC, which yields both ACTH and MSH. In secondary insufficiency ACTH is low, so pigmentation does not occur and aldosterone is usually preserved.
+
+Human: What is 21-hydroxylase deficiency and what are its effects?
+Tiny Brain: 21-hydroxylase deficiency is the commonest form of congenital adrenal hyperplasia, blocking cortisol and aldosterone synthesis. Precursors are diverted to androgens, causing virilisation in girls, salt wasting and raised 17-hydroxyprogesterone.
+
+Human: How does 11-beta-hydroxylase deficiency differ from 21-hydroxylase deficiency?
+Tiny Brain: Both cause virilisation due to excess androgens. In 11-beta-hydroxylase deficiency, 11-deoxycorticosterone builds up and acts as a mineralocorticoid, so patients have hypertension instead of salt wasting.
+
+Human: Why does cortisol not normally act on the mineralocorticoid receptor in the kidney?
+Tiny Brain: The enzyme 11-beta-hydroxysteroid dehydrogenase type 2 converts cortisol to inactive cortisone in the collecting duct cells. Liquorice inhibits this enzyme, so cortisol then acts like aldosterone and causes hypertension with hypokalaemia.
+
+Human: How do catecholamines get synthesised in the adrenal medulla?
+Tiny Brain: Tyrosine is converted to DOPA by tyrosine hydroxylase, the rate limiting step, then to dopamine, noradrenaline and finally adrenaline. The last step uses PNMT, which is induced by high cortisol coming from the cortex.
+
+Human: What biochemical tests confirm a phaeochromocytoma?
+Tiny Brain: Plasma free metanephrines or 24 hour urinary metanephrines are the most sensitive tests. Raised vanillylmandelic acid in urine is an older test, and imaging is done only after biochemical confirmation.
+
+Human: How does glucose trigger insulin release from beta cells?
+Tiny Brain: Glucose enters beta cells through GLUT2 and is phosphorylated by glucokinase, raising ATP. ATP closes K-ATP channels, depolarising the cell, opening calcium channels and causing insulin granule exocytosis.
+
+Human: What is the incretin effect?
+Tiny Brain: Oral glucose causes much more insulin release than the same amount given intravenously. This is because gut hormones GLP-1 and GIP are released after meals and enhance glucose-stimulated insulin secretion.
+
+Human: How does insulin signal through its receptor?
+Tiny Brain: Insulin binds a receptor tyrosine kinase, which autophosphorylates and phosphorylates insulin receptor substrates. This activates PI3K and Akt, moving GLUT4 transporters to the membrane of muscle and fat cells and promoting glycogen and fat synthesis.
+
+Human: What are the main actions of glucagon on the liver?
+Tiny Brain: Glucagon acts through cAMP and protein kinase A to stimulate glycogenolysis, gluconeogenesis and ketogenesis. It has little effect on muscle because muscle lacks glucagon receptors.
+
+Human: Why does diabetic ketoacidosis occur mainly in type 1 diabetes?
+Tiny Brain: In type 1 diabetes insulin is almost absent, so lipolysis and hepatic ketogenesis run unchecked with high glucagon. In type 2 diabetes even small amounts of insulin are enough to suppress ketone formation, so hyperosmolar state is more typical.
+
+Human: Why does potassium need careful monitoring when treating DKA with insulin?
+Tiny Brain: Insulin drives potassium into cells through the Na-K ATPase, so serum potassium can fall dangerously during treatment. Total body potassium is already depleted, so potassium is added to fluids once levels are below about 5.3 mmol/L.
+
+Human: How do the counter-regulatory hormones respond to hypoglycaemia?
+Tiny Brain: As glucose falls, insulin secretion stops first, then glucagon and adrenaline rise quickly. Cortisol and growth hormone rise later and help over hours, and loss of glucagon and adrenaline responses causes hypoglycaemia unawareness in long-term diabetes.
+
+Human: How do PTH, calcitriol and calcitonin together regulate serum calcium?
+Tiny Brain: PTH raises calcium by bone resorption, distal tubule reabsorption and stimulating calcitriol, while calcitriol increases gut calcium absorption. Calcitonin from C cells lowers calcium by inhibiting osteoclasts, but its role in adults is minor.
+
+Human: Why does PTH cause phosphaturia while vitamin D raises phosphate?
+Tiny Brain: PTH reduces phosphate reabsorption in the proximal tubule by removing NaPi-IIa transporters. Calcitriol increases intestinal absorption of both calcium and phosphate, so it raises serum phosphate.
+
+Human: What is the role of FGF23 in phosphate balance?
+Tiny Brain: FGF23 is made by osteocytes when phosphate is high and causes phosphate loss in urine. It also inhibits 1-alpha-hydroxylase, lowering calcitriol, and it rises early in chronic kidney disease.
+
+Human: How do calcium, phosphate and PTH levels differ in primary and secondary hyperparathyroidism?
+Tiny Brain: Primary hyperparathyroidism shows high calcium, low phosphate and high PTH. Secondary hyperparathyroidism, often from chronic kidney disease, shows low or normal calcium, high phosphate and high PTH.
+
+Human: Why does hypoalbuminaemia make total serum calcium misleading?
+Tiny Brain: About 40 percent of serum calcium is bound to albumin, so low albumin lowers total calcium without changing ionised calcium. Corrected calcium adds 0.8 mg/dL for every 1 g/dL that albumin is below 4.
+
+Human: Why does alkalosis cause tetany even when total calcium is normal?
+Tiny Brain: In alkalosis, albumin loses hydrogen ions and binds more calcium. Ionised calcium falls, which increases nerve excitability and can cause tingling, carpopedal spasm and tetany, as seen with hyperventilation.
+
+Human: What is the role of magnesium in PTH secretion?
+Tiny Brain: Severe magnesium deficiency impairs PTH release and causes PTH resistance, leading to hypocalcaemia. This hypocalcaemia does not correct until magnesium is replaced.
+
+Human: Which cells secrete gastrin, CCK, secretin, GIP and motilin?
+Tiny Brain: Gastrin comes from G cells of the gastric antrum, CCK from I cells and secretin from S cells of the duodenum and jejunum. GIP comes from K cells and motilin from M cells of the upper small intestine.
+
+Human: What stimulates and inhibits gastrin secretion?
+Tiny Brain: Gastrin release is stimulated by peptides and amino acids in the stomach, stomach distension and vagal GRP. Acid in the antrum below pH 3 inhibits gastrin through somatostatin, which forms a negative feedback loop.
+
+Human: Why does Zollinger-Ellison syndrome cause multiple and unusual peptic ulcers?
+Tiny Brain: A gastrinoma secretes gastrin without feedback, causing huge acid output. The acid causes ulcers in the distal duodenum or jejunum and diarrhoea, and the secretin test paradoxically raises gastrin further.
+
+Human: What triggers secretin release and what does it do?
+Tiny Brain: Secretin is released when acid enters the duodenum with pH below about 4.5. It stimulates bicarbonate-rich pancreatic and biliary secretion to neutralise the acid and inhibits gastric acid secretion.
+
+Human: What is the role of ghrelin and leptin in appetite control?
+Tiny Brain: Ghrelin from the stomach rises before meals and stimulates hunger through the hypothalamic arcuate nucleus. Leptin from fat tissue signals energy stores and suppresses appetite, and leptin resistance is common in obesity.
+
+Human: How does VIP-secreting tumour cause watery diarrhoea?
+Tiny Brain: VIPoma releases vasoactive intestinal peptide, which raises cAMP in intestinal cells and drives chloride and water secretion. This causes watery diarrhoea, hypokalaemia and achlorhydria, called WDHA syndrome.
+
+Human: What is the pathway of the knee jerk stretch reflex and which spinal segments does it test?
+Tiny Brain: Tapping the patellar tendon stretches muscle spindles in the quadriceps, and Ia afferents synapse directly on alpha motor neurons, making it monosynaptic. It tests the femoral nerve and spinal segments L2 to L4, mainly L4.
+
+Human: What is reciprocal inhibition in spinal reflexes?
+Tiny Brain: When a muscle is reflexly contracted, Ia afferents also excite inhibitory interneurons that relax the opposing muscle. This lets a joint move smoothly, for example the hamstrings relax during the knee jerk.
+
+Human: What is the role of gamma motor neurons in muscle tone?
+Tiny Brain: Gamma motor neurons contract the ends of intrafusal fibres, keeping muscle spindles taut and sensitive during muscle shortening. Increased gamma drive after upper motor neuron lesions contributes to spasticity and brisk reflexes.
+
+Human: What is the crossed extensor reflex?
+Tiny Brain: When a painful stimulus causes withdrawal flexion of one leg, the opposite leg extends to support body weight. It is a polysynaptic reflex involving interneurons that cross the spinal cord.
+
+Human: What is clasp-knife spasticity and what causes the sudden release?
+Tiny Brain: In upper motor neuron lesions, passive stretch meets high resistance that suddenly gives way. The release was classically attributed to Golgi tendon organ inhibition, though other muscle receptors also contribute.
+
+Human: How does lead pipe rigidity differ from spasticity?
+Tiny Brain: Lead pipe rigidity in Parkinson disease gives uniform resistance throughout the range of movement, independent of speed. Spasticity is velocity dependent and affects mainly antigravity muscles, as in stroke.
+
+Human: What is spinal shock after acute cord injury?
+Tiny Brain: Immediately after cord transection, all reflexes below the lesion are lost and muscles are flaccid for days to weeks. Reflexes then return and become exaggerated with spasticity and a positive Babinski sign.
+
+Human: What is decerebrate versus decorticate posturing?
+Tiny Brain: Decorticate posture shows flexed arms and extended legs, indicating a lesion above the red nucleus. Decerebrate posture shows extended arms and legs, indicating a brainstem lesion below the red nucleus and a worse prognosis.
+
+Human: What are the physiological features of REM sleep?
+Tiny Brain: REM sleep shows a low voltage fast EEG like wakefulness, rapid eye movements, vivid dreams and loss of muscle tone except the diaphragm and eye muscles. It makes up about 20 to 25 percent of adult sleep and comes in longer bouts toward morning.
+
+Human: Which neurotransmitters control the sleep-wake cycle?
+Tiny Brain: Wakefulness is maintained by orexin from the lateral hypothalamus along with noradrenaline, serotonin, histamine and acetylcholine. The ventrolateral preoptic nucleus releases GABA to promote sleep, and the suprachiasmatic nucleus with melatonin sets the circadian timing.
+
+Human: What causes narcolepsy and what are its features?
+Tiny Brain: Narcolepsy type 1 is caused by loss of orexin neurons in the hypothalamus. It causes excessive daytime sleepiness, cataplexy, sleep paralysis and early onset of REM sleep.
+
+Human: In which sleep stage do sleepwalking and night terrors occur?
+Tiny Brain: Sleepwalking, night terrors and bedwetting occur during deep slow wave sleep, stage N3. Nightmares instead occur in REM sleep and are usually remembered.
+
+Human: How does the hypothalamus regulate body temperature?
+Tiny Brain: The preoptic anterior hypothalamus senses blood temperature and triggers heat loss by sweating and skin vasodilation. The posterior hypothalamus drives heat conservation and production by vasoconstriction, shivering and raised metabolism.
+
+Human: How do pyrogens raise the body temperature set point in fever?
+Tiny Brain: Pyrogens like IL-1, IL-6 and TNF-alpha induce COX-2 in the hypothalamus, producing prostaglandin E2. PGE2 raises the set point, so the body shivers and vasoconstricts until the new temperature is reached, and NSAIDs reduce fever by blocking this step.
+
+Human: How is heat stroke different from fever?
+Tiny Brain: In fever the hypothalamic set point is raised but thermoregulation still works. In heat stroke the set point is normal but heat gain overwhelms heat loss, core temperature exceeds about 40 C with CNS dysfunction, and antipyretics do not help.
+
+Human: What is brown fat and how does it produce heat in newborns?
+Tiny Brain: Brown fat has many mitochondria containing thermogenin, also called UCP1. Sympathetic stimulation activates UCP1, which lets protons leak back across the inner membrane, producing heat instead of ATP.
+
+Human: What are the four main mechanisms of heat loss from the body?
+Tiny Brain: Heat is lost by radiation, conduction, convection and evaporation. At rest radiation accounts for about 60 percent, but when air temperature exceeds skin temperature, evaporation of sweat becomes the only way to lose heat.
+
+Human: What is malignant hyperthermia?
+Tiny Brain: Malignant hyperthermia is an inherited defect in the ryanodine receptor RYR1 of skeletal muscle. Halothane or succinylcholine trigger massive calcium release, causing rigidity, hypercarbia and high fever, and it is treated with dantrolene.
+
+Human: What is the difference between EPSP and IPSP at a synapse?
+Tiny Brain: An excitatory postsynaptic potential is a small depolarisation, usually due to sodium entry through glutamate receptors. An inhibitory postsynaptic potential is a hyperpolarisation due to chloride entry or potassium exit, as with GABA or glycine.
+
+Human: Why does strychnine cause convulsions while tetanus toxin causes spasms?
+Tiny Brain: Strychnine blocks glycine receptors on spinal motor neurons, removing inhibition. Tetanus toxin blocks release of glycine and GABA from Renshaw and other inhibitory interneurons, so muscles contract continuously.
+
+Human: How is glycolysis regulated at phosphofructokinase-1?
+Tiny Brain: PFK-1 is activated by AMP and fructose 2,6-bisphosphate and inhibited by ATP and citrate. Insulin raises fructose 2,6-bisphosphate in the liver, speeding glycolysis, while glucagon lowers it.
+
+Human: How do hexokinase and glucokinase differ?
+Tiny Brain: Hexokinase is found in most tissues, has a low Km and is inhibited by glucose 6-phosphate. Glucokinase in liver and beta cells has a high Km, is not inhibited by its product and is induced by insulin, so it works when glucose is high.
+
+Human: Why is 2,3-BPG formation called the Rapoport-Luebering shunt?
+Tiny Brain: In red cells, 1,3-bisphosphoglycerate is converted to 2,3-BPG instead of making ATP at the phosphoglycerate kinase step. This shunt sacrifices one ATP per triose but supplies 2,3-BPG to regulate oxygen release.
+
+Human: Why does arsenic poisoning reduce ATP yield from glycolysis?
+Tiny Brain: Arsenate replaces phosphate at the glyceraldehyde 3-phosphate dehydrogenase step, forming an unstable compound that breaks down without making ATP. Arsenite also inhibits lipoic acid containing enzymes like pyruvate dehydrogenase.
+
+Human: How is pyruvate dehydrogenase regulated?
+Tiny Brain: PDH is inhibited by its products acetyl CoA and NADH and by phosphorylation through PDH kinase. Insulin and high calcium activate PDH phosphatase, switching the enzyme on.
+
+Human: What are the clinical features of pyruvate dehydrogenase deficiency?
+Tiny Brain: PDH deficiency causes congenital lactic acidosis and neurological problems because pyruvate is converted to lactate instead. A ketogenic diet is used because ketones bypass the block and supply acetyl CoA.
+
+Human: Which steps of the TCA cycle produce NADH, FADH2 and GTP?
+Tiny Brain: NADH is formed by isocitrate dehydrogenase, alpha-ketoglutarate dehydrogenase and malate dehydrogenase. FADH2 is formed by succinate dehydrogenase, and GTP by succinyl CoA synthetase.
+
+Human: Why is the TCA cycle called amphibolic?
+Tiny Brain: The TCA cycle breaks down acetyl CoA for energy and also supplies intermediates for synthesis, such as citrate for fatty acids, oxaloacetate for glucose and succinyl CoA for heme. Anaplerotic reactions like pyruvate carboxylase refill these intermediates.
+
+Human: What is the modern ATP yield per NADH and FADH2 in oxidative phosphorylation?
+Tiny Brain: Based on proton counts, each NADH yields about 2.5 ATP and each FADH2 about 1.5 ATP. One glucose therefore gives about 30 to 32 ATP, compared with the older textbook value of 36 to 38.
+
+Human: Which complex of the electron transport chain does not pump protons?
+Tiny Brain: Complex II, succinate dehydrogenase, transfers electrons from FADH2 to coenzyme Q without pumping protons. This is why FADH2 yields less ATP than NADH.
+
+Human: Which poisons inhibit each complex of the electron transport chain?
+Tiny Brain: Rotenone and amytal inhibit complex I, antimycin A inhibits complex III, and cyanide, carbon monoxide and azide inhibit complex IV. Oligomycin blocks ATP synthase directly.
+
+Human: Why does cyanide poisoning cause lactic acidosis with high venous oxygen?
+Tiny Brain: Cyanide blocks cytochrome oxidase, so cells cannot use oxygen and switch to anaerobic glycolysis. Venous blood stays bright red with high oxygen and lactate rises, and hydroxocobalamin or sodium nitrite with thiosulfate are antidotes.
+
+Human: What is the role of the malate-aspartate and glycerol phosphate shuttles?
+Tiny Brain: The inner mitochondrial membrane is impermeable to NADH, so shuttles carry its electrons into mitochondria. The malate-aspartate shuttle in liver and heart gives 2.5 ATP per NADH, while the glycerol phosphate shuttle in muscle and brain gives 1.5.
+
+Human: Which four enzymes are unique to gluconeogenesis?
+Tiny Brain: Pyruvate carboxylase, PEP carboxykinase, fructose 1,6-bisphosphatase and glucose 6-phosphatase bypass the irreversible steps of glycolysis. Glucose 6-phosphatase is present in liver and kidney but absent in muscle.
+
+Human: Why can muscle glycogen not raise blood glucose directly?
+Tiny Brain: Muscle lacks glucose 6-phosphatase, so it cannot release free glucose. Muscle glycogen is used for its own glycolysis, while the liver maintains blood glucose.
+
+Human: Why cannot even chain fatty acids be converted to glucose in humans?
+Tiny Brain: Beta oxidation of even chain fatty acids gives acetyl CoA, and the PDH reaction is irreversible. Both carbons of acetyl CoA are lost as CO2 in the TCA cycle, so there is no net oxaloacetate gain, though glycerol and odd chain propionyl CoA can form glucose.
+
+Human: Why does alcohol intake cause fasting hypoglycaemia?
+Tiny Brain: Alcohol metabolism raises the NADH to NAD ratio in the liver. This converts pyruvate to lactate and oxaloacetate to malate, starving gluconeogenesis of substrates, so hypoglycaemia occurs once glycogen is used up.
+
+Human: How do glycogen synthase and glycogen phosphorylase respond to insulin and glucagon?
+Tiny Brain: Glucagon and adrenaline activate protein kinase A, which phosphorylates and activates phosphorylase while inactivating glycogen synthase. Insulin activates protein phosphatase 1, which reverses these changes and promotes glycogen storage.
+
+Human: What is Pompe disease and why does it affect the heart?
+Tiny Brain: Pompe disease, type II glycogen storage disease, is a deficiency of lysosomal acid alpha-glucosidase. Glycogen builds up in lysosomes of heart and muscle, causing cardiomegaly and hypotonia in infants, and it is treated with enzyme replacement.
+
+Human: What are Cori disease and Andersen disease?
+Tiny Brain: Cori disease, type III, is a debranching enzyme deficiency with hepatomegaly, hypoglycaemia and abnormal short-branched glycogen. Andersen disease, type IV, is a branching enzyme deficiency that causes liver cirrhosis in early childhood.
+
+Human: Why does von Gierke disease cause hyperuricaemia and lactic acidosis?
+Tiny Brain: Glucose 6-phosphatase deficiency traps glucose 6-phosphate, which is pushed into glycolysis making lactate and into the HMP shunt making ribose for purines. Lactate also competes with urate for renal excretion, so uric acid rises.
+
+Human: What is the second wind phenomenon in McArdle disease?
+Tiny Brain: Patients with muscle phosphorylase deficiency get cramps early in exercise because muscle glycogen cannot be used. After a few minutes, increased blood flow brings glucose and fatty acids to muscle, so exercise becomes easier.
+
+Human: What is the rate limiting enzyme of the HMP shunt and what regulates it?
+Tiny Brain: Glucose 6-phosphate dehydrogenase is the rate limiting enzyme of the pentose phosphate pathway. It is stimulated by NADP and inhibited by NADPH, and insulin increases its synthesis.
+
+Human: Which tissues have a very active HMP shunt and why?
+Tiny Brain: Liver, adipose tissue, adrenal cortex, gonads, lactating breast and red cells have an active HMP shunt. They need NADPH for fatty acid and steroid synthesis or to keep glutathione reduced.
+
+Human: What role does transketolase play and why is it tested in thiamine deficiency?
+Tiny Brain: Transketolase is a thiamine pyrophosphate dependent enzyme of the non-oxidative HMP shunt. Low red cell transketolase activity that rises after adding thiamine confirms vitamin B1 deficiency.
+
+Human: Why does fructose cause severe hypoglycaemia in hereditary fructose intolerance?
+Tiny Brain: Deficiency of aldolase B traps fructose 1-phosphate in the liver, using up phosphate and ATP. This inhibits glycogenolysis and gluconeogenesis, causing hypoglycaemia, vomiting and liver damage after eating fruit or sucrose.
+
+Human: Why is essential fructosuria harmless?
+Tiny Brain: Essential fructosuria is due to fructokinase deficiency, so fructose is not phosphorylated and is passed in urine. No toxic metabolite accumulates, so it causes no symptoms.
+
+Human: How does sorbitol accumulation cause diabetic complications?
+Tiny Brain: In high glucose, aldose reductase converts glucose to sorbitol in lens, nerves and retina, which lack enough sorbitol dehydrogenase. Sorbitol draws in water and uses up NADPH, contributing to cataract, neuropathy and retinopathy.
+
+Human: What is the role of malonyl CoA in controlling fatty acid oxidation?
+Tiny Brain: Malonyl CoA, the first product of fatty acid synthesis, inhibits carnitine palmitoyltransferase I. This prevents newly made fatty acids from entering mitochondria to be oxidised, so synthesis and breakdown do not run together.
+
+Human: How do insulin and glucagon regulate acetyl CoA carboxylase?
+Tiny Brain: Insulin dephosphorylates and activates acetyl CoA carboxylase, and citrate activates it allosterically. Glucagon and AMP kinase phosphorylate and inactivate it, while long chain acyl CoA inhibits it.
+
+Human: What is MCAD deficiency and why is fasting dangerous in it?
+Tiny Brain: Medium chain acyl CoA dehydrogenase deficiency blocks beta oxidation of medium chain fatty acids. During fasting, patients cannot make enough ketones, giving hypoketotic hypoglycaemia that can cause sudden death in infants.
+
+Human: How are odd chain fatty acids metabolised and which vitamin is needed?
+Tiny Brain: Odd chain fatty acids yield propionyl CoA, which is carboxylated by a biotin dependent enzyme to methylmalonyl CoA. Methylmalonyl CoA mutase then needs vitamin B12 to form succinyl CoA, so B12 deficiency raises methylmalonic acid.
+
+Human: Where are very long chain fatty acids oxidised and what disease affects this?
+Tiny Brain: Very long chain fatty acids are oxidised in peroxisomes. In X-linked adrenoleukodystrophy and Zellweger syndrome they accumulate, damaging myelin and the adrenal glands.
+
+Human: Why can the liver make ketone bodies but not use them?
+Tiny Brain: The liver lacks thiophorase, succinyl CoA acetoacetate transferase, which activates acetoacetate. Ketones are therefore exported to brain, heart and muscle, which have the enzyme.
+
+Human: What is the rate limiting enzyme of ketogenesis?
+Tiny Brain: HMG CoA synthase in liver mitochondria is the rate limiting enzyme of ketone body formation. HMG CoA lyase then releases acetoacetate, which is reduced to beta-hydroxybutyrate.
+
+Human: Why can the urine dipstick underestimate ketosis in DKA?
+Tiny Brain: The nitroprusside dipstick detects acetoacetate and acetone but not beta-hydroxybutyrate. In DKA the high NADH level shifts ketones toward beta-hydroxybutyrate, so blood beta-hydroxybutyrate measurement is more reliable.
+
+Human: What are the functions of apolipoproteins B-48, B-100, C-II and E?
+Tiny Brain: Apo B-48 is needed to secrete chylomicrons from the gut, and apo B-100 forms VLDL and binds the LDL receptor. Apo C-II activates lipoprotein lipase, and apo E mediates uptake of remnants by the liver.
+
+Human: How does lipoprotein lipase deficiency present?
+Tiny Brain: Lipoprotein lipase or apo C-II deficiency causes type I hyperlipoproteinaemia with very high chylomicrons and triglycerides. Children develop eruptive xanthomas, lipaemia retinalis and recurrent acute pancreatitis.
+
+Human: What is reverse cholesterol transport and which enzyme does HDL use?
+Tiny Brain: HDL collects excess cholesterol from tissues and returns it to the liver for bile excretion. LCAT, activated by apo A-I, esterifies cholesterol on HDL, and CETP transfers cholesteryl esters to VLDL and LDL.
+
+Human: Why is lipoprotein(a) considered atherogenic?
+Tiny Brain: Lipoprotein(a) is LDL attached to apo(a), which resembles plasminogen. It promotes atherosclerosis and may inhibit fibrinolysis, and its level is mainly genetic.
+
+Human: How does PCSK9 affect LDL cholesterol?
+Tiny Brain: PCSK9 binds the LDL receptor and directs it to lysosomes for destruction, reducing receptor recycling. Monoclonal antibodies against PCSK9 increase LDL receptors and lower LDL by about 50 to 60 percent.
+
+Human: How do statins upregulate LDL receptors through SREBP?
+Tiny Brain: Statins inhibit HMG CoA reductase, lowering liver cell cholesterol. Low cholesterol activates SREBP-2, which increases transcription of LDL receptors, so the liver removes more LDL from the blood.
+
+Human: What is the role of the urea cycle enzyme carbamoyl phosphate synthetase I and its activator?
+Tiny Brain: CPS I in liver mitochondria combines ammonia, bicarbonate and ATP to form carbamoyl phosphate, the rate limiting step of the urea cycle. It requires N-acetylglutamate as an essential allosteric activator, which rises after protein meals.
+
+Human: How does ornithine transcarbamylase deficiency differ from CPS I deficiency in lab tests?
+Tiny Brain: Both cause hyperammonaemia, but in OTC deficiency carbamoyl phosphate spills into pyrimidine synthesis and urinary orotic acid rises. In CPS I deficiency orotic acid is normal or low, and OTC deficiency is X-linked, the commonest urea cycle defect.
+
+Human: How do orotic aciduria and OTC deficiency differ?
+Tiny Brain: Hereditary orotic aciduria is a defect of UMP synthase causing megaloblastic anaemia that does not respond to B12 or folate, without hyperammonaemia. OTC deficiency raises orotic acid but causes hyperammonaemia and no anaemia.
+
+Human: How are urea cycle disorders treated acutely?
+Tiny Brain: Protein intake is stopped and glucose given to prevent catabolism. Sodium benzoate and phenylbutyrate provide alternative routes to excrete nitrogen, arginine is supplemented, and severe cases need haemodialysis.
+
+Human: Why is lactulose used in hepatic encephalopathy?
+Tiny Brain: Lactulose is fermented by colonic bacteria to acids that lower colonic pH. Ammonia is converted to ammonium, which is not absorbed and is lost in stools, and its laxative effect also clears nitrogen.
+
+Human: What is the role of glutamine and alanine in nitrogen transport?
+Tiny Brain: Most tissues carry ammonia to the liver and kidney as glutamine made by glutamine synthetase. Muscle also sends nitrogen as alanine in the glucose-alanine cycle, and the liver uses its carbon skeleton for gluconeogenesis.
+
+Human: Why does tetrahydrobiopterin deficiency cause a severe form of PKU?
+Tiny Brain: BH4 is the cofactor for phenylalanine hydroxylase and also for tyrosine and tryptophan hydroxylases. Its deficiency raises phenylalanine and also blocks dopamine and serotonin synthesis, so diet alone does not prevent neurological damage.
+
+Human: Why do children with untreated PKU have fair skin and a musty odour?
+Tiny Brain: High phenylalanine inhibits tyrosinase, reducing melanin, so the child has fair skin and hair. Phenylalanine is converted to phenylketones such as phenylacetate, which give a musty or mousy body odour.
+
+Human: What enzyme is deficient in alkaptonuria and why does urine darken?
+Tiny Brain: Alkaptonuria is a deficiency of homogentisate oxidase in tyrosine breakdown. Homogentisic acid is excreted and oxidises to a black pigment on standing, and it deposits in cartilage as ochronosis with arthritis.
+
+Human: What are the enzyme defect and clinical features of classical homocystinuria?
+Tiny Brain: Classical homocystinuria is a cystathionine beta-synthase deficiency that raises homocysteine and methionine. It causes downward lens dislocation, marfanoid build, intellectual disability and thrombosis, and some cases respond to pyridoxine.
+
+Human: Why are branched chain amino acids affected in maple syrup urine disease?
+Tiny Brain: Maple syrup urine disease is a defect of branched chain alpha-ketoacid dehydrogenase, which needs thiamine and other cofactors. Leucine, isoleucine and valine and their ketoacids build up, causing encephalopathy and sweet smelling urine.
+
+Human: What is Hartnup disease and why does it resemble pellagra?
+Tiny Brain: Hartnup disease is a defect in the intestinal and renal transporter for neutral amino acids, including tryptophan. Less tryptophan is available for niacin synthesis, so patients develop pellagra-like rash and ataxia, treated with nicotinamide.
+
+Human: What is cystinuria and how is it different from cystinosis?
+Tiny Brain: Cystinuria is a renal transport defect for cystine, ornithine, lysine and arginine, causing hexagonal cystine kidney stones. Cystinosis is a lysosomal transport defect where cystine crystals accumulate inside cells, damaging kidneys and eyes.
+
+Human: What is the rate limiting enzyme of heme synthesis and where does synthesis occur?
+Tiny Brain: ALA synthase, which needs pyridoxal phosphate, is the rate limiting enzyme and works in mitochondria. The middle steps occur in the cytosol, and the last steps, including iron insertion by ferrochelatase, are back in mitochondria.
+
+Human: How does lead poisoning affect heme synthesis?
+Tiny Brain: Lead inhibits ALA dehydratase and ferrochelatase, raising ALA and free protoporphyrin in red cells. This causes microcytic anaemia with basophilic stippling, abdominal colic and neuropathy.
+
+Human: Why do drugs like barbiturates trigger attacks of acute intermittent porphyria?
+Tiny Brain: These drugs induce cytochrome P450, which needs heme, so the liver increases ALA synthase. With a partial block at porphobilinogen deaminase, ALA and porphobilinogen build up and cause abdominal pain and neuropsychiatric symptoms.
+
+Human: How is acute intermittent porphyria treated?
+Tiny Brain: Attacks are treated with intravenous hemin and high glucose, which both suppress ALA synthase. Triggers like alcohol, fasting and porphyrinogenic drugs are avoided.
+
+Human: Why does porphyria cutanea tarda cause blistering but not abdominal pain?
+Tiny Brain: Porphyria cutanea tarda is a deficiency of uroporphyrinogen decarboxylase, so uroporphyrins build up in skin. These cause photosensitive blisters, but ALA and porphobilinogen are normal, so neurovisceral attacks do not occur.
+
+Human: How is heme broken down to bilirubin?
+Tiny Brain: Heme oxygenase in macrophages opens the heme ring to form biliverdin, releasing iron and carbon monoxide. Biliverdin reductase converts it to unconjugated bilirubin, which travels on albumin to the liver for conjugation with glucuronic acid.
+
+Human: How do Gilbert syndrome and Crigler-Najjar type 1 differ?
+Tiny Brain: Both involve reduced UDP-glucuronyl transferase activity and unconjugated hyperbilirubinaemia. Gilbert syndrome is a mild partial deficiency with jaundice during stress or fasting, while Crigler-Najjar type 1 is complete absence causing kernicterus in infancy.
+
+Human: What is Dubin-Johnson syndrome?
+Tiny Brain: Dubin-Johnson syndrome is a defect in the MRP2 transporter that excretes conjugated bilirubin into bile. It causes mild conjugated hyperbilirubinaemia and a black liver, while Rotor syndrome is similar without the pigment.
+
+Human: Which enzyme is the committed step of de novo purine synthesis?
+Tiny Brain: Glutamine PRPP amidotransferase catalyses the committed step, adding an amine from glutamine to PRPP. It is inhibited by the end products AMP, GMP and IMP.
+
+Human: Why does the purine salvage pathway matter clinically?
+Tiny Brain: HGPRT recycles hypoxanthine and guanine back to nucleotides using PRPP, saving energy. When HGPRT is missing, purines are broken down to uric acid and PRPP accumulates, driving excess de novo synthesis.
+
+Human: Why does adenosine deaminase deficiency cause severe combined immunodeficiency?
+Tiny Brain: ADA deficiency causes deoxyadenosine and dATP to build up in lymphocytes. dATP inhibits ribonucleotide reductase, blocking DNA synthesis, so T and B cells fail to develop.
+
+Human: How is uric acid handled by the kidney and why do most gout patients underexcrete it?
+Tiny Brain: Urate is filtered, mostly reabsorbed by URAT1 in the proximal tubule and then partly secreted, so only about 10 percent of filtered urate is excreted. About 90 percent of primary gout is due to reduced renal excretion rather than overproduction.
+
+Human: Why do thiazides and low dose aspirin raise the risk of gout?
+Tiny Brain: Thiazides cause volume depletion and compete with urate for secretion in the proximal tubule. Low dose aspirin also reduces urate secretion, so both raise serum uric acid.
+
+Human: How do gout and pseudogout crystals differ under polarised light?
+Tiny Brain: Gout shows needle-shaped monosodium urate crystals with strong negative birefringence. Pseudogout shows rhomboid calcium pyrophosphate crystals with weak positive birefringence and often chondrocalcinosis on X-ray.
+
+Human: Why can starting allopurinol during an acute gout attack worsen it?
+Tiny Brain: Any sudden change in serum urate can dissolve or shift crystals in the joint and prolong inflammation. Allopurinol is started after the attack settles, usually with colchicine or NSAID cover, but it is not stopped if already being taken.
+
+Human: How do allopurinol and febuxostat differ from probenecid in treating gout?
+Tiny Brain: Allopurinol and febuxostat inhibit xanthine oxidase and reduce uric acid production. Probenecid is a uricosuric that blocks urate reabsorption, so it is unsuitable for patients with kidney stones or overproduction.
+
+Human: Why must the dose of azathioprine be cut when given with allopurinol?
+Tiny Brain: Azathioprine is converted to 6-mercaptopurine, which is broken down by xanthine oxidase. Allopurinol blocks this enzyme, so 6-mercaptopurine accumulates and can cause severe bone marrow suppression.
+
+Human: What is tumour lysis syndrome and how is it prevented?
+Tiny Brain: After chemotherapy for bulky tumours, dying cells release potassium, phosphate and nucleic acids, causing hyperuricaemia, hyperkalaemia, hyperphosphataemia and hypocalcaemia. Prevention uses hydration with allopurinol or rasburicase, which converts uric acid to soluble allantoin.
+
+Human: How does pyrimidine synthesis differ from purine synthesis?
+Tiny Brain: In pyrimidine synthesis, the ring is built first from carbamoyl phosphate and aspartate and then attached to PRPP. In purine synthesis the ring is assembled directly on PRPP, and pyrimidine synthesis uses cytosolic CPS II.
+
+Human: Why do 5-fluorouracil and methotrexate both reduce thymidine synthesis?
+Tiny Brain: 5-fluorouracil forms a metabolite that inhibits thymidylate synthase. Methotrexate inhibits dihydrofolate reductase, so tetrahydrofolate needed by thymidylate synthase runs out, and both stop DNA synthesis.
+
+Human: How does hydroxyurea act on DNA synthesis?
+Tiny Brain: Hydroxyurea inhibits ribonucleotide reductase, the enzyme that converts ribonucleotides to deoxyribonucleotides. It is used in sickle cell disease because it also raises fetal haemoglobin.
+
+Human: What is the active coenzyme form of thiamine and which enzymes need it?
+Tiny Brain: Thiamine pyrophosphate is needed by pyruvate dehydrogenase, alpha-ketoglutarate dehydrogenase, branched chain ketoacid dehydrogenase and transketolase. Its deficiency impairs glucose use, so the brain and heart suffer first.
+
+Human: Why should thiamine be given before glucose to an alcoholic patient?
+Tiny Brain: Glucose metabolism uses up the small thiamine reserves of malnourished alcoholics. Giving glucose first can precipitate Wernicke encephalopathy with confusion, ataxia and ophthalmoplegia.
+
+Human: What does riboflavin deficiency cause and why?
+Tiny Brain: Riboflavin forms FAD and FMN used in oxidation reactions, and its deficiency causes angular stomatitis, cheilosis, glossitis and corneal vascularisation. These tissues have high turnover and depend on flavoprotein enzymes.
+
+Human: How much tryptophan is needed to make one niacin and why does carcinoid syndrome cause pellagra?
+Tiny Brain: About 60 mg of tryptophan yields 1 mg of niacin. In carcinoid syndrome, tryptophan is diverted to make serotonin, so niacin synthesis falls and pellagra can appear.
+
+Human: Why does maize-based diet with jowar cause pellagra in parts of India?
+Tiny Brain: Niacin in maize is bound and poorly available, and maize is low in tryptophan. Jowar contains excess leucine, which is thought to interfere with tryptophan to niacin conversion, linking it to pellagra in the Deccan region.
+
+Human: Which enzymes need pyridoxal phosphate and what does B6 deficiency cause?
+Tiny Brain: Pyridoxal phosphate is the coenzyme for transaminases, decarboxylases, ALA synthase and cystathionine synthase. Deficiency causes peripheral neuropathy, seizures, sideroblastic anaemia and glossitis, often due to isoniazid.
+
+Human: Which enzymes depend on biotin and what causes biotin deficiency?
+Tiny Brain: Biotin is needed for carboxylases such as pyruvate carboxylase, acetyl CoA carboxylase and propionyl CoA carboxylase. Deficiency is rare but can occur from eating many raw egg whites, because avidin binds biotin.
+
+Human: What is the folate trap in vitamin B12 deficiency?
+Tiny Brain: Methionine synthase needs B12 to convert methyl tetrahydrofolate back to tetrahydrofolate. Without B12, folate is trapped as the methyl form and DNA synthesis fails, so megaloblastic anaemia appears even with normal folate intake.
+
+Human: How do methylmalonic acid and homocysteine levels help distinguish B12 from folate deficiency?
+Tiny Brain: Both deficiencies raise homocysteine because both are needed for methionine synthase. Only B12 deficiency raises methylmalonic acid, because methylmalonyl CoA mutase needs B12 but not folate.
+
+Human: Why should folic acid alone not be given to treat undiagnosed megaloblastic anaemia?
+Tiny Brain: Folic acid can correct the anaemia of B12 deficiency but does not fix the nerve damage. The neurological disease, including subacute combined degeneration of the cord, can then progress unnoticed.
+
+Human: What role does vitamin C play in collagen synthesis?
+Tiny Brain: Vitamin C is the cofactor for prolyl and lysyl hydroxylases, which hydroxylate collagen. Without it, collagen triple helices are unstable, causing fragile vessels, perifollicular haemorrhages and poor wound healing in scurvy.
+
+Human: How does vitamin A act in vision through the rhodopsin cycle?
+Tiny Brain: 11-cis retinal binds opsin to form rhodopsin in rods. Light converts it to all-trans retinal, which triggers the visual signal, and regeneration needs vitamin A, so deficiency causes night blindness.
+
+Human: What are Bitot spots and which stage of xerophthalmia are they?
+Tiny Brain: Bitot spots are foamy, triangular grey patches on the conjunctiva caused by keratinised epithelium. They are stage X1B in the WHO classification, after night blindness and conjunctival xerosis.
+
+Human: What is the vitamin A prophylaxis schedule for children in India?
+Tiny Brain: Under the national programme, children get 100000 IU at 9 months with measles vaccination, then 200000 IU every 6 months up to 5 years. This totals 9 doses to prevent xerophthalmia and reduce child mortality.
+
+Human: How does vitamin D deficiency cause rickets biochemically?
+Tiny Brain: Low calcitriol reduces calcium absorption, which raises PTH and causes phosphate loss in urine. Low calcium times phosphate product prevents mineralisation of osteoid, and alkaline phosphatase rises.
+
+Human: What is vitamin D resistant rickets and why is phosphate low?
+Tiny Brain: X-linked hypophosphataemic rickets is due to PHEX mutation, which raises FGF23. FGF23 causes renal phosphate loss and blocks calcitriol formation, so phosphate and vitamin D supplements together are needed.
+
+Human: What is the main function of vitamin E and what does its deficiency cause?
+Tiny Brain: Vitamin E is a fat soluble antioxidant that protects membrane lipids from peroxidation. Deficiency causes haemolytic anaemia in premature infants and spinocerebellar degeneration with neuropathy in fat malabsorption.
+
+Human: How does vitamin K activate clotting factors?
+Tiny Brain: Vitamin K is the cofactor for gamma-glutamyl carboxylase, which adds carboxyl groups to glutamate residues of factors II, VII, IX and X and proteins C and S. These gamma-carboxyglutamate residues bind calcium and let factors attach to phospholipid surfaces.
+
+Human: Why are newborn babies given vitamin K at birth?
+Tiny Brain: Newborns have low vitamin K because little crosses the placenta, breast milk is low in it and gut bacteria are absent. A single intramuscular dose prevents haemorrhagic disease of the newborn.
+
+Human: What are the effects of zinc deficiency in children?
+Tiny Brain: Zinc deficiency causes growth retardation, delayed sexual maturity, poor wound healing, loss of taste and diarrhoea. Acrodermatitis enteropathica is an inherited zinc absorption defect with rash around the mouth and anus.
+
+Human: What is the role of selenium and iodine as trace elements?
+Tiny Brain: Selenium is part of glutathione peroxidase and the deiodinases that convert T4 to T3, and its deficiency causes Keshan cardiomyopathy. Iodine is needed for thyroid hormones, and deficiency causes goitre and cretinism.
+
+Human: What does a Km value tell about an enzyme's affinity for its substrate?
+Tiny Brain: Km is the substrate concentration giving half of Vmax. A low Km means high affinity because the enzyme reaches half maximal speed at a low substrate level.
+
+Human: How do uncompetitive and mixed inhibition change Km and Vmax?
+Tiny Brain: An uncompetitive inhibitor binds only the enzyme-substrate complex, lowering both Km and Vmax equally, giving parallel lines on a Lineweaver-Burk plot. A mixed inhibitor binds both enzyme and complex, lowering Vmax and changing Km either way.
+
+Human: Where do the lines intersect on a Lineweaver-Burk plot for competitive and non-competitive inhibition?
+Tiny Brain: Competitive inhibition lines meet on the y axis because Vmax is unchanged while Km rises. Non-competitive inhibition lines meet on the x axis because Km is unchanged while Vmax falls.
+
+Human: What is suicide inhibition and give clinical examples?
+Tiny Brain: A suicide inhibitor is converted by the enzyme into a reactive form that binds the enzyme irreversibly. Examples are allopurinol oxidised to oxypurinol, aspirin acetylating COX and clavulanic acid binding beta-lactamase.
+
+Human: Why do allosteric enzymes show a sigmoid rather than hyperbolic curve?
+Tiny Brain: Allosteric enzymes have several subunits, and substrate binding at one site changes the affinity of others. This cooperativity gives a sigmoid velocity curve, and these enzymes do not follow simple Michaelis-Menten kinetics.
+
+Human: What is the difference between a zymogen and a coenzyme?
+Tiny Brain: A zymogen is an inactive enzyme precursor, like pepsinogen or trypsinogen, activated by cleavage. A coenzyme is a small organic molecule, often derived from a vitamin, that helps the enzyme carry groups or electrons.
+
+Human: How do the five LDH isoenzymes differ in tissue distribution?
+Tiny Brain: LDH1 is highest in heart and red cells and LDH5 in liver and skeletal muscle. Normally LDH2 exceeds LDH1, and a flipped pattern with LDH1 higher suggests myocardial infarction or haemolysis.
+
+Human: Which CK isoenzyme is found in heart, brain and skeletal muscle?
+Tiny Brain: CK-MB is the cardiac form, CK-BB is in brain and smooth muscle, and CK-MM is in skeletal muscle. CK-MB rises 4 to 6 hours after myocardial infarction and returns to normal in 2 to 3 days, which helps detect reinfarction.
+
+Human: Why is troponin preferred over CK-MB for myocardial infarction and how long does it stay high?
+Tiny Brain: Cardiac troponin I and T are more specific to heart muscle and more sensitive than CK-MB. They rise in 3 to 4 hours and stay raised for 7 to 10 days for troponin I and up to 14 days for troponin T.
+
+Human: Which alkaline phosphatase isoenzyme is heat stable and when is it raised?
+Tiny Brain: Placental alkaline phosphatase is heat stable and rises in late pregnancy. A similar heat stable Regan isoenzyme can appear in some cancers, while bone alkaline phosphatase is the most heat labile.
+
+Human: What is the significance of gamma glutamyl transferase in liver disease?
+Tiny Brain: GGT rises in cholestasis and is induced by alcohol and drugs like phenytoin. A raised GGT with raised ALP confirms that the ALP comes from the liver rather than bone.
+
+Human: Why is serum amylase less specific than lipase for acute pancreatitis?
+Tiny Brain: Amylase also comes from salivary glands and rises in mumps, bowel perforation and ectopic pregnancy. Lipase is more pancreas specific and stays high longer, though neither level predicts severity.
+
+Human: How does X-linked agammaglobulinaemia differ from common variable immunodeficiency?
+Tiny Brain: X-linked agammaglobulinaemia is due to a BTK mutation that blocks B cell maturation, so boys have almost no B cells and present after 6 months of age. Common variable immunodeficiency has normal B cell numbers that fail to become plasma cells, and it usually presents in young adults.
+
+Human: Why is selective IgA deficiency important in blood transfusion?
+Tiny Brain: Selective IgA deficiency is the commonest primary immunodeficiency and is often silent. Some patients make anti-IgA antibodies and can have anaphylaxis after receiving blood products containing IgA, so washed or IgA deficient products are used.
+
+Human: What is hyper-IgM syndrome and what is the underlying defect?
+Tiny Brain: Hyper-IgM syndrome is usually due to defective CD40 ligand on T helper cells, so B cells cannot class switch from IgM. Patients have high IgM, low IgG, IgA and IgE, and infections with Pneumocystis and encapsulated bacteria.
+
+Human: What are the features of Wiskott-Aldrich syndrome?
+Tiny Brain: Wiskott-Aldrich syndrome is an X-linked WASP gene defect causing the triad of eczema, thrombocytopenia with small platelets and recurrent infections. Patients have low IgM, often raised IgA and IgE, and higher lymphoma risk.
+
+Human: What is ataxia telangiectasia and why do patients have immune deficiency?
+Tiny Brain: Ataxia telangiectasia is caused by mutation of the ATM gene, which repairs double strand DNA breaks. Patients have cerebellar ataxia, spider-like telangiectasias, IgA deficiency, high alpha-fetoprotein and increased cancer risk with radiation sensitivity.
+
+Human: Why does chronic granulomatous disease cause infections with catalase positive organisms?
+Tiny Brain: Chronic granulomatous disease is a defect of NADPH oxidase, so phagocytes cannot make superoxide for the respiratory burst. Catalase positive organisms like Staphylococcus aureus and Aspergillus destroy their own hydrogen peroxide, leaving the phagocyte with no oxidant to use.
+
+Human: Which tests diagnose chronic granulomatous disease?
+Tiny Brain: The dihydrorhodamine flow cytometry test is now preferred and shows absent oxidative burst. The older nitroblue tetrazolium test stays colourless instead of turning blue in affected neutrophils.
+
+Human: What is leukocyte adhesion deficiency type 1?
+Tiny Brain: LAD type 1 is a defect of CD18, the beta2 integrin subunit, so neutrophils cannot adhere and migrate into tissues. It causes delayed separation of the umbilical cord, recurrent bacterial infections without pus, and very high blood neutrophil counts.
+
+Human: What is Chediak-Higashi syndrome?
+Tiny Brain: Chediak-Higashi syndrome is a LYST gene defect in lysosomal trafficking that causes giant granules in neutrophils. It causes recurrent pyogenic infections, partial albinism, peripheral neuropathy and bleeding.
+
+Human: What is the most common cause of SCID and how is it treated?
+Tiny Brain: The commonest form is X-linked SCID due to a defect in the common gamma chain of interleukin receptors, followed by ADA deficiency. Infants have severe infections, failure to thrive and absent thymic shadow, and need haematopoietic stem cell transplant.
+
+Human: Why are live vaccines dangerous in severe T cell immunodeficiency?
+Tiny Brain: Without functional T cells, the body cannot control even weakened vaccine organisms. Live vaccines like BCG, oral polio and measles can cause disseminated infection, so they are withheld in SCID and DiGeorge syndrome.
+
+Human: Why do terminal complement C5 to C9 deficiencies predispose to Neisseria infections?
+Tiny Brain: C5 to C9 form the membrane attack complex that punches holes in thin-walled Gram negative bacteria. Neisseria are especially controlled by this complex, so patients get recurrent meningococcal and gonococcal infections.
+
+Human: Why does early complement deficiency such as C2 or C4 cause lupus-like disease?
+Tiny Brain: Early classical pathway components help clear immune complexes and apoptotic cells. Without them, these materials persist and trigger autoimmunity, so C2 deficiency is a common inherited association with SLE.
+
+Human: What is hereditary angioedema and how is it different from allergic angioedema?
+Tiny Brain: Hereditary angioedema is due to C1 esterase inhibitor deficiency, which leads to excess bradykinin. It causes swelling without urticaria or itching and does not respond to antihistamines or adrenaline, so C1 inhibitor concentrate or icatibant is used.
+
+Human: What is paroxysmal nocturnal haemoglobinuria and which complement regulators are missing?
+Tiny Brain: PNH is an acquired PIGA mutation that prevents GPI anchors, so red cells lack CD55 (DAF) and CD59. Complement then lyses red cells, causing haemolysis, haemoglobinuria and thrombosis, and eculizumab blocks C5.
+
+Human: Why are C3 deficient patients prone to severe pyogenic infections?
+Tiny Brain: C3 is the central component of all three complement pathways and produces C3b, the main opsonin. Without it, encapsulated bacteria are poorly opsonised and patients get recurrent pneumonia, sepsis and immune complex disease.
+
+Human: What are the main actions of interleukin-1, IL-6 and TNF-alpha?
+Tiny Brain: These are the main pro-inflammatory cytokines released by macrophages. They cause fever, stimulate acute phase proteins like CRP from the liver, and activate endothelium, while TNF-alpha also causes cachexia and septic shock.
+
+Human: Which cytokines drive Th1, Th2 and Th17 differentiation?
+Tiny Brain: IL-12 and interferon-gamma drive Th1 cells, IL-4 drives Th2 cells, and TGF-beta with IL-6 and IL-23 drives Th17 cells. Th17 cells make IL-17, which recruits neutrophils and is important in psoriasis.
+
+Human: What is the role of interleukin-2 in T cell responses?
+Tiny Brain: IL-2 is made by activated T cells and acts as an autocrine growth factor for T cell proliferation. It also maintains regulatory T cells, and calcineurin inhibitors like tacrolimus work by blocking IL-2 production.
+
+Human: What is the role of interferon-gamma in macrophage activation?
+Tiny Brain: Interferon-gamma from Th1 cells and NK cells activates macrophages to kill intracellular microbes such as Mycobacterium tuberculosis. Defects in the IL-12 and interferon-gamma axis cause severe mycobacterial and Salmonella infections.
+
+Human: What are the functions of IL-4, IL-5 and IL-13 in allergy?
+Tiny Brain: IL-4 and IL-13 cause B cells to switch to IgE, and IL-13 also drives mucus production in asthma. IL-5 recruits and activates eosinophils, and antibodies against IL-5 such as mepolizumab treat eosinophilic asthma.
+
+Human: What are the anti-inflammatory cytokines and what do they do?
+Tiny Brain: IL-10 and TGF-beta are the main anti-inflammatory cytokines, made by regulatory T cells and macrophages. They suppress antigen presentation and Th1 responses and help maintain tolerance.
+
+Human: What is a cytokine storm?
+Tiny Brain: A cytokine storm is an excessive release of cytokines like IL-6, TNF-alpha and interferon-gamma that causes fever, hypotension and organ failure. It occurs in severe infections, CAR-T therapy and haemophagocytic syndromes, and tocilizumab blocks the IL-6 receptor.
+
+Human: How can you tell from a monoclonal antibody name whether it is murine, chimeric or humanised?
+Tiny Brain: The suffix -omab means mouse, -ximab means chimeric, -zumab means humanised and -umab means fully human. More human antibodies cause fewer anti-drug antibody reactions.
+
+Human: What are the targets of rituximab, trastuzumab and infliximab?
+Tiny Brain: Rituximab targets CD20 on B cells and is used in lymphoma and rheumatoid arthritis. Trastuzumab targets HER2 in breast cancer, and infliximab blocks TNF-alpha in rheumatoid arthritis and Crohn disease.
+
+Human: Why must latent tuberculosis be screened before starting anti-TNF therapy?
+Tiny Brain: TNF-alpha is essential for keeping granulomas intact around dormant tuberculosis bacilli. Blocking it can reactivate latent TB, so patients are screened with an interferon-gamma release assay or tuberculin test first.
+
+Human: What do omalizumab, denosumab and bevacizumab block?
+Tiny Brain: Omalizumab binds free IgE and is used in severe allergic asthma. Denosumab blocks RANKL to treat osteoporosis, and bevacizumab blocks VEGF to reduce tumour blood supply.
+
+Human: What are immune checkpoint inhibitors and how do they help in cancer?
+Tiny Brain: Immune checkpoint inhibitors block inhibitory receptors like PD-1, PD-L1 and CTLA-4 that tumours use to switch off T cells. Drugs such as nivolumab and ipilimumab release this brake, though they can cause autoimmune side effects.
+
+Human: How is central tolerance established in the thymus?
+Tiny Brain: Developing T cells that bind self antigen too strongly are deleted by negative selection in the thymic medulla. The AIRE gene allows medullary cells to show tissue-specific self antigens, and AIRE mutation causes autoimmune polyendocrine syndrome type 1.
+
+Human: How do regulatory T cells maintain peripheral tolerance?
+Tiny Brain: Regulatory T cells express CD4, CD25 and the transcription factor FOXP3 and suppress other T cells through IL-10, TGF-beta and CTLA-4. FOXP3 mutation causes IPEX syndrome with severe multi-organ autoimmunity.
+
+Human: What is anergy in immunology?
+Tiny Brain: Anergy is a state where a T cell recognises antigen but does not respond because it did not receive a second signal through CD28 binding B7. This prevents T cells from reacting to self antigens shown without inflammation.
+
+Human: What is molecular mimicry with a clinical example?
+Tiny Brain: Molecular mimicry occurs when a microbe has antigens similar to self proteins, so antibodies or T cells cross-react. In rheumatic fever, antibodies against streptococcal M protein attack cardiac myosin and valve tissue.
+
+Human: Which autoantibodies are specific for drug-induced lupus and for SLE?
+Tiny Brain: Anti-histone antibodies are typical of drug-induced lupus caused by hydralazine, procainamide or isoniazid. Anti-dsDNA and anti-Smith antibodies are specific for SLE, and anti-dsDNA levels track lupus nephritis activity.
+
+Human: What do anti-CCP, anti-centromere and anti-Scl-70 antibodies indicate?
+Tiny Brain: Anti-CCP is highly specific for rheumatoid arthritis and may appear before symptoms. Anti-centromere suggests limited scleroderma or CREST syndrome, and anti-Scl-70 suggests diffuse systemic sclerosis.
+
+Human: What do c-ANCA and p-ANCA indicate?
+Tiny Brain: c-ANCA targets proteinase 3 and is linked with granulomatosis with polyangiitis. p-ANCA targets myeloperoxidase and is linked with microscopic polyangiitis, eosinophilic granulomatosis and ulcerative colitis.
+
+Human: Which autoantibodies are seen in type 1 diabetes, coeliac disease and primary biliary cholangitis?
+Tiny Brain: Type 1 diabetes shows anti-GAD65, anti-insulin and anti-IA2 antibodies. Coeliac disease shows anti-tissue transglutaminase IgA, and primary biliary cholangitis shows anti-mitochondrial antibody.
+
+Human: What are anti-Ro antibodies and why are they important in pregnancy?
+Tiny Brain: Anti-Ro (SSA) and anti-La (SSB) antibodies are seen in Sjogren syndrome and some SLE patients. They cross the placenta and can damage the fetal conduction system, causing congenital heart block and neonatal lupus.
+
+Human: How does Graves disease differ from myasthenia gravis as type II hypersensitivity?
+Tiny Brain: In Graves disease, antibodies stimulate the TSH receptor and cause hyperthyroidism. In myasthenia gravis, antibodies block and destroy acetylcholine receptors, causing weakness, so both are antibody-mediated receptor diseases with opposite effects.
+
+Human: Why is post-streptococcal glomerulonephritis an example of type III hypersensitivity?
+Tiny Brain: Antigen-antibody complexes formed after a streptococcal throat or skin infection deposit in the glomeruli. They activate complement, lowering C3, and attract neutrophils, causing haematuria, hypertension and oedema.
+
+Human: Why can very frequent tetanus toxoid boosters cause a painful local immune complex swelling at the injection site?
+Tiny Brain: The Arthus reaction is a local type III reaction where injected antigen meets preformed IgG in the skin. Immune complexes form in vessel walls within 4 to 8 hours, causing local swelling, redness and sometimes necrosis, as after repeated tetanus toxoid boosters.
+
+Human: What is serum sickness and when does it occur?
+Tiny Brain: Serum sickness is a systemic type III reaction occurring 1 to 2 weeks after foreign protein such as antivenom or chimeric antibodies. Immune complexes cause fever, rash, joint pain, lymphadenopathy and low complement.
+
+Human: Why is the Mantoux test an example of delayed type hypersensitivity?
+Tiny Brain: Injected tuberculin is recognised by memory Th1 cells, which release cytokines and recruit macrophages. Induration peaks at 48 to 72 hours, and in India an induration of 10 mm or more is usually taken as positive.
+
+Human: What is contact dermatitis to nickel an example of?
+Tiny Brain: Nickel contact dermatitis is a type IV hypersensitivity, where nickel acts as a hapten binding skin proteins. Sensitised T cells cause an itchy eczematous rash 48 to 72 hours after contact.
+
+Human: Why does mast cell tryptase help confirm anaphylaxis?
+Tiny Brain: Tryptase is released from mast cell granules during type I reactions and peaks in blood about 1 to 2 hours after onset. A raised level supports anaphylaxis when the diagnosis is uncertain.
+
+Human: How does hyperacute rejection differ from acute cellular rejection in timing and mechanism?
+Tiny Brain: Hyperacute rejection occurs within minutes to hours, caused by preformed antibodies against donor ABO or HLA antigens that cause thrombosis of graft vessels. Acute cellular rejection occurs in weeks to months, mediated by recipient T cells against donor HLA, and responds to immunosuppression.
+
+Human: What is chronic rejection and how does it look in a kidney and a heart graft?
+Tiny Brain: Chronic rejection develops over months to years through T cells and antibodies causing vascular intimal thickening and fibrosis. It appears as interstitial fibrosis and graft vasculopathy in kidneys and as accelerated coronary artery disease in heart transplants.
+
+Human: What is graft versus host disease and which organs does it target?
+Tiny Brain: In GVHD, donor T cells in a bone marrow or blood transplant attack the recipient's tissues. It mainly affects skin with rash, liver with jaundice and gut with diarrhoea, and irradiating blood products prevents transfusion-associated GVHD.
+
+Human: Why is a crossmatch done before kidney transplantation?
+Tiny Brain: A crossmatch mixes recipient serum with donor lymphocytes to detect preformed anti-donor antibodies. A positive crossmatch predicts hyperacute or antibody-mediated rejection, so the transplant is usually not done.
+
+Human: Why is the cornea a privileged site for transplantation?
+Tiny Brain: The cornea has no blood or lymphatic vessels and few antigen presenting cells, so immune cells rarely meet donor antigens. Corneal grafts therefore rarely need HLA matching and have high success rates.
+
+Human: Why do conjugate vaccines work in infants while plain polysaccharide vaccines do not?
+Tiny Brain: Plain polysaccharides activate B cells without T cell help, and infants under 2 years respond poorly to such antigens with no memory. Linking the polysaccharide to a protein carrier recruits helper T cells, producing class switching and memory, as in Hib and pneumococcal conjugate vaccines.
+
+Human: What is the role of an adjuvant in a vaccine?
+Tiny Brain: An adjuvant boosts the immune response to an antigen by activating innate immunity and prolonging antigen exposure. Aluminium salts are the commonest, and they are used in DPT and hepatitis B vaccines.
+
+Human: What is herd immunity threshold and how is it calculated?
+Tiny Brain: Herd immunity threshold is the proportion of people that must be immune to stop sustained spread, calculated as 1 minus 1 divided by R0. For measles with R0 around 15, about 93 to 95 percent coverage is needed.
+
+Human: Why are maternal antibodies a problem for giving measles vaccine too early?
+Tiny Brain: Maternal IgG crosses the placenta and can neutralise the live measles vaccine virus in young infants. This is why the first dose in India is given at 9 months, when most maternal antibodies have waned.
+
+Human: Why does a vaccine booster dose produce a faster, larger and mostly IgG antibody rise than the first dose?
+Tiny Brain: The primary response has a lag of about 1 to 2 weeks, mainly IgM and lower antibody levels. The secondary response, due to memory cells, starts within days, is larger, lasts longer and is mainly high affinity IgG.
+
+Human: What is affinity maturation of antibodies?
+Tiny Brain: In germinal centres, B cells undergo somatic hypermutation of their antibody genes. Cells whose antibodies bind antigen best are selected by follicular dendritic and helper T cells, so antibody affinity rises over time and with booster doses.
+
+Human: How does BCG vaccine protect against tuberculosis in children?
+Tiny Brain: BCG is a live attenuated Mycobacterium bovis vaccine that induces Th1 cell-mediated immunity. It protects young children mainly against severe forms such as miliary TB and TB meningitis, but protection against adult lung TB is variable.
+
+Human: Why is the oral polio vaccine able to give gut immunity unlike injectable polio vaccine?
+Tiny Brain: Oral polio vaccine is a live virus that multiplies in the gut and induces secretory IgA, blocking intestinal infection and spread. Injectable inactivated vaccine mainly makes serum IgG, protecting against paralysis but less against gut carriage.
+
+Human: What is the role of NK cells and how do they recognise target cells?
+Tiny Brain: Natural killer cells kill virus infected and tumour cells without prior sensitisation. They attack cells that have lost MHC class I, called missing self, and they also kill antibody coated cells through CD16 in ADCC.
+
+Human: Why do MHC class I and class II present antigens to different T cells?
+Tiny Brain: MHC class I is on all nucleated cells and presents cytosolic peptides to CD8 cytotoxic T cells. MHC class II is on antigen presenting cells and presents peptides from engulfed proteins to CD4 helper T cells.
+
+Human: What are superantigens and why do they cause toxic shock?
+Tiny Brain: Superantigens like staphylococcal TSST-1 bind MHC class II and the T cell receptor outside the normal peptide groove. They activate up to 20 percent of T cells at once, releasing huge amounts of cytokines and causing shock.
+
+Human: What is the role of toll-like receptors in innate immunity?
+Tiny Brain: Toll-like receptors recognise conserved microbial patterns, such as LPS by TLR4 and flagellin by TLR5. Their activation triggers NF-kappa B and cytokine release, linking innate and adaptive immunity.
+
+Human: What is the difference between CRP and procalcitonin as markers of infection?
+Tiny Brain: CRP is an acute phase protein made by the liver in response to IL-6 and rises in both infection and inflammation. Procalcitonin rises more specifically in bacterial infection and helps decide when to start or stop antibiotics.
+
+Human: What are the actions of the complement fragments C3a, C5a and C3b?
+Tiny Brain: C3a and C5a are anaphylatoxins that cause mast cell degranulation, and C5a is also a strong neutrophil chemoattractant. C3b acts as an opsonin that coats microbes for phagocytosis.
+
+Human: What is the difference between the Coombs-type direct and indirect antiglobulin tests?
+Tiny Brain: The direct test detects antibody already bound to the patient's red cells, as in autoimmune or haemolytic disease of the newborn. The indirect test detects free antibodies in serum, used in antenatal screening and crossmatching.
+
+Human: Why does IgG cross the placenta but IgM does not?
+Tiny Brain: IgG binds the neonatal Fc receptor FcRn on placental cells, which carries it across to the fetus. IgM is a large pentamer without this transport, so IgM in a newborn's blood suggests congenital infection.
+
+Human: What is the structure and function of secretory IgA?
+Tiny Brain: Secretory IgA is a dimer joined by a J chain and protected by a secretory component from the epithelial poly-Ig receptor. It neutralises microbes on mucosal surfaces and in breast milk without causing inflammation.
+

@@ -12,6 +12,11 @@
   "triggers": {
     "crons": ["*/10 * * * *"]
   },
+  // Per-location rate limit for the paid /ai-fallback endpoint (worker.js bindingAllows): 15 calls per
+  // minute per client IP. namespace_id is any integer unique within the Cloudflare account.
+  "ratelimits": [
+    { "name": "AI_LIMITER", "namespace_id": "71842", "simple": { "limit": 15, "period": 60 } }
+  ],
   "ai": {
     "binding": "AI"
   }

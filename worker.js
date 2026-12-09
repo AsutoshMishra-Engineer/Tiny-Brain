@@ -73,6 +73,46 @@ function checkWorkerRateLimit(request) {
   return true;
 }
 
+/**
+ * Cloudflare's Rate Limiting binding (AI_LIMITER in wrangler.jsonc) counts across all isolates in a
+ * location, unlike the in-memory map above. Without the binding (local tests, older deploys) the
+ * in-memory limit still applies on its own; a binding error never blocks a real user.
+ */
+async function bindingAllows(env, key) {
+  const limiter = env && env.AI_LIMITER;
+  if (!limiter || typeof limiter.limit !== "function") return true;
+  try {
+    const { success } = await limiter.limit({ key });
+    return success !== false;
+  } catch (e) {
+    return true;
+  }
+}
+
+// /keepalive makes an outbound request, so it is limited per IP and concurrent calls share one
+// ping instead of each starting their own.
+const KEEPALIVE_LIMIT = 20; // per IP per minute, per isolate
+const keepaliveHits = new Map();
+let keepaliveInFlight = null;
+
+function keepaliveAllowed(request) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const now = Date.now();
+  if (keepaliveHits.size > 2000) keepaliveHits.clear();
+  const list = (keepaliveHits.get(ip) || []).filter((t) => now - t < 60000);
+  if (list.length >= KEEPALIVE_LIMIT) return false;
+  list.push(now);
+  keepaliveHits.set(ip, list);
+  return true;
+}
+
+function sharedPing(env) {
+  if (!keepaliveInFlight) {
+    keepaliveInFlight = pingRenderOrigin(env).finally(() => { keepaliveInFlight = null; });
+  }
+  return keepaliveInFlight;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -87,7 +127,13 @@ export default {
 
     // Keep-alive proxy (< 64 bytes always, immune to large origin HTML splash pages on cold start)
     if (url.pathname === "/keepalive" && (request.method === "GET" || request.method === "HEAD")) {
-      const result = await pingRenderOrigin(env);
+      if (!keepaliveAllowed(request)) {
+        return new Response(request.method === "HEAD" ? null : JSON.stringify({ ok: false, status: 429 }), {
+          status: 429,
+          headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Retry-After": "60" },
+        });
+      }
+      const result = await sharedPing(env);
       const body = request.method === "HEAD" ? null : JSON.stringify(result);
       return new Response(body, {
         status: result.ok ? 200 : 502,
@@ -194,8 +240,10 @@ async function handleAIFallback(request, env) {
     );
   }
 
-  // Per-IP spam guard so bots cannot exhaust daily free Workers AI quota
-  if (!checkWorkerRateLimit(request)) {
+  // Per-IP spam guard so bots cannot exhaust daily free Workers AI quota: the per-location binding
+  // and the per-isolate map must both allow the call.
+  const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (!(await bindingAllows(env, "ai:" + clientIp)) || !checkWorkerRateLimit(request)) {
     return new Response(
       JSON.stringify({
         completion: "Too many requests right now. Please wait a minute before asking another question.",

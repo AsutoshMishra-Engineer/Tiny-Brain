@@ -1,0 +1,1111 @@
+# SSC, banking and CAT quantitative aptitude, data interpretation and reasoning solved word problems with shortcuts.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: A town of 50,000 people grows by 10 percent in the first year and 20 percent in the second year; what is its population after two years?
+Tiny Brain: Multiply by both growth factors: 50,000 x 1.1 x 1.2 = 66,000. Successive yearly rates are always multiplied, not added.
+
+Human: A factory machine bought for INR 80,000 depreciates at 10 percent per year; what is its value after 2 years?
+Tiny Brain: Depreciation uses a factor below one, so the value is 80,000 x 0.9 x 0.9 = INR 64,800. The machine loses INR 15,200 in two years.
+
+Human: A village population is 1,33,100 today after growing 10 percent every year for 3 years; what was it 3 years ago?
+Tiny Brain: Divide by the growth factor cubed: 1,33,100 / (1.1 x 1.1 x 1.1) = 1,33,100 / 1.331 = 1,00,000. Working backwards means dividing, not subtracting 30 percent.
+
+Human: Petrol price goes up 20 percent and a taxi driver cuts his petrol use by 10 percent; how does his fuel bill change?
+Tiny Brain: Expenditure = price x consumption, so the new bill is 1.2 x 0.9 = 1.08 times the old one. His fuel spending rises by 8 percent.
+
+Human: Rice becomes 20 percent cheaper; by what percent can a hostel mess increase its rice purchase without spending more?
+Tiny Brain: Use increase = fall / (100 - fall) x 100 = 20 / 80 x 100 = 25 percent. The mess can buy 25 percent more rice for the same money.
+
+Human: If a rectangle's length is increased by 20 percent and its breadth decreased by 20 percent, what happens to its area?
+Tiny Brain: Use the net change formula a + b + ab/100 = 20 - 20 - 400/100 = -4. The area falls by 4 percent.
+
+Human: An employee's salary is raised by 10 percent and later cut by 10 percent; is he back to his old salary?
+Tiny Brain: No, because 1.1 x 0.9 = 0.99, so he ends up 1 percent below his original salary. Equal rise and fall always gives a net loss of (x squared)/100 percent.
+
+Human: A share price rises 10 percent, then 20 percent, then 30 percent in three months; what is the total percentage gain?
+Tiny Brain: Multiply the factors: 1.1 x 1.2 x 1.3 = 1.716. The total gain is 71.6 percent, not 60 percent.
+
+Human: A 10 percent drop in the price of sugar lets a housewife buy 5 kg more for INR 450; what are the new and old prices per kg?
+Tiny Brain: The saving is 10 percent of 450 = INR 45, which buys the extra 5 kg, so the new price is INR 9 per kg. The old price was 9 / 0.9 = INR 10 per kg.
+
+Human: In a two-candidate election the winner gets 60 percent of the votes and wins by 800 votes; how many votes were polled?
+Tiny Brain: The margin is 60 - 40 = 20 percent of the votes, and 20 percent = 800. So the total number of votes is 4,000.
+
+Human: In an election 10 percent of votes are invalid and the winner gets 55 percent of valid votes, winning by 1,800; how many people voted?
+Tiny Brain: The margin is 55 - 45 = 10 percent of valid votes, so valid votes = 18,000. Valid votes are 90 percent of the total, so 20,000 people voted.
+
+Human: If Ravi's salary is 20 percent less than Mohan's, by what percent is Mohan's salary more than Ravi's?
+Tiny Brain: Use more percent = 20 / (100 - 20) x 100 = 25 percent. Mohan earns 25 percent more than Ravi.
+
+Human: A student needs 33 percent to pass, scores 125 marks and fails by 40 marks; what are the maximum marks?
+Tiny Brain: Pass marks are 125 + 40 = 165, which is 33 percent of the total. Maximum marks = 165 / 0.33 = 500.
+
+Human: By mistake a number is multiplied by 3/5 instead of 5/3; what is the percentage error?
+Tiny Brain: Error = (5/3 - 3/5) / (5/3) x 100 = (16/15) / (5/3) x 100 = 64 percent. The answer is 64 percent too small.
+
+Human: If each side of a square plot is increased by 20 percent, by what percent does its area grow?
+Tiny Brain: Area factor = 1.2 x 1.2 = 1.44, so the area grows by 44 percent. This is the same as using 20 + 20 + 400/100.
+
+Human: If the edge of a cube-shaped box is increased by 10 percent, how much does its volume increase?
+Tiny Brain: Volume factor = 1.1 cubed = 1.331. The volume increases by 33.1 percent.
+
+Human: A town of 40,000 people shrinks by 5 percent every year due to migration; what will its population be after 2 years?
+Tiny Brain: Population = 40,000 x 0.95 x 0.95 = 40,000 x 0.9025 = 36,100. That is a fall of 3,900 people.
+
+Human: Tea becomes 25 percent costlier and a family cuts tea consumption by 20 percent; what happens to their tea expenditure?
+Tiny Brain: New expenditure factor = 1.25 x 0.8 = 1.00. Their spending on tea stays exactly the same.
+
+Human: A person saves 20 percent of his income; if income rises 20 percent and expenses rise 10 percent, by what percent do savings increase?
+Tiny Brain: Take income 100, expense 80 and saving 20. New income 120 and new expense 88 give saving 32, which is a 60 percent increase.
+
+Human: A clerk spends 75 percent of his salary; his salary rises 20 percent and spending rises 15 percent; what is the change in his savings?
+Tiny Brain: Take salary 100, so spending is 75 and saving 25. New salary 120 minus new spending 86.25 gives saving 33.75, an increase of 35 percent.
+
+Human: 40 percent of a number is 30 more than 25 percent of the same number; what is the number?
+Tiny Brain: The difference 40 - 25 = 15 percent of the number equals 30. So the number is 30 / 0.15 = 200.
+
+Human: A city of 10,000 has a birth rate of 3 percent and a death rate of 1 percent per year; what will the population be after 2 years?
+Tiny Brain: The net growth rate is 3 - 1 = 2 percent per year. Population = 10,000 x 1.02 x 1.02 = 10,404.
+
+Human: If 20 percent of A equals 30 percent of B, what is the ratio A : B?
+Tiny Brain: 0.2A = 0.3B gives A / B = 0.3 / 0.2 = 3 / 2. So A : B = 3 : 2.
+
+Human: A shopkeeper marks goods 40 percent above cost and then gives a 20 percent discount; what is his profit percent?
+Tiny Brain: Selling price = 1.4 x 0.8 = 1.12 times cost. He makes a 12 percent profit.
+
+Human: What single discount equals three successive discounts of 10, 20 and 25 percent on a festival sale?
+Tiny Brain: The customer pays 0.9 x 0.8 x 0.75 = 0.54 of the marked price. So the single equivalent discount is 46 percent.
+
+Human: A trader claims to sell at a 10 percent loss but uses an 800 gram weight for 1 kg; what is his real gain?
+Tiny Brain: He charges 0.9 times the cost of 1 kg but gives goods costing only 0.8 of it. Gain = 0.9 / 0.8 - 1 = 12.5 percent.
+
+Human: A grocer takes 10 percent extra weight while buying and gives 10 percent less weight while selling at cost price; what is his profit percent?
+Tiny Brain: He gets 1,100 grams for the price of 1,000 and sells only 900 grams for the price of 1,000. Profit = 1,100 / 900 - 1 = 22.22 percent.
+
+Human: The cost price of 20 pens equals the selling price of 16 pens; what is the profit percent?
+Tiny Brain: On selling 16 pens the seller gains the cost of 4 pens. Profit = 4 / 16 x 100 = 25 percent.
+
+Human: The selling price of 25 toys equals the cost price of 20 toys; is it a profit or loss and how much?
+Tiny Brain: Selling 25 toys brings in only the cost of 20, so there is a loss of 5 toys' cost. Loss = 5 / 25 x 100 = 20 percent.
+
+Human: A fruit seller buys oranges at 6 for INR 10 and sells them at 4 for INR 10; what is his profit percent?
+Tiny Brain: Cost per orange is 10/6 and selling price is 10/4. Profit = (10/4) / (10/6) - 1 = 6/4 - 1 = 50 percent.
+
+Human: A cycle sold for INR 720 gives a 20 percent loss; at what price should it be sold to gain 20 percent?
+Tiny Brain: Cost price = 720 / 0.8 = INR 900. To gain 20 percent sell it at 900 x 1.2 = INR 1,080.
+
+Human: The profit when a watch is sold for INR 540 equals the loss when it is sold for INR 400; what is its cost price?
+Tiny Brain: The cost price is exactly halfway between the two prices. Cost price = (540 + 400) / 2 = INR 470.
+
+Human: A dealer buys a mixer for INR 500 and wants a 26 percent profit after a 10 percent discount; what should the marked price be?
+Tiny Brain: The required selling price is 500 x 1.26 = INR 630. Marked price = 630 / 0.9 = INR 700.
+
+Human: A lamp is sold at 10 percent profit; had it been bought 10 percent cheaper and sold for INR 20 less, the profit would be 20 percent; find its cost.
+Tiny Brain: Let cost be x, so 1.1x - 20 = 1.2 x 0.9x = 1.08x, giving 0.02x = 20. The cost price is INR 1,000.
+
+Human: A shopkeeper allows a 20 percent discount and still earns a 20 percent profit; how much above cost did he mark his goods?
+Tiny Brain: 0.8 x marked price = 1.2 x cost, so marked price = 1.5 x cost. He marked the goods 50 percent above cost.
+
+Human: What effective discount does a buy 5 get 3 free offer on soap bars give?
+Tiny Brain: The customer gets 8 bars for the price of 5, so 3 out of 8 are free. Discount = 3/8 x 100 = 37.5 percent.
+
+Human: Two equal successive discounts are equivalent to a single 36 percent discount; what is each discount?
+Tiny Brain: The customer pays 64 percent, so (1 - d) squared = 0.64 and 1 - d = 0.8. Each discount is 20 percent.
+
+Human: A second-hand scooter is bought for INR 8,000, INR 2,000 is spent on repairs and it is sold for INR 12,000; what is the profit percent?
+Tiny Brain: Repairs are added to the cost, so total cost = INR 10,000. Profit = 2,000 / 10,000 x 100 = 20 percent.
+
+Human: A shop's cost price and selling price of a shirt are in the ratio 4 : 5; what is the profit percent?
+Tiny Brain: Profit is 1 part on a cost of 4 parts. Profit percent = 1/4 x 100 = 25 percent.
+
+Human: A shopkeeper earns 20 percent profit on the selling price; what is his profit as a percent of cost price?
+Tiny Brain: Take selling price 100, so profit is 20 and cost is 80. Profit on cost = 20 / 80 x 100 = 25 percent.
+
+Human: A sells a phone to B at 20 percent profit, B sells it to C at 10 percent profit and C pays INR 264; what did A pay for it?
+Tiny Brain: Divide by both profit factors: 264 / (1.2 x 1.1) = 264 / 1.32. A's cost was INR 200.
+
+Human: A sofa marked at INR 2,000 is sold after successive discounts of 10 percent and 5 percent; what does the buyer pay?
+Tiny Brain: Price paid = 2,000 x 0.9 x 0.95 = INR 1,710. The total discount is INR 290, or 14.5 percent.
+
+Human: A sum at simple interest amounts to INR 7,200 in 2 years and INR 8,100 in 3.5 years; what are the principal and rate?
+Tiny Brain: Interest for 1.5 years is 900, so yearly interest is 600 and principal = 7,200 - 1,200 = INR 6,000. Rate = 600 / 6,000 x 100 = 10 percent per year.
+
+Human: What is the compound interest on INR 10,000 for 1 year at 10 percent per annum compounded half-yearly?
+Tiny Brain: Half-yearly means 5 percent for 2 periods, so amount = 10,000 x 1.05 x 1.05 = INR 11,025. The interest is INR 1,025, which is INR 25 more than yearly compounding.
+
+Human: What is the compound interest on INR 16,000 for 6 months at 20 percent per annum compounded quarterly?
+Tiny Brain: Quarterly means 5 percent per quarter for 2 quarters. Amount = 16,000 x 1.1025 = INR 17,640, so the interest is INR 1,640.
+
+Human: What is the effective annual rate when a bank offers 10 percent per annum compounded half-yearly?
+Tiny Brain: Effective rate = (1.05 x 1.05 - 1) x 100 = 10.25 percent. Half-yearly compounding adds 0.25 percent over the yearly rate.
+
+Human: What is the effective annual rate of a fixed deposit paying 12 percent per annum compounded quarterly?
+Tiny Brain: Quarterly rate is 3 percent, so effective rate = 1.03 to the power 4 - 1 = 0.1255. That is about 12.55 percent per year.
+
+Human: A loan of INR 2,100 is repaid in 2 equal yearly installments at 10 percent compound interest; what is each installment?
+Tiny Brain: The present values must add up to the loan: x/1.1 + x/1.21 = 2,100, which gives 2.1x / 1.21 = 2,100. Each installment is INR 1,210.
+
+Human: What equal annual installment clears a debt of INR 1,092 due in 3 years at 12 percent simple interest?
+Tiny Brain: With simple interest, 1,092 = 3x + 12x(0 + 1 + 2)/100 = 3.36x. Each installment is INR 325.
+
+Human: What is the amount on INR 5,000 for 2 years when the interest rate is 10 percent in the first year and 20 percent in the second?
+Tiny Brain: Multiply the yearly factors: 5,000 x 1.1 x 1.2 = INR 6,600. The compound interest is INR 1,600.
+
+Human: The difference between compound and simple interest on a sum for 2 years at 10 percent is INR 50; what is the sum?
+Tiny Brain: For 2 years the difference is P x (r/100) squared, so 50 = P x 0.01. The sum is INR 5,000.
+
+Human: A sum at compound interest grows to INR 8,820 in 2 years and INR 9,261 in 3 years; find the rate and principal.
+Tiny Brain: The third year's interest is 441 on 8,820, so the rate is 441/8,820 = 5 percent. Principal = 8,820 / 1.1025 = INR 8,000.
+
+Human: In how many years will INR 600 become INR 900 at 10 percent simple interest?
+Tiny Brain: Interest needed is INR 300 and yearly interest is INR 60. Time = 300 / 60 = 5 years.
+
+Human: At what simple interest rate does a deposit become three times itself in 10 years?
+Tiny Brain: Tripling means interest equals 2 times the principal, or 200 percent. Rate = 200 / 10 = 20 percent per year.
+
+Human: What is the amount on INR 10,000 for 2.5 years at 10 percent compounded annually?
+Tiny Brain: Compound for 2 full years, then apply half the rate for the half year: 10,000 x 1.1 x 1.1 x 1.05. The amount is INR 12,705.
+
+Human: The simple interest on a sum for 3 years at 5 percent is INR 1,500; what is the compound interest on it for 2 years at the same rate?
+Tiny Brain: Principal = 1,500 x 100 / (3 x 5) = INR 10,000. Compound interest for 2 years = 10,000 x (1.1025 - 1) = INR 1,025.
+
+Human: The compound interest on INR 1,000 for 2 years is INR 210; what is the yearly rate?
+Tiny Brain: The amount is 1,210, so (1 + r/100) squared = 1.21. That gives 1 + r/100 = 1.1, so the rate is 10 percent.
+
+Human: If x varies directly as y and x is 12 when y is 4, what is x when y is 7?
+Tiny Brain: Direct variation means x = ky, so k = 12 / 4 = 3. When y is 7, x = 3 x 7 = 21.
+
+Human: If y varies inversely as x and y is 10 when x is 6, what is y when x becomes 15?
+Tiny Brain: Inverse variation means xy stays constant, here 6 x 10 = 60. So y = 60 / 15 = 4.
+
+Human: z varies directly as x and inversely as y; z is 6 when x is 4 and y is 2, so what is z when x is 9 and y is 3?
+Tiny Brain: Write z = kx / y, so k = 6 x 2 / 4 = 3. Then z = 3 x 9 / 3 = 9.
+
+Human: A bag has one rupee, 50 paise and 25 paise coins in number ratio 5 : 6 : 8 worth INR 210 in total; how many coins of each kind are there?
+Tiny Brain: Convert the number ratio to a value ratio: 5 x 1 : 6 x 0.5 : 8 x 0.25 = 5 : 3 : 2, so each value part is 210/10 = INR 21. That gives 105 one rupee coins, 126 fifty paise coins and 168 twenty-five paise coins.
+
+Human: Two numbers are in the ratio 3 : 5 and adding 9 to each makes the ratio 3 : 4; what are the numbers?
+Tiny Brain: Solve (3k + 9)/(5k + 9) = 3/4, which gives 12k + 36 = 15k + 27, so k = 3. The numbers are 9 and 15.
+
+Human: What number must be subtracted from each of 15, 28, 20 and 38 to make them proportional?
+Tiny Brain: Set (15 - x)(38 - x) = (28 - x)(20 - x), which simplifies to 570 - 53x = 560 - 48x, so x = 2. Check: 13 : 26 = 18 : 36 = 1 : 2.
+
+Human: What are the duplicate ratio of 3 : 4, the sub-duplicate ratio of 16 : 25 and the compound ratio of 2 : 3 and 4 : 5?
+Tiny Brain: Duplicate ratio squares the terms, giving 9 : 16, and sub-duplicate takes square roots, giving 4 : 5. Compound ratio multiplies the ratios, giving 8 : 15.
+
+Human: A class of 48 has boys and girls in the ratio 7 : 5; how many more girls must join to make the ratio 1 : 1?
+Tiny Brain: There are 28 boys and 20 girls. So 8 more girls are needed.
+
+Human: INR 1,800 is shared among A, B and C so that A gets half of B and B gets one third of C; what does each get?
+Tiny Brain: Let A = k, then B = 2k and C = 6k, so 9k = 1,800 and k = 200. A gets INR 200, B gets INR 400 and C gets INR 1,200.
+
+Human: A 40 litre can has milk and water in the ratio 5 : 3; how much water must be added to make the ratio 1 : 1?
+Tiny Brain: The can has 25 litres of milk and 15 litres of water. Adding 10 litres of water makes both 25 litres.
+
+Human: Two jugs have milk and water in ratios 3 : 1 and 5 : 3; if equal amounts are poured together, what is the new ratio?
+Tiny Brain: Milk fractions are 3/4 and 5/8, so their average is (6/8 + 5/8)/2 = 11/16. The mixture has milk to water 11 : 5.
+
+Human: A 40 litre drum of milk has 4 litres taken out and replaced with water three times; how much pure milk is left?
+Tiny Brain: Each operation keeps 36/40 = 0.9 of the milk. Milk left = 40 x 0.9 x 0.9 x 0.9 = 29.16 litres.
+
+Human: In what ratio should a tea merchant mix tea at INR 60 per kg with tea at INR 90 per kg to get a blend worth INR 70 per kg?
+Tiny Brain: By alligation, cheap : dear = (90 - 70) : (70 - 60) = 20 : 10. The ratio is 2 : 1.
+
+Human: Rice at INR 50 and INR 65 per kg is mixed and the blend is sold at INR 66 per kg for a 10 percent profit; in what ratio was it mixed?
+Tiny Brain: First remove the profit: cost of the blend = 66 / 1.1 = INR 60. Alligation gives (65 - 60) : (60 - 50) = 5 : 10, so the ratio is 1 : 2.
+
+Human: A milkman mixes water in milk and sells the mixture at cost price of milk to gain 25 percent; what is the ratio of water to milk?
+Tiny Brain: Gain percent equals water added per 100 parts of milk, so water : milk = 25 : 100. The ratio is 1 : 4, meaning water is 20 percent of the mixture.
+
+Human: A trader sells part of his wheat at 10 percent profit and the rest at 20 percent loss, ending with a 5 percent overall loss; in what ratio were the parts?
+Tiny Brain: Alligation on percentages gives profit part : loss part = (-5 - (-20)) : (10 - (-5)) = 15 : 15. The two parts are equal, 1 : 1.
+
+Human: How much water must be added to 20 litres of a 30 percent acid solution to make it 20 percent acid?
+Tiny Brain: The acid stays 6 litres, and 6 litres must become 20 percent of the total, so the total must be 30 litres. Add 10 litres of water.
+
+Human: In a class, boys average 60 marks, girls average 75 marks and the class average is 65; what is the ratio of boys to girls?
+Tiny Brain: By alligation, boys : girls = (75 - 65) : (65 - 60) = 10 : 5. The ratio is 2 : 1.
+
+Human: The average of 5 numbers is 20, and after removing one number the average of the rest is 18; which number was removed?
+Tiny Brain: The total falls from 5 x 20 = 100 to 4 x 18 = 72. The removed number is 28.
+
+Human: A batsman averages 40 runs after 10 innings; how many must he score in the 11th innings to lift his average to 42?
+Tiny Brain: He needs a total of 11 x 42 = 462 runs and has 400. So he must score 62 in the 11th innings.
+
+Human: A bowler with an average of 12.4 runs per wicket takes 5 wickets for 26 runs and his average drops by 0.4; how many wickets had he taken before?
+Tiny Brain: Solve (12.4n + 26)/(n + 5) = 12, which gives 0.4n = 34. He had taken 85 wickets before that match.
+
+Human: The average age of 30 students is 15 years and including the teacher it becomes 16; how old is the teacher?
+Tiny Brain: Total with teacher = 31 x 16 = 496 and without = 30 x 15 = 450. The teacher is 46 years old.
+
+Human: The average of 11 results is 50, the first six average 49 and the last six average 52; what is the sixth result?
+Tiny Brain: The sixth result is counted in both groups, so it equals 6 x 49 + 6 x 52 - 11 x 50 = 294 + 312 - 550. The sixth result is 56.
+
+Human: A teacher entered 83 instead of 63 for one student and the class average went up by half a mark; how many students are in the class?
+Tiny Brain: The total rose by 20 marks and that raised the average by 0.5. Number of students = 20 / 0.5 = 40.
+
+Human: Average temperature of Monday to Wednesday is 37 and of Tuesday to Thursday is 34; if Thursday is four fifths of Monday, find both.
+Tiny Brain: Monday - Thursday = 3 x (37 - 34) = 9. With Thursday = 0.8 Monday, 0.2 Monday = 9, so Monday is 45 degrees and Thursday is 36 degrees.
+
+Human: What is the average of the first 50 multiples of 7?
+Tiny Brain: The average of the first n multiples of k is k(n + 1)/2. Here it is 7 x 51/2 = 178.5.
+
+Human: The average age of a family of 5 is 24 years and the youngest member is 8; what was the family's average age when the youngest was born?
+Tiny Brain: The other four members total 120 - 8 = 112 years now. Eight years ago they totalled 112 - 32 = 80, so the average was 80/4 = 20 years.
+
+Human: A team scores at 3.2 runs per over in the first 10 overs; what run rate is needed in the remaining 40 overs to reach 282?
+Tiny Brain: Runs so far are 32, so 250 more are needed. Required rate = 250 / 40 = 6.25 runs per over.
+
+Human: The average age of 10 men rises by 2 years when two men aged 20 and 24 are replaced by two women; what is the average age of the women?
+Tiny Brain: The total rises by 10 x 2 = 20 years, so the women together are 44 + 20 = 64 years. Their average age is 32 years.
+
+Human: The ages of Amit and Bina are in the ratio 4 : 3 and add up to 28; what will the ratio be after 7 years?
+Tiny Brain: Their ages are 16 and 12 now. After 7 years they will be 23 and 19, a ratio of 23 : 19.
+
+Human: A mother and daughter together are 50 years old, and 5 years ago the mother was 7 times as old as the daughter; how old are they?
+Tiny Brain: From m + d = 50 and m - 5 = 7(d - 5), we get 8d - 30 = 50, so d = 10. The daughter is 10 and the mother is 40.
+
+Human: Three children were born 3 years apart and their ages now add up to 36; how old are the youngest and eldest?
+Tiny Brain: The ages are x, x + 3 and x + 6, so 3x + 9 = 36 and x = 9. The youngest is 9 and the eldest is 15.
+
+Human: A is 2 years older than B, B is twice as old as C, and their ages total 27; how old is each?
+Tiny Brain: Let C = x, then B = 2x and A = 2x + 2, so 5x + 2 = 27 and x = 5. C is 5, B is 10 and A is 12.
+
+Human: A father is 3 years more than three times his son's age, and in 3 years he will be 10 years more than twice the son's age; find their ages.
+Tiny Brain: From F = 3S + 3 and F + 3 = 2(S + 3) + 10, we get 3S + 6 = 2S + 16, so S = 10. The son is 10 and the father is 33.
+
+Human: The total age of 5 children born 3 years apart is 50 years; what is the age of the youngest child?
+Tiny Brain: The ages are x, x + 3, x + 6, x + 9 and x + 12, so 5x + 30 = 50. The youngest child is 4 years old.
+
+Human: Asha invests INR 20,000 for 12 months and Bhavna invests INR 30,000 for 8 months; how should the profit be split?
+Tiny Brain: Compare capital x months: 20,000 x 12 = 2,40,000 and 30,000 x 8 = 2,40,000. The profit is split equally, 1 : 1.
+
+Human: A, B and C invest in the ratio 2 : 3 : 4 for 3, 2 and 1 years respectively; how is a profit of INR 1,600 shared?
+Tiny Brain: Capital x time gives 6 : 6 : 4 = 3 : 3 : 2. A and B get INR 600 each and C gets INR 400.
+
+Human: Neha starts a shop with INR 50,000 and Raj joins after 4 months with INR 60,000; how is a year-end profit of INR 22,500 divided?
+Tiny Brain: Neha's share is 50,000 x 12 = 6,00,000 and Raj's is 60,000 x 8 = 4,80,000, a ratio of 5 : 4. Neha gets INR 12,500 and Raj gets INR 10,000.
+
+Human: A puts INR 40,000 into a business and withdraws half after 6 months while B keeps INR 30,000 for the full year; what is their profit ratio?
+Tiny Brain: A's capital-months are 40,000 x 6 + 20,000 x 6 = 3,60,000 and B's are 30,000 x 12 = 3,60,000. The profit ratio is 1 : 1.
+
+Human: A working partner gets 10 percent of a INR 10,000 profit as salary and the rest is shared 3 : 2 with a sleeping partner; how much does each get?
+Tiny Brain: The working partner first takes INR 1,000, leaving INR 9,000 to share 3 : 2. He gets 1,000 + 5,400 = INR 6,400 and the sleeping partner gets INR 3,600.
+
+Human: Rohit is 50 percent more efficient than Sohan, who alone needs 30 days for a job; how long will they take together?
+Tiny Brain: Rohit takes 30 / 1.5 = 20 days alone. Together they do 1/20 + 1/30 = 5/60 per day, so they finish in 12 days.
+
+Human: A and B can do a job in 12 days, B and C in 15 days, and C and A in 20 days; how long will all three and A alone take?
+Tiny Brain: Take total work 60 units, so the pair rates are 5, 4 and 3, giving A + B + C = 12/2 = 6 units per day and 10 days together. A alone does 6 - 4 = 2 units per day, so A needs 30 days.
+
+Human: 12 men or 18 women can build a wall in 14 days; how long will 8 men and 16 women take?
+Tiny Brain: Since 12 men = 18 women, 1 man = 1.5 women and the work is 18 x 14 = 252 woman-days. 8 men and 16 women equal 28 women, so they need 252 / 28 = 9 days.
+
+Human: A can finish a project in 20 days; he works 5 days and B completes the rest in 18 days; how long would they take working together?
+Tiny Brain: A finishes 1/4 in 5 days, so B does 3/4 in 18 days and needs 24 days alone. Together the rate is 1/20 + 1/24 = 11/120, so they take 120/11 = 10 10/11 days.
+
+Human: A, B and C are paid INR 3,200 for a job that A alone does in 6 days and B alone in 8 days, and all three finish it in 3 days; what is C's share?
+Tiny Brain: In 3 days A does 1/2 and B does 3/8, so C does 1 - 1/2 - 3/8 = 1/8. Wages follow work done, so C gets 3,200 / 8 = INR 400.
+
+Human: A can do a job in 10 days and B in 15 days; they start together but A leaves 2 days before the end; how long does the job take?
+Tiny Brain: B works t days and A works t - 2 days, so (t - 2)/10 + t/15 = 1, giving 5t = 36. The job takes 7.2 days.
+
+Human: 20 workers finish a road in 15 days working 8 hours a day; how many days will 25 workers take working 6 hours a day?
+Tiny Brain: Man-hours stay equal: 20 x 15 x 8 = 25 x D x 6, so 2,400 = 150D. They need 16 days.
+
+Human: A finishes one third of a job in 5 days and B finishes two fifths of it in 10 days; how long will they take together?
+Tiny Brain: A needs 15 days and B needs 25 days for the full job. Together they do 1/15 + 1/25 = 8/75 per day, so they take 75/8 = 9 3/8 days.
+
+Human: 2 men and 3 boys finish a job in 10 days while 3 men and 2 boys finish it in 8 days; how long will 2 men and 1 boy take?
+Tiny Brain: From 10(2m + 3b) = 8(3m + 2b), we get 4m = 14b, so 1 man = 3.5 boys and the job is 10 x 10 = 100 boy-days. 2 men and 1 boy equal 8 boys, so they need 12.5 days.
+
+Human: Two inlet pipes fill a tank in 20 and 30 minutes; both are opened and the first is shut after 6 minutes; when will the tank be full?
+Tiny Brain: In 6 minutes both fill 6 x (1/20 + 1/30) = 1/2 of the tank. The second pipe fills the other half in 15 minutes, so the tank is full 21 minutes after starting.
+
+Human: A tank leak can empty it in 10 hours; an inlet adds 4 litres per minute and with both working the full tank empties in 15 hours; what is the capacity?
+Tiny Brain: Inlet rate = 1/10 - 1/15 = 1/30 of the tank per hour, and 4 litres per minute is 240 litres per hour. Capacity = 240 x 30 = 7,200 litres.
+
+Human: Pipe A fills a tank in 10 hours and pipe B in 15 hours; if they are opened alternately for one hour each starting with A, when is the tank full?
+Tiny Brain: Each 2-hour cycle fills 1/10 + 1/15 = 1/6 of the tank. Six cycles fill it exactly, so the tank is full after 12 hours.
+
+Human: An inlet fills a cistern in 3 hours and an outlet empties it in 4 hours; if both are opened on an empty cistern, when is it full?
+Tiny Brain: The net filling rate is 1/3 - 1/4 = 1/12 of the cistern per hour. It fills in 12 hours.
+
+Human: Two taps fill a tank in 15 and 12 hours and a drain removing 4 litres per minute makes the fill time 20 hours; how big is the tank?
+Tiny Brain: Drain rate = 1/15 + 1/12 - 1/20 = 6/60 = 1/10 of the tank per hour. The drain takes 240 litres per hour, so the tank holds 2,400 litres.
+
+Human: A car goes from Delhi to Agra at 40 km/h and returns on the same road at 60 km/h; what is its average speed for the round trip?
+Tiny Brain: For equal distances, average speed = 2ab/(a + b) = 2 x 40 x 60 / 100 = 48 km/h. It is not the simple average 50.
+
+Human: A cyclist covers three equal stretches at 10, 20 and 30 km/h; what is his average speed?
+Tiny Brain: Average speed = 3 / (1/10 + 1/20 + 1/30) = 3 / (11/60) = 180/11 km/h. That is about 16.36 km/h.
+
+Human: Walking at five sixths of his usual speed, a clerk reaches office 10 minutes late; what is his usual travel time?
+Tiny Brain: At 5/6 of the speed the time becomes 6/5 of usual, so the extra 1/5 of usual time is 10 minutes. His usual time is 50 minutes.
+
+Human: Two cars start at the same time from towns 300 km apart and drive towards each other at 40 and 60 km/h; when and where do they meet?
+Tiny Brain: Closing speed is 100 km/h, so they meet after 3 hours. The meeting point is 3 x 40 = 120 km from the slower car's town.
+
+Human: A policeman chases a thief who is 200 metres ahead; the thief runs at 10 km/h and the policeman at 12 km/h; when is the thief caught?
+Tiny Brain: The gap of 0.2 km closes at 12 - 10 = 2 km/h. It takes 0.1 hour, which is 6 minutes.
+
+Human: In a 100 metre race A beats B by 20 metres and B beats C by 10 metres; by how much does A beat C?
+Tiny Brain: When A runs 100 m, B runs 80 m, and C runs 90 percent of that, which is 72 m. A beats C by 28 metres.
+
+Human: In a 1 km race A beats B by 100 metres or 20 seconds; what are the finishing times of A and B?
+Tiny Brain: B covers 100 m in 20 seconds, so his speed is 5 m/s and he takes 200 seconds for 1 km. A finishes 20 seconds earlier, in 180 seconds.
+
+Human: Two athletes run on a 600 metre circular track at 4 m/s and 6 m/s; when do they first meet if they run in opposite directions and in the same direction?
+Tiny Brain: In opposite directions they meet after 600 / (4 + 6) = 60 seconds. In the same direction the faster one gains a full lap after 600 / (6 - 4) = 300 seconds.
+
+Human: One runner finishes a lap in 12 minutes and another in 18 minutes; if they start together, when are they both back at the start?
+Tiny Brain: They meet at the starting point after the LCM of the lap times. LCM of 12 and 18 is 36 minutes.
+
+Human: A bus travels at 60 km/h without stops and averages 45 km/h with stops; how many minutes per hour does it stop?
+Tiny Brain: The bus loses 15 km of travel each hour, which takes 15/60 hour at full speed. It stops for 15 minutes every hour.
+
+Human: A trip takes 3 hours, but increasing the speed by 10 km/h saves 30 minutes; what are the speed and distance?
+Tiny Brain: Distance is the same, so 3v = 2.5(v + 10), giving 0.5v = 25 and v = 50 km/h. The distance is 150 km.
+
+Human: Two cars leave the same point in the same direction at 40 and 55 km/h; how far apart are they after 4 hours?
+Tiny Brain: The gap grows at 55 - 40 = 15 km/h. After 4 hours they are 60 km apart.
+
+Human: A 240 metre train passes a man walking at 6 km/h in the same direction in 12 seconds; what is the train's speed?
+Tiny Brain: Relative speed = 240 / 12 = 20 m/s = 72 km/h. Since they move the same way, train speed = 72 + 6 = 78 km/h.
+
+Human: A train crosses a signal pole in 10 seconds and a 200 metre platform in 20 seconds; what are its length and speed?
+Tiny Brain: The extra 10 seconds are for the 200 m platform, so speed = 20 m/s = 72 km/h. Length = 20 x 10 = 200 metres.
+
+Human: A 120 metre train at 50 km/h overtakes a 180 metre train at 40 km/h on a parallel track; how long does overtaking take?
+Tiny Brain: Relative speed is 10 km/h = 25/9 m/s and the distance is 120 + 180 = 300 m. Time = 300 x 9 / 25 = 108 seconds.
+
+Human: Two trains start towards each other and after meeting take 9 hours and 16 hours to reach their destinations; what is the ratio of their speeds?
+Tiny Brain: Speed ratio = square root of the inverse ratio of times after meeting = root 16 : root 9. The first train is faster, in the ratio 4 : 3.
+
+Human: A train passes two walkers going its way at 2 km/h and 4 km/h in 9 and 10 seconds; find the train's speed and length.
+Tiny Brain: Length is the same, so 9(v - 2) = 10(v - 4), giving v = 22 km/h. Length = 20 km/h x 9 s = (50/9) x 9 = 50 metres.
+
+Human: A 300 metre train running at 54 km/h crosses a river bridge in 40 seconds; how long is the bridge?
+Tiny Brain: Speed is 15 m/s, so the train covers 15 x 40 = 600 m. The bridge is 600 - 300 = 300 metres long.
+
+Human: Two 100 metre trains running in opposite directions at 40 and 50 km/h; how long do they take to pass each other?
+Tiny Brain: Relative speed = 90 km/h = 25 m/s and the distance is 200 m. They pass each other in 8 seconds.
+
+Human: A motorboat moves at 15 km/h in still water in a river flowing at 3 km/h; how long does it take for 36 km downstream and 36 km upstream?
+Tiny Brain: Downstream speed is 18 km/h, so 36 km takes 2 hours. Upstream speed is 12 km/h, so the return takes 3 hours.
+
+Human: A rower covers 24 km downstream in 4 hours and 16 km upstream in 4 hours; what are his rowing speed and the current?
+Tiny Brain: Downstream speed is 6 km/h and upstream is 4 km/h. Still water speed = (6 + 4)/2 = 5 km/h and current = (6 - 4)/2 = 1 km/h.
+
+Human: A boatman takes twice as long to row upstream as downstream for the same distance; what is the ratio of boat speed to stream speed?
+Tiny Brain: Downstream speed is twice upstream speed, so b + s = 2(b - s), giving b = 3s. The ratio is 3 : 1.
+
+Human: A boat with still water speed 10 km/h goes 48 km downstream and back in 10 hours; what is the stream speed?
+Tiny Brain: Solve 48/(10 + s) + 48/(10 - s) = 10, which becomes 960 = 10(100 - s squared). So s squared = 4 and the stream speed is 2 km/h.
+
+Human: What is the average speed of a boat for a full round trip on a river if its still water speed is 10 km/h and the stream is 2 km/h?
+Tiny Brain: Average speed = (b + s)(b - s)/b = 12 x 8 / 10. The round trip average is 9.6 km/h.
+
+Human: What is the unit digit of 3 raised to 65 multiplied by 7 raised to 43?
+Tiny Brain: Both 3 and 7 repeat their last digit every 4 powers; 65 leaves remainder 1, giving 3, and 43 leaves remainder 3, giving 7 cubed ending in 3. The product ends in 3 x 3 = 9.
+
+Human: What is the last digit of 2 raised to the power 100?
+Tiny Brain: Powers of 2 end in 2, 4, 8, 6 in a cycle of 4. Since 100 is divisible by 4, the last digit is 6.
+
+Human: What are the unit digit rules for powers of 4 and 9?
+Tiny Brain: A power of 4 ends in 4 for odd exponents and 6 for even exponents. A power of 9 ends in 9 for odd exponents and 1 for even exponents.
+
+Human: What remainder is left when 2 raised to 31 is divided by 5?
+Tiny Brain: 2 to the 4 is 16, which leaves remainder 1, so 2 to the 28 also leaves 1. That leaves 2 cubed = 8, which gives remainder 3.
+
+Human: What is the remainder when 7 raised to 100 is divided by 8?
+Tiny Brain: 7 leaves remainder -1 on division by 8. So 7 to the 100 leaves (-1) to the 100 = 1.
+
+Human: What remainder does 17 raised to 23 leave when divided by 16?
+Tiny Brain: 17 is 1 more than 16, so any power of 17 leaves remainder 1 to that power. The remainder is 1.
+
+Human: A number leaves remainder 4 when divided by 6; what remainder does it leave when divided by 3?
+Tiny Brain: The number is 6k + 4, and 6k is divisible by 3. The remainder is 4 divided by 3, which is 1.
+
+Human: A number gives remainder 39 when divided by 357; what is the remainder when the same number is divided by 17?
+Tiny Brain: 357 = 17 x 21, so only the 39 matters. 39 divided by 17 leaves remainder 5.
+
+Human: How many zeros are at the end of 250 factorial?
+Tiny Brain: Count factors of 5: 250/5 + 250/25 + 250/125 = 50 + 10 + 2. 250 factorial ends in 62 zeros.
+
+Human: How many trailing zeros does 1000 factorial have?
+Tiny Brain: Add 1000/5 + 1000/25 + 1000/125 + 1000/625, ignoring remainders: 200 + 40 + 8 + 1. It has 249 zeros at the end.
+
+Human: What is the highest power of 3 that divides 50 factorial?
+Tiny Brain: Add 50/3 + 50/9 + 50/27, taking whole parts only: 16 + 5 + 1. The highest power is 3 to the 22.
+
+Human: How many divisors does 360 have and what is their sum?
+Tiny Brain: 360 = 2 cubed x 3 squared x 5, so it has 4 x 3 x 2 = 24 divisors. Their sum is (1 + 2 + 4 + 8)(1 + 3 + 9)(1 + 5) = 15 x 13 x 6 = 1,170.
+
+Human: How many even and odd factors does 72 have?
+Tiny Brain: 72 = 2 cubed x 3 squared has 12 factors, and the odd ones come from 3 squared only, giving 3. So 72 has 3 odd factors and 9 even factors.
+
+Human: In how many ways can 36 be written as a product of two natural numbers?
+Tiny Brain: 36 has 9 factors and is a perfect square, so the count is (9 + 1)/2 = 5. They are 1 x 36, 2 x 18, 3 x 12, 4 x 9 and 6 x 6.
+
+Human: What is the largest four-digit number exactly divisible by 88?
+Tiny Brain: 9999 divided by 88 gives quotient 113 with remainder 55. The answer is 88 x 113 = 9944.
+
+Human: What least number must be added to 1056 to make it divisible by 23?
+Tiny Brain: 1056 = 23 x 45 + 21, so the remainder is 21. Adding 23 - 21 = 2 gives 1058 = 23 x 46.
+
+Human: What is the unit digit of 1 factorial + 2 factorial + 3 factorial + ... up to 100 factorial?
+Tiny Brain: From 5 factorial onwards every term ends in 0. So only 1 + 2 + 6 + 24 = 33 matters and the unit digit is 3.
+
+Human: How many prime numbers lie between 1 and 100?
+Tiny Brain: There are 25 primes below 100. They run from 2, 3, 5, 7 up to 89 and 97.
+
+Human: How many numbers from 1 to 100 are divisible by 3 or 5?
+Tiny Brain: Use inclusion-exclusion: 33 multiples of 3 + 20 multiples of 5 - 6 multiples of 15. The answer is 47.
+
+Human: What remainder does the sum 1 factorial + 2 factorial + ... + 50 factorial leave when divided by 6?
+Tiny Brain: From 3 factorial onwards every term is a multiple of 6. So the remainder is 1 + 2 = 3.
+
+Human: How many numbers less than 36 are co-prime to 36?
+Tiny Brain: Use Euler's count: 36 x (1 - 1/2) x (1 - 1/3) = 12. There are 12 such numbers.
+
+Human: How do I write the recurring decimals 0.272727... and 0.1666... as fractions?
+Tiny Brain: In 0.2727 recurring two digits repeat, so it equals 27/99 = 3/11. In 0.1666 recurring only the 6 repeats after one fixed digit, so it equals (16 - 1)/90 = 15/90 = 1/6.
+
+Human: What is the sum of all two-digit numbers divisible by 3?
+Tiny Brain: They run from 12 to 99, which is 30 terms. Sum = 30 x (12 + 99)/2 = 1,665.
+
+Human: What is the largest square tile that can pave a floor 6.24 m by 4.32 m without cutting, and how many tiles are needed?
+Tiny Brain: HCF of 624 cm and 432 cm is 48 cm, so use 48 cm tiles. The floor needs 13 x 9 = 117 tiles.
+
+Human: Three ropes of 84 m, 112 m and 140 m are to be cut into equal pieces of the greatest possible length; how many pieces are there?
+Tiny Brain: The greatest length is the HCF, which is 28 m. That gives 3 + 4 + 5 = 12 pieces.
+
+Human: Three traffic lights change every 48, 72 and 108 seconds; if they change together at 8 am, when will they next change together?
+Tiny Brain: LCM of 48, 72 and 108 is 2 to the 4 x 3 cubed = 432 seconds. That is 7 minutes 12 seconds, so the next time is 8:07:12 am.
+
+Human: What smallest number leaves remainders 3, 4 and 5 when divided by 5, 6 and 7 respectively?
+Tiny Brain: In each case the remainder is 2 less than the divisor, so the number is LCM minus 2. LCM of 5, 6 and 7 is 210, so the answer is 208.
+
+Human: Two numbers have HCF 12 and sum 84; how many such pairs exist?
+Tiny Brain: Write them as 12a and 12b with a + b = 7 and a, b co-prime. The pairs (1, 6), (2, 5) and (3, 4) work, so there are 3 pairs: 12 and 72, 24 and 60, 36 and 48.
+
+Human: Find the greatest number that divides 1305, 4665 and 6905 leaving the same remainder each time.
+Tiny Brain: Take the HCF of the differences 3360, 2240 and 5600. The answer is 1120.
+
+Human: What is the smallest perfect square divisible by 8, 12 and 15?
+Tiny Brain: LCM = 120 = 2 cubed x 3 x 5, and each prime power must be made even. The answer is 2 to the 4 x 3 squared x 5 squared = 3,600.
+
+Human: The product of two co-prime numbers is 117; what is their LCM?
+Tiny Brain: For co-prime numbers the HCF is 1. So the LCM equals the product, 117.
+
+Human: What is the shortcut for multiplying any number by 25?
+Tiny Brain: Multiply by 100 and divide by 4, since 25 = 100/4. For example, 48 x 25 = 4800 / 4 = 1,200.
+
+Human: What is the base 100 shortcut for multiplying two numbers just below 100 like 97 and 96?
+Tiny Brain: Take the deficits 3 and 4; the left part is 97 - 4 = 93 and the right part is 3 x 4 = 12. The product is 9312.
+
+Human: What is the trick for multiplying two numbers with the same tens digit whose unit digits add to 10, like 43 and 47?
+Tiny Brain: Multiply the tens digit by the next number, 4 x 5 = 20, and write the product of the units, 3 x 7 = 21, after it. The answer is 2021.
+
+Human: How can the difference of squares identity speed up products like 52 x 48?
+Tiny Brain: Write it as (50 + 2)(50 - 2) = 2500 - 4. The product is 2,496.
+
+Human: Why is 8 percent of 50 the same as 50 percent of 8 in quick calculations?
+Tiny Brain: x percent of y = xy/100 = y percent of x. So 8 percent of 50 equals half of 8, which is 4.
+
+Human: What is the telescoping trick for 1/(1 x 2) + 1/(2 x 3) + ... + 1/(9 x 10)?
+Tiny Brain: Each term splits as 1/n - 1/(n + 1), so all middle terms cancel. The sum is 1 - 1/10 = 9/10.
+
+Human: What is the value of the endless nested root of 6 + root of 6 + root of 6 and so on?
+Tiny Brain: Let x = root(6 + x), so x squared - x - 6 = 0 and x = 3. Shortcut: find two consecutive numbers whose product is 6, and the larger one, 3, is the answer.
+
+Human: What is the value of the endless expression root of 12 times root of 12 times root of 12 and so on?
+Tiny Brain: Let x = root(12x), so x squared = 12x and x = 12. Such an infinite nested product always equals the number inside.
+
+Human: If a/b = 3/4, what is the value of (5a - 3b)/(5a + 3b)?
+Tiny Brain: Put a = 3 and b = 4, giving (15 - 12)/(15 + 12) = 3/27. The value is 1/9.
+
+Human: In how many different ways can the letters of the word BANANA be arranged?
+Tiny Brain: BANANA has 6 letters with A repeated 3 times and N repeated 2 times. The count is 6 factorial / (3 factorial x 2 factorial) = 720 / 12 = 60.
+
+Human: How many distinct arrangements can be made from the letters of COMMITTEE?
+Tiny Brain: COMMITTEE has 9 letters with M, T and E each appearing twice. The count is 9 factorial / (2 x 2 x 2) = 362,880 / 8 = 45,360.
+
+Human: In how many ways can 5 boys and 3 girls stand in a line so that no two girls are next to each other?
+Tiny Brain: First arrange the boys in 5 factorial = 120 ways, which creates 6 gaps. Place the girls in 3 of the gaps in 6 x 5 x 4 = 120 ways, giving 14,400 arrangements.
+
+Human: In how many ways can 8 guests sit around a round dinner table, and how many if two friends must sit together?
+Tiny Brain: Circular arrangements of n people are (n - 1) factorial, so 7 factorial = 5,040. If two friends are tied as one unit, there are 6 factorial x 2 = 1,440 ways.
+
+Human: In how many ways can 6 people sit at a round table if two particular people refuse to sit next to each other?
+Tiny Brain: Total circular arrangements are 5 factorial = 120 and those with the pair together are 4 factorial x 2 = 48. So 120 - 48 = 72 arrangements keep them apart.
+
+Human: How many different necklaces can be made from 7 different coloured beads?
+Tiny Brain: A necklace can be flipped over, so clockwise and anticlockwise orders are the same. The count is (7 - 1) factorial / 2 = 360.
+
+Human: How many three-digit numbers have all different digits?
+Tiny Brain: The hundreds digit has 9 choices (not 0), the tens digit 9 and the units digit 8. That gives 9 x 9 x 8 = 648 numbers.
+
+Human: How many four-digit even numbers can be formed from the digits 1, 2, 3, 4 and 5 without repeating any digit?
+Tiny Brain: The last digit must be 2 or 4, giving 2 choices. The other three places are filled in 4 x 3 x 2 = 24 ways, so there are 48 numbers.
+
+Human: In how many ways can a committee of 3 men and 2 women be chosen from 6 men and 5 women?
+Tiny Brain: Choose the men in C(6, 3) = 20 ways and the women in C(5, 2) = 10 ways. The total is 20 x 10 = 200 committees.
+
+Human: A cricket team of 11 is chosen from 15 players and the captain must always be included; how many teams are possible?
+Tiny Brain: With the captain fixed, choose the other 10 from the remaining 14. That is C(14, 10) = C(14, 4) = 1,001 teams.
+
+Human: How many triangles can be formed from 10 points if exactly 4 of them lie on one straight line?
+Tiny Brain: All choices are C(10, 3) = 120, but the C(4, 3) = 4 collinear choices make no triangle. So 116 triangles can be formed.
+
+Human: How many straight lines can be drawn through 12 points in a plane with no three on the same line?
+Tiny Brain: Each line needs 2 points, so the count is C(12, 2). That is 12 x 11 / 2 = 66 lines.
+
+Human: In how many ways can 5 different letters be posted in 3 post boxes?
+Tiny Brain: Each letter can go into any of the 3 boxes independently. The answer is 3 to the power 5 = 243 ways.
+
+Human: In how many ways can 10 identical chocolates be shared among 3 children so that each gets at least one?
+Tiny Brain: Use the stars and bars rule C(n - 1, r - 1) = C(9, 2). There are 36 ways.
+
+Human: How many non-negative integer solutions does x + y + z = 10 have?
+Tiny Brain: Use C(n + r - 1, r - 1) = C(12, 2). There are 66 solutions.
+
+Human: How many four-letter codes without repeated letters can be made from the letters of LOGARITHM?
+Tiny Brain: LOGARITHM has 9 different letters, so the count is 9P4. That is 9 x 8 x 7 x 6 = 3,024 codes.
+
+Human: In how many ways can 4 people be seated on 6 chairs placed in a row?
+Tiny Brain: The first person has 6 chairs to choose, the next 5, then 4, then 3. That gives 6P4 = 360 ways.
+
+Human: From 5 different fruits, how many selections can be made if at least one fruit must be taken?
+Tiny Brain: Each fruit is either taken or not, giving 2 to the 5 = 32 choices. Removing the empty choice leaves 31 selections.
+
+Human: How many shortest paths are there on a grid from one corner when you must make 4 moves right and 3 moves up?
+Tiny Brain: Any path is an order of 7 moves with 3 of them up. The count is C(7, 3) = 35 paths.
+
+Human: In how many ways can 4 letters be put in 4 addressed envelopes so that no letter goes in its correct envelope?
+Tiny Brain: This is the derangement of 4 items: 4 factorial x (1/2 - 1/6 + 1/24) = 24 x 9/24. There are 9 ways.
+
+Human: A student must answer 5 out of 8 questions and the first 2 are compulsory; how many choices does he have?
+Tiny Brain: He must pick 3 more from the remaining 6 questions. That is C(6, 3) = 20 choices.
+
+Human: In how many ways can 6 different books be split into 3 groups of 2 books each?
+Tiny Brain: Divide 6 factorial by 2 factorial cubed for order inside groups and by 3 factorial because the groups are unlabelled. That gives 720 / (8 x 6) = 15 ways.
+
+Human: How many rectangles and how many squares are there on an 8 x 8 chessboard?
+Tiny Brain: Choose 2 of the 9 horizontal and 2 of the 9 vertical lines: C(9, 2) x C(9, 2) = 36 x 36 = 1,296 rectangles. Squares are 1 + 4 + 9 + ... + 64 = 204.
+
+Human: Two dice are rolled in a board game; what is the chance of getting a doublet?
+Tiny Brain: There are 6 doublets out of 36 outcomes. The probability is 6/36 = 1/6.
+
+Human: When two dice are thrown, what is the probability that the total is 10 or more?
+Tiny Brain: Totals 10, 11 and 12 occur in 3 + 2 + 1 = 6 ways out of 36. The probability is 1/6.
+
+Human: Two dice are thrown; what is the probability that the product of the numbers is even?
+Tiny Brain: The product is odd only when both dice are odd, which happens in 9 of 36 cases. So P(even product) = 1 - 9/36 = 3/4.
+
+Human: When two dice are rolled, what is the probability that the sum is a prime number?
+Tiny Brain: Sums 2, 3, 5, 7 and 11 occur in 1 + 2 + 4 + 6 + 2 = 15 ways. The probability is 15/36 = 5/12.
+
+Human: Three dice are rolled together; what is the probability that all three show the same number?
+Tiny Brain: There are 6 favourable outcomes out of 6 x 6 x 6 = 216. The probability is 1/36.
+
+Human: A card is drawn from a pack of 52; what is the probability that it is a face card?
+Tiny Brain: Jack, queen and king of 4 suits give 12 face cards. The probability is 12/52 = 3/13.
+
+Human: Two cards are drawn one after another without replacement from a full deck; what is the probability both are aces?
+Tiny Brain: P = 4/52 x 3/51 = 12/2652. That simplifies to 1/221.
+
+Human: A card is drawn from a well-shuffled deck; what is the probability it is red or a king?
+Tiny Brain: There are 26 red cards plus the 2 black kings, giving 28 favourable cards. The probability is 28/52 = 7/13.
+
+Human: A coin is tossed three times; what is the probability of exactly two heads?
+Tiny Brain: The outcomes HHT, HTH and THH are favourable out of 8. The probability is 3/8.
+
+Human: Four coins are tossed; what is the probability of getting at most two heads?
+Tiny Brain: Count 0, 1 or 2 heads: 1 + 4 + 6 = 11 out of 16 outcomes. The probability is 11/16.
+
+Human: A coin is tossed and a die is rolled; what is the probability of a head and an even number?
+Tiny Brain: The events are independent, so multiply: 1/2 x 3/6. The probability is 1/4.
+
+Human: A bag has 5 red, 3 green and 2 white balls; what is the probability that a ball drawn at random is not green?
+Tiny Brain: There are 7 non-green balls out of 10. The probability is 7/10.
+
+Human: Three balls are drawn together from a bag of 4 white and 6 black balls; what is the probability that all are black?
+Tiny Brain: P = C(6, 3) / C(10, 3) = 20 / 120. The probability is 1/6.
+
+Human: Two balls are drawn from a bag of 4 red and 5 blue balls; what is the probability they are of different colours?
+Tiny Brain: Favourable pairs are 4 x 5 = 20 out of C(9, 2) = 36. The probability is 5/9.
+
+Human: A tells the truth 3 times out of 4 and B 4 times out of 5; what is the probability that they contradict each other on a fact?
+Tiny Brain: They contradict when exactly one is truthful: 3/4 x 1/5 + 1/4 x 4/5 = 3/20 + 4/20. The probability is 7/20.
+
+Human: A can solve a puzzle with probability 1/2 and B with probability 1/3; what is the chance the puzzle gets solved if both try independently?
+Tiny Brain: It stays unsolved only if both fail: 1/2 x 2/3 = 1/3. So the chance it is solved is 1 - 1/3 = 2/3.
+
+Human: A number is picked at random from 1 to 20; what is the probability that it is prime?
+Tiny Brain: The primes are 2, 3, 5, 7, 11, 13, 17 and 19, which is 8 numbers. The probability is 8/20 = 2/5.
+
+Human: A letter is picked at random from the word PROBABILITY; what is the probability that it is a vowel?
+Tiny Brain: The word has 11 letters and the vowels are O, A, I and I. The probability is 4/11.
+
+Human: Five friends stand in a row at random; what is the probability that Anu and Babu stand together?
+Tiny Brain: Favourable arrangements are 4 factorial x 2 = 48 out of 5 factorial = 120. The probability is 2/5.
+
+Human: If the odds against an event are 5 : 3, what is the probability that it happens?
+Tiny Brain: Odds against 5 : 3 mean 3 favourable chances out of 5 + 3 = 8. The probability is 3/8.
+
+Human: What is the expected value of the number shown when a fair die is rolled once?
+Tiny Brain: Expected value = (1 + 2 + 3 + 4 + 5 + 6)/6 = 21/6. It is 3.5.
+
+Human: A wire bent into a square of area 121 sq cm is reshaped into a circle; what is the area of the circle?
+Tiny Brain: The square's side is 11 cm, so the wire is 44 cm long and 2 x 22/7 x r = 44 gives r = 7 cm. The circle's area is 22/7 x 49 = 154 sq cm.
+
+Human: A rectangular field is 8 m long with a 10 m diagonal; what is its area?
+Tiny Brain: By Pythagoras the breadth is root(100 - 64) = 6 m. The area is 8 x 6 = 48 sq m.
+
+Human: A rhombus has diagonals of 16 cm and 12 cm; what are its side and area?
+Tiny Brain: The half diagonals 8 and 6 form a right triangle, so the side is 10 cm. Area = 16 x 12 / 2 = 96 sq cm.
+
+Human: A rhombus has side 13 cm and one diagonal 24 cm; what is its area?
+Tiny Brain: Half of the other diagonal is root(169 - 144) = 5 cm, so the other diagonal is 10 cm. Area = 24 x 10 / 2 = 120 sq cm.
+
+Human: How many revolutions does a 70 cm diameter wheel make to cover 1.1 km?
+Tiny Brain: Circumference = 22/7 x 70 = 220 cm. Revolutions = 1,10,000 / 220 = 500.
+
+Human: What is the area of a quarter circle sector of radius 14 cm?
+Tiny Brain: The full circle is 22/7 x 14 x 14 = 616 sq cm. A 90 degree sector is one quarter, which is 154 sq cm.
+
+Human: An equilateral triangle has a perimeter of 36 cm; what is its area?
+Tiny Brain: Each side is 12 cm, and area = (root 3 / 4) x 144 = 36 root 3. That is about 62.35 sq cm.
+
+Human: What are the inradius and circumradius of an equilateral triangle of side a?
+Tiny Brain: Inradius = a / (2 root 3) and circumradius = a / root 3. So the circumradius is always twice the inradius.
+
+Human: A right triangle has legs 6 cm and 8 cm; what are its circumradius and inradius?
+Tiny Brain: The hypotenuse is 10 cm and the circumradius is half of it, 5 cm. Inradius = (6 + 8 - 10)/2 = 2 cm.
+
+Human: A 13 m ladder leans against a wall and reaches 12 m up it; how far is its foot from the wall?
+Tiny Brain: By Pythagoras, distance = root(169 - 144) = root 25. The foot is 5 m from the wall.
+
+Human: The circumference of a circular lawn is 30 cm more than its diameter; what is its radius?
+Tiny Brain: (22/7 - 1) x d = 30 gives 15d/7 = 30, so d = 14. The radius is 7 cm.
+
+Human: A rectangle has perimeter 46 cm and area 120 sq cm; what are its sides and diagonal?
+Tiny Brain: l + b = 23 and lb = 120 give sides 15 cm and 8 cm. The diagonal is root(225 + 64) = 17 cm.
+
+Human: A square has a diagonal of 10 cm; what is its area?
+Tiny Brain: Area of a square = diagonal squared / 2. So the area is 100 / 2 = 50 sq cm.
+
+Human: What is the perimeter of a semicircular plot of radius 7 m?
+Tiny Brain: Perimeter = pi r + 2r = 22 + 14. It is 36 m.
+
+Human: A circle is drawn inside a square of side 14 cm touching all four sides; what area of the square is outside the circle?
+Tiny Brain: The square is 196 sq cm and the circle of radius 7 is 154 sq cm. The area outside the circle is 42 sq cm.
+
+Human: What is the ratio of the areas of the circles drawn inside and around the same square?
+Tiny Brain: The inner radius is half the side and the outer radius is half the diagonal, which is root 2 times bigger. The area ratio is 1 : 2.
+
+Human: What is the area of a regular hexagon of side 6 cm?
+Tiny Brain: A regular hexagon is 6 equilateral triangles, so area = (3 root 3 / 2) x 36 = 54 root 3. That is about 93.53 sq cm.
+
+Human: A cube has total surface area 150 sq cm; what is its volume?
+Tiny Brain: 6a squared = 150 gives a = 5 cm. Volume = 5 cubed = 125 cubic cm.
+
+Human: A metal sphere of radius 6 cm is melted and recast into cones of radius 3 cm and height 4 cm; how many cones are made?
+Tiny Brain: Sphere volume = 4/3 pi x 216 = 288 pi and each cone is 1/3 pi x 9 x 4 = 12 pi. That gives 288 / 12 = 24 cones.
+
+Human: A water drum is a cylinder of radius 7 cm and height 10 cm; what are its volume, curved surface and total surface area?
+Tiny Brain: Volume = 22/7 x 49 x 10 = 1,540 cubic cm and curved surface = 2 x 22/7 x 7 x 10 = 440 sq cm. Total surface = 440 + 2 x 154 = 748 sq cm.
+
+Human: A conical tent has base radius 6 m and height 8 m; how much canvas covers its curved surface?
+Tiny Brain: Slant height = root(36 + 64) = 10 m. Curved surface = pi x 6 x 10 = 60 pi, about 188.57 sq m.
+
+Human: How many bricks of 25 cm x 15 cm x 8 cm are needed for a wall 10 m long, 30 cm thick and 2 m high?
+Tiny Brain: Wall volume = 1000 x 30 x 200 = 60,00,000 cubic cm and one brick is 3,000 cubic cm. The wall needs 2,000 bricks.
+
+Human: How much soup can a hemispherical bowl of radius 21 cm hold?
+Tiny Brain: Volume = 2/3 x 22/7 x 21 cubed = 19,404 cubic cm. That is about 19.4 litres.
+
+Human: What is the area of the four walls of a room 5 m long, 4 m wide and 3 m high?
+Tiny Brain: Area of four walls = 2 x (l + b) x h = 2 x 9 x 3. It is 54 sq m.
+
+Human: What is the volume formula for a frustum, like a bucket shape?
+Tiny Brain: Volume = (pi h / 3) x (R squared + r squared + Rr), where R and r are the two end radii. Its curved surface is pi x l x (R + r) with slant height l.
+
+Human: If a cylinder's radius grows by 10 percent and its height shrinks by 10 percent, how does its volume change?
+Tiny Brain: Volume factor = 1.1 squared x 0.9 = 1.089. The volume rises by 8.9 percent.
+
+Human: Water flows at 7 m per second through a pipe of 2 cm internal diameter; how long does it take to fill a 1,100 litre tank?
+Tiny Brain: Flow = 22/7 x 1 x 1 x 700 = 2,200 cubic cm per second = 2.2 litres per second. The tank fills in 1,100 / 2.2 = 500 seconds, which is 8 minutes 20 seconds.
+
+Human: How do the volume and surface area of a ball change if its radius doubles?
+Tiny Brain: Volume depends on r cubed, so it becomes 8 times. Surface area depends on r squared, so it becomes 4 times.
+
+Human: How many small cubes of edge 2 cm can be cut from a cube of edge 10 cm?
+Tiny Brain: Each edge holds 10 / 2 = 5 small cubes. So 5 x 5 x 5 = 125 small cubes can be cut.
+
+Human: A cone and a cylinder have the same base radius and height; what is the ratio of their volumes?
+Tiny Brain: Cone volume is one third of pi r squared h and cylinder volume is pi r squared h. The ratio is 1 : 3.
+
+Human: In a pie chart of a state budget of INR 50 lakh, the education sector covers 72 degrees; how much money goes to education?
+Tiny Brain: The share is 72/360 = 20 percent of the budget. Education gets 0.2 x 50 = INR 10 lakh.
+
+Human: In a DI pie chart, what central angle represents a 15 percent share?
+Tiny Brain: Central angle = percent x 360 / 100 = 15 x 3.6. It is 54 degrees.
+
+Human: A book costs INR 360 and in the cost pie chart paper takes a 54 degree slice; how much of the price is paper?
+Tiny Brain: 54 degrees is 54/360 = 15 percent of the whole. Paper costs 0.15 x 360 = INR 54.
+
+Human: A table shows a company sold 250 units in 2021 and 300 units in 2022; what is the percentage increase?
+Tiny Brain: Percentage change = (new - old)/old x 100 = 50/250 x 100. Sales rose by 20 percent.
+
+Human: In a DI table a value falls from 400 to 320 and then climbs back to 400; why are the two percentage changes different?
+Tiny Brain: The fall is 80/400 = 20 percent but the rise is 80/320 = 25 percent. The base of a percentage change is always the earlier value, so the two bases differ.
+
+Human: A firm's revenue grew from INR 100 crore to INR 121 crore in 2 years; what is its compound annual growth rate?
+Tiny Brain: CAGR = (121/100) to the power 1/2 - 1 = 1.1 - 1. The CAGR is 10 percent per year.
+
+Human: A firm's output went from 200 to 260 tonnes over 3 years; what is the simple average annual growth rate?
+Tiny Brain: Total growth is 60/200 = 30 percent. The simple average is 30/3 = 10 percent per year, which is a bit higher than the compound rate.
+
+Human: In a caselet, 500 students are surveyed: 60 percent like cricket, 50 percent like football and 20 percent like neither; how many like both?
+Tiny Brain: 80 percent like at least one, so both = 60 + 50 - 80 = 30 percent. That is 150 students.
+
+Human: A bar graph shows a market of INR 800 crore where company A holds a 25 percent share; what are A's sales?
+Tiny Brain: A's sales = 25 percent of 800 = INR 200 crore. Always multiply the share by the total before comparing companies across years.
+
+Human: A company's expenses are 60 percent of its revenue of INR 500 crore; what are its profit and profit margin?
+Tiny Brain: Expenses are INR 300 crore, so profit is INR 200 crore. Profit margin = 200/500 = 40 percent.
+
+Human: A loan rate goes from 10 percent to 12 percent; is that a 2 percent or 20 percent increase?
+Tiny Brain: It is a rise of 2 percentage points. As a relative change it is 2/10 = 20 percent, so DI options often test this difference.
+
+Human: How do I quickly estimate 2,975 as a percent of 8,912 in a DI question?
+Tiny Brain: 8,912 / 3 is about 2,971, so the fraction is very close to one third. The answer is about 33.4 percent.
+
+Human: Two pie charts show product A as 20 percent of 400 units in 2020 and 15 percent of 600 units in 2021; did A's sales fall?
+Tiny Brain: No, A sold 80 units in 2020 and 90 units in 2021. A smaller percentage of a bigger total can still be a larger number.
+
+Human: A DI table shows production for five years with an average of 60 tonnes; four years read 50, 55, 65 and 70; what is the missing year?
+Tiny Brain: The five-year total is 5 x 60 = 300 and the four known years add to 240. The missing value is 60 tonnes.
+
+Human: A bar chart shows plant A producing 450 tonnes and plant B 600 tonnes; what is the ratio and percent difference?
+Tiny Brain: The ratio is 450 : 600 = 3 : 4. B produces 150/450 = 33.33 percent more than A, while A produces 25 percent less than B.
+
+Human: A country's export to import ratio is 1.25 and its imports are INR 400 crore; what are its exports and trade balance?
+Tiny Brain: Exports = 1.25 x 400 = INR 500 crore. The trade surplus is INR 100 crore because the ratio is above 1.
+
+Human: Yearly sales are 120, 180 and 200 units; what percent of the three-year total came in the second year?
+Tiny Brain: The total is 500 units. The second year's share is 180/500 = 36 percent.
+
+Human: In a bar graph, sales rise from 100 to 130 one year and from 200 to 250 the next; which year had the higher growth rate?
+Tiny Brain: The first rise is 30 percent and the second is 25 percent. The first year had the higher growth rate even though the second had the bigger absolute rise.
+
+Human: An office has 2,000 staff with men to women 3 : 2; if 10 percent of men and 20 percent of women are managers, what percent of staff are managers?
+Tiny Brain: There are 1,200 men and 800 women, giving 120 + 160 = 280 managers. That is 280/2,000 = 14 percent of the staff.
+
+Human: What is the value of log 2 to the base 8?
+Tiny Brain: 8 is 2 cubed, so 2 is 8 to the power 1/3. Log of 2 to base 8 is 1/3.
+
+Human: Given log 2 = 0.3010, how many digits does 2 raised to 50 have?
+Tiny Brain: Log of 2 to the 50 = 50 x 0.3010 = 15.05. A characteristic of 15 means the number has 16 digits.
+
+Human: Given log 3 = 0.4771, how many digits are in 3 raised to the power 20?
+Tiny Brain: Log value = 20 x 0.4771 = 9.542. So 3 to the 20 has 10 digits.
+
+Human: Solve log x base 2 + log (x - 2) base 2 = 3.
+Tiny Brain: Combine the logs: x(x - 2) = 2 cubed = 8, so x squared - 2x - 8 = 0. The roots are 4 and -2, but logs need positive inputs, so x = 4.
+
+Human: What is log b to the base a multiplied by log a to the base b?
+Tiny Brain: By the change of base rule it is (log b / log a) x (log a / log b). The product is always 1.
+
+Human: What is the common log of 0.001?
+Tiny Brain: 0.001 is 10 to the power -3. So its log to base 10 is -3.
+
+Human: If 2 to the x = 3 to the y = 6 to the z, how are x, y and z related?
+Tiny Brain: Let each equal k, so 2 = k to the 1/x, 3 = k to the 1/y and 6 = k to the 1/z. Since 2 x 3 = 6, we get 1/x + 1/y = 1/z.
+
+Human: What is the 10th term of the arithmetic progression 3, 7, 11 and so on?
+Tiny Brain: The nth term is a + (n - 1)d = 3 + 9 x 4. The 10th term is 39.
+
+Human: What is the sum of all even numbers from 2 to 100?
+Tiny Brain: There are 50 even numbers, and their sum is n(n + 1) = 50 x 51. The sum is 2,550.
+
+Human: How many terms are there in the arithmetic progression 7, 11, 15 up to 199?
+Tiny Brain: Number of terms = (last - first)/d + 1 = 192/4 + 1. There are 49 terms.
+
+Human: How do I insert three arithmetic means between 2 and 18?
+Tiny Brain: With 5 terms in all, 18 = 2 + 4d gives d = 4. The means are 6, 10 and 14.
+
+Human: What is the sum of the infinite geometric series 1 + 1/2 + 1/4 + 1/8 and so on?
+Tiny Brain: For ratio r below 1 in size, sum = a/(1 - r) = 1/(1 - 1/2). The sum is 2.
+
+Human: What are the 6th term and the sum of the first 6 terms of the geometric progression 3, 6, 12?
+Tiny Brain: The 6th term is 3 x 2 to the 5 = 96. The sum is a(r to the n - 1)/(r - 1) = 3 x 63 = 189.
+
+Human: What is the minimum value of x + 1/x and of x + 4/x for positive x?
+Tiny Brain: By AM-GM, x + k/x is at least 2 root k. So the minimum of x + 1/x is 2 at x = 1, and of x + 4/x is 4 at x = 2.
+
+Human: What is the harmonic mean of 4 and 6, and how does it relate to the AM and GM?
+Tiny Brain: HM = 2ab/(a + b) = 48/10 = 4.8, while AM = 5. For two positive numbers GM squared = AM x HM = 24, and AM is at least GM which is at least HM.
+
+Human: If x + y = 10, what is the largest possible value of xy?
+Tiny Brain: For a fixed sum, the product is largest when the numbers are equal. So x = y = 5 and the maximum of xy is 25.
+
+Human: If f(x) = 2x + 3, what is f(f(1))?
+Tiny Brain: First f(1) = 5. Then f(5) = 2 x 5 + 3 = 13.
+
+Human: If f(x) = x squared and g(x) = x + 1, what are f(g(2)) and g(f(2))?
+Tiny Brain: f(g(2)) = f(3) = 9, while g(f(2)) = g(4) = 5. Function composition usually depends on order.
+
+Human: What is the inverse of the function f(x) = (2x + 1)/3?
+Tiny Brain: Write y = (2x + 1)/3 and solve for x: x = (3y - 1)/2. So the inverse is f inverse (x) = (3x - 1)/2.
+
+Human: How do I check whether an algebra function like f(x) = x cubed - x is even or odd?
+Tiny Brain: Replace x with -x: f(-x) = -x cubed + x = -f(x). Since f(-x) = -f(x), the function is odd, and if f(-x) = f(x) it would be even.
+
+Human: What are the domains of f(x) = 1/(x - 2) and g(x) = root(x - 3)?
+Tiny Brain: f is defined for all real x except 2, where the denominator is zero. g needs x - 3 to be at least 0, so its domain is x greater than or equal to 3.
+
+Human: Solve the inequality |x - 3| less than 5.
+Tiny Brain: It means -5 < x - 3 < 5. Adding 3 gives -2 < x < 8.
+
+Human: For which x is x squared - 5x + 6 negative?
+Tiny Brain: It factors as (x - 2)(x - 3), which is negative between its roots. So 2 < x < 3.
+
+Human: What is the maximum value of -x squared + 4x + 5?
+Tiny Brain: The vertex is at x = -b/2a = 2. The maximum value is -4 + 8 + 5 = 9.
+
+Human: What is the sum and product of the roots of x squared - 7x + 12 = 0?
+Tiny Brain: Sum of roots = -b/a = 7 and product = c/a = 12. The roots are 3 and 4.
+
+Human: What is the greatest integer value of 2.7 plus the greatest integer value of -2.7?
+Tiny Brain: The floor of 2.7 is 2 and the floor of -2.7 is -3, because floor rounds down. Their sum is -1.
+
+Human: What is the least value of |x - 1| + |x - 5|?
+Tiny Brain: The expression is the total distance from x to 1 and 5 on the number line. Its minimum is 4, reached for any x between 1 and 5.
+
+Human: Out of 100 students, 50 take maths, 40 physics and 30 chemistry, with 15 in maths and physics, 10 in physics and chemistry, 12 in maths and chemistry and 5 in all three; how many take none?
+Tiny Brain: Union = 50 + 40 + 30 - 15 - 10 - 12 + 5 = 88. So 100 - 88 = 12 students take none of the three.
+
+Human: How many subsets and proper subsets does a set of 5 elements have?
+Tiny Brain: A set with n elements has 2 to the n subsets, here 32. Proper subsets exclude the set itself, so there are 31.
+
+Human: In an office 70 percent drink tea and 80 percent drink coffee; what is the least percent that drink both?
+Tiny Brain: The minimum overlap is 70 + 80 - 100 = 50 percent. The maximum overlap is 70 percent.
+
+Human: Statements: All pens are books and some books are bags. Does the conclusion "some pens are bags" follow?
+Tiny Brain: No, because the books that are bags may not include any pens. However "some pens are bags" is still a possibility, since nothing rules it out.
+
+Human: Statements: Some parrots are pigeons and no pigeon is a crow. Does "some parrots are not crows" follow?
+Tiny Brain: Yes, it follows. The parrots that are pigeons can never be crows, so at least some parrots are not crows.
+
+Human: Statements: All roses are flowers and no flower is a leaf. Does "no rose is a leaf" follow?
+Tiny Brain: Yes, it follows definitely. Every rose is inside the flower circle, which has no overlap with leaves.
+
+Human: In a syllogism with "only a few A are B", can the conclusion "all A can be B" be true?
+Tiny Brain: No, because "only a few A are B" means some A are B and some A are definitely not B. So "all A being B" is not even possible.
+
+Human: Statements: Some teachers are singers and all singers are dancers; what definite conclusion follows?
+Tiny Brain: "Some teachers are dancers" follows, because the teachers who are singers are also dancers. "All teachers are dancers" does not follow.
+
+Human: Statements: No apple is a banana and all bananas are fruits; does "some fruits are not apples" follow?
+Tiny Brain: Yes, it follows. The fruits that are bananas can never be apples.
+
+Human: Statements: All mangoes are fruits and no fruit is a vegetable. Is "some vegetables are mangoes" a possibility?
+Tiny Brain: No, it is impossible. Mangoes lie inside fruits, and fruits have no overlap with vegetables.
+
+Human: Statements: Some lions are tigers and some tigers are wolves; conclusions are "some wolves are lions" and "no wolf is a lion"; which follows?
+Tiny Brain: Neither follows alone, because there is no direct link between wolves and lions. But together they form a complementary pair, so the answer is "either I or II follows".
+
+Human: Statements: All boys are tall and some tall people are smart. Is "all boys being smart" a possibility?
+Tiny Brain: Yes, it is a possibility. Nothing in the statements stops the smart circle from covering all boys.
+
+Human: In a syllogism, what does "only students are readers" tell you?
+Tiny Brain: It means every reader is a student, so "all readers are students" is true. It does not mean all students are readers.
+
+Human: If P + Q means P is the father of Q, P - Q means P is the wife of Q and P * Q means P is the brother of Q, how is P related to S in P + Q * R - S?
+Tiny Brain: P is the father of Q, Q is the brother of R, so R is also P's child, and R is the wife of S. P is the father-in-law of S.
+
+Human: If A # B means A is the son of B and A @ B means A is the mother of B, what does M @ N # O tell us about M and O?
+Tiny Brain: M is the mother of N, and N is the son of O, so O must be N's father. Therefore M is the wife of O.
+
+Human: If X & Y means X is the husband of Y and X $ Y means X is the son of Y, how is X related to Z in X & Y and Z $ Y?
+Tiny Brain: X is Y's husband and Z is Y's son. So X is the father of Z.
+
+Human: Pointing to a girl, Rahul says she is the daughter of my grandfather's only son; how is the girl related to Rahul?
+Tiny Brain: Rahul's grandfather's only son is Rahul's father. His daughter is Rahul's sister.
+
+Human: Introducing a man, Priya says his wife is the only daughter of my father; how is the man related to Priya?
+Tiny Brain: The only daughter of Priya's father is Priya herself. So the man is Priya's husband.
+
+Human: Pointing at a photo, Kiran says this man's mother's only son's wife is my sister; how is the man related to Kiran?
+Tiny Brain: The man's mother's only son is the man himself, so his wife is Kiran's sister. The man is Kiran's brother-in-law.
+
+Human: A is B's sister, C is B's mother, D is C's father and E is D's mother; how are A and D related, and E and A?
+Tiny Brain: A is C's daughter and C is D's daughter, so A is D's granddaughter. E is D's mother, which makes E the great-grandmother of A.
+
+Human: What is the angle between the hands of a clock at 3:40?
+Tiny Brain: Use angle = |30H - 5.5M| = |90 - 220| = 130. The hands are 130 degrees apart.
+
+Human: What angle do the clock hands make at 7:20?
+Tiny Brain: Angle = |30 x 7 - 5.5 x 20| = |210 - 110|. It is 100 degrees.
+
+Human: What is the angle between the clock hands at 12:30?
+Tiny Brain: Angle = |30 x 0 - 5.5 x 30| = 165. The hour hand has moved 15 degrees past 12 while the minute hand is at 180.
+
+Human: What is the smaller angle between the clock hands at 10:10?
+Tiny Brain: Angle = |300 - 55| = 245 degrees, which is a reflex angle. The smaller angle is 360 - 245 = 115 degrees.
+
+Human: At what time between 4 and 5 o'clock do the hour and minute hands overlap?
+Tiny Brain: The minute hand must gain 120 degrees at 5.5 degrees per minute. They overlap at 120/5.5 = 21 9/11 minutes past 4.
+
+Human: At what time between 2 and 3 o'clock are the clock hands at a right angle?
+Tiny Brain: Solve 5.5M - 60 = 90, giving M = 150/5.5 = 27 3/11. The hands are perpendicular at 27 3/11 minutes past 2, and again exactly at 3:00.
+
+Human: At what time between 7 and 8 o'clock do the clock hands point in opposite directions?
+Tiny Brain: Solve 210 - 5.5M = 180, giving M = 30/5.5 = 5 5/11. The hands are opposite at 5 5/11 minutes past 7.
+
+Human: How many times in a full day do the clock hands overlap, form a right angle and point opposite each other?
+Tiny Brain: In 24 hours the hands overlap 22 times and point in opposite directions 22 times. They form a right angle 44 times.
+
+Human: How fast do the minute and hour hands of a clock move in degrees?
+Tiny Brain: The minute hand moves 6 degrees per minute and the hour hand 0.5 degrees per minute. So the minute hand gains 5.5 degrees every minute.
+
+Human: A wall clock gains 5 minutes every hour and is set right at 8 am; what time will it show at 8 pm the same day?
+Tiny Brain: In 12 hours it gains 12 x 5 = 60 minutes. At 8 pm it will show 9 pm.
+
+Human: The hands of a faulty clock coincide every 64 minutes of true time; how much does it gain or lose in a day?
+Tiny Brain: In a correct clock the hands meet every 720/11 = 65 5/11 minutes, so this clock runs fast. It gains (16/11) x (1440/64) = 32 8/11 minutes per day.
+
+Human: A clock loses 10 minutes every day and is set right at noon on Monday; after how many days will it again show the correct time?
+Tiny Brain: It shows correct time again after losing 12 hours, which is 720 minutes. That takes 720/10 = 72 days.
+
+Human: A clock seen in a mirror shows 3:40; what is the actual time?
+Tiny Brain: For mirror images subtract the shown time from 11:60. The actual time is 11:60 - 3:40 = 8:20.
+
+Human: If the mirror image of a wall clock reads 9:15, what is the real time?
+Tiny Brain: Real time = 11:60 - 9:15. It is 2:45.
+
+Human: How many odd days are there in 100, 200, 300 and 400 years?
+Tiny Brain: 100 years have 5 odd days, 200 years have 3 and 300 years have 1. 400 years have 0 odd days, so the calendar cycle repeats every 400 years.
+
+Human: How do I find that 15 August 1947 was a Friday using odd days?
+Tiny Brain: The first 1946 years give 0 + 1 + 1 = 2 odd days (1600 years, 300 years and 46 years with 11 leap years), and 1 January to 15 August 1947 is 227 days, which gives 3 odd days. Total 5 odd days, and counting Sunday as 0, day 5 is Friday.
+
+Human: If 1 January 2023 was a Sunday, what day was 1 January 2024?
+Tiny Brain: 2023 is not a leap year, so it has 365 days, which is 1 odd day. 1 January 2024 was a Monday.
+
+Human: On which day of the week did India become a republic on 26 January 1950?
+Tiny Brain: It was a Thursday. The first 1949 years give 0 + 1 + 5 = 6 odd days (1600 years, 300 years and 49 years with 12 leap years), and 26 days of January add 5 more. Total 11 leaves 4 odd days, and counting Sunday as 0, day 4 is Thursday.
+
+Human: Why was 1900 not a leap year while 2000 was?
+Tiny Brain: A century year is a leap year only if it is divisible by 400. 2000 passes that test but 1900 does not, even though both are divisible by 4.
+
+Human: In which year will the calendar of 2021 repeat?
+Tiny Brain: Add odd days from 2021: 1 + 1 + 1 + 2 + 1 + 1 = 7 by the end of 2026, which is 0 mod 7. 2027 is also a non-leap year, so the 2021 calendar repeats in 2027.
+
+Human: When will the calendar of the leap year 2024 be used again?
+Tiny Brain: A leap year calendar usually repeats after 28 years when no century year falls in between. The 2024 calendar repeats in 2052.
+
+Human: If today is Wednesday, what day of the week will it be after 100 days?
+Tiny Brain: 100 days = 14 weeks and 2 days. It will be Friday.
+
+Human: If the 5th of a month is a Tuesday, what day is the 30th of the same month?
+Tiny Brain: The 26th is 21 days later, so it is also a Tuesday. Four days after that, the 30th is a Saturday.
+
+Human: What day of the week was 1 January 2025?
+Tiny Brain: 1 January 2024 was a Monday and 2024 was a leap year with 2 odd days. So 1 January 2025 was a Wednesday.
+
+Human: If 1 March of a year is a Monday and the next year is a leap year, what day is 1 March of the next year?
+Tiny Brain: The gap includes 29 February, so it is 366 days, which is 2 odd days. 1 March of the next year is a Wednesday.
+
+Human: P, Q, R, S and T sit in a row facing north; R is at the left end, T is second from the right end, S is right of T and Q is just right of P; who is in the middle?
+Tiny Brain: From left the order is R, P, Q, T, S. Q sits in the middle.
+
+Human: Six friends A to F sit in a row facing north; C is at the right end, A is third to the left of C, B is just left of A, D is at the left end and E sits next to C; who sits between A and E?
+Tiny Brain: From left the order is D, B, A, F, E, C. F sits between A and E.
+
+Human: A to F sit around a round table facing the centre; A is opposite D, B is to A's immediate left, E is to D's immediate right and F is not next to A; who sits opposite B?
+Tiny Brain: Facing the centre, left means clockwise, so going clockwise from A the seats are A, B, E, D, F, C. F sits opposite B, and C sits opposite E.
+
+Human: In a row of people facing south, how do left and right work compared with facing north?
+Tiny Brain: Facing south, a person's right is the viewer's left. So "to the right of" means towards the west end of the row when everyone faces south.
+
+Human: Given P > Q = R >= S < T, do the conclusions P > S and T > R follow?
+Tiny Brain: P > S follows because P > Q = R >= S. T > R does not follow because S < T and R >= S give no link between T and R.
+
+Human: If A @ B means A > B, A # B means A < B and A $ B means A = B, what follows from M @ N $ O # P?
+Tiny Brain: Decoded, it reads M > N = O < P. So M > O and P > N both follow, but nothing fixes M versus P.
+
+Human: Given A >= B, the conclusions are A > B and A = B; what is the answer in bank reasoning?
+Tiny Brain: Neither conclusion is certain alone, but one of them must be true. So the answer is "either I or II follows".
+
+Human: Given J < K <= L = M > N, do J < L, M > N and K > N follow?
+Tiny Brain: J < L follows because J < K <= L, and M > N is given directly. K > N does not follow because K and N are on opposite sides of M with no direct link.
+
+Human: Ram is 15th from the left and 20th from the right in a row; how many people are in the row?
+Tiny Brain: Total = 15 + 20 - 1 because Ram is counted twice. There are 34 people.
+
+Human: In a row of 40 children, Sita is 12th from the left; what is her position from the right?
+Tiny Brain: Position from right = 40 - 12 + 1. She is 29th from the right.
+
+Human: A is 10th from the left and B is 9th from the right; after they swap places, A is 15th from the left; how many people are in the row?
+Tiny Brain: A now sits in B's old seat, which is 15th from the left and 9th from the right. Total = 15 + 9 - 1 = 23 people.
+
+Human: In a row of 30 students, P is 8th from the left and Q is 10th from the right; how many students sit between them?
+Tiny Brain: Q is 30 - 10 + 1 = 21st from the left. So there are 21 - 8 - 1 = 12 students between P and Q.
+
+Human: Ravi ranks 9th from the top and 38th from the bottom among the students who passed, while 6 failed and 4 were absent; how many students are in the class?
+Tiny Brain: Passed students = 9 + 38 - 1 = 46. Adding 6 failed and 4 absent gives 56 students.
+
+Human: A is taller than B, C is shorter than B and D is taller than A; who is the tallest and who is the shortest?
+Tiny Brain: The order from tallest is D, A, B, C. D is the tallest and C is the shortest.
+
+Human: Meena walks 5 km north, turns right and walks 3 km, then turns right and walks 9 km; how far and in which direction is she from the start?
+Tiny Brain: She ends 4 km south and 3 km east of the start. By Pythagoras she is 5 km away towards the south-east.
+
+Human: Ankit walks 10 m south, turns left and walks 20 m, turns left and walks 10 m, then turns right and walks 5 m; where is he now?
+Tiny Brain: Left from south is east, so he goes 20 m east, then 10 m north back to the starting line, then right again to the east for 5 m. He is 25 m east of his starting point.
+
+Human: Early in the morning Ravi faces a pole and its shadow falls to his right; which direction is he facing?
+Tiny Brain: In the morning the sun is in the east, so shadows fall to the west. If west is on his right, Ravi is facing south.
+
+Human: At sunset Ravi and Meena stand facing each other and Ravi's shadow falls to his left; which way is each facing?
+Tiny Brain: At sunset shadows fall to the east, so east is on Ravi's left and he faces south. Meena faces him, so she faces north.
+
+Human: A man facing north turns 90 degrees clockwise, then 180 degrees anticlockwise and then 45 degrees clockwise; which way does he face now?
+Tiny Brain: He goes north to east, then east to west, then 45 degrees clockwise from west. He now faces north-west.
+
+Human: If MANGO is coded as NBOHP, how is APPLE coded in the same language?
+Tiny Brain: Each letter moves one step forward in the alphabet. APPLE becomes BQQMF.
+
+Human: In a code where A is written as Z, B as Y and so on, how is COW written?
+Tiny Brain: This is reverse alphabet coding, where a letter at position n becomes the letter at position 27 - n. COW becomes XLD.
+
+Human: If COW = 41 because 3 + 15 + 23 = 41, what is DOG in the same letter-sum code?
+Tiny Brain: Add the alphabet positions: D = 4, O = 15 and G = 7. DOG = 26.
+
+Human: In a code language "sun is hot" is "lo pa mi" and "hot tea is good" is "mi ra pa su"; what is the code for "sun"?
+Tiny Brain: The common words "is" and "hot" match the common codes "pa" and "mi". So "sun" is coded as "lo".
+
+Human: If WORK is coded as XQUO, how is PLAY coded?
+Tiny Brain: The letters shift by +1, +2, +3 and +4 in turn, wrapping from Z back to A. PLAY becomes QNDC.
+
+Human: If BOOK is coded as 2-15-15-11, what is the code for PEN?
+Tiny Brain: Each letter is replaced by its position in the alphabet. PEN becomes 16-5-14.
+
+Human: If TEACHER is written as ETCAEHR, how will STUDENT be written?
+Tiny Brain: Each pair of letters is swapped and the odd last letter stays in place. STUDENT becomes TSDUNET.
+
+Human: In a code, 247 means "spread red carpet", 236 means "dust one carpet" and 234 means "one red carpet"; which digit means "dust"?
+Tiny Brain: Carpet is 2 because it is in all three, red is 4 from 247 and 234, and one is 3 from 236 and 234. So dust is 6 and spread is 7.
+
+Human: A train leaves a station at 6 am at 60 km/h and another leaves the same station at 8 am at 80 km/h in the same direction; when does the second catch the first?
+Tiny Brain: The first train has a 120 km head start, which closes at 20 km/h in 6 hours. The second train catches it at 2 pm, 480 km from the station.
+
+Human: The sum of three consecutive odd numbers is 57; what are the numbers?
+Tiny Brain: The middle number is 57/3 = 19. The numbers are 17, 19 and 21.
+
+Human: The present ages of Kavya and Meera are in the ratio 5 : 7, and 4 years ago the ratio was 3 : 5; how old are they now?
+Tiny Brain: Solve (5k - 4)/(7k - 4) = 3/5, which gives 25k - 20 = 21k - 12 and k = 2. Kavya is 10 and Meera is 14.

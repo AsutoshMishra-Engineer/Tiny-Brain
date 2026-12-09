@@ -1,0 +1,1120 @@
+# JEE and NEET high-yield chemistry Q&A: mechanisms, named reactions, tests, GOC, coordination, blocks, electrochemistry, thermodynamics, kinetics, solutions, biomolecules and polymers.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: What is the rate law of an SN2 reaction and why is it second order?
+Tiny Brain: For SN2 the rate = k[substrate][nucleophile], so it is first order in each and second order overall. Both species take part in the single slow step, where the nucleophile attacks as the leaving group departs.
+
+Human: Why does an SN2 reaction give Walden inversion of configuration at the carbon?
+Tiny Brain: The nucleophile attacks from the back side, 180 degrees opposite to the leaving group. In the trigonal bipyramidal transition state the other three groups flip over like an umbrella in the wind, so the product has inverted configuration.
+
+Human: What is the order of reactivity of methyl, primary, secondary and tertiary halides towards SN2?
+Tiny Brain: The SN2 order is CH3X > 1 degree > 2 degree > 3 degree. Bulky alkyl groups block the back-side attack of the nucleophile, so steric hindrance decides SN2 rates.
+
+Human: Why do tertiary alkyl halides prefer SN1 over SN2?
+Tiny Brain: Tertiary halides ionise to give a stable tertiary carbocation that is stabilised by hyperconjugation and the +I effect of three alkyl groups. Their crowded carbon also blocks back-side attack, so SN2 is almost impossible.
+
+Human: Why does an SN1 reaction of an optically active halide give a racemic mixture?
+Tiny Brain: SN1 goes through a planar sp2 carbocation, so the nucleophile can attack from either face. This gives both enantiomers, usually with slight excess of the inverted product because the leaving group partly shields one face.
+
+Human: Which type of solvent favours SN1 and which favours SN2 reactions?
+Tiny Brain: Polar protic solvents like water and alcohols favour SN1 because they stabilise the carbocation and the leaving anion by solvation. Polar aprotic solvents like DMSO, DMF and acetone favour SN2 because they leave the nucleophile free and reactive.
+
+Human: Why is iodide a better leaving group than fluoride in nucleophilic substitution?
+Tiny Brain: I- is a very weak base and a large, polarisable ion that holds the negative charge well, and the C-I bond is the weakest. F- is a stronger base and C-F is very strong, so the leaving group order is I- > Br- > Cl- > F-.
+
+Human: Why is benzyl chloride highly reactive towards both SN1 and SN2?
+Tiny Brain: In SN1 the benzyl carbocation is stabilised by resonance with the benzene ring. In SN2 the pi system of the ring overlaps with the transition state and lowers its energy, so benzylic and allylic halides react fast by both paths.
+
+Human: Why is chlorobenzene much less reactive than ethyl chloride towards nucleophilic substitution?
+Tiny Brain: In chlorobenzene the lone pair on Cl is in resonance with the ring, giving the C-Cl bond partial double bond character. The carbon is also sp2 hybridised, the phenyl cation is unstable and back-side attack is blocked by the ring.
+
+Human: How do nitro groups at ortho and para positions activate chlorobenzene for nucleophilic substitution?
+Tiny Brain: Electron withdrawing NO2 groups at ortho or para positions stabilise the negatively charged Meisenheimer intermediate by resonance. So 2,4,6-trinitrochlorobenzene is hydrolysed by warm water, while chlorobenzene needs NaOH at about 623 K and high pressure.
+
+Human: What is the rate law and mechanism of an E2 elimination reaction?
+Tiny Brain: E2 is a one-step concerted reaction with rate = k[substrate][base]. The base removes a beta hydrogen while the leaving group leaves at the same time, forming the C=C double bond.
+
+Human: Why does E2 elimination need an anti-periplanar arrangement of H and leaving group?
+Tiny Brain: The C-H and C-X bonds must lie in one plane on opposite sides so their orbitals can overlap smoothly to form the new pi bond. In cyclohexanes this means both H and X must be axial (trans-diaxial).
+
+Human: What does Saytzeff (Zaitsev) rule say about the major product of dehydrohalogenation?
+Tiny Brain: Saytzeff rule says the more substituted alkene is the major product because it is more stable due to hyperconjugation. For example, 2-bromobutane with alcoholic KOH gives mainly but-2-ene rather than but-1-ene.
+
+Human: When does elimination give the Hofmann (less substituted) alkene instead of the Saytzeff alkene?
+Tiny Brain: A bulky base like potassium tert-butoxide or a poor leaving group such as NMe3+ or F favours the less substituted Hofmann alkene. The bulky base removes the easier to reach, less hindered hydrogen.
+
+Human: How is an E1 elimination different from an E2 elimination?
+Tiny Brain: E1 takes place in two steps through a carbocation and its rate depends only on the substrate, while E2 is one step and depends on substrate and base. E1 can show rearrangements and is favoured by tertiary substrates, weak bases and polar protic solvents.
+
+Human: Why does a high temperature favour elimination over substitution for alkyl halides?
+Tiny Brain: Elimination makes more product molecules than substitution, so it has a larger positive entropy change. At higher temperature the T delta S term matters more, so elimination wins.
+
+Human: Aqueous KOH versus alcoholic KOH with alkyl halides: which gives substitution and which gives elimination?
+Tiny Brain: Aqueous KOH gives OH- ions that act mainly as nucleophiles, so alcohols are formed by substitution. Alcoholic KOH contains the stronger, less solvated ethoxide base, so it favours dehydrohalogenation to alkenes.
+
+Human: What is a carbocation rearrangement by 1,2-hydride shift?
+Tiny Brain: A hydrogen with its bonding pair moves to the adjacent positive carbon when this creates a more stable carbocation. For example, a secondary carbocation next to a tertiary C-H rearranges to a tertiary carbocation.
+
+Human: What is a 1,2-methyl shift and give an example from neopentyl systems?
+Tiny Brain: A methyl group moves with its electron pair to the neighbouring carbocation centre to form a more stable cation. Neopentyl bromide under SN1 conditions gives a primary cation that shifts a methyl to form the tertiary 2-methylbut-2-yl cation, so the product has a rearranged skeleton.
+
+Human: What is ring expansion in carbocation rearrangements?
+Tiny Brain: A carbocation next to a small strained ring, like a cyclobutylmethyl cation, can shift a ring bond and enlarge the ring. This relieves ring strain and often forms a more stable secondary or tertiary cyclopentyl cation.
+
+Human: Why is the tropylium cation unusually stable for a carbocation?
+Tiny Brain: The cycloheptatrienyl (tropylium) cation is planar and cyclic with 6 pi electrons, so it is aromatic by Huckel's 4n+2 rule. Its positive charge is spread equally over all seven carbons.
+
+Human: Arrange benzyl, allyl, tertiary butyl and vinyl carbocations in order of stability.
+Tiny Brain: A common JEE order is benzyl approximately equal to or more stable than tertiary butyl, then allyl, with vinyl the least stable. Benzyl and allyl are resonance stabilised, tert-butyl by nine hyperconjugative hydrogens, while vinyl cation has charge on an sp carbon.
+
+Human: Why is the triphenylmethyl carbocation very stable?
+Tiny Brain: The positive charge on the central carbon is delocalised by resonance into three benzene rings. This spreads the charge over many atoms, so trityl salts can even be isolated.
+
+Human: What is the inductive effect and how does it fade along a carbon chain?
+Tiny Brain: The inductive effect is a permanent shift of sigma electrons along a chain due to an electronegative or electropositive group. It falls off quickly with distance and becomes almost negligible after about three carbons.
+
+Human: Give the order of -I effect of common groups used in GOC questions.
+Tiny Brain: A standard order is NO2 > CN > COOH > F > Cl > Br > I > OH > C6H5. Groups with positive charge like NR3+ are even stronger electron withdrawing groups by induction.
+
+Human: Give the order of +I effect of alkyl groups.
+Tiny Brain: The +I effect increases as (CH3)3C- > (CH3)2CH- > CH3CH2- > CH3-. More alkyl branches push more electron density toward the attached atom.
+
+Human: What is the difference between +R (+M) and -R (-M) groups in resonance?
+Tiny Brain: +R groups like -OH, -OR, -NH2 and halogens donate a lone pair into the pi system and increase electron density at ortho and para positions. -R groups like -NO2, -CHO, -COOH and -CN pull pi electrons out of the ring and decrease electron density.
+
+Human: What is hyperconjugation and why is it called no-bond resonance?
+Tiny Brain: Hyperconjugation is the delocalisation of sigma electrons of an alpha C-H bond into an adjacent empty p orbital or pi bond. In the resonance structures written for it there is no bond between the C and H, so it is called no-bond resonance or Baker-Nathan effect.
+
+Human: How does the number of alpha hydrogens explain the stability of alkenes by hyperconjugation?
+Tiny Brain: More alpha hydrogens give more hyperconjugative structures and more stability. So 2,3-dimethylbut-2-ene with 12 alpha H is more stable than but-2-ene with 6 alpha H, which is more stable than propene with 3.
+
+Human: Why is toluene ortho-para directing even though methyl has no lone pair?
+Tiny Brain: The methyl group donates electron density by +I effect and hyperconjugation into the ring. This increases electron density at ortho and para positions and stabilises the arenium ion formed by attack there.
+
+Human: What is the electromeric effect and how is it different from the inductive effect?
+Tiny Brain: The electromeric effect is a temporary complete transfer of a pi electron pair to one atom of a multiple bond when an attacking reagent comes near. It disappears when the reagent is removed, while the inductive effect is permanent and involves sigma electrons.
+
+Human: Why is phenol more acidic than ethanol?
+Tiny Brain: The phenoxide ion is stabilised by resonance because its negative charge spreads into the benzene ring. Ethoxide has no such resonance and its charge is made worse by the +I effect of the ethyl group.
+
+Human: Why is p-nitrophenol more acidic than phenol while p-cresol is less acidic?
+Tiny Brain: The NO2 group at para position withdraws electrons by -R and -I effects and stabilises the phenoxide ion. The CH3 group in p-cresol donates electrons by +I and hyperconjugation, which destabilises the phenoxide ion.
+
+Human: Why is m-nitrophenol less acidic than p-nitrophenol?
+Tiny Brain: At the meta position the nitro group can withdraw electrons only by the -I effect, not by resonance. At ortho and para positions both -R and -I act, so the phenoxide is stabilised more.
+
+Human: Why is o-nitrophenol less soluble in water and more volatile than p-nitrophenol?
+Tiny Brain: o-Nitrophenol forms intramolecular hydrogen bonds between OH and NO2 in the same molecule, so it bonds less with water and other molecules. p-Nitrophenol forms intermolecular hydrogen bonds, which raise its boiling point and so o-nitrophenol can be separated by steam distillation.
+
+Human: Why is the acidity order of haloacetic acids FCH2COOH > ClCH2COOH > BrCH2COOH > ICH2COOH?
+Tiny Brain: The acid strength follows the -I effect of the halogen, and fluorine is the most electronegative. Stronger electron withdrawal stabilises the carboxylate ion more, so fluoroacetic acid is the strongest of these.
+
+Human: Why is trichloroacetic acid much stronger than acetic acid?
+Tiny Brain: Three chlorine atoms pull electron density away from the carboxylate group by their combined -I effect. This strongly stabilises the anion, so Cl3CCOOH has a pKa near 0.7 compared with 4.76 for acetic acid.
+
+Human: What is the ortho effect in substituted benzoic acids?
+Tiny Brain: Almost any ortho substituent, even electron donating CH3, makes benzoic acid stronger than its meta and para isomers. The ortho group pushes COOH out of the ring plane, reducing resonance of the ring with the acid group, and steric plus electronic effects together stabilise the anion.
+
+Human: Why is formic acid stronger than acetic acid?
+Tiny Brain: In acetic acid the methyl group donates electrons by +I effect, which destabilises the acetate ion. Formic acid has only H attached, so its formate ion is more stable and its pKa is about 3.75 versus 4.76.
+
+Human: What is the basicity order of methylamines in water and why is it not simply tertiary > secondary > primary?
+Tiny Brain: In water the order is (CH3)2NH > CH3NH2 > (CH3)3N > NH3. Basicity depends on +I effect, solvation of the ammonium ion by hydrogen bonding, and steric hindrance, and the tertiary ammonium ion has only one N-H for solvation.
+
+Human: What is the basicity order of ethylamines in aqueous solution?
+Tiny Brain: For ethyl amines the order is (C2H5)2NH > (C2H5)3N > C2H5NH2 > NH3. Steric crowding is felt differently than in methylamines, so triethylamine comes second here.
+
+Human: Why is aniline a much weaker base than methylamine or ammonia?
+Tiny Brain: The lone pair on nitrogen in aniline is delocalised into the benzene ring by resonance, so it is less available to take a proton. The anilinium ion also loses this resonance, so protonation is not favoured.
+
+Human: Why is p-toluidine more basic than aniline while p-nitroaniline is less basic?
+Tiny Brain: The CH3 group in p-toluidine donates electrons and increases electron density on nitrogen. The NO2 group in p-nitroaniline withdraws the lone pair density by -R and -I effects, making it a much weaker base.
+
+Human: Why is guanidine one of the strongest organic neutral bases?
+Tiny Brain: When guanidine takes a proton, the guanidinium cation has three equivalent resonance structures with the charge shared over three nitrogens. This large resonance stabilisation of the conjugate acid makes guanidine very basic.
+
+Human: What is the difference between a nucleophile and an electrophile with examples?
+Tiny Brain: A nucleophile is electron rich and donates an electron pair, like OH-, CN-, NH3 and H2O. An electrophile is electron poor and accepts an electron pair, like H+, NO2+, carbocations, BF3 and AlCl3.
+
+Human: What is homolytic versus heterolytic bond fission?
+Tiny Brain: In homolytic fission each atom takes one electron of the bond, giving free radicals, usually with light or heat. In heterolytic fission one atom takes both electrons, giving a cation and an anion, usually in polar solvents.
+
+Human: Why is the tertiary free radical more stable than the primary free radical?
+Tiny Brain: The tertiary radical is stabilised by more hyperconjugative alpha C-H bonds and more +I alkyl groups. So radical stability follows 3 degree > 2 degree > 1 degree > methyl, similar to carbocations.
+
+Human: Why is the stability order of carbanions opposite to that of carbocations?
+Tiny Brain: A carbanion already has extra electron density, so electron donating alkyl groups destabilise it. Therefore methyl carbanion > 1 degree > 2 degree > 3 degree, while resonance or -I groups stabilise carbanions.
+
+Human: What is the geometry and hybridisation of a carbocation, a carbanion and a free radical?
+Tiny Brain: A simple carbocation is sp2 and planar with an empty p orbital. A simple carbanion is sp3 and pyramidal with a lone pair, and a methyl radical is nearly planar sp2 with one electron in a p orbital.
+
+Human: What is a carbene and how do singlet and triplet carbenes differ?
+Tiny Brain: A carbene is a neutral divalent carbon species like CH2 with only six valence electrons. Singlet carbene has paired electrons and is sp2 bent, while triplet carbene has two unpaired electrons and is more linear and more stable for CH2.
+
+Human: Which intermediate is formed when chloroform reacts with a strong base like KOH?
+Tiny Brain: The base removes H+ to give CCl3- which loses Cl- to form dichlorocarbene, CCl2. Dichlorocarbene is the electrophile in the Reimer-Tiemann reaction and in the carbylamine reaction.
+
+Human: What are the steps of electrophilic aromatic substitution in benzene?
+Tiny Brain: First an electrophile is generated, then it attacks the pi cloud to form a resonance stabilised carbocation called the arenium ion or sigma complex, which is the slow step. Finally a base removes H+ and aromaticity is restored.
+
+Human: How is the nitronium ion generated in the nitration of benzene?
+Tiny Brain: Concentrated H2SO4 protonates HNO3, which then loses water to give NO2+. The overall equation is HNO3 + 2H2SO4 -> NO2+ + H3O+ + 2HSO4-.
+
+Human: Why is sulphonation of benzene reversible while nitration is not?
+Tiny Brain: Sulphonation with fuming H2SO4 (SO3 electrophile) has a small energy difference between reactants and products, so heating benzenesulphonic acid with dilute acid or steam removes the SO3H group. This reversibility is used to block a position temporarily in synthesis.
+
+Human: What is the role of FeBr3 or AlCl3 in halogenation of benzene?
+Tiny Brain: The Lewis acid polarises the halogen molecule and forms Br+ like electrophile, for example Br2 + FeBr3 -> Br+ + FeBr4-. Without the Lewis acid, Br2 is not electrophilic enough to attack benzene.
+
+Human: Why is the -NO2 group meta directing and deactivating in electrophilic substitution?
+Tiny Brain: NO2 withdraws electrons by -I and -R effects and makes ortho and para positions especially electron poor. The arenium ions from ortho or para attack place positive charge next to the NO2-bearing carbon, so meta attack is less unfavourable.
+
+Human: Why are halogens deactivating yet ortho-para directing in electrophilic substitution?
+Tiny Brain: Halogens withdraw electrons strongly by -I effect, which slows the whole reaction. But their lone pairs donate by +R effect to stabilise the arenium ion for ortho and para attack, so they direct ortho-para.
+
+Human: Why does phenol react with bromine water to give a white precipitate of 2,4,6-tribromophenol?
+Tiny Brain: The OH group strongly activates the ring by +R effect, and in water phenol partly forms the even more activated phenoxide ion. So bromination happens at all ortho and para positions without any Lewis acid.
+
+Human: How can monobromination of phenol be achieved instead of tribromination?
+Tiny Brain: Use bromine in a non-polar solvent like CS2 or CHCl3 at low temperature. Here phenol does not ionise and the bromine is less polarised, so mainly o- and p-bromophenol form.
+
+Human: Why does nitration of aniline with concentrated acids give a large amount of meta product?
+Tiny Brain: In strong acid, aniline is protonated to the anilinium ion, and -NH3+ is a meta directing deactivating group. So the mixture gives about 47 percent meta product along with para and some oxidation tars.
+
+Human: How is acetylation used to control the reactivity of aniline?
+Tiny Brain: Aniline is converted to acetanilide using acetic anhydride, which reduces the activating power of nitrogen because its lone pair is shared with the carbonyl. After nitration or bromination mainly at para position, hydrolysis gives back the substituted aniline.
+
+Human: Which electrophile attacks the ring in Friedel-Crafts acylation and why is there no rearrangement?
+Tiny Brain: The electrophile is the acylium ion, R-C=O+, formed from acyl chloride and AlCl3. The acylium ion is resonance stabilised, so it does not rearrange, unlike carbocations in Friedel-Crafts alkylation.
+
+Human: Why is polyalkylation a problem in Friedel-Crafts alkylation but not in acylation?
+Tiny Brain: The alkyl group added in alkylation activates the ring, so the product reacts faster than benzene and further alkylation happens. The acyl group in acylation deactivates the ring, so the reaction stops at one substitution.
+
+Human: Why does nitrobenzene fail to undergo Friedel-Crafts reactions and why is it used as a solvent?
+Tiny Brain: The strongly deactivating NO2 group makes the ring too electron poor to attack the carbocation or acylium ion. Because it does not react, nitrobenzene can serve as a solvent for Friedel-Crafts reactions of other aromatics.
+
+Human: How is propylbenzene made from benzene without rearrangement?
+Tiny Brain: First do Friedel-Crafts acylation with propanoyl chloride and AlCl3 to get propiophenone. Then reduce the C=O to CH2 with Clemmensen (Zn-Hg, HCl) or Wolff-Kishner reduction to get n-propylbenzene.
+
+Human: What is the mechanism of nucleophilic addition to the carbonyl group of aldehydes and ketones?
+Tiny Brain: The nucleophile attacks the partially positive carbonyl carbon, changing it from sp2 planar to an sp3 tetrahedral alkoxide intermediate. The alkoxide then takes a proton from the medium to give the neutral addition product.
+
+Human: Why are aldehydes more reactive than ketones towards nucleophilic addition?
+Tiny Brain: Ketones have two alkyl groups that donate electrons by +I and reduce the positive charge on the carbonyl carbon. The two groups also crowd the carbon sterically, so aldehydes, with one H, react faster.
+
+Human: Why is benzaldehyde less reactive than propanal towards nucleophilic addition?
+Tiny Brain: In benzaldehyde the carbonyl group is in resonance with the benzene ring, which reduces the positive charge on the carbonyl carbon. So aromatic aldehydes are less electrophilic than aliphatic aldehydes.
+
+Human: How does HCN add to acetaldehyde and why is a little base added?
+Tiny Brain: The base converts HCN into CN-, which is the actual nucleophile that attacks the carbonyl carbon. The alkoxide formed then takes H+ from HCN to give the cyanohydrin, 2-hydroxypropanenitrile.
+
+Human: How is sodium bisulphite addition used to purify aldehydes?
+Tiny Brain: Aldehydes and methyl ketones add NaHSO3 to form crystalline bisulphite addition compounds that can be filtered off. The compound is then decomposed with dilute acid or alkali to give back the pure carbonyl compound.
+
+Human: What products are formed when aldehydes and ketones react with hydroxylamine and with 2,4-DNP?
+Tiny Brain: With NH2OH they form oximes, C=N-OH, and with 2,4-dinitrophenylhydrazine they form orange or yellow 2,4-dinitrophenylhydrazones. These are addition-elimination reactions where water is lost, and the reaction works best at pH around 3.5.
+
+Human: Why do ammonia derivative reactions with carbonyl compounds need a weakly acidic medium?
+Tiny Brain: Mild acid protonates the carbonyl oxygen and makes the carbon more electrophilic. In strongly acidic medium the nitrogen nucleophile gets protonated and loses its lone pair, so the rate falls.
+
+Human: How do Grignard reagents make primary, secondary and tertiary alcohols from carbonyl compounds?
+Tiny Brain: RMgX with formaldehyde gives primary alcohols, with other aldehydes gives secondary alcohols, and with ketones gives tertiary alcohols after hydrolysis. The R group adds as a carbanion-like nucleophile to the carbonyl carbon.
+
+Human: Why must Grignard reactions be carried out in dry ether?
+Tiny Brain: Grignard reagents are very strong bases and react instantly with water or any compound having acidic H to give alkanes. Dry ether also stabilises RMgX by coordinating to magnesium.
+
+Human: How is an acetal formed from an aldehyde and why is it used as a protecting group?
+Tiny Brain: An aldehyde reacts with two moles of alcohol, or one mole of ethylene glycol, in dry HCl to form a hemiacetal and then an acetal. Acetals are stable to bases and nucleophiles, and dilute aqueous acid gives back the carbonyl group.
+
+Human: What is the mechanism of acid catalysed dehydration of ethanol to ethene?
+Tiny Brain: Ethanol is first protonated to form ethyl oxonium ion, which loses water to give a carbocation. A beta hydrogen is then lost as H+ to form ethene, using concentrated H2SO4 at about 443 K.
+
+Human: Why does ethanol with concentrated H2SO4 give diethyl ether at 413 K but ethene at 443 K?
+Tiny Brain: At 413 K with excess alcohol, one ethanol molecule attacks the protonated ethanol in an SN2 step to give ether. At 443 K the elimination path is favoured because higher temperature favours the entropy-increasing reaction.
+
+Human: Why do tertiary alcohols dehydrate most easily in acid?
+Tiny Brain: Dehydration goes through a carbocation, and the tertiary carbocation forms fastest because it is most stable. So the ease of dehydration is 3 degree > 2 degree > 1 degree alcohols.
+
+Human: Why does 3,3-dimethylbutan-2-ol on acid dehydration give 2,3-dimethylbut-2-ene as the main product?
+Tiny Brain: The secondary carbocation first formed undergoes a 1,2-methyl shift to form a more stable tertiary carbocation. Loss of H+ from it gives the highly substituted tetrasubstituted alkene.
+
+Human: What is Markovnikov rule and what intermediate explains it?
+Tiny Brain: In addition of HX to an unsymmetrical alkene, the H goes to the carbon having more hydrogens and X goes to the carbon with fewer hydrogens. This happens because the more stable carbocation intermediate forms on the more substituted carbon.
+
+Human: What is the peroxide effect (Kharasch effect) and why does it work only with HBr?
+Tiny Brain: In the presence of organic peroxide, HBr adds anti-Markovnikov by a free radical chain mechanism, where the Br radical adds to give the more stable carbon radical. With HCl and HI one of the propagation steps is endothermic, so the radical path does not work.
+
+Human: Why does addition of bromine to alkenes give anti addition products?
+Tiny Brain: Bromine first forms a cyclic bromonium ion on one face of the double bond. The Br- ion then attacks from the opposite face, so the two bromines end up trans, for example cis-but-2-ene gives racemic 2,3-dibromobutane.
+
+Human: How does ozonolysis help find the position of a double bond?
+Tiny Brain: Ozone adds to the C=C to form an ozonide, and reductive workup with Zn and water cleaves it into two carbonyl compounds. By identifying the aldehydes or ketones, one can put the two halves back together and locate the double bond.
+
+Human: What is the product of hydroboration-oxidation of propene and how does it differ from acid catalysed hydration?
+Tiny Brain: Hydroboration with B2H6 followed by H2O2 and NaOH gives propan-1-ol, an anti-Markovnikov alcohol, with syn addition and no rearrangement. Acid catalysed hydration gives propan-2-ol by Markovnikov addition through a carbocation.
+
+Human: What does Baeyer's reagent show and what product forms with an alkene?
+Tiny Brain: Cold, dilute, alkaline KMnO4 is Baeyer's reagent, and its purple colour disappears when it reacts with a C=C or C triple bond C. An alkene forms a cis diol (glycol) by syn addition, and a brown MnO2 precipitate appears.
+
+Human: Why is acetylene acidic while ethylene and ethane are not?
+Tiny Brain: The C-H carbon in acetylene is sp hybridised with 50 percent s character, so it holds the electron pair of the conjugate base close to the nucleus. This makes ethyne react with sodium or ammoniacal AgNO3, forming acetylides.
+
+Human: How can but-1-yne be distinguished from but-2-yne?
+Tiny Brain: But-1-yne is a terminal alkyne and gives a white precipitate with ammoniacal silver nitrate (Tollens reagent) or a red precipitate with ammoniacal cuprous chloride. But-2-yne has no acidic terminal hydrogen, so it gives no precipitate.
+
+Human: What is the product of hydration of propyne with dilute H2SO4 and HgSO4?
+Tiny Brain: Markovnikov addition of water gives an enol first, which tautomerises to acetone (propanone). Only ethyne gives an aldehyde, acetaldehyde, by this reaction.
+
+Human: What is the difference between Lindlar catalyst and sodium in liquid ammonia for alkyne reduction?
+Tiny Brain: Lindlar catalyst (Pd on BaSO4 or CaCO3 poisoned with quinoline) gives cis-alkenes by syn addition of hydrogen. Sodium in liquid ammonia (Birch type reduction) gives trans-alkenes by a radical anion mechanism.
+
+Human: What is the first step of the base catalysed aldol reaction of acetaldehyde?
+Tiny Brain: The OH- ion removes an acidic alpha hydrogen to form a resonance stabilised enolate ion. This enolate then attacks the carbonyl carbon of a second acetaldehyde molecule to give 3-hydroxybutanal (aldol).
+
+Human: What does aldol become on heating and why does it dehydrate so easily?
+Tiny Brain: 3-Hydroxybutanal loses water on heating to give but-2-enal (crotonaldehyde). Dehydration is easy because the new C=C is conjugated with the C=O, forming a stable alpha,beta-unsaturated aldehyde.
+
+Human: Which carbonyl compounds can undergo aldol condensation and which cannot?
+Tiny Brain: Aldehydes and ketones with at least one alpha hydrogen, like CH3CHO and acetone, undergo aldol condensation. HCHO, benzaldehyde, trimethylacetaldehyde and 2,2-dimethylpropanal have no alpha hydrogen, so they cannot form an enolate.
+
+Human: How many products form in a crossed aldol of ethanal and propanal and how is this avoided?
+Tiny Brain: Ethanal and propanal can each act as enolate donor and acceptor, giving four aldol products. Using one partner with no alpha hydrogen, like benzaldehyde, gives mainly one crossed product.
+
+Human: What is the Claisen-Schmidt reaction?
+Tiny Brain: It is a crossed aldol condensation of an aromatic aldehyde with no alpha hydrogen and an aliphatic aldehyde or ketone, in dilute NaOH. For example, benzaldehyde and acetaldehyde give cinnamaldehyde, and benzaldehyde with acetophenone gives chalcone.
+
+Human: What is the hydride transfer step in the Cannizzaro reaction mechanism?
+Tiny Brain: OH- adds to one aldehyde molecule to give a tetrahedral anion, which then transfers a hydride ion H- to the carbonyl carbon of a second aldehyde. One molecule is oxidised to the carboxylate and the other is reduced to the alcohol.
+
+Human: What are the products of the Cannizzaro reaction of benzaldehyde with concentrated NaOH?
+Tiny Brain: Benzaldehyde gives benzyl alcohol and sodium benzoate. This is a disproportionation reaction because one aldehyde is reduced and the other is oxidised.
+
+Human: In crossed Cannizzaro of formaldehyde and benzaldehyde, which one gets oxidised?
+Tiny Brain: Formaldehyde is oxidised to sodium formate and benzaldehyde is reduced to benzyl alcohol. HCHO is the most reactive toward OH- attack and acts as the hydride donor.
+
+Human: What is the electrophile and the main product in the Reimer-Tiemann reaction of phenol?
+Tiny Brain: The electrophile is dichlorocarbene, CCl2, made from CHCl3 and NaOH. It attacks the phenoxide ring mainly at the ortho position, and hydrolysis gives salicylaldehyde (2-hydroxybenzaldehyde).
+
+Human: What product forms if CCl4 is used in place of CHCl3 in the Reimer-Tiemann reaction?
+Tiny Brain: With carbon tetrachloride and NaOH, phenol gives salicylic acid (2-hydroxybenzoic acid) instead of salicylaldehyde. The CCl3 group introduced is hydrolysed to COOH.
+
+Human: What are the conditions and product of Kolbe's reaction (Kolbe-Schmitt) of phenol?
+Tiny Brain: Sodium phenoxide is heated with CO2 at about 400 K and 4 to 7 atm, then acidified. The weak electrophile CO2 attacks the activated ring at ortho position to give salicylic acid, which is used to make aspirin.
+
+Human: Why does Kolbe-Schmitt reaction use sodium phenoxide and not phenol itself?
+Tiny Brain: CO2 is a weak electrophile and needs a very electron rich ring. The phenoxide ion is much more activated than phenol because the negative O- donates strongly into the ring.
+
+Human: What happens in Kolbe electrolysis of sodium acetate solution?
+Tiny Brain: At the anode, acetate ions lose electrons and CO2 to give methyl radicals, which combine to form ethane. At the cathode, hydrogen gas and NaOH are formed.
+
+Human: Why can methane not be prepared by Wurtz reaction?
+Tiny Brain: Wurtz reaction joins two alkyl groups, 2RX + 2Na -> R-R + 2NaX in dry ether, so the product has at least two carbons. Methane has only one carbon, so it cannot be made this way.
+
+Human: Why is Wurtz reaction unsuitable for making alkanes with an odd number of carbon atoms?
+Tiny Brain: Using two different alkyl halides gives a mixture of three alkanes, R-R, R'-R' and R-R', which are hard to separate. So Wurtz reaction is good mainly for symmetrical alkanes with even carbon numbers.
+
+Human: What is the Wurtz-Fittig reaction and the Fittig reaction?
+Tiny Brain: Wurtz-Fittig joins an aryl halide and an alkyl halide using Na in dry ether, for example bromobenzene and methyl bromide give toluene. Fittig reaction joins two aryl halides to give biphenyl.
+
+Human: How is a diazonium salt prepared and why at 273 to 278 K?
+Tiny Brain: Aniline is treated with NaNO2 and HCl at 0 to 5 degrees C to form benzenediazonium chloride. At higher temperature the diazonium salt decomposes to phenol and nitrogen gas.
+
+Human: What reagents convert benzenediazonium chloride to chlorobenzene, bromobenzene and benzonitrile in Sandmeyer reaction?
+Tiny Brain: CuCl with HCl gives chlorobenzene, CuBr with HBr gives bromobenzene, and CuCN with KCN gives benzonitrile. The copper(I) salt helps release N2 and transfer the group to the ring.
+
+Human: How is Gattermann reaction of diazonium salts different from Sandmeyer reaction?
+Tiny Brain: Gattermann reaction uses copper powder with HCl or HBr instead of copper(I) halides. It also gives aryl halides, usually in somewhat lower yield than Sandmeyer.
+
+Human: How are iodobenzene and fluorobenzene made from diazonium salts?
+Tiny Brain: Iodobenzene forms simply by warming the diazonium salt with KI solution, no copper needed. Fluorobenzene is made by Balz-Schiemann reaction, heating the diazonium fluoroborate formed with HBF4.
+
+Human: How is a diazonium group replaced by hydrogen to remove an NH2 group from a ring?
+Tiny Brain: The diazonium salt is treated with hypophosphorous acid (H3PO2) or ethanol, which reduces it to the arene. This deamination is useful for making substitution patterns that cannot be made directly, like 1,3,5-tribromobenzene.
+
+Human: What is the coupling reaction of benzenediazonium chloride with phenol?
+Tiny Brain: In mildly alkaline medium the diazonium ion attacks the para position of phenol to give p-hydroxyazobenzene, an orange dye. This is an electrophilic substitution where the diazonium ion is a weak electrophile.
+
+Human: Why is coupling with aniline done in mildly acidic medium?
+Tiny Brain: Aniline couples with benzenediazonium chloride in slightly acidic medium to give yellow p-aminoazobenzene. In strongly acidic medium the NH2 becomes NH3+ and the ring is deactivated, while in strong alkali the diazonium ion changes to a diazotate that does not couple.
+
+Human: Why are aryl diazonium salts more stable than alkyl diazonium salts?
+Tiny Brain: In aryl diazonium ions the positive charge is delocalised by resonance with the benzene ring. Alkyl diazonium salts lack this resonance and lose N2 immediately to give carbocations.
+
+Human: What are the steps and the product of Hofmann bromamide degradation of acetamide?
+Tiny Brain: Acetamide with Br2 and NaOH forms an N-bromoamide, which rearranges through an isocyanate (CH3N=C=O). Hydrolysis of the isocyanate gives methylamine, which has one carbon less than the amide.
+
+Human: Which intermediate rearrangement step is the key to Hofmann bromamide reaction?
+Tiny Brain: The alkyl or aryl group migrates from the carbonyl carbon to the electron deficient nitrogen as Br- leaves, forming an isocyanate. The group migrates with retention of configuration.
+
+Human: Why does Gabriel phthalimide synthesis give only primary amines and fail for aniline?
+Tiny Brain: Potassium phthalimide is alkylated once by an alkyl halide, and hydrolysis or hydrazinolysis releases only RNH2. Aryl halides do not undergo SN2 substitution with the phthalimide anion, so aromatic primary amines cannot be made this way.
+
+Human: What is the carbylamine test and which amines give it?
+Tiny Brain: Primary amines, both aliphatic and aromatic, give a foul-smelling isocyanide when warmed with chloroform and alcoholic KOH. Secondary and tertiary amines do not give this test.
+
+Human: How does nitrous acid distinguish primary, secondary and tertiary aliphatic amines?
+Tiny Brain: Primary aliphatic amines give alcohol with brisk evolution of N2 gas. Secondary amines give yellow oily N-nitrosamines, and tertiary amines just form soluble nitrite salts.
+
+Human: What is Clemmensen reduction and why is it not suitable for acid-sensitive compounds?
+Tiny Brain: Clemmensen reduction converts C=O of aldehydes and ketones to CH2 using zinc amalgam and concentrated HCl. Because it uses strong acid, compounds with acid sensitive groups are reduced instead by Wolff-Kishner reduction.
+
+Human: What are the reagents of Wolff-Kishner reduction and which compounds should not use it?
+Tiny Brain: The carbonyl compound forms a hydrazone with NH2NH2, which is heated with KOH in ethylene glycol to give CH2 and N2 gas. It is not suitable for base sensitive compounds, such as some esters and halides.
+
+Human: Which reagent converts a ketone to the corresponding alcohol without touching a C=C double bond?
+Tiny Brain: Sodium borohydride (NaBH4) and lithium aluminium hydride (LiAlH4) reduce C=O to alcohols but normally do not reduce an isolated C=C. NaBH4 is milder and does not reduce esters or acids, while LiAlH4 reduces them too.
+
+Human: What is the Etard reaction for converting toluene to benzaldehyde?
+Tiny Brain: Toluene is oxidised by chromyl chloride (CrO2Cl2) in CS2 or CCl4 to a brown chromium complex. Hydrolysis of this Etard complex gives benzaldehyde, and the oxidation stops at the aldehyde stage.
+
+Human: How does chromic oxide in acetic anhydride oxidise toluene to benzaldehyde?
+Tiny Brain: CrO3 in acetic anhydride converts the methyl group into benzylidene diacetate, C6H5CH(OCOCH3)2. This protects the aldehyde from further oxidation, and hydrolysis with aqueous acid gives benzaldehyde.
+
+Human: What catalyst is used in Rosenmund reduction and why is it poisoned?
+Tiny Brain: Acyl chlorides are hydrogenated over palladium on barium sulphate, poisoned with sulphur or quinoline, to give aldehydes. The poison lowers the catalyst activity so the aldehyde is not reduced further to alcohol.
+
+Human: Why can formaldehyde not be prepared by Rosenmund reduction?
+Tiny Brain: Rosenmund needs the acid chloride of the aldehyde, which for HCHO would be formyl chloride, HCOCl. Formyl chloride is unstable at room temperature, so this route fails.
+
+Human: What reagents and electrophile are used in the Gattermann-Koch reaction?
+Tiny Brain: Benzene is treated with CO and HCl in the presence of anhydrous AlCl3 and CuCl to give benzaldehyde. The electrophile is the formyl cation, HCO+, formed from CO and HCl.
+
+Human: What is the Stephen reduction of nitriles?
+Tiny Brain: A nitrile is reduced by SnCl2 and HCl to an imine salt, which is hydrolysed by water to the aldehyde. For example, ethanenitrile gives ethanal.
+
+Human: How does DIBAL-H reduce nitriles and esters?
+Tiny Brain: Diisobutylaluminium hydride at low temperature reduces nitriles and esters only to the aldehyde stage after hydrolysis. Stronger LiAlH4 would reduce nitriles to amines and esters to alcohols.
+
+Human: What does HVZ reaction do and what condition must the acid satisfy?
+Tiny Brain: Carboxylic acids with an alpha hydrogen react with Cl2 or Br2 and a little red phosphorus to give alpha-halo acids. Acids like HCOOH or benzoic acid without alpha hydrogen do not undergo HVZ.
+
+Human: What is the role of red phosphorus in the HVZ reaction?
+Tiny Brain: Red phosphorus with halogen forms PX3, which converts the acid into an acyl halide. The acyl halide enolises easily, so the alpha carbon gets halogenated, and exchange with more acid releases the alpha-halo acid.
+
+Human: What is the product of the Diels-Alder reaction of buta-1,3-diene with ethene?
+Tiny Brain: The diene and ethene combine in a 4+2 cycloaddition to form cyclohexene. Two new sigma bonds form at the same time in one concerted step.
+
+Human: Why must the diene be in the s-cis conformation for a Diels-Alder reaction?
+Tiny Brain: Only in the s-cis form are the two ends of the diene close enough to bond with both carbons of the dienophile. Dienes locked in s-trans form cannot react, while cyclopentadiene, locked s-cis, reacts very fast.
+
+Human: What makes a good dienophile in Diels-Alder reactions?
+Tiny Brain: Alkenes with electron withdrawing groups such as maleic anhydride, acrolein or methyl acrylate are good dienophiles. Electron donating groups on the diene further speed up the reaction.
+
+Human: Why is the endo product usually preferred in Diels-Alder reactions?
+Tiny Brain: The endo transition state has the dienophile's pi substituents under the diene, allowing extra secondary orbital overlap. This lowers its energy, so the endo adduct is the kinetic product (Alder endo rule).
+
+Human: What is the Williamson synthesis of di-tert-butyl or tert-butyl methyl ether and which pair of reagents works?
+Tiny Brain: For tert-butyl methyl ether, use sodium tert-butoxide with methyl bromide, because the halide must be primary for SN2. Using tert-butyl bromide with sodium methoxide gives mainly isobutylene by elimination.
+
+Human: How does HI cleave methyl phenyl ether (anisole)?
+Tiny Brain: Anisole with HI gives phenol and methyl iodide. The protonated ether is attacked by I- at the methyl carbon in SN2, and the O-phenyl bond is not broken because of its partial double bond character.
+
+Human: How does HI cleave tert-butyl methyl ether?
+Tiny Brain: The products are tert-butyl iodide and methanol. The protonated ether breaks by SN1 to give the stable tert-butyl carbocation, which then combines with I-.
+
+Human: What are the Lucas reagent and the time scale for 1 degree, 2 degree and 3 degree alcohols?
+Tiny Brain: Lucas reagent is anhydrous ZnCl2 in concentrated HCl. Tertiary alcohols give turbidity at once, secondary alcohols within about 5 minutes, and primary alcohols give none at room temperature.
+
+Human: Why does the Lucas test depend on carbocation stability?
+Tiny Brain: ZnCl2 helps remove the OH group to form a carbocation, which combines with Cl- to give an insoluble alkyl chloride that causes cloudiness. The more stable the carbocation, the faster the turbidity appears.
+
+Human: How does Victor Meyer test distinguish primary, secondary and tertiary alcohols by colour?
+Tiny Brain: The alcohol is converted into its iodide, then to nitroalkane with AgNO2, and treated with nitrous acid and alkali. Primary gives blood red colour, secondary gives blue colour and tertiary gives no colour.
+
+Human: How does copper at 573 K distinguish primary, secondary and tertiary alcohols?
+Tiny Brain: Hot copper dehydrogenates primary alcohols to aldehydes and secondary alcohols to ketones, releasing H2. Tertiary alcohols have no alpha H, so they lose water and give alkenes instead.
+
+Human: How does Hinsberg reagent tell the three classes of amines apart?
+Tiny Brain: Primary amines give an N-alkylbenzenesulphonamide that dissolves in alkali because its N-H is acidic. Secondary amines give a sulphonamide insoluble in alkali, and tertiary amines do not react.
+
+Human: Why is the sulphonamide from a primary amine soluble in KOH in the Hinsberg test?
+Tiny Brain: The N-H hydrogen in C6H5SO2NHR is acidic because the strongly electron withdrawing sulphonyl group stabilises the anion. The secondary amine product C6H5SO2NR2 has no N-H, so it does not dissolve.
+
+Human: What is the composition of Tollens reagent and what is reduced in the test?
+Tiny Brain: Tollens reagent is ammoniacal silver nitrate, which contains the complex ion [Ag(NH3)2]+. Aldehydes reduce Ag+ to metallic silver, forming a silver mirror, while they are oxidised to carboxylate ions.
+
+Human: Which non-aldehyde compounds also give a positive Tollens test?
+Tiny Brain: Formic acid, alpha-hydroxy ketones like fructose, and terminal alkynes give positive results. Formic acid has an aldehyde-like H-C=O unit, and fructose isomerises in base to an aldose.
+
+Human: What is in Fehling solution A and B and what precipitate forms?
+Tiny Brain: Fehling A is aqueous copper sulphate and Fehling B is alkaline sodium potassium tartrate (Rochelle salt). Aliphatic aldehydes reduce Cu2+ to a red-brown precipitate of Cu2O.
+
+Human: Why does benzaldehyde give the Tollens test but not the Fehling test?
+Tiny Brain: Fehling solution is a weaker oxidising agent, and aromatic aldehydes are not oxidised by it. Tollens reagent is strong enough to oxidise both aliphatic and aromatic aldehydes.
+
+Human: What is the yellow precipitate in the iodoform test and which alcohols give it?
+Tiny Brain: The yellow precipitate is iodoform, CHI3, with an antiseptic smell. Ethanol and secondary alcohols of the type CH3CH(OH)R give it, since they are oxidised to CH3CO- compounds by I2 and NaOH.
+
+Human: Why does methanol fail the iodoform test while ethanol passes?
+Tiny Brain: Ethanol is oxidised to acetaldehyde, which has the CH3-C=O group needed for iodoform. Methanol is oxidised to formaldehyde, which has no methyl group, so no CHI3 forms.
+
+Human: Does acetophenone or benzophenone give the iodoform test?
+Tiny Brain: Acetophenone, C6H5COCH3, gives iodoform because it has a methyl ketone group. Benzophenone has two phenyl groups and no CH3CO unit, so it gives no iodoform.
+
+Human: Why do acetic acid and ethyl acetate not give the iodoform test even though they have CH3CO?
+Tiny Brain: In acids and esters the C=O is in resonance with the OH or OR group, which makes the alpha hydrogens much less acidic. So halogenation of the methyl group does not occur under iodoform conditions.
+
+Human: How does the sodium bicarbonate test distinguish carboxylic acids from phenols?
+Tiny Brain: Carboxylic acids are strong enough to react with NaHCO3 and give brisk effervescence of CO2. Most phenols are weaker acids than carbonic acid, so they do not liberate CO2.
+
+Human: Which phenol is acidic enough to give CO2 with sodium bicarbonate?
+Tiny Brain: Picric acid (2,4,6-trinitrophenol) reacts with NaHCO3 and releases CO2. Its three nitro groups make it a strong acid with pKa around 0.4.
+
+Human: What colour does neutral ferric chloride give with phenol and why?
+Tiny Brain: Phenol gives a violet colour with neutral FeCl3 because it forms a coloured iron-phenoxide complex. Compounds with an enolic OH group also give coloured complexes.
+
+Human: What does Schiff reagent show and why does acetone not respond?
+Tiny Brain: Schiff reagent is a decolourised rosaniline (magenta) solution that turns pink with aldehydes. Ketones like acetone generally do not restore the colour.
+
+Human: What is the Beilstein test for halogens in organic compounds?
+Tiny Brain: A copper wire with the organic compound is heated in a flame, and a green or blue-green flame shows a halogen. It is not fully reliable because urea and thiourea also give a green flame.
+
+Human: What does Lassaigne test detect and how is nitrogen shown?
+Tiny Brain: The organic compound is fused with sodium to convert N, S and halogens into NaCN, Na2S and NaX. For nitrogen, the extract is boiled with FeSO4 and acidified with H2SO4, and a Prussian blue colour confirms nitrogen.
+
+Human: Why is nitric acid added before testing halogens with silver nitrate in Lassaigne extract?
+Tiny Brain: Boiling with dilute HNO3 removes NaCN and Na2S as HCN and H2S gas. Otherwise they would form AgCN or Ag2S precipitates and interfere with the AgX test.
+
+Human: What is the Liebermann nitroso reaction for phenols?
+Tiny Brain: Phenol with sodium nitrite and concentrated H2SO4 gives a deep green or blue colour, which turns red on dilution and blue again with alkali. It is used to identify phenols.
+
+Human: What is the Sabatier-Senderens reaction?
+Tiny Brain: Alkenes and alkynes are hydrogenated to alkanes by H2 over finely divided nickel at about 523 to 573 K. This is the basis of making vanaspati ghee from vegetable oils.
+
+Human: What is the Finkelstein reaction and why does it go to completion?
+Tiny Brain: An alkyl chloride or bromide is heated with NaI in dry acetone to give an alkyl iodide by SN2. NaCl and NaBr are insoluble in acetone and precipitate out, pushing the equilibrium forward.
+
+Human: What is the Swarts reaction used for?
+Tiny Brain: Swarts reaction makes alkyl fluorides by heating alkyl chlorides or bromides with metallic fluorides like AgF, Hg2F2, CoF2 or SbF3. Direct fluorination is too violent, so this route is preferred.
+
+Human: What is the Hunsdiecker reaction?
+Tiny Brain: The silver salt of a carboxylic acid is refluxed with bromine in CCl4 to give an alkyl bromide with one carbon less, releasing CO2. It goes through a free radical mechanism.
+
+Human: What is the Perkin reaction and what product does benzaldehyde give?
+Tiny Brain: An aromatic aldehyde is heated with an acid anhydride and the sodium salt of the same acid. Benzaldehyde with acetic anhydride and sodium acetate gives cinnamic acid.
+
+Human: What is the benzoin condensation?
+Tiny Brain: Two molecules of benzaldehyde join in the presence of a cyanide ion catalyst in aqueous ethanol to give benzoin, C6H5CH(OH)COC6H5. Cyanide makes the aldehyde carbon temporarily nucleophilic.
+
+Human: What is the Schotten-Baumann benzoylation of phenol or aniline?
+Tiny Brain: The compound is shaken with benzoyl chloride in aqueous NaOH to give a benzoate ester or benzanilide. The base removes HCl formed and pushes the reaction forward.
+
+Human: What is Fries rearrangement?
+Tiny Brain: A phenyl ester heated with anhydrous AlCl3 rearranges to o- and p-hydroxyaryl ketones. Low temperature favours the para product and high temperature favours the ortho product.
+
+Human: What is the Cumene process for making phenol and acetone?
+Tiny Brain: Benzene and propene give cumene, which is oxidised by air to cumene hydroperoxide. Treating it with dilute acid breaks it into phenol and acetone through a rearrangement.
+
+Human: What is Dow's process for making phenol from chlorobenzene?
+Tiny Brain: Chlorobenzene is heated with NaOH at about 623 K and 300 atm to give sodium phenoxide. Acidification gives phenol, and the reaction is believed to pass through a benzyne intermediate.
+
+Human: What is the Beckmann rearrangement of oximes?
+Tiny Brain: A ketoxime treated with acid such as H2SO4 or PCl5 rearranges to an amide. The group anti to the OH migrates to nitrogen, so acetophenone oxime gives acetanilide.
+
+Human: What is the Michael addition?
+Tiny Brain: A carbanion such as an enolate adds to the beta carbon of an alpha,beta-unsaturated carbonyl compound. This 1,4-conjugate addition is used to form new carbon-carbon bonds.
+
+Human: What is the Wittig reaction?
+Tiny Brain: An aldehyde or ketone reacts with a phosphorus ylide, Ph3P=CHR, to give an alkene and triphenylphosphine oxide. It places the double bond exactly where the C=O was.
+
+Human: What is the Kolbe nitrile synthesis and what is formed with AgCN instead?
+Tiny Brain: Alkyl halides with KCN give alkyl cyanides because ionic CN- attacks through carbon. Covalent AgCN attacks through nitrogen and gives isocyanides as the main product.
+
+Human: Why does KNO2 give alkyl nitrites while AgNO2 gives nitroalkanes?
+Tiny Brain: The nitrite ion is ambident and can attack through O or N. Ionic KNO2 attacks mainly through oxygen to give R-O-N=O, while covalent AgNO2 attacks through nitrogen to give R-NO2.
+
+Human: What is the Mendius reduction?
+Tiny Brain: Alkyl cyanides are reduced by sodium and ethanol to primary amines, R-CN -> R-CH2NH2. LiAlH4 or catalytic hydrogenation give the same product.
+
+Human: How is aniline made from nitrobenzene and why is Fe/HCl preferred industrially?
+Tiny Brain: Nitrobenzene is reduced by Sn and HCl or Fe and HCl to aniline. Iron is preferred because the FeCl2 formed gets hydrolysed to release HCl, so only a small amount of acid is needed.
+
+Human: What does nitrobenzene give on reduction in neutral and in alkaline medium?
+Tiny Brain: In neutral medium with Zn and NH4Cl it gives N-phenylhydroxylamine. In alkaline medium it gives products like azoxybenzene, azobenzene and hydrazobenzene depending on the reagent.
+
+Human: What is decarboxylation using soda lime?
+Tiny Brain: The sodium salt of a carboxylic acid is heated with soda lime (NaOH and CaO) to remove CO2 as Na2CO3. Sodium acetate gives methane, so the alkane has one carbon less.
+
+Human: How does calcium acetate on dry distillation give acetone?
+Tiny Brain: Heating calcium acetate gives acetone and calcium carbonate. Mixing with calcium formate gives acetaldehyde as well.
+
+Human: What happens when a carboxylic acid is heated with P2O5 or when an ammonium salt is heated?
+Tiny Brain: Carboxylic acids heated with P2O5 lose water to form acid anhydrides. Ammonium salts of acids on heating give amides, and amides with P2O5 give nitriles.
+
+Human: What is the esterification mechanism and which bond of the acid breaks?
+Tiny Brain: In acid catalysed Fischer esterification, the alcohol oxygen attacks the protonated carbonyl carbon of the acid. Isotope labelling with O-18 shows the acid loses its OH group, so the acyl-oxygen bond of the acid breaks.
+
+Human: Why is saponification of an ester irreversible while acid hydrolysis is reversible?
+Tiny Brain: In base, the carboxylic acid formed is converted into a carboxylate ion that cannot react with the alcohol. In acid, all species stay neutral and the reaction comes to equilibrium.
+
+Human: What is the order of reactivity of acid derivatives towards nucleophilic acyl substitution?
+Tiny Brain: The order is acyl chloride > acid anhydride > ester > amide. Better leaving groups and less resonance donation into the carbonyl make the carbonyl more reactive.
+
+Human: What two conditions must a molecule meet to show geometrical (cis-trans) isomerism?
+Tiny Brain: There must be restricted rotation, as around a C=C double bond or in a ring. Each carbon of the double bond must also carry two different groups, so but-2-ene shows it but but-1-ene does not.
+
+Human: Why does cis-but-2-ene have a higher dipole moment but lower melting point than trans-but-2-ene?
+Tiny Brain: In the cis isomer the bond dipoles add up, while in the trans isomer they cancel, so cis is more polar. The trans isomer is more symmetrical and packs better in the crystal, so it melts at a higher temperature.
+
+Human: How are E and Z configurations assigned using CIP priority rules?
+Tiny Brain: On each alkene carbon, rank the two groups by atomic number of the first attached atom, and go further out if tied. If the two higher priority groups are on the same side, it is Z, and if on opposite sides, it is E.
+
+Human: What is the formula for the number of stereoisomers of a compound with n chiral centres?
+Tiny Brain: The maximum number of stereoisomers is 2 to the power n for a compound with n unlike chiral centres. If the molecule is symmetrical, meso forms reduce this number, as in tartaric acid which has only 3.
+
+Human: What is a meso compound and why is it optically inactive?
+Tiny Brain: A meso compound has chiral centres but also an internal plane of symmetry, so one half is the mirror image of the other. The rotation from one half cancels the other half, which is internal compensation, as in meso-tartaric acid.
+
+Human: How is a racemic mixture different from a meso compound in optical inactivity?
+Tiny Brain: A racemic mixture is a 50:50 mixture of two enantiomers and is inactive by external compensation, so it can be resolved. A meso compound is a single compound, inactive by internal compensation, and cannot be resolved.
+
+Human: What is the difference between enantiomers and diastereomers?
+Tiny Brain: Enantiomers are non-superimposable mirror images with identical physical properties except the direction of rotating plane polarised light. Diastereomers are stereoisomers that are not mirror images, and they have different physical properties like melting point and solubility.
+
+Human: How are R and S configurations assigned to a chiral carbon?
+Tiny Brain: Rank the four groups by CIP priority and point the lowest priority group away from the viewer. If the path 1 -> 2 -> 3 goes clockwise it is R, and if anticlockwise it is S.
+
+Human: Do the R/S labels tell whether a compound is dextrorotatory or laevorotatory?
+Tiny Brain: No, R and S describe the spatial arrangement, while d (+) and l (-) are measured experimentally with a polarimeter. An R compound may be either dextro or laevo rotatory.
+
+Human: Why is 2-butanol chiral but 2-propanol not?
+Tiny Brain: In 2-butanol, C2 carries four different groups: H, OH, CH3 and C2H5. In 2-propanol, C2 has two identical CH3 groups, so it is not a chiral centre.
+
+Human: What is tautomerism and give the keto-enol example?
+Tiny Brain: Tautomerism is a type of functional isomerism where isomers interconvert by moving a proton and a double bond. Acetone (keto form) and prop-1-en-2-ol (enol form) are tautomers, and the keto form dominates for simple ketones.
+
+Human: Why does acetylacetone have a high percentage of the enol form?
+Tiny Brain: The enol of pentane-2,4-dione is stabilised by conjugation of C=C with C=O and by a strong intramolecular hydrogen bond forming a six membered ring. So it exists about 80 percent as the enol in the pure liquid.
+
+Human: What are metamerism and position isomerism with examples?
+Tiny Brain: Metamers differ in the alkyl groups on either side of a functional group, like diethyl ether and methyl propyl ether. Position isomers differ in the position of a group on the same chain, like propan-1-ol and propan-2-ol.
+
+Human: What are conformations of ethane and which is more stable?
+Tiny Brain: Ethane can rotate around the C-C bond to give staggered and eclipsed conformations. The staggered form is more stable by about 12.5 kJ per mol because of less torsional strain.
+
+Human: Why is the chair form of cyclohexane more stable than the boat form?
+Tiny Brain: In the chair form all C-H bonds are staggered and there is no angle strain. The boat form has eclipsed bonds and flagpole hydrogen repulsion, so it is less stable.
+
+Human: What are the main postulates of Werner's theory of coordination compounds?
+Tiny Brain: Metals show primary valency, which is ionisable and equal to the oxidation state, and secondary valency, which is non-ionisable and equal to the coordination number. Secondary valencies are directed in space and decide the geometry of the complex.
+
+Human: How many moles of AgCl precipitate from one mole of CoCl3.5NH3 with excess AgNO3?
+Tiny Brain: Its formula is [Co(NH3)5Cl]Cl2, so only the two chloride ions outside the bracket precipitate. One mole gives 2 moles of AgCl.
+
+Human: How does conductivity help find the formula of a Werner complex like CoCl3.4NH3?
+Tiny Brain: Molar conductance tells how many ions the complex gives in solution. CoCl3.4NH3 is a 1:1 electrolyte, giving 2 ions, so its formula is [Co(NH3)4Cl2]Cl.
+
+Human: What are the IUPAC rules for naming a complex cation versus a complex anion?
+Tiny Brain: Ligands are named first in alphabetical order, then the metal with its oxidation state in Roman numerals. In complex anions the metal name ends in -ate, using Latin roots like ferrate, cuprate, argentate and plumbate.
+
+Human: What is the IUPAC name of K4[Fe(CN)6]?
+Tiny Brain: It is potassium hexacyanidoferrate(II). Iron is in +2 oxidation state because 4 potassium ions balance the 6 cyanide ions.
+
+Human: What is the IUPAC name of [Co(NH3)5Cl]Cl2?
+Tiny Brain: It is pentaamminechloridocobalt(III) chloride. Ammine comes before chlorido in alphabetical order, ignoring the multiplying prefix.
+
+Human: What is the IUPAC name of [Pt(NH3)2Cl2], the anticancer drug cisplatin?
+Tiny Brain: Cisplatin is cis-diamminedichloridoplatinum(II). It is a square planar complex and its cis form binds to DNA in cancer cells.
+
+Human: What is the difference between monodentate, bidentate and ambidentate ligands?
+Tiny Brain: Monodentate ligands like NH3 bind through one atom, and bidentate ligands like ethylenediamine or oxalate bind through two. Ambidentate ligands like NO2-, SCN- and CN- have two possible donor atoms but use only one at a time.
+
+Human: What is the chelate effect and why are chelates more stable?
+Tiny Brain: Complexes with polydentate ligands forming rings are more stable than similar complexes with monodentate ligands. This is mainly an entropy effect, because one chelating ligand replaces several monodentate ligands and increases the number of free molecules.
+
+Human: How many donor atoms does EDTA have and where is it used?
+Tiny Brain: EDTA4- is a hexadentate ligand with two N and four O donor atoms. It is used to estimate hardness of water by complexing Ca2+ and Mg2+ and to treat lead poisoning.
+
+Human: How does valence bond theory explain that [Ni(CN)4]2- is square planar and diamagnetic?
+Tiny Brain: Ni2+ is 3d8, and strong field CN- pairs up the electrons, leaving one 3d orbital empty. This gives dsp2 hybridisation with square planar shape and no unpaired electrons.
+
+Human: Why is [NiCl4]2- tetrahedral and paramagnetic while [Ni(CN)4]2- is square planar?
+Tiny Brain: Cl- is a weak field ligand and cannot pair the 3d8 electrons, so Ni2+ uses sp3 hybridisation with two unpaired electrons. CN- is strong field, forcing pairing and dsp2 square planar bonding.
+
+Human: What is the hybridisation and magnetic nature of [Fe(CN)6]3- compared with [FeF6]3-?
+Tiny Brain: In [Fe(CN)6]3-, Fe3+ 3d5 is forced to pair by CN-, giving d2sp3 inner orbital hybridisation with one unpaired electron. In [FeF6]3-, F- is weak field, so Fe3+ uses sp3d2 outer orbital hybridisation with five unpaired electrons.
+
+Human: Why is [Ni(CO)4] tetrahedral and diamagnetic?
+Tiny Brain: Nickel is in zero oxidation state with configuration 3d8 4s2, and CO causes the 4s electrons to pair into 3d, giving 3d10. The empty 4s and 4p orbitals form sp3 hybrids, giving a tetrahedral diamagnetic complex.
+
+Human: What are inner orbital and outer orbital complexes?
+Tiny Brain: Inner orbital (low spin) complexes use (n-1)d orbitals in d2sp3 hybridisation, as in [Co(NH3)6]3+. Outer orbital (high spin) complexes use nd orbitals in sp3d2 hybridisation, as in [CoF6]3-.
+
+Human: How is the spin only magnetic moment calculated from unpaired electrons?
+Tiny Brain: The spin only magnetic moment is mu = square root of n(n+2) Bohr magnetons, where n is the number of unpaired electrons. For example, n = 5 gives about 5.92 BM and n = 1 gives 1.73 BM.
+
+Human: What are the main limitations of valence bond theory for complexes?
+Tiny Brain: VBT does not explain the colour of complexes or give a quantitative idea of magnetic properties. It also cannot clearly separate weak and strong field ligands or explain thermodynamic and kinetic stabilities.
+
+Human: How do d orbitals split in an octahedral crystal field?
+Tiny Brain: The d orbitals split into a lower energy t2g set (dxy, dyz, dxz) and a higher energy eg set (dx2-y2, dz2). The eg orbitals point at the ligands, so they are raised in energy by the splitting delta_o.
+
+Human: How does tetrahedral crystal field splitting compare with octahedral splitting?
+Tiny Brain: In a tetrahedral field the order is reversed, with e lower and t2 higher. Delta_t is only about 4/9 of delta_o, so tetrahedral complexes are almost always high spin.
+
+Human: What is the spectrochemical series of ligands?
+Tiny Brain: The ligand field strength order is I- < Br- < SCN- < Cl- < S2- < F- < OH- < C2O4 2- < H2O < NCS- < edta4- < NH3 < en < CN- < CO. Ligands at the strong end give large splitting and usually low spin complexes.
+
+Human: When does a d4 to d7 octahedral complex become low spin according to CFT?
+Tiny Brain: If delta_o is larger than the pairing energy P, electrons pair in t2g before entering eg, giving low spin. If delta_o is smaller than P, electrons enter eg first, giving a high spin complex.
+
+Human: How is crystal field stabilisation energy calculated for an octahedral complex?
+Tiny Brain: CFSE = (-0.4 x number of t2g electrons + 0.6 x number of eg electrons) delta_o, plus pairing energy terms where needed. For low spin d6, like [Co(NH3)6]3+, CFSE is -2.4 delta_o + 2P.
+
+Human: Why is [Ti(H2O)6]3+ violet in colour according to crystal field theory?
+Tiny Brain: Ti3+ has one d electron in t2g, which absorbs light in the green-yellow region to jump to eg. The complementary colour, violet, is seen.
+
+Human: Why are anhydrous CuSO4 white but CuSO4.5H2O blue?
+Tiny Brain: Without water ligands there is no suitable crystal field splitting in the visible region, so anhydrous CuSO4 is white. Water ligands split the d orbitals, and d-d transitions absorb red light, so the hydrated salt looks blue.
+
+Human: What is the effective atomic number (EAN) rule and how is it calculated?
+Tiny Brain: EAN = atomic number of metal - oxidation state + 2 x number of ligand donor bonds. Stable complexes often have EAN equal to the next noble gas atomic number, as K4[Fe(CN)6] has 26 - 2 + 12 = 36, like krypton.
+
+Human: What is the EAN of nickel in Ni(CO)4 and of chromium in Cr(CO)6?
+Tiny Brain: For Ni(CO)4, EAN = 28 - 0 + 8 = 36. For Cr(CO)6, EAN = 24 - 0 + 12 = 36, so both follow the 18 electron rule.
+
+Human: How is synergic bonding in metal carbonyls explained?
+Tiny Brain: CO donates a lone pair from carbon into an empty metal orbital to form a sigma bond. The metal donates electrons from filled d orbitals back into the empty pi antibonding orbital of CO, which strengthens the M-C bond and weakens the C-O bond.
+
+Human: How many geometrical isomers does an MA2B2 square planar complex have and why does tetrahedral not?
+Tiny Brain: Square planar MA2B2, like [Pt(NH3)2Cl2], has two isomers, cis and trans. In a tetrahedral complex all positions are adjacent to each other, so cis-trans isomerism does not occur.
+
+Human: What are fac and mer isomers of an MA3B3 octahedral complex?
+Tiny Brain: In the fac (facial) isomer the three identical ligands occupy one triangular face of the octahedron. In the mer (meridional) isomer they lie around a meridian, as in [Co(NH3)3(NO2)3].
+
+Human: Why is cis-[Co(en)2Cl2]+ optically active while the trans isomer is not?
+Tiny Brain: The cis isomer has no plane of symmetry, so it exists as two non-superimposable mirror images. The trans isomer has a mirror plane and is optically inactive.
+
+Human: How many stereoisomers does [Co(en)3]3+ have?
+Tiny Brain: It has two optical isomers, the d and l forms, because the three chelate rings make a propeller-like chiral shape. It shows no geometrical isomerism.
+
+Human: What is ionisation isomerism and hydrate isomerism in coordination compounds?
+Tiny Brain: Ionisation isomers exchange an ion inside and outside the coordination sphere, like [Co(NH3)5SO4]Br and [Co(NH3)5Br]SO4. Hydrate (solvate) isomers differ in water inside or outside, like violet [Cr(H2O)6]Cl3 and green [Cr(H2O)5Cl]Cl2.H2O.
+
+Human: Which metal ion complexes are used in photography and in the extraction of gold and silver?
+Tiny Brain: In photography, hypo dissolves unexposed AgBr as the complex [Ag(S2O3)2]3-. In cyanide extraction, gold and silver form [Au(CN)2]- and [Ag(CN)2]-, from which zinc displaces the metal.
+
+Human: Which metal is present in chlorophyll, haemoglobin and vitamin B12?
+Tiny Brain: Chlorophyll contains magnesium, haemoglobin contains iron, and vitamin B12 (cyanocobalamin) contains cobalt. All three are coordination compounds with porphyrin-like ring ligands.
+
+Human: Why do d-block elements show variable oxidation states?
+Tiny Brain: The (n-1)d and ns electrons have very similar energies, so different numbers of them can take part in bonding. Manganese shows the widest range, from +2 to +7.
+
+Human: Why is Mn2+ more stable than Fe2+ towards oxidation?
+Tiny Brain: Mn2+ has the half filled 3d5 configuration, which is extra stable. Fe2+ is 3d6 and losing one more electron gives the stable 3d5 Fe3+, so Fe2+ is easily oxidised.
+
+Human: Why is Cu+ unstable in water while Cu2+ is stable?
+Tiny Brain: Cu+ disproportionates in water into Cu2+ and Cu because the hydration enthalpy of the smaller, higher charged Cu2+ is much more negative. This large hydration energy outweighs the second ionisation enthalpy of copper.
+
+Human: Why does zinc have a low melting point compared with other 3d metals?
+Tiny Brain: Zinc has a completely filled 3d10 configuration, so its d electrons do not take part in metallic bonding. Weaker metallic bonds give it a lower melting point, and Zn, Cd and Hg are often not regarded as true transition metals.
+
+Human: Why are transition metals and their compounds good catalysts?
+Tiny Brain: They show variable oxidation states and can form unstable intermediates with reactants. They also provide a large surface for adsorption, as with Fe in Haber process, V2O5 in contact process and Ni in hydrogenation.
+
+Human: Why do transition metals form interstitial compounds and what are their properties?
+Tiny Brain: Small atoms like H, C and N fit into the gaps of transition metal lattices, as in TiC, Mn4N and Fe3H. These compounds are hard, have high melting points, keep metallic conductivity and are chemically inert.
+
+Human: What is lanthanoid contraction and what is its main consequence?
+Tiny Brain: Lanthanoid contraction is the steady decrease in atomic and ionic size from La to Lu due to poor shielding by 4f electrons. As a result, 4d and 5d elements of a group like Zr and Hf have almost the same size and are very hard to separate.
+
+Human: What is the common oxidation state of lanthanoids and why do Ce and Eu show others?
+Tiny Brain: Lanthanoids mainly show +3 oxidation state. Ce4+ (4f0) is stable as a noble gas core and is a good oxidant, while Eu2+ (4f7) is stable as a half filled configuration and is a reducing agent.
+
+Human: How are actinoids different from lanthanoids?
+Tiny Brain: Actinoids show a wider range of oxidation states, up to +7, because 5f, 6d and 7s orbitals are close in energy. They are radioactive, and actinoid contraction is greater than lanthanoid contraction because 5f electrons shield even more poorly.
+
+Human: What is mischmetall and where is it used?
+Tiny Brain: Mischmetall is an alloy of about 95 percent lanthanoid metals with about 5 percent iron and traces of S, C, Ca and Al. It is used in Mg based alloys for bullets, shells and lighter flints.
+
+Human: How is potassium dichromate prepared from chromite ore?
+Tiny Brain: Chromite (FeCr2O4) is fused with sodium carbonate in air to give sodium chromate, which is acidified to sodium dichromate. Treating it with KCl gives the less soluble potassium dichromate.
+
+Human: What happens to the chromate-dichromate equilibrium when the pH is changed?
+Tiny Brain: In acid, yellow chromate CrO4 2- changes to orange dichromate Cr2O7 2-. In alkali, dichromate goes back to chromate, so the colour depends on pH.
+
+Human: What is the colour change and number of electrons when acidified dichromate acts as an oxidant?
+Tiny Brain: Orange Cr2O7 2- is reduced to green Cr3+, taking 6 electrons per dichromate ion. It oxidises Fe2+ to Fe3+, I- to I2 and H2S to S.
+
+Human: What is the chromyl chloride test for chloride ions?
+Tiny Brain: A chloride salt heated with K2Cr2O7 and concentrated H2SO4 gives red-orange vapours of CrO2Cl2. Passing these into NaOH gives yellow sodium chromate, which gives a yellow precipitate of lead chromate with lead acetate.
+
+Human: How is potassium permanganate prepared from pyrolusite?
+Tiny Brain: MnO2 is fused with KOH in air or with KNO3 to form green potassium manganate, K2MnO4. Manganate disproportionates in neutral or acidic solution, or is oxidised electrolytically, to purple KMnO4.
+
+Human: How many electrons does KMnO4 accept in acidic, neutral and strongly basic media?
+Tiny Brain: In acid MnO4- gains 5 electrons to give Mn2+, in neutral or weakly basic medium it gains 3 electrons to give MnO2, and in strongly basic medium it gains 1 electron to give MnO4 2-. So its equivalent weight is M/5, M/3 and M/1 in these media.
+
+Human: Why is HCl not used to acidify KMnO4 in titrations?
+Tiny Brain: KMnO4 oxidises HCl to chlorine gas, so part of the permanganate would be wasted and results would be wrong. Dilute H2SO4 is used instead because it is not oxidised.
+
+Human: Why is KMnO4 called a self indicator in redox titrations?
+Tiny Brain: Its intense purple colour disappears as long as reducing agent remains in the flask. The first permanent light pink colour shows the end point, so no separate indicator is needed.
+
+Human: Why is the shape of the manganate and permanganate ions tetrahedral and why are they coloured?
+Tiny Brain: Both have Mn surrounded tetrahedrally by four oxygen atoms. Permanganate has no d electrons, so its colour comes from ligand to metal charge transfer, not d-d transitions.
+
+Human: Why does nitrogen not form pentahalides while phosphorus forms PCl5?
+Tiny Brain: Nitrogen has no d orbitals in its valence shell, so it cannot expand its octet beyond four bonds. Phosphorus can use its 3d orbitals and forms PCl5 and PF5.
+
+Human: Why is NH3 more basic than PH3?
+Tiny Brain: Nitrogen is small, so its lone pair is concentrated in a small volume and is easily donated. In PH3 the lone pair is spread over a larger, more diffuse orbital, so basicity falls down group 15.
+
+Human: Why does the bond angle decrease from NH3 to PH3?
+Tiny Brain: In NH3, the electronegative nitrogen pulls bonding pairs close, so bond pair repulsion keeps the angle near 107 degrees. In PH3 the bonding pairs are farther from the larger P atom and the bonds use almost pure p orbitals, so the angle is about 93.6 degrees.
+
+Human: What is the inert pair effect and how does it show in groups 13 to 15?
+Tiny Brain: The ns2 electrons of heavy p-block elements become reluctant to take part in bonding due to poor shielding by d and f electrons. So Tl+ is more stable than Tl3+, Pb2+ more stable than Pb4+, and Bi3+ more stable than Bi5+.
+
+Human: Why is PbO2 a strong oxidising agent?
+Tiny Brain: Due to inert pair effect, lead is more stable in the +2 state than in the +4 state. So Pb4+ in PbO2 readily gains electrons to become Pb2+, oxidising other substances.
+
+Human: What is the structure of diborane and its banana bonds?
+Tiny Brain: B2H6 has four terminal B-H bonds and two bridging B-H-B bonds. Each bridge is a three-centre two-electron bond, also called a banana bond.
+
+Human: Why is boric acid a weak monobasic Lewis acid and not a protonic acid?
+Tiny Brain: B(OH)3 does not release H+ itself but accepts OH- from water to form [B(OH)4]- and release H+. It is a weak acid with pKa about 9.2.
+
+Human: Why is boron trifluoride a weaker Lewis acid than BCl3 and BBr3?
+Tiny Brain: In BF3, the small F atoms donate lone pairs into the empty 2p orbital of boron by strong p pi - p pi back bonding. This reduces the electron deficiency of boron, and the back bonding gets weaker for Cl and Br.
+
+Human: Why is aluminium chloride a dimer, Al2Cl6, in the vapour state?
+Tiny Brain: Aluminium in AlCl3 has an incomplete octet. Each Al accepts a lone pair from a chlorine of the other molecule, forming two Cl bridges and completing its octet.
+
+Human: Why is CO2 a gas while SiO2 is a hard solid?
+Tiny Brain: Carbon forms strong p pi - p pi double bonds with oxygen, giving separate linear CO2 molecules held by weak forces. Silicon is too large for good pi bonding, so it forms a 3D network of Si-O single bonds.
+
+Human: What is the shape of XeF2, XeF4 and XeF6 molecules?
+Tiny Brain: XeF2 is linear with 3 lone pairs on Xe, and XeF4 is square planar with 2 lone pairs. XeF6 has one lone pair and a distorted octahedral shape.
+
+Human: Why was O2+[PtF6]- important for the discovery of noble gas compounds?
+Tiny Brain: Bartlett noticed that the first ionisation enthalpy of xenon, 1170 kJ per mol, is close to that of O2. So he reacted xenon with PtF6 and made the first noble gas compound, Xe+[PtF6]-.
+
+Human: Why is fluorine a stronger oxidising agent than chlorine despite lower electron gain enthalpy?
+Tiny Brain: Fluorine has a low F-F bond dissociation enthalpy and a very high hydration enthalpy of F- due to its small size. These outweigh its less negative electron gain enthalpy, so F2 has the highest standard reduction potential.
+
+Human: Why is HF a weak acid while HCl, HBr and HI are strong?
+Tiny Brain: The H-F bond is very strong and HF molecules are held by strong hydrogen bonds. As the H-X bond weakens down the group, acid strength increases as HF < HCl < HBr < HI.
+
+Human: What is the order of acid strength of oxoacids of chlorine and why?
+Tiny Brain: The order is HClO4 > HClO3 > HClO2 > HClO. More oxygen atoms spread the negative charge of the conjugate base over more atoms, so ClO4- is the most stable.
+
+Human: What is the basicity of H3PO2, H3PO3 and H3PO4?
+Tiny Brain: H3PO4 is tribasic, H3PO3 is dibasic and H3PO2 is monobasic. Only H atoms bonded to oxygen (P-OH) are ionisable, and P-H hydrogens make H3PO2 and H3PO3 strong reducing agents.
+
+Human: Why does H3PO3 disproportionate on heating?
+Tiny Brain: Phosphorous acid on heating gives orthophosphoric acid and phosphine: 4H3PO3 -> 3H3PO4 + PH3. Phosphorus goes from +3 to both +5 and -3.
+
+Human: What is the difference between white and red phosphorus?
+Tiny Brain: White phosphorus has discrete P4 tetrahedra with angle strain, so it is very reactive, glows in the dark and catches fire in air. Red phosphorus is polymeric with P4 units linked in chains, so it is more stable and less reactive.
+
+Human: What are the conditions and catalyst in the Ostwald process for nitric acid?
+Tiny Brain: Ammonia is oxidised by air over a platinum-rhodium gauze at about 500 K and 9 bar to give NO. NO is oxidised to NO2, which dissolves in water to give HNO3.
+
+Human: What are the products when concentrated and dilute nitric acid react with copper?
+Tiny Brain: Concentrated HNO3 with copper gives Cu(NO3)2 and brown NO2 gas. Dilute HNO3 gives Cu(NO3)2 and colourless NO gas.
+
+Human: Why are iron and aluminium rendered passive by concentrated nitric acid?
+Tiny Brain: Concentrated HNO3 forms a thin protective oxide layer on the surface of Fe, Al and Cr. This layer stops further reaction, so the metal becomes passive.
+
+Human: What is the brown ring test for nitrate ions?
+Tiny Brain: Freshly prepared FeSO4 is added to the nitrate solution and concentrated H2SO4 is poured slowly down the side. A brown ring of [Fe(H2O)5NO]2+ forms at the junction of the two layers.
+
+Human: What is the catalyst and the key reaction in the contact process for sulphuric acid?
+Tiny Brain: SO2 is oxidised to SO3 by air over V2O5 at about 720 K and 2 bar. SO3 is absorbed in concentrated H2SO4 to form oleum, H2S2O7, which is diluted to get sulphuric acid.
+
+Human: Why is SO3 not absorbed directly in water in the contact process?
+Tiny Brain: SO3 reacts with water very exothermically and forms a dense mist of sulphuric acid droplets that is hard to condense. Absorbing SO3 in concentrated H2SO4 to form oleum avoids this.
+
+Human: Why is ozone a powerful oxidising agent?
+Tiny Brain: Ozone is thermodynamically unstable relative to oxygen and easily breaks down as O3 -> O2 + O. The nascent oxygen atom formed oxidises many substances, for example PbS to PbSO4.
+
+Human: What is the structure of the interhalogen ClF3 and why is it T-shaped?
+Tiny Brain: Chlorine in ClF3 has three bond pairs and two lone pairs, giving sp3d hybridisation. The two lone pairs occupy equatorial positions, so the molecule is T-shaped.
+
+Human: How is the Nernst equation written for a cell at 298 K using log base 10?
+Tiny Brain: E cell = E standard cell - (0.0591 / n) log Q, where n is the number of electrons transferred and Q is the reaction quotient. At equilibrium E cell becomes zero and Q equals K.
+
+Human: How do you find the EMF of a Daniell cell when [Zn2+] is 0.1 M and [Cu2+] is 1 M?
+Tiny Brain: E standard cell is 1.10 V and n = 2, with Q = [Zn2+]/[Cu2+] = 0.1. So E = 1.10 - (0.0591/2) log 0.1 = 1.10 + 0.0296, which is about 1.13 V.
+
+Human: How is the equilibrium constant related to the standard cell potential?
+Tiny Brain: At 298 K, log K = n E standard cell / 0.0591. A large positive E standard means a very large K and a reaction that goes almost to completion.
+
+Human: How are Gibbs energy change and cell EMF connected?
+Tiny Brain: Delta G = -nFE cell, and under standard conditions delta G standard = -nFE standard cell, where F is about 96487 C per mol. A positive EMF gives a negative delta G, so the cell reaction is spontaneous.
+
+Human: How do you calculate the potential of a hydrogen electrode dipped in a solution of pH 3?
+Tiny Brain: For H+ + e- -> 1/2 H2 at 1 bar, E = -0.0591 pH. At pH 3 the electrode potential is about -0.177 V.
+
+Human: What is a concentration cell and what is its EMF?
+Tiny Brain: A concentration cell has two identical electrodes dipped in solutions of different concentration, so E standard cell is zero. Its EMF is E = (0.0591/n) log (C2/C1), where C2 is the concentration at the cathode.
+
+Human: Why is the standard hydrogen electrode given zero potential?
+Tiny Brain: The absolute potential of a single electrode cannot be measured, so the SHE (Pt, H2 at 1 bar, H+ at 1 M) is chosen as the reference with E = 0. All other standard electrode potentials are measured against it.
+
+Human: How does the electrochemical series tell which metal displaces another from solution?
+Tiny Brain: A metal with a more negative reduction potential is a stronger reducing agent and displaces metals with higher potentials from their salts. For example, zinc (-0.76 V) displaces copper (+0.34 V) from CuSO4 solution.
+
+Human: Why can copper not liberate hydrogen from dilute HCl while zinc can?
+Tiny Brain: Copper has a positive standard reduction potential of +0.34 V, so it cannot reduce H+ ions. Zinc has -0.76 V, lower than hydrogen, so it reduces H+ to H2.
+
+Human: How does molar conductivity change with dilution for strong and weak electrolytes?
+Tiny Brain: Molar conductivity increases on dilution for both. For strong electrolytes it rises slowly and follows Lambda m = Lambda m0 - A square root of c, while for weak electrolytes it rises steeply because the degree of dissociation increases.
+
+Human: Why does conductivity (kappa) decrease with dilution while molar conductivity increases?
+Tiny Brain: Conductivity is the conductance of one cubic centimetre, and on dilution the number of ions per unit volume falls. Molar conductivity is for one mole of electrolyte in the whole volume, so it rises as ions move more freely.
+
+Human: How is limiting molar conductivity of acetic acid found using Kohlrausch's law?
+Tiny Brain: Since Lambda m0 of a weak acid cannot be found by extrapolation, it is calculated from strong electrolytes. Lambda m0 (CH3COOH) = Lambda m0 (CH3COONa) + Lambda m0 (HCl) - Lambda m0 (NaCl).
+
+Human: How is the degree of dissociation of a weak electrolyte found from conductivity data?
+Tiny Brain: The degree of dissociation alpha = Lambda m / Lambda m0. The dissociation constant is then Ka = c alpha squared / (1 - alpha).
+
+Human: What is the relation between cell constant, resistance and conductivity?
+Tiny Brain: Conductivity kappa = cell constant / R, where cell constant = l/A, the distance between electrodes divided by their area. Molar conductivity is Lambda m = kappa x 1000 / M when kappa is in S per cm and M is molarity.
+
+Human: What is Faraday's first law of electrolysis and how is the mass deposited calculated?
+Tiny Brain: The mass deposited is proportional to the charge passed, w = Z I t, where Z is the electrochemical equivalent. In terms of moles, w = (M I t) / (n F), where n is the number of electrons per ion.
+
+Human: How much charge is needed to deposit one mole of aluminium from Al3+?
+Tiny Brain: Al3+ + 3e- -> Al, so 3 moles of electrons are needed. This equals 3 x 96487, or about 289461 C.
+
+Human: What are the products of electrolysis of aqueous NaCl solution?
+Tiny Brain: H2 is released at the cathode because water is reduced more easily than Na+. Chlorine is released at the anode because of overpotential for oxygen, and NaOH remains in solution.
+
+Human: What are the products of electrolysis of dilute H2SO4 with platinum electrodes?
+Tiny Brain: Hydrogen gas forms at the cathode and oxygen gas forms at the anode, because water is oxidised in preference to sulphate. With concentrated H2SO4, peroxodisulphate ions can form at the anode.
+
+Human: What are the anode and cathode reactions of the lead storage battery during discharge?
+Tiny Brain: At the anode, Pb + SO4 2- -> PbSO4 + 2e-. At the cathode, PbO2 + SO4 2- + 4H+ + 2e- -> PbSO4 + 2H2O, so H2SO4 is used up and its density falls.
+
+Human: Why does the mercury cell give a constant voltage throughout its life?
+Tiny Brain: The overall reaction Zn(Hg) + HgO -> ZnO + Hg involves no ions in solution whose concentration changes. So the cell gives a nearly constant 1.35 V.
+
+Human: What are the electrode reactions in a hydrogen-oxygen fuel cell?
+Tiny Brain: At the anode, 2H2 + 4OH- -> 4H2O + 4e-, and at the cathode, O2 + 2H2O + 4e- -> 4OH-. The overall reaction gives water and electricity at about 70 percent efficiency, and it was used in the Apollo space programme.
+
+Human: What is the electrochemical mechanism of rusting of iron?
+Tiny Brain: At anodic spots, Fe -> Fe2+ + 2e-, and at cathodic spots, O2 + 4H+ + 4e- -> 2H2O. Fe2+ is further oxidised by air to Fe3+ and forms hydrated ferric oxide, Fe2O3.xH2O, the rust.
+
+Human: How does galvanisation protect iron even when the zinc coating is scratched?
+Tiny Brain: Zinc is more reactive than iron and has a more negative reduction potential, so it corrodes first as a sacrificial anode. Iron remains cathodic and protected, unlike tin plating which speeds rusting once scratched.
+
+Human: What is sacrificial cathodic protection used for ship hulls and pipelines?
+Tiny Brain: Blocks of a more active metal like magnesium or zinc are connected to the iron structure. The active metal corrodes instead of the iron, and the blocks are replaced from time to time.
+
+Human: What is the difference between state functions and path functions in thermodynamics?
+Tiny Brain: State functions like U, H, S and G depend only on the initial and final states of the system. Path functions like heat q and work w depend on how the change is carried out.
+
+Human: How are delta H and delta U related for a gaseous reaction?
+Tiny Brain: Delta H = delta U + delta n(g) RT, where delta n(g) is moles of gaseous products minus moles of gaseous reactants. For N2 + 3H2 -> 2NH3, delta n(g) = -2, so delta H is less than delta U.
+
+Human: How is work calculated in a reversible isothermal expansion of an ideal gas?
+Tiny Brain: w = -2.303 nRT log (V2/V1), which is the maximum work for that expansion. Since delta U = 0 for an isothermal ideal gas, q = -w.
+
+Human: Why is the work done in free expansion of an ideal gas zero?
+Tiny Brain: In free expansion the gas expands into a vacuum, so the external pressure is zero. Since w = -P ext delta V, the work is zero, and for an ideal gas delta U and q are also zero.
+
+Human: What does Hess's law of constant heat summation state and why does it hold?
+Tiny Brain: The total enthalpy change of a reaction is the same whether it occurs in one step or many steps. It holds because enthalpy is a state function.
+
+Human: How is enthalpy of reaction calculated from bond enthalpies?
+Tiny Brain: Delta H reaction = sum of bond enthalpies of bonds broken in reactants - sum of bond enthalpies of bonds formed in products. This method is valid for gaseous reactions and gives approximate values.
+
+Human: Why is the enthalpy of neutralisation of a strong acid by a strong base always about -57.1 kJ per mol?
+Tiny Brain: Strong acids and bases are fully ionised, so the only reaction is H+ + OH- -> H2O. For weak acids or bases the value is less negative because some energy is used to ionise them.
+
+Human: What is the Gibbs equation and how do the signs of delta H and delta S decide spontaneity?
+Tiny Brain: Delta G = delta H - T delta S, and a reaction is spontaneous when delta G is negative. If delta H is negative and delta S positive it is always spontaneous, and if both are positive it becomes spontaneous only above T = delta H / delta S.
+
+Human: How is delta G standard related to the equilibrium constant K?
+Tiny Brain: Delta G standard = -2.303 RT log K. A negative delta G standard means K is greater than 1 and products are favoured at equilibrium.
+
+Human: What does the third law of thermodynamics say about entropy?
+Tiny Brain: The entropy of a perfectly crystalline substance is zero at absolute zero, 0 K. This allows absolute entropies of substances to be calculated.
+
+Human: How is entropy change of a phase transition like melting calculated?
+Tiny Brain: Delta S = delta H transition / T, where T is the transition temperature in kelvin. For example, delta S fusion of ice = 6.0 kJ per mol / 273 K, about 22 J per K per mol.
+
+Human: How are Kp and Kc related for a gas phase equilibrium?
+Tiny Brain: Kp = Kc (RT) to the power delta n, where delta n is moles of gaseous products minus gaseous reactants. When delta n is zero, as in H2 + I2 -> 2HI, Kp equals Kc.
+
+Human: What happens to the equilibrium constant when a reaction is reversed, multiplied or added?
+Tiny Brain: Reversing the reaction gives K' = 1/K, and multiplying the equation by n gives K' = K to the power n. Adding two reactions multiplies their equilibrium constants.
+
+Human: How does adding an inert gas affect equilibrium at constant volume and at constant pressure?
+Tiny Brain: At constant volume, partial pressures do not change, so there is no effect on equilibrium. At constant pressure the volume increases, so the equilibrium shifts towards the side with more gaseous moles.
+
+Human: What is the effect of a catalyst on chemical equilibrium?
+Tiny Brain: A catalyst speeds up the forward and backward reactions equally by lowering the activation energy. It helps reach equilibrium faster but does not change the equilibrium constant or composition.
+
+Human: How does temperature affect K for exothermic and endothermic reactions?
+Tiny Brain: For an exothermic reaction, K decreases as temperature rises, and for an endothermic reaction K increases. This follows the van't Hoff equation, log (K2/K1) = (delta H / 2.303R)(1/T1 - 1/T2).
+
+Human: What conditions favour ammonia formation in the Haber process?
+Tiny Brain: N2 + 3H2 -> 2NH3 is exothermic and reduces gas moles, so high pressure (about 200 atm) and low temperature favour it. In practice about 700 K and an iron catalyst with molybdenum promoter are used to keep the rate reasonable.
+
+Human: What is the common ion effect with an example?
+Tiny Brain: Adding a salt with an ion common to a weak electrolyte suppresses its ionisation. For example, adding NH4Cl to NH4OH reduces OH- concentration, which is used in group III qualitative analysis.
+
+Human: How is the pH of a buffer calculated by the Henderson-Hasselbalch equation?
+Tiny Brain: For an acidic buffer, pH = pKa + log ([salt]/[acid]). When salt and acid concentrations are equal, pH equals pKa and the buffer capacity is the greatest.
+
+Human: How is the pH of a salt of weak acid and strong base like sodium acetate calculated?
+Tiny Brain: pH = 7 + (1/2)(pKa + log c) at 298 K. The acetate ion hydrolyses to produce OH-, so the solution is basic.
+
+Human: What is the relation between solubility and Ksp for a salt like Ag2CrO4 or CaF2?
+Tiny Brain: For an AB2 or A2B type salt, Ksp = 4s cubed, where s is molar solubility. For AB salts like AgCl, Ksp = s squared.
+
+Human: When does a precipitate form according to ionic product and Ksp?
+Tiny Brain: A precipitate forms when the ionic product of the ions exceeds Ksp. If ionic product is less than Ksp the solution is unsaturated and no precipitate appears.
+
+Human: What is the half life of a first order reaction and why is it independent of concentration?
+Tiny Brain: For a first order reaction, t1/2 = 0.693/k. The rate constant has units of time to the power -1, so the time to fall to half does not depend on the starting concentration.
+
+Human: How is the integrated rate law of a first order reaction written?
+Tiny Brain: k = (2.303/t) log ([A]0/[A]). A plot of log [A] against time is a straight line with slope -k/2.303.
+
+Human: What is the half life and integrated rate law of a zero order reaction?
+Tiny Brain: For zero order, [A] = [A]0 - kt and t1/2 = [A]0 / 2k, so half life is proportional to initial concentration. Decomposition of NH3 on hot platinum at high pressure is an example.
+
+Human: How long does it take for 99.9 percent of a first order reaction to complete in terms of half life?
+Tiny Brain: The time for 99.9 percent completion is about 10 half lives. This comes from t = (2.303/k) log 1000 = 6.909/k, which is about 10 x 0.693/k.
+
+Human: What is the Arrhenius equation and how is activation energy found from two temperatures?
+Tiny Brain: k = A e to the power (-Ea/RT), where A is the frequency factor and Ea the activation energy. Using two temperatures, log (k2/k1) = (Ea / 2.303R)(1/T1 - 1/T2).
+
+Human: Why does the rate of many reactions roughly double for a 10 degree rise in temperature?
+Tiny Brain: A small temperature rise greatly increases the fraction of molecules with energy above the activation energy, as shown by the Maxwell-Boltzmann distribution. The ratio k(T+10)/k(T) is called the temperature coefficient and is usually 2 to 3.
+
+Human: What is a pseudo first order reaction with an example?
+Tiny Brain: A reaction that is really of higher order behaves as first order when one reactant is in large excess. Acid hydrolysis of ethyl acetate and inversion of cane sugar are examples, since water is in large excess.
+
+Human: How are order and molecularity of a reaction different?
+Tiny Brain: Order is found experimentally from the rate law and can be zero, fractional or whole number. Molecularity is the number of molecules colliding in an elementary step and is always a whole number like 1, 2 or 3.
+
+Human: Why is the rate of a complex reaction decided by its slowest step?
+Tiny Brain: The overall reaction cannot go faster than its slowest elementary step, called the rate determining step. So the rate law depends on the species taking part in that step and before it.
+
+Human: How does a catalyst change the rate of a reaction according to Arrhenius theory?
+Tiny Brain: A catalyst provides a new path with a lower activation energy. This increases the rate constant, but delta H and delta G of the reaction remain unchanged.
+
+Human: How is the radioactive decay law related to first order kinetics?
+Tiny Brain: Radioactive decay is always first order, with N = N0 e to the power (-lambda t) and half life = 0.693 / lambda. This is used in carbon-14 dating to estimate the age of old samples.
+
+Human: What are the four colligative properties and why are they called colligative?
+Tiny Brain: They are relative lowering of vapour pressure, elevation of boiling point, depression of freezing point and osmotic pressure. They depend only on the number of solute particles, not on their nature.
+
+Human: How is molar mass found from elevation of boiling point?
+Tiny Brain: Delta Tb = Kb x m, where m is molality. So M2 = (Kb x w2 x 1000) / (delta Tb x w1), with w2 the mass of solute and w1 the mass of solvent in grams.
+
+Human: What is the van't Hoff factor i and how does it change for NaCl and acetic acid in benzene?
+Tiny Brain: i = observed colligative property / calculated value, and it accounts for dissociation or association. NaCl dissociates in water so i is close to 2, while acetic acid dimerises in benzene so i is close to 0.5.
+
+Human: How is the degree of dissociation found from the van't Hoff factor?
+Tiny Brain: For an electrolyte giving n ions, alpha = (i - 1)/(n - 1). For association into n-mers, alpha = (1 - i)/(1 - 1/n).
+
+Human: Which aqueous solution has the lowest freezing point: 0.1 m glucose, 0.1 m NaCl, 0.1 m CaCl2 or 0.1 m AlCl3?
+Tiny Brain: AlCl3 has the lowest freezing point because it gives the most particles, i about 4. The depression in freezing point order is AlCl3 > CaCl2 > NaCl > glucose.
+
+Human: Why is osmotic pressure preferred to find the molar mass of proteins and polymers?
+Tiny Brain: For macromolecules, other colligative effects are too small to measure accurately, while osmotic pressure is large enough. It is measured at room temperature, so heat sensitive biomolecules are not damaged.
+
+Human: How is osmotic pressure calculated using the van't Hoff equation for solutions?
+Tiny Brain: Pi = i C R T, where C is molar concentration, R = 0.0821 L atm per K per mol and T is in kelvin. Isotonic solutions have the same osmotic pressure at the same temperature.
+
+Human: What is reverse osmosis and where is it used?
+Tiny Brain: When pressure greater than the osmotic pressure is applied to the solution side, pure solvent moves out through the semipermeable membrane. It is used in desalination of sea water and household RO water purifiers.
+
+Human: What is the relative lowering of vapour pressure formula?
+Tiny Brain: (p0 - p)/p0 = x2, the mole fraction of solute, for a dilute solution of a non-volatile solute. It is a direct result of Raoult's law.
+
+Human: Why does a mixture of chloroform and acetone show negative deviation from Raoult's law?
+Tiny Brain: Chloroform forms a hydrogen bond with the oxygen of acetone, making the A-B attraction stronger than A-A and B-B. So vapour pressure is lower than expected, delta H mix is negative and delta V mix is negative.
+
+Human: Why does an ethanol and water mixture show positive deviation and form an azeotrope?
+Tiny Brain: Mixing breaks some hydrogen bonds between like molecules, so A-B attraction is weaker and the vapour pressure is higher than expected. It forms a minimum boiling azeotrope at about 95.6 percent ethanol, so absolute alcohol cannot be made by simple distillation.
+
+Human: How does Henry's law explain soda bottles and scuba diving problems?
+Tiny Brain: Henry's law says p = KH x, so gas solubility rises with pressure. Soda is bottled under high CO2 pressure, and divers breathing compressed air get more N2 dissolved in blood, which forms bubbles (bends) when they surface fast.
+
+Human: What is the difference between a reducing sugar and a non-reducing sugar in terms of structure?
+Tiny Brain: A reducing sugar has a free aldehyde or ketone group or a free hemiacetal OH, so it reduces Tollens and Fehling reagents. In sucrose the glycosidic link joins C1 of glucose and C2 of fructose, so no free group remains.
+
+Human: What reactions show that glucose has an aldehyde group and a straight chain of six carbons?
+Tiny Brain: Glucose with bromine water gives gluconic acid, showing a CHO group. On prolonged heating with HI it gives n-hexane, showing all six carbons are in a straight chain.
+
+Human: Which facts about glucose cannot be explained by its open chain structure?
+Tiny Brain: Glucose does not give Schiff test and does not form a hydrogen sulphite adduct with NaHSO3. Its pentaacetate does not react with hydroxylamine, and it exists as alpha and beta anomers, which shows a cyclic hemiacetal structure.
+
+Human: What are anomers and what is mutarotation of glucose?
+Tiny Brain: Alpha and beta glucose differ only in the configuration at C1 and are called anomers. When either is dissolved in water, its specific rotation slowly changes to an equilibrium value of +52.7 degrees, which is mutarotation.
+
+Human: Why is sucrose called invert sugar after hydrolysis?
+Tiny Brain: Sucrose is dextrorotatory, but its hydrolysis gives equal moles of glucose (+52.5 degrees) and fructose (-92.4 degrees). The mixture is laevorotatory, so the sign of rotation is inverted.
+
+Human: What are the glycosidic linkages in maltose, lactose and sucrose?
+Tiny Brain: Maltose has an alpha 1,4 link between two glucose units, and lactose has a beta 1,4 link between galactose and glucose. Sucrose has an alpha 1 - beta 2 link between glucose and fructose.
+
+Human: How do amylose, amylopectin and cellulose differ in structure?
+Tiny Brain: Amylose is an unbranched chain of alpha-D-glucose with C1-C4 links, and amylopectin is branched with extra C1-C6 links. Cellulose is a straight chain of beta-D-glucose with C1-C4 links, which humans cannot digest.
+
+Human: What is a zwitterion and why do amino acids have high melting points?
+Tiny Brain: In a zwitterion the COOH loses a proton to NH2, giving H3N+-CHR-COO- with both charges in one molecule. Amino acids are ionic solids held by strong electrostatic forces, so they melt at high temperature and dissolve in water.
+
+Human: What is the isoelectric point of an amino acid?
+Tiny Brain: It is the pH at which the amino acid exists mainly as a zwitterion with zero net charge. At this pH it does not move in an electric field and its solubility is the lowest.
+
+Human: Which amino acid is not optically active and why?
+Tiny Brain: Glycine, H2N-CH2-COOH, is optically inactive. Its alpha carbon has two hydrogen atoms, so it is not a chiral centre.
+
+Human: What are the primary, secondary, tertiary and quaternary structures of proteins?
+Tiny Brain: Primary structure is the sequence of amino acids, and secondary structure is the alpha helix or beta pleated sheet held by hydrogen bonds. Tertiary is the overall 3D folding, and quaternary is the arrangement of several polypeptide subunits, as in haemoglobin.
+
+Human: What happens during denaturation of proteins, for example boiling an egg?
+Tiny Brain: Heat or pH change breaks hydrogen bonds and other weak forces, so secondary and tertiary structures are lost. The primary structure stays intact, but biological activity is lost, as when egg albumin coagulates.
+
+Human: How does DNA differ from RNA in sugar, bases and structure?
+Tiny Brain: DNA contains 2-deoxyribose and the bases A, G, C and T, and it is usually double stranded. RNA contains ribose and uses uracil in place of thymine, and it is usually single stranded.
+
+Human: In nucleic acid chemistry, at which sugar carbons are the base and the phosphate attached in a nucleotide?
+Tiny Brain: A nucleoside is a base joined to a pentose sugar at C1'. A nucleotide is a nucleoside with a phosphate group attached at C5' of the sugar.
+
+Human: Which vitamins are fat soluble and which deficiency causes scurvy and rickets?
+Tiny Brain: Vitamins A, D, E and K are fat soluble and stored in the liver and fat tissue, while B group and C are water soluble. Lack of vitamin C causes scurvy and lack of vitamin D causes rickets.
+
+Human: Why must vitamin C be supplied regularly in the diet?
+Tiny Brain: Vitamin C is water soluble and is quickly excreted in urine, so it cannot be stored in the body. It is also destroyed by cooking at high temperature.
+
+Human: What is the difference between addition and condensation polymers with examples?
+Tiny Brain: Addition polymers form by repeated addition of unsaturated monomers without losing any molecule, like polythene, PVC and Teflon. Condensation polymers form with loss of small molecules like water or HCl, like nylon-6,6, terylene and bakelite.
+
+Human: What are the monomers of nylon-6,6 and nylon-6?
+Tiny Brain: Nylon-6,6 is made from hexamethylenediamine and adipic acid, each having six carbons. Nylon-6 is made by heating caprolactam with water at high temperature.
+
+Human: What are the monomers of terylene (dacron) and of glyptal?
+Tiny Brain: Terylene is made from ethylene glycol and terephthalic acid, and it is a polyester used in fabrics. Glyptal is made from ethylene glycol and phthalic acid and is used in paints and lacquers.
+
+Human: How is bakelite made and why is it a thermosetting polymer?
+Tiny Brain: Phenol and formaldehyde first give novolac, a linear polymer, which on heating with more formaldehyde forms bakelite. Bakelite has a heavily cross-linked network, so it cannot be softened or remoulded on heating.
+
+Human: What is the monomer of natural rubber and how does vulcanisation improve it?
+Tiny Brain: Natural rubber is cis-1,4-polyisoprene, made from 2-methylbuta-1,3-diene units. Heating with sulphur at 373 to 415 K forms sulphur cross-links that make rubber harder, stronger and less sticky.
+
+Human: What are the monomers of neoprene and Buna-N rubber?
+Tiny Brain: Neoprene is made from chloroprene, 2-chlorobuta-1,3-diene, and resists oil well. Buna-N is a copolymer of buta-1,3-diene and acrylonitrile, used in oil seals and fuel tank linings.
+
+Human: What is the difference between LDPE and HDPE in preparation and structure?
+Tiny Brain: LDPE is made at high pressure (1000 to 2000 atm) with a peroxide initiator by a free radical method, and it is highly branched. HDPE is made at low pressure with a Ziegler-Natta catalyst, giving linear chains that pack closely and are tougher.
+
+Human: Which polymer is biodegradable among PHBV, nylon-2-nylon-6 and polythene?
+Tiny Brain: PHBV and nylon-2-nylon-6 are biodegradable, while polythene is not. PHBV is a copolymer of 3-hydroxybutanoic acid and 3-hydroxypentanoic acid, and nylon-2-nylon-6 is made from glycine and aminocaproic acid.
+
+Human: What is the monomer of Teflon and why is it used in non-stick cookware?
+Tiny Brain: Teflon is polytetrafluoroethylene made from CF2=CF2. Its strong C-F bonds make it chemically inert and heat resistant with very low friction.
+
+Human: What is the monomer of PAN (orlon) and its use?
+Tiny Brain: Polyacrylonitrile is made from acrylonitrile, CH2=CH-CN, by addition polymerisation with a peroxide catalyst. It is used as a substitute for wool in fibres like orlon and acrilan.
+
+Human: How are number average and weight average molecular masses of polymers different?
+Tiny Brain: Number average molecular mass counts each chain equally, while weight average gives more weight to heavier chains. Their ratio, called polydispersity index, is 1 for natural polymers like proteins and greater than 1 for most synthetic polymers.

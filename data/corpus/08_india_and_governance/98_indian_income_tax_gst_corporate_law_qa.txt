@@ -1,0 +1,1137 @@
+# Indian income tax in depth, GST in depth, Companies Act 2013, Contract Act, Sale of Goods Act, IBC and SEBI rules Q&A (general education, not tax or legal advice).
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: What is a perquisite under Section 17(2) of the Income-tax Act 1961?
+Tiny Brain: A perquisite is a benefit or amenity given by an employer to an employee in cash or kind, such as rent-free housing, a company car or an interest-free loan. Its taxable value is added to salary as per the valuation rules in Rule 3.
+
+Human: How is rent-free accommodation from a private employer valued as a perquisite after September 2024?
+Tiny Brain: From 1 September 2024, unfurnished housing owned by a private employer is valued at 10 percent of salary in cities with population above 40 lakh, 7.5 percent for 15 to 40 lakh, and 5 percent elsewhere (2011 census). Rent recovered from the employee is reduced from this value.
+
+Human: How is the perquisite value of a company car used for both official and personal work calculated?
+Tiny Brain: After the August 2024 rule change, the value is INR 5,000 per month for a car up to 1.6 litre engine and INR 7,000 per month for a bigger car when the employer pays running costs. An extra INR 3,000 per month is added if a chauffeur is also provided.
+
+Human: When is an interest-free loan from an employer a tax-free perquisite?
+Tiny Brain: A loan from an employer is not taxed as a perquisite if the total of such loans does not exceed INR 2 lakh, or if it is taken for treatment of diseases listed in Rule 3A. Otherwise the benefit is valued using the SBI lending rate on 1 April minus the interest actually charged.
+
+Human: When does employer contribution to PF, NPS and superannuation become a taxable perquisite?
+Tiny Brain: Under Section 17(2)(vii), the combined employer contribution to recognised PF, NPS and superannuation fund above INR 7.5 lakh in a year is taxable as a perquisite. Interest or accretion earned on that excess is also taxable.
+
+Human: Are gifts and meal vouchers from an employer taxable in the hands of an employee?
+Tiny Brain: Gifts or vouchers from an employer up to INR 5,000 in a year are exempt, and the full value is taxed if it crosses that limit. Meal coupons are exempt up to INR 50 per meal during working hours.
+
+Human: How is the perquisite on ESOP shares taxed for a salaried employee?
+Tiny Brain: When an employee exercises an ESOP, the fair market value on the exercise date minus the price paid is taxed as a salary perquisite. Later, when the shares are sold, the gain over that fair market value is taxed as capital gains.
+
+Human: Is a mobile phone or internet bill paid by the employer taxable for the employee?
+Tiny Brain: Under Rule 3(7)(ix), telephone, mobile and internet facilities provided or reimbursed by an employer are not a taxable perquisite. The employee usually submits the bills to the employer for reimbursement.
+
+Human: How much professional tax can be deducted from salary income?
+Tiny Brain: Professional tax paid to a state is deductible under Section 16(iii) in the old regime. The Constitution caps professional tax at INR 2,500 per year, so that is also the practical maximum deduction.
+
+Human: Which employees can claim a deduction for entertainment allowance?
+Tiny Brain: Only government employees can claim it under Section 16(ii) in the old regime. The deduction is the least of actual allowance, INR 5,000 and 20 percent of basic salary.
+
+Human: How does Leave Travel Allowance exemption work under Section 10(5)?
+Tiny Brain: LTA covers the actual travel fare for the employee and family within India, not hotel or food costs. Exemption is allowed for two journeys in a block of four calendar years, and the current block is 2022 to 2025 under the old regime.
+
+Human: What is the exemption limit for children education allowance and hostel allowance?
+Tiny Brain: Children education allowance is exempt up to INR 100 per month per child and hostel allowance up to INR 300 per month per child. Both are limited to two children and are available only in the old regime.
+
+Human: What does salary mean for calculating the HRA exemption?
+Tiny Brain: For HRA, salary means basic pay plus dearness allowance that forms part of retirement benefits, plus commission fixed as a percentage of turnover achieved. Other allowances and perquisites are not counted.
+
+Human: Work out the HRA exemption for basic salary INR 50,000 a month, HRA INR 25,000 and rent INR 22,000 in Mumbai.
+Tiny Brain: The three limits are actual HRA INR 25,000, rent minus 10 percent of salary INR 17,000, and 50 percent of salary INR 25,000 since Mumbai is a metro. The least, INR 17,000 per month, is exempt and the remaining INR 8,000 is taxable.
+
+Human: Which cities count as metros for the 50 percent HRA limit?
+Tiny Brain: For HRA, only Delhi, Mumbai, Kolkata and Chennai are metros, so the limit there is 50 percent of salary. Cities like Bengaluru, Hyderabad and Pune use the 40 percent limit.
+
+Human: When must an employee give the landlord's PAN to claim HRA?
+Tiny Brain: If the rent paid exceeds INR 1 lakh in a year, the employee must give the landlord's PAN to the employer. Rent receipts or a rent agreement are also usually asked for.
+
+Human: Can a person paying rent to parents claim HRA exemption?
+Tiny Brain: Yes, an employee may pay genuine rent to a parent who owns the house and claim HRA, provided rent is actually paid, ideally through bank. The parent must show that rent as income in their own return.
+
+Human: How can a person who gets no HRA claim rent deduction under Section 80GG?
+Tiny Brain: A self-employed person or employee without HRA can claim Section 80GG in the old regime, if no house is owned at the place of work. The deduction is the least of INR 5,000 per month, 25 percent of adjusted total income, and rent paid minus 10 percent of adjusted total income, with Form 10BA.
+
+Human: How is gratuity exemption calculated for an employee covered by the Payment of Gratuity Act?
+Tiny Brain: The exempt amount is the least of actual gratuity, INR 20 lakh, and 15 days salary for every completed year of service using 15/26 of last drawn monthly salary. A part year above six months counts as a full year.
+
+Human: How is gratuity exemption calculated for an employee not covered by the Gratuity Act?
+Tiny Brain: The exempt amount is the least of actual gratuity, INR 20 lakh, and half month's average salary for each completed year of service. Average salary is taken over the 10 months before retirement and part years are ignored.
+
+Human: Is gratuity received by a government employee taxable?
+Tiny Brain: Gratuity received by central or state government employees, including local authority staff, is fully exempt under Section 10(10)(i). The INR 20 lakh limit applies to non-government employees.
+
+Human: How is leave encashment on retirement exempt for a private sector employee?
+Tiny Brain: Under Section 10(10AA), the exempt amount is the least of actual encashment, INR 25 lakh (limit from 1 April 2023), 10 months average salary, and cash value of unused leave at up to 30 days per year of service. Leave encashed while still in service is fully taxable.
+
+Human: How is commuted pension taxed for a non-government employee?
+Tiny Brain: If the employee also gets gratuity, one third of the full commuted pension value is exempt. If no gratuity is received, half of the full commuted value is exempt, and monthly uncommuted pension is taxed as salary.
+
+Human: What deduction is allowed on family pension received by a widow or legal heir?
+Tiny Brain: Family pension is taxed under income from other sources with a deduction under Section 57(iia). The deduction is one third of the pension or INR 15,000 in the old regime, and INR 25,000 under the new regime from FY 2024-25, whichever is lower.
+
+Human: What are the tax exemptions on VRS compensation and retrenchment compensation?
+Tiny Brain: Voluntary retirement compensation is exempt up to INR 5 lakh under Section 10(10C) and retrenchment compensation up to INR 5 lakh under Section 10(10B). Any amount above the limit is taxable.
+
+Human: How does Section 89 relief help with salary arrears?
+Tiny Brain: Arrears received in one year can push a person into a higher slab, so Section 89 relief spreads the tax effect back to the years they relate to. The employee must file Form 10E online before claiming the relief.
+
+Human: What is profit in lieu of salary under Section 17(3)?
+Tiny Brain: It covers payments like compensation for termination of employment, keyman insurance proceeds and payments before joining or after leaving a job. Such amounts are taxed as salary unless a specific exemption applies.
+
+Human: What is the deduction for employer contribution to NPS under Section 80CCD(2)?
+Tiny Brain: Employer contribution to an employee's NPS account is deductible up to 10 percent of salary in the old regime. From FY 2024-25 the limit is 14 percent of salary under the new regime, and it is one of the few deductions the new regime allows.
+
+Human: What are Form 12BB and Form 12BA in salary taxation?
+Tiny Brain: Form 12BB is filled by the employee to declare rent, LTA, home loan interest and investments so the employer can reduce TDS. Form 12BA is given by the employer to show perquisites and their value along with Form 16.
+
+Human: How does an employer calculate TDS on salary under Section 192?
+Tiny Brain: The employer estimates yearly taxable salary under the chosen regime, computes the tax and deducts it evenly each month at the average rate. Declarations, other income reported by the employee and changes during the year adjust the monthly deduction.
+
+Human: Are allowances like uniform allowance and helper allowance exempt?
+Tiny Brain: Under Section 10(14), allowances for official duties such as uniform, helper, travel on tour and research are exempt to the extent actually spent. Most of these are not allowed under the new regime except for a few notified ones like official tour and conveyance.
+
+Human: Is dearness allowance taxable for salaried employees?
+Tiny Brain: Yes, dearness allowance is fully taxable as part of salary. It also matters because DA forming part of retirement benefits is included in salary for HRA, gratuity and PF calculations.
+
+Human: What is the difference between an allowance and a perquisite in salary?
+Tiny Brain: An allowance is a fixed cash amount paid to meet an expense, such as HRA or conveyance. A perquisite is a benefit given in kind or as a reimbursement, such as a company flat or club membership.
+Human: How is gross annual value of a let-out house property worked out?
+Tiny Brain: First find expected rent, which is the higher of municipal value and fair rent but not above standard rent under rent control law. Gross annual value is the higher of expected rent and actual rent received or receivable, adjusted for any vacancy.
+
+Human: How is net annual value of a let-out property calculated?
+Tiny Brain: Net annual value is gross annual value minus municipal taxes actually paid by the owner during the year. Taxes paid by the tenant or still unpaid are not deducted.
+
+Human: What is the 30 percent standard deduction under Section 24(a) for house property?
+Tiny Brain: For a let-out property, a flat 30 percent of net annual value is deducted for repairs and upkeep, whatever is actually spent. It is allowed under both tax regimes, but not for a self-occupied house since its annual value is nil.
+
+Human: What is the annual value of a self-occupied house for income tax?
+Tiny Brain: The annual value of a self-occupied house is taken as nil. From FY 2019-20 an owner can treat up to two houses as self-occupied, and from FY 2025-26 no reason like job location is needed.
+
+Human: What is the limit on home loan interest deduction for a self-occupied house?
+Tiny Brain: Under Section 24(b) in the old regime, interest up to INR 2 lakh a year is deductible for a self-occupied house, if the loan was taken on or after 1 April 1999 for buying or building it and construction is completed within five years. Otherwise the limit is INR 30,000, such as for repair loans.
+
+Human: How is home loan interest of the construction period claimed?
+Tiny Brain: Interest paid before the year in which construction is completed is called pre-construction interest. It is claimed in five equal parts starting from the year of completion, within the overall Section 24(b) limit for self-occupied houses.
+
+Human: Is there a cap on interest deduction for a let-out house property?
+Tiny Brain: There is no cap on interest deduction for a let-out property itself. However, the loss under house property that can be set off against other heads is limited to INR 2 lakh a year, and the rest is carried forward for eight years.
+
+Human: Can house property loss be set off against salary under the new tax regime?
+Tiny Brain: No, under the new regime house property loss cannot be set off against any other head and cannot be carried forward. Interest on a self-occupied house is also not deductible in the new regime.
+
+Human: What extra home loan interest deductions did Sections 80EE and 80EEA give?
+Tiny Brain: Section 80EE allowed up to INR 50,000 extra interest for first-home loans sanctioned in FY 2016-17. Section 80EEA allowed up to INR 1.5 lakh for affordable homes with stamp value up to INR 45 lakh on loans sanctioned between 1 April 2019 and 31 March 2022.
+
+Human: How are arrears of rent and unrealised rent later recovered taxed under Section 25A?
+Tiny Brain: Such amounts are taxed in the year they are received, even if the person no longer owns the property. A deduction of 30 percent of the amount is allowed and no other deduction is given.
+
+Human: How is house property income taxed when a flat is jointly owned?
+Tiny Brain: If the shares of co-owners are definite, each co-owner is taxed on their share of income. Each co-owner can separately claim the INR 2 lakh interest limit for a self-occupied house if they are also co-borrowers paying the loan.
+
+Human: Who is a deemed owner of house property under Section 27?
+Tiny Brain: A person who transfers a house to a spouse or minor child without adequate consideration, a holder of an impartible estate, and a member of a housing society allotted a flat are deemed owners. A person holding property under a lease of 12 years or more is also treated as owner.
+
+Human: Is rent from a property used for one's own business taxed as house property income?
+Tiny Brain: No, a property occupied for one's own business or profession is not charged under house property. Its expenses and depreciation are handled under profits and gains of business or profession.
+
+Human: What expenses can a business deduct under the general rule of Section 37(1)?
+Tiny Brain: Any revenue expense spent wholly and exclusively for business is deductible, if it is not capital or personal and not covered by Sections 30 to 36. Expenses for any offence or purpose prohibited by law are not allowed.
+
+Human: Why is CSR expenditure not allowed as a business expense in income tax?
+Tiny Brain: Explanation 2 to Section 37(1) says CSR spending required under the Companies Act is not for business purposes, so it is disallowed. Some CSR donations can still qualify under Section 80G if the recipient is eligible.
+
+Human: What is the disallowance under Section 40(a)(ia) for not deducting TDS?
+Tiny Brain: If tax was required to be deducted on a payment to a resident and was not deducted or not paid by the return due date, 30 percent of the expense is disallowed. The amount is allowed in the year the TDS is later deducted and paid.
+
+Human: What happens if TDS is not deducted on a payment to a non-resident?
+Tiny Brain: Under Section 40(a)(i), the entire payment is disallowed as an expense in that year. It is allowed in the later year when the tax is deducted and paid to the government.
+
+Human: What is the cash payment limit for business expenses under Section 40A(3)?
+Tiny Brain: An expense paid in cash above INR 10,000 to one person in a single day is fully disallowed. The limit is INR 35,000 for payments to transporters for hiring goods carriages.
+
+Human: How does Section 40A(2) deal with payments to relatives of a business owner?
+Tiny Brain: If an expense is paid to a relative or related concern and the tax officer finds it excessive compared to fair market value, the excess part is disallowed. This stops profit shifting to family members in lower slabs.
+
+Human: Which expenses are allowed only on actual payment under Section 43B?
+Tiny Brain: Taxes and duties, employer contribution to PF and other welfare funds, bonus, leave encashment, and interest on loans from banks and financial institutions are allowed only when paid. Payment before the return due date is accepted for the earlier year.
+
+Human: What is Section 43B(h) about payments to micro and small enterprises?
+Tiny Brain: From FY 2023-24, a buyer can deduct dues to registered micro and small enterprises only when paid within the time in the MSMED Act, which is 15 days without an agreement and 45 days with one. A late payment is allowed only in the year it is actually made.
+
+Human: Is late deposit of employees' PF contribution allowed as a business deduction?
+Tiny Brain: No, employees' share of PF or ESI deducted from salary is allowed only if deposited by the due date under the PF or ESI law. The Supreme Court confirmed this in Checkmate Services in 2022.
+
+Human: What is a block of assets for income tax depreciation?
+Tiny Brain: A block of assets is a group of assets of the same class, such as plant and machinery or buildings, that carry the same depreciation rate. Depreciation is charged on the written down value of the whole block, not on each asset separately.
+
+Human: Why is only half depreciation allowed on some assets in the first year?
+Tiny Brain: If an asset is bought and put to use for less than 180 days in the year of purchase, only 50 percent of the normal rate is allowed that year. Full depreciation is allowed from the next year.
+
+Human: What are common income tax depreciation rates for business assets?
+Tiny Brain: Common written down value rates are 5 percent for residential buildings, 10 percent for other buildings and furniture, 15 percent for general plant, machinery and cars, and 40 percent for computers and software. Intangible assets like patents and licences get 25 percent.
+
+Human: What is additional depreciation under Section 32(1)(iia)?
+Tiny Brain: A business that manufactures or produces goods gets extra depreciation of 20 percent on new plant and machinery in the first year. It is not available on office equipment, vehicles, second-hand machines or under the concessional regimes like Section 115BAA.
+
+Human: When does selling an asset from a depreciation block create capital gains under Section 50?
+Tiny Brain: If sale money from a block exceeds the opening written down value plus additions, the excess is short-term capital gain. If the block becomes empty, the leftover value is a short-term capital loss, whatever the holding period.
+
+Human: Can a business claim depreciation on goodwill?
+Tiny Brain: No, from FY 2020-21 goodwill of a business is not a depreciable asset. When goodwill is sold, its actual cost is used to calculate capital gains.
+
+Human: Who can opt for presumptive taxation under Section 44AD?
+Tiny Brain: Resident individuals, HUFs and partnership firms, but not LLPs, with business turnover up to INR 2 crore can opt. The limit is INR 3 crore from FY 2023-24 if cash receipts are not more than 5 percent of turnover.
+
+Human: What profit rate is assumed under Section 44AD for digital and cash receipts?
+Tiny Brain: Profit is deemed to be 8 percent of turnover received in cash and 6 percent of turnover received through banking or digital modes. A person can declare a higher profit, and no further expenses are allowed.
+
+Human: What is the five-year lock-in rule if a business leaves Section 44AD?
+Tiny Brain: If a person opts for 44AD and then declares lower profit within the next five years, they cannot use 44AD for the following five years. They must then keep books and may need a tax audit if income exceeds the basic exemption.
+
+Human: Which professionals can use Section 44ADA and what are the receipt limits?
+Tiny Brain: Resident professionals in law, medicine, engineering, architecture, accountancy, technical consultancy, interior decoration, film work, company secretaryship and IT can use 44ADA. Gross receipts must be up to INR 50 lakh, or INR 75 lakh from FY 2023-24 if cash receipts are within 5 percent, and 50 percent is deemed profit.
+
+Human: How is income calculated under Section 44AE for goods truck owners?
+Tiny Brain: A person owning not more than 10 goods carriages can declare INR 7,500 per vehicle per month for light and medium vehicles. For heavy goods vehicles above 12 tonnes, it is INR 1,000 per tonne of gross vehicle weight per month.
+
+Human: How is advance tax paid by a person using presumptive taxation?
+Tiny Brain: Taxpayers under Sections 44AD and 44ADA can pay the entire advance tax in one instalment by 15 March of the financial year. Paying later attracts interest under Section 234C.
+
+Human: How is speculation loss from intraday share trading treated in income tax?
+Tiny Brain: Intraday equity trading without delivery is speculative business, so its loss can be set off only against speculation income and carried forward for four years. Futures and options trading on exchanges is treated as non-speculative business.
+
+Human: Can unabsorbed depreciation be carried forward without a time limit?
+Tiny Brain: Yes, unabsorbed depreciation can be carried forward indefinitely and set off against any head except salary in later years. Unlike business loss, it is allowed even if the return was filed late.
+Human: Which assets are excluded from the meaning of capital asset under Section 2(14)?
+Tiny Brain: Stock-in-trade, personal effects like clothes, furniture and cars, rural agricultural land and certain gold bonds are not capital assets. Jewellery, paintings, sculptures and archaeological items are capital assets even if held for personal use.
+
+Human: What are the holding periods for long-term capital assets from 23 July 2024?
+Tiny Brain: Listed securities, such as listed shares, listed bonds and equity mutual fund units, become long-term after 12 months. All other assets, including unlisted shares, land, buildings and gold, become long-term after 24 months.
+
+Human: What is the tax rate on long-term capital gains from listed equity shares after the 2024 Budget?
+Tiny Brain: For transfers on or after 23 July 2024, Section 112A taxes LTCG on listed equity, equity funds and business trust units at 12.5 percent on gains above INR 1.25 lakh a year. STT must have been paid as required, and the earlier rate was 10 percent above INR 1 lakh.
+
+Human: What is the tax rate on short-term capital gains from listed shares under Section 111A?
+Tiny Brain: STCG on listed equity shares and equity funds where STT is paid is taxed at 20 percent for transfers on or after 23 July 2024. Before that date the rate was 15 percent.
+
+Human: How are long-term capital gains on assets other than listed equity taxed after July 2024?
+Tiny Brain: Section 112 now taxes such LTCG at 12.5 percent without indexation for transfers on or after 23 July 2024. Earlier the rate was 20 percent with indexation for most assets.
+
+Human: What is the grandfathering option for land or buildings bought before 23 July 2024?
+Tiny Brain: A resident individual or HUF selling land or a building acquired before 23 July 2024 can pay the lower of 12.5 percent without indexation and 20 percent with indexation. This protects older property owners whose gains are mostly inflation.
+
+Human: What is indexation in capital gains and why did it matter?
+Tiny Brain: Indexation raises the purchase cost using the Cost Inflation Index, so only real gain above inflation is taxed. It was removed for most assets from 23 July 2024 except the grandfathering option for older land and buildings.
+
+Human: What is the base year of the Cost Inflation Index used for capital gains?
+Tiny Brain: The base year is 2001-02 with an index value of 100. For assets bought before 1 April 2001, the owner may take fair market value as on 1 April 2001 as the cost.
+
+Human: How is cost of listed shares bought before 1 February 2018 worked out under the grandfathering rule?
+Tiny Brain: The cost is the higher of the actual purchase price and the lower of the fair market value on 31 January 2018 and the sale price. This means gains made up to 31 January 2018 stay tax-free.
+
+Human: How are debt mutual funds taxed under Section 50AA?
+Tiny Brain: Units of specified mutual funds bought on or after 1 April 2023, which invest 65 percent or more in debt and money market instruments, are always treated as short-term. Gains are added to income and taxed at slab rates regardless of holding period.
+
+Human: How is TDS deducted when a non-resident sells property in India?
+Tiny Brain: The buyer must deduct TDS under Section 195 on the capital gains part at rates for non-residents, such as 12.5 percent plus surcharge and cess for long-term gains after July 2024. The seller can apply to the tax officer for a lower deduction certificate.
+
+Human: What is the role of stamp duty value under Section 50C when selling property?
+Tiny Brain: If the stamp duty value of land or building is more than 110 percent of the sale price, the stamp duty value is treated as the sale consideration for capital gains. The buyer may also be taxed on the difference under Section 56(2)(x).
+
+Human: How does Section 54 exempt capital gains on selling a residential house?
+Tiny Brain: LTCG from a residential house is exempt if invested in another residential house in India bought within one year before or two years after the sale, or built within three years. The exemption is capped at INR 10 crore of investment from FY 2023-24.
+
+Human: Can Section 54 exemption be claimed by buying two houses?
+Tiny Brain: Yes, once in a lifetime a taxpayer can invest in two residential houses if the long-term capital gain does not exceed INR 2 crore. After using this option, it cannot be used again.
+
+Human: What is the Capital Gains Account Scheme and when is it used?
+Tiny Brain: If the gain is not reinvested before the return due date, the unused amount must be deposited in a Capital Gains Account Scheme account at a bank to keep the exemption. If not used within the allowed period, it becomes taxable in that later year.
+
+Human: How do Section 54EC bonds save capital gains tax?
+Tiny Brain: LTCG from land or building is exempt if invested within six months in specified bonds like those of NHAI, REC, PFC or IRFC. The limit is INR 50 lakh per financial year and the bonds have a five-year lock-in.
+
+Human: How does Section 54F exemption work when selling assets other than a house?
+Tiny Brain: LTCG from shares, gold or land can be exempt if the net sale consideration is invested in one residential house within the Section 54 time limits. The exemption is proportionate if only part of the sale amount is invested.
+
+Human: What ownership condition applies to Section 54F exemption?
+Tiny Brain: On the date of sale, the taxpayer must not own more than one residential house other than the new one. Buying another house within two years or building one within three years after sale also takes away the exemption.
+
+Human: Is capital gains exemption available on sale of agricultural land under Section 54B?
+Tiny Brain: Yes, if urban agricultural land used for farming by the individual, parents or HUF for two years before sale is sold, gains can be exempt by buying new agricultural land within two years. Rural agricultural land is not a capital asset at all.
+
+Human: Can a long-term capital loss on shares be set off against short-term capital gain?
+Tiny Brain: No, long-term capital loss can be set off only against long-term capital gains. Short-term capital loss can be set off against both, and either can be carried forward for eight years if the return is filed on time.
+
+Human: Which transfers are not treated as transfer for capital gains under Section 47?
+Tiny Brain: Gifts, transfers under a will or inheritance, distribution on partition of an HUF and certain transfers during amalgamation or demerger are not transfers. The new owner takes the previous owner's cost and holding period.
+
+Human: Can a resident use the unused basic exemption limit against capital gains taxed at special rates?
+Tiny Brain: Yes, a resident individual or HUF whose other income is below the basic exemption limit can adjust the shortfall against STCG under 111A and LTCG under 112 or 112A. Non-residents cannot use this adjustment.
+
+Human: How is the cost of bonus shares taken for capital gains?
+Tiny Brain: Bonus shares allotted after 1 April 2001 have a cost of nil, so the full sale value is the gain. Their holding period starts from the date of allotment.
+
+Human: How much interest expense can be claimed against dividend income under Section 57?
+Tiny Brain: Interest paid on money borrowed to buy shares can be deducted only up to 20 percent of the dividend income. No other expense such as commission to brokers is allowed against dividends.
+
+Human: What is the TDS threshold on dividends under Section 194 from April 2025?
+Tiny Brain: From 1 April 2025, a company deducts 10 percent TDS on dividends to a resident only when the total in a year exceeds INR 10,000. Earlier the limit was INR 5,000.
+
+Human: How is income from lottery, game shows and online games taxed?
+Tiny Brain: Winnings from lottery, crossword puzzles, card games and betting are taxed at a flat 30 percent plus surcharge and cess under Section 115BB. Online game winnings are taxed at 30 percent under Section 115BBJ, and no expense or basic exemption is allowed.
+
+Human: What is the difference between Section 80TTA and Section 80TTB?
+Tiny Brain: Section 80TTA gives up to INR 10,000 deduction on savings bank interest for individuals below 60 and HUFs. Section 80TTB gives senior citizens up to INR 50,000 on interest from all bank and post office deposits, including fixed deposits.
+
+Human: Under which head is interest on an income tax refund taxed?
+Tiny Brain: Interest received on an income tax refund is taxable as income from other sources in the year it is received. The refund amount itself is not income.
+
+Human: What is clubbing of income in income tax?
+Tiny Brain: Clubbing means adding someone else's income to the taxpayer's income when the law sees an attempt to shift income, such as income of a spouse or minor child from assets transferred. Sections 60 to 64 contain these rules.
+
+Human: Is income from assets gifted to a spouse clubbed with the giver's income?
+Tiny Brain: Yes, under Section 64(1)(iv), income from an asset transferred to a spouse without adequate consideration is clubbed with the transferor's income. Income earned later by reinvesting that income is not clubbed.
+
+Human: When is a spouse's salary clubbed with the income of the other spouse?
+Tiny Brain: If an individual has a substantial interest, meaning 20 percent or more voting power or profit share, in a concern that pays salary to the spouse, it is clubbed. It is not clubbed if the spouse has technical or professional qualifications and the pay matches them.
+
+Human: How is a minor child's income clubbed with the parent's income?
+Tiny Brain: Under Section 64(1A), a minor's income is added to the income of the parent who has higher income. The parent gets an exemption of INR 1,500 per minor child under Section 10(32).
+
+Human: Which income of a minor child is not clubbed with the parents?
+Tiny Brain: Income a minor earns through manual work or personal skill, talent or knowledge is not clubbed. A minor with a disability covered by Section 80U is also taxed separately.
+
+Human: Is income from assets transferred to a son's wife clubbed?
+Tiny Brain: Yes, under Section 64(1)(vi), income from assets transferred to a son's wife without adequate consideration is clubbed with the transferor's income. The same applies to transfers to a person for the benefit of the spouse or son's wife.
+
+Human: What is the difference between intra-head and inter-head set off of losses?
+Tiny Brain: Intra-head set off under Section 70 adjusts loss from one source against income from another source under the same head. Inter-head set off under Section 71 adjusts the remaining loss against income under a different head, subject to limits.
+
+Human: Which losses cannot be set off against other heads of income?
+Tiny Brain: Business loss cannot be set off against salary, and capital loss can be set off only against capital gains. Speculation loss and loss from owning race horses can be adjusted only against similar income, and no loss can be set off against lottery winnings.
+
+Human: Why must a return be filed on time to carry forward losses?
+Tiny Brain: Section 80 says business loss, speculation loss and capital loss can be carried forward only if the loss return is filed by the due date under Section 139(1). House property loss and unabsorbed depreciation are exceptions and can be carried even if filed late.
+
+Human: What does Section 79 say about carry forward of losses after change in shareholding?
+Tiny Brain: For a closely held company, past losses can be carried forward only if shareholders holding at least 51 percent of voting power on the last day of the loss year still hold them. Eligible startups get relief if all original shareholders continue.
+Human: What is the combined ceiling of Sections 80C, 80CCC and 80CCD(1)?
+Tiny Brain: Under Section 80CCE, the total deduction under 80C, 80CCC pension plans and 80CCD(1) employee NPS contribution cannot exceed INR 1.5 lakh a year. The extra NPS deduction under 80CCD(1B) and employer NPS under 80CCD(2) are outside this ceiling.
+
+Human: What conditions apply to claiming tuition fees under Section 80C?
+Tiny Brain: Tuition fees paid to a school, college or university in India for full-time education of up to two children qualify. Development fees, donations and transport charges do not count.
+
+Human: What happens if a house is sold within five years after claiming 80C on home loan principal?
+Tiny Brain: All 80C deductions claimed earlier for principal repayment, stamp duty and registration on that house are reversed. The reversed amount is added to income in the year of sale.
+
+Human: What is the extra NPS deduction under Section 80CCD(1B)?
+Tiny Brain: An individual can claim up to INR 50,000 extra for own contribution to NPS Tier I under Section 80CCD(1B) in the old regime. This is over and above the INR 1.5 lakh limit of Section 80C.
+
+Human: What are the Section 80D limits for self and for senior citizen parents?
+Tiny Brain: For self, spouse and children the limit is INR 25,000, or INR 50,000 if any of them is a senior citizen. For parents an extra INR 25,000 is allowed, or INR 50,000 if a parent is a senior citizen, so the maximum is INR 1 lakh.
+
+Human: Can preventive health check-up and cash payments be claimed under Section 80D?
+Tiny Brain: Preventive health check-up up to INR 5,000 can be claimed within the overall 80D limit and can be paid in cash. Health insurance premium paid in cash is not allowed.
+
+Human: What deduction can a senior citizen without health insurance claim under 80D?
+Tiny Brain: A senior citizen with no health policy can claim actual medical expenditure up to INR 50,000 under Section 80D. This is allowed in the old regime only.
+
+Human: How does Section 80E deduction for education loan interest work?
+Tiny Brain: The full interest on a loan for higher studies of self, spouse, children or a student for whom one is legal guardian is deductible, with no upper limit. The loan must be from a bank, financial institution or approved charitable institution, and the deduction runs for up to eight years from the start of repayment.
+
+Human: Is principal repayment of an education loan deductible under Section 80E?
+Tiny Brain: No, Section 80E allows only the interest part of the education loan. Principal repayment gets no deduction.
+
+Human: What are the different categories of donations under Section 80G?
+Tiny Brain: Some funds like PM National Relief Fund get 100 percent deduction without limit, while others get 50 percent without limit. Many charities qualify for 100 percent or 50 percent deduction only up to 10 percent of adjusted gross total income.
+
+Human: Is a cash donation allowed as a Section 80G deduction?
+Tiny Brain: Cash donations above INR 2,000 are not allowed under Section 80G. The donor should use bank transfer, cheque or UPI and get Form 10BE from the charity.
+
+Human: What is Form 10BE in charitable donation claims?
+Tiny Brain: Form 10BE is a certificate issued by the charity after it files a statement of donations in Form 10BD. The donor's 80G claim is checked against this data, which also appears in the AIS.
+
+Human: What deductions are available for disability under Sections 80DD and 80U?
+Tiny Brain: Section 80U gives a fixed deduction of INR 75,000 for a resident with disability and INR 1.25 lakh for severe disability. Section 80DD gives the same fixed amounts to a person who spends on a dependant with disability.
+
+Human: What is the Section 80DDB deduction for specified diseases?
+Tiny Brain: It allows up to INR 40,000 for treatment of specified diseases like cancer, neurological disorders and chronic kidney failure, and INR 1 lakh for senior citizens. A prescription from a specialist is needed.
+
+Human: Does the new tax regime allow the 80CCH Agniveer and 80JJAA deductions?
+Tiny Brain: Yes, contributions to the Agniveer Corpus Fund under 80CCH and the 80JJAA deduction for new employees hired by businesses are allowed in the new regime. Employer NPS contribution under 80CCD(2) is also allowed.
+
+Human: What is Section 80GGC deduction for political donations?
+Tiny Brain: An individual can deduct 100 percent of a donation to a registered political party or electoral trust under Section 80GGC in the old regime. Payment must not be in cash.
+
+Human: What is the TDS rate on payments to contractors under Section 194C?
+Tiny Brain: TDS is 1 percent if the contractor is an individual or HUF and 2 percent for others. It applies when a single payment exceeds INR 30,000 or yearly payments exceed INR 1 lakh.
+
+Human: What is the TDS rate on professional and technical fees under Section 194J?
+Tiny Brain: TDS is 10 percent on professional fees and 2 percent on fees for technical services and certain royalties. From April 2025 the yearly threshold is INR 50,000, but there is no threshold for director fees.
+
+Human: What is the TDS on commission and brokerage under Section 194H?
+Tiny Brain: The rate is 2 percent from 1 October 2024, reduced from 5 percent. From April 2025 TDS applies when yearly commission exceeds INR 20,000.
+
+Human: What is TDS on buying immovable property under Section 194IA?
+Tiny Brain: A buyer must deduct 1 percent TDS when the price of land or building other than agricultural land is INR 50 lakh or more. From October 2024 the total paid to all sellers is counted, and the buyer files Form 26QB.
+
+Human: What is the TDS on rent paid by individuals under Section 194IB?
+Tiny Brain: Individuals and HUFs not covered by tax audit who pay rent above INR 50,000 per month must deduct TDS at 2 percent from 1 October 2024, earlier 5 percent. It is deducted once in the year or at the end of tenancy using Form 26QC.
+
+Human: What is TDS on cash withdrawal under Section 194N?
+Tiny Brain: Banks deduct 2 percent TDS on cash withdrawals above INR 1 crore in a year from an account. For people who have not filed returns for three years, a lower limit of INR 20 lakh applies with higher rates.
+
+Human: What is TDS on lottery and crossword winnings under Section 194B?
+Tiny Brain: TDS at 30 percent applies when winnings from a single lottery, crossword or game show exceed INR 10,000. If prizes are in kind, the winner must pay the tax before release.
+
+Human: What is TDS by e-commerce operators under Section 194O?
+Tiny Brain: An e-commerce operator deducts TDS on gross sales of goods or services made by sellers through its platform. The rate is 0.1 percent from 1 October 2024, earlier 1 percent.
+
+Human: What is TDS on purchase of goods under Section 194Q?
+Tiny Brain: A buyer with turnover above INR 10 crore in the previous year deducts 0.1 percent on purchases from a seller exceeding INR 50 lakh in a year. It applies only on the amount above INR 50 lakh.
+
+Human: What is Section 194T on payments by firms to partners?
+Tiny Brain: From 1 April 2025, a firm must deduct 10 percent TDS on salary, remuneration, commission, bonus or interest paid to a partner if the yearly total exceeds INR 20,000. Share of profit is not covered.
+
+Human: What is TDS on virtual digital assets under Section 194S?
+Tiny Brain: A buyer or exchange deducts 1 percent TDS on payment for transfer of crypto or other virtual digital assets above the threshold. The threshold is INR 50,000 a year for specified persons and INR 10,000 for others.
+
+Human: By when must deducted TDS be deposited with the government?
+Tiny Brain: TDS deducted in a month must be paid by the 7th of the next month. TDS deducted in March can be paid up to 30 April.
+
+Human: What are TDS returns 24Q, 26Q and 27Q?
+Tiny Brain: Form 24Q is the quarterly TDS return for salary, 26Q is for other payments to residents, and 27Q is for payments to non-residents. Form 27EQ is used for TCS.
+
+Human: What interest and fee apply for TDS defaults?
+Tiny Brain: Interest is 1 percent per month for not deducting and 1.5 percent per month for not depositing after deduction under Section 201(1A). Late filing of a TDS return attracts a fee of INR 200 per day under Section 234E, capped at the TDS amount.
+
+Human: Who should submit Form 15G versus Form 15H to a bank to stop TDS on FD interest?
+Tiny Brain: These are self-declarations that a person's total income will be below the taxable limit, so the bank should not deduct TDS on interest. Form 15H is for senior citizens and Form 15G is for others below 60.
+
+Human: How can a person get lower or nil TDS through Section 197?
+Tiny Brain: A taxpayer can apply on the TRACES portal in Form 13 for a lower or nil deduction certificate if their real tax liability is lower. The deductor then deducts at the rate in the certificate.
+
+Human: What is TCS on foreign remittances under the Liberalised Remittance Scheme?
+Tiny Brain: From April 2025 TCS applies only above INR 10 lakh a year, at 20 percent for most purposes like investment and gifts. For education and medical treatment it is 5 percent above the limit, and education funded by a loan from a financial institution has no TCS.
+
+Human: What is TCS on overseas tour packages?
+Tiny Brain: TCS is 5 percent on the first INR 10 lakh of overseas tour package spending in a year and 20 percent above that, as per rules from October 2023. It can be claimed as credit in the income tax return.
+
+Human: On which sales of goods is TCS collected under Section 206C?
+Tiny Brain: Sellers collect TCS on items like scrap, minerals, forest produce, alcohol for human consumption and motor vehicles above INR 10 lakh. From April 2025 the general TCS on sale of goods above INR 50 lakh under 206C(1H) was removed.
+
+Human: What is the advance tax instalment schedule for companies and individuals?
+Tiny Brain: At least 15 percent of advance tax is due by 15 June, 45 percent by 15 September, 75 percent by 15 December and 100 percent by 15 March. Advance tax is needed only if the year's tax after TDS is INR 10,000 or more.
+
+Human: Which senior citizens do not need to pay advance tax?
+Tiny Brain: A resident senior citizen aged 60 or more with no business or professional income need not pay advance tax. Tax can be paid as self-assessment tax before filing the return.
+
+Human: What is interest under Section 234A for late filing of an income tax return?
+Tiny Brain: If the return is filed after the due date, simple interest at 1 percent per month or part of a month is charged on unpaid tax. It runs from the day after the due date until the date of filing.
+
+Human: How is interest under Section 234C calculated for short advance tax instalments?
+Tiny Brain: For the June, September and December instalments, 1 percent per month is charged for three months on the shortfall. For the March instalment, it is 1 percent for one month, and small tolerances of 12 percent and 36 percent apply to June and September.
+
+Human: What is the 90 percent rule for interest under Section 234B?
+Tiny Brain: If advance tax paid is less than 90 percent of assessed tax, interest at 1 percent per month is charged from 1 April after the year until payment. It is charged on the unpaid amount.
+
+Human: What information does Form 26AS show?
+Tiny Brain: Form 26AS shows TDS and TCS credited against a PAN, advance tax and self-assessment tax paid, and refunds. It is viewed through the income tax e-filing portal linked to TRACES.
+
+Human: How is the Annual Information Statement different from Form 26AS?
+Tiny Brain: The AIS is a wider report showing interest, dividends, share and mutual fund trades, rent, foreign remittances and other transactions reported by banks and institutions. Form 26AS mainly focuses on taxes paid and deducted.
+
+Human: What is the Taxpayer Information Summary or TIS?
+Tiny Brain: TIS is a category-wise summary of the AIS, such as total salary, interest and dividends. Its figures are used to pre-fill the income tax return.
+
+Human: How can a taxpayer correct wrong information in the AIS?
+Tiny Brain: The taxpayer can give online feedback on each AIS entry, like marking it as not my information, duplicate or wrongly reported. The reporting entity may be asked to confirm or correct it.
+
+Human: What should an employee do if TDS on salary is missing in Form 26AS?
+Tiny Brain: The employee should ask the employer to check and correct the quarterly TDS return with the right PAN and amount. Credit for TDS is given mainly on the basis of Form 26AS.
+
+Human: What are Part A and Part B of Form 16?
+Tiny Brain: Part A is generated from TRACES and shows TAN, PAN and quarterly TDS deducted and deposited. Part B shows the salary breakup, exemptions, deductions and tax computed, and Form 16 must be issued by 15 June.
+
+Human: What is Form 16A and how is it different from Form 16?
+Tiny Brain: Form 16A is a quarterly TDS certificate for non-salary payments such as interest, rent or professional fees. Form 16 is the yearly certificate for salary TDS.
+
+Human: What does tax year mean under the Income-tax Act 2025?
+Tiny Brain: The Income-tax Act 2025, effective from 1 April 2026, uses one term, tax year, meaning the financial year from April to March in which income is earned. It replaces the old pair of previous year and assessment year.
+
+Human: Did the Income-tax Act 2025 change tax rates and section numbers?
+Tiny Brain: The new Act mainly simplifies language and removes outdated provisions, and it renumbers sections, so familiar numbers like 80C appear under new numbers. Major rate changes are made through Finance Acts, so slabs were not overhauled by the new Act itself.
+Human: Why is supply the taxable event under GST?
+Tiny Brain: GST is charged on supply of goods or services, unlike old taxes charged on manufacture, sale or provision of service. Section 7 of the CGST Act covers sale, transfer, barter, exchange, licence, rental, lease or disposal made for consideration in the course of business.
+
+Human: Which supplies are taxed under GST even without consideration as per Schedule I?
+Tiny Brain: Schedule I covers permanent transfer of business assets on which ITC was taken, supplies between related or distinct persons, certain principal-agent supplies and import of services from a related person abroad. Gifts by an employer to an employee up to INR 50,000 a year are not treated as supply.
+
+Human: Which activities are neither supply of goods nor services under Schedule III of GST?
+Tiny Brain: Schedule III includes services by an employee to the employer, court and funeral services, sale of land, sale of a completed building after completion certificate, and actionable claims other than lottery, betting and gambling. High sea sales and merchant trade between foreign countries are also listed.
+
+Human: Is a hotel room package with free breakfast a composite supply under GST?
+Tiny Brain: Yes, room stay with breakfast is naturally bundled, so it is a composite supply with accommodation as the principal supply. The whole package is taxed at the rate for the room.
+
+Human: Why is a festival gift hamper of sweets, dry fruits and chocolates a mixed supply?
+Tiny Brain: The items are not naturally bundled and each can be sold separately, but they are sold for one price. Under Section 8 a mixed supply is taxed at the highest rate among its items.
+
+Human: What is the time of supply of goods under Section 12 of the CGST Act?
+Tiny Brain: For goods under forward charge, the time of supply is the date of issue of invoice or the last date by which it should have been issued, whichever is earlier. GST on advance received for goods is not payable by normal taxpayers since a 2017 notification.
+
+Human: What is the time of supply of services under Section 13 of the CGST Act?
+Tiny Brain: If the invoice is issued within the allowed period, the time of supply is the earlier of invoice date and payment receipt. If the invoice is late, it is the earlier of the date of service and payment receipt, so advances for services attract GST.
+
+Human: What is the time of supply under reverse charge in GST?
+Tiny Brain: For goods it is the earliest of receipt of goods, payment date and 30 days after the supplier's invoice. For services it is the earlier of payment date and 60 days after the invoice.
+
+Human: What is included in the value of supply under Section 15 of GST?
+Tiny Brain: Value is the transaction value when parties are unrelated and price is the only consideration. It includes other taxes, incidental expenses, packing, commission, interest or late fees and non-government subsidies linked to the price.
+
+Human: When are discounts excluded from the value of supply under GST?
+Tiny Brain: A discount given before or at the time of supply and shown on the invoice is excluded. A post-supply discount is excluded only if agreed before the supply, linked to specific invoices, and the recipient reverses the related ITC.
+
+Human: How is value of supply decided between related parties under GST?
+Tiny Brain: Valuation rules use the open market value, or the value of like goods or services, when supply is between related persons. If the recipient can claim full ITC, the invoice value is accepted as open market value.
+
+Human: What is the 180-day payment rule for input tax credit in GST?
+Tiny Brain: If a buyer does not pay the supplier the value and tax within 180 days from the invoice date, the ITC claimed must be reversed with interest. Credit can be claimed again once payment is made.
+
+Human: What is the time limit to claim input tax credit under Section 16(4)?
+Tiny Brain: ITC on an invoice of a financial year can be claimed up to 30 November of the next year or the date of filing the annual return, whichever is earlier. Late claims are lost.
+
+Human: Why must an invoice appear in GSTR-2B to claim input tax credit?
+Tiny Brain: Section 16(2)(aa) allows ITC only if the supplier reported the invoice in GSTR-1 and it shows in the buyer's GSTR-2B. This links credit to the supplier's compliance.
+
+Human: Can a business claim GST input tax credit on a car used by its staff?
+Tiny Brain: Under Section 17(5), ITC is blocked on motor vehicles for carrying persons with seating up to 13 including the driver. It is allowed if the business itself sells cars, transports passengers or runs a driving school.
+
+Human: Is input tax credit available on food, catering and health services for staff?
+Tiny Brain: ITC is blocked on food and beverages, outdoor catering, beauty treatment, health services and cosmetic surgery. It is allowed if the business supplies the same service, or if the law requires the employer to provide it.
+
+Human: Can a company take ITC on construction of its office building?
+Tiny Brain: No, ITC is blocked on works contracts and goods or services for building immovable property on own account, except plant and machinery. Budget 2025 amended this retrospectively after the Safari Retreats Supreme Court ruling of 2024.
+
+Human: Is input tax credit allowed on goods given as free samples or lost in theft?
+Tiny Brain: No, ITC is blocked on goods lost, stolen, destroyed, written off, or given away as gifts or free samples under Section 17(5)(h). Any credit already taken must be reversed.
+
+Human: Is ITC allowed on club membership, rent-a-cab and employee holiday travel?
+Tiny Brain: ITC is blocked on club and fitness memberships, travel benefits like leave travel for employees, and rent-a-cab, life and health insurance unless required by law. These are treated as personal benefits.
+
+Human: Which services fall under reverse charge in GST under Section 9(3)?
+Tiny Brain: Notified services include goods transport agency services, legal services by an advocate to a business entity, sponsorship, director services to a company and security services by a non-corporate supplier. Since October 2024, renting of commercial property by an unregistered person to a registered person is also covered.
+
+Human: Can input tax credit be used to pay GST under reverse charge?
+Tiny Brain: No, tax under reverse charge must be paid in cash through the electronic cash ledger. The recipient can then claim ITC of that tax if it is used for business.
+
+Human: What is Section 9(4) reverse charge on purchases from unregistered suppliers?
+Tiny Brain: Section 9(4) applies reverse charge only to notified classes of registered persons, such as real estate promoters buying goods and services from unregistered suppliers. It is not a general rule for all businesses.
+
+Human: What is the place of supply for goods sent bill-to ship-to under GST?
+Tiny Brain: When goods are delivered to a third person on the direction of a buyer, the place of supply is the principal place of business of the buyer who gave the direction. This is under Section 10(1)(b) of the IGST Act.
+
+Human: What is the place of supply for goods that are installed or assembled at a site?
+Tiny Brain: For goods that need installation or assembly, the place of supply is where they are installed. Goods supplied on a train, ship or aircraft have place of supply where they are loaded.
+
+Human: What is the general place of supply rule for services within India?
+Tiny Brain: For supply to a registered person, the place of supply is the recipient's location. For an unregistered person, it is the recipient's address on record, or else the supplier's location.
+
+Human: What is the place of supply for services related to immovable property?
+Tiny Brain: For services like construction, renting, architect work and hotel stays, the place of supply is where the property is located. If the property is outside India, the supplier's location is used.
+
+Human: What is the place of supply for passenger transport services?
+Tiny Brain: For a registered person it is the recipient's location. For others it is the place where the passenger embarks, and for a return ticket booked later the start point of each leg is considered.
+
+Human: What is the place of supply for admission to an event like a concert?
+Tiny Brain: For admission to cultural, sports, entertainment or educational events, the place of supply is where the event is held. This applies whether or not the buyer is registered.
+
+Human: What is the place of supply when the supplier or recipient is outside India?
+Tiny Brain: Section 13 of the IGST Act applies, and the default rule is the location of the recipient. Exceptions include services performed on goods physically present and immovable property, where the place of performance or property is used.
+
+Human: What does zero-rated supply mean in GST?
+Tiny Brain: Exports and supplies to SEZ units or developers are zero-rated under Section 16 of the IGST Act. No net tax remains on them because the exporter can get a refund of tax or input credit.
+
+Human: What conditions make a service an export of services under GST?
+Tiny Brain: The supplier must be in India, the recipient outside India, place of supply outside India, and payment received in convertible foreign exchange or INR where RBI allows. The supplier and recipient must not be just establishments of the same person.
+
+Human: What are the two ways an exporter can claim GST refund?
+Tiny Brain: An exporter can export under a Letter of Undertaking without paying IGST and claim refund of unused ITC. Or the exporter can pay IGST on exports and get refund of that IGST.
+
+Human: What is a Letter of Undertaking or LUT in GST exports?
+Tiny Brain: An LUT is filed online in Form GST RFD-11 for a financial year so that exports can be made without paying IGST. It is available to registered persons unless prosecuted for tax evasion above INR 2.5 crore.
+
+Human: What happens if export proceeds are not received under an LUT?
+Tiny Brain: Goods must be exported within three months of the invoice and payment for services received within one year, or as extended. Otherwise the exporter must pay the tax with interest.
+
+Human: How is refund of IGST paid on export of goods processed?
+Tiny Brain: The shipping bill filed with customs is treated as the refund application, once GSTR-1 and GSTR-3B are filed. Customs processes it and credits the refund to the exporter's bank account.
+
+Human: What is the time limit for claiming a GST refund under Section 54?
+Tiny Brain: A refund must be claimed within two years from the relevant date, in Form GST RFD-01. For exports the relevant date is usually the date of shipment or of receipt of payment for services.
+
+Human: What is refund under inverted duty structure in GST?
+Tiny Brain: When the GST rate on inputs is higher than the rate on output, credit piles up. Section 54(3) allows refund of this unused ITC on inputs, but not on input services or capital goods.
+
+Human: What is provisional refund for zero-rated supplies in GST?
+Tiny Brain: For zero-rated supplies, 90 percent of the refund claim can be given provisionally within seven days of acknowledgement. The rest is paid after final verification.
+
+Human: Is interest paid on a delayed GST refund?
+Tiny Brain: Yes, if a refund is not paid within 60 days of the application, interest at 6 percent a year is payable. If the refund comes from an appeal order, the rate is 9 percent.
+
+Human: What is unjust enrichment in GST refunds?
+Tiny Brain: A refund is given to the claimant only if the tax burden was not passed on to the customer. Otherwise the amount goes to the Consumer Welfare Fund.
+
+Human: What is the QRMP scheme in GST?
+Tiny Brain: Under the Quarterly Return Monthly Payment scheme, taxpayers with aggregate turnover up to INR 5 crore file GSTR-1 and GSTR-3B quarterly but pay tax monthly using Form PMT-06. They may upload B2B invoices monthly through the Invoice Furnishing Facility.
+
+Human: What is GSTR-1A in GST returns?
+Tiny Brain: GSTR-1A is an optional form introduced in 2024 to amend or add details missed in GSTR-1 for the same tax period before filing GSTR-3B. The changes flow into the liability in GSTR-3B.
+
+Human: Can tax liability auto-filled in GSTR-3B be edited from 2025?
+Tiny Brain: From the July 2025 tax period, the GST portal locks the liability auto-filled from GSTR-1 and GSTR-1A in GSTR-3B. Corrections must be made through GSTR-1A before filing GSTR-3B.
+
+Human: Who is exempt from filing the GSTR-9 annual return?
+Tiny Brain: Taxpayers with aggregate turnover up to INR 2 crore are exempt from filing GSTR-9 as per the yearly notifications. Composition dealers file GSTR-4 instead, and GSTR-9C applies only above INR 5 crore.
+
+Human: What is an IRN in GST e-invoicing?
+Tiny Brain: An Invoice Reference Number is a unique hash created by the Invoice Registration Portal when a B2B invoice is uploaded. The portal also signs the invoice and returns a QR code to print on it.
+
+Human: What is the 30-day rule for reporting e-invoices?
+Tiny Brain: From 1 April 2025, taxpayers with aggregate turnover of INR 10 crore or more must report e-invoices to the portal within 30 days of the invoice date. Late invoices are rejected and cannot get an IRN.
+
+Human: Can an e-invoice be cancelled after the IRN is generated?
+Tiny Brain: An e-invoice can be cancelled on the portal within 24 hours of generating the IRN. After that, a credit note must be issued instead.
+
+Human: Which businesses are exempt from GST e-invoicing?
+Tiny Brain: SEZ units, banks, insurers and other financial institutions, goods transport agencies, passenger transport services and cinema admission sellers are exempt. Government departments and local authorities are also excluded.
+
+Human: Which special GST rates continue outside the 5 and 18 percent slabs after GST 2.0?
+Tiny Brain: Gold, silver and jewellery continue at 3 percent and rough precious stones like diamonds at 0.25 percent. Many basic items stay exempt at nil rate, and sin and luxury goods are at 40 percent.
+
+Human: Which goods attract the 40 percent GST rate after September 2025?
+Tiny Brain: The 40 percent rate covers items like pan masala, aerated and caffeinated drinks, big cars and motorcycles above 350cc, yachts and private aircraft. Betting, casinos and online money gaming are also at 40 percent.
+
+Human: What happened to GST compensation cess under GST 2.0?
+Tiny Brain: Compensation cess was removed on most goods from 22 September 2025, with the 40 percent rate covering luxury items instead. It continued for a while on tobacco products to repay the loans taken to compensate states.
+
+Human: How did GST 2.0 treat individual life and health insurance premiums?
+Tiny Brain: From 22 September 2025, premiums on individual life insurance and individual health insurance became exempt from GST, earlier 18 percent. Insurers can no longer take ITC on those exempt policies.
+
+Human: How did GST 2.0 change rates on small cars and cement?
+Tiny Brain: Small petrol and diesel cars within the size and engine limits and cement moved from 28 percent to 18 percent on 22 September 2025. Large cars moved to the 40 percent rate without the old cess.
+
+Human: What is TDS under GST Section 51?
+Tiny Brain: Government departments, local authorities and notified bodies deduct 2 percent GST TDS on payments to suppliers when a contract value exceeds INR 2.5 lakh. The supplier can use it as credit in the cash ledger.
+
+Human: What is TCS collected by e-commerce operators under GST Section 52?
+Tiny Brain: E-commerce operators collect TCS on net taxable supplies made by sellers through their platform. From 10 July 2024 the rate is 0.5 percent, which is 0.25 percent CGST plus 0.25 percent SGST, or 0.5 percent IGST.
+
+Human: What is an Input Service Distributor in GST?
+Tiny Brain: An ISD is an office that receives invoices for common input services and distributes the credit to branches with different GSTINs. From 1 April 2025, ISD registration is compulsory for distributing such common credit.
+
+Human: What is a casual taxable person under GST?
+Tiny Brain: A person who occasionally supplies goods or services in a state where they have no fixed place of business, such as at an exhibition, is a casual taxable person. They must register and pay advance tax based on estimated liability.
+
+Human: What is aggregate turnover under GST and why does it matter?
+Tiny Brain: Aggregate turnover is the all-India total of taxable, exempt, export and inter-state supplies of a PAN, excluding GST and inward reverse charge supplies. It decides registration, composition eligibility, e-invoicing and QRMP.
+Human: What is an associate company under Section 2(6) of the Companies Act 2013?
+Tiny Brain: An associate company is one in which another company has significant influence but which is not its subsidiary. Significant influence means control of at least 20 percent of total voting power or of business decisions under an agreement.
+
+Human: What is a dormant company under Section 455?
+Tiny Brain: A company formed for a future project or to hold an asset, or one with no significant accounting transaction for two years, can apply to the Registrar for dormant status. It then has lighter compliance, such as fewer filings and board meetings.
+
+Human: What is a Nidhi company under the Companies Act 2013?
+Tiny Brain: A Nidhi is a public company under Section 406 that borrows from and lends to its own members to promote saving and thrift. It cannot deal with the general public and follows the Nidhi Rules 2014.
+
+Human: Who is a foreign company under Indian company law?
+Tiny Brain: Under Section 2(42), a foreign company is one incorporated outside India that has a place of business in India or conducts business activity in India, including electronically. It must follow Chapter XXII filings with the Registrar.
+
+Human: What is the difference between authorised, issued, subscribed and paid-up share capital?
+Tiny Brain: Authorised capital is the maximum a company may issue as per its memorandum, and issued capital is the part offered to investors. Subscribed capital is the part taken up, and paid-up capital is the money actually received for it.
+
+Human: What are equity shares with differential voting rights under the Companies Act?
+Tiny Brain: DVR shares carry more or fewer votes or dividend than normal equity shares. The rules allow them if approved by shareholders, and such shares cannot exceed 74 percent of total voting power.
+
+Human: For how long can preference shares be issued under Section 55?
+Tiny Brain: A company can issue only redeemable preference shares, redeemable within 20 years. Infrastructure projects may issue them for up to 30 years with annual redemption of at least 10 percent from the 21st year.
+
+Human: What yearly limits and lock-in apply to sweat equity shares?
+Tiny Brain: Under the share capital rules, a company can issue sweat equity up to 15 percent of paid-up capital in a year or INR 5 crore, whichever is higher, and total sweat equity cannot exceed 25 percent of paid-up capital. Such shares need a special resolution and are locked in for three years.
+
+Human: What is a preferential allotment under Section 62(1)(c)?
+Tiny Brain: A preferential allotment issues shares to selected persons rather than all shareholders, and needs a special resolution. The price must be based on a registered valuer's report, and listed companies must also follow SEBI ICDR Chapter V.
+
+Human: Can a company issue bonus shares if it has defaulted on deposits or employee dues?
+Tiny Brain: No, under Section 63(2) a company cannot issue bonus shares if it has defaulted on interest or principal of deposits or debt securities, or on statutory dues to employees like PF and gratuity. The articles must also permit bonus issue, and once announced it cannot be withdrawn.
+
+Human: When is a company banned from buying back its shares under Section 70?
+Tiny Brain: A company cannot buy back shares through a subsidiary or an investment company, or while it is in default on deposits, debentures, term loans or dividend payments. A buyback also cannot be funded from proceeds of an earlier issue of the same kind of shares.
+
+Human: What is private placement of securities under Section 42?
+Tiny Brain: Private placement means offering securities to a select group through a private placement offer letter in Form PAS-4. An offer can be made to at most 200 persons in a financial year, excluding qualified institutional buyers and ESOP employees.
+
+Human: Why can a company not reduce capital under Section 66 while deposits are unpaid?
+Tiny Brain: The proviso to Section 66(1) bars capital reduction if the company is in arrears in repaying deposits or interest on them. This protects depositors before shareholders get money back.
+
+Human: What is the golden rule for framing a prospectus?
+Tiny Brain: The golden rule says a prospectus must state the truth, the whole truth and nothing but the truth about the company. Nothing material should be hidden or misleading, as held in New Brunswick Railway v Muggeridge.
+
+Human: When must a prospectus be filed with the Registrar of Companies?
+Tiny Brain: Under Section 26(4), a copy signed by every director must be delivered to the Registrar on or before the date of its publication. A prospectus not filed this way cannot be issued.
+
+Human: What happens if minimum subscription is not received in a public issue?
+Tiny Brain: If the minimum subscription is not received within the stated time, the company must refund the application money as specified by SEBI. SEBI's ICDR rules set minimum subscription at 90 percent of the fresh issue.
+
+Human: Can a private company accept deposits from its members?
+Tiny Brain: Yes, under Section 73 a private company can accept deposits from members within limits, such as up to 100 percent of paid-up capital plus free reserves and securities premium. Some private companies like startups have wider relaxations.
+
+Human: What is an eligible company for accepting public deposits under Section 76?
+Tiny Brain: A public company with net worth of at least INR 100 crore or turnover of at least INR 500 crore can accept deposits from the public. It needs a special resolution, credit rating and a filing with the Registrar.
+
+Human: Which amounts are not treated as deposits under the deposit rules?
+Tiny Brain: Loans from banks and financial institutions, amounts from directors with a declaration that they are not borrowed, and security deposits from employees are excluded. Advances against supply of goods or services within set time limits are also not deposits.
+
+Human: What is the maximum period for which a company can accept deposits?
+Tiny Brain: Deposits can be taken for at least six months and at most 36 months. Short-term deposits for working capital may be taken for not less than three months within limits.
+
+Human: What is disclosure of interest by a director under Section 184?
+Tiny Brain: Every director must disclose interests in other companies and firms in Form MBP-1 at the first board meeting of each year and when changes happen. A director interested in a contract must disclose it and not take part in that discussion.
+
+Human: When is a director disqualified under Section 164 of the Companies Act?
+Tiny Brain: A person is disqualified if of unsound mind, an undischarged insolvent, convicted with six months or more jail, or without a valid DIN. A director of a company that has not filed financial statements for three years is also barred from new directorships for five years.
+
+Human: How can shareholders remove a director under Section 169?
+Tiny Brain: A director can be removed by an ordinary resolution after giving a special notice of the resolution. The director has the right to be heard at the meeting.
+
+Human: What is the tenure limit for an independent director?
+Tiny Brain: An independent director can hold office for up to five consecutive years and can be reappointed for one more term of five years by special resolution. After two terms there is a cooling-off period of three years.
+
+Human: What is the independent director databank and proficiency test?
+Tiny Brain: Every independent director must register in the databank run by the Indian Institute of Corporate Affairs. Many must pass an online self-assessment proficiency test, with exemptions for experienced persons.
+
+Human: Can a company give loans to its directors under Section 185?
+Tiny Brain: A company generally cannot give loans or guarantees to its directors or related persons. Some loans are allowed with a special resolution if the money is used for the borrower's main business, and loans to a managing director as part of service terms are allowed.
+
+Human: What is the limit on loans and investments by a company under Section 186?
+Tiny Brain: A company can give loans, guarantees or make investments up to 60 percent of paid-up capital, free reserves and securities premium, or 100 percent of free reserves and premium, whichever is higher. Beyond that, a special resolution is needed.
+
+Human: What is the cap on managerial remuneration in a public company under Section 197?
+Tiny Brain: Total pay to all directors and managers of a public company cannot exceed 11 percent of net profits without shareholder approval. A single managing director is capped at 5 percent, unless a special resolution allows more.
+
+Human: Which transactions count as related party transactions under Section 188?
+Tiny Brain: They include sale or purchase of goods or property, leasing, availing or giving services, appointing agents and appointing a related party to an office of profit. These need board consent, and above set limits a shareholder ordinary resolution where related members do not vote.
+
+Human: When are related party transactions exempt from Section 188 approvals?
+Tiny Brain: Transactions in the ordinary course of business and at arm's length price do not need board or shareholder approval under Section 188. They must still be disclosed in Form AOC-2 with the board report.
+
+Human: Who are related parties under Section 2(76) of the Companies Act?
+Tiny Brain: Related parties include directors, KMP and their relatives, firms and private companies where a director is a partner or member, and holding, subsidiary and associate companies. A person on whose advice the board usually acts is also included.
+
+Human: Which companies' auditors come under NFRA oversight?
+Tiny Brain: NFRA oversees auditors of listed companies and large unlisted public companies, such as those with paid-up capital of INR 500 crore or turnover of INR 1,000 crore or more. Auditors of banks, insurers and electricity companies are also covered.
+
+Human: How is the auditor of a government company appointed?
+Tiny Brain: The Comptroller and Auditor General appoints the statutory auditor of a government company within 180 days of the start of the financial year under Section 139(5). The CAG can also conduct supplementary audit.
+
+Human: How is an appeal filed against an NCLT order?
+Tiny Brain: An appeal against an NCLT order goes to the NCLAT within 45 days under Section 421, extendable by another 45 days for sufficient cause. A further appeal on a question of law lies to the Supreme Court within 60 days.
+
+Human: How is CSR spending of 2 percent calculated under Section 135?
+Tiny Brain: A company covered by CSR must spend at least 2 percent of its average net profit of the three preceding financial years. Net profit is calculated as per Section 198 of the Companies Act.
+
+Human: Can a company carry forward excess CSR spending?
+Tiny Brain: Yes, any amount spent above the required CSR can be set off against the obligation of the next three financial years. The board must pass a resolution for this.
+
+Human: When is a CSR impact assessment required?
+Tiny Brain: Companies with an average CSR obligation of INR 10 crore or more over three years must get an impact assessment for projects of INR 1 crore or more. Up to 5 percent of CSR spending or INR 50 lakh can be used for it.
+
+Human: What is Form CSR-1 for implementing agencies?
+Tiny Brain: A trust, society or Section 8 company that wants to run CSR projects for companies must register with the MCA by filing Form CSR-1. It then gets a CSR registration number.
+
+Human: What remedies does the NCLT give for oppression and mismanagement?
+Tiny Brain: Under Sections 241 and 242, shareholders can apply to the NCLT if affairs are run in a way that is oppressive or harmful to the company. The tribunal can regulate affairs, remove directors or order a buyout of shares.
+
+Human: Who can file an oppression and mismanagement petition under Section 244?
+Tiny Brain: In a company with share capital, at least 100 members or one tenth of members, or holders of one tenth of issued share capital, can apply. The NCLT can waive these conditions in suitable cases.
+
+Human: What is a class action suit under Section 245 of the Companies Act?
+Tiny Brain: Members or depositors as a group can ask the NCLT to stop unlawful acts by the company or claim damages from directors, auditors or advisers. It lets small investors act together against fraud.
+
+Human: How is a merger approved under Sections 230 to 232?
+Tiny Brain: The NCLT calls meetings of creditors and members, and the scheme must be approved by a majority representing three fourths in value of those voting. The tribunal then sanctions the scheme after hearing regulators.
+
+Human: Who can object to a scheme of merger before the NCLT?
+Tiny Brain: Under Section 230(4), objections can be raised only by persons holding at least 10 percent of shares or having at least 5 percent of total outstanding debt. This prevents small holders from blocking schemes.
+
+Human: What is a fast track merger under Section 233?
+Tiny Brain: A fast track merger lets small companies, startups, or a holding company and its wholly owned subsidiary merge with approval of the Regional Director, not the NCLT. Members holding 90 percent of shares and creditors holding nine tenths in value must approve.
+
+Human: Can an Indian company merge with a foreign company?
+Tiny Brain: Yes, Section 234 and RBI's cross border merger rules allow mergers between Indian companies and foreign companies of notified countries. RBI approval is deemed when the rules are followed.
+
+Human: What is the Investor Education and Protection Fund?
+Tiny Brain: Unpaid dividend lying unclaimed for seven years, and the related shares, must be transferred to the IEPF under Sections 124 and 125. Investors can claim them back by filing Form IEPF-5.
+
+Human: What is a significant beneficial owner under Section 90?
+Tiny Brain: An individual who holds at least 10 percent shares, voting rights or control in a company, directly or indirectly, is a significant beneficial owner. The company must file this in Form BEN-2.
+
+Human: What is the punishment for fraud under Section 447 of the Companies Act?
+Tiny Brain: Fraud involving at least INR 10 lakh or 1 percent of turnover is punishable with jail from six months to ten years and a fine up to three times the amount. Smaller frauds not involving public interest can be compounded with lighter penalties.
+Human: What did Pharmaceutical Society v Boots decide about self-service shops?
+Tiny Brain: The court held that putting goods on a self-service shelf is only an invitation to treat. The customer makes the offer at the cash counter, where the pharmacist accepts it.
+
+Human: What did Harvey v Facey decide about quoting a price?
+Tiny Brain: The court held that replying with the lowest price acceptable is only information, not an offer. So a reply saying we accept that price did not create a contract.
+
+Human: What did Powell v Lee decide about communication of acceptance?
+Tiny Brain: A school board member told a candidate of his selection without authority, and the board later chose someone else. The court held there was no contract because acceptance must be communicated by the offeree or an authorised agent.
+
+Human: Can silence be treated as acceptance of an offer?
+Tiny Brain: Generally no, as held in Felthouse v Bindley, where an uncle's statement that silence would mean acceptance did not bind the nephew. Acceptance must be communicated by words or conduct.
+
+Human: Do two identical cross offers posted to each other create a contract?
+Tiny Brain: No, when two people send identical offers that cross in the post without knowing of each other, there is no acceptance and no contract, as seen in Tinn v Hoffman. One of them must still accept the other's offer.
+
+Human: What is a standing offer such as a tender for regular supply?
+Tiny Brain: A standing offer is an offer to supply goods as and when ordered over a period. Each order placed is an acceptance creating a separate contract, and the offer can be revoked for future orders.
+
+Human: How does an offer lapse under Section 6 of the Contract Act?
+Tiny Brain: An offer ends by notice of revocation, lapse of the stated or reasonable time, failure of a condition precedent, or death or insanity of the offeror known to the acceptor. Rejection or counter offer also ends it.
+
+Human: Can a stranger to consideration sue on a contract in India?
+Tiny Brain: Yes, Indian law allows consideration to come from the promisee or any other person. In Chinnaya v Ramayya, a promise to pay an annuity was enforced even though the consideration came from someone else.
+
+Human: What is past, present and future consideration?
+Tiny Brain: Past consideration is an act done before the promise, present is given at the time of the promise, and future is to be given later. Indian law accepts all three if the act was done at the promisor's desire.
+
+Human: What did Durga Prasad v Baldeo decide about consideration?
+Tiny Brain: The court held that an act done at the request of a third party, not the promisor, is not consideration. So the promise to pay commission was not enforceable.
+
+Human: Can a minor act as an agent or join a partnership firm?
+Tiny Brain: A minor can act as an agent under Section 184 and the principal is bound, but the minor is not personally liable to the principal. Under the Partnership Act a minor cannot be a full partner but can be admitted to the benefits of a firm.
+
+Human: Can a minor ratify an agreement after becoming a major?
+Tiny Brain: No, an agreement with a minor is void from the start, so it cannot be ratified on attaining majority. A fresh contract with fresh consideration would be needed.
+
+Human: Who are persons disqualified by law from contracting?
+Tiny Brain: Alien enemies during war, foreign sovereigns and ambassadors in some cases, convicts during their sentence and insolvents for certain property are restricted. Companies cannot contract beyond their objects.
+
+Human: What is coercion under Section 15 of the Contract Act?
+Tiny Brain: Coercion is committing or threatening to commit an act forbidden by criminal law, or unlawfully detaining property, to make someone enter a contract. In Chikham Amiraju v Seshamma, a threat of suicide was held to be coercion.
+
+Human: What is undue influence under Section 16 of the Contract Act?
+Tiny Brain: Undue influence exists when one party can dominate the other's will and uses it to get an unfair advantage. It is presumed in relations like guardian and ward, doctor and patient, or spiritual guru and disciple.
+
+Human: How can a court set aside a contract induced by undue influence under Section 19A?
+Tiny Brain: A contract caused by undue influence is voidable, and the court may set it aside fully or on terms it thinks just. If the weaker party received a benefit, the court may order its return.
+
+Human: Is mere silence fraud under the Contract Act?
+Tiny Brain: Mere silence about facts is not fraud under Section 17 unless there is a duty to speak or the silence itself amounts to speech. Contracts of insurance require full disclosure, so silence there can be fraud.
+
+Human: Does a mistake of law make a contract voidable in India?
+Tiny Brain: Under Section 21, a mistake about Indian law does not affect a contract because everyone is expected to know the law. A mistake about foreign law is treated like a mistake of fact.
+
+Human: Is a unilateral mistake enough to avoid a contract?
+Tiny Brain: Under Section 22, a contract is not voidable just because one party was mistaken about a fact. Exceptions include mistakes about the identity of the person or the nature of the document signed.
+
+Human: When is the object or consideration of an agreement unlawful under Section 23?
+Tiny Brain: It is unlawful if forbidden by law, would defeat any law, is fraudulent, injures a person or property, or is immoral or against public policy. Such agreements are void.
+
+Human: Is a promise by the seller of goodwill not to compete valid under Section 27?
+Tiny Brain: Yes, the exception to Section 27 lets a seller of business goodwill agree not to carry on a similar business within specified local limits. The restraint must be reasonable in area and time while the buyer carries on the business.
+
+Human: Why is an agreement in restraint of legal proceedings void?
+Tiny Brain: Section 28 voids agreements that stop a person from going to court or shorten the time limit for suits. Arbitration clauses are an allowed exception.
+
+Human: Why is an uncertain agreement void under Section 29?
+Tiny Brain: If the meaning of an agreement is not certain or cannot be made certain, courts cannot enforce it. For example, a promise to sell some cloth with no type or quantity is void.
+
+Human: Is an agreement in restraint of marriage valid?
+Tiny Brain: Under Section 26, an agreement restraining the marriage of any person other than a minor is void. An agreement not to marry at all or not to marry for a long time falls in this category.
+
+Human: What are the rules for enforcing contingent contracts under Sections 32 to 36?
+Tiny Brain: A contract depending on an event happening can be enforced only after it happens, and becomes void if the event becomes impossible. A contract depending on an event not happening can be enforced once it becomes impossible.
+
+Human: What is a valid tender of performance under Section 38?
+Tiny Brain: A valid tender must be unconditional, made at the proper time and place, for the whole quantity and with a fair chance to inspect. If properly refused, the promisor is not responsible for non-performance.
+
+Human: When must a promisor perform a contract personally?
+Tiny Brain: Under Section 40, if the contract depends on personal skill or the parties intended personal performance, only the promisor can perform. For example, a painter hired for a portrait cannot send someone else.
+
+Human: What is the effect of failing to perform within time when time is essential?
+Tiny Brain: Under Section 55, if time is of the essence, failure to perform on time makes the contract voidable by the other party. If time is not essential, the other party can only claim compensation.
+
+Human: What is novation of a contract under Section 62?
+Tiny Brain: Novation means replacing an existing contract with a new one, either between the same or different parties. The original contract need not be performed after that.
+
+Human: What is remission under Section 63 of the Contract Act?
+Tiny Brain: Remission means the promisee accepts less than what was promised or extends the time for performance. Under Indian law, accepting a smaller sum can discharge the whole debt without new consideration.
+
+Human: What is accord and satisfaction in discharge of contracts?
+Tiny Brain: Accord is an agreement to accept something different from what was due, and satisfaction is its performance. Together they discharge the original contract.
+
+Human: What are the main modes of discharge of a contract?
+Tiny Brain: A contract can be discharged by performance, mutual agreement like novation or remission, impossibility, lapse of time, operation of law such as insolvency, or breach. Each ends the parties' duties in a different way.
+
+Human: How does the law appropriate payments when a debtor owes several debts?
+Tiny Brain: Under Sections 59 to 61, the debtor can first choose which debt a payment covers. If the debtor does not choose, the creditor can choose, and if neither does, it goes to debts in order of time.
+
+Human: What is liability for non-gratuitous acts under Section 70?
+Tiny Brain: If a person lawfully does something for another without intending it to be free, and the other enjoys the benefit, the other must pay for it. In State of West Bengal v B K Mondal, the state had to pay for buildings it used.
+
+Human: What does Section 72 say about money paid by mistake?
+Tiny Brain: A person who receives money or goods by mistake or under coercion must repay or return them. This applies even to a mistake of law, as courts have held.
+
+Human: What is the duty to mitigate loss after a breach of contract?
+Tiny Brain: The injured party must take reasonable steps to reduce the loss caused by breach. Damages that could have been avoided with reasonable care are not recoverable under Section 73.
+
+Human: What are nominal and exemplary damages in contract law?
+Tiny Brain: Nominal damages are a small amount given when a right is violated but no real loss is proved. Exemplary damages punish the wrongdoer and are rare in contracts, mainly for breach of promise to marry or wrongful dishonour of a cheque.
+
+Human: When will a court still refuse specific performance of a contract?
+Tiny Brain: Under Section 14 of the Specific Relief Act, courts refuse it where substituted performance was obtained, the contract needs continuous supervision, it depends on personal qualities, or it can be ended at will. Damages remain the remedy there.
+
+Human: What did Lumley v Wagner decide about injunctions in contracts?
+Tiny Brain: An opera singer who agreed not to sing elsewhere was stopped by an injunction from breaking that negative promise. Courts may enforce a negative term even when they will not force personal service.
+
+Human: What are the rights of an indemnity holder under Section 125?
+Tiny Brain: The indemnity holder can recover all damages, costs of defending suits and sums paid under a compromise, if acting within authority and prudently. These rights apply when sued about the matter covered by the indemnity.
+
+Human: What is a continuing guarantee and how can it be revoked?
+Tiny Brain: A continuing guarantee covers a series of transactions, like a guarantee for a cash credit account. Under Section 130, it can be revoked for future transactions by notice to the creditor, and the surety's death also revokes it for the future.
+
+Human: What does co-extensive liability of a surety mean?
+Tiny Brain: Under Section 128, the surety is liable to the same extent as the principal debtor unless the contract says otherwise. The creditor can sue the surety directly without first suing the debtor.
+
+Human: How is a surety discharged from liability?
+Tiny Brain: A surety is discharged by revocation, variance in terms without consent, release of the principal debtor, giving extra time to the debtor, or loss of security by the creditor. Any act of the creditor that harms the surety's remedies also discharges the surety.
+
+Human: What are the rights of a surety against the principal debtor?
+Tiny Brain: After paying the debt, the surety gets the creditor's rights against the debtor by subrogation under Section 140. Under Section 145, the surety can recover from the debtor all sums rightfully paid.
+
+Human: How do co-sureties share liability under Sections 146 and 147?
+Tiny Brain: Co-sureties for the same debt share it equally unless agreed otherwise. If they are bound for different sums, each pays equally up to their own limit.
+
+Human: What duty of care does a bailee owe under Section 151?
+Tiny Brain: A bailee must take as much care of the goods as a person of ordinary prudence would take of their own similar goods. The bailee is not liable for loss despite such care unless the contract says so.
+
+Human: What is the difference between particular lien and general lien in bailment?
+Tiny Brain: A particular lien under Section 170 lets a bailee keep goods until paid for work done on those goods. A general lien under Section 171 lets bankers, factors, wharfingers, attorneys and policy brokers keep goods for any balance due.
+
+Human: What rights does a pawnee have if the pawnor defaults?
+Tiny Brain: Under Section 176, the pawnee can sue on the debt and keep the goods as security, or sell the goods after giving reasonable notice. Any shortfall can still be recovered, and any surplus must be returned.
+
+Human: Can a person who is not the owner make a valid pledge?
+Tiny Brain: Yes, a mercantile agent in possession of goods with the owner's consent can make a valid pledge under Section 178. A person holding goods under a voidable contract can also pledge them before the contract is cancelled.
+
+Human: What is a gratuitous bailment?
+Tiny Brain: A gratuitous bailment is one where no payment is made, such as lending a book to a friend. The bailor can ask for the goods back at any time even before the agreed time.
+
+Human: How can an agency be created under the Contract Act?
+Tiny Brain: Agency can be created by express agreement, by implication from conduct, by necessity in an emergency, by estoppel, or by ratification of acts done without authority. Ratification relates back to the date of the act.
+
+Human: What is the difference between a sub-agent and a substituted agent?
+Tiny Brain: A sub-agent works under the control of the original agent and the principal usually deals only with the agent. A substituted agent is named by the agent with the principal's authority and deals directly with the principal.
+
+Human: When is an agency irrevocable under Section 202?
+Tiny Brain: When the agent has an interest in the subject matter of the agency, such as authority to sell goods to recover money owed to the agent, the agency cannot be ended to harm that interest. Death or insanity of the principal also does not end it.
+
+Human: How is an agency terminated under Section 201?
+Tiny Brain: Agency ends by revocation by the principal, renunciation by the agent, completion of business, death or insanity of either party, or insolvency of the principal. Revocation is not effective against third parties until they have notice.
+
+Human: When is an agent personally liable on a contract?
+Tiny Brain: Under Section 230, an agent is personally liable when acting for a foreign principal, when the principal is not disclosed or cannot be sued, or when the agent agrees to be liable. Otherwise the principal alone is liable.
+
+Human: What is a del credere agent?
+Tiny Brain: A del credere agent sells goods for the principal and also guarantees that buyers will pay, for extra commission. The agent pays if the buyer defaults.
+
+Human: Is a hire purchase agreement a sale of goods?
+Tiny Brain: No, under hire purchase the hirer uses the goods while paying instalments and gets an option to buy, so ownership passes only after the last instalment. Until then it is a bailment with an option to purchase.
+
+Human: What happens if specific goods perish before or after a sale contract is made?
+Tiny Brain: Under Section 7, if specific goods have perished without the seller's knowledge when the contract is made, the contract is void. Under Section 8, if they perish after an agreement to sell without fault and before risk passes, the agreement becomes void.
+
+Human: When must a buyer treat a breach of condition as a breach of warranty?
+Tiny Brain: Under Section 13, a buyer may waive a condition or choose to treat it as a warranty. If the buyer has accepted the goods, the breach can only be treated as a breach of warranty, allowing damages.
+
+Human: What implied warranties exist in a contract of sale?
+Tiny Brain: The buyer gets an implied warranty of quiet possession and a warranty that goods are free from any undisclosed charge. Warranties about quality may also be implied by trade usage.
+
+Human: When does property pass in specific goods in a deliverable state?
+Tiny Brain: Under Section 20, ownership passes when the contract is made, even if payment or delivery happens later. If the seller must still do something to put the goods in a deliverable state, it passes after that is done and the buyer is told.
+
+Human: What conditions are implied in a sale by sample?
+Tiny Brain: Under Section 17, the bulk must match the sample in quality, and the buyer must get a reasonable chance to compare them. The goods must also be free from defects that a reasonable check of the sample would not reveal.
+
+Human: Where must a seller deliver goods and who bears delivery costs?
+Tiny Brain: Unless agreed otherwise, goods are delivered at the place where they are at the time of sale, and the buyer must apply for delivery. The seller bears the cost of putting goods into a deliverable state.
+
+Human: Can a buyer get good title from a seller who obtained goods by fraud?
+Tiny Brain: Yes, under Section 29, if the seller got the goods under a voidable contract that has not been cancelled, a buyer in good faith without notice of the defect gets good title. Once the contract is rescinded, this protection is lost.
+
+Human: When does an unpaid seller lose the right of lien?
+Tiny Brain: The lien is lost when goods are given to a carrier for the buyer without reserving the right of disposal, when the buyer lawfully gets possession, or when the seller waives it. The right of stoppage in transit may still remain if the buyer is insolvent.
+
+Human: How is lien different from stoppage in transit for an unpaid seller?
+Tiny Brain: Lien means keeping goods while still in the seller's possession. Stoppage in transit means recovering goods already handed to a carrier but not yet received by the buyer, and it is available only when the buyer becomes insolvent.
+
+Human: When can an unpaid seller resell the goods under Section 54?
+Tiny Brain: An unpaid seller can resell perishable goods, or other goods after notice to the buyer if the buyer does not pay within a reasonable time. The seller can claim loss from the original buyer and need not give any profit to them.
+
+Human: What happens if a seller uses a fake bidder to raise the price at an auction?
+Tiny Brain: If the seller secretly employs someone to bid without notice of the right to bid, the sale can be treated as fraudulent by the buyer under Section 64. Such pretended bidding is called puffing.
+
+Human: What did Priest v Last decide about fitness for purpose?
+Tiny Brain: A buyer who bought a hot water bottle from a chemist was injured when it burst. The court held the purpose was obvious, so the seller breached the implied condition of fitness under the rule now in Section 16(1).
+Human: Who can start the corporate insolvency resolution process under the IBC?
+Tiny Brain: A financial creditor can apply under Section 7, an operational creditor under Section 9, and the company itself under Section 10. All applications go to the NCLT having jurisdiction over the company's registered office.
+
+Human: What is the minimum default amount to start CIRP under the IBC?
+Tiny Brain: Since March 2020, the minimum default needed to file for corporate insolvency is INR 1 crore. Earlier it was INR 1 lakh.
+
+Human: What is the difference between a financial creditor and an operational creditor under IBC?
+Tiny Brain: A financial creditor has lent money against the time value of money, like a bank or bondholder. An operational creditor is owed money for goods, services, employment or government dues.
+
+Human: What must an operational creditor do before filing under Section 9 of IBC?
+Tiny Brain: The operational creditor must first send a demand notice or invoice to the debtor. If the debtor does not pay or show an existing dispute within 10 days, the creditor can apply to the NCLT.
+
+Human: What is the moratorium under Section 14 of the IBC?
+Tiny Brain: Once the NCLT admits an insolvency application, a moratorium bars new suits, enforcement of security, transfer of assets and recovery of property against the company. Essential supplies like power and water cannot be cut off during this time.
+
+Human: What does the interim resolution professional do in CIRP?
+Tiny Brain: The IRP takes over management of the company from the board, makes a public announcement inviting claims, and collects and verifies them. The IRP then forms the committee of creditors.
+
+Human: Who sits on the committee of creditors under IBC?
+Tiny Brain: The committee of creditors is made up of the unrelated financial creditors, voting in proportion to their debt. Operational creditors can attend some meetings without voting if their dues are large enough.
+
+Human: What vote of the committee of creditors is needed to approve a resolution plan?
+Tiny Brain: A resolution plan needs approval of at least 66 percent of the voting share of the committee of creditors. It then goes to the NCLT for final approval under Section 31.
+
+Human: What are the 180-day and 330-day timelines under the IBC?
+Tiny Brain: CIRP should finish within 180 days of admission, extendable once by up to 90 days. After a 2019 amendment, the whole process including litigation should finish within 330 days.
+
+Human: What happens if no resolution plan is approved within the CIRP period?
+Tiny Brain: If no plan is approved in time, or the plan is rejected, the NCLT orders liquidation of the company under Section 33. The resolution professional usually acts as liquidator.
+
+Human: Who cannot submit a resolution plan under Section 29A of IBC?
+Tiny Brain: Section 29A bars willful defaulters, persons whose loans have been non-performing for over a year, disqualified directors, and their connected persons. The aim is to stop defaulting promoters from buying back the company cheaply.
+
+Human: What did the Supreme Court decide in the Essar Steel case on IBC?
+Tiny Brain: In 2019 the court held that the commercial wisdom of the committee of creditors in approving a plan should not be questioned by courts. It also allowed different treatment of secured and unsecured creditors if fair.
+
+Human: Are homebuyers financial creditors under the IBC?
+Tiny Brain: Yes, a 2018 amendment made allottees of real estate projects financial creditors, and the Supreme Court upheld this in Pioneer Urban Land in 2019. A homebuyer application needs at least 100 allottees or 10 percent of allottees in the project.
+
+Human: Why do workmen's dues rank equal to secured creditors in IBC liquidation?
+Tiny Brain: Under Section 53(1)(b), workmen's dues for 24 months share second rank with secured creditors who give up their security to the liquidation estate. This protects workers who often have no other security for unpaid wages.
+
+Human: Where do government tax dues rank in liquidation under IBC?
+Tiny Brain: Government dues for up to two years before liquidation rank fifth in the Section 53 waterfall, equal with secured creditors' unpaid balance after enforcing security. They come after workmen, employees and unsecured financial creditors.
+
+Human: What is the clean slate given by Section 32A of the IBC?
+Tiny Brain: After the NCLT approves a resolution plan, the company is not liable for offences committed before CIRP. This protects the new owner, though individuals responsible remain liable.
+
+Human: What are preferential and undervalued transactions under the IBC?
+Tiny Brain: A preferential transaction gives one creditor an unfair benefit before insolvency, checked for two years for related parties and one year for others. An undervalued transaction transfers assets far below value, and the NCLT can reverse both.
+
+Human: What is pre-packaged insolvency for MSMEs under the IBC?
+Tiny Brain: Introduced in 2021, pre-pack lets an MSME debtor and its creditors agree on a base resolution plan before approaching the NCLT. The promoters usually keep control, and the process should end within 120 days.
+
+Human: Can an insolvency application be withdrawn after admission?
+Tiny Brain: Under Section 12A, an admitted application can be withdrawn if 90 percent of the committee of creditors votes for it. This allows settlement between the company and creditors.
+
+Human: What is the role of IBBI under the Insolvency and Bankruptcy Code?
+Tiny Brain: The Insolvency and Bankruptcy Board of India regulates insolvency professionals, agencies and information utilities. It also frames regulations for CIRP and liquidation.
+
+Human: Can personal guarantors of company loans face insolvency under the IBC?
+Tiny Brain: Yes, Part III provisions for personal guarantors of corporate debtors were notified in 2019 and upheld by the Supreme Court in Lalit Kumar Jain in 2021. Such cases are heard by the NCLT.
+
+Human: Which companies must follow SEBI LODR Regulations 2015?
+Tiny Brain: The Listing Obligations and Disclosure Requirements apply to companies with securities listed on recognised stock exchanges. They cover board structure, committees, disclosures, results and shareholder rights.
+
+Human: What board composition does SEBI LODR require for listed companies?
+Tiny Brain: At least half the board must be non-executive, and one third must be independent if the chairperson is non-executive and not a promoter. If the chairperson is executive or a promoter, at least half must be independent.
+
+Human: By when must listed companies publish quarterly results under LODR?
+Tiny Brain: Quarterly financial results must be published within 45 days of the end of the quarter. Audited annual results for the year must be published within 60 days.
+
+Human: How quickly must listed companies disclose material events under LODR?
+Tiny Brain: Material events must be disclosed as soon as possible and within 24 hours, under amendments from July 2023. Outcomes of board meetings must be disclosed within 30 minutes of the meeting ending.
+
+Human: What is a material related party transaction under SEBI LODR?
+Tiny Brain: A related party transaction is material if it exceeds INR 1,000 crore or 10 percent of annual consolidated turnover, whichever is lower. It needs prior shareholder approval and related parties cannot vote in favour.
+
+Human: What is the minimum public shareholding rule for listed companies?
+Tiny Brain: Listed companies must keep at least 25 percent public shareholding under the Securities Contracts Regulation Rules. Newly listed large companies get a longer time to reach this level.
+
+Human: What is the Business Responsibility and Sustainability Report?
+Tiny Brain: BRSR is an annual ESG disclosure required for the top 1,000 listed companies by market value. It reports on environment, social and governance practices, with assurance needed for key indicators in phases.
+
+Human: What is unpublished price sensitive information under SEBI PIT Regulations?
+Tiny Brain: UPSI is information about a company or its securities that is not generally available and could materially affect the share price. Examples include financial results, dividends, mergers, major orders and changes in key managers.
+
+Human: Who is an insider under SEBI insider trading regulations?
+Tiny Brain: An insider is a connected person or anyone who has UPSI. A connected person includes directors, employees and advisers linked with the company in the six months before the act.
+
+Human: What is the trading window closure under SEBI PIT Regulations?
+Tiny Brain: Designated persons cannot trade when the trading window is closed, which usually starts from the end of a quarter. It reopens 48 hours after the financial results are made public.
+
+Human: What is a trading plan under SEBI PIT Regulations?
+Tiny Brain: An insider who regularly has UPSI can file a pre-set trading plan with the stock exchange and trade under it even when holding UPSI. Under 2024 amendments the cool-off period is 120 days and the plan must run for at least one year.
+
+Human: What is the contra trade rule for designated persons?
+Tiny Brain: A designated person who buys or sells shares cannot do the opposite trade within the next six months. Any profit from a breach is sent to the Investor Protection and Education Fund.
+
+Human: When must insiders disclose trades under SEBI PIT Regulations?
+Tiny Brain: Promoters, directors and designated persons must tell the company within two trading days if their trades in a quarter exceed INR 10 lakh in value. The company informs the stock exchange within two more trading days.
+
+Human: What penalty can SEBI impose for insider trading?
+Tiny Brain: Under Section 15G of the SEBI Act, the penalty is at least INR 10 lakh and up to INR 25 crore or three times the profit made, whichever is higher. Criminal prosecution is also possible.
+
+Human: What is the informant reward mechanism for insider trading?
+Tiny Brain: SEBI's informant mechanism lets a person who gives original information about insider trading get a monetary reward and confidentiality. Employees are protected from retaliation for reporting.
+
+Human: What triggers a mandatory open offer under the SEBI takeover code?
+Tiny Brain: Under Regulation 3(1) of SAST 2011, acquiring shares that take a person with persons acting in concert to 25 percent or more voting rights triggers an open offer. Acquiring control of the company under Regulation 4 also triggers it, whatever the shareholding.
+
+Human: What is creeping acquisition under SEBI SAST Regulations?
+Tiny Brain: A person already holding 25 percent or more but below the maximum permitted non-public holding of 75 percent can buy up to 5 percent more in a financial year without an open offer. Buying beyond that needs an open offer.
+
+Human: What is the minimum size of an open offer under the takeover code?
+Tiny Brain: Under Regulation 7, the open offer must be for at least 26 percent of the total shares of the target company. A voluntary open offer must be for at least 10 percent.
+
+Human: How is the open offer price fixed under SAST Regulations?
+Tiny Brain: The offer price must be the highest of the negotiated price, the highest price paid in the previous 52 weeks, and the 60-day volume weighted average market price, among other tests. This ensures public shareholders get a fair exit.
+
+Human: When must shareholding changes be disclosed under SAST Regulation 29?
+Tiny Brain: A person must disclose when holding reaches 5 percent and then every change of 2 percent or more. The disclosure is made to the company and stock exchanges within two working days.
+
+Human: What exemptions from open offer exist under Regulation 10 of SAST?
+Tiny Brain: Exemptions include inter se transfers among promoters or relatives meeting conditions, acquisitions under schemes approved by courts or tribunals, and insolvency resolution plans. Some exemptions need a report to SEBI.
+
+Human: What are the eligibility tests for a main board IPO under SEBI ICDR?
+Tiny Brain: Under Regulation 6(1), a company needs net tangible assets of at least INR 3 crore, average operating profit of INR 15 crore in three years, and net worth of INR 1 crore in each of the three years. Others can use Regulation 6(2) if 75 percent of the issue goes to qualified institutional buyers.
+
+Human: How are shares allocated among investor categories in a book-built IPO?
+Tiny Brain: For a company eligible under Regulation 6(1), not more than 50 percent goes to QIBs, at least 15 percent to non-institutional investors and at least 35 percent to retail investors. Up to 60 percent of the QIB part can go to anchor investors.
+
+Human: What is the minimum promoter contribution and lock-in under ICDR?
+Tiny Brain: Promoters must hold at least 20 percent of post-issue capital, locked in for 18 months from allotment, or three years if issue money is used for capital expenditure. Excess promoter holding is locked in for six months.
+
+Human: Who can bid as a non-institutional investor in an IPO?
+Tiny Brain: A non-institutional investor bids for more than INR 2 lakh and is not a QIB. Since 2022, one third of the NII portion is reserved for bids of INR 2 lakh to INR 10 lakh and two thirds for bids above INR 10 lakh.
+
+Human: What is the rule on price band width in an IPO?
+Tiny Brain: The cap of the price band cannot be more than 120 percent of the floor price. The band must be announced at least two working days before the issue opens.
+
+Human: How did SEBI tighten SME IPO rules under ICDR Chapter IX in 2025?
+Tiny Brain: From 2025, an SME issuer needs operating profit of at least INR 1 crore in two of the last three years. The offer for sale part is capped at 20 percent of the issue and selling shareholders cannot sell more than half their holding.
+
+Human: What is a qualified institutional placement under ICDR?
+Tiny Brain: A QIP lets a listed company raise money by issuing shares only to qualified institutional buyers like mutual funds and banks. It is faster than a public issue and is priced using a formula based on recent market prices.
+
+Human: What is a greenshoe option in a public issue?
+Tiny Brain: A greenshoe option lets the issuer allot extra shares to cover over-allotment and support the share price after listing. A stabilising agent uses the money to buy shares from the market if the price falls.

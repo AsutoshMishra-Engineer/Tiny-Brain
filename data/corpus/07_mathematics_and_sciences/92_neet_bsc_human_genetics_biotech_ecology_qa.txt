@@ -1,0 +1,1459 @@
+# NEET and B.Sc biology Q&A: human genetics, molecular biology, biotechnology, reproduction, health and ecology with exam angles.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: In pedigree analysis symbols, what do a square, a circle, a shaded shape and a double horizontal line mean?
+Tiny Brain: A square is a male, a circle is a female and a shaded symbol is an affected person. A double line between two partners shows a consanguineous (blood relative) marriage.
+
+Human: How do you recognise an autosomal dominant trait in a family pedigree chart?
+Tiny Brain: The trait appears in every generation, affected children usually have at least one affected parent, and males and females are affected equally. Two affected parents can have an unaffected child, which proves dominance.
+
+Human: Which pedigree clues point to an autosomal recessive disorder such as sickle cell anaemia?
+Tiny Brain: The trait often skips generations, and two unaffected carrier parents can have an affected child. Both sexes are equally affected and consanguineous marriages raise the chance.
+
+Human: What pattern in a pedigree indicates an X-linked recessive disease like haemophilia?
+Tiny Brain: Mostly males are affected, the trait passes from an affected man through his carrier daughters to his grandsons (criss-cross inheritance), and there is no father to son transmission.
+
+Human: What is criss-cross inheritance in X-linked genes?
+Tiny Brain: Criss-cross inheritance means an X-linked trait passes from a father to his grandson through his daughter. It happens because a father gives his X chromosome only to his daughters.
+
+Human: How does an X-linked dominant trait show up in a pedigree?
+Tiny Brain: An affected father passes the trait to all his daughters and none of his sons. Affected females outnumber affected males, and an affected heterozygous mother passes it to half her children.
+
+Human: What is Y-linked or holandric inheritance and give a human example?
+Tiny Brain: Y-linked genes pass only from father to all his sons because only males carry the Y chromosome. Hypertrichosis of the ear pinna (hairy ears) is the classic textbook example.
+
+Human: Why can a colour blind father never pass colour blindness to his son?
+Tiny Brain: A father gives his Y chromosome, not his X, to his son. The colour blindness gene is on the X chromosome, so the son gets his X from his mother.
+
+Human: A carrier woman for haemophilia marries a normal man; what fraction of their sons will be haemophilic?
+Tiny Brain: Half (50 percent) of the sons will be haemophilic because each son has an equal chance of getting the mother's affected X. None of the daughters will be affected, but half of them will be carriers.
+
+Human: If a colour blind man marries a woman who is homozygous normal, what will their children be like?
+Tiny Brain: All sons will have normal vision because they get the mother's normal X. All daughters will be carriers with normal vision because they receive the father's affected X.
+
+Human: Can a daughter be haemophilic, and what parents are needed for that?
+Tiny Brain: Yes, but it is very rare. The father must be haemophilic and the mother must be at least a carrier, so the daughter gets an affected X from each parent.
+
+Human: Why are sickle cell carriers (HbA HbS) common in malaria-prone regions of India and Africa?
+Tiny Brain: Heterozygous carriers are more resistant to Plasmodium falciparum malaria, so they survive better there. This heterozygote advantage keeps the HbS allele common in the population.
+
+Human: What single amino acid change in the beta globin chain causes sickle cell anaemia?
+Tiny Brain: At the sixth position of the beta globin chain, glutamic acid is replaced by valine. This happens due to a GAG to GUG change in the codon, a single base substitution.
+
+Human: Under what condition do red blood cells of a sickle cell patient change into the sickle shape?
+Tiny Brain: The mutant haemoglobin polymerises when oxygen tension is low, making the RBCs elongated and sickle shaped. These cells block small vessels and break easily.
+
+Human: How is thalassemia a quantitative defect while sickle cell anaemia is a qualitative defect?
+Tiny Brain: In thalassemia too few globin chains are made, so the amount is reduced. In sickle cell anaemia the amount is normal but the globin chain has a wrong amino acid.
+
+Human: Which chromosomes carry the genes for alpha and beta thalassemia?
+Tiny Brain: Alpha thalassemia is controlled by two closely linked genes HBA1 and HBA2 on chromosome 16. Beta thalassemia is controlled by the single gene HBB on chromosome 11.
+
+Human: Why do phenylketonuria patients show mental retardation and light skin?
+Tiny Brain: They lack the enzyme phenylalanine hydroxylase, so phenylalanine builds up and is converted to phenylpyruvic acid, which harms the brain. Less tyrosine is made, so less melanin pigment forms.
+
+Human: Which enzyme is missing in phenylketonuria and how is the disease inherited?
+Tiny Brain: Phenylalanine hydroxylase, which converts phenylalanine into tyrosine, is missing. It is an autosomal recessive disorder.
+
+Human: Which Mendelian disorders are autosomal recessive and which are sex-linked recessive in NCERT?
+Tiny Brain: Sickle cell anaemia, thalassemia and phenylketonuria are autosomal recessive. Haemophilia and red-green colour blindness are X-linked recessive.
+
+Human: Which Mendelian disorder in NCERT is autosomal dominant?
+Tiny Brain: Myotonic dystrophy is given as an autosomal dominant disorder in NCERT. Huntington disease and achondroplasia are other common examples.
+
+Human: What is the karyotype and main features of Down syndrome?
+Tiny Brain: Down syndrome has 47 chromosomes due to an extra copy of chromosome 21 (trisomy 21). Patients are short with a small round head, furrowed tongue, partly open mouth, palm crease and slow mental development.
+
+Human: Who first described Down syndrome and why is the risk higher with older mothers?
+Tiny Brain: Langdon Down described it in 1866. Older eggs are more likely to show non-disjunction of chromosome 21 during meiosis, so risk rises with maternal age.
+
+Human: What are the features of Klinefelter syndrome with karyotype 47,XXY?
+Tiny Brain: The person is a sterile male with an extra X chromosome. Features include tall stature, overall masculine build with feminine traits such as breast development (gynaecomastia).
+
+Human: What are the features of Turner syndrome with karyotype 45,X0?
+Tiny Brain: The person is a female missing one X chromosome. She is short, sterile because the ovaries are rudimentary, and lacks secondary sexual characters.
+
+Human: What is non-disjunction and how does it produce aneuploid gametes?
+Tiny Brain: Non-disjunction is the failure of homologous chromosomes or sister chromatids to separate during cell division. One gamete gets an extra chromosome and the other gets one less.
+
+Human: How do trisomy and monosomy differ, with chromosome number formula?
+Tiny Brain: Trisomy is 2n+1, where one chromosome is present in three copies, as in Down syndrome. Monosomy is 2n-1, where one chromosome is missing, as in Turner syndrome.
+
+Human: What is Patau syndrome and Edwards syndrome in terms of trisomy?
+Tiny Brain: Patau syndrome is trisomy 13 and Edwards syndrome is trisomy 18. Both cause severe birth defects and most babies die early.
+
+Human: What is cri du chat syndrome and which chromosome change causes it?
+Tiny Brain: Cri du chat is caused by deletion of part of the short arm of chromosome 5. Babies have a cat-like cry, small head and mental retardation.
+
+Human: How many Barr bodies are present in a person with Klinefelter syndrome and in Turner syndrome?
+Tiny Brain: Number of Barr bodies equals number of X chromosomes minus one. A 47,XXY Klinefelter male has one Barr body and a 45,X0 Turner female has none.
+
+Human: What is a Barr body and why does a normal female cell have one?
+Tiny Brain: A Barr body is an inactivated, condensed X chromosome seen in female cells. One X is switched off so that females and males have equal X gene dosage.
+
+Human: How does the Philadelphia chromosome cause chronic myeloid leukaemia?
+Tiny Brain: It forms by a reciprocal translocation between chromosomes 9 and 22. This creates the BCR-ABL fusion gene that makes an always active tyrosine kinase, causing uncontrolled white cell growth.
+
+Human: What are deletion, duplication, inversion and translocation in chromosomal mutation?
+Tiny Brain: Deletion is loss of a segment, duplication is repetition of a segment, and inversion is a segment turned 180 degrees. Translocation is the transfer of a segment to a non-homologous chromosome.
+
+Human: What is a frameshift mutation and why is it usually more harmful than a substitution?
+Tiny Brain: A frameshift is caused by insertion or deletion of one or two bases, which shifts the reading frame of all later codons. Every amino acid after that point can change, so the protein is often useless.
+
+Human: How do transition and transversion point mutations differ?
+Tiny Brain: In a transition a purine is replaced by another purine or a pyrimidine by another pyrimidine. In a transversion a purine is replaced by a pyrimidine or the reverse.
+
+Human: What are silent, missense and nonsense mutations?
+Tiny Brain: A silent mutation changes a codon but not the amino acid. A missense mutation changes one amino acid, and a nonsense mutation creates a stop codon that ends the protein early.
+
+Human: Which genotypes give each ABO blood group in humans?
+Tiny Brain: Group A is IA IA or IA i, group B is IB IB or IB i, group AB is IA IB, and group O is ii. So six genotypes give four blood group phenotypes.
+
+Human: Can parents with blood groups A and B have a child with blood group O?
+Tiny Brain: Yes, if both are heterozygous, IA i and IB i. Each can pass the i allele, so a child can be ii (group O) with a 1 in 4 chance.
+
+Human: Can a parent with blood group AB have a child with blood group O?
+Tiny Brain: No, because an AB parent (IA IB) always passes either IA or IB. A group O child needs i from both parents.
+
+Human: A mother is blood group O and the child is group A; which blood groups are possible for the father?
+Tiny Brain: The father must have given IA, so he can be group A or group AB. He cannot be group O or group B.
+
+Human: Which enzyme do the IA and IB alleles code for and what does the i allele do?
+Tiny Brain: IA and IB code for slightly different glycosyl transferase enzymes that add different sugars to the RBC surface. The i allele makes no functional enzyme, so no sugar is added.
+
+Human: What is the Rh factor and how is Rh positive inherited?
+Tiny Brain: Rh factor is the D antigen on red blood cells, first found in rhesus monkeys. Rh positive is dominant over Rh negative, so Rh negative people are homozygous recessive.
+
+Human: Why does Rh incompatibility affect the second baby more than the first?
+Tiny Brain: During the first delivery some Rh positive fetal blood enters the Rh negative mother, who then makes anti-Rh antibodies. In the next Rh positive pregnancy these antibodies cross the placenta and destroy fetal RBCs.
+
+Human: For NEET, which mother and fetus Rh combination leads to erythroblastosis fetalis, and what injection stops it?
+Tiny Brain: It is the haemolytic disease of the newborn caused by maternal anti-Rh antibodies destroying fetal RBCs, leading to anaemia and jaundice. It is prevented by giving anti-D (anti-Rh) antibodies to the mother soon after the first delivery.
+
+Human: Why is the O blood group called universal donor and AB the universal recipient?
+Tiny Brain: Group O RBCs have no A or B antigens, so recipient antibodies do not attack them. Group AB plasma has no anti-A or anti-B antibodies, so it accepts RBCs of any ABO group.
+
+Human: Which antibodies are present in the plasma of each ABO blood group?
+Tiny Brain: Group A has anti-B, group B has anti-A, group AB has neither and group O has both anti-A and anti-B antibodies.
+
+Human: What is the Hardy-Weinberg equation and what do p and q stand for?
+Tiny Brain: The equation is p squared + 2pq + q squared = 1, with p + q = 1. Here p is the frequency of the dominant allele and q is the frequency of the recessive allele.
+
+Human: In a population 16 percent people are recessive homozygous; find the allele and carrier frequencies using Hardy-Weinberg.
+Tiny Brain: q squared = 0.16, so q = 0.4 and p = 0.6. Carrier frequency 2pq = 2 x 0.6 x 0.4 = 0.48, or 48 percent.
+
+Human: If 1 in 10,000 babies has an autosomal recessive disease, how common are carriers?
+Tiny Brain: q squared = 0.0001, so q = 0.01 and p is about 0.99. Carriers 2pq = 2 x 0.99 x 0.01, which is about 0.02, or about 1 in 50 people.
+
+Human: If the dominant allele frequency is 0.7, what percentage of the population is homozygous dominant?
+Tiny Brain: Homozygous dominant frequency is p squared = 0.7 x 0.7 = 0.49, which is 49 percent. Heterozygotes are 2pq = 0.42 and recessives are 0.09.
+
+Human: Which five conditions must hold for a population to stay in Hardy-Weinberg equilibrium?
+Tiny Brain: There must be no mutation, no gene flow (migration), no genetic drift (large population), random mating and no natural selection. If any is broken, allele frequencies change and evolution occurs.
+
+Human: Why are Hardy-Weinberg calculations usually started from the recessive phenotype?
+Tiny Brain: Recessive individuals have only one genotype, so their frequency directly equals q squared. Dominant phenotypes include both homozygous and heterozygous people, so they cannot be split directly.
+
+Human: How does genetic drift differ from gene flow in changing allele frequency?
+Tiny Brain: Genetic drift is a random change in allele frequency by chance, strongest in small populations. Gene flow is the movement of alleles between populations through migration and interbreeding.
+
+Human: What is the bottleneck effect and how is it different from the founder effect?
+Tiny Brain: A bottleneck happens when a disaster sharply reduces a population, leaving a few survivors with a random set of alleles. The founder effect happens when a small group leaves to start a new population elsewhere.
+
+Human: What is consanguineous marriage and why does it increase recessive genetic disorders?
+Tiny Brain: It is marriage between close blood relatives such as cousins. Relatives are more likely to carry the same rare recessive allele, so their children have a higher chance of being homozygous recessive.
+
+Human: What is genetic counselling and when should a couple seek it?
+Tiny Brain: Genetic counselling is advice from a specialist on the risk of inherited disorders using family history and tests. It is useful when there is a family history of disease, consanguinity, older maternal age or a previous affected child.
+
+Human: What is amniocentesis and why is it banned for sex determination in India?
+Tiny Brain: Amniocentesis tests fetal cells from the amniotic fluid to detect chromosomal or genetic disorders. Its misuse to find the sex of the fetus led to female foeticide, so sex determination is banned under the PCPNDT Act.
+
+Human: What is a karyotype and how is it prepared?
+Tiny Brain: A karyotype is the set of chromosomes of a cell arranged in pairs by size and centromere position. Cells are arrested at metaphase using colchicine, stained and photographed.
+
+Human: Why is colchicine used to stop dividing cells at metaphase in karyotyping?
+Tiny Brain: Colchicine stops the formation of spindle fibres, so chromosomes cannot move to the poles. Cells collect at metaphase when chromosomes are most condensed and easy to count.
+
+Human: How is sex determined in humans, and who decides the sex of the child?
+Tiny Brain: Humans have XX females and XY males (male heterogamety). The father decides the sex because his sperm carries either X or Y, while all eggs carry X.
+
+Human: What is the probability that a couple with three daughters will have a son as the fourth child?
+Tiny Brain: The probability is still 1/2 (50 percent). Each birth is an independent event, so earlier children do not change the chance.
+
+Human: Why do males show X-linked recessive traits more often than females?
+Tiny Brain: Males are hemizygous, having only one X chromosome, so a single recessive allele is expressed. Females need two copies, one on each X, to show the trait.
+
+Human: What is a sex-limited trait and how is it different from a sex-influenced trait?
+Tiny Brain: A sex-limited trait is expressed in only one sex though genes are present in both, such as milk production in females or beard growth in males. A sex-influenced trait like pattern baldness appears in both sexes but is dominant in males and recessive in females.
+
+Human: What is the difference between a genetic disorder that is Mendelian and one that is chromosomal?
+Tiny Brain: A Mendelian disorder is caused by mutation in a single gene and follows Mendel's laws, such as haemophilia. A chromosomal disorder is due to missing, extra or rearranged chromosomes, such as Down syndrome.
+
+Human: Why are monozygotic twins always of the same sex while dizygotic twins may differ?
+Tiny Brain: Monozygotic twins come from one zygote that splits, so they have identical genes and the same sex. Dizygotic twins come from two separate eggs fertilised by two sperms, so they are like ordinary siblings.
+
+Human: How can a pedigree with an affected daughter of two normal parents rule out X-linked recessive inheritance?
+Tiny Brain: For an X-linked recessive daughter to be affected, her father must also be affected. If the father is normal, the trait must be autosomal recessive.
+
+Human: What is mitochondrial inheritance and why does it pass only through the mother?
+Tiny Brain: Mitochondria have their own DNA, and the zygote gets almost all its mitochondria from the egg cytoplasm. So mitochondrial disorders pass from an affected mother to all her children, but not from an affected father.
+
+Human: What is genomic imprinting in simple terms?
+Tiny Brain: Genomic imprinting is when a gene is expressed depending on whether it came from the mother or the father. Prader-Willi and Angelman syndromes arise from imprinting of the same region of chromosome 15.
+
+Human: What are penetrance and expressivity of a gene?
+Tiny Brain: Penetrance is the percentage of people with a genotype who actually show the trait. Expressivity is how strongly the trait shows in those who have it.
+
+Human: What is the difference between polygenic inheritance and multiple allelism?
+Tiny Brain: Polygenic inheritance is one trait controlled by many genes, like human height or skin colour. Multiple allelism is one gene having more than two alleles in a population, like the I gene of ABO blood groups.
+
+Human: In polygenic skin colour with three genes AaBbCc, how many phenotypes appear in the F2 generation?
+Tiny Brain: With n genes, the number of phenotypes is 2n + 1. For three genes this gives 7 phenotypes, in the ratio 1:6:15:20:15:6:1.
+
+Human: What is the ratio of a typical dihybrid test cross and what does it tell?
+Tiny Brain: A dihybrid test cross AaBb x aabb gives 1:1:1:1. This shows that the two genes assort independently and are not linked.
+
+Human: How do you calculate the distance between two genes from recombination frequency?
+Tiny Brain: Recombination frequency = (number of recombinant offspring / total offspring) x 100. One percent recombination equals one map unit or one centimorgan.
+
+Human: Why does recombination frequency between two linked genes never exceed 50 percent?
+Tiny Brain: Even if genes are far apart and crossing over happens often, half of the products remain parental type on average. So the maximum recombination is 50 percent, the same as independent assortment.
+
+Human: What is the difference between complete and incomplete linkage?
+Tiny Brain: In complete linkage, genes are so close that no crossing over occurs and only parental types appear, as in male Drosophila. In incomplete linkage some crossing over produces a few recombinant types.
+
+Human: How many types of gametes does a plant of genotype AaBbCc form?
+Tiny Brain: The number of gamete types is 2 raised to the power n, where n is the number of heterozygous pairs. So AaBbCc forms 2 x 2 x 2 = 8 types of gametes.
+
+Human: What is the probability of getting an aabbcc offspring from a cross of AaBbCc x AaBbCc?
+Tiny Brain: Each gene gives aa with probability 1/4. So the chance is 1/4 x 1/4 x 1/4 = 1/64.
+
+Human: What is epistasis and how does it change the 9:3:3:1 ratio?
+Tiny Brain: Epistasis is when one gene masks the effect of a different, non-allelic gene. Recessive epistasis gives 9:3:4 and dominant epistasis gives 12:3:1, instead of 9:3:3:1.
+
+Human: What is the 9:7 ratio of complementary genes in sweet pea flower colour?
+Tiny Brain: Purple colour appears only when both dominant genes C and P are present together. All other combinations are white, so F2 gives 9 purple to 7 white.
+
+Human: What is the inheritance of the sickle cell trait in terms of dominance at the molecular level?
+Tiny Brain: At the molecular level HbA and HbS are codominant because a carrier makes both normal and sickle haemoglobin. At the level of the disease, sickle cell anaemia behaves as recessive.
+
+Human: What is a lethal gene and how does it change a 3:1 ratio to 2:1?
+Tiny Brain: A lethal gene causes death of individuals that carry it in a certain genotype. In yellow coat colour of mice, homozygous yellow dies before birth, so a cross of two yellow mice gives 2 yellow to 1 non-yellow.
+
+Human: What are hemizygous genes and give an example?
+Tiny Brain: Hemizygous genes are present in only one copy in a diploid cell. Genes on the X chromosome of a human male are hemizygous because he has only one X.
+
+Human: How does sex determination in birds differ from humans in terms of heterogamety?
+Tiny Brain: In birds the female is heterogametic (ZW) and the male is homogametic (ZZ). So in birds the egg decides the sex, unlike humans where the sperm decides.
+
+Human: Why is haemophilia called the royal disease?
+Tiny Brain: Queen Victoria of England was a carrier and passed the haemophilia gene to several royal families of Europe through her children. Many of her male descendants were affected.
+
+Human: What is the role of SRY gene in human sex determination?
+Tiny Brain: The SRY gene on the Y chromosome codes for testis determining factor. It makes the embryonic gonad develop into a testis, so the baby becomes male.
+
+Human: What does the enzyme helicase do at the replication fork?
+Tiny Brain: Helicase breaks the hydrogen bonds between the two DNA strands and unwinds the double helix. This opens the replication fork so both strands can act as templates.
+
+Human: Why is DNA topoisomerase or gyrase needed during DNA replication?
+Tiny Brain: Unwinding DNA creates supercoiling and tension ahead of the replication fork. Topoisomerase (gyrase in bacteria) cuts and rejoins DNA strands to relieve this tension.
+
+Human: What is the role of single strand binding proteins in replication?
+Tiny Brain: Single strand binding proteins attach to the separated DNA strands. They stop the strands from rejoining or forming loops until they are copied.
+
+Human: Why does DNA polymerase need an RNA primer to start replication?
+Tiny Brain: DNA polymerase cannot start a new chain on its own; it can only add nucleotides to an existing free 3'-OH end. Primase makes a short RNA primer that provides this 3'-OH end.
+
+Human: In which direction does DNA polymerase synthesise a new strand and why?
+Tiny Brain: DNA polymerase always builds new DNA in the 5' to 3' direction. It can only add a nucleotide to the free 3'-OH group of the growing chain.
+
+Human: What does DNA ligase do in replication and why is it called molecular glue?
+Tiny Brain: DNA ligase joins the gaps between Okazaki fragments by forming phosphodiester bonds. In genetic engineering it also joins vector and insert DNA, so it is called molecular glue.
+
+Human: What are the functions of DNA polymerase I, II and III in E. coli?
+Tiny Brain: DNA polymerase III is the main replicating enzyme that elongates the new strand. DNA polymerase I removes RNA primers and fills the gaps, while polymerase II mainly helps in DNA repair.
+
+Human: What is the leading strand and how is it different from the lagging strand?
+Tiny Brain: The leading strand is made continuously in the direction the fork moves, on the template running 3' to 5'. The lagging strand is made discontinuously in short pieces, on the template running 5' to 3'.
+
+Human: What is proofreading by DNA polymerase and why is it important?
+Tiny Brain: DNA polymerase has 3' to 5' exonuclease activity that removes a wrongly added base right away. This keeps the replication error rate very low.
+
+Human: What is ori and why is a replication origin needed in a plasmid?
+Tiny Brain: Ori is the origin of replication, the DNA sequence where replication begins. Any DNA linked to an ori can be copied in the host, and ori also controls the copy number of the plasmid.
+
+Human: How many replication origins does a eukaryotic chromosome have compared with a bacterial chromosome?
+Tiny Brain: A bacterial chromosome has a single origin of replication. A eukaryotic chromosome has many origins so its long DNA can be copied in a short time.
+
+Human: In which phase of the cell cycle does DNA replication happen in eukaryotes?
+Tiny Brain: DNA replication occurs in the S phase (synthesis phase) of interphase. Replication and cell division are coordinated so that a failure leads to polyploidy or other defects.
+
+Human: What is the problem of telomere shortening and how does telomerase solve it?
+Tiny Brain: The lagging strand cannot be completed at the very end of a linear chromosome, so telomeres shorten each division. Telomerase is a reverse transcriptase carrying its own RNA template that adds repeats to the chromosome ends.
+
+Human: What is a transcription unit and which three regions does it have?
+Tiny Brain: A transcription unit is the stretch of DNA that is copied into one RNA. It has a promoter at the 5' end of the coding strand, the structural gene, and a terminator at the 3' end.
+
+Human: Why is the coding strand called so if it is not used as a template?
+Tiny Brain: The coding strand has the same sequence as the mRNA, except thymine is replaced by uracil. It is used as a reference to write gene sequences, while the template strand runs 3' to 5' and is actually copied.
+
+Human: If the coding strand of DNA is 5'-ATGCATGC-3', what is the mRNA sequence?
+Tiny Brain: The mRNA is the same as the coding strand with U in place of T. So it is 5'-AUGCAUGC-3'.
+
+Human: What are monocistronic and polycistronic transcription units?
+Tiny Brain: A monocistronic unit codes for a single polypeptide, as is common in eukaryotes. A polycistronic unit codes for several polypeptides and is common in bacteria, like the lac operon.
+
+Human: What are the three steps of transcription in bacteria?
+Tiny Brain: Transcription has initiation, elongation and termination. RNA polymerase with sigma factor binds the promoter to start, adds ribonucleotides during elongation, and stops at the terminator with help from the rho factor.
+
+Human: Why are transcription and translation coupled in bacteria but not in eukaryotes?
+Tiny Brain: Bacteria have no nuclear membrane, and their mRNA needs no processing, so ribosomes can translate it while it is still being made. In eukaryotes transcription happens in the nucleus and translation in the cytoplasm.
+
+Human: What is hnRNA and why is it longer than mature mRNA?
+Tiny Brain: Heterogeneous nuclear RNA is the primary transcript made by RNA polymerase II in eukaryotes. It contains both exons and introns, and the introns are removed by splicing to give shorter mature mRNA.
+
+Human: What is the difference between exons and introns?
+Tiny Brain: Exons are the coding sequences that appear in the mature mRNA. Introns are intervening non-coding sequences that are removed during splicing.
+
+Human: What are the 5' cap and the poly-A tail, and why are they added to eukaryotic mRNA?
+Tiny Brain: Capping adds methyl guanosine triphosphate at the 5' end, and tailing adds about 200 to 300 adenylate residues at the 3' end. They protect the mRNA from breakdown and help it get exported and translated.
+
+Human: Why is the split gene arrangement seen as an ancient feature of genes?
+Tiny Brain: Split genes with introns are found in eukaryotes, and NCERT says their presence may reflect antiquity. It is believed that splicing is a feature of the RNA world.
+
+Human: What is alternative splicing and why is it useful?
+Tiny Brain: Alternative splicing joins different combinations of exons from the same pre-mRNA. One gene can thus produce several different proteins.
+
+Human: What does it mean that the genetic code is degenerate?
+Tiny Brain: Degenerate means some amino acids are coded by more than one codon. For example leucine and serine each have six codons.
+
+Human: What does it mean that the genetic code is unambiguous and specific?
+Tiny Brain: Unambiguous means one codon codes for only one amino acid. A codon never stands for two different amino acids.
+
+Human: Why is the genetic code called nearly universal, and what are the exceptions?
+Tiny Brain: The same codons code for the same amino acids in almost all organisms, from bacteria to humans. Exceptions occur in mitochondrial codes and some protozoans, where for example UGA codes for tryptophan in mitochondria.
+
+Human: What does comma-less and non-overlapping mean in the genetic code?
+Tiny Brain: Comma-less means there are no gaps or punctuation between codons, so the code is read continuously. Non-overlapping means each base belongs to only one codon.
+
+Human: How many codons code for amino acids and which are the stop codons?
+Tiny Brain: Out of 64 codons, 61 code for amino acids and 3 are stop codons. The stop codons UAA, UAG and UGA do not code for any amino acid.
+
+Human: Which codon is the start codon and which amino acid does it code?
+Tiny Brain: AUG is the start or initiator codon. It codes for methionine in eukaryotes and formyl methionine in bacteria.
+
+Human: Which amino acids are coded by only a single codon?
+Tiny Brain: Methionine is coded only by AUG and tryptophan only by UGG. These are the two amino acids without degeneracy in the standard code.
+
+Human: What is the wobble hypothesis proposed by Crick?
+Tiny Brain: The wobble hypothesis says the third base of a codon can pair loosely with the first base of the anticodon. So one tRNA can read more than one codon, which explains degeneracy with fewer tRNAs.
+
+Human: How did Har Gobind Khorana and Marshall Nirenberg contribute to cracking the genetic code?
+Tiny Brain: Har Gobind Khorana made RNA molecules with defined repeating base sequences by chemical methods. Nirenberg used a cell-free system to show which codon makes which amino acid, starting with UUU coding phenylalanine.
+
+Human: Why did George Gamow suggest the genetic code must be a triplet?
+Tiny Brain: There are 20 amino acids but only 4 bases. A doublet code gives only 16 combinations, while a triplet gives 64, which is enough for all 20 amino acids.
+
+Human: How many amino acids will a 300 base mRNA coding region code for, ignoring the stop codon?
+Tiny Brain: Each amino acid needs three bases, so 300 bases give 100 codons. If the last codon is a stop codon, the polypeptide has 99 amino acids.
+
+Human: What is the cloverleaf structure of tRNA and what is its real 3D shape?
+Tiny Brain: The secondary structure of tRNA looks like a cloverleaf with an anticodon loop and an amino acid acceptor end. In three dimensions it is a compact inverted L shape.
+
+Human: Which end of the tRNA carries the amino acid?
+Tiny Brain: The amino acid binds to the 3' end of tRNA, which ends in the sequence CCA. The anticodon loop at the other end pairs with the mRNA codon.
+
+Human: What is aminoacylation and what energy source does it use?
+Tiny Brain: Aminoacylation is attaching an amino acid to its correct tRNA by the enzyme aminoacyl tRNA synthetase. It uses energy from ATP.
+
+Human: What are the steps of translation initiation in bacteria?
+Tiny Brain: The small ribosomal subunit binds mRNA at the start codon AUG with the initiator tRNA carrying formyl methionine. Then the large subunit joins to form the complete ribosome.
+
+Human: What happens in the elongation step of translation?
+Tiny Brain: A charged tRNA enters the A site, and a peptide bond forms between the amino acids in the P and A sites. The ribosome then moves one codon along the mRNA in the 5' to 3' direction.
+
+Human: How does translation end at a stop codon?
+Tiny Brain: When a stop codon reaches the A site, no tRNA binds there. A release factor binds instead, the polypeptide is freed and the ribosome splits into its subunits.
+
+Human: Which rRNA acts as the ribozyme that forms peptide bonds in bacteria?
+Tiny Brain: The 23S rRNA in the large subunit of the bacterial ribosome acts as the peptidyl transferase. It is a ribozyme, an RNA that works as an enzyme.
+
+Human: What is a polysome or polyribosome?
+Tiny Brain: A polysome is a chain of several ribosomes translating the same mRNA at the same time. It allows many copies of a protein to be made quickly.
+
+Human: What are the A, P and E sites on a ribosome?
+Tiny Brain: The A site (aminoacyl) receives the incoming charged tRNA, and the P site (peptidyl) holds the tRNA with the growing chain. The E site (exit) releases the empty tRNA.
+
+Human: At which levels can gene expression be regulated in eukaryotes?
+Tiny Brain: Regulation can happen at transcription (formation of primary transcript), processing (splicing), transport of mRNA from nucleus to cytoplasm, and translation. In bacteria control is mainly at transcription initiation.
+
+Human: Why is the lac operon called an inducible operon and who proposed it?
+Tiny Brain: The lac operon is normally off and is switched on (induced) by the presence of lactose. It was proposed by Francois Jacob and Jacques Monod.
+
+Human: Why is lactose or allolactose called the inducer of the lac operon?
+Tiny Brain: The inducer binds to the repressor protein and changes its shape so it cannot bind the operator. RNA polymerase can then transcribe the lacZ, lacY and lacA genes.
+
+Human: Why is regulation of the lac operon by the repressor called negative regulation?
+Tiny Brain: The repressor protein binds to the operator and blocks transcription. Since a protein turns the genes off, this is negative control.
+
+Human: What happens to the lac operon if glucose is present along with lactose?
+Tiny Brain: Bacteria prefer glucose, so the lac operon stays at a low level. Low cyclic AMP means the CAP activator does not help RNA polymerase, an effect called catabolite repression.
+
+Human: How does the tryptophan operon differ from the lac operon?
+Tiny Brain: The trp operon is a repressible operon that is normally on. When tryptophan is plentiful, it acts as a co-repressor that activates the repressor and switches the operon off.
+
+Human: What is the difference between the regulator gene i and the operator in the lac operon?
+Tiny Brain: The i gene codes for the repressor protein and is not part of the switch site. The operator is a DNA sequence next to the promoter where the repressor binds.
+
+Human: What would happen to a lac operon with a mutation that inactivates the repressor gene?
+Tiny Brain: No working repressor would be made, so the operator would always be free. The lac genes would be expressed all the time even without lactose, called constitutive expression.
+
+Human: What is the role of the lacY gene product permease?
+Tiny Brain: Permease is a membrane protein that increases the entry of lactose into the bacterial cell. lacZ makes beta-galactosidase, which breaks lactose into glucose and galactose.
+
+Human: What is the role of beta-galactosidase and what does lacA code for?
+Tiny Brain: Beta-galactosidase from lacZ hydrolyses lactose into glucose and galactose. The lacA gene codes for transacetylase.
+
+Human: How does a reverse transcriptase break the usual direction of the central dogma?
+Tiny Brain: Reverse transcriptase makes DNA from an RNA template, the opposite of normal transcription. Retroviruses like HIV use it to insert their genes into host DNA.
+
+Human: What is the difference between a gene and a cistron?
+Tiny Brain: A cistron is a segment of DNA coding for one polypeptide. The term gene is broader and in molecular terms often means the functional unit of inheritance, which may code for RNA or protein.
+
+Human: What is a mutation hotspot and what are mutagens?
+Tiny Brain: Hotspots are DNA regions that mutate much more often than others. Mutagens are agents like UV rays, X-rays and certain chemicals that increase the mutation rate.
+
+Human: How does UV light damage DNA?
+Tiny Brain: UV light causes adjacent thymine bases on the same strand to join and form thymine dimers. These distort the DNA and block replication unless repaired.
+
+Human: What is the role of RNA polymerase II in eukaryotes and which drug inhibits it?
+Tiny Brain: RNA polymerase II makes hnRNA, the precursor of mRNA. It is strongly inhibited by alpha-amanitin, a toxin from the death cap mushroom.
+
+Human: What is the rRNA composition of the bacterial 70S ribosome and the eukaryotic 80S ribosome?
+Tiny Brain: The 70S ribosome has 50S and 30S subunits, with 23S, 5S and 16S rRNAs. The 80S ribosome has 60S and 40S subunits, with 28S, 5.8S, 5S and 18S rRNAs.
+
+Human: Why is the human genome said to contain only a small fraction of coding DNA?
+Tiny Brain: Less than 2 percent of the human genome codes for proteins. Most of it consists of repeated sequences, introns and regulatory DNA.
+
+Human: What are SNPs and how many were found by the Human Genome Project?
+Tiny Brain: SNPs are single nucleotide polymorphisms, single base differences between people. About 1.4 million SNP locations were identified in the human genome.
+
+Human: How many base pairs and genes does the human genome have according to NCERT?
+Tiny Brain: The human genome has about 3164.7 million base pairs. It has about 30,000 genes, and the average gene has 3000 bases.
+
+Human: What is the difference between a nucleosome core and linker DNA?
+Tiny Brain: The core has about 200 base pairs of DNA wrapped around a histone octamer. Linker DNA joins one nucleosome to the next and is bound by histone H1.
+
+Human: Why are histones positively charged?
+Tiny Brain: Histones are rich in basic amino acids lysine and arginine, which carry positive charges. This lets them bind tightly to negatively charged DNA phosphates.
+
+Human: What are non-histone chromosomal proteins and where are they needed?
+Tiny Brain: Non-histone chromosomal (NHC) proteins help pack chromatin to higher levels beyond the nucleosome. They also include many enzymes and regulatory proteins.
+
+Human: How many hydrogen bonds join A-T and G-C base pairs, and why does it matter?
+Tiny Brain: A and T pair with two hydrogen bonds, while G and C pair with three. DNA rich in G-C is more stable and needs a higher temperature to separate.
+
+Human: If a DNA sample has 20 percent adenine, what are the percentages of other bases?
+Tiny Brain: By Chargaff's rule, thymine is also 20 percent. The remaining 60 percent is split equally, so guanine and cytosine are 30 percent each.
+
+Human: What is the length of one turn of the DNA double helix and how many base pairs does it have?
+Tiny Brain: One turn (pitch) is 3.4 nm long and has about 10 base pairs. So the distance between adjacent base pairs is 0.34 nm.
+
+Human: How do you calculate the length of DNA from the number of base pairs?
+Tiny Brain: Length = number of base pairs x 0.34 nm. For example, human DNA with 6.6 x 10 to the power 9 base pairs is about 2.2 metres long.
+
+Human: How many base pairs does the phage phi X 174 and lambda phage genome have?
+Tiny Brain: Bacteriophage phi X 174 has 5386 nucleotides of single-stranded DNA. Lambda phage has 48,502 base pairs.
+
+Human: What is the role of the TATA box in eukaryotic genes?
+Tiny Brain: The TATA box is a promoter sequence about 25 to 30 bases upstream of the start site. Transcription factors bind it and help RNA polymerase II begin transcription.
+
+Human: What are enhancers and silencers in eukaryotic gene regulation?
+Tiny Brain: Enhancers are DNA sequences that increase transcription of a gene, sometimes from far away. Silencers are sequences that reduce transcription.
+
+Human: What is RNA interference and how do siRNA and miRNA silence genes?
+Tiny Brain: RNAi is a natural defence where double-stranded RNA is cut into small RNAs that bind matching mRNA. This blocks translation or causes the mRNA to be destroyed, silencing the gene.
+
+Human: Why did Watson and Crick's DNA model use data from Rosalind Franklin and Maurice Wilkins?
+Tiny Brain: Wilkins and Franklin produced X-ray diffraction images of DNA that showed a helical structure. Watson and Crick used these with Chargaff's rules to build the double helix model in 1953.
+
+Human: How does DNA replication in eukaryotes differ from prokaryotes?
+Tiny Brain: Eukaryotes have many origins, several DNA polymerases, shorter Okazaki fragments and telomeres at chromosome ends. Prokaryotes have one origin and circular DNA, and replication is faster.
+
+Human: What is meant by semi-discontinuous replication?
+Tiny Brain: Semi-discontinuous means one new strand (leading) is made continuously while the other (lagging) is made in pieces. Both are joined to form complete new DNA.
+
+Human: How does CRISPR-Cas9 know where to cut in the genome?
+Tiny Brain: A guide RNA about 20 bases long is designed to match the target DNA sequence. The guide RNA leads the Cas9 enzyme to that spot, where Cas9 makes a double-strand cut next to a PAM sequence.
+
+Human: What is the PAM sequence and why does Cas9 need it?
+Tiny Brain: PAM (protospacer adjacent motif) is a short DNA sequence, NGG for the common Cas9, next to the target site. Cas9 cuts only where a PAM is present, which helps it avoid cutting the bacteria's own CRISPR region.
+
+Human: Where did the CRISPR-Cas system come from in nature?
+Tiny Brain: CRISPR-Cas is a natural immune system of bacteria and archaea against viruses. Bacteria store short pieces of viral DNA in CRISPR arrays and use them to recognise and cut the same virus later.
+
+Human: Who won the 2020 Nobel Prize in Chemistry for CRISPR-Cas9 genome editing?
+Tiny Brain: Emmanuelle Charpentier and Jennifer Doudna won the 2020 Nobel Prize in Chemistry. They showed in 2012 that Cas9 could be programmed with a guide RNA to cut any chosen DNA.
+
+Human: After Cas9 cuts DNA, how does the cell repair it, and how does this allow gene knockouts or insertions?
+Tiny Brain: Non-homologous end joining repairs the cut but often adds or removes bases, knocking out the gene. Homology directed repair uses a supplied template DNA to insert or correct a precise sequence.
+
+Human: How is CRISPR gene editing different from traditional recombinant DNA technology?
+Tiny Brain: Recombinant DNA technology usually adds a foreign gene carried in a vector at a random or fixed site. CRISPR edits the organism's own DNA at a chosen exact location, which is faster and more precise.
+
+Human: What are off-target effects in CRISPR and why are they a concern?
+Tiny Brain: Off-target effects are unwanted cuts at DNA sites that look similar to the target. They may cause harmful mutations, so guide RNAs are carefully designed and tested.
+
+Human: Which disease got the first approved CRISPR-based therapy, and how does it work?
+Tiny Brain: Casgevy was approved in 2023 for sickle cell disease and beta thalassemia. A patient's blood stem cells are edited to switch on fetal haemoglobin and then returned to the patient.
+
+Human: What are base editing and prime editing in modern gene editing?
+Tiny Brain: Base editing uses a modified Cas9 joined to an enzyme that changes one base into another without cutting both strands. Prime editing can write small insertions, deletions or any base change using a reverse transcriptase and a special guide RNA.
+
+Human: What is a selectable marker in a cloning vector and give examples?
+Tiny Brain: A selectable marker is a gene that helps identify and keep only transformed cells. Antibiotic resistance genes for ampicillin, tetracycline, chloramphenicol or kanamycin are common examples.
+
+Human: What is insertional inactivation in pBR322 using the tetracycline resistance gene?
+Tiny Brain: If foreign DNA is inserted at the BamHI site inside tetR, the tetracycline resistance is lost. Recombinant cells then grow on ampicillin but not on tetracycline, which identifies them.
+
+Human: Why is selection using antibiotic resistance in pBR322 considered cumbersome?
+Tiny Brain: It needs replica plating on two different antibiotic plates at the same time. Blue-white screening is simpler because it identifies recombinants on a single plate.
+
+Human: Why do recombinant colonies appear white in blue-white screening with X-gal?
+Tiny Brain: The foreign DNA is inserted inside the lacZ gene, which inactivates beta-galactosidase. Without the enzyme, the chromogenic substrate X-gal is not broken down, so colonies stay white instead of blue.
+
+Human: What is the role of IPTG in blue-white screening?
+Tiny Brain: IPTG is an inducer that switches on the lac promoter. It ensures that lacZ is expressed in non-recombinant cells so they turn blue with X-gal.
+
+Human: What is competent bacterial cell preparation using calcium chloride?
+Tiny Brain: Bacteria are treated with divalent calcium ions to make their cell walls more permeable. The cells with DNA are then kept on ice, given a quick heat shock at 42 degrees Celsius and put back on ice so DNA enters.
+
+Human: What are microinjection, biolistics and electroporation for introducing DNA?
+Tiny Brain: Microinjection injects DNA directly into the nucleus of an animal cell with a fine needle. Biolistics or a gene gun shoots gold or tungsten particles coated with DNA into plant cells, and electroporation uses an electric pulse to open pores.
+
+Human: What is a disarmed pathogen vector and give examples used in genetic engineering?
+Tiny Brain: A disarmed vector is a pathogen whose disease-causing genes are removed but which still delivers genes. Disarmed Ti plasmid of Agrobacterium for plants and disarmed retroviruses for animal cells are examples.
+
+Human: Why is the Agrobacterium Ti plasmid called a natural genetic engineer of plants?
+Tiny Brain: Agrobacterium naturally transfers a piece of its DNA called T-DNA into dicot plant cells, causing tumours. Scientists replace the tumour genes with useful genes to make transgenic plants.
+
+Human: What are the two kinds of restriction enzymes based on cutting position, exonuclease and endonuclease?
+Tiny Brain: Exonucleases remove nucleotides from the ends of DNA. Endonucleases cut at specific positions within the DNA, and restriction enzymes are endonucleases.
+
+Human: How many restriction enzymes are known and from which organisms do they come?
+Tiny Brain: More than 900 restriction enzymes have been isolated from over 230 strains of bacteria. Bacteria use them to cut invading viral DNA.
+
+Human: Why is the bacterial own DNA not cut by its restriction enzymes?
+Tiny Brain: The bacterium methylates its own DNA at the recognition sites using methylase enzymes. Methylated sites are not cut, so only foreign DNA is destroyed.
+
+Human: What is the recognition sequence of EcoRI and what ends does it produce?
+Tiny Brain: EcoRI recognises 5'-GAATTC-3' and cuts between G and A on both strands. This leaves single-stranded overhangs called sticky ends.
+
+Human: What is the difference between sticky ends and blunt ends?
+Tiny Brain: Sticky ends have short single-stranded overhangs that pair with complementary ends, making ligation easier. Blunt ends are cut straight across with no overhang, like those made by SmaI.
+
+Human: How is DNA seen after gel electrophoresis and what is elution?
+Tiny Brain: DNA bands are stained with ethidium bromide and seen as orange bands under UV light. Elution is cutting out the desired band from the gel and extracting the DNA.
+
+Human: Why do smaller DNA fragments move farther in agarose gel electrophoresis?
+Tiny Brain: DNA is negatively charged and moves toward the anode. Agarose acts as a sieve, so smaller fragments pass through pores more easily and travel farther.
+
+Human: What are the three steps of each PCR cycle and their temperatures?
+Tiny Brain: Denaturation at about 94 degrees Celsius separates the DNA strands, and annealing at about 50 to 60 degrees Celsius lets primers bind. Extension at about 72 degrees Celsius lets Taq polymerase make new strands.
+
+Human: How many DNA copies are made after 30 PCR cycles starting from one double-stranded DNA?
+Tiny Brain: Each cycle doubles the DNA, so after n cycles you get 2 to the power n copies. After 30 cycles there are about 2 to the power 30, roughly one billion copies.
+
+Human: Who invented PCR?
+Tiny Brain: Kary Mullis invented the polymerase chain reaction in 1983. He received the Nobel Prize in Chemistry in 1993.
+
+Human: What is the role of primers in PCR?
+Tiny Brain: Primers are short single-stranded DNA pieces complementary to the ends of the target region. They give DNA polymerase a starting point and decide which segment gets copied.
+
+Human: What is a bioreactor and why is it better than shake flasks for large scale production?
+Tiny Brain: A bioreactor is a large vessel, often 100 to 1000 litres, where cells grow in controlled conditions. It controls temperature, pH, oxygen, foam and nutrients, so large amounts of product can be made.
+
+Human: What are the sparger and the foam control system in a stirred-tank bioreactor?
+Tiny Brain: The sparger bubbles sterile air into the culture to supply oxygen. The foam control system stops excess foam that can block outlets and cause contamination.
+
+Human: What happens during downstream processing before a recombinant product is sold?
+Tiny Brain: The product is separated and purified, then formulated with preservatives. For drugs, strict clinical trials and quality control tests are needed before marketing.
+
+Human: Which bacteria strain is commonly used as the host in cloning experiments?
+Tiny Brain: Escherichia coli is the most common host because it grows fast and is well understood. Yeast, plant and animal cells are used when eukaryotic proteins need proper folding.
+
+Human: Why were the A and B chains of human insulin made separately in E. coli?
+Tiny Brain: Insulin is made from proinsulin containing an extra C peptide that must be removed. Eli Lilly made DNA for chains A and B separately in E. coli, then joined them by disulphide bonds.
+
+Human: What is the structure of human insulin, and how many chains does mature insulin have?
+Tiny Brain: Mature insulin has two short polypeptide chains, A and B, joined by disulphide bridges. In the body it is made as proinsulin, which loses its C peptide to become mature insulin.
+
+Human: Why was insulin from cattle and pigs replaced by recombinant human insulin?
+Tiny Brain: Animal insulin caused allergic and other reactions in some patients because it is foreign protein. Recombinant human insulin is identical to the human hormone and can be made in large amounts.
+
+Human: What is the permanent cure option for ADA deficiency mentioned in NCERT?
+Tiny Brain: If the ADA gene is introduced into cells at an early embryonic stage, it could be a permanent cure. Bone marrow transplant and enzyme replacement help, but they are not fully curative.
+
+Human: Why do ADA deficiency patients need repeated gene therapy infusions?
+Tiny Brain: Lymphocytes with the inserted ADA gene are not immortal and die after some time. So the patient needs periodic infusions of genetically engineered lymphocytes.
+
+Human: What are transgenic animals used for in research and industry?
+Tiny Brain: They are used to study normal physiology and diseases like cancer, cystic fibrosis and Alzheimer's. They also produce useful biological products and are used to test vaccines and chemical safety.
+
+Human: Which useful protein did Rosie the transgenic cow produce in 1997?
+Tiny Brain: Rosie produced milk containing human alpha-lactalbumin at 2.4 grams per litre. This milk was nutritionally better balanced for human babies than normal cow milk.
+
+Human: Why are over 95 percent of transgenic animals mice?
+Tiny Brain: Mice are small, breed quickly and their genetics is well known. Rabbits, pigs, sheep, cows and fish are also made transgenic.
+
+Human: What is alpha-1-antitrypsin produced by transgenic animals used for?
+Tiny Brain: Alpha-1-antitrypsin is a human protein used to treat emphysema. Transgenic animals can produce it in their milk.
+
+Human: What does ELISA stand for and what does it detect?
+Tiny Brain: ELISA stands for enzyme linked immunosorbent assay. It detects antigens such as viral proteins or antibodies made against a pathogen, based on antigen-antibody binding.
+
+Human: How does ELISA produce a colour signal to show a positive test?
+Tiny Brain: An enzyme is linked to an antibody that binds the target. When a substrate is added, the enzyme converts it into a coloured product whose intensity shows the amount of target.
+
+Human: How does recombinant DNA technology help in early diagnosis of HIV and cancer?
+Tiny Brain: PCR can detect very low amounts of viral DNA or RNA in HIV infection, or mutations in genes linked to cancer. A radioactive or labelled DNA probe can find mutated genes by autoradiography.
+
+Human: Why do mutated genes not show up on photographic film when using a radioactive probe?
+Tiny Brain: The probe is a single-stranded DNA or RNA that binds only to its complementary sequence. A mutated gene does not match the probe fully, so no signal appears at that spot.
+
+Human: What is the GEAC and which ministry does it work under?
+Tiny Brain: The Genetic Engineering Appraisal Committee is India's top body for approving GM organisms and their release. It works under the Ministry of Environment, Forest and Climate Change.
+
+Human: What is biopatent and which turmeric and neem cases are important for India?
+Tiny Brain: A biopatent is a patent on biological material, process or product. Patents on wound healing turmeric and on neem uses in the USA and Europe were challenged by India as traditional knowledge.
+
+Human: What is the Indian Patent Bill amendment related to biopiracy?
+Tiny Brain: The Indian Parliament cleared the second amendment of the Indian Patents Bill. It considers patent terms, emergency provisions and research and development initiatives to stop misuse of Indian biological resources.
+
+Human: What is Golden Rice and why was it developed?
+Tiny Brain: Golden Rice is a transgenic rice that makes beta-carotene, the precursor of vitamin A. It was made to reduce vitamin A deficiency, which causes night blindness in poor regions.
+
+Human: What is the Flavr Savr tomato?
+Tiny Brain: Flavr Savr was the first genetically modified food sold, in the USA in 1994. It used antisense technology to block an enzyme that softens tomatoes, so they stayed fresh longer.
+
+Human: How is Bt toxin inactive in the bacterium but active in the insect gut?
+Tiny Brain: Bacillus thuringiensis stores the toxin as an inactive protoxin crystal. The alkaline pH of the insect gut dissolves it and converts it into active toxin that makes pores in midgut cells.
+
+Human: Why does the Bt toxin not harm the Bacillus thuringiensis bacterium itself?
+Tiny Brain: The toxin exists as an inactive protoxin inside the bacterium. It becomes active only in the alkaline gut of the insect.
+
+Human: Which cry genes control cotton bollworms and which control corn borer?
+Tiny Brain: Proteins coded by cryIAc and cryIIAb control cotton bollworms. The protein of cryIAb controls corn borer.
+
+Human: What is Bt brinjal and why is it not approved for cultivation in India?
+Tiny Brain: Bt brinjal carries a cry1Ac gene to resist the fruit and shoot borer. The government put a moratorium on its release in 2010 due to safety and public concerns, though it was approved in Bangladesh.
+
+Human: What is GM mustard DMH-11 developed in India?
+Tiny Brain: DMH-11 is a hybrid mustard developed at Delhi University using barnase, barstar and bar genes. GEAC approved its environmental release in 2022.
+
+Human: What are cloning vectors like bacteriophages and cosmids used for?
+Tiny Brain: Bacteriophages carry larger DNA inserts than plasmids and have high copy numbers inside the host. Cosmids combine plasmid features with phage cos sites and can carry even larger inserts.
+
+Human: What are BAC and YAC vectors used for?
+Tiny Brain: BAC (bacterial artificial chromosome) and YAC (yeast artificial chromosome) carry very large DNA fragments. They were used in genome projects such as the Human Genome Project.
+
+Human: What is a shuttle vector?
+Tiny Brain: A shuttle vector can replicate in two different host species, such as E. coli and yeast. It carries origins of replication and markers for both hosts.
+
+Human: What is an expression vector and how is it different from a cloning vector?
+Tiny Brain: An expression vector has a strong promoter and other signals so the inserted gene is transcribed and translated into protein. A cloning vector is mainly used to make many copies of the DNA.
+
+Human: What is cDNA and why is it used to express eukaryotic genes in bacteria?
+Tiny Brain: cDNA is DNA made from mRNA by reverse transcriptase, so it lacks introns. Bacteria cannot splice introns, so cDNA lets them make the correct eukaryotic protein.
+
+Human: What is a gene library or genomic library?
+Tiny Brain: A gene library is a collection of clones that together contain all the DNA of an organism. Each clone carries one fragment in a vector.
+
+Human: What is molecular farming or biopharming?
+Tiny Brain: Molecular farming uses transgenic plants or animals to produce medicines, vaccines or enzymes. Examples include antibodies made in plants and proteins made in animal milk.
+
+Human: Why are transgenic animals used for chemical safety testing?
+Tiny Brain: Transgenic animals can carry genes that make them more sensitive to toxic substances. Results come faster than with normal animals.
+
+Human: What is the role of RCGM and IBSC in biosafety regulation in India?
+Tiny Brain: The Review Committee on Genetic Manipulation (RCGM) under the Department of Biotechnology monitors research on GM organisms. Institutional Biosafety Committees (IBSC) supervise such research at each institute.
+
+Human: What does the Cartagena Protocol on Biosafety deal with?
+Tiny Brain: The Cartagena Protocol is an international treaty under the Convention on Biological Diversity. It regulates safe transfer, handling and use of living modified organisms between countries.
+
+Human: Which Indian law framework covers the rules for hazardous microorganisms and GM organisms?
+Tiny Brain: The Rules 1989 under the Environment Protection Act 1986 govern the manufacture, use, import and storage of hazardous microorganisms and GM organisms. GEAC, RCGM and IBSC work under these rules.
+
+Human: What is gene therapy and how do somatic and germline gene therapy differ?
+Tiny Brain: Gene therapy corrects a genetic defect by inserting a normal gene into a patient's cells. Somatic therapy changes body cells and is not inherited, while germline therapy changes eggs, sperm or embryos and is passed on.
+
+Human: What is the difference between a probe and a primer in molecular biology?
+Tiny Brain: A probe is a labelled DNA or RNA used to detect a complementary sequence. A primer is a short unlabelled sequence that starts DNA synthesis.
+
+Human: What is Southern blotting used for?
+Tiny Brain: Southern blotting transfers DNA fragments from a gel to a membrane and detects a specific sequence with a labelled probe. Northern blotting does the same for RNA and Western blotting for proteins.
+
+Human: What is the role of the alkaline phosphatase enzyme in cloning?
+Tiny Brain: Alkaline phosphatase removes 5' phosphate groups from DNA ends. This stops the cut vector from rejoining itself without an insert.
+
+Human: How are DNA molecules precipitated during isolation of DNA?
+Tiny Brain: Chilled ethanol is added to the purified DNA solution. DNA comes out as fine threads that can be spooled out with a glass rod.
+
+Human: Which enzymes remove RNA and proteins during DNA isolation?
+Tiny Brain: Ribonuclease removes RNA and protease removes proteins. Lysozyme breaks bacterial cell walls, cellulase breaks plant cell walls and chitinase breaks fungal walls.
+
+Human: What are the stages of spermatogenesis from spermatogonia to sperm?
+Tiny Brain: Diploid spermatogonia grow into primary spermatocytes, which finish meiosis I to form two haploid secondary spermatocytes. These complete meiosis II to form four spermatids, which change into sperms by spermiogenesis.
+
+Human: What is spermiogenesis and how is it different from spermiation?
+Tiny Brain: Spermiogenesis is the transformation of round spermatids into tailed spermatozoa. Spermiation is the release of these sperms from the Sertoli cells into the seminiferous tubule lumen.
+
+Human: How many sperms and how many eggs are formed from one primary spermatocyte and one primary oocyte?
+Tiny Brain: One primary spermatocyte forms four sperms. One primary oocyte forms only one ovum plus polar bodies, because cytoplasm divides unequally.
+
+Human: When does oogenesis begin in a human female and at which stage do primary oocytes stay arrested?
+Tiny Brain: Oogenesis starts in the fetal ovary, where oogonia form before birth. Primary oocytes begin meiosis I and stay arrested in prophase I until puberty.
+
+Human: At what stage is the human egg released from the ovary during ovulation?
+Tiny Brain: The ovum is released as a secondary oocyte arrested at metaphase II. Meiosis II is completed only when a sperm enters it.
+
+Human: What is the difference between primary, secondary, tertiary and Graafian follicles?
+Tiny Brain: A primary follicle is a primary oocyte with a layer of granulosa cells, and a secondary follicle has more granulosa layers and a theca. A tertiary follicle has a fluid-filled antrum, and the mature Graafian follicle releases the secondary oocyte.
+
+Human: How many primary follicles are left in each ovary at puberty?
+Tiny Brain: About 60,000 to 80,000 primary follicles remain in each ovary at puberty. Many follicles degenerate between birth and puberty.
+
+Human: What is the zona pellucida and why is it important?
+Tiny Brain: The zona pellucida is a glycoprotein layer around the secondary oocyte. It lets only sperm of the same species bind and blocks entry of more sperms after fertilisation.
+
+Human: Which hormones control spermatogenesis in males?
+Tiny Brain: GnRH from the hypothalamus causes release of LH and FSH from the pituitary. LH makes Leydig cells secrete androgens, and FSH acts on Sertoli cells to help spermiogenesis.
+
+Human: What are the parts of a human sperm and the role of each?
+Tiny Brain: The head has the haploid nucleus and the acrosome with enzymes for egg penetration. The middle piece has mitochondria for energy, and the tail helps the sperm swim.
+
+Human: How many sperms are released in one ejaculation and what percentage must be normal for fertility?
+Tiny Brain: A human male ejaculates about 200 to 300 million sperms. For normal fertility at least 60 percent must have normal shape and at least 40 percent must show vigorous motility.
+
+Human: What are the accessory glands of the male reproductive system?
+Tiny Brain: The paired seminal vesicles, the prostate gland and the paired bulbourethral (Cowper's) glands. Their secretions form seminal plasma rich in fructose, calcium and enzymes.
+
+Human: Why are the testes located outside the abdomen in the scrotum?
+Tiny Brain: The scrotum keeps testes about 2 to 2.5 degrees Celsius lower than body temperature. This lower temperature is needed for spermatogenesis.
+
+Human: What are the phases of the human menstrual cycle?
+Tiny Brain: The cycle has the menstrual phase (days 1 to 5), the follicular or proliferative phase, ovulation around day 14, and the luteal or secretory phase. A typical cycle is about 28 to 29 days.
+
+Human: Why does menstruation occur when the ovum is not fertilised?
+Tiny Brain: Without fertilisation the corpus luteum degenerates and progesterone falls. The thick endometrium then breaks down and flows out as menstrual blood.
+
+Human: What causes ovulation in the middle of the menstrual cycle?
+Tiny Brain: Rising estrogen from the growing follicle triggers a sharp surge of LH and FSH from the pituitary around day 14. This LH surge causes the Graafian follicle to rupture and release the ovum.
+
+Human: Which hormone is mainly secreted by the corpus luteum and what does it do?
+Tiny Brain: The corpus luteum secretes large amounts of progesterone. Progesterone keeps the endometrium thick and ready for implantation.
+
+Human: Which hormone level rises during the follicular phase and what does it do to the uterus?
+Tiny Brain: Estrogen from growing follicles rises during the follicular phase. It causes regeneration and thickening of the endometrium, so this is also called the proliferative phase.
+
+Human: What are menarche and menopause?
+Tiny Brain: Menarche is the first menstruation at puberty. Menopause is the stopping of menstrual cycles, around 50 years of age.
+
+Human: Why do menstrual cycles stop during pregnancy?
+Tiny Brain: The corpus luteum keeps making progesterone, supported by hCG from the placenta. High progesterone and estrogen keep the endometrium intact and stop new follicles from maturing.
+
+Human: Where in the female tract does fertilisation take place in humans?
+Tiny Brain: Fertilisation occurs in the ampullary region of the fallopian tube (oviduct). Both the ovum and sperm must reach the ampulla at the same time.
+
+Human: What happens during the acrosomal reaction at fertilisation?
+Tiny Brain: The acrosome of the sperm releases enzymes like hyaluronidase that dissolve the layers around the egg. This lets the sperm reach and fuse with the egg membrane.
+
+Human: How does the egg prevent polyspermy after the first sperm enters?
+Tiny Brain: Once a sperm contacts the zona pellucida, changes in the zona block entry of other sperms. This ensures only one sperm fertilises the egg.
+
+Human: What is cleavage and what are blastomeres?
+Tiny Brain: Cleavage is the rapid mitotic division of the zygote as it moves through the oviduct. The daughter cells formed are called blastomeres.
+
+Human: What is a morula and how does it become a blastocyst?
+Tiny Brain: A morula is a solid ball of 8 to 16 blastomeres. It continues to divide and forms a hollow blastocyst with an outer trophoblast and an inner cell mass.
+
+Human: What is implantation and when does it happen?
+Tiny Brain: Implantation is the attachment of the blastocyst to the endometrium of the uterus, which leads to pregnancy. It happens about seven days after fertilisation.
+
+Human: What do the trophoblast and inner cell mass of the blastocyst form?
+Tiny Brain: The trophoblast attaches to the endometrium and helps form the placenta. The inner cell mass becomes the embryo.
+
+Human: Why are inner cell mass cells called stem cells?
+Tiny Brain: Inner cell mass cells can divide and give rise to all tissues and organs of the body. This ability to form any cell type makes them pluripotent stem cells.
+
+Human: What are chorionic villi and how is the placenta formed?
+Tiny Brain: After implantation finger-like chorionic villi grow from the trophoblast into the uterine tissue. The villi and uterine tissue interdigitate to form the placenta.
+
+Human: Which hormones are produced by the human placenta?
+Tiny Brain: The placenta produces hCG, hPL (human placental lactogen), estrogens and progestogens. Relaxin is also secreted during pregnancy, mainly by the ovary in later stages.
+
+Human: Why is hCG used in home pregnancy tests?
+Tiny Brain: hCG is made by the developing embryo and placenta soon after implantation, and it appears in urine. Detecting hCG confirms pregnancy.
+
+Human: What does the hormone relaxin do during pregnancy?
+Tiny Brain: Relaxin softens and relaxes the pubic symphysis ligaments and cervix. This helps the birth canal widen during childbirth.
+
+Human: What are the three germ layers formed after implantation and when does gastrulation occur?
+Tiny Brain: The inner cell mass forms ectoderm, mesoderm and endoderm by gastrulation, soon after implantation. All tissues and organs come from these three layers.
+
+Human: When does the human fetal heart form and when are first movements felt?
+Tiny Brain: The heart develops after one month of pregnancy. Fetal movements are first noticed during the fifth month.
+
+Human: What is the duration of human pregnancy and what happens by the end of the first trimester?
+Tiny Brain: Human pregnancy lasts about nine months. By the end of the first trimester most major organ systems are formed.
+
+Human: What triggers parturition or childbirth in humans?
+Tiny Brain: Signals from the fully developed fetus and placenta induce mild uterine contractions, called the fetal ejection reflex. This triggers oxytocin release from the maternal pituitary, which causes stronger contractions.
+
+Human: Why is colostrum important for newborn babies?
+Tiny Brain: Colostrum is the first milk produced in the initial days of lactation. It contains IgA antibodies that give passive immunity to the baby.
+
+Human: How do natural methods of contraception like periodic abstinence and coitus interruptus work?
+Tiny Brain: Periodic abstinence avoids intercourse from day 10 to 17 of the cycle when ovulation is likely. Coitus interruptus means withdrawal before ejaculation, but both methods have high failure rates.
+
+Human: Why does lactational amenorrhea act as a natural contraceptive and for how long?
+Tiny Brain: While a mother breastfeeds fully, ovulation and the menstrual cycle are suppressed. It works only up to about six months after birth.
+
+Human: How do condoms, diaphragms, cervical caps and vaults work as barrier contraceptives?
+Tiny Brain: They physically stop sperm from meeting the ovum. Condoms also protect against STIs, while diaphragms, caps and vaults cover the cervix and are reusable.
+
+Human: What are the three types of intrauterine devices with examples?
+Tiny Brain: Non-medicated IUDs like Lippes loop, copper releasing IUDs like CuT, Cu7 and Multiload 375, and hormone releasing IUDs like Progestasert and LNG-20. They are inserted into the uterus by doctors or trained nurses.
+
+Human: How does a copper releasing IUD prevent pregnancy?
+Tiny Brain: Copper ions released in the uterus suppress sperm motility and its ability to fertilise. IUDs also increase phagocytosis of sperms within the uterus.
+
+Human: How do hormone releasing IUDs act on the uterus and cervix?
+Tiny Brain: They make the uterus unsuitable for implantation and the cervix hostile to sperms. Progestasert and LNG-20 release progestogens.
+
+Human: How do oral contraceptive pills prevent pregnancy?
+Tiny Brain: The pills contain progestogens alone or with estrogen. They inhibit ovulation and implantation and change cervical mucus to block sperm entry.
+
+Human: What is Saheli and who developed it?
+Tiny Brain: Saheli is a once a week non-steroidal oral contraceptive pill. It was developed by the Central Drug Research Institute (CDRI) in Lucknow.
+
+Human: What are emergency contraceptives and within what time must they be taken?
+Tiny Brain: Emergency contraceptives are progestogen or progestogen-estrogen pills, or IUDs, used after unprotected intercourse or rape. They must be used within 72 hours to be effective.
+
+Human: What are vasectomy and tubectomy?
+Tiny Brain: Vasectomy is male sterilisation where a small part of the vas deferens is cut or tied. Tubectomy is female sterilisation where a part of the fallopian tube is removed or tied.
+
+Human: Why are surgical sterilisation methods called terminal methods of contraception?
+Tiny Brain: Vasectomy and tubectomy are permanent methods that block gamete transport. Reversal is very poor, so they suit people who want no more children.
+
+Human: Which contraceptive method protects against both pregnancy and sexually transmitted infections?
+Tiny Brain: Condoms protect against both. Made of thin rubber or latex, they block sperm and also reduce the spread of STIs like HIV.
+
+Human: What are the qualities of an ideal contraceptive?
+Tiny Brain: An ideal contraceptive is user friendly, easily available, effective and reversible. It should have no or least side effects and should not interfere with sexual drive.
+
+Human: When was MTP legalised in India and up to how many weeks is it considered safe?
+Tiny Brain: Medical termination of pregnancy was legalised in India in 1971, with conditions to avoid misuse. MTPs are relatively safe during the first trimester, up to 12 weeks.
+
+Human: What did the MTP Amendment Act 2017 allow regarding the time limit for termination?
+Tiny Brain: Pregnancy can be terminated up to 12 weeks on the opinion of one registered medical practitioner. Between 12 and 24 weeks the opinion of two practitioners is needed, for reasons like risk to the mother or fetal abnormalities.
+
+Human: Which sexually transmitted infections are completely curable if detected early?
+Tiny Brain: Gonorrhoea, syphilis, chlamydiasis, trichomoniasis and genital warts are curable if treated early. Hepatitis B, genital herpes and HIV infection are not completely curable.
+
+Human: What are the possible complications of untreated sexually transmitted infections?
+Tiny Brain: Untreated STIs can cause pelvic inflammatory disease, abortions, stillbirths and ectopic pregnancy. They can also lead to infertility and cancer of the reproductive tract.
+
+Human: Why are people aged 15 to 24 years at highest risk of STIs?
+Tiny Brain: NCERT notes that STI incidence is highest in the 15 to 24 years age group. Lack of awareness, multiple partners and unsafe sex increase the risk.
+
+Human: What is infertility and why should couples not blame only the female partner?
+Tiny Brain: Infertility is the inability to produce children despite unprotected sex for a long time. The cause may be physical, congenital, disease, drugs, immunological or psychological, and may be in either partner.
+
+Human: What are assisted reproductive technologies or ART?
+Tiny Brain: ART are special methods to help infertile couples have children. They include IVF with embryo transfer, ZIFT, IUT, GIFT, ICSI, artificial insemination and IUI.
+
+Human: What is a test tube baby and how is IVF-ET done?
+Tiny Brain: In IVF-ET, ova from the wife or donor and sperm from the husband or donor are fused in the laboratory to form a zygote. The zygote or early embryo is then transferred into the female, and the child born is called a test tube baby.
+
+Human: How does ZIFT differ from IUT in embryo transfer?
+Tiny Brain: In ZIFT the zygote or early embryo with up to 8 blastomeres is transferred into the fallopian tube. In IUT an embryo with more than 8 blastomeres is transferred into the uterus.
+
+Human: How is GIFT different from ZIFT?
+Tiny Brain: GIFT (gamete intra fallopian transfer) puts an ovum from a donor into the fallopian tube of a woman who cannot produce ova, so fertilisation happens inside her body. ZIFT transfers an already formed zygote made in the laboratory.
+
+Human: What is ICSI and when is it used?
+Tiny Brain: Intra cytoplasmic sperm injection injects a single sperm directly into the ovum in the laboratory to form an embryo. It is used when the male has very low sperm count or poor sperm motility.
+
+Human: What is artificial insemination and how is IUI a form of it?
+Tiny Brain: Artificial insemination places semen from the husband or a donor artificially into the female tract. In IUI (intra uterine insemination) the semen is put directly into the uterus.
+
+Human: Why are ART methods not available to most Indian couples, and what alternative does NCERT suggest?
+Tiny Brain: ART needs specialised professionals and expensive equipment, so very few centres offer it. NCERT suggests legal adoption as a good option for childless couples.
+
+Human: What is the difference between in vivo and in vitro fertilisation?
+Tiny Brain: In vivo fertilisation happens inside the female body. In vitro fertilisation happens outside the body in a laboratory, as in IVF.
+
+Human: What are the main reasons for India's rapid population growth after Independence?
+Tiny Brain: Death rates, maternal mortality and infant mortality fell sharply due to better health care, while birth rates stayed high. This increased the number of people in the reproductive age group.
+
+Human: Why was the marriageable age raised in India as a population control measure?
+Tiny Brain: Delaying marriage reduces the years of childbearing and lowers the birth rate. The legal marriageable age is 18 years for females and 21 years for males.
+
+Human: When did India start its family planning programme?
+Tiny Brain: India started the family planning programme in 1951 and was among the first countries to do so. It later became the Reproductive and Child Health (RCH) programme.
+
+Human: What is amniocentesis useful for besides sex determination, which is banned?
+Tiny Brain: It detects chromosomal disorders like Down syndrome and metabolic disorders in the fetus. Such tests help parents and doctors decide on care early in pregnancy.
+
+Human: What are the male sex accessory ducts in order from testis to outside?
+Tiny Brain: Sperms pass from seminiferous tubules to rete testis, vasa efferentia, epididymis, vas deferens and the ejaculatory duct. Finally they leave through the urethra.
+
+Human: Which parts of the female reproductive system form the external genitalia?
+Tiny Brain: The external genitalia include the mons pubis, labia majora, labia minora, hymen and clitoris. The hymen may break due to many reasons and is not a reliable sign of virginity.
+
+Human: What are the three layers of the uterine wall?
+Tiny Brain: The outer thin perimetrium, the middle thick muscular myometrium and the inner glandular endometrium. The myometrium contracts strongly during delivery.
+
+Human: What is the structure of the mammary gland and how does milk flow out?
+Tiny Brain: Each breast has 15 to 20 mammary lobes with clusters of alveoli that secrete milk. Milk flows through mammary tubules, ducts, ampulla and lactiferous duct to the nipple.
+
+Human: How is spermatogenesis different from oogenesis in timing and products?
+Tiny Brain: Spermatogenesis starts at puberty and continues throughout life, producing four sperms from each spermatocyte. Oogenesis starts before birth, stops at menopause and gives only one ovum per oocyte.
+
+Human: Which organism causes typhoid fever and which test confirms it?
+Tiny Brain: Typhoid is caused by the bacterium Salmonella typhi, which spreads through contaminated food and water. It is confirmed by the Widal test.
+
+Human: Which pathogens cause pneumonia and how does it affect the lungs?
+Tiny Brain: Bacteria such as Streptococcus pneumoniae and Haemophilus influenzae cause pneumonia. They infect the alveoli, which fill with fluid, causing breathing problems, fever, cough and in severe cases bluish lips and nails.
+
+Human: How is the common cold different from pneumonia in cause and severity?
+Tiny Brain: The common cold is caused by rhinoviruses that infect the nose and respiratory passage but not the lungs. It lasts 3 to 7 days, while bacterial pneumonia infects the lung alveoli and can be serious.
+
+Human: Which Plasmodium species causes the most dangerous malignant malaria?
+Tiny Brain: Plasmodium falciparum causes malignant malaria, which can be fatal. Plasmodium vivax and Plasmodium malariae cause milder forms.
+
+Human: What is haemozoin and why does it cause chill and high fever in malaria?
+Tiny Brain: When parasites rupture red blood cells, they release a toxic substance called haemozoin. It causes the recurring chill and high fever every three to four days.
+
+Human: Where does sexual reproduction of Plasmodium occur and where does asexual reproduction occur?
+Tiny Brain: Asexual reproduction happens in the human liver cells and red blood cells. Sexual stages (gametocytes) fuse in the gut of the female Anopheles mosquito, which is the definitive host.
+
+Human: In which form does Plasmodium enter the human body?
+Tiny Brain: Plasmodium enters as sporozoites through the bite of an infected female Anopheles mosquito. The sporozoites first reach the liver cells and multiply there.
+
+Human: What is amoebiasis and which insect acts as a mechanical carrier?
+Tiny Brain: Amoebiasis or amoebic dysentery is caused by Entamoeba histolytica in the large intestine. Houseflies carry the cysts from faeces to food and water.
+
+Human: How does Ascaris spread and what symptoms does ascariasis cause?
+Tiny Brain: Eggs of the roundworm Ascaris pass in faeces and contaminate soil, water and vegetables. Infection causes internal bleeding, muscular pain, fever, anaemia and blockage of the intestine.
+
+Human: Which worm causes elephantiasis and how is it transmitted?
+Tiny Brain: Filariasis or elephantiasis is caused by Wuchereria bancrofti and Wuchereria malayi. They are spread by the bite of the female Culex mosquito and cause swelling of the lower limbs and genital organs.
+
+Human: Which fungi cause ringworm and where does it appear?
+Tiny Brain: Ringworm is caused by fungi of the genera Microsporum, Trichophyton and Epidermophyton. It appears as dry, scaly, itchy lesions on skin, nails and scalp, especially in moist areas like skin folds.
+
+Human: Which diseases in NCERT are spread by the Aedes mosquito?
+Tiny Brain: Aedes mosquitoes spread dengue and chikungunya. Controlling mosquito breeding in stored water and introducing Gambusia fish that eat larvae help control them.
+
+Human: What are the physical, physiological, cellular and cytokine barriers of innate immunity?
+Tiny Brain: Skin and mucus are physical barriers, while stomach acid, saliva and tears are physiological barriers. Cellular barriers include neutrophils, monocytes and natural killer cells, and cytokine barriers are interferons that protect cells from viruses.
+
+Human: How is innate immunity different from acquired immunity?
+Tiny Brain: Innate immunity is non-specific and present from birth. Acquired immunity is pathogen specific and has memory, so the second exposure gives a faster, stronger response.
+
+Human: What is the difference between primary and secondary immune responses?
+Tiny Brain: The primary response occurs at the first encounter with a pathogen and is of low intensity. The secondary or anamnestic response on a later encounter is much stronger because of memory cells.
+
+Human: How do B lymphocytes and T lymphocytes differ in the immune response?
+Tiny Brain: B lymphocytes make antibodies that circulate in blood, giving humoral immunity. T lymphocytes do not make antibodies but help B cells and kill infected cells, giving cell-mediated immunity.
+
+Human: What is the basic structure of an antibody molecule?
+Tiny Brain: Each antibody has four polypeptide chains, two small light chains and two long heavy chains, so it is written H2L2. The chains form a Y shape held by disulphide bonds.
+
+Human: Which are the five classes of antibodies listed in NCERT?
+Tiny Brain: The five types are IgA, IgM, IgE, IgG and IgD. IgG can cross the placenta, IgA is in colostrum and IgE is linked to allergy.
+
+Human: Why is graft rejection an example of cell-mediated immunity?
+Tiny Brain: The body recognises the graft cells as non-self and T lymphocytes attack them. So tissue and blood group matching is needed before transplants, and patients take immunosuppressants for life.
+
+Human: What is the difference between active and passive immunity with examples?
+Tiny Brain: Active immunity develops when the body makes its own antibodies after infection or vaccination, and it is slow but long lasting. Passive immunity comes from ready-made antibodies, like maternal IgG across the placenta or antitoxin injections, and acts fast but is short lived.
+
+Human: Why is anti-tetanus serum given instead of a vaccine after a deep wound?
+Tiny Brain: The wound needs quick protection, and a vaccine takes time to build antibodies. Preformed antibodies or antitoxin give immediate passive immunity.
+
+Human: How does a vaccine provide protection, and what are memory cells?
+Tiny Brain: A vaccine contains inactivated or weakened pathogens or their antigens that trigger the primary immune response. Memory B and T cells form, so a later real infection is stopped quickly.
+
+Human: Which vaccine made by recombinant DNA technology is mentioned in NCERT?
+Tiny Brain: The hepatitis B vaccine is produced from yeast using recombinant DNA technology. Recombinant methods allow large scale production of pure antigen.
+
+Human: What happens in the body during an allergic reaction?
+Tiny Brain: Allergens like dust, pollen and mites cause the production of IgE antibodies. Mast cells then release chemicals like histamine and serotonin, causing sneezing, watery eyes and difficulty in breathing.
+
+Human: Which drugs are used to treat the symptoms of allergy?
+Tiny Brain: Antihistamines, adrenaline and steroids quickly reduce allergy symptoms. Modern lifestyle with less early exposure to germs is thought to raise allergy rates.
+
+Human: What is autoimmunity and give an example?
+Tiny Brain: Autoimmunity is when the immune system attacks the body's own cells by mistake. Rheumatoid arthritis is a common example given in NCERT.
+
+Human: What are primary and secondary lymphoid organs?
+Tiny Brain: Primary lymphoid organs are the bone marrow and thymus, where lymphocytes are formed and mature. Secondary organs include the spleen, lymph nodes, tonsils, Peyer's patches and appendix, where lymphocytes meet antigens.
+
+Human: Why does the thymus become smaller in adults?
+Tiny Brain: The thymus is large at birth and shrinks with age, and is very small by puberty. It is where T lymphocytes mature.
+
+Human: What is MALT and how much of lymphoid tissue does it make up?
+Tiny Brain: Mucosa associated lymphoid tissue lines the respiratory, digestive and urogenital tracts. It makes up about 50 percent of the lymphoid tissue in the body.
+
+Human: Which virus causes AIDS and what type of genome does it have?
+Tiny Brain: AIDS is caused by the Human Immunodeficiency Virus, a retrovirus. It has an RNA genome and an envelope.
+
+Human: Which cells does HIV attack and how does it replicate inside them?
+Tiny Brain: HIV first enters macrophages, where its RNA is copied into DNA by reverse transcriptase and inserted into host DNA. Macrophages act as an HIV factory, and the virus then attacks helper T lymphocytes (TH cells).
+
+Human: Why do AIDS patients suffer infections from organisms like Mycobacterium and Toxoplasma?
+Tiny Brain: HIV steadily reduces the number of helper T cells, weakening immunity. The patient cannot fight even common infections, called opportunistic infections.
+
+Human: How is HIV transmitted and how is AIDS diagnosed?
+Tiny Brain: HIV spreads by sexual contact with an infected person, contaminated blood, shared needles and from mother to child through the placenta. ELISA is the widely used test for diagnosis.
+
+Human: What is the role of NACO in India?
+Tiny Brain: The National AIDS Control Organisation works to prevent and control HIV and AIDS in India. It promotes safe blood, condom use and awareness along with non-government groups.
+
+Human: How do normal cells and cancer cells differ in contact inhibition?
+Tiny Brain: Normal cells stop dividing when they touch other cells, called contact inhibition. Cancer cells lose this property and keep dividing to form tumours.
+
+Human: How are benign tumours different from malignant tumours?
+Tiny Brain: Benign tumours stay in their original location and do not spread, causing limited damage. Malignant tumours grow rapidly, invade nearby tissue and spread to other sites by metastasis.
+
+Human: What are proto-oncogenes and oncogenes?
+Tiny Brain: Proto-oncogenes are normal genes that control cell growth. When activated by mutation they become oncogenes, which can cause cancer.
+
+Human: Which physical, chemical and biological agents act as carcinogens?
+Tiny Brain: Ionising radiation like X-rays and gamma rays and non-ionising UV rays cause DNA damage. Chemicals in tobacco smoke and oncogenic viruses are also important carcinogens.
+
+Human: Which techniques are used to detect cancer, as listed in NCERT?
+Tiny Brain: Cancer is detected by biopsy and histopathology, blood and bone marrow tests, and imaging like radiography, CT and MRI. Antibodies against cancer antigens and molecular tests for genes help too.
+
+Human: How do radiotherapy, chemotherapy and immunotherapy treat cancer?
+Tiny Brain: Radiotherapy kills tumour cells with radiation, and chemotherapy uses drugs that kill dividing cancer cells. Immunotherapy uses biological response modifiers like alpha-interferon to activate the immune system against the tumour.
+
+Human: Why does CT scanning differ from MRI in detecting tumours?
+Tiny Brain: CT uses X-rays to make a three dimensional image of internal organs. MRI uses strong magnetic fields and non-ionising radiation to detect changes in living tissue.
+
+Human: Which plant gives opioids like morphine and heroin and how do they act?
+Tiny Brain: Opioids come from the latex of the poppy plant Papaver somniferum. They bind opioid receptors in the brain and gut, and heroin (smack) is a depressant that slows body functions.
+
+Human: Which plant gives cannabinoids and what part does each product come from?
+Tiny Brain: Cannabinoids come from the plant Cannabis sativa. Marijuana, hashish, charas and ganja are made from its flower tops, leaves and resin, and they affect the cardiovascular system.
+
+Human: What is cocaine, which plant does it come from and how does it act?
+Tiny Brain: Cocaine is obtained from the coca plant Erythroxylum coca, native to South America. It interferes with transport of dopamine and gives euphoria, but excess causes hallucinations.
+
+Human: Which plants have hallucinogenic properties according to NCERT?
+Tiny Brain: Atropa belladonna and Datura are plants with hallucinogenic properties. Drugs like LSD and barbiturates are misused too.
+
+Human: What are the warning signs of drug and alcohol abuse in adolescents?
+Tiny Brain: Signs include falling academic performance, unexplained absence from school, loss of interest in hobbies and withdrawal from family. Changes in sleep and eating habits and aggressive behaviour may also appear.
+
+Human: What are withdrawal symptoms in drug dependence?
+Tiny Brain: When a dependent person suddenly stops taking a drug, they show anxiety, shakiness, nausea and sweating. Severe withdrawal can be life threatening and needs medical supervision.
+
+Human: Why is smoking harmful, according to NCERT?
+Tiny Brain: Tobacco contains nicotine, which raises blood pressure and heart rate. Smoking increases carbon monoxide in blood, reducing oxygen supply, and causes cancers of the lung, throat and bladder.
+
+Human: How do adolescents get pushed into drugs and how can it be prevented?
+Tiny Brain: Curiosity, peer pressure, need for adventure and stress from exams push teenagers toward drugs. Avoiding undue pressure, education and counselling, and help from parents and peers can prevent it.
+
+Human: Why is alcohol abuse harmful to the liver?
+Tiny Brain: Long-term heavy drinking damages the liver and causes cirrhosis. It also harms the nervous system and the stomach.
+
+Human: Why do anabolic steroids misused by athletes harm both men and women?
+Tiny Brain: In females they cause masculinisation, mood swings, abnormal menstrual cycles and hair growth. In males they cause acne, reduced testes size, low sperm production and breast enlargement.
+
+Human: If a plant cell has solute potential of -0.8 MPa and pressure potential of 0.3 MPa, what is its water potential?
+Tiny Brain: Water potential = solute potential + pressure potential. So it is -0.8 + 0.3 = -0.5 MPa.
+
+Human: What is the water potential of pure water at standard conditions and why?
+Tiny Brain: Pure water has a water potential of zero. Adding any solute lowers it, so all solutions have negative water potential.
+
+Human: Between two adjacent cells with water potential -0.3 MPa and -0.6 MPa, which way does water move?
+Tiny Brain: Water moves from higher to lower water potential. So it flows from the cell at -0.3 MPa to the cell at -0.6 MPa.
+
+Human: What is the pressure potential of a fully plasmolysed cell and a fully turgid cell?
+Tiny Brain: A fully plasmolysed cell has pressure potential zero, so its water potential equals its solute potential. A fully turgid cell has water potential zero because pressure potential balances solute potential.
+
+Human: What is incipient plasmolysis and why is it used to find osmotic potential?
+Tiny Brain: Incipient plasmolysis is when the protoplast just begins to pull away from the cell wall. At this point pressure potential is zero, so the external solution concentration equals the cell's solute potential.
+
+Human: What is the difference between hypotonic, isotonic and hypertonic solutions for a plant cell?
+Tiny Brain: In a hypotonic solution water enters the cell and it becomes turgid. In an isotonic solution there is no net flow, and in a hypertonic solution water leaves and the cell plasmolyses.
+
+Human: Why does a raisin swell when placed in water?
+Tiny Brain: The raisin has a lower water potential than the surrounding water. Water enters by osmosis and the raisin swells.
+
+Human: How does transpiration pull explain the ascent of sap in tall trees?
+Tiny Brain: Water evaporates from leaf cells, creating a tension that pulls water up through xylem. Cohesion between water molecules and adhesion to xylem walls keep the water column unbroken.
+
+Human: Why is transpiration called a necessary evil?
+Tiny Brain: It causes great water loss, up to 99 percent of water absorbed. But it also creates transpiration pull, cools the leaf and helps move minerals, so it is needed.
+
+Human: How does potassium ion movement open and close stomata?
+Tiny Brain: Guard cells take up potassium ions, which lowers their water potential, so water enters and they become turgid and open the pore. When potassium leaves, they lose water and the stomata close.
+
+Human: Why do stomata open when the inner walls of guard cells are thick?
+Tiny Brain: The inner wall facing the pore is thick and elastic, while the outer wall is thin. When turgid, the outer walls bulge outward and pull the inner walls, opening the pore, aided by radially arranged cellulose microfibrils.
+
+Human: What is the role of abscisic acid in closing stomata during drought?
+Tiny Brain: During water stress the leaf makes more abscisic acid. ABA causes potassium to leave guard cells, which become flaccid and close the stomata.
+
+Human: How many molecules of CO2 and turns of the Calvin cycle are needed to make one glucose?
+Tiny Brain: Six molecules of CO2 must be fixed, so the Calvin cycle runs six times for one glucose. This uses 18 ATP and 12 NADPH.
+
+Human: How many ATP are needed per CO2 fixed in C4 plants compared with C3 plants?
+Tiny Brain: C3 plants need 3 ATP and 2 NADPH per CO2 fixed. C4 plants need 5 ATP and 2 NADPH because extra ATP is used to regenerate PEP.
+
+Human: What is the primary CO2 acceptor and first stable product in C3 and C4 plants?
+Tiny Brain: In C3 plants RuBP accepts CO2 and the first product is 3-phosphoglyceric acid (PGA), a 3 carbon compound. In C4 plants PEP accepts CO2 in mesophyll cells and the first product is oxaloacetic acid (OAA), a 4 carbon compound.
+
+Human: Why do C4 plants lack photorespiration?
+Tiny Brain: C4 plants concentrate CO2 around RuBisCO in bundle sheath cells. High CO2 makes RuBisCO work as a carboxylase instead of an oxygenase, so photorespiration does not happen.
+
+Human: Why is PEP carboxylase better than RuBisCO at catching CO2?
+Tiny Brain: PEP carboxylase has a high affinity for CO2 and does not bind oxygen. So it fixes CO2 efficiently even at low concentration in hot conditions.
+
+Human: Which pigment is called the chief pigment of photosynthesis and what are its absorption peaks?
+Tiny Brain: Chlorophyll a is the chief pigment and forms the reaction centres. It absorbs most strongly in the blue and red regions of light.
+
+Human: What are the absorption peaks of P680 and P700 reaction centres?
+Tiny Brain: P680 of photosystem II absorbs light best at 680 nm. P700 of photosystem I absorbs best at 700 nm.
+
+Human: What is the red drop and Emerson enhancement effect?
+Tiny Brain: Red drop is the sharp fall in photosynthesis in light beyond 680 nm. Emerson found that adding shorter wavelength light with far red light increased the rate, proving two photosystems work together.
+
+Human: How many molecules of ATP are produced from one glucose in glycolysis and what is the net gain?
+Tiny Brain: Glycolysis produces 4 ATP but uses 2, so the net gain is 2 ATP. It also gives 2 NADH and 2 pyruvate molecules.
+
+Human: What is the RQ of tripalmitin and why is it less than one?
+Tiny Brain: For tripalmitin, 102 CO2 / 145 O2 gives an RQ of about 0.7. Fats need more oxygen than carbohydrates because they have less oxygen in their molecule.
+
+Human: Which enzyme catalyses the conversion of pyruvate to acetyl CoA?
+Tiny Brain: Pyruvate dehydrogenase complex converts pyruvate into acetyl CoA in the mitochondrial matrix. It needs coenzymes like NAD+ and coenzyme A.
+
+Human: Where is ATP synthase located in mitochondria and what does it do?
+Tiny Brain: ATP synthase (complex V) sits in the inner mitochondrial membrane. Protons flowing through its F0 channel drive F1 to make ATP from ADP and inorganic phosphate.
+
+Human: What is the final electron acceptor in aerobic respiration?
+Tiny Brain: Oxygen is the final electron acceptor at the end of the electron transport chain. It combines with electrons and protons to form water.
+
+Human: How many ATP are produced from one NADH and one FADH2 in oxidative phosphorylation per NCERT?
+Tiny Brain: One NADH gives 3 ATP and one FADH2 gives 2 ATP according to NCERT. Modern values are lower, about 2.5 and 1.5.
+
+Human: What is growth rate and how do arithmetic and geometric growth differ?
+Tiny Brain: In arithmetic growth only one daughter cell keeps dividing, giving a straight line graph like root elongation. In geometric growth both daughter cells divide, giving an S-shaped or exponential curve.
+
+Human: What is the equation for arithmetic growth and exponential growth?
+Tiny Brain: Arithmetic growth is Lt = L0 + rt, where r is the growth rate and t is time. Exponential growth is W1 = W0 e raised to rt.
+
+Human: How do absolute growth rate and relative growth rate differ?
+Tiny Brain: Absolute growth rate is the total growth per unit time. Relative growth rate is the growth per unit time per unit initial size, so a small leaf may grow faster relatively than a large leaf.
+
+Human: What is the role of phytochrome in plant flowering?
+Tiny Brain: Phytochrome is a pigment that senses red and far red light. It helps plants measure day length in photoperiodism and controls flowering and seed germination.
+
+Human: Which part of the plant senses the photoperiod for flowering?
+Tiny Brain: The leaves sense the photoperiod. A hormone-like signal called florigen is thought to move from the leaves to the shoot apex to start flowering.
+
+Human: Which plant hormone breaks seed dormancy and which one maintains it?
+Tiny Brain: Gibberellins help break seed dormancy and promote germination. Abscisic acid maintains seed dormancy.
+
+Human: Which plant hormone is a gas and what is its precursor?
+Tiny Brain: Ethylene is the only gaseous plant hormone. It is made from the amino acid methionine.
+
+Human: Which plant hormone delays leaf senescence, called the Richmond-Lang effect?
+Tiny Brain: Cytokinins delay ageing of leaves by promoting nutrient mobilisation. This is known as the Richmond-Lang effect.
+
+Human: Which hormone causes bolting in cabbage and beet?
+Tiny Brain: Gibberellins cause bolting, the sudden elongation of internodes before flowering in rosette plants like cabbage and beet.
+
+Human: Why is 2,4-D used to kill broad leaved weeds in wheat fields?
+Tiny Brain: 2,4-D is a synthetic auxin that kills dicot weeds at higher doses. Monocots like wheat are not affected, so it works as a selective herbicide.
+
+Human: What are parthenocarpic fruits and which hormone helps produce them?
+Tiny Brain: Parthenocarpic fruits form without fertilisation and are seedless, like seedless tomato. Auxins and gibberellins can induce them.
+
+Human: Which element is needed for the formation of the middle lamella in plant cell walls?
+Tiny Brain: Calcium is needed to form calcium pectate in the middle lamella. It is also needed for spindle formation during cell division.
+
+Human: Which element is a component of chlorophyll and causes yellowing when lacking?
+Tiny Brain: Magnesium is at the centre of the chlorophyll molecule. Its deficiency causes chlorosis, yellowing between leaf veins of older leaves.
+
+Human: What is the role of the leghaemoglobin in root nodules?
+Tiny Brain: Leghaemoglobin is an oxygen scavenger in legume nodules. It protects the enzyme nitrogenase, which is destroyed by oxygen.
+
+Human: Why are nitrogenase reactions energy expensive, and how much ATP is used per molecule of N2?
+Tiny Brain: Breaking the triple bond of nitrogen needs a lot of energy. About 16 ATP are used to convert one N2 into two ammonia molecules.
+
+Human: How are mutualism, competition, predation, parasitism, commensalism and amensalism shown with plus and minus signs?
+Tiny Brain: Mutualism is (+,+), competition is (-,-), and predation and parasitism are (+,-). Commensalism is (+,0) and amensalism is (-,0).
+
+Human: What is amensalism and give an example?
+Tiny Brain: In amensalism one species is harmed while the other is unaffected. Penicillium mould secreting penicillin that kills bacteria is a common example.
+
+Human: Which examples of commensalism does NCERT give involving cattle egrets and sea anemones?
+Tiny Brain: Cattle egrets catch insects stirred up by grazing cattle, which are unaffected. Clownfish living among the stinging tentacles of sea anemones get protection, while the anemone gains nothing obvious.
+
+Human: Why is an orchid growing on a mango branch an example of commensalism and not parasitism?
+Tiny Brain: The orchid is an epiphyte that only uses the mango branch for support. It makes its own food and does not harm the mango tree.
+
+Human: What are ectoparasites and endoparasites with examples?
+Tiny Brain: Ectoparasites live on the outer surface of the host, like lice on humans and ticks on dogs. Endoparasites live inside the host, like the liver fluke and tapeworm.
+
+Human: Why is Cuscuta called a holoparasite, and on which plants does it grow?
+Tiny Brain: Cuscuta has no chlorophyll and no leaves, so it gets all its food from the host plant through haustoria. It commonly grows on hedge plants.
+
+Human: How does the liver fluke show adaptations as a parasite with two intermediate hosts?
+Tiny Brain: The liver fluke needs a snail and a fish as intermediate hosts to complete its life cycle. Parasites like it have lost unnecessary organs and have high reproductive capacity.
+
+Human: How do prey defend themselves against predators, with Monarch butterfly and calotropis examples?
+Tiny Brain: The Monarch butterfly is distasteful because it stores poisonous chemicals eaten from a weed as a caterpillar. Calotropis plants produce highly poisonous cardiac glycosides, so cattle avoid them.
+
+Human: Why do predators help maintain species diversity in a community?
+Tiny Brain: Predators keep prey populations under control and reduce competition among prey species. When the starfish Pisaster was removed from a rocky coast, more than 10 invertebrate species became extinct within a year.
+
+Human: What is resource partitioning and how did MacArthur show it in warblers?
+Tiny Brain: Resource partitioning is when competing species use resources differently to coexist. MacArthur found five warbler species living on the same tree by feeding in different parts and with different behaviour.
+
+Human: What example of competition between distantly related species does NCERT give from South America?
+Tiny Brain: Flamingoes and resident fishes compete for zooplankton in South American lakes. Competition can occur even between unrelated species.
+
+Human: What is interference competition and give the Galapagos goat example?
+Tiny Brain: Competition can occur even when resources are not limited, if one species reduces the feeding efficiency of the other. The Abingdon tortoise of the Galapagos went extinct within ten years after goats were introduced.
+
+Human: What is the population density formula and how is natality different from mortality?
+Tiny Brain: Population density is the number of individuals per unit area or volume. Natality is the number of births and mortality is the number of deaths in a period.
+
+Human: How do you calculate the birth rate if 20 lotus plants in a pond give 8 new plants in a year?
+Tiny Brain: Birth rate = new individuals / existing population = 8 / 20 = 0.4 offspring per lotus per year.
+
+Human: If 4 out of 40 fruit flies die in a week, what is the death rate?
+Tiny Brain: Death rate = deaths / original population = 4 / 40 = 0.1 individuals per fruit fly per week.
+
+Human: What are immigration and emigration, and how do they change population size?
+Tiny Brain: Immigration is the number of individuals coming in from elsewhere, and emigration is the number leaving. Population at time t+1 = Nt + (B + I) - (D + E).
+
+Human: What is the exponential growth equation dN/dt = rN and what does r mean?
+Tiny Brain: The equation shows population growth when resources are unlimited. Here r is the intrinsic rate of natural increase, equal to birth rate minus death rate.
+
+Human: What is the logistic growth equation and what is carrying capacity K?
+Tiny Brain: The logistic equation is dN/dt = rN (K - N)/K. K is the carrying capacity, the maximum population the environment can support, and growth slows as N nears K.
+
+Human: Why does exponential growth give a J shaped curve while logistic growth gives an S shaped curve?
+Tiny Brain: With unlimited resources the population grows faster and faster, giving a J curve. With limited resources growth slows and levels off at carrying capacity, giving a sigmoid S curve.
+
+Human: What is the value of r for the Norway rat, flour beetle and human population in India?
+Tiny Brain: NCERT gives r as 0.015 for the Norway rat and 0.12 for the flour beetle. For India in 1981, r was 0.0205.
+
+Human: What are r-selected and K-selected species?
+Tiny Brain: r-selected species produce many small offspring with little parental care, like insects. K-selected species have few large offspring with high parental care, like elephants and humans.
+
+Human: Why do Pacific salmon fish and bamboo breed only once in their lifetime?
+Tiny Brain: These organisms put all their energy into a single breeding event and then die. Most birds and mammals, however, breed many times during their life.
+
+Human: What is the difference between a population and a community in ecology?
+Tiny Brain: A population is a group of individuals of one species in an area. A community is all populations of different species living together and interacting in an area.
+
+Human: What are the four basic components of ecosystem function?
+Tiny Brain: The four components are productivity, decomposition, energy flow and nutrient cycling. They work together to keep the ecosystem running.
+
+Human: What is the annual net primary productivity of the whole biosphere and how is it split?
+Tiny Brain: Total annual NPP of the biosphere is about 170 billion tons of organic matter (dry weight). Oceans produce only about 55 billion tons despite covering 70 percent of the surface.
+
+Human: Why is ocean productivity low even though oceans cover most of Earth?
+Tiny Brain: Productivity in oceans is limited by low availability of nutrients like nitrogen and phosphorus, and light does not reach deep waters. So oceans contribute less NPP per unit area.
+
+Human: What is secondary productivity in an ecosystem?
+Tiny Brain: Secondary productivity is the rate of formation of new organic matter by consumers. It depends on the food produced by plants.
+
+Human: If GPP is 100 units and plants use 20 units in respiration, what is the NPP?
+Tiny Brain: NPP = GPP - R = 100 - 20 = 80 units. This NPP is available to herbivores and decomposers.
+
+Human: What percentage of photosynthetically active radiation do plants capture?
+Tiny Brain: Plants capture only 2 to 10 percent of photosynthetically active radiation (PAR). Only about 50 percent of incident solar radiation is PAR.
+
+Human: Which processes take place during decomposition: fragmentation, leaching, catabolism, humification and mineralisation?
+Tiny Brain: Detritivores like earthworms break detritus into small pieces (fragmentation), and soluble nutrients sink into soil (leaching). Bacteria and fungi break it down (catabolism), forming humus (humification) and releasing inorganic nutrients (mineralisation).
+
+Human: Why is decomposition faster in warm and moist conditions?
+Tiny Brain: Decomposer microbes are most active in warm and moist, oxygen rich environments. Low temperature and anaerobic conditions slow decomposition and lead to buildup of organic matter.
+
+Human: Why is humus resistant to microbial action and why is it useful?
+Tiny Brain: Humus is dark, amorphous and decomposes very slowly. It is colloidal and acts as a reservoir of nutrients in the soil.
+
+Human: Why is the detritus chain the major energy pathway in terrestrial ecosystems?
+Tiny Brain: Much more energy flows through the detritus food chain than the grazing chain in land ecosystems. In aquatic ecosystems the grazing food chain is the main conduit.
+
+Human: If producers have 10,000 J energy, how much energy reaches the tertiary consumer by the ten percent law?
+Tiny Brain: Primary consumers get 1000 J, secondary consumers get 100 J and tertiary consumers get 10 J. Only about 10 percent passes to each next level.
+
+Human: Why are food chains usually limited to three to five trophic levels?
+Tiny Brain: About 90 percent of energy is lost at each level, mostly as heat in respiration. So after a few levels too little energy remains to support another level.
+
+Human: When is the pyramid of numbers inverted, and give an example?
+Tiny Brain: It is inverted when a single large producer supports many small consumers. A big tree supporting many insects, which support even more parasites, is an example.
+
+Human: Why can the pyramid of energy never be inverted?
+Tiny Brain: Energy is lost as heat at every step from one trophic level to the next. So the energy at a higher level is always less than at the lower level.
+
+Human: What are the limitations of ecological pyramids?
+Tiny Brain: Pyramids do not account for one species belonging to two or more trophic levels at once. They assume a simple food chain, ignore food webs and leave out saprophytes.
+
+Human: What is standing crop and standing state in an ecosystem?
+Tiny Brain: Standing crop is the mass of living material at each trophic level at a given time, measured as biomass. Standing state is the amount of nutrients like carbon and nitrogen present in the soil at a given time.
+
+Human: How much carbon does the ocean hold and what is the share of carbon in dry weight of organisms?
+Tiny Brain: Carbon makes up about 49 percent of the dry weight of organisms. Oceans hold about 71 percent of the carbon on Earth as dissolved carbon.
+
+Human: How much carbon is fixed by photosynthesis every year according to NCERT?
+Tiny Brain: About 4 x 10 to the power 13 kg of carbon is fixed in the biosphere every year by photosynthesis. A large amount returns to the air as CO2 by respiration.
+
+Human: How do human activities disturb the carbon cycle?
+Tiny Brain: Deforestation and burning of fossil fuels for energy and transport release extra CO2. This increases the CO2 level in the atmosphere and causes global warming.
+
+Human: What is the natural reservoir of phosphorus and how do animals get it?
+Tiny Brain: Rocks containing phosphates are the natural reservoir. Weathering releases phosphate into soil, which plants absorb, and animals get it by eating plants.
+
+Human: Why is there no respiratory release of phosphorus into the atmosphere like carbon?
+Tiny Brain: Phosphorus has no significant gaseous phase in its cycle. Atmospheric input of phosphorus through rain is much smaller than for carbon.
+
+Human: What are gaseous and sedimentary nutrient cycles?
+Tiny Brain: In gaseous cycles like carbon and nitrogen, the reservoir is the atmosphere or ocean. In sedimentary cycles like phosphorus and sulphur, the reservoir is the Earth's crust.
+
+Human: How many species have been described globally and how many are estimated by Robert May?
+Tiny Brain: More than 1.5 million species have been described. Robert May estimated about 7 million species on Earth.
+
+Human: What percentage of recorded species are animals and insects?
+Tiny Brain: More than 70 percent of recorded species are animals. Insects alone make up about 70 percent of all animals, so 7 out of 10 animals are insects.
+
+Human: What is the equation of the species-area relationship and what does Z mean?
+Tiny Brain: The equation is log S = log C + Z log A, where S is species richness and A is area. Z is the slope, usually 0.1 to 0.2, but for very large areas like continents it is 0.6 to 1.2.
+
+Human: How many plant and animal species does India have according to NCERT?
+Tiny Brain: India has more than 45,000 plant species and twice as many animal species. India is one of the 12 megadiversity countries of the world.
+
+Human: How many varieties of rice and mango are found in India as examples of genetic diversity?
+Tiny Brain: India has more than 50,000 genetically different strains of rice and about 1000 varieties of mango. Rauwolfia vomitoria in the Himalayas shows variation in reserpine levels.
+
+Human: What are the main hypotheses for high species diversity in the tropics?
+Tiny Brain: Tropical regions were undisturbed for millions of years, giving long time for speciation. They are less seasonal and get more solar energy, which supports higher productivity and diversity.
+
+Human: What did David Tilman's experiments show about biodiversity and ecosystem stability?
+Tiny Brain: Tilman found that plots with more species showed less year to year variation in total biomass. Higher diversity also increased productivity.
+
+Human: What is the IUCN Red List and which categories does it use?
+Tiny Brain: The IUCN Red List tracks the extinction risk of species. Categories include Extinct, Extinct in the Wild, Critically Endangered, Endangered, Vulnerable, Near Threatened, Least Concern and Data Deficient.
+
+Human: How many species were recorded as extinct in the last 500 years in the IUCN 2004 list?
+Tiny Brain: The 2004 IUCN Red List recorded 784 extinctions, including 338 vertebrates, 359 invertebrates and 87 plants. The dodo, quagga, thylacine and Steller's sea cow are examples.
+
+Human: Which three Indian species are listed as Critically Endangered on the IUCN Red List?
+Tiny Brain: The Great Indian Bustard, the Gharial and the Pygmy Hog are Critically Endangered. Their numbers are very low, so strict protection is needed.
+
+Human: What is co-extinction and give an example?
+Tiny Brain: Co-extinction is when one species goes extinct because a species it depends on dies out. If a host fish goes extinct, its unique parasites also die, as do plant and pollinator pairs in mutualism.
+
+Human: Why did the Steller's sea cow and the passenger pigeon become extinct?
+Tiny Brain: Both were wiped out mainly by over-exploitation by humans. Over-hunting reduced them to zero in the last few centuries.
+
+Human: How did the introduction of African catfish threaten Indian rivers?
+Tiny Brain: The African catfish Clarias gariepinus was introduced for aquaculture. It is a predator that threatens native catfishes in Indian rivers.
+
+Human: How does Lantana camara harm Indian forests?
+Tiny Brain: Lantana is an invasive alien weed that spreads quickly and forms dense thickets. It reduces native plant diversity and food for wildlife.
+
+Human: What are the narrowly utilitarian, broadly utilitarian and ethical arguments for conserving biodiversity?
+Tiny Brain: Narrowly utilitarian means direct benefits like food, medicines and timber. Broadly utilitarian means ecosystem services like oxygen and pollination, and ethical means every species has a right to exist.
+
+Human: What percentage of oxygen in the atmosphere is produced by the Amazon forest?
+Tiny Brain: The Amazon forest produces about 20 percent of the total oxygen through photosynthesis. NCERT calls it the lungs of the planet.
+
+Human: What are biodiversity hotspots and what are the criteria?
+Tiny Brain: Hotspots are regions with very high species richness and high endemism that are under threat. Norman Myers introduced the concept, and there are now 34 global hotspots.
+
+Human: What fraction of Earth's land area do all biodiversity hotspots together cover, and which three include Indian regions?
+Tiny Brain: India has the Western Ghats and Sri Lanka, Indo-Burma and Himalaya hotspots. All the hotspots together cover less than 2 percent of Earth's land but hold very high species diversity.
+
+Human: How many biosphere reserves, national parks and wildlife sanctuaries does India have according to NCERT?
+Tiny Brain: NCERT lists 14 biosphere reserves, 90 national parks and 448 wildlife sanctuaries in India. These numbers have since increased, with 18 biosphere reserves now.
+
+Human: Why are sacred groves considered a community based form of in situ conservation?
+Tiny Brain: Sacred groves are forest patches protected by local communities because of religious beliefs, so trees and animals there are left undisturbed. Many rare and endemic species survive in them, as in the Khasi and Jaintia Hills of Meghalaya.
+
+Human: What is the difference between a national park and a wildlife sanctuary in India?
+Tiny Brain: A national park has stricter protection, and human activities like grazing and collection are not allowed. A wildlife sanctuary protects animals but allows some activities like collection of forest products.
+
+Human: What are examples of ex situ conservation methods?
+Tiny Brain: Ex situ methods conserve species outside their natural habitats. They include zoos, botanical gardens, wildlife safari parks, seed banks and cryopreservation of gametes.
+
+Human: What is cryopreservation in biodiversity conservation?
+Tiny Brain: Cryopreservation stores gametes, embryos or seeds at very low temperature, usually in liquid nitrogen at -196 degrees Celsius. They stay viable for a long time and can be used later.
+
+Human: What is the Svalbard Global Seed Vault and how does India store seeds?
+Tiny Brain: The Svalbard vault in Norway stores backup seed samples from around the world in permafrost. India's National Bureau of Plant Genetic Resources (NBPGR) in New Delhi keeps a national gene bank.
+
+Human: What is the Ramsar Convention and when was it signed?
+Tiny Brain: The Ramsar Convention is an international treaty for conservation and wise use of wetlands. It was signed in 1971 at Ramsar in Iran.
+
+Human: Which is the first Ramsar site of India and which state has the most?
+Tiny Brain: Chilika Lake in Odisha and Keoladeo National Park in Rajasthan were India's first Ramsar sites, named in 1981. Tamil Nadu has the highest number of Ramsar sites.
+
+Human: Which Ramsar wetlands of India are in the Montreux Record?
+Tiny Brain: The Montreux Record lists wetlands facing serious ecological change. Keoladeo National Park in Rajasthan and Loktak Lake in Manipur are on it, while Chilika was removed in 2002.
+
+Human: What is Project Tiger and when was it launched?
+Tiny Brain: Project Tiger was launched in India in 1973 to protect the Bengal tiger and its habitat. It created tiger reserves now managed by the National Tiger Conservation Authority.
+
+Human: What is the Wildlife Protection Act and which year was it passed?
+Tiny Brain: The Wildlife (Protection) Act was passed in India in 1972. It protects wild animals, birds and plants through schedules and sets up protected areas.
+
+Human: What is the Earth Summit and which convention came from it?
+Tiny Brain: The Earth Summit was held in Rio de Janeiro in 1992. It led to the Convention on Biological Diversity, which aims at conservation, sustainable use and fair sharing of benefits.
+
+Human: What did the World Summit on Sustainable Development 2002 aim at?
+Tiny Brain: It was held in Johannesburg, South Africa, in 2002. 190 countries pledged to achieve a significant reduction in the rate of biodiversity loss by 2010.
+
+Human: What is the difference between endemic and exotic species?
+Tiny Brain: Endemic species are found naturally only in a particular region, like the lion-tailed macaque in the Western Ghats. Exotic species are introduced from elsewhere, like Eichhornia (water hyacinth).
+
+Human: Why is the water hyacinth called the terror of Bengal?
+Tiny Brain: Eichhornia crassipes was introduced into India for its flowers and grows very fast in water bodies. It covers ponds, blocks light and oxygen, and kills aquatic life.
+
+Human: What is an ecological niche?
+Tiny Brain: A niche is the functional role of a species in its habitat, including what it eats, where it lives and how it interacts. No two species can occupy exactly the same niche for long.
+
+Human: What is ecological succession in a pond and what is the climax stage?
+Tiny Brain: In hydrarch succession, phytoplankton are replaced by submerged plants, floating plants, reed swamp, marsh meadow, shrubs and finally trees. The climax community is usually a forest.
+
+Human: What are the primary and secondary successions with examples?
+Tiny Brain: Primary succession starts in areas with no soil, like bare rock or newly cooled lava. Secondary succession starts where a community was destroyed but soil remains, like abandoned farmland or burnt forests, and is faster.
+
+Human: Why are lichens the pioneer species on bare rocks?
+Tiny Brain: Lichens secrete acids that dissolve rock and help form soil. This allows small plants like bryophytes to grow later.
+
+Human: What is the major difference between biomes like tropical rain forest, desert and tundra?
+Tiny Brain: Biomes are decided mainly by annual rainfall and temperature. Rain forests are hot and very wet, deserts get very little rain, and tundra is extremely cold.
+
+Human: What is meant by ecosystem services and give examples?
+Tiny Brain: Ecosystem services are benefits that healthy ecosystems give to humans. Examples are pollination, water and air purification, flood control and soil formation.
+
+Human: Which Indian state is home to the Chipko movement and the Bishnoi community's Amrita Devi story?
+Tiny Brain: The Chipko movement began in the Garhwal Himalayas, now Uttarakhand, in 1974. Amrita Devi Bishnoi sacrificed her life protecting trees in Rajasthan in 1731.
+
+Human: What is the Amrita Devi Bishnoi Wildlife Protection Award?
+Tiny Brain: The Government of India gives this award to individuals or communities from rural areas who show courage in protecting wildlife. It honours Amrita Devi Bishnoi, who died protecting khejri trees.
+
+Human: What is Joint Forest Management and when did India start it?
+Tiny Brain: Joint Forest Management was started by the Government of India in the 1980s. Local communities help protect and manage forests and get benefits from forest products in return.

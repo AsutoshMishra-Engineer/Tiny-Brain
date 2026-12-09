@@ -43,9 +43,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" integrity="sha512-vswe+cgvic/XBoF1OcM/TeJ2FW0OofqAVdCZiEYkd6dwGXthvkSFWOoGGJgS2CW70VK5dQM5Oh+7ne47s74VTg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha512-SkmBfuA2hqjzEVpmnMt/LINrjop3GKWqsuLSSB3e7iBmYK7JuWw4ldmmxwD9mdm2IRTTi0OxSAfEGvgEi0i2Kw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
     // Prevent theme flash before DOM paints + compute global Color of the Day
     (function() {
@@ -340,7 +340,7 @@
     .tb-auth-msg.ok { color: var(--color-primary); background: var(--color-muted-surface); }
   </style>
   <!-- Master theme (docs/DESIGN.md). Bump ?v= when theme.css changes. -->
-  <link rel="stylesheet" href="/theme.css?v=6">
+  <link rel="stylesheet" href="/theme.css?v=7">
 </head>
 <body class="tb-app h-screen flex flex-col overflow-hidden selection:bg-[var(--color-tertiary)]/20 selection:text-[var(--color-primary)]">
   
@@ -775,8 +775,38 @@
           out.push(listStack.pop().type === "ul" ? "</ul>" : "</ol>");
         }
       };
+      // Callouts: "> [!NOTE]" (GitHub style), "**Tip:** ...", "Note: ..." and "**In one line:** ..."
+      // become tinted boxes. The label shown always comes from this fixed table, never from the text.
+      const CALLOUTS = {
+        "note": ["info", "Note"], "remember": ["info", "Remember"], "key point": ["info", "Key point"],
+        "key takeaway": ["info", "Key takeaway"], "tip": ["tip", "Tip"], "pro tip": ["tip", "Pro tip"],
+        "example": ["tip", "Example"], "important": ["important", "Important"], "warning": ["warn", "Warning"],
+        "caution": ["danger", "Caution"], "summary": ["summary", "Summary"], "in one line": ["summary", "In one line"],
+        "result": ["summary", "Result"], "final answer": ["summary", "Final answer"], "conclusion": ["summary", "Conclusion"],
+        "tl;dr": ["summary", "TL;DR"],
+      };
+      const CALLOUT_BOLD_RE = /^\*\*(note|remember|key point|key takeaway|tip|pro tip|example|important|warning|caution|summary|in one line|result|final answer|conclusion|tl;dr)\s*:?\s*\*\*\s*:?\s*(.*)$/i;
+      const CALLOUT_PLAIN_RE = /^(Note|Tip|Important|Warning|Caution|Remember):\s+(.+)$/;
+      const CALLOUT_ALERT_RE = /^\[!(note|tip|important|warning|caution)\]\s*(.*)$/i;
+      const matchCallout = (text, allowAlert) => {
+        const m = (allowAlert && text.match(CALLOUT_ALERT_RE)) || text.match(CALLOUT_BOLD_RE) || text.match(CALLOUT_PLAIN_RE);
+        if (!m) return null;
+        const kind = CALLOUTS[m[1].toLowerCase()];
+        return kind ? { tone: kind[0], label: kind[1], body: m[2] } : null;
+      };
+      const renderCallout = (c, bodyHTML) =>
+        `<div class="tb-callout tb-callout-${c.tone}" role="note"><span class="tb-callout-label">${c.label}</span>` +
+        (bodyHTML ? `<div class="tb-callout-body">${bodyHTML}</div>` : "") + "</div>";
+
       const flushQuote = () => {
         if (!quoteBuf.length) return;
+        const callout = matchCallout(quoteBuf[0].trim(), true);
+        if (callout) {
+          const rest = [callout.body, ...quoteBuf.slice(1)].filter((q) => q.trim());
+          out.push(renderCallout(callout, rest.map((q) => formatInline(q)).join("<br>")));
+          quoteBuf = [];
+          return;
+        }
         const inner = quoteBuf.map((q) => formatInline(q)).join("<br>");
         out.push(`<blockquote class="border-l-2 border-[var(--color-border-strong)] pl-3 my-2.5 text-[14.5px] leading-relaxed text-[var(--color-secondary)]">${inner}</blockquote>`);
         quoteBuf = [];
@@ -809,7 +839,10 @@
             : label;
         });
         s = s
-          .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-[var(--color-primary)]">$1</strong>')
+          // ==key phrase== -> soft highlighter mark. The markers must not touch a space on the inside
+          // or a letter on the outside, so "a == b" and "x==y" are never turned into highlights.
+          .replace(/(^|[^\w=])==(?=\S)([^=\n]+?)(?<=\S)==(?![\w=])/g, '$1<mark class="tb-mark">$2</mark>')
+          .replace(/\*\*(.+?)\*\*/g, '<strong class="tb-strong">$1</strong>')
           .replace(/~~(.+?)~~/g, '<del class="opacity-75">$1</del>')
           .replace(/(^|[^\w*])\*([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>');
         return s.replace(/\x00TBC(\d+)\x00/g, (_, idx) => slots[Number(idx)] || "");
@@ -936,6 +969,11 @@
         }
 
         closeLists(0);
+        const lineCallout = matchCallout(trimmed, false);
+        if (lineCallout && lineCallout.body.trim()) {
+          out.push(renderCallout(lineCallout, formatInline(lineCallout.body)));
+          continue;
+        }
         out.push(`<p class="my-1.5 text-[15.5px] leading-[25.5px]">${formatInline(line)}</p>`);
       }
 
@@ -1795,14 +1833,82 @@
       if (userMenu.hidden) openUserMenu(); else closeUserMenu(true);
     });
 
-    async function hashPassword(email, password) {
+    // ---------- Local (offline) account passwords ----------
+    // Stored as "pbkdf2$<iterations>$<salt hex>$<hash hex>": PBKDF2-SHA-256 with a random 16-byte salt,
+    // so a copied tb_users entry cannot be cracked quickly and equal passwords never look alike.
+    // Older entries (one round of SHA-256, or a plain-text password from early versions) are still
+    // accepted once and are upgraded to the new format at that sign-in.
+    const PBKDF2_ITERATIONS = 210000;
+    const toHex = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    const fromHex = (hex) => new Uint8Array((hex.match(/../g) || []).map((h) => parseInt(h, 16)));
+
+    async function legacyPasswordHash(email, password) {
       try {
         const data = new TextEncoder().encode("tb_v1:" + email.toLowerCase() + ":" + password);
-        const buf = await crypto.subtle.digest("SHA-256", data);
-        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        return toHex(await crypto.subtle.digest("SHA-256", data));
       } catch (e) {
         return "";
       }
+    }
+
+    async function pbkdf2Hex(password, salt, iterations) {
+      const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+      return toHex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations }, key, 256));
+    }
+
+    async function makePasswordRecord(password) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      return `pbkdf2$${PBKDF2_ITERATIONS}$${toHex(salt)}$${await pbkdf2Hex(password, salt, PBKDF2_ITERATIONS)}`;
+    }
+
+    // Same-length comparison that does not stop at the first different character.
+    function sameText(a, b) {
+      if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return diff === 0;
+    }
+
+    // Returns "ok", "upgrade" (correct, but stored in an old format) or "bad".
+    async function checkPassword(record, email, password) {
+      const stored = record && typeof record.passwordHash === "string" ? record.passwordHash : "";
+      const parts = stored.split("$");
+      if (parts.length === 4 && parts[0] === "pbkdf2") {
+        const iterations = parseInt(parts[1], 10);
+        if (!(iterations >= 1000 && iterations <= 5000000) || !/^[0-9a-f]{32}$/.test(parts[2])) return "bad";
+        return sameText(await pbkdf2Hex(password, fromHex(parts[2]), iterations), parts[3]) ? "ok" : "bad";
+      }
+      if (stored && sameText(await legacyPasswordHash(email, password), stored)) return "upgrade";
+      if (record && typeof record.password === "string" && sameText(record.password, password)) return "upgrade";
+      return "bad";
+    }
+
+    function readUsers() {
+      const users = readJSON("tb_users", {});
+      return users && typeof users === "object" && !Array.isArray(users) ? users : {};
+    }
+
+    // Early versions saved plain-text passwords. Replace any that are still on this device with a
+    // salted hash right away, so they do not wait for that user's next sign-in.
+    (async function upgradePlainTextPasswords() {
+      if (!(window.crypto && crypto.subtle)) return;
+      const users = readUsers();
+      let changed = false;
+      for (const [email, rec] of Object.entries(users)) {
+        if (rec && typeof rec.password === "string") {
+          try {
+            rec.passwordHash = await makePasswordRecord(rec.password);
+            delete rec.password;
+            changed = true;
+          } catch (e) { /* leave this entry; it is upgraded at its next sign-in */ }
+        }
+      }
+      if (changed) writeJSON("tb_users", users);
+    })();
+
+    function localToken() {
+      const rand = window.crypto && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2, 10);
+      return "tok_local_" + Date.now() + "_" + rand;
     }
 
     authForm.addEventListener("submit", async (e) => {
@@ -1818,7 +1924,6 @@
       authSubmit.disabled = true;
       showAuthMessage("");
       try {
-        const pwHash = await hashPassword(email, password);
         let data = null;
         try {
           data = await authRequest(authMode === "signin" ? "/auth/signin" : "/auth/signup", { email, password, name });
@@ -1827,7 +1932,10 @@
           // A real server answer (wrong password, account exists, rate limit) must be shown as is.
           if (!netErr.offline) throw netErr;
           // Robust client-side account store ensures 100% functionality on static edge / offline
-          const users = readJSON("tb_users", {});
+          if (!(window.crypto && crypto.subtle)) {
+            throw new Error("Secure sign-in needs a secure (https) connection. Please open the site over https.");
+          }
+          const users = readUsers();
           if (authMode === "signup") {
             // Never overwrite an existing local account: that would let anyone at this device take
             // over its saved chats by "signing up" again with the same email and a new password.
@@ -1835,23 +1943,19 @@
               throw new Error("An account with this email already exists on this device. Please sign in.");
             }
             const userName = name || email.split("@")[0];
-            users[email] = { name: userName, passwordHash: pwHash, createdAt: Date.now() };
+            users[email] = { name: userName, passwordHash: await makePasswordRecord(password), createdAt: Date.now() };
             writeJSON("tb_users", users);
-            data = {
-              token: "tok_local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
-              user: { email: email, name: userName }
-            };
+            data = { token: localToken(), user: { email: email, name: userName } };
           } else {
-            const existing = users[email];
-            const matches = existing && (
-              (pwHash && existing.passwordHash === pwHash) ||
-              (existing.password && existing.password === password)
-            );
-            if (matches) {
-              data = {
-                token: "tok_local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
-                user: { email: email, name: existing.name || email.split("@")[0] }
-              };
+            const existing = Object.prototype.hasOwnProperty.call(users, email) ? users[email] : null;
+            const verdict = existing ? await checkPassword(existing, email, password) : "bad";
+            if (verdict === "ok" || verdict === "upgrade") {
+              if (verdict === "upgrade") {
+                existing.passwordHash = await makePasswordRecord(password);
+                delete existing.password;
+                writeJSON("tb_users", users);
+              }
+              data = { token: localToken(), user: { email: email, name: existing.name || email.split("@")[0] } };
             } else if (existing) {
               throw new Error("Incorrect password.");
             } else {
@@ -1864,10 +1968,8 @@
         if (token) {
           const userEmail = (data.user && typeof data.user.email === "string") ? data.user.email : email;
           const userName = (data.user && typeof data.user.name === "string") ? data.user.name : (name || email.split("@")[0]);
-          const users = readJSON("tb_users", {});
-          users[userEmail] = { name: userName, passwordHash: pwHash, createdAt: Date.now() };
-          writeJSON("tb_users", users);
-
+          // Accounts verified by a real server are not copied into tb_users: no password data is
+          // kept on the device for them.
           closeAuth();
           setAuth({ token: String(token), email: userEmail, name: userName });
         } else if (authMode === "signup") {

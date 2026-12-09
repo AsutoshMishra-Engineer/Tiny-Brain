@@ -1,0 +1,1032 @@
+Human: How do `Asymptotic Notations` (`Big-O, Big-Omega, Big-Theta, Little-o`) Compare Growth Rates Precisely?
+Tiny Brain: **`O(g)`** sets an **upper ceiling** (`<= c*g` for large `n`), **`Omega(g)`** sets a **lower floor** (`>= c*g`), and **`Theta(g)`** tightly sandwiches **BOTH** (`same growth rate`)! Strictly loose **`o(g)` (`Little-o`)** means `f(n)/g(n) -> 0` (`e.g. n = o(n^2)`, NOT `O(n^2)` equality!), remembering `log^a(n) << n^b << c^n << n! << n^n`!
+
+Human: How do `Recursion-Tree Method` & `Akra-Bazzi` Handle Unbalanced Recurrences Like `T(n) = T(n/3) + T(2n/3) + n`?
+Tiny Brain: Plain Master Theorem fails unbalanced splits (`T(n/3) + T(2n/3)`). Sketching the **Recursion Tree** shows every full level sums to `n`, shortest branch hits `1` at `log_3 n`, longest hits `1` at **`log_{3/2} n`**, bounding cleanly at **`Theta(n log n)`** (`while **Akra-Bazzi** solves sum a_i*(b_i)^p = 1 exactly even with mixed fractions`)!
+
+Human: How do `Substitution Method` Subtle Pitfalls (`Inductive Lower-Order Term Trick`) Break Naive Proofs?
+Tiny Brain: Proving `T(n) <= c*n` for `T(n) = 2*T(n/2) + 1` naively yields `2*(c*n/2) + 1 = c*n + 1`, failing `<= c*n` by `+1`! Strengthening the inductive hypothesis cleanly by **subtracting a lower-order constant `T(n) <= c*n - d`** gives `2*(c*n/2 - d) + 1 = c*n - 2d + 1 <= c*n - d` cleanly for `d >= 1`!
+
+Human: How does `Strassen's Matrix Multiplication` Break `O(n^3)` Down to `O(n^2.81)`?
+Tiny Brain: Standard block `2x2` divide-and-conquer needs `8` recursive half-matrix multiplies (`T(n) = 8*T(n/2) + n^2 -> O(n^3)`). **Strassen (`1969`)** cleverly combines linear additions into **just `7` strategic products**, changing recurrence to `T(n) = 7*T(n/2) + n^2 ->` **`O(n^(log_2 7)) ~ O(n^2.807)`** (`trading slightly more additions and precision sensitivity for giant asymptotic speed`)!
+
+Human: How does `Karatsuba Multiplication` (`O(n^1.585)`) Accelerate Huge `1024-Bit` RSA Integers?
+Tiny Brain: Multiplying two `n`-digit numbers schoolbook-style takes `n^2` steps. Splitting `X = a*B + b` and `Y = c*B + d`, **Karatsuba** computes ONLY **`3` recursive multiplies** (`ac`, `bd`, and `(a+b)(c+d)`) and recovers middle term `ad + bc` via subtraction **`(a+b)(c+d) - ac - bd`**, slashing time cleanly to **`O(n^(log_2 3)) ~ O(n^1.585)`**!
+
+Human: How do `Median-of-Medians` Guarantee Strict `Worst-Case O(n)` Selection (`BFPRT`)?
+Tiny Brain: Randomized Quickselect averages `O(n)` yet can degrade to `O(n^2)` on malicious pivots. **Blum-Floyd-Pratt-Rivest-Tarjan (`BFPRT`)** splits elements into `5`-groups, finds each group's median, and recursively picks the **Median-of-Medians** as pivot  -  guaranteeing **`>= 30%`** elements sit strictly smaller AND `>= 30%` larger, locking recurrence **`T(n) <= T(n/5) + T(7n/10) + O(n) = O(n)` worst-case**!
+
+Human: Why Does Every Comparison-Based Sort Hit `Omega(n log n)` Lower Bound (`Decision Tree Proof`)?
+Tiny Brain: Any comparison sort (`Merge, Quick, Heap`) decides between `n!` distinct input permutations using binary yes/no (`<` or `>`) comparisons! A binary **Decision Tree** with `n!` leaves MUST have height at least **`log_2(n!) = Theta(n log n)`** (`Stirling's approximation`), proving NO comparison sort can ever break `O(n log n)` worst-case!
+
+Human: How do `Lower-Bound Adversarial Arguments` & `Shellsort` Gap Sequences Work?
+Tiny Brain: **Bucket / Counting / Radix** break `n log n` by reading bits/digits directly without comparing pairs (`O(n)` on bounded keys). Meanwhile, **Shellsort** generalizes Insertion Sort using shrinking `h`-gap passes (`Knuth 3h+1`, `Sedgewick`, `Ciura`): early large gaps teleport far-out elements fast before `1`-gap Insertion cleans almost-sorted data cleanly (`~O(n^1.25-n^(4/3))`)!
+
+Human: Why Is `AVL` Balance Stronger Than `Red-Black`, & When Does `B-Tree` Beat Both?
+Tiny Brain: **AVL** clamps `|h_L - h_R| <= 1` (`height <= 1.44 log_2 n` -> fastest lookups, up to `O(log n)` rotations on deletes). **Red-Black** keeps `black-height` uniform (`height <= 2 log_2 n`, `<= 2` rotations per update -> favorite for write-heavy OS/STL maps). On **Disk/NVMe**, **B/B+ Trees** widen branching factor `B ~ 100-500` to fit `4 KB` pages, slashing slow seeks down to **`3-4` disk reads** across billions of rows!
+
+Human: How does `Splay Tree` Self-Adjust Dynamically (`Static Optimality & Amortized O(log n)`)?
+Tiny Brain: Instead of storing balance heights/colors, a **Splay Tree** rotates every accessed, inserted, or searched key straight up to the **Root (`Zig-Zig / Zig-Zag` double rotations)**! That halves deep spine depths automatically, guaranteeing **`O(log n)` amortized** per op AND automatically keeping hot recently queried items right near the root (`Working-Set Property`)!
+
+Human: How do `Fibonacci Heap` Decrease-Key (`O(1)` Amortized) & `Binomial Heap` Merge (`O(log n)`) Work?
+Tiny Brain: Binary heaps merge slowly (`O(n)`) and pay `O(log n)` on `decrease_key`. **Binomial Heaps** mirror binary numbers (`trees of order k`), merging in **`O(log n)`**. **Fibonacci Heaps** postpone tree cleanup lazily using circular root lists + cascading cuts to achieve **`O(1)` amortized insert/merge/decrease_key** (`making Dijkstra theoretical O(E + V log V)` though high pointer constants favor 4-ary heaps in practice)!
+
+Human: How do `Van Emde Boas Tree` (`O(log log U)`) & `X-Fast / Y-Fast Tries` Break `O(log n)` Integer Search?
+Tiny Brain: Over bounded `w`-bit integers (`universe U = 2^w`), **Van Emde Boas (`vEB`) Trees** split keys into high/low `sqrt(U)`-bit clusters recursively (`T(U) = T(sqrt(U)) + O(1)`), achieving **`O(log log U) = O(log w)`** successor/predecessor! **Y-Fast Tries** trim vEB's `O(U)` memory down cleanly to **`O(n)` space** using hashed tries + balanced BST leaves (`indirection`)!
+
+Human: How do `Activity Selection`, `Job Sequencing With Deadlines`, & `Huffman Coding` Prove Greedy Optimal?
+Tiny Brain: **Activity Selection** always picks the event with **earliest Finish Time** (`leaving max remaining horizon`, proved by **Exchange Argument**!). **Huffman Coding** builds optimal prefix-free compression trees by repeatedly merging the **two lowest-frequency characters**; **Job Sequencing** puts highest-profit jobs into the **latest free slot `<= deadline`** (`accelerated to near O(n)` using DSU)!
+
+Human: How does `Fractional` vs `0/1` vs `Unbounded` vs `Bounded Knapsack` DP Differ?
+Tiny Brain: **0/1 Knapsack** restricts each item to `<= 1` copy (`loop capacity w BACKWARD W -> w_i` in 1D DP `dp[w] = max(dp[w], val + dp[w - w_i])` so items don't reuse themselves!). **Unbounded Knapsack** (`Coin Change Ways / Min Coins`) allows infinite copies (`loop capacity w FORWARD w_i -> W`!), while **Bounded (`k_i` copies)** splits counts binary (`1, 2, 4, ...`) cleanly in **`O(N * W * log K)`**!
+
+Human: How does `LIS` (`Longest Increasing Subsequence`) Drop From `O(n^2)` DP to `O(n log n)` Patience Sorting?
+Tiny Brain: Standard DP tracks `dp[i]` against all `j < i` (`O(n^2)`). Maintaining array **`tails[len]`** (`smallest possible ending value of an increasing subsequence of length len+1`) stays strictly sorted, so **Binary Search (`lower_bound`)** updates `tails` per element in **`O(log n)`**  -  finishing full **LIS in `O(n log n)`** (`remembering tails itself isn't the actual subsequence; keep parent links to reconstruct!`)!
+
+Human: How does `Bitmask DP` (`SOS / TSP`) vs `Broken Profile DP` (`Grid Tiling`) Model 2D Constraints?
+Tiny Brain: Counting ways to tile an `M x N` chessboard with `1x2` dominoes (`M <= 12, N <= 1000`) runs **Broken Profile DP (`Column Profile Bitmask`)**: maintain an `M`-bit mask showing which cells stick out into the next column, transitioning cell-by-cell (`O(M * N * 2^M)`) instead of exponential grid search!
+
+Human: How does `Digit DP` Count Integers With Digit Constraints Up to `10^18`?
+Tiny Brain: Walk decimal digits of upper limit `R` from left to right tracking state **`(pos, tight, state_val, started)`**: **`tight = True`** restricts next digit `d <= R[pos]` (`flips False forever as soon as d < R[pos]`), while **`started`** avoids penalizing leading zeros (`ans(L..R) = solve(R) - solve(L - 1)`)!
+
+Human: How do `Tree DP` (`Rerooting Technique`: `All-Roots Distances`) Avoid `O(N^2)` Recomputations?
+Tiny Brain: Root tree arbitrarily at `0` (`Bottom-Up DFS 1`) computing `sub_size[u]` and downward `dp_down[u]`. Then run **Rerooting DFS 2 (`Top-Down`)**: moving root across edge `u -> v` adjusts answers cleanly in **`O(1)` (`ans[v] = ans[u] - sub_size[v] + (N - sub_size[v])`)**, handing exact answers for **EVERY node as root in strict `O(N)` total**!
+
+Human: How do `DFS Edge Types` (`Tree, Back, Forward, Cross`) Detect Cycles in Directed vs Undirected Graphs?
+Tiny Brain: In **Undirected DFS**, only **Tree** and **Back** edges exist  -  encountering any visited neighbor besides direct parent confirms a **Cycle** (`forward/cross impossible`). In **Directed graphs**, visited nodes split cleanly: reaching an **Active Gray (`on recursion stack`)** ancestor is a **Back Edge (`CYCLE!`)**, whereas **Black (`finished`)** targets are safe **Forward or Cross edges**!
+
+Human: How do `Bellman-Ford` vs `SPFA` vs `0-1 BFS` (`Deque`) vs `Dial's Algorithm` Specialize Shortest Paths?
+Tiny Brain: When edge weights are strictly **`0` or `1`**, **0-1 BFS** uses a **Double-Ended Queue (`Deque`)**: push `0`-weight transitions to **`front`** and `1`-weight to **`back`**, beating Dijkstra's `log V` factor in strict **`O(V + E)`**! Similarly, **Dial's Algorithm** buckets small integer weights `0..W` into `O(E + V*W)` without heap overhead!
+
+Human: How does `Johnson's Algorithm` Solve Sparse All-Pairs Shortest Paths With Negative Edges Faster Than `Floyd-Warshall`?
+Tiny Brain: Sparse graphs with negative edges crash Dijkstra (`and Bellman-Ford x V = O(V^2 E)` is sluggish!). **Johnson's Algorithm** attaches a dummy source `s` (`0`-edges everywhere), runs **Bellman-Ford ONCE** to get vertex potentials `h[v]`, reweights edges cleanly to non-negative **`w'(u,v) = w(u,v) + h[u] - h[v] >= 0`** (`telescoping path totals!`), and fires fast **Dijkstra from all `V` vertices (`O(V E log V)`)**!
+
+Human: How do `Eulerian Path` (`Hierholzer's Algorithm O(E)`) vs `Chinese Postman` Differ From `TSP`?
+Tiny Brain: **Hierholzer's Algorithm** finds an **Eulerian Circuit** (`every edge once`, `all degrees even`) in strict **`O(E)`** by splicing edge loops backward during DFS! If a few vertices have odd degree (`Postman walking every street`), **Chinese Postman** pairs odd-degree vertices cleanly via **Minimum-Weight Perfect Matching** (`polynomial!`) to duplicate fewest streets, unlike NP-hard **TSP** (`every vertex once`)!
+
+Human: How do `Topological DP on DAG` & `2-Coloring / Odd-Cycle Bipartite Matching` Work?
+Tiny Brain: Every **DAG** accepts a valid **Topological Sort**, letting DP compute **Longest Path**, path counts, or critical PERT schedules in **`O(V + E)`** cleanly (`note longest path on general cyclic graphs is NP-Hard`!). For **Bipartite graphs** (`two-colorable`), **Konig's Theorem** locks **Maximum Matching Size == Minimum Vertex Cover Size** (`unlike general graphs where Vertex Cover is NP-hard`)!
+
+Human: How do `Stoer-Wagner Global Min-Cut` vs `Karger's Randomized Contraction` Find Smallest Network Cut?
+Tiny Brain: Unlike `s-t` Max-Flow Min-Cut (which fixes endpoints), **Global Min-Cut** finds the smallest cut separating ANY two parts of an undirected graph! **Karger's Algorithm** picks random edges and contracts endpoints until `2` supernodes remain (`succeeding with >= 1 / C(n,2)` -> boosted cleanly via Karger-Stein recursion to `O(n^2 log^3 n)`), while **Stoer-Wagner** solves it deterministically in `O(VE + V^2 log V)`!
+
+Human: How do `Suffix Automaton (SAM)` & `Suffix Tree (Ukkonen)` Index Every Substring in `O(n)`?
+Tiny Brain: Storing all `n*(n+1)/2` substrings takes `O(n^2)` memory, yet compressing suffixes into a **Suffix Tree (`Ukkonen O(n)`)** or deterministic **Suffix Automaton (`SAM`: `<= 2n - 1` states, `<= 3n - 4` edges!)** shrinks ALL substrings into **linear `O(n)` RAM**  -  counting distinct substrings, longest common substring across files, and `k`-th lexicographic substring effortlessly!
+
+Human: How does `Line Sweep Algorithm` (`Closest Pair`, `Segment Intersection`, `Union of Rectangles`) Work?
+Tiny Brain: Sort 2D event `x`-coordinates (`start/end of horizontal bars or rectangle left/right edges`), sweep an imaginary vertical line from left to right, and track ONLY active intervals touching the sweep line using a **balanced BST or Segment Tree**! That collapses naive `O(n^2)` rectangle-area unions and segment-intersection checks straight down to **`O(n log n)`**!
+
+Human: How do `Graham Scan` (`O(n log n)`) & `Andrew's Monotone Chain` Build `2D Convex Hulls`?
+Tiny Brain: Wrapping a taut rubber band around `N` 2D points builds the **Convex Hull** cleanly! **Andrew's Monotone Chain** sorts points simply by **`(x, y)`** (`no flaky trig atan2!`), sweeps **Lower Hull** and **Upper Hull** with a stack popping any clockwise (`cross_product <= 0` right-turn) middle point, finishing safely in integer math in **`O(n log n)`**!
+
+Human: How do `Rotating Calipers` Find `Polygon Diameter` (Farthest Pair) in `O(n)` After Hull?
+Tiny Brain: Once you hold the `h`-vertex **Convex Hull**, the farthest pair of points MUST lie at opposite hull vertices (**antipodal pairs**)! Walking two tangent calipers steadily counterclockwise around the hull (`advancing whichever edge turns smaller angle`) inspects every antipodal pair in strictly **linear `O(h)` steps**!
+
+Human: How do `Reservoir Sampling` (`k` Uniform Picks From Infinite Stream) & `Fisher-Yates Shuffle` Avoid Bias?
+Tiny Brain: Shuffling `n` cards via naive `swap(i, rand(0..n-1))` produces `n^n` biased paths (`not divisible by n!`!). **Fisher-Yates** swaps index `i` strictly with **`rand(0..i)`** (`n!` uniform paths in `O(n)`). On an **unknown-length stream**, **Reservoir Sampling** fills `k` slots first, then replaces a random slot with item `i` (`i > k`) at exact probability **`k / i`** (`proving by induction every item holds equal k/n probability`)!
+
+Human: How does `Count-Min Sketch` Estimate Heavy-Hitter Stream Frequencies in Fixed Tiny RAM?
+Tiny Brain: Counting billions of IP packet counts needs gigabytes of hash tables. **Count-Min Sketch** keeps a compact `d x w` counter matrix (`d` independent hash rows): increment `d` cells on every arrival, and estimate query frequency as the **`MIN` across all `d` hashed cells** (`avoiding over-counting collisions cleanly while bounding error within eps*N`)!
+
+Human: How do `Approximation Ratios` (`Metric TSP 2-Approx & 1.5-Approx Christofides`, `Max-Cut 0.5`, `Set Cover ln n`) Work?
+Tiny Brain: When exact NP-hard solutions scale exponentially: **Metric TSP** walks an MST (`2x` tour via shortcutting -> **`2-approx`**), improved by **Christofides** (`MST + Min-Weight Matching on odd vertices ->` **`1.5-approx`**)! **Greedy Set Cover** (`pick set covering most uncovered items`) stays cleanly within **`ln(n) + 1`** of optimal (`and Feige proved no poly-time beats (1-eps) ln n unless P=NP`)!
+
+Human: How does `Parameterized Complexity (FPT: O(f(k) * n^c))` Tame NP-Hard Vertex Cover (`2^k * n`)?
+Tiny Brain: Even when `N = 100,000`, if parameter **`k` (desired Vertex Cover size)** is small (`k <= 20`), branching on BOTH endpoints of an uncovered edge (`pick u` OR `pick v`) + **Kernelization** (`any degree > k vertex MUST join cover!`) solves NP-hard **`k`-Vertex Cover** cleanly in **`O(1.27^k + k*N)` Fixed-Parameter Tractable time** (`unlike k-Clique which stays W[1]-hard ~ n^k`)!
+
+Human: How do `Boyer-Moore String Search` (`Bad Character + Good Suffix`) Often Beat `O(n)` KMP in Practice?
+Tiny Brain: While `KMP` reads every single text byte sequentially, **Boyer-Moore** compares the pattern **RIGHT-to-LEFT**! Whenever a mismatch occurs on an uncommon character `'z'` absent from the `m`-char needle, **Bad-Character Heuristic** leaps forward **`m` full bytes at once**  -  skipping most of the text cleanly in sublinear **`O(n / m)` average time** (`backing GNU grep`)!
+
+Human: How do `Bitwise Tricks` (`Kernighan x & (x-1)`, `LSB x & -x`, `Gray i ^ (i>>1)`, `XOR Swap`) Accelerate Low-Level DSA?
+Tiny Brain: **`x & (x - 1)`** strips the lowest set `1`-bit cleanly (`testing power-of-2 in O(1)` or counting set bits in exact `popcount` steps!); **`x & (-x)`** isolates the lowest set bit (`driving Fenwick Trees`); and **`sum(all elements XOR)`** finds the lone non-duplicate number in `O(n)` time and `O(1)` memory (`extended cleanly to two unique numbers by splitting on ANY differing bit`)!
+
+Human: How do `Sparse Table` (`O(1)` Idempotent RMQ Queries) Beat Segment Trees on Static Arrays?
+Tiny Brain: On static read-only arrays, **Sparse Table** precomputes **`st[k][i]`** (`min/max/gcd over length 2^k starting at i`) in **`O(n log n)`**! Because **`min(a, a) == a` (`Idempotent`!)**, any query `[L, R]` overlaps two precomputed blocks (`[L, L+2^k-1]` and `[R-2^k+1, R]`) safely in **strict `O(1)` time** (`impossible for Range Sum because overlapping double-counts!`)!
+
+Human: How does `Sqrt Decomposition` & `Block-Splitting` Handle Hard Hybrid Queries Simply?
+Tiny Brain: Dividing an `n`-element array into **`B = sqrt(n)` contiguous blocks** (`keeping precomputed aggregate or sorted copy per block`) answers point updates in `O(1)` (or `O(sqrt n)`) and range queries (`count elements <= X in [L..R]`) by reading partial edge elements manually plus `O(sqrt n)` full middle blocks  -  trivial 20-line code beating complex nested data structures!
+
+Human: How do `Bellman-Ford Arbitrage Detection` & `Currency Exchange Logs` Work?
+Tiny Brain: Want to turn `INR -> USD -> EUR -> INR` at profit (`r_1 * r_2 * r_3 > 1`)? Taking **`-log(rate)`** converts **product > 1** straight into **negative sum `< 0`**  -  so running **Bellman-Ford** to detect ANY **Negative-Weight Cycle** instantly spots risk-free **currency arbitrage loops**!
+
+Human: How do `Euler Tour Flattening` (`tin[u]..tout[u]`) Turn Subtree Queries Into Standard Array Queries?
+Tiny Brain: Recording DFS entry timestamp **`tin[u]`** and exit timestamp **`tout[u]`** maps every tree subtree `u` cleanly onto ONE contiguous array slice **`[tin[u] .. tout[u]]`**! Immediately any **Fenwick Tree or Segment Tree** answers `"add +X to entire subtree u"` or `"sum subtree u"` in crisp **`O(log N)`**!
+
+Human: How does `DSU With Rollback` (Without Path Compression) Support Offline Dynamic Edge Deletions?
+Tiny Brain: Standard Path Compression mutates parent chains destructively (`hard to undo`). Keeping **Union-by-Size ONLY (`height stays <= log N`!)** and logging modified `(child, old_parent, old_size)` pairs onto an undo stack lets **Offline Segment-Tree-Over-Time** insert edges, answer queries, and **roll back deletions cleanly in `O(log N)`**!
+
+Human: How does `Aho-Corasick` Differ From `Suffix Automaton` for Streaming Text Filtering?
+Tiny Brain: Build **Aho-Corasick** over a **fixed dictionary of `K` patterns** (`forbidden words, antivirus signatures`) to scan unknown incoming streams in `O(|stream| + hits)`. Build a **Suffix Automaton / Suffix Array** on **ONE giant static text (`genome, book`)** to answer arbitrary unknown future substring queries in `O(|query|)`!
+
+Human: How do `Dinic's` Scaling Optimization & `Bipartite Min Vertex Cover` (`Konig Construction`) Work?
+Tiny Brain: In Bipartite graphs, **Konig's Theorem** constructs the exact **Minimum Vertex Cover** directly from a Max Matching: run alternating DFS from unmatched Left nodes (`following unmatched L->R, matched R->L`), then pick **(Unvisited Left) union (Visited Right)**  -  size equals exact `Max Matching`!
+
+Human: How do `Interactive Binary Search`, `Ternary Search` (`Unimodal Max/Min`), & `Parallel Binary Search` Work?
+Tiny Brain: **Binary Search** needs monotonic booleans (`F..F T..T`). When a continuous function has ONE smooth valley/peak (**Unimodal**, e.g. convex cost), **Ternary Search** compares `f(m_1)` vs `f(m_2)` (`trisecting `[l, r]`), shrinking search range by `2/3` per step (`1/3` discard) cleanly to optimum! **Parallel Binary Search** runs binary search across `Q` queries **simultaneously** in `O(log N)` simulation sweeps!
+
+Human: How do `Convex Hull` (`Lower/Upper Envelope`) & `Divide & Conquer DP Optimization` (`Quadrangle Inequality`) Work?
+Tiny Brain: When optimal split point **`opt(i, j)` stays monotonic (`opt(i, j-1) <= opt(i, j) <= opt(i+1, j)`  -  true under Convex/Quadrangle Inequality costs!)**, **Divide-and-Conquer DP** computes an entire `N`-row transition by binary-splitting midpoint `mid` (`searching only [opt_L .. opt_R]`), slashing **`O(K * N^2)`** cleanly down to **`O(K * N log N)`**!
+
+Human: How do `Gaussian Elimination Mod 2` (`XOR Basis` / `Linear Basis`) Solve Max Subset XOR in `O(N * log Max)`?
+Tiny Brain: Want the subset of `N` integers achieving **MAXIMUM possible XOR**? Insert numbers into a **`32/60`-slot XOR Linear Basis** (`reducing each number by existing basis MSBs until 0 or landing in an empty MSB pivot`), then greedily XOR basis vectors from MSB `59 -> 0`  -  yielding exact **Max Subset XOR**, `k`-th smallest XOR, and rank in **`O(60 * N)`**!
+
+Human: How does `Randomized Primality` + `Lucas Theorem` (`C(n, r) mod p` for Huge `n = 10^18` & Small Prime `p`) Work?
+Tiny Brain: When `n = 10^18` exceeds small prime modulus `p = 10^5 + 3` (`breaking precomputed factorials above p!` since `n!` turns `0 mod p`), **Lucas's Theorem** expands `n` and `r` in **base `p`** and multiplies crisp digit combinations **`C(n, r) == prod C(n_i, r_i) (mod p)`** cleanly in `O(p + log_p n)`!
+
+Human: How do `Matrix Exponentiation` (`O(k^3 log N)`) Solve Linear Recurrences & Graph `k`-Length Walks?
+Tiny Brain: Any fixed `k`-term linear recurrence (`Fibonacci`, `Tribonacci`, `dp[n] = 2*dp[n-1] + 3*dp[n-2]`) converts into a **`k x k` Transition Matrix `M`**, jumping straight to **`n = 10^18`** via **`M^n * v_0` in `O(k^3 log n)`** (`binary exponentiation`)! Raising an **Adjacency Matrix `A^k`** similarly counts exact **number of walks of length `k`** between every vertex pair `(u, v)`!
+
+Human: How does `Heavy-Light Decomposition` Combine With `Edge-Weight Queries` (`Push Weight Down to Child Node`)?
+Tiny Brain: Segment Trees store values on **Vertices**, yet tree problems often put weights on **Edges** (`which change dynamically!`)! Trick: store every edge `(parent_u, child_v)`'s weight cleanly ON **`child_v`** (`since every non-root node owns exact ONE unique parent edge!`), and skip **`LCA` itself** (`query [tin[LCA]+1 .. tin[u]]`) so edge paths match vertex segments seamlessly!
+
+Human: How does `Manacher` vs `Rolling Hash + Binary Search` Compare for Palindromes & LCP?
+Tiny Brain: **Manacher** is strictly linear **`O(n)` deterministic (`zero hash collisions`)** for all palindromic centers, whereas **Double Rolling Hash (`2` distinct primes mod `10^9+7` and `10^9+9`) + Binary Search** computes **Longest Common Prefix (`LCP`)** of ANY two arbitrary suffixes or cyclic shifts cleanly in `O(log n)` with tiny `~10^-18` collision odds!
+
+Human: How do `Branch and Bound` vs `Backtracking` Prune State-Space Search Trees?
+Tiny Brain: Both explore exponential trees (`N-Queens, 0/1 Knapsack, TSP`). Plain **Backtracking** (`DFS`) prunes ONLY when hard constraints violate (`dead end`), whereas **Branch and Bound** computes an **optimistic Upper/Lower Bound** at every partial node and **cuts entire feasible subtrees immediately** whenever `bound <= best_known_solution` (`using best-first priority queues`)!
+
+Human: How do `NP-Intermediate` Candidates (`Graph Isomorphism, Integer Factoring, Discrete Log`) Sit Between `P` & `NP-Complete`?
+Tiny Brain: Under **Ladner's Theorem (`if P != NP`)**, there exists an infinite hierarchy of problems inside `NP` that are **NEITHER in `P` NOR `NP-Complete`**! Famous practical **NP-Intermediate** candidates include **Integer Factorization** (`quasi-polynomial / quantum Shor's`), **Discrete Logarithm**, and **Graph Isomorphism (`Babai 2015 quasipolynomial`)** (`note: showing an NP-complete problem in BQP/quasipolynomial would collapse the Polynomial Hierarchy`)!
+
+
+Human: How do `Strassen`, `Closest Pair of Points O(n log n)`, & `Karatsuba` Use Master Theorem Splits?
+Tiny Brain: Dividing `2D` points cleanly down median `x`-line solves Left (`T(n/2)`) & Right (`T(n/2)`), then checks ONLY a narrow `2*d`-wide center strip sorted by `y` (`checking at most 7 neighbors per point -> O(n)` merge!) for total **`O(n log n)`** (`matching geometric MergeSort`)!
+
+Human: How do `Optimal Merge Pattern` (`Greedy Min-Heap`) & `Huffman Tree Decoding` Avoid Prefix Ambiguity?
+Tiny Brain: Merging sorted tapes/arrays of lengths `[2, 3, 5, 7]` pays `(a + b)` cost each merge  -  always picking the **two smallest remaining arrays via Min-Heap (`O(n log n)`)** mirrors **Huffman Coding** identically! Because every character sits strictly at a **Leaf node** (`zero character is ancestor/prefix of another!`), decoders stream compressed bits cleanly left-to-right with zero separators!
+
+Human: How do `Interval Scheduling`, `Minimum Platforms / Classrooms`, & `Weighted Job Scheduling` Differ?
+Tiny Brain: Selecting max non-overlapping talks (**Unweighted**): greedy **earliest End Time** wins (`O(n log n)`). Counting **minimum meeting rooms / railway platforms needed** for ALL intervals: sort arrivals & departures separately (`or Sweep Line +1/-1`) finding max simultaneous overlap (`O(n log n)`). With **Profit Weights (`Weighted Job Scheduling`)**: greedy fails  -  sort by End Time and run **`O(n log n)` DP + Binary Search (`last non-overlapping job`)**!
+
+Human: How do `Fractional` vs `Greedy Heuristic Failure on 0-1 Knapsack` & `Meet-in-the-Middle` Compare?
+Tiny Brain: With `W = 50` and items `(v=60, w=10), (100, 20), (120, 30)`, value/weight greedy picks `60+100 = 160`, missing optimal **`100+120 = 220`**! Use DP (`O(NW)`) when `W <= 10^5`; switch to **Meet-in-the-Middle (`O(N * 2^(N/2))`)** when `W = 10^9` and `N <= 40`!
+
+Human: How does `Coin Change (Number of Ways vs Minimum Coins)` Loop Order Prevent Double-Counting Combinations?
+Tiny Brain: To count **Combinations (`{1, 2}` == `{2, 1}`)** without permuting order, put **`coin` in the OUTER loop** and `amount` inner (`processing each coin denomination sequentially`)! Putting `amount` in the outer loop counts **Permutations (`1+2` AND `2+1` separately)**  -  identical code, swapping just 2 loop lines!
+
+Human: How do `Matrix Chain Multiplication` & `Burst Balloons / Polygon Triangulation` Share Interval DP?
+Tiny Brain: Standard **`dp[l][r]` (`length len = 2..n`)** tests every final split `k in [l..r]`: in **Burst Balloons**, popping balloon `k` *first* messes up neighbor indices (`subproblems depend on each other!`), whereas flipping perspective to **pop balloon `k` LAST** keeps boundaries `nums[l-1]` and `nums[r+1]` cleanly decoupled (`O(n^3)`)!
+
+Human: How do `Egg Dropping Puzzle` (`O(E * N log N) / Inverted Trials DP`) Minimize Worst-Case Drops?
+Tiny Brain: Testing `K` floors with `E` eggs minimizes worst drops via **`1 + max(dp[e-1][x-1], dp[e][k-x])`** (`monotonic intersection -> Binary Search`!). Even cleaner flip: ask **`max floors checkable with M moves and E eggs`**: **`f(M, E) = f(M-1, E-1) + 1 + f(M-1, E)`**, solving `100` floors with `2` eggs in `O(1)` (`14` drops)!
+
+Human: How do `Edit Distance` (`Levenshtein`), `Wildcard Matching`, & `Regex DP (., *)` Transition?
+Tiny Brain: Wildcard `*` matches ANY sequence (`empty or +1 char`: `dp[i][j] = dp[i][j-1] || dp[i-1][j]`), whereas Regex `p*` (`0 or more of preceding char p[j-2]`) checks **zero copies (`dp[i][j-2]`) OR `>= 1` copy (`match(s[i-1], p[j-2]) && dp[i-1][j]`)**!
+
+Human: How do `Stock Buy/Sell` (`1x, Infinite, At Most K, Cooldown, Fee`) State Machine DPs Unify?
+Tiny Brain: Every stock variant collapses to TWO states per day: **`hold` (`cash - buy`)** vs **`flat` (`cash`)**! For `K` transactions limit (`O(N*K)`), `buy[k] = max(buy[k], flat[k-1] - price)` and `sell[k] = max(sell[k], buy[k] + price)`  -  and if `K >= N/2`, transactions are unlimited so simple greedy positive slopes sum in `O(N)`!
+
+Human: How do `Tree Diameter` (`2x BFS/DFS vs DP`), `Tree Center`, & `Rerooting` Work?
+Tiny Brain: Finding the longest path (**Tree Diameter**) in positive-weighted trees takes **two passes**: BFS/DFS from arbitrary `0` to farthest endpoint `u`, then BFS/DFS from `u` to farthest `v` (`failing ONLY if negative weights exist  -  use Tree DP height1 + height2 then!`). Every tree's **Center** (`1` or `2` middle nodes of Diameter) minimizes max distance (`eccentricity`) to all nodes!
+
+Human: How do `Lowest Common Ancestor (LCA)` Methods (`Binary Lifting`, `Euler Tour + RMQ O(1)`, `Tarjan Offline`) Compare?
+Tiny Brain: **Binary Lifting** (`up[u][k]` jump table) precomputes in `O(N log N)` and answers online LCAs in `O(log N)` (`awesome for path min/max queries too`). **Euler Tour (`2N` array of depths) + Sparse Table** answers LCA in strict **`O(1)` online**! **Tarjan's Offline LCA** uses DSU + 1 DFS pass to batch `Q` queries in near **`O(N + Q)`**.
+
+Human: How do `Floyd's Tortoise & Hare` (`Cycle Start mu + Length lambda`), `Brent's Cycle`, & `Find Duplicate` Work?
+Tiny Brain: Moving `slow` `+1` and `fast` `+2` inside a linked list (or `nums[i]` functional graph) collides inside the cycle! Resetting one pointer back to **Head (`0`)** while keeping the other at **Meeting Point** and walking BOTH `+1` step-by-step collides at the **EXACT Cycle Entry Node** (`proving L_head_to_entry == k*cycle - offset`), finding duplicates in read-only arrays in `O(n)` time & **`O(1)` extra space**!
+
+Human: How does `Morris Traversal` (`Threaded Binary Tree`) Run `Inorder / Preorder` in `O(1)` Stack & Heap?
+Tiny Brain: Standard tree DFS consumes `O(H)` recursion stack. **Morris Traversal** borrows empty right pointers of each node's **Inorder Predecessor** as temporary return bridges back up (`visit/print before removing the temporary thread`), walking entire trees cleanly in `O(n)` time and **strict `O(1)` extra RAM** while leaving the tree completely unmodified afterward!
+
+Human: How do `Trie` (`XOR Max Pair`), `Compressed Radix Patricia Trie`, & `Ternary Search Tree` Compare?
+Tiny Brain: Standard 26-way **Tries** waste `26`-pointer arrays on lonely leaf chains  -  **Radix (`Patricia`) Tries** merge 1-child chains into single multi-char edge strings (`powering Linux IP route tables & Redis`). **Binary Bitwise Trie (`32` depth)** finds **`max(A[i] ^ x)`** in `O(32)` by greedily taking the opposite bit (`0 <-> 1`) at every MSB down to bit `0`!
+
+Human: How do `LRU Cache` (`HashMap + Doubly Linked List`) vs `LFU Cache` (`O(1)` Freq Buckets) Operate?
+Tiny Brain: **LRU (`O(1)`)** pairs a HashMap (`key -> node`) with a Doubly Linked List (`touching moves node to Head; evict Tail`). **LFU (`O(1)` Least Frequently Used)** pairs `key -> node` with a second **`freq -> Doubly Linked List` bucket map + `min_freq` tracker** (`incrementing freq moves node cleanly to freq+1 list and bumps min_freq when old bucket empties`)!
+
+Human: How do `Bipartite Check`, `Shortest Cycle (BFS per Vertex)`, & `Topological Kahn Priority Queue` Work?
+Tiny Brain: Want the **Lexicographically Smallest Topological Sort**? Simply replace Kahn's FIFO queue with a **Min-Heap (`priority_queue`)** always popping the smallest-numbered `indegree == 0` ready node (`O((V+E) log V)`)! Finding the **Shortest Cycle (`Girth`)** in unweighted graphs fires BFS from every vertex stopping on first non-parent revisit (`O(V*(V+E))`).
+
+Human: How do `2-Edge Connected Bridges` & `Hierholzer Directed Eulerian Circuit` (`out_deg == in_deg`) Check Conditions?
+Tiny Brain: Directed graphs hold an **Eulerian Circuit** iff non-isolated vertices form **1 single Weakly Connected Component (`all reachable in underlying undirected, 1 SCC actually`)** AND **`in_deg(v) == out_deg(v)` everywhere**! For **Eulerian Path** (`open start -> end`), exact ONE vertex allows `out = in + 1` (`Start`) and ONE allows `in = out + 1` (`End`).
+
+Human: How do `Ford-Fulkerson Capacity Scaling`, `Push-Relabel (Preflow)`, & `Bipartite Edge Coloring` Work?
+Tiny Brain: Plain Ford-Fulkerson crawls on giant capacities `10^9` (`or loops forever on irrationals`), whereas **Capacity Scaling** only walks augmenting edges `>= Delta` (`halving Delta = 2^k` phases -> **`O(E^2 log C_max)`**)! **Push-Relabel (`Preflow`)** floods from source locally via vertex heights instead of finding global `s-t` paths (`O(V^2 sqrt(E))` with highest-label heuristic).
+
+Human: How does `Hungarian O(V^3)` Solve `Minimum-Weight Bipartite Matching` Without General MCMF?
+Tiny Brain: Maintaining dual vertex potentials **`u[i] + v[j] <= cost[i][j]`** (non-negative reduced costs `slack`), **Hungarian Algorithm** grows tight zero-slack alternating trees row-by-row (`updating u, v by minimum delta slack on unvisited columns`), finding exact optimal `N x N` assignment cleanly in **`O(N^3)` (`30 lines of crisp code`)**!
+
+Human: How do `Rabin-Karp 2D Pattern Matching` & `Z-Algorithm` Pattern Search Work?
+Tiny Brain: Searching a tiny `r x c` image patch inside a giant `R x C` grid hashes each `r`-tall column strip cleanly vertically, then rolls horizontally across columns (**2D Rabin-Karp `O(R*C)`**)! For 1D text + pattern (`P + '$' + T`), **Z-Algorithm** finds EVERY exact occurrence in **`O(N + M)`** simply by checking indices where **`Z[i] == |P|`**!
+
+Human: How do `Suffix Array (O(n log n) Doubling)` & `Kasai's LCP (O(n))` Count Distinct Substrings?
+Tiny Brain: Sorting all cyclic rotations via power-of-`2` prefix doubling (`k = 1, 2, 4...` with Radix/Counting Sort) builds **`sa[]` in `O(n log n)`** (`or SA-IS in O(n)`). Walking in original index order **`i = 0..n-1`**, **Kasai's Algorithm** shrinks `h = max(0, h - 1)` computing **`lcp[]` in strict `O(n)`**  -  immediately yielding **Total Distinct Substrings = `n*(n+1)/2 - sum(lcp)`**!
+
+Human: How do `Manacher` Radius Conversion & `Eertree (Palindromic Tree)` Handle Palindromes?
+Tiny Brain: **Manacher's** `#a#b#a#` radius array `p[i]` translates cleanly back to exact original substring palindrome length **`p[i] - 1`**! Even richer, **Rubinchik & Shur's `Eertree` (`Palindromic Tree`)** stores EVERY distinct palindromic substring in linear **`<= N + 2` nodes** (`two roots: len -1 odd, len 0 even` + suffix-palindrome links) in strict **`O(N)`**!
+
+Human: How do `Segment Tree Beats` (`Range Chmin: a[i] = min(a[i], X)`) & `Merge Sort Tree` Work?
+Tiny Brain: Put sorted vectors inside each Segment Tree node (**Merge Sort Tree**): answers **`count of items < K in [L..R]` in `O(log^2 N)`** cleanly (`static`)! To support crazy **Range Clamp (`a[i] = min(a[i], X)`) + Range Sum**, **Segment Tree Beats (`Ji Driver`)** tracks `max1, max2, cnt_max1` per node  -  lazily modifying ONLY when `max2 < X < max1`, proving **`O((N + Q) log N)` amortized**!
+
+Human: How does `Binary Indexed Tree (Fenwick)` Do `Range Update + Range Query` With Two BITs?
+Tiny Brain: Normally one Fenwick Tree gives `Point Update + Range Sum`, OR (on difference array `D`) `Range Update + Point Query`! Maintaining **TWO Fenwick Trees (`B_1` on `D[i]`, `B_2` on `i * D[i]`)** recovers full prefix sums `sum_{i=1}^p a[i] = (p + 1)*query(B_1, p) - query(B_2, p)`, unlocking **`O(log N)` Range Add + Range Sum in `20` lines**!
+
+Human: How do `Dynamic Programming With Knuth's Optimization` Drop Interval DP From `O(N^3)` to `O(N^2)`?
+Tiny Brain: In Optimal BST or file merging (`dp[i][j] = min_{i<=k<j} (dp[i][k] + dp[k+1][j]) + cost(i,j)`), if cost obeys **Monotonicity + Quadrangle Inequality (`cost(a,c)+cost(b,d) <= cost(a,d)+cost(b,c)`)**, optimal split obeys **`opt[i][j-1] <= opt[i][j] <= opt[i+1][j]`**! Searching `k` ONLY across `[opt[i][j-1] .. opt[i+1][j]]` telescopes across ALL diagonals straight down to **`O(N^2)`**!
+
+Human: How do `SOS DP` (`Sum Over Subsets`) & `Mobius Inversion on Divisors / Subsets` Compute Convolutions?
+Tiny Brain: **SOS DP** runs coordinate-by-coordinate (`for i in 0..N-1: for mask: if mask & (1<<i): dp[mask] += dp[mask ^ (1<<i)]`) in **`O(N * 2^N)`**! Running the same loop with **`-=` (`Subset Mobius Inversion`)** recovers exact values or **Subset Convolution (`ranked SOS DP O(N^2 * 2^N)`)** where disjoint union `A | B` with `A & B == 0` counts partitions!
+
+Human: How do `Randomized Skip Lists`, `Bloom Filters False Positive Formula`, & `HyperLogLog` Scale?
+Tiny Brain: Optimal **Bloom Filter** (`m` bits, `n` items) picks **`k = (m/n) * ln(2)` hash functions**, yielding false positive rate **`~ (0.6185)^(m/n)`** (`~1%` at `9.6` bits/element, independent of item size!). Note standard Bloom filters **CANNOT delete** (`use Counting Bloom counters or Cuckoo Filters instead`)!
+
+Human: How do `Cartesian Tree` (`Inorder + Min-Heap`) & `Treap Implicit Array` Solve Range Splits?
+Tiny Brain: Every distinct-value array defines **ONE unique Cartesian Tree**: **Min-element at Root** + **Inorder == original array** (`built in strict O(n) via Monotonic Stack`!), collapsing **Static RMQ cleanly onto Tree LCA**! Adding random priorities gives **Implicit Treaps** supporting array slice reversal, cyclic shifts, and cut-paste in `O(log N)`!
+
+Human: How does `Polygon Area (Shoelace)`, `Pick's Theorem`, & `Point-in-Polygon (Ray Casting vs Binary Search)` Work?
+Tiny Brain: **Shoelace Formula** sums cross products **`0.5 * |sum (x_i y_{i+1} - y_i x_{i+1})|`** for ANY simple polygon! With integer lattice corners, **Pick's Theorem** locks `Area = Interior_Points + Boundary_Points/2 - 1`. Testing **Point inside general polygon** shoots a horizontal ray (`odd boundary crossings = Inside`), whereas for **Convex Polygons** binary-search wedge triangles from vertex `0` in **`O(log N)`**!
+
+Human: How do `Chinese Remainder`, `Extended Euclidean` (`ax + by = gcd`), & `Primitive Roots / Discrete Log (BSGS)` Solve Number Theory?
+Tiny Brain: **Extended Euclidean Algorithm** finds integers `(x, y)` obeying `a*x + b*y = gcd(a, b)` (`solving Modular Inverse EVEN when modulus M isn't prime, provided gcd(a, M) == 1`!). Finding `x` in **`a^x == b (mod P)` (`Discrete Log`)** splits `x = i*m - j` (`m = ceil(sqrt(P))`) using **Baby-Step Giant-Step (`BSGS`)** in **`O(sqrt(P))`** time & space!
+
+Human: How do `Sieve Segmentation` (`Segmented Sieve [L, R]`), `Mobius Function mu(n)`, & `Dirichlet Convolution` Work?
+Tiny Brain: Finding primes in **`[L, R]` (`up to 10^12`, width `R - L <= 10^7`)** generates base primes up to `sqrt(R) ~ 10^6` FIRST, then sieves ONLY `[L..R]` cleanly in **`O((R-L) log log R)`**! Meanwhile, **Mobius Inversion (`sum_{d|n} mu(d) = [n == 1]`)** collapses `"count coprime pairs (i, j)"` (`gcd(i, j) == 1`) from `O(N^2)` straight down to **`O(N)`** (`using sum_{d=1}^N mu(d) * floor(N/d)^2`)!
+
+Human: How do `2-SAT` (`At-Most-One Prefix Optimization`), `Vertex Cover`, & `Hamiltonian Path Bitmask` Model Logic?
+Tiny Brain: Naive `"at most 1 of k variables true"` builds `k*(k-1)/2` (`O(k^2)`) clauses crashing `2-SAT` on `k = 10^5`! Trick: chain auxiliary prefix variables **`p_i`** enforcing **`x_i -> p_i`**, **`p_i -> p_{i+1}`**, and **`p_{i-1} -> !x_i`**, cutting `O(k^2)` clauses cleanly down to **linear `O(k)` clauses**!
+
+Human: How does `Simplex / Dual LP` vs `Randomized LP (Seidel)` & `Ellipsoid` Differ in Complexity?
+Tiny Brain: **Simplex** runs blazingly fast in practice yet hits exponential worst-case on Klee-Minty skewed cubes! **Ellipsoid (`Khachiyan 1979`)** & **Interior-Point (`Karmarkar 1984`)** proved **`LP in P` (polynomial time)**! In low fixed `d` dimensions (`2D/3D`), **Seidel's Randomized LP** solves `N` half-plane constraints in **`O(d! * N)` expected linear time**!
+
+Human: How do `NP-Complete Reductions` (`3-SAT -> Clique -> Independent Set -> Vertex Cover -> Subset Sum`) Chain?
+Tiny Brain: **`3-SAT`** puts `3` nodes per clause (`connected except opposite literals/same clause`) -> **`k`-Clique** (`size k = num clauses`)! Complementing edges (`G_bar`) turns **`Clique <-> Independent Set`** instantly; taking complement vertices (`V \ I`) turns **`Independent Set <-> Vertex Cover`** instantly (`I is IS iff V\I is VC`)  -  unifying graph reductions in 3 crisp hops!
+
+Human: How do `Parallel PRAM` (`Work vs Span / Depth`), `Brent's Theorem`, & `Bitonic Sort` Scale?
+Tiny Brain: A parallel algorithm's true speed is bound by **Work `W`** (`total ops`) AND **Span / Critical Depth `D`** (`longest sequential chain`) via **Brent's Theorem: `T_p <= W/p + D`**! Hardware sorting networks (`GPU`) use **Batcher's Bitonic Sort** (`fixed data-oblivious compare-swaps`), sorting `N` items in **`O(log^2 N)` parallel depth** (`O(N log^2 N)` total comparators)!
+
+Human: How do `Cache-Oblivious Algorithms` (`Z-Order Matrix Multiply & B-Tree Van Emde Boas Layout`) Optimize RAM?
+Tiny Brain: Tuning algorithms cleanly WITHOUT hardcoding `L1 = 64 B` cache size! **Recursive Divide-and-Conquer Matrix Multiply** (`splitting all 3 dimensions` / **Morton Z-order**) automatically fits submatrices inside L1, L2, AND L3 caches simultaneously (`hitting optimal O(N^3 / (B*sqrt(M)))` I/Os across EVERY memory tier without knowing cache constants)!
+
+Human: How do `Persistent Trie` (`Max XOR in Subarray [L..R]`) & `Wavelet Tree` Query Ranges?
+Tiny Brain: Cloning only the `32` path nodes per inserted integer creates a **Persistent Binary Trie** answering `"max(a[i] ^ X) for i in [L..R]"` in **`O(32)` time** (`checking node count[R] - count[L-1] > 0` before descending!)! A **Wavelet Tree** partitions values recursively by midpoint (`storing bitvectors + rank`) answering **`k`-th smallest AND frequency `<= Y` in `[L..R]` in `O(log MaxVal)`**!
+
+Human: How do `Stochastic / Randomized Algorithms` (`Las Vegas vs Monte Carlo`) Trade Certainty vs Runtime?
+Tiny Brain: **Las Vegas (`Randomized Quicksort, Karger with verification`)** is **ALWAYS 100% Correct** (`only runtime is random`), whereas **Monte Carlo (`Miller-Rabin, Freivalds' O(n^2) A*B == C matrix check`)** runs strictly **fast deterministic time** with a tiny bounded probability of error (`pushed arbitrarily near zero like 2^-128 by repeating k times`)!
+
+Human: Distinguish `O` (Big-Oh), `Omega` (Big-Omega), and `Theta` (Tight Bound) asymptotics cleanly.
+Tiny Brain: `O(g(n))` caps worst-case upper growth (`<= c*g(n)`), `Omega(g(n))` floors minimum growth (`>= c*g(n)`), and `Theta(g(n))` pins tight both-sided growth (`O` AND `Omega` simultaneously)! Always pick `Theta` when citing exact tight complexity of algorithms like Merge Sort `Theta(n log n)`.
+
+Human: Solve the three classic Master Theorem cases for `T(n) = a*T(n/b) + Theta(n^d)` quickly.
+Tiny Brain: Compare recursive leaf work `n^(log_b a)` against local combine work `n^d`: whichever dominates wins (`Theta(n^(log_b a))` or `Theta(n^d)`), and if both tie (`d == log_b a`) multiply by one extra factor `log n` -> `Theta(n^d * log n)`!
+
+Human: When does Master Theorem fail and Akra-Bazzi or Recursion Tree save you?
+Tiny Brain: Standard Master Theorem breaks when subproblems split unevenly (`T(n/3) + T(2n/3) + n`), shrink subtractively (`T(n-1)`), or hold non-polynomial `n / log n` gaps! Recursion Trees sum work level-by-level cleanly across unequal branch depths, proving `Theta(n log n)` for `T(n/3) + T(2n/3) + n`.
+
+Human: Compare `Amortized Time` (`Potential / Accounting`) vs `Average-Case Expected Time`.
+Tiny Brain: Average-case averages across random inputs (`still vulnerable to crafted adversarial input sequences`), whereas Amortized Analysis guarantees tight worst-case total cost across ANY adversarial sequence of `M` operations (`e.g. dynamic vector doubling takes O(1) amortized even though rare copies cost O(n)`)!
+
+Human: Why does Dynamic Array (`std::vector`) doubling achieve `O(1)` amortized push_back while growing by `+100` takes `O(n)`?
+Tiny Brain: Doubling capacity from `N` to `2N` pays `O(N)` copy cost only after `N/2` cheap constant pushes (`sum 1+2+4+...+N = 2N -> O(1)/op`)! Growing by fixed `+C` repeats full `O(N)` copies every `C` insertions, blowing total work up to `O(n^2 / C) = O(n)` per element.
+
+Human: Compare `Merge Sort`, `QuickSort`, `HeapSort`, and `TimSort` across stability, memory, and worst case.
+Tiny Brain: Merge Sort guarantees stable `O(n log n)` everywhere (`using O(n) buffer`), HeapSort guarantees strictly in-place `O(1)` space `O(n log n)` (`unstable + cache-unfriendly`), QuickSort excels in practice with `O(log n)` stack (`O(n^2)` bad pivot), and Python/Java TimSort hits `O(n)` on nearly sorted runs stably!
+
+Human: Why can NO comparison-based sort ever beat `Omega(n log n)` worst-case comparisons?
+Tiny Brain: Every sorting tree with `n!` distinct leaf permutations must have binary comparison height at least `log_2(n!)`, which by Stirling's approximation evaluates to `Omega(n log n)`! Only non-comparison linear sorts (`Counting Sort, Radix Sort`) break `n log n` by hashing digit values directly.
+
+Human: When does `Radix Sort` sort integers in true `O(n)` vs failing against `QuickSort`?
+Tiny Brain: Sorting `n` keys bounded below `n^c` in base `b = n` takes just `c` stable Counting Sort passes (`O(c*(n + n)) = O(n)` linearly)! If string keys stretch arbitrarily long or random `64`-bit integers exceed tiny `n`, extra digit passes and cache misses let QuickSort win.
+
+Human: Distinguish `Quickselect` (`randomized O(n)`) vs `Median-of-Medians` (`deterministic O(n)`).
+Tiny Brain: Randomized Quickselect picks random pivots partitioning down one side (`T(n) = T(n/2) + n -> O(n)` expected, `O(n^2)` unlucky worst case). Blum-Floyd-Pratt-Rivest-Tarjan groups 5-element chunks recursively to force `30%-70%` split (`T(n) <= T(n/5) + T(7n/10) + O(n) -> guaranteed O(n) worst-case`!).
+
+Human: Contrast `B-Tree` vs `B+ Tree` inside database disk indexes (`PostgreSQL`, `MySQL InnoDB`).
+Tiny Brain: `B-Tree` stores actual record data inside internal branch nodes (`halting slightly earlier on lucky interior hits`), whereas `B+ Tree` packs ONLY routing keys inside branch nodes and links ALL data leaves into a sequential doubly linked list! Huge fanout slashes tree height to `3-4` disk seeks AND accelerates range scans!
+
+Human: Explain `Red-Black Tree` vs `AVL Tree` rebalancing trade-offs cleanly.
+Tiny Brain: `AVL` enforces tighter balance (`|h_L - h_R| <= 1`), yielding slightly faster lookups at the cost of extra cascading rotations on deletions! `Red-Black` allows longest root-leaf path up to `2x` shortest, trading marginally taller search depth for guaranteed `O(1)` rotations (`at most 2-3`) per insert/delete (`C++ std::map`).
+
+Human: How does `Skip List` match balanced BST `O(log n)` complexity using coin flips instead of rotations?
+Tiny Brain: A Skip List layers linked lists where each inserted key promotes upward with probability `1/2` (`building logarithmic express lanes`)! Searching drops smoothly across express towers cleanly in `O(log n)` expected time with far simpler concurrent lock-free CAS updates than tree rebalancing.
+
+Human: Compare `Open Addressing` (`Linear, Quadratic, Double Hashing`) vs `Separate Chaining` in Hash Tables.
+Tiny Brain: Chaining appends colliding items to linked buckets (`tolerates load > 1 cleanly, pointer overhead`), while Open Addressing packs keys tightly inside one contiguous array (`cache-friendly`, requires `< 0.7` load factor and tombstones on delete)! Double Hashing eliminates both primary (`Linear`) and secondary (`Quadratic`) clustering.
+
+Human: Why does `Robin Hood Hashing` drastically reduce worst-case probe length in open addressing?
+Tiny Brain: During linear probing insertion, if a newcomer has traveled farther from its home bucket than the current slot occupant, Robin Hood **swaps them** (`stealing from the rich slot to help the poor key`)! Equalizing probe distances bounds variance tightly (`O(log log n)` max probe even at `90%` load!).
+
+Human: Explain `Bloom Filter` false positive rate vs zero false negatives cleanly.
+Tiny Brain: Setting `k` independent hash bit positions inside an `m`-bit array checks membership in `O(k)` tiny memory: if ANY bit reads `0`, the key is `100%` guaranteed absent (`zero false negatives`); if ALL `k` read `1`, collisions might fool it (`tiny tunable false positive`). Deletion breaks bit sharing unless counters (`Counting Bloom`) replace bits.
+
+Human: How do `Disjoint Set Union (DSU)` `Union-by-Rank` + `Path Compression` reach `O(alpha(N))`?
+Tiny Brain: Attaching shorter trees under taller roots keeps height `<= log N`, and Path Compression flattens every visited node straight onto the root during `find()`! Combined together (`Tarjan`), any sequence of `M` unions/finds costs `O(M * alpha(N))`, where inverse Ackermann `alpha(N) <= 4` for all universe sizes!
+
+Human: Distinguish `Segment Tree` (`Lazy Propagation`) from `Fenwick Tree (Binary Indexed Tree)`.
+Tiny Brain: Fenwick Trees use bit trick `i & -i` inside one plain array of size `N` (`2x` faster & tiny memory) cleanly for invertible prefix queries (`sum, XOR`). Segment Trees hold `4N` nodes and add **Lazy Propagation** tags (`deferring range updates`), handling arbitrary associative queries (`min, max, gcd, range assign`)!
+
+Human: How does `Sparse Table` answer static Range Minimum Queries (`RMQ`) in `O(1)` strictly?
+Tiny Brain: Precomputing answers across every power-of-two window length `2^k` (`O(N log N)` build) lets any static query `[L, R]` overlap two largest powers of two (`min(ST[k][L], ST[k][R - 2^k + 1])`) in `O(1)`! Idempotence (`min(x, x) = x`) allows safe overlap without double-counting errors.
+
+Human: Explain `LCA` (`Lowest Common Ancestor`) via Binary Lifting vs Euler Tour + RMQ.
+Tiny Brain: Binary Lifting stores `2^k`-th ancestor jumps (`O(N log N)` space) jumping nodes up level-by-level in `O(log N)` query time cleanly! Euler Tour + Sparse Table logs node depths along DFS walk and converts LCA directly into minimum-depth RMQ in `O(1)` query time!
+
+Human: Compare `Kruskal`, `Prim` (Binary vs Fibonacci Heap), and `Boruvka` MST algorithms.
+Tiny Brain: Kruskal sorts edges (`O(E log E)`) and greedily connects components via DSU (`best for sparse graphs`), Prim grows one vertex cloud via priority queue (`O(E log V)` binary heap, `O(V^2)` dense array), and Boruvka merges cheapest outgoing component edges in parallel `log V` rounds (`great for distributed MST`)!
+
+Human: State the **Cut Property** and **Cycle Property** proving greedy Minimum Spanning Tree correctness.
+Tiny Brain: **Cut Property**: across ANY partition splitting vertices into two groups, the strictly lightest crossing edge belongs to EVERY MST (`justifies Prim & Kruskal`)! **Cycle Property**: inside ANY closed graph cycle, the strictly heaviest cycle edge NEVER belongs to ANY MST (`reverse-delete safe`).
+
+Human: Contrast `Dijkstra`, `Bellman-Ford`, `SPFA`, and `0-1 BFS` shortest-path domains cleanly.
+Tiny Brain: Use `0-1 BFS` (`deque`, front on `0` / back on `1`) for `O(V+E)` binary-weighted graphs, `Dijkstra` (`O((V+E) log V)`) for non-negative edge weights, and `Bellman-Ford` (`O(V*E)`) whenever negative edges exist (`relaxing V-1 rounds + 1 extra round catching negative cycles`)!
+
+Human: How does `Johnson's Algorithm` compute All-Pairs Shortest Paths (`APSP`) faster than Floyd-Warshall on sparse graphs?
+Tiny Brain: Running `V` Dijkstra calls fails on negative weights, while `Floyd-Warshall` crawls at `O(V^3)`! Johnson attaches a dummy super-source `s` (`0`-edges), runs ONE Bellman-Ford (`O(VE)`) to reweight every edge safely non-negative (`w + h[u] - h[v] >= 0`), and fires `V` fast Dijkstras in `O(V*E log V)`!
+
+Human: Explain `Tarjan's` vs `Kosaraju's` Strongly Connected Components (`SCC`) algorithms cleanly.
+Tiny Brain: Kosaraju performs `2` full DFS passes (`finish-time stack on G`, then reverse graph `G^T` from top of stack -> super simple to code!). Tarjan uses `1` single DFS tracking `disc[u]` and earliest reachable `low[u]` on an active recursion stack, popping each complete SCC at `low[u] == disc[u]`!
+
+Human: How does `low[v] >= disc[u]` find `Articulation Points` vs `low[v] > disc[u]` finding `Bridges`?
+Tiny Brain: During undirected DFS tree walks, child subtree `v` cannot escape back above `u` iff `low[v] >= disc[u]` (`making u an Articulation Cut-Vertex`, special root check: `>= 2` DFS children)! Strict inequality `low[v] > disc[u]` catches critical `Bridge` edges (`zero back-edges spanning u-v`).
+
+Human: Distinguish `2-SAT` implication graph building from standard exponential `3-SAT` NP-Completeness.
+Tiny Brain: Each clause `(A OR B)` rewrites into TWO directed implications (`~A -> B` and `~B -> A`), turning `2-SAT` into SCC detection (`O(V + E)`)! If any variable `x` shares the same SCC with `~x`, return UNSAT; otherwise assign reverse topological order! `3-SAT` clauses lack chain structure and turn NP-Complete.
+
+Human: State `Max-Flow Min-Cut Theorem` (`Ford-Fulkerson / Dinic`) and `Dinic O(E sqrt(V))` speed boost.
+Tiny Brain: Maximum `s-t` flow value equals exact minimum total edge capacity across any `s-t` vertex cut (`proof stops augmenting cleanly when residual reachability splits S and T`)! Dinic builds BFS layered level-graphs (`dead-end pruning + current-arc pointer`) hitting `O(V^2 E)` generally and `O(E sqrt(V))` on unit bipartite matching!
+
+Human: How do `Hopcroft-Karp` (`O(E sqrt(V))`) and `Hall's Marriage Theorem` govern Bipartite Matching?
+Tiny Brain: **Hall's Theorem** states left set `L` achieves complete matching iff EVERY subset `S <= L` touches at least `|S|` right neighbors (`|N(S)| >= |S|`)! **Hopcroft-Karp** discovers multiple vertex-disjoint shortest augmenting paths together per BFS+DFS phase, beating `O(V*E)` Kuhn down to `O(E sqrt(V))`!
+
+Human: Compare `Min Vertex Cover`, `Max Independent Set`, and `Max Matching` in Bipartite vs General Graphs (`Konig's Theorem`).
+Tiny Brain: Finding Minimum Vertex Cover (`NP-hard` generally!) simplifies dramatically on **Bipartite graphs**: **Konig's Theorem** proves `Min Vertex Cover == Max Bipartite Matching` (`computed polynomially via Dinic/Hopcroft-Karp`), and complement vertices immediately yield **Max Independent Set (`V - MaxMatching`)**!
+
+Human: Explain `0/1 Knapsack` vs `Fractional Knapsack` vs `Unbounded Knapsack` cleanly.
+Tiny Brain: Fractional Knapsack splits items continuously so greedy value-per-weight ratio hits exact optimum (`O(n log n)`). Integer `0/1` and `Unbounded` prohibit fractions and fail greedy (`require DP`): iterate capacity `W` **downward (`W..w`)** for `0/1` (each item once) vs **upward (`w..W`)** for `Unbounded` (unlimited repeats)!
+
+Human: How does `LIS` (`Longest Increasing Subsequence`) drop from `O(N^2)` DP down to `O(N log N)`?
+Tiny Brain: Instead of checking all `j < i` backwards, maintain `tails[k]` holding the **smallest possible ending element** of any increasing subsequence of length `k + 1`! Since `tails` remains strictly sorted, binary search (`lower_bound`) updates each new element in `O(log N)` cleanly!
+
+Human: Distinguish `Matrix Chain Multiplication` (`Interval DP`) and `Knuth's Optimization` speedup (`O(N^2)`).
+Tiny Brain: Interval DP `dp[i][j]` splits segments `[i, j]` across all `k` (`O(N^3)` time, `A*B` multiply counts `p*q*r`)! When quadrangle inequality + monotonicity hold on cost matrices (`like Optimal BST`), optimal split points obey `opt[i][j-1] <= opt[i][j] <= opt[i+1][j]`, dropping Interval DP down to `O(N^2)`!
+
+Human: Explain `Bitmask DP` (`TSP O(N^2 * 2^N)`) vs `SOS DP` (`Sum Over Subsets O(N * 2^N)`).
+Tiny Brain: Traveling Salesperson (`TSP`) tracks visited set as bitmask `dp[mask][last]` over `N <= 20` nodes (`O(N^2 * 2^N)`, beating `N!` vastly!). To sum values over all submasks quickly (`avoiding O(3^N)` brute iteration), **SOS DP** folds dimensions bit-by-bit across `N` loops in `O(N * 2^N)`!
+
+Human: How does `Digit DP` count numbers inside giant ranges `[L, R]` (`up to 10^18`) obeying digit rules?
+Tiny Brain: Recursively build numbers digit-by-digit from most significant index `pos`, passing compact state `(pos, tight_bound_flag, started_nonzero, rule_sum)` memoized across `solve(R) - solve(L - 1)`! Giant `10^18` numeric counts shrink to ~18 digits times tiny property states in milliseconds!
+
+Human: Explain `Tree Rerooting DP` (`All-Roots Distances` in `O(N)`) cleanly.
+Tiny Brain: Rather than firing `N` root-DP traversals (`O(N^2)`), run ONE bottom-up pass computing subtree sizes & answers for root `0`, then ONE top-down pass moving root `u -> v` by subtracting `v`'s subtree contribution and adding outer parent count (`O(N)` total)!
+
+Human: How does `Heavy-Light Decomposition (HLD)` turn arbitrary tree path queries into `O(log^2 N)`?
+Tiny Brain: Picking each node's largest-subtree child as a **Heavy Edge** splits any `N`-node tree into vertex chains such that ANY root-to-leaf walk crosses at most `O(log N)` light switches! Flattening heavy chains contiguously inside a Segment Tree handles path updates/queries cleanly in `O(log^2 N)`.
+
+Human: Compare `Centroid Decomposition` (`O(N log N)`) vs `HLD` for static distance path counting.
+Tiny Brain: Recursively choosing a subtree **Centroid** (removal leaves every piece `<= N/2` nodes) guarantees decomposition tree depth stays strictly `<= log_2 N`! While HLD handles dynamic chain updates smoothly, Centroid excels cleanly at counting paths of fixed length/weight across subtrees.
+
+Human: Explain `Mo's Algorithm` (`O((N + Q) sqrt(N))`) for offline range queries without Segment Trees.
+Tiny Brain: Sorting offline queries `[L, R]` by `(L / block_size, R)` with `block = sqrt(N)` guarantees `L` pointers jitter locally while `R` sweeps smoothly within each block! Adding/removing endpoints dynamically solves unique element counts (`freq[x]`) effortlessly (`add Mo's Rollback when removals fail`).
+
+Human: How does `Square Root Decomposition` split array blocks for simple `O(sqrt N)` updates and queries?
+Tiny Brain: Dividing array size `N` into `sqrt(N)` chunks of size `sqrt(N)` caches each block's aggregate! Point updates touch one element + one block summary (`O(1)`), while range queries sum complete interior blocks (`O(sqrt N)`) plus at most `2 * sqrt(N)` ragged border elements.
+
+Human: Distinguish `KMP Prefix Function (pi[i])`, `Z-Array`, and `Manacher's Palindrome Algorithm` (`O(N)`).
+Tiny Brain: KMP `pi[i]` finds longest proper prefix matching suffix of `s[0..i]` (`streaming pattern match`), Z-array marks longest prefix starting AT index `i`, and Manacher reuses mirrored palindrome radii around right-most center `R` (`with '#' odd/even padding`) to locate ALL maximal palindromes in linear `O(N)`!
+
+Human: How does `Aho-Corasick Automaton` match `K` dictionary virus signatures inside one file in linear time?
+Tiny Brain: Building a **Trie** of all `K` patterns AND attaching KMP-style **Failure Links** (pointing to longest valid suffix node inside the Trie) plus dictionary exit links turns multi-pattern scanning into a single `O(|Text| + sum|P_i| + matches)` DFA walk!
+
+Human: Compare `Suffix Array + Kasai LCP` (`O(N log N)`) vs `Suffix Automaton (SAM)` (`O(N)`).
+Tiny Brain: Suffix Array sorts all cyclic suffixes (`doubling prefixes + counting sort`), pairing with Kasai's `O(N)` LCP array to binary-search substrings cleanly in compact integer arrays! Suffix Automaton builds the minimal `<= 2N`-state DAG accepting EVERY suffix directly in `O(N)` time/space!
+
+Human: How does `Rolling Polynomial Hash` risk Birthday Paradox collisions and how do you defeat it?
+Tiny Brain: Using one single `mod 10^9 + 7` polynomial hash suffers roughly `50%` collision odds once comparing `~sqrt(10^9) ~ 31,600` distinct substrings (`Birthday Paradox`)! Pairing TWO independent prime bases/moduli (`e.g. 10^9+7` and `10^9+9` with randomized base) cuts false collision odds past `10^-18`!
+
+Human: Explain `Convex Hull` (`Andrew's Monotone Chain O(N log N)`) vs `Graham Scan`.
+Tiny Brain: Graham Scan sorts points radially by polar angle around lowest point (`tricky collinear tie-breaks`). Andrew's Monotone Chain simply sorts points lexicographically by `(x, y)` and builds Upper & Lower hulls separately via cross-product orientation tests (`<= 0` pops concave turns) in clean `20`-line `O(N log N)` code!
+
+Human: How do you test `Segment Intersection` and `Point Inside Polygon` (`Ray Casting` vs `Winding Number`) reliably?
+Tiny Brain: Two segments intersect iff cross-product orientation flips across both (`plus bounding-box collinear overlap check`)! For arbitrary polygons, count crossings of a horizontal ray shot right (`odd => inside, even => outside`), or binary-search triangles around vertex `0` for `O(log N)` Convex Polygon tests!
+
+Human: Compare `Convex Hull Trick (CHT)` vs `Li Chao Tree` for optimizing DP transitions `dp[i] = min(m_j * x_i + b_j)`.
+Tiny Brain: CHT maintains a lower line envelope in `O(1)` amortized ONLY when slopes `m_j` arrive sorted monotonically (`stack/deque`)! When slopes arrive in arbitrary scrambled order, a **Li Chao Tree** dynamically places the winning line segment across binary `x`-midpoints, supporting arbitrary line queries cleanly in `O(log X)`!
+
+Human: Distinguish `P`, `NP`, `NP-Complete`, and `NP-Hard` cleanly with concrete examples.
+Tiny Brain: `P` solves fast (`polynomial time`, e.g. Shortest Path), `NP` verifies given certificates fast (`SAT, TSP decision`), `NP-Complete` sits inside `NP` while absorbing EVERY `NP` problem via polynomial reduction (`3-SAT, Clique`), and `NP-Hard` matches `NP` difficulty WITHOUT needing fast certificate verification (`Halting Problem, TSP optimization`)!
+
+Human: State `Cook-Levin Theorem` significance in Complexity Theory.
+Tiny Brain: Cook and Levin proved **Boolean Satisfiability (`SAT`)** is `NP-Complete` directly from scratch (`encoding arbitrary non-deterministic Turing Machine computation tables into polynomial boolean formulas`)! That single anchor unlocked Karp's `21` classic NP-Completeness proofs purely via simple polynomial reductions.
+
+Human: Contrast `Approximation Ratio`, `PTAS`, and `FPTAS` for NP-Hard optimization (`like Knapsack`).
+Tiny Brain: An `alpha`-approximation runs polynomial time guaranteeing answer within factor `alpha` of optimum (`2x Metric TSP`). A `PTAS` achieves `(1 +- epsilon)` for fixed `epsilon` (`exponential in 1/epsilon`), while an `FPTAS` runs strictly polynomial in BOTH `n` AND `1/epsilon` (`rounding/scaling 0-1 Knapsack DP`)!
+
+Human: Explain `Randomized Monte Carlo` (`BPP`) vs `Las Vegas` (`ZPP`) algorithms cleanly.
+Tiny Brain: **Las Vegas** algorithms (`Randomized QuickSort`) NEVER lie (`always 100% correct answer`), gambling strictly on fast expected runtime! **Monte Carlo** algorithms (`Miller-Rabin primality, Freivalds matrix verify`) run strictly capped fast time, accepting an exponentially tiny error probability (`< 2^-64`)!
+
+Human: How does `Miller-Rabin Primality Test` beat trial division on `2048-bit` RSA primes?
+Tiny Brain: Factoring `2048`-bit numbers via trial division takes longer than the universe's age! Miller-Rabin splits `n - 1 = 2^s * d`, checks strong Fermat witness `a^d mod n` squarings across `k` bases in `O(k log^3 n)`, reducing composite false-pass odds below `4^-k` (`deterministic for 64-bit ints using just 7 fixed bases`)!
+
+Human: How does `Sprague-Grundy Theorem` (`Nimbers / XOR`) solve arbitrary impartial turn-based games?
+Tiny Brain: Every position in ANY finite impartial normal-play game maps equivalently to a single Nim heap of size `g = mex({g(next_moves)})` (`Minimum Excludant`)! Combining independent sub-games simply takes bitwise XOR of their Grundy numbers (`G1 ^ G2 ^ ... == 0` marks guaranteed losing P-state)!
+
+Human: What is `Meet-in-the-Middle` (`O(2^(N/2))`) and when does `N = 40` yield to it cleanly?
+Tiny Brain: `2^40` (`~10^12`) brute force times out hopelessly, yet splitting array `N = 40` into two halves of `20` generates just `2^20 ~ 10^6` subset sums each! Sorting one half and binary-searching / two-pointing complements solves `Subset Sum N=40` effortlessly in `< 0.2` seconds!
+
+Human: Explain `Fast Walsh-Hadamard Transform (FWHT)` (`O(N log N)`) vs `NTT` (`Number Theoretic Transform`).
+Tiny Brain: Polynomial multiplication wraps index sums (`c[i+j]`) cleanly using FFT (`complex floats`) or **NTT** (`exact integer modular arithmetic using primitive roots mod 998244353`)! **FWHT** computes bitwise **XOR, AND, OR** convolutions (`c[i ^ j]`) cleanly in `O(N log N)` using recursive sign flips!
+
+Human: Distinguish `Dynamic Connectivity` (`Offline Segment Tree on Time`) vs `Link-Cut Trees`.
+Tiny Brain: To answer connectivity queries across online edge deletions, **Segment Tree over Time + Rollback DSU** adds each edge across its `[birth, death]` time interval and rolls DSU stacks back on DFS exit (`O((N+Q) log^2 N)`, super clean)! Only interactive online dynamic trees require heavy Splay-backed **Link-Cut Trees**.
+
+Human: How does `Freivalds' Algorithm` verify `A * B == C` matrix multiplication in `O(N^2)` instead of `O(N^3)`?
+Tiny Brain: Multiply `A*(B*v)` and `C*v` against a random binary `{0, 1}` vector `v` (`two matrix-vector products = O(N^2)`)! Whenever `A*B != C`, error vector catches mismatch with `>= 50%` probability per trial  -  running `30` quick rounds lowers error odds past one in a billion!
+
+Human: Why does `Pollard's Rho` factor large numbers roughly in `O(n^(1/4))` expected time?
+Tiny Brain: Using Floyd's cycle-finding tortoise/hare pointers across pseudorandom polynomial steps `x^2 + c mod n` exploits Birthday Paradox collisions modulo secret factor `p <= sqrt(n)`! Taking `gcd(|x - y|, n)` finds `p` after `~sqrt(p) <= n^(1/4)` steps, factoring 64-bit numbers in microseconds.
+
+Human: Explain `Persistent Segment Tree` (`Version History` in `O(log N)` space per update).
+Tiny Brain: Instead of copying the entire `4N` tree on each update, immutably create ONLY the `O(log N)` modified nodes along the root-to-leaf path while sharing all unchanged sibling child pointers! Storing each version's root handles arbitrary time-travel queries (`e.g. K-th smallest in range [L, R]`)!
+
+Human: Distinguish `2-Pointer Sliding Window` monotonicity vs `Prefix Sum + HashMap` for subarrays.
+Tiny Brain: Shrinking-and-growing Sliding Windows run in `O(N)` strictly when window properties (`sum` with strictly positive items!) stay monotonic on extension! Negative values break monotonicity  -  forcing **Prefix Sum + HashMap** (`looking up prefix[r] - K`) to catch arbitrary negative subarray sums cleanly!
+
+Human: How does `Monotonic Stack / Deque` solve `Next Greater Element` and `Sliding Window Maximum` in `O(N)`?
+Tiny Brain: Keeping stack elements strictly decreasing discards smaller obscured numbers permanently (`no future element ever needs them`) so each element enters and pops at most ONCE (`amortized O(1)`)! Using a double-ended **Deque** additionally expires stale front indices falling outside sliding window `[i - k + 1, i]`.
+
+Human: Contrast `Counting Inversions` via Merge Sort vs Fenwick Tree (`BIT`).
+Tiny Brain: Both count pairs `(i < j, A[i] > A[j])` cleanly in `O(N log N)`! Merge Sort accumulates `mid - i + 1` whenever a smaller right-half item hops ahead during merging, whereas Coordinate-Compressed BIT sweeps left-to-right querying counts already inserted above `A[i]`!
+
+Human: Explain `Topological Sort` (`Kahn's BFS` vs `DFS`) for cycle detection in Directed Graphs (`DAG`).
+Tiny Brain: Kahn's algorithm iteratively peels `indegree == 0` vertices; if total popped count falls `< V`, remaining locked vertices prove a **Directed Cycle**! In DFS, distinguishing `UNVISITED`, `IN_ACTIVE_STACK` (`gray`), and `DONE` (`black`) catches back-edges hitting gray active ancestors instantly!
+
+Human: Compare `Eulerian Circuit` (`every edge once`) vs `Hamiltonian Cycle` (`every vertex once`).
+Tiny Brain: Finding an **Eulerian** tour visiting EVERY edge once runs fast linear time (`O(V + E)`, check connected + even degrees / `in == out`) via Hierholzer's loop splicing! Finding a **Hamiltonian** cycle visiting EVERY vertex once ignores degree symmetry and becomes `NP-Complete`!
+
+Human: What is `Heavy-Edge Matching / Blossom Algorithm` (`Edmonds`) needed for vs Bipartite Matching?
+Tiny Brain: Simple alternating-path BFS (`Kuhn / Hopcroft-Karp`) cleanly solves bipartite graphs containing strictly even cycles, YET stalls on **Odd Cycles** (`like triangles`) inside general non-bipartite graphs! **Edmonds' Blossom Algorithm** dynamically shrinks odd alternating cycles into super-vertices (`blossoms`), finding exact maximum general matchings in polynomial time!
+
+Human: How does `Reservoir Sampling` pick `K` uniformly random items from an unknown-length live stream?
+Tiny Brain: Keep the first `K` streamed elements, then for every arriving `i`-th item (`i > K`), generate random index `j in [1..i]` and replace slot `j` iff `j <= K`! Induction proves every item seen so far stands exact equal chance `K / N` using strict `O(K)` memory!
+
+Human: Distinguish `Bitwise Trie` (`Max XOR Pair in O(30)`) from standard string `Trie`.
+Tiny Brain: Inserting 30-bit binary integers top-down (`MSB -> LSB`) into a binary Trie lets you greedily pick the **OPPOSITE bit (`1 - b`)** at every level when querying `x`! Stepping greedily down opposite bits maximizes XOR value cleanly in `O(30)` per number instead of `O(N^2)`.
+
+Human: Explain `Boyer-Moore Majority Vote` (`> N/2` elements) in `O(N)` time and `O(1)` memory.
+Tiny Brain: Track `candidate` and `count`: increment on matching element, decrement on mismatch, and swap candidate whenever `count == 0`! Because a strict `> N/2` majority outweighs ALL other combined items (`canceling distinct pairs one-for-one`), the true majority ALWAYS survives (`verify candidate frequency in 1 pass when no guarantee holds`)!
+
+Human: Compare `Longest Common Subsequence (LCS)` (`O(NM)`) vs `Edit Distance (Levenshtein)` cleanly.
+Tiny Brain: LCS finds longest shared non-contiguous ordered symbols (`+1` on match, `max(skip A, skip B)` on mismatch). Levenshtein Edit Distance transforms string `A -> B` using minimum Insert (`+1`), Delete (`+1`), and Replace (`+1`) steps (`matching LCS in Hirschberg O(min(N,M)) space via divide-and-conquer`)!
+
+Human: How do `Min-Max Heap / Dual Heaps` track a **Running Median** on a real-time data stream?
+Tiny Brain: Maintain a **Max-Heap** holding the smaller half of numbers and a **Min-Heap** holding the larger half, balancing heap sizes within `<= 1` (`every insertion costs O(log N)`)! The stream median sits immediately at top of the larger heap (or average of both tops on even count) in `O(1)`.
+
+Human: Explain `Tarjan's Offline LCA` (`DSU + DFS`) vs Online Binary Lifting.
+Tiny Brain: When ALL `Q` LCA queries arrive upfront (`offline`), run ONE DFS marking nodes colored after finishing subtrees and merging child DSU sets into parents! Answering query `(u, v)` right when visiting the second endpoint (`v` already colored `u`) reads `find_anchor(u)` in `O((N + Q) alpha(N))` total!
+
+Human: Why does `Floyd's Cycle Detection` (`Tortoise & Hare`) find loop entry point exactly?
+Tiny Brain: Moving slow pointer `1` step and fast pointer `2` steps forces collision inside the loop at distance `k`! Simple modular algebra (`L + x = c*Cycle`, since `2*(L+x) - (L+x) = k*Cycle`) proves resetting slow back to head and marching BOTH `1` step at a time makes them meet cleanly right at the cycle entrance!
+
+Human: Distinguish `External Merge Sort` (`Disk-based K-Way`) from internal RAM sorting cleanly.
+Tiny Brain: When `100 GB` of logs overflows `8 GB` RAM, sort manageable RAM-sized chunks (`runs`) written out to disk, then stream tiny front buffers from `K` open sorted runs together through an in-memory **K-way Min-Heap** (`maximizing sequential disk reads`) into one final sorted file!
+
+Human: What is `Cache-Oblivious` algorithm design (`vEB Tree layout`, `Recursive Matrix Multiply`)?
+Tiny Brain: Instead of hardcoding hardware cache line size `B` and L1 capacity `M`, cache-oblivious algorithms divide problems recursively (`splitting matrices into half-quadrants` or laying trees in van Emde Boas blocks)! Eventually subproblems drop comfortably inside L1/L2/L3 caches automatically across EVERY CPU generation!
+
+Human: Explain `Bloomier / Perfect Hashing` (`FKS O(N)` static zero-collision lookup).
+Tiny Brain: When dictionary keys are fixed upfront (`static compiler keywords`), two-level **FKS Perfect Hashing** sizes each second-level bucket to square of its collision count `s_i^2` (`expected sum s_i^2 = O(N)`)! Picking secondary hash functions via Birthday safety guarantees **strict `O(1)` worst-case zero-collision** lookups in linear `O(N)` space!
+
+Human: Contrast `Bellman-Ford` vs `SPFA (Shortest Path Faster Algorithm)` queue optimization.
+Tiny Brain: Bellman-Ford blindly relaxes EVERY edge `V - 1` times (`even unchanged ones -> fixed O(VE)`). SPFA tracks ONLY vertices whose distance improved recently inside a queue (`often flying in O(E)` on average graphs!), yet crafted grid/star adversarial graphs still degrade SPFA back to `O(VE)`.
+
+Human: How does `Dinic Scaling` handle huge edge weights (`C <= 10^9`) better than plain Dinic?
+Tiny Brain: Plain Dinic scales poorly on adversarial huge-capacity graphs (`O(V^2 E)`), whereas **Capacity Scaling Dinic** restricts residual paths strictly to capacities `>= Delta` (`stepping Delta = 2^30 down to 1`)! Combining scaling phases with blocking flows cuts runtime sharply down to `O(V*E log C_max)`!
+
+Human: Explain `Hungarian Algorithm` (`Kuhn-Munkres`) vs `Min-Cost Max-Flow (MCMF)` for `N x N` assignment.
+Tiny Brain: Both solve minimum-weight bipartite assignment exactly (`O(N^3)`), yet general MCMF SPFA/Dijkstra builds residual networks with back-edges and loops slower! Compact Hungarian maintains tight vertex dual potentials (`u_i + v_j <= cost[i][j]`) straight inside a dense array (`running ~5-10x faster for N <= 500`)!
+
+Human: Why does `XOR Linked List` save pointer space yet fail modern garbage collection and debugging?
+Tiny Brain: Storing `prev XOR next` inside a single pointer field reconstructs `next = addr ^ prev` cleanly during linear bidirectional traversal! However, hiding raw addresses confuses tracing Garbage Collectors, breaks random pointer dereferencing without history, and causes compiler/sanitizer headaches!
+
+Human: Distinguish `Trie` vs `Radix Tree (Patricia)` vs `Ternary Search Tree (TST)` for memory compactness.
+Tiny Brain: Plain Tries allocate bulky `26`-pointer arrays per single character (`huge RAM waste`), Radix Trees compress single-child letter chains into multi-char edge strings (`Go/Linux IP routing`), and Ternary Search Trees pack `3` pointers (`<, ==, >`) balancing BST speed with prefix sharing!
+
+Human: Compare `Consistent Hashing` (`Virtual Nodes`) vs `Rendezvous Hashing (HRW)` for distributed caches.
+Tiny Brain: Modulo `hash(k) % N` reshuffles nearly `100%` keys whenever one server dies! Consistent Hashing places nodes on a `2^32` ring (`virtual nodes smooth shard skew`) moving only `1/N` keys, while **Rendezvous Hashing** (`Highest Random Weight`) skips ring state completely by picking `argmax_s hash(key, server)`!
+
+Human: How does `Count-Min Sketch` estimate heavy-hitter stream frequencies in `O(1)` fixed RAM?
+Tiny Brain: Hashing items across `d` tiny counter rows (`width w`) adds `+1` in each row and reads the **minimum** across all `d` counters (`preventing over-estimates from collisions cleanly`)! Count-Min Sketch never undercounts true frequency while guaranteeing tight probabilistic additive error bounds!
+
+Human: Explain `HyperLogLog` (`HLL`) cardinality estimation (`counting 10^9 unique users in 1.5 KB RAM`).
+Tiny Brain: Seeing a streak of `k` leading zeros in a uniform random binary hash happens only once every `2^(k+1)` distinct keys! HyperLogLog hashes incoming user IDs into `m` tiny sub-buckets (`tracking max leading-zero position per bucket`) and blends them via **Harmonic Mean** (`< 2% error in 1.5 KB`)!
+
+Human: Why is `Simplex` exponential in worst-case (`Klee-Minty cube`) yet flies linearly in real industry LP solvers?
+Tiny Brain: Klee-Minty constructed skewed hypercubes forcing classic pivot rules to visit all `2^N` vertices sequentially! In real smooth sparse industrial systems (`smoothed analysis`), Simplex sweeps only `O(rows)` pivots (`while Interior-Point methods add polynomial worst-case safety`)!
+
+Human: Contrast `Splay Tree` self-adjusting balance (`amortized O(log N)`) vs standard fixed `Red-Black` trees.
+Tiny Brain: Splay Trees store zero height or color metadata: every lookup rotates accessed keys straight up to the root (`zig-zag, zig-zig`)! Heavily queried "hot" keys sit permanently near the root (`working-set cache property`), achieving `O(log N)` amortized guarantees across arbitrary operation mixes.
+
+Human: Explain `Divide and Conquer DP Optimization` (`opt[i][j] <= opt[i][j+1]`) shrinking `O(K N^2)` to `O(K N log N)`.
+Tiny Brain: Partitioning `N` items into `K` groups when best split index shifts monotonically left-to-right computes `mid = (L + R) / 2` FIRST across valid range `[optL, optR]`, then recurses left `[optL..opt_mid]` and right `[opt_mid..optR]` independently! Each recursion depth inspects at most `N` splits across `O(log N)` levels (`O(K N log N)`)!
+
+Human: Distinguish `Line Sweep` (`Bentley-Ottmann`) for finding `K` segment intersections faster than `O(N^2)`.
+Tiny Brain: Sweeping a vertical scanline `x` left-to-right maintains active y-sorted segments in a balanced BST (`checking neighbors only when segments enter, exit, or swap at crossings`)! Output-sensitive runtime hits `O((N + K) log N)`, beating naive all-pairs effortlessly whenever `K << N^2`.
+
+Human: How does `Two-Stage Union-Find` vs `Eulerian Path in De Bruijn Graphs` assemble DNA genome strings?
+Tiny Brain: Breaking reads into short `k`-mers builds directed edges connecting `(k-1)`-mer prefixes to `(k-1)`-mer suffixes (`De Bruijn Graph`)! Assembling a single shortest superstring visiting every observed `k`-mer edge reduces cleanly to linear-time **Eulerian Path** (`whereas vertex-based Hamiltonian fails NP-complete`)!
+
+Human: Explain `Heavy-Tail / Zipf Distribution` impact on caching policies (`LRU` vs `LFU` vs `W-TinyLFU`).
+Tiny Brain: Web caches obey Zipf popularity where a few hot URLs absorb massive clicks (`while one-hit scans flush pure LRU buffers`)! `W-TinyLFU` (`Caffeine`) pairs a tiny admission LRU window with a compact 4-bit **Count-Min Sketch** frequency filter (`rejecting cold one-timers cleanly without storing huge LFU maps`)!
+
+Human: Why does `Iterative Deepening DFS (IDDFS)` win over `BFS` on huge AI game trees (`Chess`, `15-Puzzle`)?
+Tiny Brain: BFS stores entire frontier layers in memory (`exploding exponentially at depth 15 into tens of gigabytes`), whereas IDDFS runs bounded depth-first searches (`d = 1, 2, 3...`) using strictly linear `O(d)` stack RAM! Repeating shallow layers adds only a tiny `< 15%` overhead when branching factor `b >= 2`.
+
+Human: Contrast `A* Search` admissibility (`h(n) <= h*(n)`) vs `Consistency (Monotonicity)` cleanly.
+Tiny Brain: Admissible heuristic `h(n)` never overestimates remaining goal cost (`guaranteeing optimal path on Tree Search`). Consistency (`h(u) <= cost(u, v) + h(v)` triangle inequality) additionally ensures first pop from priority queue on **Graph Search** is already permanently optimal without costly node re-expansions!
+
+Human: Explain `Alpha-Beta Pruning` move ordering impact (`O(b^(d/2))`) in Minimax game engines.
+Tiny Brain: Standard Minimax inspects all `b^d` game states to depth `d`! Dropping branches proved worse than an already secured sibling score (`alpha >= beta` cutoff) shrinks search cleanly down to best-case `O(b^(d/2))`  -  DOUBLING reachable chess lookahead depth whenever killer/MVV-LVA moves try strong captures first!
+
+Human: Compare `Simulated Annealing`, `Tabu Search`, and `Genetic Algorithms` for nasty NP-Hard black-box search.
+Tiny Brain: Simulated Annealing escapes local valleys by probabilistically accepting uphill moves (`exp(-Delta/T)`) as temperature `T` cools smoothly! Tabu Search blocks recent moves dynamically via memory queues, while Genetic Algorithms evolve diverse populations via selection, crossover, and random bit mutations!
+
+Human: Why do CPUs execute `Binary Search` slower on huge non-aligned arrays than `Eytzinger Breadth-First Layout`?
+Tiny Brain: Sorted arrays jump across scattered gigabyte offsets on the first probes (`L2/L3 cache misses every jump`)! Packing nodes in **Eytzinger (`heap index 2i, 2i+1`)** groups early top probes together onto ONE L1 cache line and lets branchless conditional moves + software prefetching double lookup throughput!
+
+Human: Explain `Suffix Trie` vs `KMP` vs `Boyer-Moore` (`Bad Character + Good Suffix` skips) for Ctrl+F search.
+Tiny Brain: KMP marches steadily examining every character sequentially (`O(N)` strict guarantee), whereas **Boyer-Moore** matches pattern suffixes backward right-to-left and leaps ahead up to `|P|` characters at once whenever text characters miss (`running sub-linear O(N / |P|) on real English text`)!
+
+Human: What is the **Zero-Sum Game Minimax Theorem** (`von Neumann`) + Linear Programming link?
+Tiny Brain: In finite two-player zero-sum games, mixed Nash equilibrium guarantees identical value whether row or column commits first (`max_p min_q p^T A q == min_q max_p p^T A q`), arising cleanly as exact primal-dual **Strong Duality** between two mirror Linear Programs!
+
+Human: Distinguish `Online Paging Competitive Ratio` (`LRU` vs `Deterministic Lower Bound k` vs `Randomized H_k`).
+Tiny Brain: Comparing online cache evictions against an omniscient clairvoyant oracle (`Belady's Farthest-in-Future`) proves ANY deterministic `k`-page cache algorithm suffers at least `k`-times miss penalty (`LRU matches optimal k`), while **Randomized Marking** breaks determinism down to `O(log k)` (`~H_k`)!
+
+Human: How does `Skip-Graph / Skip-List` vs `Treap` (`Tree + Heap priority`) keep balanced BSTs simple in contests?
+Tiny Brain: Assigning each key a uniform random priority turns a BST into a unique **Treap** (`BST order by key, Heap order by random priority`)! Splitting (`split(T, x)`) and merging (`merge(L, R)`) in ~15 lines supports implicit array reversals, range cuts, and `O(log N)` balance cleanly without tricky Red-Black cases!
+
+Human: Explain `Implicit Treap` (`Rope` array manipulation) vs `Segment Tree` cleanly.
+Tiny Brain: Segment Trees handle fixed array indices effortlessly (`can't insert/cut subarrays cleanly`), whereas an **Implicit Treap** indexes positions strictly by subtree size (`implicit index`)! That enables `O(log N)` substring cut-and-paste, cyclic array shifts, and lazy substring reversals on mutable arrays!
+
+Human: Compare `Tarjan Offline Bridge-Tree (2-ECC)` vs `Block-Cut Tree (BCC)` cleanly.
+Tiny Brain: Contracting all `2-Edge-Connected Components` separated by bridges collapses graph into a clean **Bridge Tree** (`every remaining edge is a bridge!`), whereas contracting maximal `Biconnected Components` around Articulation Vertices forms a **Block-Cut Tree** (`capturing vertex-disjoint simple path constraints`)!
+
+Human: How does `Lagrange Dual Decomposition` (`Aliens Trick / WQS Binary Search`) drop `K`-item DP from `O(K N)` to `O(N log C)`?
+Tiny Brain: Whenever constrained `K`-choice DP cost turns convex in `K`, add linear penalty `lambda` per picked item (`eliminating dimension K completely` so unconstrained optimal pick `c(lambda)` runs in `O(N)`)! Binary-searching penalty slope `lambda` smoothly pinpoints exact `K` choices in `O(N log C)`!
+
+Human: Distinguish `Dynamic Programming` (`overlapping subproblems + optimal substructure`) vs `Greedy` (`greedy-choice property`).
+Tiny Brain: Both require Optimal Substructure (`optimal big solution builds from optimal subsolutions`), yet **Greedy** locks one locally best choice forever (`never revisiting choices`), whereas **DP** explores and memoizes ALL overlapping subproblem branches cleanly whenever greedy fails (`like Coin Change {1, 3, 4} for 6`)!
+
+Human: Why does `Dijkstra` break fatally on negative edge weights even without negative cycles?
+Tiny Brain: Dijkstra pops the currently closest unvisited vertex assuming no later longer route through other nodes can ever shrink it! One negative downstream edge violates monotonicity, lowering an already-finalized popped vertex's distance AFTER Dijkstra skipped relaxing out of it!
+
+Human: Compare `Kahn's Priority-Queue Topo Sort` vs `Lexicographically Smallest DFS` cleanly.
+Tiny Brain: Swapping Kahn's FIFO queue with a **Min-Heap** (`priority_queue`) pops the numerically smallest zero-indegree available vertex at every step, producing the unique Lexicographically Smallest valid topological schedule in `O((V+E) log V)`! Plain DFS recursion order fails lexicographical ordering globally across parallel branches.
+
+Human: Explain `Sweep-Line Event Ordering` (`Start before End` vs `End before Start`) subtlety!
+Tiny Brain: Counting maximum overlapping meetings at exact shared timestamps requires ordering **End events strictly BEFORE Start events** (`if endpoints touch [1,2] and [2,3]` don't clash, `rooms = 1`), whereas merging closed touching intervals orders **Start strictly BEFORE End** so `[1,2]` and `[2,3]` unite into `[1,3]` cleanly!
+
+Human: Contrast `Strongly Connected Condensation DAG` vs `Topological Ordering` cleanly.
+Tiny Brain: Arbitrary directed graphs containing cycles cannot be topologically ordered! Contracting every Strongly Connected Component (`SCC`) into one super-node eliminates ALL directed cycles cleanly, producing an acyclic **Condensation DAG** always permitting topological scheduling (`great for 2-SAT & reachability DP`)!
+
+Human: Compare `Treap`, `Rope`, and `Splay Tree` vs `Balanced AVL` for text-editor string insertion/cutting!
+Tiny Brain: Splitting and concatenating multi-megabyte documents by character index (`substring cut/paste in O(log N)`) fails cleanly on standard arrays (`O(N)`) and key-sorted AVL trees! Maintaining subtree character counts inside an **Implicit Treap** or **Rope (`balanced binary tree of short chunks`)** executes arbitrary text edits, undo snapshots (Persistent Rope!), and line lookups in `O(log N)`!
+
+Human: How does `Karatsuba Multiplication` (`O(n^1.585)`) beat schoolbook `O(n^2)` on giant `10,000`-digit numbers?
+Tiny Brain: Schoolbook multiplies `2`-chunk split `(a*B + b)(c*B + d)` using **4** half-size multiplications (`ac, ad, bc, bd`). Karatsuba computes `ac`, `bd`, and `(a+b)(c+d)` (**only 3** recursive multiplies!), extracting cross-term `ad + bc` via subtraction `(a+b)(c+d) - ac - bd`, dropping `T(n) = 3 T(n/2) + O(n)` cleanly to `Theta(n^(log_2 3))`!
+
+Human: Distinguish `Dynamic Suffix Automaton (SAM)` `len[v]`, `link[v]`, and **Endpos Equivalence Classes**!
+Tiny Brain: Every SAM state groups all substrings sharing the **exact same set of ending indices (`endpos`)** inside text `S`! State `v` spans contiguous lengths `(len[link[v]], len[v]]`, letting **`sum (len[v] - len[link[v]])`** count total distinct substrings (`and DP counts occurrences`) cleanly in `O(N)`!
+
+Human: Explain `Parallel Binary Search` (`O((N + Q) log N)` batching) vs `Persistent Segment Tree` for `Q` threshold queries!
+Tiny Brain: Suppose `Q` independent queries each ask "earliest time `t` when condition holds" (`typically needing Q separate heavy Segment Trees`)! **Parallel Binary Search** runs ONE global time sweep per `O(log T)` binary-search level (`updating one plain Fenwick/DSU across all levels`), answering ALL `Q` threshold queries cleanly in tiny **`O(N)` RAM**!
+
+Human: How does `Euler Tour + Subtree Flatten (`tin[u]..tout[u]`)` turn arbitrary tree subtrees into plain Array Ranges?
+Tiny Brain: Recording DFS entry timestamp `tin[u]` and exit `tout[u]` maps EVERY node `u`'s entire descendant subtree cleanly onto ONE contiguous array block **`[tin[u], tout[u]]`**! Suddenly "add `+X` to whole subtree / query subtree max" runs directly on a normal **Lazy Segment Tree** or **Fenwick BIT** in `O(log N)`!
+
+Human: Distinguish `Mo's Algorithm on Trees` (`Euler Entry-Exit Array`) vs `HLD` for Path Distinct Colors!
+Tiny Brain: Querying "count distinct colors along tree path `u -> v`" cannot merge easily in standard HLD Segment Trees! Recording BOTH DFS entry AND exit (`size 2N` tour) places path `(u, v)` cleanly onto `[tin[u], tin[v]]` (plus `LCA` if neither ancestor) where **XOR-toggling double visits** cancels non-path subtrees automatically inside **Mo's Algorithm**!
+
+Human: Explain `DP with Convex Hull Trick + CHT Rollback` or **Slope Trick (`Piecewise Linear Convex Functions`)**!
+Tiny Brain: When `1D` DP `dp[i][x]` builds convex piecewise-linear functions adding `|x - a_i|` slopes (`e.g. making sequence non-decreasing min-cost`), **Slope Trick** never stores an array! It tracks slope breakpoints strictly inside a **Priority Queue / Min-Max Heaps** (pushing change-points and popping ends cleanly), solving giant continuous `10^5` DP states in **`O(N log N)`**!
+
+Human: How does `Monge Array / SMAWK Algorithm` find ALL row minima of a Totally Monotone matrix in `O(N + M)` (`sublinear`)?
+Tiny Brain: If `N x M` matrix obeys strict **Monotone Row Minima** (`argmin_j A[i, j]` moves non-decreasingly right), naive scan takes `O(N * M)`! Using Divide-and-Conquer hits `O(M log N)`, while **SMAWK** alternately eliminates dead columns via stack (**REDUCE**) and solves odd rows recursively (**INTERPOLATE**), scanning strictly **`O(N + M)`** cells!
+
+Human: Distinguish `Bipartite Matching Edge Cover` (`Gallai's Identity`) vs `Minimum Path Cover in DAG` (`Dilworth`)!
+Tiny Brain: On ANY graph without isolated vertices, **`Min Edge Cover + Max Matching == V`** (**Gallai**)! In a Directed Acyclic Graph (`DAG`), partitioning vertices into minimum disjoint directed paths duplicates each vertex `(u_left -> v_right)` into a bipartite graph (`paths = N - MaxBipartiteMatching`), proving **Dilworth's Theorem** (`Min Chain Cover == Max Antichain`)!
+
+Human: Explain `Dominator Tree (Lengauer-Tarjan)` (`CFG compiler optimization`) cleanly!
+Tiny Brain: Vertex `d` **dominates** `n` in flow graph iff EVERY entry path from start `s` to `n` MUST pass through `d` (`strict immediate dominator idom(n)` builds a unique **Dominator Tree**)! Compilers run **Lengauer-Tarjan (`O(E alpha(E))`)** using semi-dominators along DFS trees to place SSA `phi`-functions and detect natural loops!
+
+Human: Compare `Maximum Weight Closure` (`Project Selection`) reduction to **Minimum `s-t` Cut**!
+Tiny Brain: Selecting profitable tasks (`profit > 0` linked from `s`, costs `< 0` linked to `t` with weight `|cost|`) subject to prerequisite dependencies (`u requires v` => directed edge **`u -> v` of `INFINITY` capacity**)! Running **Dinic Min-Cut** (`total_positive_profit - MinCut`) yields exact optimal feasible project bundle cleanly!
+
+Human: How does `Gomory-Hu Tree` compute ALL-Pairs `s-t` Min-Cuts in just `V - 1` max-flow runs (instead of `V^2`)?
+Tiny Brain: Even though `V*(V-1)/2` pairs exist in an undirected weighted graph, `V - 1` nested **Gomory-Hu** max-flow cuts construct ONE single `V`-node weighted tree whose **minimum edge weight along the unique tree path `(u..v)`** equals the exact global `u-v` Minimum Cut (`only V-1 distinct min-cuts can even exist!`)!
+
+Human: Distinguish `2-Edge-Connected` vs `Vertex-Biconnected` vs `Menger's Theorem` (`disjoint paths == min cut`)!
+Tiny Brain: **Menger's Theorem** proves max edge-disjoint `s-t` paths strictly equals minimum `s-t` edge cut (`same for internal vertex-disjoint paths == vertex cut`)! Consequently, every pair of vertices in a `2`-Edge-Connected block shares `>= 2` edge-disjoint paths (and **Ear Decomposition** builds all `2`-ECC/SCC graphs)!
+
+Human: Explain `Heavy-Light vs Sack / DSU-on-Tree (`Small-to-Large` O(N log N))` for offline subtree queries!
+Tiny Brain: Answering static queries like "how many nodes in subtree `u` hold color `C` matching max count" across EVERY vertex `u` merges child maps naively in `O(N^2)`! Always swapping **smaller map into larger map (`Small-to-Large`)** OR running **DSU-on-Tree** (`keeping heavy child data intact, clearing light ones`) drops total work cleanly to **`O(N log N)`**!
+
+Human: Compare `Link-Cut Tree (Sleator-Tarjan)` `access(v)` vs `Euler Tour Tree (ETT)` cleanly!
+Tiny Brain: **Link-Cut Trees** represent dynamic forest paths as **preferred Splay Trees**, supporting `O(log N)` amortized **path aggregates (`max edge on u..v`), `link`, `cut`, and `evert` (`re-root`)**! Whenever queries need **whole-component dynamic subtree aggregates** (`instead of paths`), **Euler Tour Trees** (`balanced BST over dynamic Euler strings`) excel effortlessly!
+
+Human: Explain `Aho-Corasick DP + Matrix Exponentiation` vs `KMP Automaton` for forbidden-pattern string counting!
+Tiny Brain: Counting length-`10^9` strings containing ZERO forbidden dictionary words turns all patterns into an **Aho-Corasick DFA** (marking unsafe terminal + failure-inherited danger nodes)! Safe transitions build an `S x S` adjacency transition matrix (`S <= 100`), letting **`M^(10^9)`** count exact valid strings in **`O(S^3 log N)`**!
+
+Human: Distinguish `Linear Basis (Gaussian XOR Basis O(30))` from Trie for subset XOR queries!
+Tiny Brain: Given `N = 10^5` numbers, finding **maximum XOR over ANY subset** (`or counting distinct subset XORs`) runs in **`O(N * 30)`** using a compact 30-int **XOR Basis** (`reducing each incoming number against existing leading-bit pivots until reduced to 0 or inserted as new basis vector`)! Distinct subset XORs equal exact **`2^(basis_size)`**!
+
+Human: How does `Min-Plus (Tropical) Matrix Multiplication` solve Shortest-Path-with-Exact-`K`-Edges & Segment DP?
+Tiny Brain: Replacing `(+, *)` with **`(min, +)`** turns matrix product `C[i][j] = min_k (A[i][k] + B[k][j])` into shortest `2`-step path extension (`associative semiring!`)! Raising weighted adjacency matrix `W` via Binary Exponentiation `W^K` finds shortest exact-`K`-hop walks in `O(V^3 log K)` (and handles periodic linear DP shifts effortlessly)!
+
+Human: Explain `Hall's Marriage Deficit` + `Matroid Intersection` (`two-matroid greedy generalization`) cleanly!
+Tiny Brain: A single **Matroid** (`spanning trees / linearly independent vectors`) guarantees **Greedy (`sort weights descending`)** ALWAYS finds optimal max-weight bases (**Rado-Edmonds**)! Optimizing across **TWO** simultaneous constraints (`e.g. Rainbow Spanning Tree: Forest Matroid + Color-Distinct Partition Matroid`) jumps cleanly from NP-hard down to exact polynomial **Matroid Intersection**!
+
+Human: Contrast `Simulated Bipartite Min-Cost Flow (Johnson Potentials)` vs `SPFA MCMF` time stability!
+Tiny Brain: Every edge cost augmentation `G_f` introduces negative residual backward arcs `-cost(u,v)` (`blocking naive Dijkstra`)! Running SPFA on small dense steps crawls on adversarial grids (`O(F * V * E)`), whereas initializing potentials once cleanly (`0` on positive DAGs) and updating **`pi[v] += dist[v]`** after each **Dijkstra** step keeps ALL reduced costs `>= 0` (`guaranteed O(F * E log V)`)!
+
+Human: Explain `Minimum Enclosing Circle (Welzl's O(N) Expected)` vs brute-force `O(N^4)`!
+Tiny Brain: Minimum circle enclosing `N` `2D` points locks uniquely via either `2` diameter points or `3` boundary points! **Welzl's Randomized Incremental Algorithm** shuffles points once and tracks boundary set `R` (`|R| <= 3`): whenever point `p_i` falls outside current disk, `p_i` MUST sit on boundary (`recurse O(i)` rare restarts -> **expected strictly linear `O(N)`**)!
+
+Human: Distinguish `Rotating Calipers (O(N))` for **Convex Polygon Diameter** vs **Closest Pair `O(N log N)`**!
+Tiny Brain: After building an `N`-vertex Convex Hull (`O(N log N)`), finding the farthest pair (**Polygon Diameter**) or Minimum Area Bounding Box slides **two opposite parallel tangent lines (`Rotating Calipers`)** synchronously around the hull, hitting EVERY antipodal pair in strictly **`O(N)`** single loop instead of `O(N^2)`!
+
+Human: How does `Fast Point-in-Convex-Polygon Binary Search` & `Minkowski Sum (O(N+M))` check Polygon Collision?
+Tiny Brain: Checking convex polygon collision `(A intersect B != empty)` reduces identically to asking whether **`(0, 0)` lies inside Minkowski Difference `A + (-B)`** (`computed cleanly in O(N + M)` by sorting & merging convex edge vectors around CCW polar angle`  -  core of game-engine **GJK**)! Point-inside checks binary-search sectors around `P_0` in **`O(log N)`**!
+
+Human: Explain `Lagrange Interpolation in O(N)` (`for consecutive x = 0..N`)` + `NTT Polynomial Inversion`!
+Tiny Brain: Arbitrary `N`-point Lagrange takes `O(N^2)` evaluations, YET when evaluating degree-`k` polynomial `sum_{i=1}^n i^k` at `X = 10^9` from consecutive sample points **`x = 0, 1, ..., k+1`**, numerator products `(X - i)` collapse into prefix/suffix arrays and denominators collapse into factorials **`(-1)^(d-i) * i! * (d-i)!`** (`strictly O(k)` time`)!
+
+Human: Contrast `Divide-and-Conquer + NTT (`CDQ DP`)` vs `Online FFT` for Self-Referential Convolution DP!
+Tiny Brain: Standard convolution `C = A * B` transforms once via `FFT/NTT` (`O(N log N)`). When DP transitions depend **on earlier values of `dp` itself** (`dp[i] = sum_{j<i} dp[j] * w[i-j]`), you lack the right half upfront  -  **CDQ Divide-and-Conquer** computes left half `[L, mid]`, convolves `[L..mid]` onto right `[mid+1..R]` via `NTT`, and recurses right (`O(N log^2 N)`)!
+
+Human: Explain `Steiner Tree DP (O(3^K N + 2^K N^2))` connecting `K <= 12` terminal vertices minimally!
+Tiny Brain: Minimum Spanning Tree connects ALL `N` nodes cleanly, yet connecting ONLY `K` special terminals (`allowing optional cheap helper Steiner junctions!`) turns NP-Hard! **Dreyfus-Wagner Bitmask DP** computes `dp[mask][root]` by splitting submasks `sub | (mask ^ sub)` (`3^K`) and running multi-source Dijkstra per mask (`O(3^K*N + 2^K*E log N)`)!
+
+Human: Distinguish `Dynamic Bitset (`std::bitset<N>` Word-Level `/ 64`)` speedups on `N = 50,000` Knapsack/Reachability!
+Tiny Brain: Standard `O(N^2)` DAG reachability or `Subset Sum` loops `2.5 * 10^9` ops (`timing out at 5s`)! Packing boolean DP tables into 64-bit machine words (`bitset`) shrinks transitions `bs |= (bs << w)` into bitwise SIMD instructions running **`64x` (`even 256x AVX2`) faster**  -  solving `N=50,000` cleanly in `< 0.05` seconds!
+
+Human: Explain `Van Emde Boas (vEB) Tree (`O(log log U)`)` vs `y-fast Trie` for dense `U`-bit integer sets!
+Tiny Brain: Binary Search trees take `O(log N)` comparisons! Splitting `w`-bit integer keys recursively at `sqrt(U)` upper/lower bit halves (**vEB Tree**) runs predecessor/successor in **`O(log log U)` (`~5` steps for `32`-bit ints!)**; **y-fast Trie** trims vEB's bloated `O(U)` RAM down to strict **`O(N)`** using hash-table top prefixes + tiny `O(log U)` balanced leaf buckets!
+
+Human: Compare `Cuckoo Hashing (`O(1) Worst-Case Lookup`)` vs `Linear Probing` under strict read latency SLAs!
+Tiny Brain: Linear probing degrades toward long clusters when load rises or hashes skew! **Cuckoo Hashing** assigns **TWO independent hash slots (`h1(k), h2(k)`)**: lookups inspect strictly **AT MOST 2 array addresses (`100% deterministic O(1) read latency`)**, while inserts kick colliding tenants back and forth along alternating cuckoo slots (`stash/rehash on rare cycles`)!
+
+Human: Explain `Exponential Search (Galloping)` beating Binary Search on Unbounded Streams & Skewed Intersections!
+Tiny Brain: When intersecting a giant sorted posting list (`size 10^7`) against a tiny list (`targets often sit near index 50`), Binary Search wastes `log2(10^7) ~ 24` random cache misses! **Exponential (`Galloping`) Search** steps `1, 2, 4, 8, ...` until passing `target` and runs tiny binary search strictly inside `[2^(k-1), 2^k]`, hitting **`O(log index)`**!
+
+Human: Distinguish `Timsort` (`Galloping Merge + Natural Runs`) vs `Introsort` (`QuickSort -> HeapSort -> Insertion`)!
+Tiny Brain: C++ `std::sort` (**Introsort**) starts with blazing QuickSort, **falls back to HeapSort** if recursion depth passes `2 * log N` (`killing adversarial O(N^2)`!), and sweeps small blocks (`<= 16`) via Insertion Sort! Python/Java **Timsort** hunts already-sorted ascending/descending runs and merges smoothly via stack invariants + **Galloping**!
+
+Human: Explain `B-Tree / LSM-Tree (Log-Structured Merge Tree)` trade-off (`Read vs Write Amplification` in RocksDB/Cassandra)!
+Tiny Brain: In-place `B+ Trees` handle blazing `O(log N)` **Reads**, yet random writes dirty entire 4KB-16KB SSD pages (`high write amplification`)! **LSM-Trees** buffer incoming writes fast sequentially into RAM (`MemTable`) + append-only WAL, flushing sorted immutable **SSTables** to disk and compacting levels cleanly  -  turning random disk writes into sequential streaming (`10x` faster write throughput)!
+
+Human: How does `Suffix Tree (Ukkonen's O(N))` vs `Suffix Array + LCP` minimize memory cleanly (`4 bytes/char` vs `20+`)?
+Tiny Brain: Ukkonen's online **Suffix Tree** builds all suffix edges in `O(N)`, YET allocates dynamic pointer nodes eating **`~20-40x` string size RAM** (`crashing on 3GB human genomes`)! Compressed **Suffix Array + Kasai LCP (`plus FM-Index BWT`)** collapses exact substring queries onto flat integer/bit arrays eating `< 4-8x` (`even ~0.5x` compressed!) RAM cleanly!
+
+Human: Distinguish `Hamiltonian Path via Bitmask (`dp[mask][u]`)` vs `Traveling Salesperson Held-Karp` vs `Christofides 1.5x`!
+Tiny Brain: Exact **Held-Karp Bitmask DP** solves general TSP cleanly for `N <= 20` (`O(N^2 * 2^N)`). On massive metric Euclidean cities (`triangle inequality holds!`), **Christofides Algorithm** merges an MST with a **Minimum-Weight Perfect Matching** over all odd-degree MST vertices (shortcutting repeats cleanly) to guarantee **`<= 1.5x` optimal tour** in polynomial time!
+
+Human: Explain `Branch and Bound` vs `Backtracking` vs `Meet-in-the-Middle` vs `Iterative Deepening A* (IDA*)`!
+Tiny Brain: Standard Backtracking prunes only invalid rule violations, whereas **Branch and Bound** tracks an optimistic lower/upper bound on remaining subtrees (`pruning entire branches proved strictly worse than best complete solution found so far`)! **IDA*** swaps BFS priority RAM queues for iterative depth-first **`f(n) = g(n) + h(n)`** thresholds (`using strictly O(depth) RAM`)!
+
+Human: How does `Manacher's Algorithm` compute ALL maximal odd & even palindromes in `O(N)` WITHOUT hashing?
+Tiny Brain: Inserting `#` sentinels between every letter (`"aba" -> "^#a#b#a#$"`) unifies odd & even palindromes cleanly into strictly odd centers! Tracking right-most palindrome boundary `(C, R)`, mirror symmetry copies `P[i] = min(R - i, P[2*C - i])` **for free** (`0` comparisons) before expanding `R` monotonically at most `N` total character comparisons!
+
+Human: Explain `Lyndon Factorization (Duval's O(N))` & `Booth's Minimum Lexicographical String Rotation (O(N))`!
+Tiny Brain: Finding the smallest cyclic rotation of string `S` (`comparing all N shifts`) naively takes `O(N^2)`! **Duval's O(N) Lyndon Partition** greedily splits `S = w_1 w_2 ... w_k` into non-increasing Lyndon words (`strictly smaller than every non-empty suffix`) in ONE linear pointer scan using `O(1)` extra space (`pinning min rotation cleanly`)!
+
+Human: Distinguish `Dynamic Programming on Broken Profile (Domino Tiling)` (`O(M * 2^N * N)`)!
+Tiny Brain: Counting ways to tile `N x M` grids (`N <= 12, M <= 10^9`) with `1 x 2` dominoes sweeps column-by-column tracking ONLY the ragged `N`-bit frontier mask sticking into the next column! Transitioning cell-by-cell (`0` => horizontal or vertical brick, `1` => already covered) shrinks space cleanly (`and powers M -> 10^9 via 2^N x 2^N Matrix Exponentiation`)!
+
+Human: Explain `Submodular Maximization (1 - 1/e ~ 63.2% Greedy)` for **Sensor Placement / Influence Maximization**!
+Tiny Brain: When picking `K` blog influencers or air sensors yields **diminishing returns** (`marginal gain shrinks as chosen set grows` -> **Monotone Submodular**), exact optimal choice stays NP-Hard! Astonishingly, **Greedy** (`picking biggest marginal gain K times`, accelerated via **Lazy CELF heap**) guarantees **`>= (1 - 1/e) ~ 63.2%` of omniscient optimum** (`unbeatable unless P=NP`)!
+
+Human: Compare `Min-Cut Max-Flow Push-Relabel` (`FIFO + Gap Heuristic`) vs `Dinic` on Dense Networks!
+Tiny Brain: Dinic excels superbly on sparse/bipartite networks (`O(E sqrt V)`), YET slows repeatedly rebuilding shortest-path level graphs on dense random graphs! **Highest-Label Push-Relabel** maintains excess preflow pushed strictly downhill (`height[u] = height[v] + 1`) + **Gap Relabeling** (shooting orphaned unreachable vertices straight to `N`), blazing through dense benchmarks cleanly!
+
+Human: Explain `Stoer-Wagner Global Min-Cut (O(V*E + V^2 log V))` without picking ANY `s-t` Source or Sink!
+Tiny Brain: Finding the **smallest cut breaking an entire undirected graph into 2 pieces** (`no s or t fixed`) naively fires `V - 1` `s-t` max-flows! **Stoer-Wagner** runs `V - 1` simple Maximum Adjacency Searches (`growing most-tightly-connected vertex set`), recording the last cut (`s-t` phase min cut) and contracting `s & t` together  -  skipping max-flow graphs altogether!
+
+Human: Distinguish `Johnson-Lindenstrauss (JL) Random Projection` preserving `N`-point distances in `O(log N / eps^2)` dims!
+Tiny Brain: High-dimensional `100,000`-feature embeddings choke vector indexes! **Johnson-Lindenstrauss Lemma** proves multiplying `N` vectors simply by a random Gaussian / `+-1` matrix of just **`k = O(log N / epsilon^2)`** dimensions (completely **independent of original `100,000` dimensionality!**) preserves ALL pairwise distances within `(1 +- epsilon)` with high probability!
+
+Human: Explain `Locality-Sensitive Hashing (LSH)` (`Approximate Nearest Neighbor` in Sublinear Time) vs `KD-Tree`!
+Tiny Brain: Exact **KD-Trees** degrade straight down to brute-force `O(N)` linear scan above `20` dimensions (**Curse of Dimensionality**)! **LSH** flips cryptographic hashing upside down: crafting hash functions (`random hyperplanes for cosine, MinHash for Jaccard`) that deliberately **COLLIDE similar vectors** into the same buckets, searching only tiny candidate sets cleanly!
+
+Human: Compare `HNSW (Hierarchical Navigable Small World)` Vector Index (`RAG / AI Search`) vs `IVF-PQ`!
+Tiny Brain: **HNSW** layers Skip-List-style express proximity graphs so greedy hops dive from sparse top coarse neighborhoods straight into dense exact bottom `k`-nearest clusters in milliseconds (`> 95%` recall, RAM-heavy edges)! **IVF-PQ** clusters centroids + **Product Quantization** splits vectors into tiny codebook centroids to compress gigabyte embeddings cleanly!
+
+Human: Explain `Tarjan's Strongly Connected Components` exact **Why `if (on_stack[v]) low[u] = min(low[u], disc[v])`** check!
+Tiny Brain: Beginner bug: updating `low[u] = min(low[u], disc[v])` blindly on ANY visited neighbor `v` merges **cross edges** hitting ALREADY-FINISHED closed SCCs! Only vertices currently marked **`on_stack[v] == true`** represent valid active ancestors in the same DFS cycle (`blocking false cross-links completely`)!
+
+Human: Distinguish `Eulerian Path/Circuit` in **Mixed** vs **Directed (`in == out`)** vs **Undirected (`all even`)** Graphs!
+Tiny Brain: Undirected connected edges need **every vertex even degree** (`0` or `2` odds for open path). Directed connected edges need **`in_deg(v) == out_deg(v)` everywhere** (`or single +1/-1 pair`). Surprisingly, **Mixed Graphs** (`directed + undirected`) remain cleanly polynomial (`orienting undecided edges by balancing deficits via s-t Max Flow`)!
+
+Human: Explain **Chordal Graph Lexicographic BFS (`LexBFS`)** & **Perfect Elimination Ordering (`PEO`)** cleanly!
+Tiny Brain: Graphs containing NO induced chordless cycles of length `>= 4` (**Chordal Graphs**, e.g. interval graphs/trees) always possess a **Perfect Elimination Ordering** (`each vertex's later neighbors form a clique`)! Found linearly via **LexBFS**, PEO solves NP-Hard **Max Clique, Graph Coloring, & Max Independent Set in strictly `O(V + E)`**!
+
+Human: Contrast `Counting Sort` vs `Pigeonhole Sort` vs `Bucket Sort` (`uniform [0, 1) floats`)!
+Tiny Brain: **Counting Sort** builds prefix histograms (`handling duplicates stably via integer keys`), whereas **Bucket Sort** scatters continuous `[0, 1)` floats across `N` evenly spaced sub-bins (`sorting tiny bins cleanly via Insertion Sort`), hitting `O(N)` expected time whenever data spreads uniformly!
+
+Human: Explain **Bitonic Sort Network (`O(log^2 N)` depth)** vs **Batcher Odd-Even Mergesort** on GPU / Hardware!
+Tiny Brain: Standard QuickSort/MergeSort branches dynamically (`stalling parallel GPU/ASIC circuits`). **Bitonic Mergesort** wires fixed data-independent comparators comparing pairs at hardcoded stride steps (`depth (log N)*(log N + 1)/2`), sorting massive matrices purely with **branchless parallel SIMD hardware comparators**!
+
+Human: Distinguish **Branch-and-Bound Integer Programming (`LP Relaxation + Gomory Cutting Planes`)**!
+Tiny Brain: Solving Integer Linear Programs (`ILP`, NP-Hard) drops integer constraints first (`solving fast continuous LP upper bound`)! If solution picks fraction `x_i = 2.7`, **Branch-and-Bound** forks `x_i <= 2` vs `x_i >= 3` while **Gomory Cuts** slice fractional polytope corners cleanly without eliminating ANY valid integer lattice point!
+
+Human: Explain **Karp-Rabin Fingerprinting vs Z-Function vs Manacher vs Suffix Automaton** memory/speed picks!
+Tiny Brain: Pick **KMP** (`O(1)` alphabet-free stream search), **Z-Algorithm** (`instant prefix matches without state machines`), **Manacher** (`all palindromes in O(N)`), **Rolling Hash** (`O(1)` binary substring compare across trees/2D grids), **Aho-Corasick** (`multi-pattern dictionary`), and **SAM** (`all distinct substring queries`) cleanly!
+
+Human: Contrast **Alpha-Beta Pruning** with **MCTS (`UCB1 = win_rate + c * sqrt(ln N / n_i)`)** in Go (`AlphaZero`)!
+Tiny Brain: Chess branches ~35 moves cleanly evaluated by crisp material heuristics (`Alpha-Beta deepens deterministically`)! **Go** branches `~250` moves with impossible handcrafted board scoring  -  **Monte Carlo Tree Search (MCTS)** balances **Exploitation + Exploration (`UCB1`)** via selective playouts (`upgraded cleanly by Neural Policy+Value heads in AlphaZero`)!
+
+Human: Explain **Amortized Potential Method (`Phi(D_i)`)**: `c_hat = c_i + Phi(D_i) - Phi(D_{i-1})` telescoping cleanly!
+Tiny Brain: Define non-negative stored "bank potential" `Phi(state)` (`Phi(0) = 0`) measuring future cleanup debt (`e.g. number of excess dynamic array items above N/2`)! Proving **`sum c_real <= sum c_amortized - Phi(final) <= sum c_amortized`** converts tricky multi-op sequences (`binary counter increments, Splay trees, Fibonacci heaps`) into clean algebra!
+
+Human: Distinguish **Randomized Skip-List Height Bound** (`O(log N)` w.h.p.) via **Chernoff Bounds**!
+Tiny Brain: Bounding worst-case expected path length proves average search hits `O(log N)`, yet **could ONE unlucky search wander to `O(N)`**? Applying exponential **Chernoff Tail Bounds** (`multiplying failure across k = 3 log_2 N`) proves probability ANY Skip-List tower or search exceeds `O(log N)` drops below **`1 / N^2` (`with high probability`)**!
+
+Human: Explain **Steinhaus-Johnson-Trotter (`Adjacent Swap`)** & **Gray Code (`1-bit difference`)** generation!
+Tiny Brain: Standard binary `0..2^N-1` flips multiple hardware wires simultaneously (`glitches: 0111 -> 1000`), whereas **Reflected Binary Gray Code (`g = n ^ (n >> 1)`)** changes strictly **1 bit per step** cleanly (`analog rotary encoders`)! Similarly, **Johnson-Trotter** generates ALL `N!` permutations by strictly **1 adjacent element swap** per step!
+
+Human: Compare **Dual-Pivot QuickSort (`Java Arrays.sort`)** vs single-pivot Lomuto/Hoare partition!
+Tiny Brain: Classical Hoare partitions cleanly around ONE pivot (`superior to Lomuto's extra swaps`), whereas **Yaroslavskiy's Dual-Pivot QuickSort** splits arrays using TWO pivots `(p1 < p2)` into **3 bands (`< p1`, `p1..p2`, `> p2`)**! Even though comparison count nudges slightly up, **cutting DRAM main-memory element scans significantly beats single-pivot cleanly in L3/DRAM bandwidth**!
+
+Human: Explain **Suffix Automaton `O(N)` Online State Cloning**  -  WHY does cloning happen on `len[q] > len[p] + 1`?
+Tiny Brain: Adding char `c` redirects ancestors lacking `c`-edge toward new node `cur` until hitting ancestor `p` already holding edge `q = next[p][c]`. If `len[q] == len[p] + 1`, `q` contains ONLY valid suffixes of `cur` (`link[cur] = q` directly); if **`len[q] > len[p] + 1`**, `q` mixes longer unrelated substrings  -  **cloning `q` separates `len[p] + 1` cleanly without corrupting earlier counts**!
+
+Human: Distinguish **2D Fenwick Tree (`BIT` with Coordinate Compression)** vs **Merge-Sort Tree** vs **Wavelet Tree**!
+Tiny Brain: Static array queries asking "count/sum numbers in `[L..R]` lying within `[X..Y]`" run in `O(N log N)` RAM via **Merge-Sort Tree** (`sorted vector per Segment Tree node -> O(log^2 N) query`)! **Wavelet Trees** compress value-range splits cleanly into bitvectors supporting **`K`-th smallest, frequency `<= K`, and swaps in `O(log V)`**!
+
+Human: Explain **Tarjan Offline Strongly Connected Bridges** & **2-SAT Implication Symmetry trick (`x` vs `~x`)**!
+Tiny Brain: Always check both implications when encoding `2-SAT` rules cleanly (`"A == B"` becomes `(A->B) & (B->A)`, `"x must be True"` becomes **`~x -> x`** forcing false branch cleanly into impossible!). Because `~x -> x` places `x` strictly AFTER `~x` in topological order (`higher SCC ID`), picking **`assign[x] = (scc[x] > scc[~x])`** satisfies all clauses cleanly!
+
+Human: Contrast **Primal-Dual Schema** vs **Hungarian (`O(V^3)`)** vs **Edmonds-Karp (`O(V E^2)`)** vs **Dinic (`O(V^2 E)`)**!
+Tiny Brain: Edmonds-Karp always picks ONE shortest augmenting path via BFS (`each edge bottlenecks <= V/2 times -> O(V E^2)`). **Dinic** saturates EVERY shortest augmenting path across an entire layered BFS **Blocking Flow** together (`O(V^2 E)` general, `O(min(V^(2/3), E^(1/2))*E)` unit capacity)! Meanwhile **Primal-Dual** boosts vertex potentials along min-cut barriers!
+
+Human: Explain **Boyer-Moore Horspool Bad-Character Jump** & **Why Random `O(N/M)` beats Worst-Case `O(NM)`**!
+Tiny Brain: Comparing pattern right-to-left allows **Horspool** to look up mismatched rightmost text char in a `256`-entry shift table and leap past entire unaligned chunks (`O(N / M)` average on real text)! Because pure Bad-Character degrades to `O(NM)` on `"aaaa..."`, adding **KMP/Galil Good-Suffix rule** locks strict `O(N)` worst case!
+
+Human: Distinguish **Fast Fourier Transform (`Cooley-Tukey Iterative Bit-Reversal`)** inplace butterfly swap!
+Tiny Brain: Recursive FFT allocates `O(N log N)` scratch arrays cleanly yet hurts cache! Reordering inputs first by **Bit-Reversing binary indices** (`001 <-> 100`) places paired recursion leaves side-by-side (`stride 1, 2, 4, ...`), executing complete **`N`-point Butterfly FFT strictly in-place** cleanly inside sequential L1 cache loops!
+
+Human: Explain **Kruskal Reconstruction Tree (`DSU Tree` / `Reachability Tree`)** answering bottleneck path queries cleanly!
+Tiny Brain: Whenever Kruskal merges components `u` and `v` across edge weight `w`, create a brand-new virtual parent node holding value `w` linking `root(u)` and `root(v)`! Resulting **Kruskal Reconstruction Tree** (`size 2N - 1`) puts the **exact minimum-bottleneck max-edge weight on `u -> v`** directly at **`val[LCA(u, v)]`** (and handles "all edges `<= W`" subtrees via Binary Lifting)!
+
+Human: Contrast **Trie-Backed Deterministic Finite Automaton (DFA)** vs **Thompson NFA Simulation (`bitset O(|S|*M/64)`)**!
+Tiny Brain: Converting regex `(a|b)*a(a|b)^30` directly into a **DFA** blows up exponentially to `2^30` states (`Catastrophic ReDoS backtracking crashes servers` too)! **Thompson's NFA Simulation** tracks the active state bitmask step-by-step across every text character in guaranteed linear **`O(N * |Regex|)`** (`zero backtracking bombs`, powering `RE2` & Rust `regex`)!
+
+Human: How does `Divide & Conquer` **Closest Pair of Points (`O(N log N)`)** limit strip checks strictly to `<= 7` neighbors?
+Tiny Brain: Splitting `x`-sorted points at vertical midline solves left/right (`d = min(d_L, d_R)`) first, then inspects ONLY points inside `[mid - d, mid + d]` sorted by `y`! Because points strictly inside each `d x d` half-square sit `>= d` apart geometrically, **at most `7` subsequent `y`-sorted strip points** fit within vertical distance `d`, bounding merge strictly `O(N)`!
+
+Human: Explain `Bellman-Ford` vs `SPFA` Negative Cycle Extraction (`backtracking V times cleanly`)!
+Tiny Brain: Detecting that a negative cycle exists merely checks if ANY distance relaxes on iteration `V`! To **print exact cycle vertices**, track `parent[v]`, take ONE relaxed vertex `x` on the `V`-th round, **walk `parent` backward `V` full times** (`guaranteeing landing strictly inside the loop instead of tail paths!`), and trace until looping back!
+
+Human: Distinguish `Dynamic Bitwise DP` **K-Subset Partition (`CanPartitionKSubsets`)** pruning symmetry tricks!
+Tiny Brain: Partitioning `N = 16` integers into `K` equal-sum buckets naively branches `K^N` ways! Filling buckets strictly **one bucket at a time (`cur_sum == target` restarts at index `0`)**, sorting numbers descending (fail fast!), and **skipping duplicate-valued / empty symmetric buckets** shrinks search drastically into instantaneous milliseconds!
+
+Human: Explain `Biconnected Components (Edge Stack)` vs `2-Edge-Connected Bridges` cleanly!
+Tiny Brain: **2-Edge-Connected** splits strictly across single Bridge edges (`retaining shared cut-vertices safely`), whereas **Vertex-Biconnected Components (Blocks)** split at **Articulation Vertices** (`sharing boundary cut-vertices across multiple blocks`)! Push DFS **edges** onto an active stack and pop down to `(u, v)` whenever **`low[v] >= disc[u]`**!
+
+Human: Contrast `Rabin-Karp 2D Hashing` vs `Baker-Bird` Multi-Pattern `2D` Matrix Matching!
+Tiny Brain: Sliding a `R x C` pattern grid across `N x M` screens via `2D` Rolling Hash hits `O(N*M)` cleanly (`with tiny 2-hash collision checks`). For deterministic `100%` collision-free worst-case matching, **Baker-Bird** runs **Aho-Corasick** horizontally across row strings outputting column state IDs, then scans **KMP** vertically straight down columns!
+
+Human: Explain `Eulerian Tour Cycle Splicing (Hierholzer O(V + E))` iterative stack avoiding recursion stack overflow!
+Tiny Brain: Naively picking greedy bridges traps DFS inside dead-end branches prematurely! **Hierholzer's Algorithm** walks edges lazily deleting visited arcs (`maintaining next-edge pointer to avoid O(E^2) scans`) until trapped back at start, pushing finished vertices onto `circuit` stack in **post-order**  -  automatically splicing dangling sub-cycles seamlessly!
+
+Human: How does `Topological DP` (`Longest Path in DAG` & `Count Paths`) beat Dijkstra on Acyclic Graphs cleanly?
+Tiny Brain: Dijkstra loops on negative edges and finds strictly *shortest* paths (`NP-Hard Longest Path on cyclic graphs!`). On any **Directed Acyclic Graph (DAG)**, processing edges strictly in **Topological Order** solves **Longest Path, Shortest Path (even negative weights!), and Total Path Counts** cleanly in one single linear **`O(V + E)`** pass!
+
+Human: Distinguish `Tarjan's Bridge-Finding` Parallel Multi-Edge Trap!
+Tiny Brain: Classic Tarjan bug skips `if (v == parent) continue`, which falsely flags **TWO parallel edges (`u == v`)** between the same vertices as Bridges (`ignoring the twin edge back!`)! Track **`edge_id` of the incoming tree edge** (`skip ONLY exact parent_edge_id`), safely counting parallel edges as strong cycles!
+
+Human: Explain `Sweep-Line` **Rectangle Union Area** (`Segment Tree + Coordinate Compression` `O(N log N)`)!
+Tiny Brain: Sweeping `x` left-to-right across vertical rectangle edges `[x, y1, y2, +1/-1]` avoids quadratic grid arrays via **`y`-Coordinate Compression**! Segment tree nodes track `cnt` (`full cover count`) and `covered_len`: **no lazy push-down needed!** Since intervals always add `+1` before matching `-1`, parents read exact union length straight from `cnt > 0 ? full_len : left + right`!
+
+Human: Contrast `Segment Tree Beats (Ji Driver)` (`chmin: A[i] = min(A[i], X)`) vs Standard Lazy Segment Tree!
+Tiny Brain: Standard Lazy Segment Tree cannot push `A[i] = min(A[i], X)` without knowing which array values exceed `X`! **Segment Tree Beats** tracks `max1`, `strict second-max max2`, and `cnt_max` per node: skipping completely if `X >= max1`, applying crisp O(1) lazy tag if **`max2 < X < max1`** (updating strictly `sum -= cnt_max*(max1 - X)`), and recursing only if `X <= max2` (`amortized O(N log^2 N)`)!
+
+Human: Explain `Offline Range Distinct Elements (Mo's vs Fenwick `last_pos`)` in `O((N + Q) log N)`!
+Tiny Brain: Sorting queries `[L, R]` by right endpoint `R` answers "count distinct elements inside `[L, R]`" faster than Mo's `O(N sqrt N)`! Sweep `R` left-to-right placing `+1` at `i` in a **Fenwick BIT** and subtracting **`-1` at `last_pos[A[i]]`** (`storing strictly only the RIGHTMOST occurrence of every color`): querying `sum(L..R)` takes **`O(log N)`**!
+
+Human: Distinguish `2-Pointer Deque` **Minimum/Maximum Difference `<= Limit`** Sliding Subarray!
+Tiny Brain: Finding the longest subarray where **`max(sub) - min(sub) <= K`** combines TWO opposing monotonic deques (`one maintaining decreasing Max at front, one maintaining increasing Min at front`) alongside left pointer `L`! Advancing `L` whenever `max_dq.front() - min_dq.front() > K` resolves exact longest subarray cleanly in **`O(N)`**!
+
+Human: How does `Binary Search on Answer` (`Parametric Search`) convert Min-Max Optimization (`Aggressive Cows`) into Yes/No checks?
+Tiny Brain: Whenever asked **"Minimize the Maximum"`** (`split array into K parts minimizing max sum`, `Allocate Books`) OR **"Maximize the Minimum"** (`Aggressive Cows`), check monotonicity: if threshold `M` passes feasibly, `M + 1` (or `M - 1`) passes too! Writing a simple `O(N)` greedy feasibility predicate drops giant optimization cleanly into **`O(N log Range)`**!
+
+Human: Explain `Meet-in-the-Middle` + **Modular `nCr mod p` (`Lucas Theorem` for Huge `N <= 10^18`, Small Prime `p`)**!
+Tiny Brain: Computing `10^18 C 10^17 mod p` crashes standard factorial tables (`exceeding p`)! **Lucas's Theorem** converts `N` and `K` cleanly into **Base-`p` digits** and multiplies tiny per-digit binomials **`prod (n_i C k_i) mod p`** (`returning 0 instantly if ANY k_i > n_i`), computing giant combinations modulo small primes in **`O(log_p N)`**!
+
+Human: Contrast `Euler Totient (`Phi`) Convolution`, `Mobius Inversion (`mu`)`, and `GCD Pair Counting (`O(N log N)`)`!
+Tiny Brain: Counting pairs `(i, j <= N)` sharing `gcd(i, j) == 1` naively takes `O(N^2)`! Iterating GCD `d` backward (`dp[d] = (N/d)^2 - sum_{k>=2} dp[k*d]`) OR applying **Mobius Inversion (`sum_{d=1}^N mu(d) * floor(N/d)^2`)** computes exact coprime pairs cleanly in **`O(N log N)`** (`even O(N^(2/3))` via Dirichlet hyperbola + `Du Jiao Sieve`!)!
+
+Human: Explain `Heavy-Light Decomposition (HLD)` Vertex vs Edge Weight Trick!
+Tiny Brain: Storing **edge weights** `(u, v, w)` inside Segment Trees breaks path `u..v` if LCA `L` gets queried too! Always push each edge's weight **downward into its deeper child vertex (`val[child] = edge_w`)** (`setting root = 0`)! While climbing chains in HLD, simply query strictly `[pos[top[u]]..pos[u]]`, stopping at **`pos[LCA] + 1`** on final shared chain (`excluding LCA itself!`)!
+
+Human: Distinguish `Dynamic Convex Hull Trick` (`std::set LineContainer` upper envelope) from `Li Chao Tree`!
+Tiny Brain: Both insert arbitrary-slope lines `m*x + b` online without sorted input! **LineContainer (`KACTL multiset`)** clips dominated interior lines directly via floating/integer intersection thresholds (`iterator prev/next`), while **Li Chao Tree** avoids tricky line intersections completely  -  storing ONE winning segment per interval tree node (`simpler code, clean integer domain [L, R]`)!
+
+Human: Explain `Dominant Coloring / Tree Isomorphism (`AHU Canonical Hash O(N)`)`!
+Tiny Brain: Checking whether two unrooted trees match structurally (`Tree Isomorphism`) finds unique graph **Centers** (`1` or `2` centroids/longest-path midpoints), roots cleanly there, sorts child canonical tuples/polynomial hashes bottom-up (`"(())()"` or `randomized mod hash`), and compares roots in **`O(N log N)`**!
+
+Human: How does `Z-Algorithm` construct **Exact Period** & **Prefix-Palindrome** strings cleanly in `O(N)`?
+Tiny Brain: Computing `Z[i]` (`longest prefix matching substring from index i`), string `S` repeats cleanly with period `p` iff **`i + Z[i] == N`** at some divisor `p | N` (`or KMP smallest border N - pi[N-1]`)! Concatenating `S + "#" + reverse(S)` lets KMP/Z spot the **longest palindromic prefix** directly at `pi.back()` in `O(N)`!
+
+Human: Contrast `Karp's Minimum Mean Cycle (`O(V*E)`)` vs `Binary Search + Negative Cycle`!
+Tiny Brain: Finding a directed cycle minimizing average edge weight `sum w / len` checks threshold `lambda` via subtracting `lambda` from every edge and hunting negative cycles (`Binary Search -> O(VE log(W/eps))`). **Karp's Exact DP (`dp[k][v]`)** computes shortest `k`-edge walks up to `k = V` and reads exact rational **`min_v max_{0<=k<V} (dp[V][v] - dp[k][v]) / (V - k)`** directly!
+
+Human: Explain `Tarjan's Dominator Tree` vs `Gomory-Hu` vs `Steiner`  -  wait, distinguish `2-Coloring Bipartite` Odd Cycle Check!
+Tiny Brain: A graph is **2-Colorable (`Bipartite`)** iff it holds **ZERO Odd-Length Cycles** (`even cycles color alternatingly smoothly!`). Running simple BFS/DFS assigning `color = 0/1` flips `1 - color[u]` onto neighbors: hitting an already-visited neighbor carrying the **exact same color** outputs an immediate odd cycle witness (`O(V + E)`)!
+
+Human: How do `Monotonic Stack` **Largest Rectangle in Histogram (`O(N)`)** & **Maximal 2D Submatrix** work cleanly?
+Tiny Brain: Maintaining indices of strictly **increasing bar heights** on a stack pops tall bar `h = H[st.pop()]` the moment a shorter bar `i` arrives: width spans straight from current `st.top() + 1` up to `i - 1` (`area = h * (i - st.top() - 1)`)! Running row-by-row cumulative `1`-heights turns any `N x M` binary matrix max-rectangle into `O(N * M)`!
+
+Human: Explain `Fast Kitamasa (`O(K^2 log N)` Linear Recurrence)` beating `O(K^3 log N)` Matrix Exponentiation!
+Tiny Brain: Finding the `N`-th term (`N = 10^18`) of a `K`-term linear recurrence (`a_n = sum c_i a_{n-i}`) via `K x K` matrix powers slows to `O(K^3 log N)` for `K = 1000`! **Kitamasa / Bostan-Mori (`Polynomial mod char_poly`)** computes `x^N mod P(x)` directly in **`O(K^2 log N)`** (`or O(K log K log N)` using NTT polynomial division`)!
+
+Human: Distinguish `Dynamic Programming SOS` (`Submasks O(N 2^N)`) **Overcounting Trap** (`loop order matters!`)!
+Tiny Brain: Standard beginner SOS DP loops `for mask -> for bit` (`overcounting paths modifying earlier bits before later bits differently!`)! Always put the **Dimension Loop `for (int bit = 0; bit < N; ++bit)` STRICTLY ON THE OUTSIDE** and `for (int mask = 0; mask < (1<<N); ++mask)` INSIDE so each bit propagates strictly sequentially (`O(N * 2^N)` exact)!
+
+Human: Explain `Sqrt-Decomposition on Queries` (Batching Heavy/Light Degrees `> sqrt(E)`  -  `Triangle Counting O(E^(3/2))`)!
+Tiny Brain: Counting triangles `(u, v, w)` across general graphs fails `O(V^3)`! Classify vertices by degree (`Heavy >= sqrt(E)`, `Light < sqrt(E)`) OR **orient every edge strictly from lower-degree endpoint to higher-degree endpoint**! Out-degree EVERYWHERE drops capped strictly **`<= sqrt(2*E)`**, counting ALL triangles cleanly in **`O(E * sqrt(E))`**!
+
+Human: Contrast `CDQ Divide and Conquer` **3D Partial Order (`x_i <= x_j, y_i <= y_j, z_i <= z_j`)** vs `2D Segment Tree`!
+Tiny Brain: Answering `3D` dominance counts via nested `2D` Dynamic Segment Trees leaks `O(N log^2 N)` bloated pointer memory! **CDQ Divide & Conquer** sorts upfront by `x`, recursively solves left `[L..mid]` & right `[mid+1..R]`, merges both halves sorted by **`y` (`two pointers`)** while updating strictly left-half **`z` values inside a tiny 1D Fenwick BIT** (`clean O(N log^2 N)` & `O(N)` memory)!
+
+Human: Explain `Matroid Partition / Greedy Exchange Argument` proving Optimal Interval Scheduling & Huffman Trees!
+Tiny Brain: To prove Greedy (`pick earliest finishing interval` or `merge two smallest Huffman frequencies`) hits exact global optimum, construct an **Exchange Argument**: take ANY arbitrary optimal solution `OPT`, locate its first mismatching choice against Greedy, and **swap OPT's step into Greedy's** verifying total objective NEVER worsens!
+
+Human: Distinguish `Boyer-Moore Voting Generalized (`> N / K` Elements)` cleanly in `O(N * K)` time!
+Tiny Brain: Extending majority vote (`> N/2` holds `<= 1` winner) to finding ALL elements appearing **`> N / K`** times maintains strictly **`K - 1` candidate slots** (`since at most K - 1 items can beat N/K`)! Whenever a new item misses all `K - 1` slots AND all slots hold positive count, **decrement ALL `K - 1` counters by `1`** (`verify final survivors in 1 pass`)!
+
+Human: Explain `Knuth-Morris-Pratt (KMP)` vs `Double Hashing` when finding **Smallest Cyclic Period / Rotation**!
+Tiny Brain: Running KMP `pi` array in `O(N)` flags smallest repeating tile cleanly: let `p = N - pi[N - 1]`; string `S` decomposes into whole repeated blocks ONLY IF **`N % p == 0`** (`otherwise minimum period stays N`, e.g. `"ababa"` gives `p = 2` non-dividing -> `"ababa"` requires prefix period `2` vs exact tile `5`)!
+
+Human: Contrast `Online Median Maintenance` (`Multiset Iterator` vs `Two Heaps`) with **Sliding Window Deletion** (`Window Size K`)!
+Tiny Brain: Binary Heaps can't delete arbitrary expired `A[i - K]` window elements cleanly (`forcing messy lazy-deletion hashmaps`)! In C++/Rust, two balanced **`multiset` / `BTreeSet`** halves (or single Fenwick order-statistic tree on coordinate-compressed keys!) insert, erase stale front items, and query `K`-step median reliably in exact **`O(N log K)`**!
+
+Human: Explain `XOR Basis Minimal/Maximal Query` & **`K`-th Smallest Subset XOR** cleanly!
+Tiny Brain: First convert existing `XOR Basis` vectors into **Gaussian Reduced Row Echelon Form** (`ensuring pivot bit of basis[i] sits strictly `0` in ALL other basis entries`)! Now sorting remaining `r` basis vectors ascending treats target rank `K` bits (`K - 1` for 0-indexed) straight as binary switches choosing which clean basis vectors to XOR (`O(30)`)!
+
+Human: Distinguish `0-1 Fractional Programming` (`Maximize sum(a_i) / sum(b_i)` via `Binary Search + Greedy`)!
+Tiny Brain: Maximizing ratio `(a_1 + ... + a_k) / (b_1 + ... + b_k)` across `K` picked items (`or cycle/spanning tree`) turns linear via **Binary Search on ratio `R`**: test whether **`sum (a_i - R * b_i) >= 0`** (`sorting descending` or running Bellman-Ford/Kruskal on transformed linear weights `a_i - R*b_i`) cleanly!
+
+Human: Explain `Cartesian Tree` (`Min-Heap + Inorder Array Sequence`) linear `O(N)` Stack Build & `RMQ` Link!
+Tiny Brain: Building a **Cartesian Tree** over array `A` (`root = global min`, left/right recursively on split subarrays) runs in strict **`O(N)`** using a single monotonic increasing stack (`attaching popped chains cleanly as left child of taller newcomer`)! Amazingly, **RMQ(`L, R`)** equals **`LCA(L, R)`** on `A`'s Cartesian Tree (`foundation of O(1) Farach-Colton RMQ`)!
+
+Human: Contrast `Dilworth's Theorem` (`DAG Chain Cover`) vs `Hall's Condition` vs `Konig's` Vertex Cover Reconstruction!
+Tiny Brain: After running **Hopcroft-Karp** on bipartite `(U, V)` to find Maximum Matching `M`, constructing explicit **Minimum Vertex Cover** marks unmatched `U` vertices and runs alternating DFS (`unmatched U -> matched V -> unmatched...`): cover picks **unvisited `U` PLUS visited `V`** (`exact size |M|`)!
+
+Human: Explain **Dynamic Bitset `std::bitset` Matching (`Shift-And` Exact Regex / Wildcard Substring Match)**!
+Tiny Brain: Matching pattern `P` containing arbitrary character classes or `'?'` wildcards across `N = 10^5` text `T` using FFT slows down slightly! **Shift-And Bitset Algorithm** precomputes 26 letter masks `mask[c]` (`bitset<100000>`) and updates active suffix matches via **`D = ((D << 1) | 1) & mask[T[i]]`** in blazing **`O(N * |P| / 64)`** bitwise operations!
+
+Human: Distinguish `A* Iterative Deepening` (`Memory-Bounded`) vs `Bidirectional BFS` (`Meet in the Middle Graph Search`)!
+Tiny Brain: Plain BFS expanding distance `d` from start explores `O(b^d)` states (`exploding RAM rapidly`). **Bidirectional BFS** alternates expanding **one layer from `Start` and one from `Goal`** (always picking the smaller current frontier queue!), slashing explored states exponentially from `O(b^d)` straight down to **`O(b^(d/2))`**!
+
+Human: Explain `Randomized Treap Splitting / Implicit Merging` Complexity Guarantees vs `AVL / RB` Worst Case!
+Tiny Brain: Assigning each key an independent uniform 64-bit random heap priority makes a Treap structurally **isomorphic to inserting keys in random order** into an unbalanced BST! Expected node depth & split/merge runtime stays tightly **`O(log N)`** with overwhelming `1 - N^(-c)` probability (`zero deterministic adversarial sequence exists unless seed leaks`)!
+
+Human: Contrast `Offline LCA` vs `Binary Lifting` vs `Euler Tour + Sparse Table` (`Build vs Query` picks)!
+Tiny Brain: Use **Binary Lifting** (`O(N log N)` build, `O(log N)` query) when tree needs **path aggregates** (`max/min edge along u..v`) cleanly in ~25 lines! Use **Euler Tour + Sparse Table** (`O(N log N)` build, **`O(1)` query**) when facing millions (`10^7`) of pure LCA queries! Use **Tarjan Offline** (`O(N alpha)`) when `O(N)` RAM is ultra-tight!
+
+Human: Explain **Grundy Number of `Green Hackenbush` (`Colon Principle`: Trees reduce to XOR of child branches `+ 1`)**!
+Tiny Brain: Pruning trees edge-by-edge (`cutting any edge drops detached upper branches cleanly`): **Colon Principle** proves multiple independent stalks sprouting off one vertex collapse into ONE single stalk equal to their **`XOR` sum**, while adding ONE stem edge underneath shifts Grundy **`g(child) + 1`** (`reducing entire arbitrary forests to O(N)` NIM!)!
+
+Human: Distinguish `Dynamic Suffix Array (LCP Range Min)` **Distinct Substrings With Query Bounds**!
+Tiny Brain: Finding total distinct substrings across whole `S` uses `N*(N+1)/2 - sum(LCP)` in `O(N)`. Counting substrings appearing **`>= K` times** checks sliding windows of size `K - 1` along `LCP` array (`min(LCP[i..i+K-2])` via monotonic deque!), tracking maximum shared overlap length!
+
+Human: Explain **Subtree Isomorphism + Rerooting** vs **Centroid-Based Divide-and-Conquer** cleanly!
+Tiny Brain: Whenever a tree problem counts paths crossing vertices (`number of pairs at distance == K` or `min path passing weight sum == S`), **Centroid Decomposition** guarantees every path breaks uniquely at the shallowest separating Centroid (`depth <= log N`)! Whenever every node asks a global view of ALL others (`sum of all distances from u`), **Rerooting DP** finishes in clean `O(N)`!
+
+Human: Contrast **Johnson's Reweighting** vs **Floyd-Warshall Negative Cycle Detection (`adj[i][i] < 0`)**!
+Tiny Brain: Running `Floyd-Warshall` triple `k, i, j` loop fills `dist[i][j]` for ALL pairs (`O(V^3)` ultra-tight cache loops, easy 5 lines)! Catch negative cycles cleanly afterward by checking **`any dist[i][i] < 0`** (`reachable via i -> k -> i` check: `if dist[i][k] < INF && dist[k][j] < INF && dist[k][k] < 0 => -INF`)!
+
+Human: Explain **Gaussian Elimination Over `GF(2)` (`Modulo 2 Linear Systems` in `O(N^3 / 64)`)**!
+Tiny Brain: Toggling lights-out switches (`0/1` flips mod 2) builds linear equations over finite field `GF(2)` where addition equals **XOR (`^`)**! Packing binary rows inside **`bitset<2000>`** executes row-elimination `row[j] ^= row[pivot]` across 64 columns in ONE CPU instruction (`solving 2000 x 2000 binary systems cleanly under 0.05s`)!
+
+Human: Distinguish **Counting Spanning Trees (`Kirchhoff Matrix-Tree Theorem`)** vs **Counting Eulerian Tours (`BEST Theorem`)**!
+Tiny Brain: Replace `V x V` graph by **Laplacian Matrix `L = Degree - Adjacency`**, delete ANY one row and column (`(V-1) x (V-1)` cofactor), and compute determinant (`O(V^3)` Gaussian elimination!) to count **EXACT distinct labeled Spanning Trees** (**Kirchhoff**)! Multiplying Spanning Arborescences by **`prod (deg_out(v) - 1)!`** yields exact directed Eulerian Tours (**BEST Theorem**)!
+
+Human: Explain `Divide-and-Conquer Convex Hull Trick` (`Arbitrary Offline DP`: `dp_new[j]` from `dp_old[i]`) cleanly!
+Tiny Brain: When `dp[k][j] = min_{i < j} (dp[k-1][i] + Cost(i, j))` satisfies Quadrangle Inequality (**Monotonic Optimal Split `opt[j] <= opt[j+1]`**), compute `mid = (L + R)/2` testing ONLY `i in [optL, min(mid - 1, optR)]` (`finding opt_mid`), then recurse cleanly left (`<= opt_mid`) and right (`>= opt_mid`) in `O(K N log N)` without ANY hull data structure!
+
+Human: Contrast **Trie-Based Persistent Array / Map** vs **Copy-on-Write (`CoW` B-Tree)** in Functional Languages & Databases!
+Tiny Brain: Immutable functional languages (`Clojure, Haskell`) and `LMDB/Btrfs` databases update `N`-element vectors/maps cleanly WITHOUT mutating past versions (`zero locks for readers!`) using **32-way Bitmapped Persistent Trees** (`cloning strictly log_32(N) ~ 4 path nodes per write while sharing 99% of untouched tree siblings safely`)!
+
+Human: Explain **Burnside / Polya Enumeration Theorem (`Cycle Index`)** for Symmetric Necklace Coloring Counts!
+Tiny Brain: Counting distinct `n`-bead `k`-color bracelets modulo rotation (`n` cyclic shifts, dihedral `2n` with flips) averages **`k^(number of cycles in g)`** over every group symmetry `g in G`! For cyclic rotations `r = 0..n-1`, permutation `r` splits cleanly into `gcd(r, n)` cycles, yielding **`(1/n) * sum_{r=0}^{n-1} k^gcd(r, n)`**!
+
+Human: Distinguish `Dynamic Range Sum + Point Add` (`Fenwick O(N) space`) vs **2D Offline Rectangle Sum (`Fenwick Sweep`)**!
+Tiny Brain: Counting points `(x_i, y_i)` lying inside `Q` query boxes `[x1..x2, y1..y2]` splits each `2D` box by Inclusion-Exclusion into 4 prefix rectangles (`Q(x2,y2) - Q(x1-1,y2) - Q(x2,y1-1) + Q(x1-1,y1-1)`)! Sorting points + vertical events left-to-right across `x` resolves ALL queries strictly using a **1D Fenwick Tree** on `y` (`O((N+Q) log N)`)!
+
+Human: Explain **Simplex Dual-Primal Complementary Slackness** verifying Optimal Solutions in One Second!
+Tiny Brain: Suspect you found an optimal LP solution `x*` and dual `y*`? **Complementary Slackness** checks two rules: whenever primal inequality slack `> 0`, corresponding dual variable MUST equal `0`, and whenever dual slack `> 0`, primal variable MUST equal `0` (`zero multiplication pairs non-zero` => instant `100%` optimality certificate)!
+
+Human: Contrast **Dynamic Programming with Bitmask Broken Profile** vs **Matrix Exponentiation on Small Grid Widths (`<= 5`)**!
+Tiny Brain: Counting domino/L-tromino tilings or Hamiltonian cycles along `4 x 10^18` corridors models column-frontier transitions as tiny `2^4 = 16`-state DAG edges (`adjacency matrix T`), reducing giant length `N = 10^18` cleanly to **`T^(10^18)`** in **`O((2^W)^3 log N)`** milliseconds!
+
+Human: Explain **Fast Subset Transform (`FMT` / Zeta & Mobius Transform)** on `AND` / `OR` Convolutions (`O(N 2^N)`)!
+Tiny Brain: Just as FFT turns index-addition convolution into cheap pointwise multiply (`DFT(A) * DFT(B)`), **Subset Zeta Transform (`SOS DP`)** turns **`OR` subset convolution `C[k] = sum_{i|j=k} A[i]*B[j]`** into pointwise multiplication followed by inverse **Mobius Transform (`subtracting submasks`)** cleanly in **`O(N * 2^N)`**!
+
+Human: Distinguish **Miller-Rabin Deterministic Bases** (`2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37` up to `2^64`) vs Probabilistic!
+Tiny Brain: Testing random witnesses `a` makes Miller-Rabin probabilistic (`<= 4^-k` error per round). Fortunately researchers verified exhaustively that **just `7` specific bases (`2, 325, 9375, 28178, 450775, 9780504, 1795265022`)** catch EVERY composite integer under `2^64` (`100%` deterministic primality check in nanoseconds)!
+
+Human: Explain **Kuhn's Algorithm Randomized Optimization (`Shuffle + Greedy Init`)** beating worst-case `O(V*E)` practically!
+Tiny Brain: Standard textbook Kuhn DFS (`augmenting one left node per pass`) stalls toward `O(V*E)` on tricky dense graphs! Simply **randomly shuffling adjacency lists AND greedily matching obvious immediate neighbors first** (`skipping BFS`) cuts augmenting chains dramatically  -  running nearly competitive with Hopcroft-Karp in ~15 tiny lines!
+
+Human: Contrast **Randomized Fingerprinting (`Polynomial / Schwartz-Zippel Lemma`)** for Checking Symbolic Identity (`det(A(x)) == 0`)!
+Tiny Brain: Expanding multivariate `N`-variable polynomial determinants symbolically explodes exponentially (`N!`)! **Schwartz-Zippel Lemma** proves evaluating a non-zero degree-`d` polynomial at uniformly random points from field size `|S|` hits zero with probability **`<= d / |S|` (`< 10^-9` over `mod 10^9+7`)**  -  testing `det(M) == 0` identically in ONE `O(N^3)` numeric determinant!
+
+Human: Explain **Online Median / Sliding Window `K`-th Element** via **Order-Statistic Treap / PBDS (`tree_order_statistics_node_update`)**!
+Tiny Brain: C++ GNU `pb_ds::tree` wraps a standard Red-Black Tree augmented with `subtree_size`, granting two extra `O(log N)` methods missing from `std::set`: **`find_by_order(k)`** (`returns k-th smallest iterator`) and **`order_of_key(x)`** (`counts items strictly < x`) cleanly in 3 header lines!
+
+Human: Distinguish **Heavy-Light Path Update** vs **Subtree Update** vs **Vertex-Distance `O(log N)` Centroid Queries**!
+Tiny Brain: HLD flattens BOTH subtrees (`contiguous [tin[u], tout[u]]`) AND heavy paths (`contiguous chains`) inside ONE Segment Tree simultaneously! However, when queries ask **"find nearest red vertex to `u` after live toggling vertices red"**, **Centroid Tree (`<= log N` ancestors per node)** updates & queries `min(dist(c, u) + best[c])` in exact **`O(log^2 N)`**!
+
+Human: Explain **Boyer-Moore String Search** vs **Prefix-Function Automaton (`O(N * |Sigma|)`)**!
+Tiny Brain: Precomputing exact **`aut[state][ch]`** transition table from KMP prefix `pi[i]` (`aut[i][c] = (c == s[i]) ? i + 1 : aut[pi[i-1]][c]`) replaces KMP's `while` fallback loop completely with ONE **`O(1)` table lookup per streamed character**, ideal for finite alphabets (`DNA`, `ASCII`, DP state machines)!
+
+Human: Contrast **Aho-Corasick Link Compression (`exit_link / dict_link`)** vs Naive Failure Loop!
+Tiny Brain: Walking failure links all the way back to root at every text position (`while (v) check output[v]`) degrades to `O(N * sum|P|)` on nested patterns (`"a", "aa", "aaa"...`)! Precomputing **`dict_link[v]`** pointing directly to the **nearest strict suffix node carrying a valid complete pattern** prints ONLY real matches in optimal output-sensitive `O(N + matches)`!
+
+Human: Explain **Dinic's `Current-Arc Optimization` (`ptr[u]++`)**  -  WHY forgetting ONE pointer drops speed `100x`!
+Tiny Brain: In Dinic's blocking-flow DFS, revisiting dead-end unsaturated edges from `u` repeatedly during the same BFS phase blows `O(V * E)` DFS up to exponential `O(V * E^2)`! Advancing persistent **`ptr[u]`** past every exhausted edge skips dead outgoing arcs permanently within that phase, enforcing strict **`O(V^2 E)`** guarantee!
+
+Human: Distinguish **Max-Flow With Vertex Capacities** & **Lower-Bound Circulation Edges (`[L, R]`)**!
+Tiny Brain: Cap vertex `v` flow at `C_v` simply by splitting `v` into **`v_in -> v_out` with capacity `C_v`**! Handle minimum required edge flows **`L <= f(e) <= R`** by subtracting `L` (`new cap = R - L`) while tracking net supply imbalance `balance[v] += L_in - L_out`, routing dummy super-source/sink edges cleanly (`feasible iff super-source saturates 100%`)!
+
+Human: Explain **Simulated Annealing Cooling Schedule + Acceptance `exp(-Delta / T)`** vs **Hill Climbing**!
+Tiny Brain: Pure greedy **Hill Climbing** freezes permanently inside the very first tiny local minimum valley! **Simulated Annealing** starts hot (`high T` accepting small uphill hops freely to roam globally) and slowly decays temperature (`T *= 0.995`), progressively freezing downhill into near-global optimum cleanly!
+
+Human: Contrast **Longest Increasing Subsequence (`Patience Sorting`)** vs **Longest Common Subsequence via `LIS` (`O((N+M) log N)`)**!
+Tiny Brain: Standard LCS runs `O(N * M)` (`10^10` ops -> TLE at `N, M = 10^5`!). When each character appears **at most once (`permutations`)** or sparsely, mapping characters of `B` to reversed index positions inside `A` converts **LCS strictly into standard `O(N log N)` LIS** (`Patience Sorting`) cleanly!
+
+Human: Explain **Tree Diameter Two-BFS Proof** & **All-Longest-Paths Property (`ends belong to Diameter`)**!
+Tiny Brain: Finding the longest path inside any positive-weighted Tree takes just **TWO BFS/DFS passes**: pick arbitrary start `s` -> find farthest node `A` (`guaranteed one true Diameter endpoint!`), then find farthest node `B` from `A` (`A <-> B` is exact Diameter)! Moreover, EVERY vertex `v`'s farthest node in the tree MUST be either `A` or `B`!
+
+Human: Distinguish **Dynamic Minimum Spanning Tree (Edge Replacement)** via **LCA Max-Edge Query (`O(log N)`)**!
+Tiny Brain: Adding one arbitrary weighted edge `(u, v, w)` to an existing MST only breaks a cycle if `w < max_edge_on_tree_path(u, v)`! Querying **`max_edge_path(u, v)` via Binary Lifting (`or Kruskal Tree`)** instantly outputs exact new MST weight (`MST_orig + w - max_edge`) for `Q = 10^5` independent edge queries cleanly in **`O(log N)`** each!
+
+Human: Explain **Randomized QuickSort Median-of-Three Pivot** & **3-Way Dutch National Flag Partition (`<, ==, >`)**!
+Tiny Brain: Classic 2-way Lomuto/Hoare partitions crawl to **`O(N^2)`** if inputs contain millions of identical duplicate keys (`[5, 5, 5, ...]`)! Dijkstra's **3-Way Partition (`Dutch Flag`: `lt`, `i`, `gt`)** groups ALL pivot duplicates cleanly into the frozen middle block untouched by recursion  -  blazing through heavy-duplicate arrays in **`O(N)`**!
+
+Human: Contrast **Zero-One Matrix Min-Cut (`Project Selection`)** vs **Minimum Cost Vertex Selection on Bipartite Conflicts**!
+Tiny Brain: Choosing maximum-weight independent items across **Bipartite conflict pairs** (`picking u forbids conflicting v`) reverses cleanly: total weight MINUS **Minimum Weighted Vertex Cover**, which equals exact **Max Flow (`s -> U`, `U -> V (INF)`, `V -> t`)** on the conflict network  -  cracking grid checkerboard selection puzzles cleanly in polynomial time!
+
+Human: Explain **KMP Automaton DP** vs **Matrix Power** vs **Inclusion-Exclusion** for Combinatorial Bounds cleanly!
+Tiny Brain: Always check input size `N` first (`N <= 20`: Bitmask DP; `N <= 500`: Interval/Cubic DP; `N <= 10^5`: Linear/Segment/DSU/FFT; `N <= 10^18`: Matrix Expo / Digit DP / Math closed-form)! Sizing constraints upfront tells you IMMEDIATELY which exact algorithmic paradigm unlocks optimal `O(...)` solution!
+
+Human: Explain **Submodular vs Supermodular Functions** (`Lovasz Extension`) & **Greedy Max-Cut (`0.5` Randomized / `0.878` Goemans-Williamson)**!
+Tiny Brain: Cutting edges maximally (`NP-Hard Max-Cut`) achieves trivial `50%` expected cuts by tossing fair coins! **Goemans-Williamson** lifts boolean `+-1` cuts onto continuous high-dimensional unit **Spheres (`Semidefinite Programming SDP`)** and slices randomly with a Gaussian hyperplane, jumping worst-case approximation cleanly to **`~0.87856`**!
+
+Human: Distinguish **Karp-Lipton Collapse**, **Time Hierarchy Theorem**, & **Space Hierarchy Theorem**!
+Tiny Brain: Can giving computers slightly MORE time or RAM actually solve strictly harder problems? **Time & Space Hierarchy Theorems** prove via clean **Diagonalization** that deterministic **`DTIME(f)` sits STRICTLY smaller than `DTIME(f^2 log f)`** (`even P != EXPTIME` unconditionally proved!)! Meanwhile **Karp-Lipton** shows `NP` lacks small polynomial circuits unless Polynomial Hierarchy collapses!
+
+Human: Explain **Interactive Proofs (`IP = PSPACE`: Shamir)** & **Zero-Knowledge Proofs (`Graph Isomorphism ZKP`)**!
+Tiny Brain: **Zero-Knowledge Proofs** let a Prover convince a Verifier a statement holds true **WITHOUT leaking a single bit of the secret witness** (`repeating random graph permutations + random choice challenges`)! Astonishingly, **Shamir (`1990`)** proved Interactive Prover-Verifier protocols match **`IP == PSPACE`** completely (`using polynomial arithmetization`)!
+
+Human: Contrast **Online Algorithms (`Ski Rental 2-Competitive`)** & **Randomized Ski Rental (`e/(e-1) ~ 1.58`)**!
+Tiny Brain: Facing unknown future snow duration, buying skis costs `B` upfront while renting costs `1/day`: deterministically renting `B - 1` days then **buying on Day `B`** guarantees total cost never passes **`2 * OPT` (`worst case`)**! Randomly picking a threshold day distributed via `e^(t/B)` drops worst-case expected ratio cleanly from `2.0` down to **`e / (e - 1) ~ 1.58`**!
+
+Human: Explain **Suffix Automaton vs Palindromic Tree (`Eertree O(N)`)** (`Longest/All Distinct Palindromes`)!
+Tiny Brain: Manacher finds palindrome radii fast, whereas **Eertree (`Palindromic Tree`)** builds a dual-root Trie (`odd root -1, even root 0`) storing **EVERY distinct palindromic substring** as an explicit vertex linked by suffix-palindrome **Failure Links**! Inserting characters incrementally counts distinct palindromes, frequencies, and palindrome factorization DP in strict linear **`O(N)`**!
+
+Human: Distinguish **Dynamic Programming on Trees (`Independent Set / Vertex Cover`)** vs **Re-Rooting Diameter/Radius**!
+Tiny Brain: Tree **Max Independent Set** and **Min Vertex Cover** (NP-Hard on graphs!) compute cleanly bottom-up in `O(N)` via `dp[u][0/1]` (`whether u is picked or skipped`). Finding **Tree Centers (`minimizing eccentricity`)** either peels leaves inward (`Kahn peeling down to 1-2 nodes`) OR tracks Top-2 deepest downward branches across **Rerooting DP**!
+
+Human: Explain **Aliens Trick (`Parametric Convex Penalty`) Exact Boundary Tie-Break** (`Integer K` trap)!
+Tiny Brain: When WQS Binary Search (`penalty lambda`) hits collinear multiple optimal picks spanning `[K_min, K_max]` (`failing to hit exact K!`), always break ties consistently (e.g. **preferring FEWEST picked items** during ties!) and recover exact cost at `K` straight via **`ans(lambda) + lambda * K`** (`sliding safely along the flat tangent slope!`)!
+
+Human: Contrast **Centroid Decomposition Multi-Distance Counting (`FFT Convolution per Centroid`)** vs Naive `O(N^2)`!
+Tiny Brain: Counting pairs of tree vertices `(u, v)` whose distance equals Prime or arbitrary set inside a tree runs `O(N log N)` via plain Centroid only for simple sums! Counting **exact distance distributions** across child subtrees at centroid `C` batches subtree depth histograms together via **FFT/NTT Polynomial Multiplication** (`sorting children smallest-first` -> strictly **`O(N log^2 N)`** total)!
+
+Human: Explain **Wavelet Matrix (`Compressed Bitwise O(log V)`)** beating Segment-Tree-of-Vectors in Memory & Speed!
+Tiny Brain: Standard Merge-Sort / Wavelet Trees allocate millions of child pointers and nested `std::vector` headers (`slow pointer-chasing`!). **Wavelet Matrix** flattens every bit-level cleanly into ONE contiguous `bitvector + rank` array (`sorting 0s left, 1s right per level without pointers`), supporting range `k`-th smallest & range frequency counts in `2x` less RAM and `5x` faster cache speed!
+
+Human: Distinguish **Tarjan Strongly Connected Condensation** + **DAG Longest Path (`DP`)** vs **Hamiltonian Path on Tournament**!
+Tiny Brain: A **Tournament Graph** (`complete directed graph: every pair u, v has exactly ONE directed edge`) ALWAYS contains a **Directed Hamiltonian Path** (`easily proved by induction / O(N log N) insertion`)! Moreover, contracting its SCCs ALWAYS collapses into a **strict linear total chain** (`every SCC cleanly beats all later SCCs`)!
+
+Human: Explain **Min-Cost Circulation (`Negative Cycle Canceling` / `Capacity Scaling`)** vs Fixed `s-t` Flows!
+Tiny Brain: Instead of forcing `s -> t`, a **Circulation** keeps `flow_in == flow_out` at EVERY node (`feasible flows inside closed loops`). Finding the cheapest circulation cancels negative-cost residual cycles repeatedly, while **Minimum Cost Max Flow (`MCMF`)** pushes `s-t` augmenting paths along shortest cost distances until target flow or negative cycle vanishes!
+
+Human: Contrast **Randomized `Min-Cut` (`Karger-Stein O(N^2 log^3 N)`)** vs Deterministic **Stoer-Wagner**!
+Tiny Brain: **Karger's Contraction** randomly picks surviving edges merging vertices until `2` super-nodes remain (`catching true global Min-Cut with >= 1 / C(N,2) probability`), yet needs `O(N^2 log N)` independent repeats (`O(N^4)`!)! **Karger-Stein** observes contractions mostly miss early, branching TWO recursive halves ONLY once shrinking down to `N / sqrt(2)`, dropping runtime cleanly to **`O(N^2 log^3 N)`**!
+
+Human: Explain **Splay Tree Access Lemma (`Static Optimality`, `Working Set`, `Dynamic Finger`)**!
+Tiny Brain: Even though Splay Trees ignore balance heights completely, **Tarjan & Sleator** proved Splaying makes access sequences execute **within a constant factor of ANY fixed static optimal tree** (`Static Optimality`  -  automatically hugging frequent hot items near root!) AND adapts instantaneously to shifting temporal hotspots (`Working Set property`)!
+
+Human: Distinguish **Bitmask Hamiltonian Cycle (`O(N^2 2^N)`)** vs **Matrix Determinant Permanent Parity (`O(2^N N)` Ryser)**!
+Tiny Brain: Checking whether a graph holds a Hamiltonian Cycle (`<= 20` vertices) runs `O(N^2 2^N)` bitmask DP. Counting **Perfect Matchings in general Bipartite Graphs (`Matrix Permanent`)** (`#P-Hard`, unlike easy Determinant!) runs faster than `N!` via **Ryser's Inclusion-Exclusion Formula (`O(N * 2^N)`)** flipping column-subset sums cleanly with Gray-code increments!
+
+Human: Explain **Lagrange Polynomial Evaluation (`Horner's Method O(N)`)** vs **Multipoint Evaluation (`Divide & Conquer NTT O(N log^2 N)`)**!
+Tiny Brain: Evaluating ONE degree-`N` polynomial at ONE point `x_0` runs in optimal `N` multiply-adds via **Horner's Rule (`(...((a_n x + a_{n-1}) x + ...))`)**. Evaluating `P(x)` simultaneously at `N` distinct query points `{x_1, ..., x_N}` (`naive O(N^2)`) drops cleanly to **`O(N log^2 N)`** using a **Binary Remainder Segment Tree (`mod left(x)`, `mod right(x)`)** paired with **NTT Division**!
+
+Human: Contrast **Convexity (`1D` Ternary Search `O(log Range)`)** vs **Golden Section Search (`saves 1 eval/step`)**!
+Tiny Brain: Maximizing/minimizing unimodal curves over continuous `[L, R]` drops bounds by `2/3` every `2` probes via **Ternary Search** (`m1 = L+(R-L)/3, m2 = R-(R-L)/3`  -  beware **flat plateaus break ternary search!**). **Golden Section Search** places probes at **`0.618` ratio** so ONE prior interior point reuses straight into the next interval, cutting function calls cleanly by **`50%`**!
+
+Human: Explain **Offline Dynamic Connectivity (`Rollback DSU` without Path Compression!)**  -  WHY must Path Compression stay OFF?
+Tiny Brain: Standard DSU Path Compression flattens whole long chains irreversibly (`hard to undo cleanly in O(1)`!). Keeping **Union-by-Size/Rank ALONE** (`O(log N)` depth without compression!) makes EVERY merge modify just `2` integers (`parent[v]`, `size[u]`), logging them on a tiny undo stack so **rolling back edges on Segment-Tree-over-Time exit restores state in exact `O(1)`**!
+
+Human: Distinguish **Block-Cut Tree** (`Separating Vertex-Disjoint Paths`) from **Spanning Cactus Decomposition**!
+Tiny Brain: Replacing every maximal Biconnected Component (`Block`) in an undirected graph with a bipartite square node linked strictly to its shared **Articulation Vertices** turns ANY messy cyclic graph into an exact **Block-Cut Tree**! Path queries asking `"must EVERY path from u to v pass through forced node w?"` reduce directly to checking if `w` sits on the unique Block-Cut Tree path `(u..v)`!
+
+Human: Explain **Simplex Dual Variables / Complementary Slackness** vs **Hungarian Bipartite Potential Update**!
+Tiny Brain: During Hungarian bipartite matching (`u[i] + v[j] <= c[i][j]`), failing to augment leaves a tight tree splitting visited left rows `S` and visited right cols `T`: subtracting minimum unvisited reduced cost `delta = min_{i in S, j not in T} (c[i][j] - u[i] - v[j])` cleanly across `(u[i in S] += delta, v[j in T] -= delta)` strictly creates new zero-slack tight edges while preserving feasibility!
+
+Human: Contrast **Sliding Window `Deque`** vs **Two-Stack Queue Simulation (`O(1)` Amortized Arbitrary Associative Window!)**!
+Tiny Brain: Finding **GCD, Matrix Product, or Min+Max** over a sliding `[i-K+1 .. i]` window fails `Deque` (`GCD` isn't invertible or monotonic!). Maintaining TWO explicit stacks (`Push-stack` storing prefix aggregates from middle rightward, `Pop-stack` storing suffix aggregates leftward; pouring `Push -> Pop` ONLY when `Pop` empties!) computes ANY **non-invertible associative operator (`GCD, Matrix, OR`) in strict `O(1)` amortized**!

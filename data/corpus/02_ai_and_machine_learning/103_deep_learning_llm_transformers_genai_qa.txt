@@ -1,0 +1,1003 @@
+# Deep learning, LLM internals, inference, training, alignment, RAG, agents, generative models and PyTorch tricks Q&A.
+# Format: a "Human:" line followed by a "Tiny Brain:" line is a question/answer pair.
+Human: Why do we divide the attention scores by sqrt(d_k) before the softmax?
+Tiny Brain: If query and key entries have unit variance, their dot product has variance d_k, so scores grow with head size. Large scores push softmax into a nearly one-hot region where gradients almost vanish. Dividing by sqrt(d_k) brings the variance back to about 1 and keeps training stable.
+
+Human: What would happen to training if I forgot the sqrt(d_k) scaling in attention?
+Tiny Brain: With big head dimensions the softmax saturates, so each token attends almost fully to one key and gradients through the other positions become tiny. Training usually becomes slower and less stable, especially early on.
+
+Human: What are the shapes of Q, K and V in one attention head for a batch of sequences?
+Tiny Brain: For batch size B, sequence length T and head size d_k, Q, K and V each have shape (B, T, d_k). The score matrix Q times K transposed has shape (B, T, T), and multiplying it by V gives an output of shape (B, T, d_k).
+
+Human: Why is the attention score matrix quadratic in sequence length?
+Tiny Brain: Every query token is compared with every key token, so a sequence of T tokens produces a T by T score matrix. Doubling the context length therefore makes this part about four times more expensive in compute and naive memory.
+
+Human: Why split attention into many heads instead of using one big head?
+Tiny Brain: Each head projects tokens into its own smaller subspace, so different heads can track different patterns such as nearby syntax, long range references or copying. The total compute stays about the same as one wide head because d_model is split as num_heads times head size.
+
+Human: How are the outputs of multiple attention heads combined back into one vector?
+Tiny Brain: The per-head outputs are concatenated along the feature dimension to get back d_model features. A final output projection matrix W_O then mixes information across heads.
+
+Human: How do you build a causal mask for a decoder with a lower triangular matrix?
+Tiny Brain: Create a T by T matrix where position (i, j) is allowed only when j is less than or equal to i, which is the lower triangle. Set the disallowed scores to negative infinity before softmax so future tokens get zero attention weight.
+
+Human: Why do we use negative infinity instead of zero when masking attention scores?
+Tiny Brain: Masking happens before softmax, and exp of zero is 1, so a zero score would still give the future token weight. Exp of negative infinity is 0, which removes the position completely after normalization.
+
+Human: What goes wrong if the causal mask is missing during language model training?
+Tiny Brain: Each position can see the very next token it is supposed to predict, so the model learns to copy and training loss drops close to zero. At generation time the future is not available, so the model performs terribly.
+
+Human: How does a padding mask differ from a causal mask?
+Tiny Brain: A padding mask hides the filler tokens added to make sequences in a batch the same length. A causal mask hides future positions; decoder training on padded batches usually combines both masks.
+
+Human: Why does a transformer need position information at all?
+Tiny Brain: Self attention is permutation equivariant, meaning shuffling the input tokens just shuffles the outputs. Without position signals the model would treat "dog bites man" and "man bites dog" the same way.
+
+Human: How do sinusoidal positional encodings use different frequencies?
+Tiny Brain: Each pair of dimensions uses sine and cosine of the position at a different wavelength, from very short to very long. Low dimensions change quickly and high dimensions change slowly, a bit like the digits of a counter.
+
+Human: Why can sinusoidal position encodings express relative offsets?
+Tiny Brain: For a fixed offset k, the encoding of position p plus k is a linear rotation of the encoding at position p. A linear layer can therefore learn to detect relative distances.
+
+Human: What is the downside of learned absolute position embeddings for long contexts?
+Tiny Brain: The model only has embeddings for positions seen in training, for example 0 to 2047. Positions beyond that have no trained vector, so the model cannot extrapolate to longer inputs without extra tricks or fine-tuning.
+
+Human: How does RoPE rotate the query and key vectors?
+Tiny Brain: RoPE treats each pair of dimensions as a 2D point and rotates it by an angle equal to position times a pair-specific frequency. Both queries and keys are rotated, while values are left unchanged.
+
+Human: Why does the dot product after RoPE depend only on the relative distance between tokens?
+Tiny Brain: Rotating the query by angle m times theta and the key by n times theta makes their dot product depend on the angle difference (m minus n) times theta. So absolute positions cancel out and only the offset matters.
+
+Human: Why is RoPE applied to queries and keys but not to values?
+Tiny Brain: Position only needs to affect which tokens attend to which, and that is decided by the query-key dot product. Leaving values unrotated keeps the content that gets mixed free of position distortion.
+
+Human: How does NTK-aware or YaRN scaling extend a RoPE model to longer context?
+Tiny Brain: These methods change the RoPE frequencies, mostly stretching the low frequency dimensions, so longer positions map into angle ranges the model already saw. A short fine-tune on long documents then lets the model use, for example, 4 times its original context.
+
+Human: How does ALiBi add a distance penalty to attention scores?
+Tiny Brain: ALiBi adds a negative bias proportional to the distance between query and key, using a different fixed slope for each head. No position embeddings are added to the tokens at all.
+
+Human: Why does ALiBi extrapolate to longer sequences better than learned positions?
+Tiny Brain: The penalty is a simple linear function of distance, so it is defined for any length, including lengths never seen in training. Far tokens just get a larger penalty, which behaves sensibly beyond the training window.
+
+Human: When should I choose RoPE over ALiBi for a new model?
+Tiny Brain: RoPE is the common default in open-weight LLMs such as Llama and Mistral and has good tooling for context extension. ALiBi is simpler and extrapolates gracefully, but it biases toward recent tokens, which can hurt tasks that need precise long range retrieval.
+
+Human: Where is LayerNorm placed in a post-LN transformer block?
+Tiny Brain: In post-LN, normalization comes after adding the residual, as LayerNorm(x plus Sublayer(x)). This was the layout of the original transformer paper.
+
+Human: Why does pre-LN train more stably than post-LN in deep transformers?
+Tiny Brain: Pre-LN computes x plus Sublayer(LayerNorm(x)), so the residual path is an untouched identity from input to output. Gradients flow cleanly through that path, which lets deep models train with less warmup and fewer divergence problems.
+
+Human: What is the main drawback of pre-LN transformer blocks?
+Tiny Brain: The residual stream keeps growing in magnitude with depth, so later layers contribute relatively less and some representational power is wasted. A final LayerNorm is also required before the output head.
+
+Human: Why is RMSNorm cheaper than LayerNorm?
+Tiny Brain: RMSNorm divides by the root mean square of the features and skips subtracting the mean, and it usually has no bias term. That removes one reduction and some arithmetic while giving similar quality.
+
+Human: What is the formula for RMSNorm?
+Tiny Brain: RMSNorm(x) equals x divided by sqrt(mean(x squared) plus epsilon), multiplied by a learned gain vector. Unlike LayerNorm it does not center the features by their mean.
+
+Human: How does a SwiGLU feed forward block compute its output?
+Tiny Brain: It computes two projections of the input, applies the SiLU (swish) activation to one, multiplies them element by element, then applies a down projection. In short, output equals W_down times (SiLU(W_gate x) times W_up x).
+
+Human: Why do SwiGLU layers often use a hidden size of about 8/3 times d_model?
+Tiny Brain: SwiGLU has three weight matrices instead of two, so the hidden size is shrunk from 4 times d_model to about 8/3 times d_model. This keeps the parameter count and compute roughly the same as a classic 4x MLP.
+
+Human: What is the residual stream view of a transformer?
+Tiny Brain: Each layer reads from a shared vector per token and adds its output back into it, so the residual stream works like a communication bus. Attention moves information between tokens, and the MLP processes information within each token.
+
+Human: Why are residual connections essential in very deep transformers?
+Tiny Brain: The identity path lets gradients pass straight from the loss to early layers without shrinking through many nonlinearities. It also lets each layer learn a small update instead of a whole new representation.
+
+Human: What does the attention block contribute versus the MLP block in a transformer layer?
+Tiny Brain: Attention mixes information across positions, deciding which tokens to read from. The MLP acts on each position independently and holds much of the stored factual knowledge in its weights.
+
+Human: How much does multi-query attention shrink the KV cache?
+Tiny Brain: Multi-query attention shares one key head and one value head across all query heads. With 32 query heads, the KV cache becomes 32 times smaller than standard multi-head attention.
+
+Human: How does grouped-query attention balance quality and memory compared with multi-query attention?
+Tiny Brain: GQA groups query heads so each group shares one KV head, for example 32 query heads with 8 KV heads. This cuts the KV cache by 4x while keeping quality closer to full multi-head attention than MQA does.
+
+Human: Can you convert an existing multi-head attention checkpoint to grouped-query attention?
+Tiny Brain: Yes, a common recipe mean-pools the key and value heads within each group to initialize the shared heads. A short extra training run, about 5 percent of original compute in published work, then recovers most of the quality.
+
+Human: How does sliding window attention keep cost linear in sequence length?
+Tiny Brain: Each token attends only to the previous W tokens, so cost is about T times W instead of T squared. The KV cache can also be a rolling buffer of size W.
+
+Human: How can information travel further than the window in sliding window attention?
+Tiny Brain: Each layer can look back W tokens, and stacking layers chains these windows together. After L layers the theoretical receptive field is about L times W tokens.
+
+Human: How does the router choose experts in a mixture of experts layer?
+Tiny Brain: A small linear router scores every expert for each token, applies softmax, and keeps the top k experts, often k equals 1 or 2. The token is processed by those experts and their outputs are combined using the router weights.
+
+Human: Why does a mixture of experts model need a load balancing loss?
+Tiny Brain: Without it the router tends to collapse onto a few favourite experts, which then get most of the training while others stay useless. The auxiliary loss rewards spreading tokens evenly, which also keeps the hardware busy.
+
+Human: What is expert capacity and token dropping in mixture of experts training?
+Tiny Brain: Each expert has a fixed buffer, the capacity, set as a capacity factor times the average tokens per expert. If too many tokens choose one expert, the extra tokens are dropped from that expert and pass through only the residual connection.
+
+Human: Why does a mixture of experts model use less compute but not less memory?
+Tiny Brain: Each token activates only its top k experts, so compute per token is like a much smaller dense model. All expert weights must still be stored in GPU memory, so total memory follows the full parameter count.
+
+Human: What does total parameters versus active parameters mean for a sparse expert model?
+Tiny Brain: Total parameters count every expert, while active parameters count only the weights used for one token. For example, a model with 8 experts and top 2 routing might have about 47 billion total but about 13 billion active parameters.
+
+Human: What is expert parallelism in mixture of experts training?
+Tiny Brain: Different experts are placed on different GPUs, and tokens are sent to the GPU holding their chosen expert using an all-to-all communication step. This lets the total expert count scale with the number of devices.
+
+Human: What is a shared expert in a mixture of experts layer?
+Tiny Brain: A shared expert is an always-on expert that every token passes through, in addition to its routed experts. It learns common knowledge so the routed experts can specialize more.
+
+Human: How do you count parameters in one transformer layer roughly?
+Tiny Brain: Attention has about 4 times d_model squared weights for Q, K, V and output projections. A classic 4x MLP adds about 8 times d_model squared, so one layer is roughly 12 times d_model squared parameters.
+
+Human: How many FLOPs does a forward pass of a transformer take per token?
+Tiny Brain: A good rule of thumb is about 2 times the number of parameters FLOPs per token, ignoring attention over the context. A full training step with backward pass is about 6 times parameters per token.
+
+Human: Why do decoder-only models dominate modern LLMs instead of encoder-decoder models?
+Tiny Brain: Decoder-only models use one simple objective, predicting the next token, which scales well on raw text and naturally supports generation and in-context learning. They also reuse the KV cache easily during inference.
+
+Human: What does weight tying of the input embedding and output head save?
+Tiny Brain: It reuses the vocabulary embedding matrix as the final projection, removing a vocab size times d_model matrix. For a 50k vocab and d_model of 4096 that saves about 200 million parameters.
+
+Human: Why are attention logits sometimes soft-capped or QK-normalized in large models?
+Tiny Brain: In big models, query and key norms can grow until attention logits explode and training diverges. Applying LayerNorm to queries and keys, or capping logits with a tanh, keeps scores bounded and stabilizes training.
+
+Human: What is an attention sink in long generation?
+Tiny Brain: Many LLMs put large attention weight on the first few tokens even when they carry no meaning, using them as a place to dump unused attention. Streaming methods keep those first tokens in the cache to avoid quality collapse when old tokens are evicted.
+
+Human: Why does attention look like a soft dictionary lookup?
+Tiny Brain: The query is compared with every key to get similarity weights, and the output is a weighted average of the values. It is like a lookup that returns a blend of entries instead of one exact match.
+
+Human: What is cross attention used for in encoder-decoder and multimodal models?
+Tiny Brain: In cross attention, queries come from one sequence, such as the decoder text, while keys and values come from another, such as the encoder output or image features. It lets generation condition on a separate source.
+
+Human: Why is a separate head dimension of 64 or 128 so common?
+Tiny Brain: Heads of 64 to 128 dimensions are big enough to represent useful patterns and map well onto GPU matrix units and fused kernels. FlashAttention-style kernels are also tuned for these sizes.
+
+Human: What is the induction head pattern found in transformers?
+Tiny Brain: An induction head finds an earlier occurrence of the current token and copies the token that came after it, so after seeing A B earlier and A again it predicts B. It forms from two heads working across layers and is linked to in-context learning.
+
+Human: How do I calculate the KV cache memory needed per token?
+Tiny Brain: KV cache bytes per token equal 2 (keys and values) times layers times KV heads times head dimension times bytes per element. For 32 layers, 32 KV heads, head size 128 and fp16, that is 2 x 32 x 32 x 128 x 2 bytes, about 0.5 MB per token.
+
+Human: How much KV cache memory does a 7B model need for a 4096 token context in fp16?
+Tiny Brain: With 32 layers, 32 KV heads of size 128, each token needs about 0.5 MB, so 4096 tokens need about 2 GB for one sequence. A batch of 16 such sequences would need about 32 GB just for the cache.
+
+Human: Why can the KV cache use more memory than the model weights during serving?
+Tiny Brain: Weights are stored once, but the cache grows with batch size times context length. With many users and long prompts, the cache for all sequences can easily exceed the 14 GB of fp16 weights of a 7B model.
+
+Human: Which levers reduce KV cache memory in LLM serving?
+Tiny Brain: Use fewer KV heads with GQA or MQA, quantize the cache to 8 bit or lower, limit context with sliding windows, and allocate cache in pages so nothing is wasted. Sharing cache for common prefixes across requests also helps.
+
+Human: How much GPU memory do the weights of a 7B model need at fp16, INT8 and INT4?
+Tiny Brain: Weights need about 2 bytes per parameter in fp16, so about 14 GB, about 7 GB in INT8, and about 3.5 GB in INT4. Real usage is a bit higher because of quantization scales, activations and the KV cache.
+
+Human: Why is the prefill phase compute bound while decoding is memory bandwidth bound?
+Tiny Brain: Prefill processes all prompt tokens at once as large matrix multiplications, so the GPU arithmetic units stay busy. Decoding makes one token per step, so each step reads all weights from memory for very little math, and memory bandwidth becomes the limit.
+
+Human: How can I estimate decoding tokens per second from GPU memory bandwidth?
+Tiny Brain: For batch size 1, each new token needs roughly one full read of the weights, so tokens per second is about bandwidth divided by model size in bytes. A 14 GB model on a GPU with 1 TB per second bandwidth gives at most about 70 tokens per second.
+
+Human: Why does batching many requests increase LLM serving throughput so much?
+Tiny Brain: During decode the weights are read once per step whatever the batch size, so serving 32 sequences costs little more memory traffic than serving one. Throughput rises nearly linearly until the GPU becomes compute bound or runs out of KV cache memory.
+
+Human: What is time to first token versus time per output token?
+Tiny Brain: Time to first token measures how long prefill takes before the first word appears, and it grows with prompt length. Time per output token measures the speed of each later decoding step, which users feel as streaming speed.
+
+Human: How does paged attention reduce memory fragmentation in the KV cache?
+Tiny Brain: It stores the cache in small fixed-size blocks, like pages in virtual memory, and keeps a block table per sequence. Memory is allocated only as tokens are produced, so waste from reserving maximum length up front drops from often over 60 percent to under 5 percent.
+
+Human: How does paged attention allow prefix sharing between requests?
+Tiny Brain: Several sequences can point their block tables at the same physical blocks for a shared prompt, such as a common system prompt. Blocks are copied only when a sequence writes something different, which is copy on write.
+
+Human: Why does static batching waste GPU time for LLM generation?
+Tiny Brain: In static batching the whole batch waits until the longest answer finishes, so slots of short answers sit idle. New requests also cannot join until the entire batch is done.
+
+Human: How does continuous batching keep the GPU busy?
+Tiny Brain: The scheduler works at the level of single decoding steps, removing finished sequences and adding new ones after every iteration. This keeps the batch full and can raise throughput several times over static batching.
+
+Human: How does speculative decoding speed up generation without changing the output distribution?
+Tiny Brain: A small draft model proposes several tokens, and the large target model checks them all in one parallel forward pass. A rejection sampling rule accepts tokens so that the final samples follow exactly the target model distribution.
+
+Human: When does speculative decoding give little or no speedup?
+Tiny Brain: It helps only when the draft model often guesses right and is much cheaper than the target. If acceptance rates are low, for example on creative high temperature sampling, or the batch is already large and compute bound, the extra draft work can cancel the gain.
+
+Human: What is self speculative decoding with extra prediction heads?
+Tiny Brain: Instead of a separate draft model, extra heads on the main model predict several future tokens at once, as in Medusa-style methods. The main model then verifies these guesses, avoiding the need to host a second model.
+
+Human: What is prompt lookup decoding?
+Tiny Brain: It drafts tokens by copying n-grams from the prompt that match the recent output, then verifies them with the model. It works well for tasks like summarization or code editing where outputs repeat input text.
+
+Human: How does FlashAttention avoid writing the full attention matrix to GPU memory?
+Tiny Brain: It splits Q, K and V into tiles that fit in fast on-chip SRAM and computes attention tile by tile. An online softmax keeps running maximum and sum values, so the T by T matrix is never stored in slow HBM memory.
+
+Human: What is the online softmax trick used in FlashAttention?
+Tiny Brain: It processes scores in blocks while keeping a running maximum and running sum of exponentials. When a new block has a larger maximum, the previous partial results are rescaled, giving the exact softmax without seeing all scores at once.
+
+Human: Does FlashAttention reduce FLOPs or memory traffic?
+Tiny Brain: It does about the same number of FLOPs as standard attention and even recomputes some values in the backward pass. The speedup comes from cutting reads and writes to HBM, because attention is limited by memory traffic, not math.
+
+Human: Why does FlashAttention lower activation memory during training?
+Tiny Brain: It does not store the T by T attention probabilities for backward, only the output and small softmax statistics. The backward pass recomputes the needed scores tile by tile, so memory grows linearly with sequence length.
+
+Human: What is the difference between weight-only quantization and weight plus activation quantization?
+Tiny Brain: Weight-only quantization such as W4A16 stores weights in 4 bit but computes in fp16, mainly saving memory and bandwidth. W8A8 also quantizes activations so matrix multiplies can run on fast integer units, but activation outliers make it harder to keep accuracy.
+
+Human: How does absmax INT8 quantization of a weight tensor work?
+Tiny Brain: Find the largest absolute value in the tensor or row, set scale equal to that value divided by 127, and store round(w divided by scale) as an 8 bit integer. To dequantize, multiply the integer by the scale.
+
+Human: Why do outlier features make LLM activation quantization difficult?
+Tiny Brain: A few channels in LLM activations can be 100 times larger than the rest. One shared scale must cover them, so the normal values get crushed into just a few integer levels and accuracy drops.
+
+Human: How does group-wise quantization with a group size of 128 improve accuracy?
+Tiny Brain: Each block of 128 weights gets its own scale and sometimes zero point, so one outlier only affects its own group. The cost is a small overhead, about 0.25 extra bits per weight for an fp16 scale per 128 values.
+
+Human: How does GPTQ decide how to round each weight?
+Tiny Brain: GPTQ quantizes the weights of a layer column by column and uses second order information from a small calibration set, via the inverse Hessian. After each column is rounded, it updates the remaining columns to compensate for the error introduced.
+
+Human: How does AWQ protect important weights during 4 bit quantization?
+Tiny Brain: AWQ looks at activation magnitudes on calibration data to find salient weight channels, about 1 percent of them. It scales those channels up before quantization and folds the inverse scale into the previous operation, so their relative rounding error shrinks.
+
+Human: When should I pick GGUF over GPTQ or AWQ for running a model?
+Tiny Brain: GGUF files are designed for llama.cpp style runtimes and work well on CPUs, Apple silicon and mixed CPU plus GPU setups. GPTQ and AWQ checkpoints are usually chosen for fast GPU serving engines.
+
+Human: What do GGUF quantization names like Q4_K_M and Q8_0 mean?
+Tiny Brain: The number is roughly the bits per weight, K means the newer k-quant block scheme with nested scales, and S, M or L indicate small, medium or large mixes that keep some sensitive tensors at higher precision. Q8_0 is a simple 8 bit format that is almost lossless.
+
+Human: How much quality loss should I expect from 4 bit quantization of an LLM?
+Tiny Brain: Good 4 bit methods like GPTQ, AWQ or Q4_K_M usually add only a small perplexity increase on 7B and larger models. Smaller models and 3 bit or 2 bit formats lose noticeably more, especially on maths and code.
+
+Human: Why is FP8 attractive for LLM inference and training on new GPUs?
+Tiny Brain: FP8 halves memory and bandwidth compared with fp16 and runs on dedicated tensor core paths with about twice the throughput. It keeps a floating point exponent, so it handles a wider value range than INT8 with per-tensor scaling.
+
+Human: What does temperature do mathematically to the next token probabilities?
+Tiny Brain: The logits are divided by the temperature before softmax. A temperature below 1 sharpens the distribution toward the top token, and above 1 flattens it so rarer tokens are picked more often.
+
+Human: Why is top-k sampling alone not ideal for every context?
+Tiny Brain: A fixed k ignores how confident the model is. When the next token is almost certain, k of 50 still allows silly options, and when many tokens are reasonable, k may cut off good ones.
+
+Human: How does top-p adapt the number of candidate tokens?
+Tiny Brain: Top-p keeps the smallest set of tokens whose probabilities add up to p, such as 0.9. When the model is confident the set is tiny, and when it is unsure the set grows.
+
+Human: In what order are temperature, top-k and top-p usually applied?
+Tiny Brain: Most libraries first apply penalties and temperature to the logits, then filter with top-k and top-p, then renormalize and sample. Exact order varies slightly between libraries, so check the implementation when results differ.
+
+Human: What is min-p sampling?
+Tiny Brain: Min-p keeps only tokens whose probability is at least a fraction of the top token probability, for example 0.05 times the max. It scales the cutoff with confidence and stays coherent at higher temperatures.
+
+Human: How does repetition penalty change the logits?
+Tiny Brain: For tokens that already appeared, positive logits are divided by the penalty, such as 1.2, and negative logits are multiplied by it. This makes repeated tokens less likely, but too high a value breaks grammar and names that must repeat.
+
+Human: What is the difference between frequency penalty and presence penalty?
+Tiny Brain: Presence penalty subtracts a fixed amount once a token has appeared at all, encouraging new topics. Frequency penalty subtracts an amount proportional to how many times the token appeared, which reduces word by word repetition.
+
+Human: Why does greedy decoding often produce repetitive loops?
+Tiny Brain: Greedy picks the single most likely token every time, and once a phrase repeats, the model sees it as more likely again. This feedback creates loops; sampling or repetition penalties break the cycle.
+
+Human: Which sampling settings suit code generation versus creative writing?
+Tiny Brain: For code or factual answers, use low temperature around 0 to 0.3 for precise, consistent output. For stories or brainstorming, temperature around 0.7 to 1.0 with top-p near 0.9 gives more variety.
+
+Human: Why is temperature 0 not always fully deterministic on GPUs?
+Tiny Brain: Temperature 0 means greedy argmax, but floating point reductions on GPUs can run in different orders across batch sizes or kernels. Tiny numeric differences can flip a near tie between two tokens and change the rest of the output.
+
+Human: What is constrained decoding with a grammar or JSON schema?
+Tiny Brain: At each step, tokens that would break the grammar or schema get their logits masked out. This guarantees syntactically valid output such as parseable JSON, though it cannot guarantee the values are correct.
+
+Human: How does beam search differ from sampling for LLM chat answers?
+Tiny Brain: Beam search keeps several high probability partial sequences and returns the best overall one, which suits translation with a single correct answer. For open-ended chat it tends to give bland, repetitive text, so sampling is usually preferred.
+
+Human: What is prefix caching in an LLM serving engine?
+Tiny Brain: The engine stores the KV cache of prompt prefixes it has already processed, such as a long system prompt or document. Later requests with the same prefix skip that prefill, which cuts time to first token and cost.
+
+Human: What is tensor parallelism for serving a model that does not fit on one GPU?
+Tiny Brain: Each weight matrix is split across GPUs so each device computes a slice of every layer, with all-reduce steps to combine results. It needs fast links like NVLink because communication happens in every layer.
+
+Human: When is pipeline parallelism better than tensor parallelism for inference?
+Tiny Brain: Pipeline parallelism puts different layers on different GPUs, so only activations are sent between stages. It suits slower links between machines, while tensor parallelism suits GPUs within one server.
+
+Human: What is chunked prefill and why does it smooth latency?
+Tiny Brain: A long prompt is split into chunks that are processed alongside other users' decode steps instead of all at once. This prevents one huge prompt from freezing token streaming for everyone else on the GPU.
+
+Human: Why does a longer prompt make an LLM API call slower and costlier?
+Tiny Brain: Every prompt token must go through prefill and occupies KV cache memory for the whole request. Attention cost also grows with context, so long prompts raise both time to first token and memory per user.
+
+Human: What is CUDA graph capture used for in LLM inference?
+Tiny Brain: Decoding launches many tiny GPU kernels per token, and the CPU launch overhead can dominate. Capturing the step as a CUDA graph replays all kernels with a single launch, cutting that overhead.
+
+Human: What is distillation for making a faster LLM?
+Tiny Brain: A small student model is trained to match the outputs or token probabilities of a larger teacher. The student keeps much of the quality at a fraction of the inference cost.
+
+Human: How does BPE build its vocabulary step by step?
+Tiny Brain: BPE starts from single characters or bytes and counts every adjacent pair in the training text. It merges the most frequent pair into a new token, repeats this until the target vocab size is reached, and records the merge order for later encoding.
+
+Human: Why do byte-level BPE tokenizers never produce unknown tokens?
+Tiny Brain: The base vocabulary is all 256 byte values, so any text in any script or emoji can be written as bytes. Rare strings just become longer sequences of byte tokens instead of an unknown symbol.
+
+Human: How does WordPiece choose merges differently from BPE?
+Tiny Brain: WordPiece merges the pair that most increases the likelihood of the training data, roughly the pair count divided by the product of the part counts. BPE simply merges the most frequent pair; WordPiece also marks word continuation pieces with a ## prefix.
+
+Human: How does the unigram language model tokenizer work?
+Tiny Brain: It starts with a large set of candidate subwords and gives each a probability. It repeatedly removes the pieces whose loss hurts the corpus likelihood least, and at encode time it picks the most probable split with the Viterbi algorithm.
+
+Human: Why does SentencePiece treat spaces as a normal symbol?
+Tiny Brain: SentencePiece works on raw text and replaces spaces with a visible marker symbol, so it needs no language-specific pre-tokenizer. This suits languages like Chinese or Japanese without spaces and makes decoding exactly reversible.
+
+Human: How does vocabulary size affect an LLM?
+Tiny Brain: A bigger vocab makes sequences shorter, which saves compute and context, but adds embedding and output parameters and makes rare tokens poorly trained. Modern LLMs often use 32k to 256k tokens, with larger vocabs helping multilingual text.
+
+Human: Why do LLMs struggle with spelling or counting letters in a word?
+Tiny Brain: The model sees subword tokens such as "straw" and "berry", not individual letters. Character-level facts must be memorized indirectly, so tasks like counting the r letters are surprisingly error prone.
+
+Human: Why are Indian language texts often more expensive in tokens?
+Tiny Brain: Tokenizers trained mostly on English have few merges for scripts like Devanagari or Tamil, so words split into many byte-level pieces. The same sentence can use several times more tokens than English, raising cost and shrinking effective context.
+
+Human: What is the causal language modeling pretraining objective?
+Tiny Brain: The model reads tokens left to right and is trained with cross entropy to predict each next token from all previous ones. Every position in the sequence gives a training signal, which makes it very data efficient.
+
+Human: How does masked language modeling differ from next token prediction?
+Tiny Brain: Masked language modeling hides about 15 percent of tokens and predicts them using both left and right context, as in encoder models. It gives strong bidirectional understanding but is not natural for generating text left to right.
+
+Human: What is span corruption in encoder-decoder pretraining?
+Tiny Brain: Random spans of text are replaced with sentinel tokens, and the decoder must output the missing spans. It trains the model to reconstruct several words at a time instead of single masked tokens.
+
+Human: What does fill in the middle training add to code models?
+Tiny Brain: Training examples are rearranged into prefix, suffix and then middle, so the model learns to generate the missing middle part. This lets code assistants complete code at the cursor using text both before and after it.
+
+Human: What do neural scaling laws say about loss, parameters and data?
+Tiny Brain: Test loss falls as a smooth power law as you increase model size, dataset size and compute, as long as none of them is the bottleneck. This lets teams predict the loss of a big run from small experiments.
+
+Human: What was the main finding of the Chinchilla compute optimal study?
+Tiny Brain: For a fixed compute budget, parameters and training tokens should grow roughly equally, at about 20 tokens per parameter. Many earlier large models were undertrained, using too many parameters and too little data.
+
+Human: How many training tokens does a compute optimal 7B model need by the Chinchilla rule?
+Tiny Brain: At about 20 tokens per parameter, a 7B model needs about 140 billion tokens. Many open models train far beyond that, on trillions of tokens, because a smaller model that is cheaper to serve is worth extra training compute.
+
+Human: How do you estimate total training compute for an LLM?
+Tiny Brain: Training compute is about 6 times parameters times training tokens FLOPs. For a 7B model on 1 trillion tokens that is about 4.2 times 10 to the power 22 FLOPs.
+
+Human: Why do teams overtrain small models beyond the Chinchilla ratio?
+Tiny Brain: Chinchilla minimizes training cost only, but inference cost is paid on every request for the model's whole life. A smaller model trained on much more data gives similar quality while being far cheaper to run.
+
+Human: Why does fp16 training need loss scaling but bf16 usually does not?
+Tiny Brain: Fp16 has only 5 exponent bits, so small gradients underflow to zero. Loss scaling multiplies the loss so gradients stay in range, while bf16 has the same 8 exponent bits as fp32 and rarely underflows.
+
+Human: How does dynamic loss scaling adjust itself during training?
+Tiny Brain: The scaler starts with a large scale such as 65536 and checks gradients for inf or NaN after backward. If an overflow appears, it skips that step and halves the scale; after many clean steps, it doubles the scale again.
+
+Human: Why are master weights kept in fp32 during mixed precision training?
+Tiny Brain: Updates like learning rate times gradient are often much smaller than the weight itself, and adding them in 16 bit can round them away. Keeping an fp32 copy for the optimizer step preserves these small changes.
+
+Human: Which operations should stay in fp32 under mixed precision?
+Tiny Brain: Reductions and numerically sensitive ops such as softmax, layer normalization, loss computation and large sums usually run in fp32. Autocast handles this automatically while matrix multiplies and convolutions run in 16 bit.
+
+Human: How much memory does full fine-tuning of a 7B model with Adam need?
+Tiny Brain: With mixed precision you need about 16 bytes per parameter: 2 for fp16 weights, 2 for gradients, 4 for the fp32 master copy and 8 for the two Adam moments. That is about 112 GB before activations, which is why one consumer GPU cannot do it.
+
+Human: How does gradient accumulation simulate a bigger batch?
+Tiny Brain: You run several micro-batches, call backward on each without stepping, and let gradients add up. After N micro-batches you call the optimizer step, giving an effective batch of N times the micro-batch size.
+
+Human: Why must the loss be divided by the accumulation steps in gradient accumulation?
+Tiny Brain: Gradients from each micro-batch are summed, so without scaling the final gradient is N times too large. Dividing each loss by N makes the result match the average gradient of one big batch.
+
+Human: Does gradient accumulation exactly match training with a large batch?
+Tiny Brain: For most models it matches closely, but batch normalization statistics are still computed per micro-batch. Token-count averaging across micro-batches of different lengths can also differ slightly unless you normalize by total tokens.
+
+Human: How much memory does gradient checkpointing save and what does it cost?
+Tiny Brain: It stores activations only at selected layers and recomputes the rest during backward, cutting activation memory from linear in depth to roughly the square root or per-layer level. The cost is about one extra forward pass, around 20 to 30 percent more compute.
+
+Human: What does each ZeRO stage shard across data parallel GPUs?
+Tiny Brain: ZeRO stage 1 shards optimizer states, stage 2 also shards gradients, and stage 3 also shards the model parameters themselves. Each stage cuts per-GPU memory further at the price of more communication.
+
+Human: How does FSDP gather weights during the forward pass?
+Tiny Brain: Each GPU keeps only a shard of every layer. Before a layer runs, FSDP all-gathers the full weights, computes, then frees them, and in backward it reduce-scatters gradients so each GPU keeps only its shard.
+
+Human: When should I use DDP instead of FSDP?
+Tiny Brain: Use DDP when the full model, gradients and optimizer states fit on each GPU, because it is simpler and has less communication. Switch to FSDP or ZeRO stage 3 when the model is too large to replicate.
+
+Human: What is CPU offloading in ZeRO and when is it worth it?
+Tiny Brain: Optimizer states and sometimes parameters are kept in CPU RAM and moved to GPU when needed. It lets a small GPU train a large model, but PCIe transfers make each step much slower.
+
+Human: What is sequence parallelism for long context training?
+Tiny Brain: The sequence dimension is split across GPUs, so each device holds activations for only part of the tokens. Methods like ring attention pass key and value blocks around the GPUs to compute full attention.
+
+Human: Why is learning rate warmup important for transformers and Adam?
+Tiny Brain: At the start, Adam's second moment estimates are noisy and the network is in a fragile state, so a full learning rate can cause huge updates and divergence. Ramping the rate up over the first few hundred or thousand steps avoids this.
+
+Human: What is the formula for cosine learning rate decay?
+Tiny Brain: After warmup, lr equals min_lr plus 0.5 times (max_lr minus min_lr) times (1 plus cos(pi times progress)), where progress goes from 0 to 1. The rate starts at max_lr and smoothly falls to min_lr.
+
+Human: What is the warmup stable decay learning rate schedule?
+Tiny Brain: It warms up, holds a constant learning rate for most of training, then decays quickly at the end. You can branch off and decay from any checkpoint, which makes it easy to continue training without planning the total length in advance.
+
+Human: How does AdamW apply weight decay differently from Adam with L2 regularization?
+Tiny Brain: Adam with L2 adds the decay term to the gradient, so it gets divided by the adaptive denominator and large-gradient weights barely decay. AdamW subtracts lr times lambda times w directly from the weights, so decay is uniform and easier to tune.
+
+Human: What are typical AdamW hyperparameters for LLM pretraining?
+Tiny Brain: Common values are beta1 of 0.9, beta2 of 0.95, epsilon of 1e-8 and weight decay of 0.1, with gradient clipping at 1.0. Beta2 of 0.95 instead of 0.999 reacts faster to gradient changes and reduces loss spikes.
+
+Human: Why are biases and normalization weights usually excluded from weight decay?
+Tiny Brain: These parameters are few and control scale or shift, so pulling them toward zero does not reduce overfitting and can hurt the model. Optimizers are set up with two parameter groups, one with decay and one without.
+
+Human: How does label smoothing change the target distribution?
+Tiny Brain: With smoothing epsilon of 0.1 and K classes, the correct class gets 1 minus epsilon plus epsilon divided by K and every other class gets epsilon divided by K. The model is discouraged from becoming overconfident.
+
+Human: When can label smoothing hurt a model?
+Tiny Brain: It can make probability calibration worse for later uses like knowledge distillation, because it erases information about which wrong classes are similar. It is also rarely used in LLM pretraining, where true next token distributions are already uncertain.
+
+Human: Why is deduplicating pretraining data important?
+Tiny Brain: Repeated documents waste compute, cause the model to memorize and regurgitate text, and can leak benchmark questions into training. Removing duplicates usually improves quality per token and reduces privacy risk.
+
+Human: How does MinHash find near duplicate documents?
+Tiny Brain: Each document is turned into a set of word or character n-grams, and many hash functions keep the minimum hash value of the set. Two documents with similar signatures have high Jaccard similarity, and locality sensitive hashing groups candidates without comparing every pair.
+
+Human: What is benchmark contamination and how do you detect it?
+Tiny Brain: Contamination means test questions appeared in the training data, so scores measure memory instead of skill. Teams check for long n-gram overlap, such as 13-grams, between benchmark items and the training corpus.
+
+Human: How is pretraining data quality filtered at scale?
+Tiny Brain: Pipelines use language identification, heuristic rules on length and symbol ratios, toxicity and spam filters, and small classifiers trained to spot high quality text. Deduplication and removal of personal data are also standard steps.
+
+Human: What is a data mixture in LLM pretraining?
+Tiny Brain: A data mixture sets what fraction of training tokens comes from web text, code, books, maths, papers and other languages. Changing these weights shifts model skills, so teams tune them with small proxy models.
+
+Human: What is curriculum or annealing data at the end of pretraining?
+Tiny Brain: Near the end of training, while the learning rate decays, teams often upweight the highest quality data like maths, code and curated text. This annealing phase gives a strong boost on reasoning benchmarks for little extra compute.
+
+Human: What causes loss spikes during large model training and how are they handled?
+Tiny Brain: Spikes come from bad data batches, very large attention logits or too high learning rates interacting with Adam. Teams use gradient clipping, lower beta2, QK normalization, and if needed restart from an earlier checkpoint and skip the offending batches.
+
+Human: What is z-loss in LLM training?
+Tiny Brain: Z-loss adds a small penalty on the squared log of the softmax normalizer, which keeps output logits from drifting to huge values. It improves numerical stability, especially in bf16 training.
+
+Human: Why do we pack several short documents into one training sequence?
+Tiny Brain: Packing fills the full context length with documents separated by end tokens, so no compute is wasted on padding. An attention mask can stop tokens from attending across document boundaries.
+
+Human: What is the effect of batch size on LLM training?
+Tiny Brain: Larger batches give smoother gradients and better GPU use, but beyond a critical batch size they give diminishing returns per token. LLM runs often grow the batch during training, reaching millions of tokens per step.
+
+Human: How do you choose the learning rate when model width changes?
+Tiny Brain: Wider models usually need smaller learning rates under standard parametrization. Methods like muP rescale initialization and per-layer learning rates so the best rate found on a small model transfers to a large one.
+
+Human: What is exponential moving average of weights used for?
+Tiny Brain: An EMA keeps a slowly updated average of the weights, such as 0.999 times old plus 0.001 times new. Evaluating with the EMA copy often gives smoother, better results, and it is standard in diffusion model training.
+
+Human: How is supervised fine-tuning data usually formatted for a chat model?
+Tiny Brain: Each example is a conversation rendered with the model's chat template, using special tokens to mark system, user and assistant turns. The loss is usually computed only on assistant tokens so the model learns to answer, not to imitate users.
+
+Human: What goes wrong if the chat template at inference differs from the one used in fine-tuning?
+Tiny Brain: The model sees role markers it was not trained on, so it may ignore instructions, keep talking as the user, or fail to stop. Always use the exact same template, special tokens and end of turn token at inference time.
+
+Human: How many examples does instruction tuning need to work well?
+Tiny Brain: Research on small curated sets shows that around 1,000 high quality, diverse examples can teach a strong base model a good chat style. Quality and variety matter more than raw count, though teaching new skills or domains needs much more data.
+
+Human: What is catastrophic forgetting during fine-tuning and how can it be reduced?
+Tiny Brain: Fine-tuning on a narrow dataset can overwrite general skills the model had before. Lower learning rates, fewer epochs, LoRA instead of full tuning, and mixing in some general data all reduce forgetting.
+
+Human: How does LoRA compute the adapted weight matrix?
+Tiny Brain: The frozen weight W is kept and a low rank update B times A is added, scaled by alpha divided by r. Only A and B are trained, so the layer computes W x plus (alpha over r) times B A x.
+
+Human: Why is the LoRA B matrix initialized to zero?
+Tiny Brain: With B equal to zero, the update B A is zero at the start, so the adapted model behaves exactly like the original. Training then moves away from the pretrained behavior smoothly instead of starting from random noise.
+
+Human: How many trainable parameters does LoRA add to a 4096 by 4096 layer with rank 8?
+Tiny Brain: LoRA adds r times (d_in plus d_out) parameters, so 8 times 8192 equals 65,536. The full matrix has about 16.8 million, so LoRA trains under 0.4 percent of that layer.
+
+Human: How should I choose LoRA rank r?
+Tiny Brain: Ranks of 8 to 16 are enough for most style or format tuning, while learning new domain knowledge or complex tasks may benefit from 32 to 128. Higher rank adds parameters and memory, and very high rank gives diminishing returns.
+
+Human: What does the LoRA alpha parameter control?
+Tiny Brain: Alpha sets the scale of the update through the factor alpha divided by r. A common rule is alpha equal to r or 2 times r, and if you change r you often keep alpha over r fixed so the learning rate does not need retuning.
+
+Human: Which layers should LoRA adapters be attached to?
+Tiny Brain: Early work adapted only the query and value projections, but adding LoRA to all linear layers, including the MLP projections, usually gives better results. The cost is still small compared with full fine-tuning.
+
+Human: Can LoRA weights be merged into the base model for faster inference?
+Tiny Brain: Yes, you can compute W plus (alpha over r) B A once and save it as a normal weight, so inference has zero extra latency. Keeping adapters separate instead lets one base model serve many adapters.
+
+Human: What learning rate is typical for LoRA compared with full fine-tuning?
+Tiny Brain: LoRA usually uses a larger learning rate, around 1e-4 to 3e-4, because few parameters are trained and they start from zero. Full fine-tuning of an LLM usually uses about 1e-5 to 2e-5.
+
+Human: What is NF4 in QLoRA and why is it better than plain INT4?
+Tiny Brain: NF4 is a 4 bit data type whose 16 levels are placed at quantiles of a normal distribution. Pretrained weights are roughly normally distributed, so NF4 wastes fewer levels than evenly spaced INT4 and gives lower error.
+
+Human: What is double quantization in QLoRA?
+Tiny Brain: Each block of 64 weights has its own quantization scale, and those fp32 scales add memory. Double quantization quantizes the scales themselves to 8 bit, saving about 0.37 bits per parameter.
+
+Human: Why can QLoRA fine-tune a 65B model on one 48 GB GPU?
+Tiny Brain: The frozen base weights are stored in 4 bit NF4, about 0.5 bytes per parameter, and only small LoRA adapters are trained in 16 bit. Paged optimizers move optimizer states to CPU memory during spikes, so peak memory stays under the limit.
+
+Human: Is QLoRA slower than LoRA during training?
+Tiny Brain: Yes, the 4 bit weights must be dequantized to 16 bit on the fly for each matrix multiply, so steps are often 20 to 40 percent slower. You trade speed for being able to fit much larger models.
+
+Human: How do bottleneck adapter layers differ from LoRA?
+Tiny Brain: Adapters insert small down-project, nonlinearity, up-project modules inside each block, adding extra sequential layers. LoRA works in parallel with existing weights and can be merged, so it adds no inference latency, while adapters always do.
+
+Human: How does prefix tuning steer a frozen model?
+Tiny Brain: Prefix tuning learns a set of continuous key and value vectors that are prepended at every attention layer. The model attends to them like virtual tokens, and only these prefix vectors are trained.
+
+Human: How is prompt tuning different from prefix tuning?
+Tiny Brain: Prompt tuning learns soft token embeddings only at the input layer, while prefix tuning adds learned vectors at every layer. Prompt tuning has fewer parameters and works well mainly for very large models.
+
+Human: What are the three stages of the classic RLHF pipeline?
+Tiny Brain: First supervised fine-tuning on demonstrations, then training a reward model on human preference comparisons, then optimizing the policy with reinforcement learning such as PPO against that reward. A KL penalty keeps the policy close to the SFT model.
+
+Human: How is an RLHF reward model trained from pairwise comparisons?
+Tiny Brain: For each prompt, humans pick the better of two responses. The reward model outputs a scalar per response and is trained to minimize minus log sigmoid of (reward of chosen minus reward of rejected), the Bradley-Terry loss.
+
+Human: Why does PPO in RLHF need four models in memory?
+Tiny Brain: PPO keeps the policy being trained, a frozen reference model for the KL penalty, the reward model, and a value model that estimates expected reward. Holding all four makes RLHF memory hungry and complex to run.
+
+Human: What does the PPO clipping ratio do in RLHF?
+Tiny Brain: PPO compares new and old token probabilities and clips the ratio to a range like 0.8 to 1.2. This stops a single update from changing the policy too much, which keeps training stable.
+
+Human: How does DPO remove the need for a separate reward model?
+Tiny Brain: DPO shows that the optimal RLHF policy implies a reward equal to beta times the log ratio of policy to reference probabilities. It trains directly on preference pairs with a simple classification loss on these log ratios, with no sampling or value model.
+
+Human: What does the beta hyperparameter control in DPO?
+Tiny Brain: Beta sets how strongly the policy is kept close to the reference model. Small beta such as 0.1 allows bigger departures, while larger beta keeps the model conservative.
+
+Human: Why can DPO lower the probability of the chosen answer too?
+Tiny Brain: The DPO loss only cares about the gap between chosen and rejected log ratios. The model can widen the gap by pushing both down, so chosen likelihood sometimes falls; adding an SFT term on chosen answers helps.
+
+Human: When should I use PPO style RLHF instead of DPO?
+Tiny Brain: DPO is simpler and cheaper and works well with a fixed preference dataset. Online RL like PPO or GRPO is better when you have a reliable reward signal, such as unit tests or maths answer checks, and want the model to learn from its own fresh samples.
+
+Human: What is GRPO and how does it avoid a value model?
+Tiny Brain: GRPO samples a group of answers for the same prompt and uses each answer's reward relative to the group mean and standard deviation as its advantage. This removes the value network, saving memory while keeping a PPO style update.
+
+Human: What is the idea behind KTO for alignment?
+Tiny Brain: KTO learns from single responses labeled simply as desirable or undesirable instead of paired comparisons. Its loss is inspired by prospect theory from economics, and unpaired thumbs up or down data is much easier to collect.
+
+Human: How does ORPO combine SFT and preference learning?
+Tiny Brain: ORPO adds an odds ratio penalty to the normal SFT loss, favouring chosen over rejected responses in one training stage. It needs no reference model, which saves memory and a whole training phase.
+
+Human: How does principle-based AI feedback replace some human labels?
+Tiny Brain: A written list of principles, a constitution, guides a model to critique and revise its own answers or to judge which of two answers better follows the rules. These AI judgments train the reward or preference model, which is cheaper and more consistent than labeling everything by hand.
+
+Human: What is reward hacking in RLHF and how does it show up?
+Tiny Brain: The policy finds ways to get high reward model scores without actually being better, because the reward model is an imperfect proxy. Typical signs are overly long answers, excessive flattery, or confident formatting that hides wrong facts.
+
+Human: How can reward hacking be reduced during RLHF?
+Tiny Brain: Use a KL penalty to stay near the reference model, length normalization or penalties, ensembles of reward models, and regular human checks of samples. Retraining the reward model on new policy outputs also closes exploited gaps.
+
+Human: Why does RLHF often make answers longer?
+Tiny Brain: Human raters and reward models tend to prefer detailed answers, so length becomes an easy way to score higher. Without length control the policy learns to pad responses.
+
+Human: What is rejection sampling fine-tuning?
+Tiny Brain: Generate many answers per prompt, score them with a reward model or checker, keep the best ones, and run SFT on them. It is simple, stable, and is often used before or instead of full RL.
+
+Human: What is the alignment tax?
+Tiny Brain: The alignment tax is any drop in raw capability, such as benchmark scores, caused by alignment training. Mixing pretraining data into RLHF or using gentler methods helps keep it small.
+
+Human: What is sycophancy in aligned LLMs?
+Tiny Brain: Sycophancy is when a model agrees with the user's stated opinion or mistake instead of telling the truth. It often comes from preference data where raters liked agreeable answers.
+
+Human: What is model merging of fine-tuned checkpoints?
+Tiny Brain: Model merging combines weights of several fine-tunes of the same base model, for example by averaging or by task arithmetic on weight differences. It can join skills without extra training, but it only works for models sharing the same starting point.
+
+Human: How do I decide between RAG, fine-tuning and prompting for a new task?
+Tiny Brain: Start with prompting, add RAG when the model needs fresh or private facts, and fine-tune when you need a consistent style, format or a skill that prompting cannot teach. Fine-tuning is a poor way to add frequently changing facts.
+
+Human: Why should a fine-tuning dataset include examples of refusing or saying I do not know?
+Tiny Brain: If every training answer is confident, the model learns to always answer, even when it lacks the knowledge. Including honest uncertainty examples teaches it to admit gaps, which reduces hallucination.
+
+Human: What chunk size and overlap is a good starting point for RAG?
+Tiny Brain: A common start is about 300 to 800 tokens per chunk with 10 to 20 percent overlap. Then tune on your own questions, since short factual lookups prefer small chunks and explanatory questions prefer larger ones.
+
+Human: What goes wrong if RAG chunks are too small?
+Tiny Brain: Small chunks lose surrounding context, so a retrieved piece may mention "it" or "this rule" without saying what it refers to. The model then gets fragments that match the query words but cannot answer the question.
+
+Human: What goes wrong if RAG chunks are too large?
+Tiny Brain: A large chunk mixes many topics, so its single embedding becomes a vague average and retrieval precision drops. It also fills the context window with irrelevant text, raising cost and distracting the model.
+
+Human: How does recursive or structure aware chunking work?
+Tiny Brain: The splitter first tries to cut at big boundaries like headings and paragraphs, and only splits further at sentences or words when a piece is still too long. Keeping natural sections intact gives chunks that make sense on their own.
+
+Human: What is parent document retrieval in RAG?
+Tiny Brain: Small child chunks are embedded for precise matching, but when one matches, the larger parent section is sent to the LLM. This combines sharp retrieval with enough context to answer.
+
+Human: Why should each chunk carry metadata like title, source and date?
+Tiny Brain: Metadata lets you filter by product, version or date before search and lets the answer cite sources. Prepending the document title to each chunk also improves embedding quality for vague chunks.
+
+Human: How do I pick an embedding model for a RAG system?
+Tiny Brain: Check retrieval benchmarks in your language and domain, embedding dimension, max input length and speed. Then test two or three candidates on a small labeled set of your own queries, because leaderboard scores do not always transfer.
+
+Human: Why should I normalize embeddings before storing them in a vector index?
+Tiny Brain: After normalizing to unit length, dot product equals cosine similarity, so you can use the faster inner product search. It also stops long or high-norm vectors from dominating results.
+
+Human: Why do some embedding models need a query prefix and a passage prefix?
+Tiny Brain: Asymmetric models are trained with instructions like "query:" and "passage:" so they learn that a short question should match a longer answer. Leaving out the prefixes can noticeably lower retrieval quality.
+
+Human: How does HNSW search a graph to find nearest neighbours?
+Tiny Brain: HNSW builds layered graphs where top layers have few long range links and bottom layers have many short links. A search starts at the top, greedily moves toward the query, then drops down layers to refine, visiting only a tiny part of the data.
+
+Human: What do the HNSW parameters M, efConstruction and efSearch control?
+Tiny Brain: M sets how many links each node keeps, efConstruction sets how many candidates are explored while building, and efSearch sets how many are explored per query. Higher values improve recall but cost more memory and time.
+
+Human: How does an IVF vector index speed up search?
+Tiny Brain: IVF clusters vectors with k-means into many lists and, at query time, searches only the nprobe nearest clusters. Raising nprobe increases recall but slows queries.
+
+Human: What does product quantization do in a vector index?
+Tiny Brain: Product quantization splits each vector into sub-vectors and replaces each part with the id of the nearest centroid from a small codebook. A 768 dimension float vector of 3 KB can shrink to under 100 bytes, at some loss of accuracy.
+
+Human: When should I choose HNSW over IVF-PQ for vector search?
+Tiny Brain: Choose HNSW when the data fits in RAM and you want high recall with low latency. Choose IVF-PQ for very large collections, such as hundreds of millions of vectors, where compressed memory matters more than a little lost recall.
+
+Human: Why does dense retrieval miss exact codes, names or error messages?
+Tiny Brain: Dense embeddings capture overall meaning and can blur rare exact strings like part numbers or error codes. BM25 matches the exact tokens, so it catches these cases.
+
+Human: How does reciprocal rank fusion combine BM25 and dense results?
+Tiny Brain: Each document gets a score of the sum of 1 divided by (k plus its rank) across the result lists, with k often 60. It needs no score normalization, so it easily merges keyword and vector rankings.
+
+Human: Why is a cross encoder reranker more accurate than embedding similarity?
+Tiny Brain: A cross encoder reads the query and passage together, so every query word can attend to every passage word. Bi-encoders compress each text into one vector separately, losing fine interactions.
+
+Human: How many candidates should a reranker rescore?
+Tiny Brain: A typical setup retrieves 50 to 100 candidates cheaply and reranks them down to the top 3 to 10 for the prompt. Reranking more improves recall but adds latency, since cross encoders run once per pair.
+
+Human: How does query rewriting improve RAG retrieval?
+Tiny Brain: An LLM turns a vague or conversational question, such as "what about its price", into a full standalone query using chat history. It can also expand abbreviations or split the question into sub-queries, which helps the retriever find the right chunks.
+
+Human: What is multi-hop retrieval for questions that need several facts?
+Tiny Brain: The system retrieves documents for the first part of the question, uses what it learns to form a new query, and retrieves again. This handles questions like "where was the founder of X born" that need a chain of lookups.
+
+Human: How do you measure retrieval quality with recall at k?
+Tiny Brain: For each test question you know which chunks contain the answer, and recall at k is the fraction of questions where at least one relevant chunk appears in the top k results. It tells you whether the generator even had a chance to answer.
+
+Human: What is MRR in retrieval evaluation?
+Tiny Brain: MRR, mean reciprocal rank, averages 1 divided by the rank of the first relevant result across queries. A score of 1 means the right chunk is always first, and 0.5 means it is usually second.
+
+Human: How is nDCG different from recall in search evaluation?
+Tiny Brain: nDCG rewards putting the most relevant results at the top and supports graded relevance, discounting results by the log of their position. Recall only checks whether relevant items appear somewhere in the top k.
+
+Human: How do you check faithfulness of a RAG answer?
+Tiny Brain: Split the answer into claims and check whether each claim is supported by the retrieved context, using an NLI model or an LLM judge. Faithfulness is the fraction of supported claims, regardless of whether the context itself is correct.
+
+Human: How do I build a test set to evaluate a RAG pipeline?
+Tiny Brain: Collect real user questions or have an LLM generate questions from your documents, then record the correct answer and source chunk for each. Review a sample by hand, and measure retrieval and answer quality separately.
+
+Human: What are the main causes of hallucination in a RAG system?
+Tiny Brain: The retriever misses the right chunk, the right chunk is buried among noise, or the model mixes context with its own memory. Fix retrieval first, then instruct the model to answer only from context and to say when information is missing.
+
+Human: What is the lost in the middle problem in long prompts?
+Tiny Brain: LLMs use information at the start and end of a long context better than information in the middle. Putting the most relevant chunks first or last and sending fewer chunks helps.
+
+Human: How does asking for citations reduce RAG hallucination?
+Tiny Brain: Requiring the model to cite a chunk id for each claim pushes it to ground statements in the context. You can then automatically verify that cited chunks exist and support the claims.
+
+Human: When is long context better than RAG?
+Tiny Brain: If the whole document set fits in the context window and is used often, putting it in directly with prefix caching can be simpler and more accurate. RAG wins when data is large, changes often, or needs access control.
+
+Human: What is GraphRAG?
+Tiny Brain: GraphRAG extracts entities and relations from documents into a knowledge graph and summarizes communities of related nodes. It helps with global questions like "what are the main themes" that plain chunk retrieval answers poorly.
+
+Human: How does an LLM decide to call a tool in function calling?
+Tiny Brain: The tool names, descriptions and JSON schemas of their arguments are given to the model, which was trained to output a structured call when a tool would help. Your code runs the tool and sends the result back as a new message.
+
+Human: Why should tool results be validated before the agent uses them?
+Tiny Brain: Tools can fail, time out or return unexpected formats, and the model may also produce bad arguments. Validating arguments against the schema and checking results prevents silent errors from spreading through later steps.
+
+Human: How does the ReAct loop alternate reasoning and actions?
+Tiny Brain: The model writes a short thought about what to do, takes an action like a search, reads the observation, and repeats until it can answer. Grounding each step in real observations reduces made up facts compared with reasoning alone.
+
+Human: What is the plan and execute agent pattern?
+Tiny Brain: A planner first breaks the goal into a list of steps, and an executor carries them out one by one, re-planning when something fails. It reduces wasted steps compared with deciding everything one action at a time.
+
+Human: Why do LLM agents fail on long multi-step tasks?
+Tiny Brain: Small errors compound over many steps, the context fills up with old observations, and the model can loop or forget the goal. Clear stopping rules, step limits, summaries of progress and checks after each step make agents more reliable.
+
+Human: How do agents keep short term and long term memory?
+Tiny Brain: Short term memory is the recent conversation and tool results kept in the context window, often summarized when it grows. Long term memory stores facts or past episodes in a database or vector store and retrieves them when relevant.
+
+Human: What is reflection or self critique in agents?
+Tiny Brain: After an attempt, the model reviews its output or the error message, writes what went wrong, and tries again using that note. It helps on tasks with clear feedback such as failing tests.
+
+Human: What is a multi-agent setup and when does it help?
+Tiny Brain: Several LLM instances with different roles, such as researcher, coder and reviewer, pass messages to solve a task. It can help with separation of concerns, but it adds cost and coordination errors, so a single well-prompted agent is often enough.
+
+Human: How do input and output guardrails protect an LLM app?
+Tiny Brain: Input guardrails check user messages for abuse, personal data or injection attempts before they reach the model. Output guardrails check responses for unsafe content, leaked secrets or invalid formats before showing them to the user.
+
+Human: Why is prompt injection hard to fully prevent?
+Tiny Brain: The model receives instructions and data in the same text stream and cannot reliably tell them apart. Any document, web page or email it reads can contain text that looks like a new instruction.
+
+Human: What practical defenses reduce prompt injection risk in agents?
+Tiny Brain: Give tools the least privilege needed, require human confirmation for risky actions like sending money or emails, and clearly mark untrusted content as data. Filtering inputs, checking outputs and limiting where data can be sent reduce the damage if an injection succeeds.
+
+Human: How can a RAG system leak data through prompt injection?
+Tiny Brain: A poisoned document may tell the model to include private data in a link or image URL, which the browser then loads, sending data to an attacker. Blocking untrusted URLs in output and enforcing user access rights on retrieval prevent this.
+
+Human: What is jailbreaking and how is it different from prompt injection?
+Tiny Brain: Jailbreaking is a user directly trying to make the model break its own safety rules, for example through role play. Prompt injection hides instructions in third party content to hijack the app the model is part of.
+
+Human: How do you evaluate an LLM agent?
+Tiny Brain: Build a set of realistic tasks with clear success checks, then measure task success rate, number of steps, cost and errors. Because runs vary, repeat each task several times and track pass rates.
+
+Human: What is LLM as a judge and what are its biases?
+Tiny Brain: A strong LLM scores or compares answers instead of humans, which is fast and cheap. Judges can prefer longer answers, the first option shown, or their own style, so swap answer order and check against human labels.
+
+Human: What is semantic caching for an LLM app?
+Tiny Brain: The app stores past questions and answers with embeddings and returns a cached answer when a new question is very similar. It saves cost and latency, but the threshold must be strict to avoid wrong answers for subtly different questions.
+
+Human: How does a retriever handle access control in enterprise RAG?
+Tiny Brain: Each chunk stores the permissions of its source document, and the search filters results by the current user's rights before anything reaches the model. Never rely on the LLM to hide content it was already given.
+
+Human: Why is structured output with JSON schema useful for agents?
+Tiny Brain: Downstream code needs reliable fields, and free text is hard to parse. Schema constrained generation or validation with automatic retries makes tool calls and extracted data dependable.
+
+Human: What does the forward noising process do in a diffusion model?
+Tiny Brain: Over many timesteps, small amounts of Gaussian noise are added to an image according to a noise schedule until it becomes pure noise. Because the noise is Gaussian, you can jump to any timestep directly with a closed form formula.
+
+Human: What does the neural network actually predict in a DDPM diffusion model?
+Tiny Brain: Given a noisy image and its timestep, the network, often a U-Net, predicts the noise that was added. The training loss is simply the mean squared error between predicted and true noise.
+
+Human: Why does diffusion sampling need many steps and how do faster samplers help?
+Tiny Brain: The original sampler removes a little noise per step and used up to 1000 steps. Samplers like DDIM or DPM-Solver treat sampling as solving an ODE with larger steps, giving good images in 20 to 50 steps.
+
+Human: What is a noise schedule in diffusion and why does it matter?
+Tiny Brain: The schedule sets how much noise is added at each timestep, such as linear or cosine. A poor schedule destroys information too fast or too slowly, which hurts image quality and training efficiency.
+
+Human: How does latent diffusion make image generation cheaper?
+Tiny Brain: A VAE first compresses a 512 by 512 image into a small latent, such as 64 by 64 with 4 channels, and diffusion runs in that latent space. This cuts compute many times while the VAE decoder restores full resolution details.
+
+Human: How does text conditioning work in a text to image diffusion model?
+Tiny Brain: A text encoder, often from CLIP or a T5-style model, turns the prompt into embeddings. The denoising network reads them through cross attention layers so each step is steered toward the description.
+
+Human: What does the guidance scale control in classifier free guidance?
+Tiny Brain: The model predicts noise with and without the prompt, and the final prediction moves further in the direction of the conditional one, scaled by the guidance scale. Values around 5 to 8 follow the prompt closely, while very high values give oversaturated, less diverse images.
+
+Human: What is a diffusion transformer?
+Tiny Brain: A diffusion transformer replaces the U-Net denoiser with a transformer that works on patches of the latent image. It scales smoothly with more compute, and many recent image and video generators use it.
+
+Human: What is flow matching in generative modeling?
+Tiny Brain: Flow matching trains a network to predict a velocity field that moves samples along a path from noise to data, often a straight line. It is closely related to diffusion but gives simpler training and fewer sampling steps.
+
+Human: Why does a VAE use the reparameterization trick?
+Tiny Brain: Sampling z from a distribution is not differentiable, so gradients cannot flow to the encoder. Writing z as mu plus sigma times epsilon, with epsilon drawn from a standard normal, moves the randomness outside and lets backprop work.
+
+Human: What are the two terms of the VAE loss?
+Tiny Brain: The reconstruction term makes the decoder rebuild the input from z. The KL divergence term pushes the encoder's latent distribution toward a standard normal, so the latent space is smooth and easy to sample from.
+
+Human: Why are VAE images often blurry?
+Tiny Brain: The pixel-wise reconstruction loss, such as mean squared error, rewards predicting an average of possible images. Averages of sharp details look blurry, and the KL term limits how much detail the latent can carry.
+
+Human: What is posterior collapse in a VAE?
+Tiny Brain: A strong decoder can ignore the latent code, so the encoder outputs the prior and the KL term drops to zero. KL annealing, free bits or a weaker decoder help keep the latent useful.
+
+Human: What is the minimax game between a GAN generator and discriminator?
+Tiny Brain: The discriminator learns to tell real images from generated ones, and the generator learns to fool it. Training alternates updates so both improve, ideally ending when the generator matches the real data distribution.
+
+Human: What is mode collapse in GAN training?
+Tiny Brain: The generator finds a few outputs that fool the discriminator and keeps producing them, ignoring the variety in the real data. For example, a face GAN may generate nearly the same face for every noise input.
+
+Human: Which tricks stabilize GAN training?
+Tiny Brain: Common tricks include Wasserstein loss with gradient penalty, spectral normalization, a lower learning rate for the generator, and Adam with beta1 of about 0.5. Monitoring sample quality matters, because GAN losses alone say little.
+
+Human: When would I choose a GAN over a diffusion model?
+Tiny Brain: GANs generate an image in one forward pass, so they suit real time uses like super resolution or video filters. Diffusion models train more stably and cover more variety, so they lead in high quality text to image generation.
+
+Human: How does a Vision Transformer turn an image into tokens?
+Tiny Brain: The image is cut into fixed patches, often 16 by 16 pixels, and each patch is flattened and linearly projected into an embedding. A 224 by 224 image gives 196 patch tokens, plus position embeddings and often a class token.
+
+Human: Why do Vision Transformers need more data than CNNs?
+Tiny Brain: CNNs have built in biases like locality and translation equivariance, while ViTs must learn these from data. On small datasets ViTs underperform unless pretrained on large data or trained with strong augmentation and distillation.
+
+Human: How does patch size affect a Vision Transformer?
+Tiny Brain: Smaller patches give more tokens and finer detail but cost quadratically more attention compute. Halving patch size from 16 to 8 makes four times as many tokens.
+
+Human: How is CLIP trained with a contrastive loss?
+Tiny Brain: CLIP has an image encoder and a text encoder, trained on many image and caption pairs. In each batch, it pulls matching pairs together and pushes all other pairs apart using a softmax over the similarity matrix in both directions.
+
+Human: How does CLIP do zero-shot image classification?
+Tiny Brain: Each class name is written into a prompt like "a photo of a dog" and embedded with the text encoder. The image is assigned to the class whose text embedding has the highest cosine similarity with the image embedding.
+
+Human: Why does a large batch size help contrastive training like CLIP?
+Tiny Brain: Every other item in the batch serves as a negative example. Bigger batches give more and harder negatives, which makes the learned embeddings sharper, so CLIP-style training uses batches of tens of thousands.
+
+Human: How do vision language models connect an image encoder to an LLM?
+Tiny Brain: A vision encoder such as a ViT produces patch features, and a small projector maps them into the LLM's embedding space as image tokens. The LLM then reads these tokens alongside text, and training aligns the two.
+
+Human: Why do high resolution images use many tokens in multimodal LLMs?
+Tiny Brain: Each image tile becomes hundreds of patch tokens, so a detailed screenshot or document can take thousands of tokens. Models resize images, tile them, or pool tokens to balance detail against context and cost.
+
+Human: How do speech models like Whisper fit the transformer recipe?
+Tiny Brain: Audio is turned into a log mel spectrogram, which an encoder processes like a sequence of frames. A decoder then generates text tokens with cross attention to the audio features.
+
+Human: How is perplexity computed from the cross entropy loss?
+Tiny Brain: Perplexity equals e raised to the average cross entropy per token in nats. A loss of 2.0 gives a perplexity of about 7.4, meaning the model is as unsure as choosing among about 7 tokens.
+
+Human: Why can perplexity not be compared across models with different tokenizers?
+Tiny Brain: Perplexity is per token, and different tokenizers split the same text into different numbers of tokens. Use bits per byte or per character for a fair comparison.
+
+Human: Why does low perplexity not guarantee a helpful chat model?
+Tiny Brain: Perplexity only measures how well the model predicts text, not whether it follows instructions, reasons correctly or stays safe. Aligned chat models can even have higher perplexity on raw web text than their base models.
+
+Human: What does the MMLU benchmark measure?
+Tiny Brain: MMLU has multiple choice questions across 57 subjects from school maths to law and medicine. It measures broad knowledge, but it is now near saturation and may be contaminated in training data.
+
+Human: What does pass at k mean for code benchmarks?
+Tiny Brain: Pass at k is the probability that at least one of k generated programs passes the unit tests. Pass at 1 measures single-shot accuracy, while pass at 10 shows how often the model can solve it with retries.
+
+Human: How are maths reasoning benchmarks like GSM8K scored?
+Tiny Brain: The model's final numeric answer is extracted and compared exactly with the reference. Only the final answer counts, so a lucky guess passes and a right method with an arithmetic slip fails.
+
+Human: Why are human preference arenas used to rank chat models?
+Tiny Brain: Users compare two anonymous model answers to the same prompt and vote, and votes are turned into Elo-style ratings. This reflects real usefulness better than fixed tests but can favour style and length.
+
+Human: How should I evaluate an LLM for my own application?
+Tiny Brain: Build a small test set of real prompts with expected answers or grading rules, then score models automatically and by hand. Public leaderboards are a starting point but rarely match your domain.
+
+Human: What does calibration mean for an LLM's confidence?
+Tiny Brain: A calibrated model that says it is 80 percent sure should be right about 80 percent of the time. Base models are often well calibrated on multiple choice, while RLHF tends to make them overconfident.
+
+Human: What does FID measure for image generators?
+Tiny Brain: FID compares the mean and covariance of Inception network features for real and generated images. Lower is better, and it captures both image quality and diversity.
+
+Human: What is a needle in a haystack test for long context models?
+Tiny Brain: A specific fact is hidden at different depths inside a long filler document, and the model is asked to retrieve it. It checks whether the model can actually use its full context window, though passing it does not prove deeper long range reasoning.
+
+Human: What is chain of thought prompting and why does it help?
+Tiny Brain: Asking the model to write intermediate reasoning steps before the final answer gives it more computation per problem and lets it break tasks down. It helps most on maths, logic and multi-step questions.
+
+Human: What is self-consistency decoding?
+Tiny Brain: Sample several chain of thought answers at a moderate temperature and choose the final answer that appears most often. Majority voting usually beats a single greedy reasoning path.
+
+Human: What is test time compute scaling for reasoning models?
+Tiny Brain: Instead of only making models bigger, you let them think longer at inference by generating long reasoning chains, many samples, or search with a verifier. Accuracy on hard maths and code problems often improves steadily with more thinking tokens.
+
+Human: What is in-context learning and why is it surprising?
+Tiny Brain: A large model can learn a new task from a few examples in the prompt without any weight updates. It emerges from pretraining at scale and is linked to mechanisms like induction heads.
+
+Human: How do embeddings from a contrastive text model differ from LLM hidden states?
+Tiny Brain: Contrastive embedding models are trained so that similar texts have close vectors, making cosine similarity meaningful. Raw LLM hidden states are trained for next token prediction, so averaging them gives much weaker similarity search.
+
+Human: How many DataLoader workers should I use?
+Tiny Brain: Start with `num_workers` equal to the number of CPU cores divided by the number of GPUs, often 4 to 8, and increase until GPU utilization stops improving. Too many workers waste RAM and can slow things down through contention.
+
+Human: Why does my DataLoader with workers hang or crash on Windows?
+Tiny Brain: Windows starts worker processes with spawn, which re-imports your script, so the training code must be inside `if __name__ == "__main__":`. Datasets must also be picklable, so avoid lambdas and open file handles in the dataset object.
+
+Human: What does `pin_memory=True` actually speed up?
+Tiny Brain: It puts batches in page-locked CPU memory, which the GPU can copy from directly with DMA. Combined with `tensor.to(device, non_blocking=True)`, the copy can overlap with GPU compute.
+
+Human: What does `persistent_workers=True` do in a DataLoader?
+Tiny Brain: It keeps worker processes alive between epochs instead of creating them again each time. This removes startup delays, which matter when datasets are expensive to initialize or epochs are short.
+
+Human: What is `prefetch_factor` in the PyTorch DataLoader?
+Tiny Brain: It sets how many batches each worker prepares in advance, with a default of 2. Raising it can hide slow data loading spikes at the cost of more memory.
+
+Human: How do I tell whether training is bottlenecked by data loading?
+Tiny Brain: Watch GPU utilization with `nvidia-smi`; if it often drops near 0 percent, the GPU is waiting for data. You can also time a loop that only iterates the DataLoader and compare it with the full training step time.
+
+Human: What does `torch.compile` do to speed up a model?
+Tiny Brain: It captures the Python model into a graph and generates fused, optimized GPU kernels, by default through the Inductor backend. Fusing many small operations cuts memory traffic and launch overhead, often giving 1.3 to 2 times speedups.
+
+Human: Why is the first iteration after `torch.compile` so slow?
+Tiny Brain: Compilation happens lazily on the first call, when graphs are traced and kernels are generated, which can take a minute or more. Later steps reuse the compiled code unless input shapes or code paths change.
+
+Human: What causes graph breaks and recompilation with `torch.compile`?
+Tiny Brain: Graph breaks come from Python features the compiler cannot trace, such as printing tensors, calling `.item()` or unsupported libraries. Recompiles happen when input shapes, dtypes or guarded Python values change, so keep shapes stable or mark them dynamic.
+
+Human: What do the `torch.compile` modes default, reduce-overhead and max-autotune do?
+Tiny Brain: The default mode balances compile time and speed. Reduce-overhead uses CUDA graphs to cut launch costs for small batches, and max-autotune tries many kernel configurations for the best speed but compiles much longer.
+
+Human: How do I use AMP autocast and GradScaler together in a training loop?
+Tiny Brain: Wrap the forward pass and loss in `torch.autocast(device_type="cuda", dtype=torch.float16)`, then call `scaler.scale(loss).backward()`. Next call `scaler.step(optimizer)` and `scaler.update()`, which skip steps with inf gradients and adjust the scale.
+
+Human: Do I need GradScaler when training in bf16?
+Tiny Brain: Usually no, because bf16 has the same exponent range as fp32 and gradients rarely underflow. Use `torch.autocast` with `dtype=torch.bfloat16` and a normal backward and step.
+
+Human: Why should backward not be inside the autocast context?
+Tiny Brain: Autocast should cover only the forward pass and loss computation. The backward pass automatically uses the same dtypes chosen in forward, and wrapping it is unnecessary and not recommended.
+
+Human: How do I clip gradients correctly when using GradScaler?
+Tiny Brain: Call `scaler.unscale_(optimizer)` before `torch.nn.utils.clip_grad_norm_`, so you clip the true gradients rather than the scaled ones. Then call `scaler.step(optimizer)` and `scaler.update()` as usual.
+
+Human: What max norm value is common for gradient clipping?
+Tiny Brain: For transformers, clipping the global gradient norm at 1.0 is a common default. Logging the gradient norm each step helps; frequent clipping or sudden jumps often signal a learning rate that is too high or bad data.
+
+Human: What is the difference between clipping by norm and clipping by value?
+Tiny Brain: `clip_grad_norm_` scales all gradients together so their total norm is under a limit, keeping the update direction the same. `clip_grad_value_` cuts each element separately, which can change the direction and is used less often.
+
+Human: What exactly changes when I call `model.eval()`?
+Tiny Brain: `model.eval()` switches layers like dropout to pass inputs through unchanged and makes batch norm use its running statistics instead of batch statistics. It does not turn off gradient tracking.
+
+Human: Why use both `model.eval()` and `torch.no_grad()` during validation?
+Tiny Brain: `model.eval()` fixes layer behavior for correct predictions, while `torch.no_grad()` stops the autograd graph from being built, saving memory and time. You need both, and must call `model.train()` again before the next training epoch.
+
+Human: What bug happens if I forget `model.train()` after validation?
+Tiny Brain: Dropout stays off and batch norm keeps using running statistics, so the model trains in eval mode. Training may overfit faster and batch norm statistics stop updating.
+
+Human: How do I make a PyTorch experiment reproducible?
+Tiny Brain: Seed Python, NumPy and PyTorch with `random.seed`, `np.random.seed` and `torch.manual_seed`, and seed DataLoader workers through a `generator` and `worker_init_fn`. For GPU determinism also set `torch.backends.cudnn.benchmark = False` and `torch.use_deterministic_algorithms(True)`.
+
+Human: Why do results still differ slightly between runs even with the same seed?
+Tiny Brain: Some GPU kernels, such as atomic adds in scatter or some convolution algorithms, are nondeterministic, and different GPUs or library versions round differently. Small floating point differences then grow over many training steps.
+
+Human: What does `torch.backends.cudnn.benchmark = True` do?
+Tiny Brain: cuDNN tries several convolution algorithms on the first batch and picks the fastest for that input shape. It speeds up CNNs with fixed input sizes but hurts when shapes change often and makes results less deterministic.
+
+Human: How do I debug a NaN loss in PyTorch?
+Tiny Brain: Check the input data for NaN or inf, lower the learning rate, and add gradient clipping. Use `torch.autograd.set_detect_anomaly(True)` to find the first operation producing NaN, and watch for log of zero, division by zero or fp16 overflow.
+
+Human: Why does loss become NaN only after switching to fp16?
+Tiny Brain: Fp16 overflows above about 65504, so large activations or logits become inf and then NaN. Use GradScaler, keep softmax and losses in fp32 through autocast, or switch to bf16.
+
+Human: Why should I use `F.cross_entropy` on logits instead of softmax followed by log?
+Tiny Brain: `F.cross_entropy` combines log softmax and negative log likelihood using the log-sum-exp trick, which is numerically stable. Doing softmax then log can produce log of zero and NaN for very confident predictions.
+
+Human: How do I fix CUDA out of memory during training?
+Tiny Brain: Reduce the batch size and use gradient accumulation, enable mixed precision, and turn on gradient checkpointing. Also shorten sequence length, use a memory-efficient optimizer such as 8 bit Adam, or switch to LoRA.
+
+Human: Why does GPU memory keep growing every iteration until OOM?
+Tiny Brain: Usually you are keeping references to tensors with their autograd graphs, such as appending `loss` to a list instead of `loss.item()`. Each stored graph holds activations from that step, so memory grows until it runs out.
+
+Human: Does `torch.cuda.empty_cache()` fix out of memory errors?
+Tiny Brain: Rarely, because it only returns cached but unused blocks to the driver and does not free tensors you still reference. It helps when other processes need the memory, not when your own tensors are too large.
+
+Human: What does `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` help with?
+Tiny Brain: It lets the caching allocator grow memory segments instead of keeping many fixed blocks, which reduces fragmentation. It can fix OOM errors that appear even when total free memory looks large enough.
+
+Human: How can I find which part of my model uses the most GPU memory?
+Tiny Brain: Print `torch.cuda.memory_allocated()` and `torch.cuda.max_memory_allocated()` around sections of the step. For detail, use `torch.cuda.memory._record_memory_history()` with the memory snapshot viewer or the PyTorch profiler with memory tracking.
+
+Human: Why does validation run out of memory when training does not?
+Tiny Brain: Validation code often forgets `torch.no_grad()`, so it builds autograd graphs, or it uses a larger batch size or longer sequences. Collecting all predictions on GPU instead of moving them to CPU also fills memory.
+
+Human: What does `optimizer.zero_grad(set_to_none=True)` save?
+Tiny Brain: It sets gradients to None instead of filling them with zeros, which skips a memory write and lets the first backward allocate fresh gradients. It is now the default in recent PyTorch versions.
+
+Human: What is the difference between `torch.no_grad()` and `torch.inference_mode()` for serving?
+Tiny Brain: Both disable gradient tracking, but `torch.inference_mode()` also skips version counting and view tracking, so it is slightly faster. Tensors created in it cannot be used later in autograd.
+
+Human: What does `torch.backends.cuda.matmul.allow_tf32 = True` change?
+Tiny Brain: It lets fp32 matrix multiplies on Ampere and newer GPUs use TF32 tensor cores with a 10 bit mantissa. This gives large speedups with accuracy that is fine for most deep learning, and `torch.set_float32_matmul_precision("high")` does the same.
+
+Human: How do I use `torch.nn.functional.scaled_dot_product_attention` efficiently?
+Tiny Brain: Pass query, key and value tensors shaped (batch, heads, seq, head_dim) and set `is_causal=True` for decoders. PyTorch then picks a FlashAttention or memory-efficient kernel automatically when dtype and shapes allow.
+
+Human: Why does `loss.backward()` complain about trying to backward through the graph a second time?
+Tiny Brain: After backward, PyTorch frees the intermediate values of the graph to save memory. If you reuse part of an old graph, for example a hidden state carried between batches, call `.detach()` on it or pass `retain_graph=True` only if you truly need it.
+
+Human: How do I freeze part of a model for fine-tuning in PyTorch?
+Tiny Brain: Set `param.requires_grad = False` for the frozen parameters and pass only trainable ones to the optimizer. Freezing saves gradient and optimizer memory for those weights.
+
+Human: How should I save a checkpoint so training can resume exactly?
+Tiny Brain: Save the `state_dict` of the model, optimizer, learning rate scheduler and GradScaler, plus the epoch, step and random number generator states. Saving only model weights loses optimizer momentum, so resumed training behaves differently.
+
+Human: Why does `model.to(device)` placement order matter for the optimizer?
+Tiny Brain: Create the optimizer after moving the model to the GPU, so it references the GPU parameters. When loading an optimizer checkpoint, use `map_location` so its state tensors land on the right device.
+
+Human: What is a quick sanity check before starting a long training run?
+Tiny Brain: Try to overfit a single small batch; the loss should drop close to zero within a few hundred steps. If it cannot, there is a bug in the model, loss, labels or optimizer setup.
+
+Human: What should the initial loss be for a classifier with K classes?
+Tiny Brain: With random initialization the predictions are near uniform, so the starting cross entropy should be about ln(K). For 10 classes that is about 2.3, and for a 32k token vocab about 10.4.
+
+Human: How does DistributedDataParallel synchronize gradients?
+Tiny Brain: Each GPU runs its own process on a different data shard, and during backward DDP all-reduces gradients in buckets so every replica gets the averaged gradient. Communication overlaps with the rest of backward, so scaling is efficient.
+
+Human: Why do I need a DistributedSampler and `set_epoch` in DDP training?
+Tiny Brain: `DistributedSampler` gives each process a different slice of the dataset so GPUs do not train on the same samples. Calling `sampler.set_epoch(epoch)` each epoch changes the shuffle, otherwise every epoch uses the same order.
+
+Human: When should I use SyncBatchNorm?
+Tiny Brain: Use it in multi-GPU training when the per-GPU batch is small, such as 2 to 8 images in detection or segmentation. It computes batch norm statistics across all GPUs, at the cost of extra communication.
+
+Human: What is the PyTorch profiler useful for?
+Tiny Brain: `torch.profiler` records time spent in CPU and CUDA operations, memory use and data loading, and can export a trace for viewing. It shows whether the bottleneck is kernels, the CPU, data or communication.
+
+Human: Why does `torch.Tensor.view` sometimes fail while `reshape` works?
+Tiny Brain: `view` needs the tensor to be contiguous in memory, which is not true after operations like transpose or permute. `reshape` copies the data when needed, or you can call `.contiguous()` first.
+
+Human: How do I load a large pretrained model without running out of CPU RAM?
+Tiny Brain: Load weights from safetensors files with memory mapping, and create the model on the meta device so it does not allocate random weights first. Libraries can then place each layer directly on the GPU, or across devices, as it loads.
+
+Human: What is the difference between `torch.save` of a whole model and of its state_dict?
+Tiny Brain: Saving the whole model pickles the class and depends on the exact code layout, so it breaks easily after refactoring. Saving the `state_dict` stores only tensors by name, which is the recommended, portable way.
+
+Human: Why is `.item()` inside the training loop a performance problem?
+Tiny Brain: `.item()` copies a value to the CPU and forces Python to wait for all queued GPU work, so the CPU cannot queue ahead. Log losses every N steps instead of every step to keep the GPU busy.
+
+Human: How do I pick a learning rate quickly for a new model?
+Tiny Brain: Run a learning rate range test that increases the rate exponentially over a few hundred steps and plots loss. Choose a value a bit below where loss falls fastest, then confirm with short runs.
