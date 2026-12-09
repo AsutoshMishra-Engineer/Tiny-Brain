@@ -382,6 +382,7 @@ test("worker.js security: AI_LIMITER binding blocks over-limit callers; /keepali
 
 import fs from "node:fs";
 import vm from "node:vm";
+import TinyFormat from "../web/format.js";
 
 test("web/index.html renders all valid links cleanly and removes sources bar", () => {
   const html = fs.readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
@@ -390,6 +391,17 @@ test("web/index.html renders all valid links cleanly and removes sources bar", (
   assert.ok(start > 0 && end > start, "markdown renderer block should exist");
   const ctx = { URL, window: { location: { origin: "https://tiny-brain.working-ai.workers.dev" } } };
   vm.runInNewContext(html.slice(start, end), ctx);
+
+  // Full UI pipeline helper matching renderStoredAnswer (TinyFormat.segment -> renderMarkdownToHTML)
+  const renderFull = (raw) => {
+    const prose = TinyFormat.segment(raw).map((p) => {
+      if (p.type !== "code") return p.value || "";
+      const v = p.value || "";
+      const fence = v.includes("`") ? "``" : "`";
+      return `${fence}${v}${fence}`;
+    }).join("");
+    return ctx.renderMarkdownToHTML(prose);
+  };
 
   // safeHref normalizes domains, allows http/https/mailto, blocks dangerous/relative links
   assert.equal(ctx.safeHref("https://pgportal.gov.in"), "https://pgportal.gov.in/");
@@ -400,17 +412,23 @@ test("web/index.html renders all valid links cleanly and removes sources bar", (
   assert.equal(ctx.safeHref("javascript:alert(1)"), null);
   assert.equal(ctx.safeHref("/relative/path"), null);
 
-  // Markdown links, autolinks, bare URLs, and official domains all become clickable anchors
-  const rendered = ctx.renderMarkdownToHTML(
-    "Visit [CPGRAMS](https://pgportal.gov.in), <https://uidai.gov.in>, cybercrime.gov.in. " +
-    "See https://en.wikipedia.org/wiki/Python_(programming_language) or www.india.gov.in, plus app.py."
+  // Exact real-world failure case: full URL must not be split into https:// + <code>uidai.gov.in</code> + /
+  const uidaiOut = renderFull("You can download your Aadhaar card from the official UIDAI website at https://uidai.gov.in/.");
+  assert.ok(!uidaiOut.includes("code-inline"), uidaiOut);
+  assert.ok(uidaiOut.includes('href="https://uidai.gov.in/" target="_blank" rel="noopener noreferrer" class="tb-link">https://uidai.gov.in/</a>.'), uidaiOut);
+
+  // Markdown links, autolinks, backtick URLs, bare URLs, and official domains all become clickable anchors
+  const rendered = renderFull(
+    "Visit [CPGRAMS](https://pgportal.gov.in/Home), <https://uidai.gov.in>, cybercrime.gov.in, `https://india.gov.in`. " +
+    "See https://en.wikipedia.org/wiki/Python_(programming_language) or www.incometax.gov.in, plus app.py."
   );
-  assert.ok(rendered.includes('href="https://pgportal.gov.in/" target="_blank" rel="noopener noreferrer" class="tb-link">CPGRAMS</a>'));
+  assert.ok(rendered.includes('href="https://pgportal.gov.in/Home" target="_blank" rel="noopener noreferrer" class="tb-link">CPGRAMS</a>'));
   assert.ok(rendered.includes('href="https://uidai.gov.in/" target="_blank" rel="noopener noreferrer" class="tb-link">https://uidai.gov.in</a>'));
-  assert.ok(rendered.includes('href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" class="tb-link">cybercrime.gov.in</a>.'));
+  assert.ok(rendered.includes('href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" class="tb-link">cybercrime.gov.in</a>,'));
+  assert.ok(rendered.includes('href="https://india.gov.in/" target="_blank" rel="noopener noreferrer" class="tb-link">https://india.gov.in</a>.'));
   assert.ok(rendered.includes('href="https://en.wikipedia.org/wiki/Python_(programming_language)"'));
-  assert.ok(rendered.includes('href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer" class="tb-link">www.india.gov.in</a>,'));
-  // Plain source filenames are NOT wrapped as links
+  assert.ok(rendered.includes('href="https://www.incometax.gov.in/" target="_blank" rel="noopener noreferrer" class="tb-link">www.incometax.gov.in</a>,'));
+  // Plain code filenames stay code, not clickable links
   assert.ok(!rendered.includes('href="https://app.py"'));
   // Sources pill bar is gone
   assert.ok(!html.includes('wrap.className = "tb-sources"'));

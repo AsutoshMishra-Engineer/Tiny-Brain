@@ -582,7 +582,7 @@
   </div>
 
   <!-- Bump ?v= whenever format.js changes so browsers do not keep an old cached copy. -->
-  <script src="/format.js?v=3"></script>
+  <script src="/format.js?v=4"></script>
   <!-- File naming and PDF / Word / Excel export (window.TinyFiles). -->
   <script src="/files.js?v=1"></script>
   <script>
@@ -824,9 +824,14 @@
 
       const formatInline = (raw) => {
         const slots = [];
+        const BACKTICK_URL_RE = /^(?:https?:\/\/|www\.|[a-zA-Z0-9-]{2,}(?:\.[a-zA-Z0-9-]+)*\.(?:gov\.in|nic\.in|ac\.in|edu\.in|org\.in|res\.in|co\.in|gov|edu|org)(?:\/|$|\?|#))\S*$/i;
         const holdCode = (inner) => {
+          const trimmed = String(inner || "").trim();
+          const href = BACKTICK_URL_RE.test(trimmed) ? safeHref(trimmed) : null;
           const id = `\x00TBC${slots.length}\x00`;
-          slots.push(`<code class="code-inline">${escapeHTML(inner)}</code>`);
+          slots.push(href
+            ? `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer" class="tb-link">${escapeHTML(trimmed)}</a>`
+            : `<code class="code-inline">${escapeHTML(inner)}</code>`);
           return id;
         };
         let s = String(raw || "")

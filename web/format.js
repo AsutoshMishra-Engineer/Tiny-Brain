@@ -171,13 +171,37 @@
     return null;                                                          // e.g. "e.g", "node.js" style words
   }
 
+  // Links and URLs in prose must stay plain text so the Markdown renderer can make them clickable.
+  const URL_GUARD_RES = [
+    /\[[^\]]+\]\((?:[^()\s]|\([^()\s]*\))+\)/g,
+    /<(?:https?:\/\/|mailto:)[^\s<>]+>/gi,
+    /https?:\/\/(?:[^\s<>()\[\]]|\([^\s<>()]*\))+/gi,
+    /(?:^|(?<=[\s(>\[|*]))(?:www\.[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+|[a-zA-Z0-9-]{2,}(?:\.[a-zA-Z0-9-]+)*\.(?:gov\.in|nic\.in|ac\.in|edu\.in|org\.in|res\.in|co\.in|gov|edu|org)(?=\b|[\/:?#]))(?:[^\s<>()\[\]]|\([^\s<>()]*\))*/gi,
+  ];
+
+  function findUrlRanges(text) {
+    const ranges = [];
+    for (const re of URL_GUARD_RES) {
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(text))) ranges.push([m.index, m.index + m[0].length]);
+    }
+    return ranges;
+  }
+
+  function overlapsUrl(ranges, start, end) {
+    return ranges.some(([a, b]) => start < b && end > a);
+  }
+
   // Find all code spans in prose, preferring longer and earlier spans.
   function findSpans(text) {
+    const urlRanges = findUrlRanges(text);
     const spans = [];
-    // Commands start at a word boundary.
+    // Commands start at a word boundary outside protected links/URLs.
     const wordStart = /(?:^|(?<=[\s(]))[A-Za-z.][\w.\\/-]*/g;
     let m;
     while ((m = wordStart.exec(text))) {
+      if (overlapsUrl(urlRanges, m.index, m.index + 1)) continue;
       const c = readCommand(text, m.index);
       if (c) spans.push(c);
     }
@@ -185,6 +209,7 @@
       p.re.lastIndex = 0;
       while ((m = p.re.exec(text))) {
         let value = m[0].replace(/[\s,;:]+$/, "");
+        if (overlapsUrl(urlRanges, m.index, m.index + value.length)) continue;
         let info = { runnable: !!p.runnable };
         if (p.call) { info = acceptCall(value); if (!info) continue; }
         if (p.dotted) { info = acceptDotted(value); if (!info) continue; }
@@ -193,7 +218,11 @@
     }
     // File names that the dotted pattern does not cover (package-lock.json, app.py).
     const fileRe = /\b[a-z0-9_][\w-]*(?:\.[\w-]+)*\.(?:py|js|mjs|ts|json|txt|csv|ya?ml|toml|md|sh|log|proto|pt|svg|sql|lock|bat|ps1)\b/g;
-    while ((m = fileRe.exec(text))) spans.push({ start: m.index, end: m.index + m[0].length, runnable: false });
+    while ((m = fileRe.exec(text))) {
+      if (!overlapsUrl(urlRanges, m.index, m.index + m[0].length)) {
+        spans.push({ start: m.index, end: m.index + m[0].length, runnable: false });
+      }
+    }
 
     spans.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
     const merged = [];
