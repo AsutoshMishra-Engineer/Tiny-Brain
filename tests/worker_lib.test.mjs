@@ -590,10 +590,12 @@ test("zero-dependency live freshness: Wikipedia infobox parser + Google News RSS
       }
       return new Response(JSON.stringify({ query: { search: [{ title: "Chief Minister of Odisha" }] } }));
     };
+    let seenUser = "";
     const env = {
       AI: {
         run: async (_model, input) => {
           seenSys = input.messages[0].content;
+          seenUser = input.messages[input.messages.length - 1].content;
           return { response: "Mohan Charan Majhi has served as CM of Odisha since 12 June 2024." };
         },
       },
@@ -606,6 +608,14 @@ test("zero-dependency live freshness: Wikipedia infobox parser + Google News RSS
     }), env);
     assert.equal(res.status, 200);
     assert.ok(seenSys.includes("INFOBOX FACTS: Incumbent: Mohan Charan Majhi (since 12 June 2024)"), seenSys);
+    assert.ok(seenUser.includes("Incumbent: Mohan Charan Majhi (since 12 June 2024)"), seenUser);
+
+    const newsRes = await worker.fetch(new Request("https://tiny-brain.working-ai.workers.dev/ai-fallback", {
+      method: "POST",
+      headers: { Origin: "https://tiny-brain.working-ai.workers.dev", "CF-Connecting-IP": "10.9.9.92" },
+      body: JSON.stringify({ prompt: "what is the latest news in india today" }),
+    }), env);
+    assert.equal(newsRes.status, 200);
     assert.ok(seenSys.includes("LIVE NEWS HEADLINES") && seenSys.includes("Odisha Cabinet Clears New Scheme"), seenSys);
   } finally {
     globalThis.fetch = prevFetch;

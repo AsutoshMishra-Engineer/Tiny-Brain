@@ -397,10 +397,11 @@ async function handleAIFallback(request, env) {
     const pronounFollowUp = !standalone && /\b(?:it|its|this|that|them|they|these|those)\b/i.test(cleanPrompt);
     const scope = countryScope(cleanPrompt);
     const needLookup = !codingAsk && !isGreeting && !pronounFollowUp && cleanPrompt.length >= 6;
-    const wantNews = needLookup && isFreshnessQuery(cleanPrompt);
+    const wantFreshWiki = needLookup && isFreshnessQuery(cleanPrompt);
+    const wantNews = needLookup && (/\b(?:news|headlines?|breaking|today(?:'s)?|latest|recent|recently|this\s+(?:week|month|year)|nowadays|who\s+won|winner|election\s+results?|score|match)\b/i.test(cleanPrompt));
     const broadNewsOnly = wantNews && /\b(?:news|headlines?|breaking)\b/i.test(cleanPrompt) && !buildNewsSearchQuery(cleanPrompt);
     const [wikiCtx, newsCtx] = await Promise.all([
-      (needLookup && !broadNewsOnly) ? fetchWikipediaContexts(cleanPrompt, wantNews) : Promise.resolve([]),
+      (needLookup && !broadNewsOnly) ? fetchWikipediaContexts(cleanPrompt, wantFreshWiki) : Promise.resolve([]),
       wantNews ? fetchLiveNewsContexts(cleanPrompt, scope) : Promise.resolve([]),
     ]);
     const todayIST = new Intl.DateTimeFormat("en-IN", {
@@ -452,11 +453,18 @@ async function handleAIFallback(request, env) {
     let completion = "";
     let modelUsed = codingAsk ? "qwen2.5-coder-32b" : "llama-3.3-70b";
 
+    const infoboxNotes = wikiCtx
+      .filter((c) => typeof c.extract === "string" && c.extract.startsWith("INFOBOX FACTS:"))
+      .map((c) => `${c.title} -> ${c.extract.split(".")[0].replace(/^INFOBOX FACTS:\s*/, "")}`);
+    const userPromptForAI = infoboxNotes.length
+      ? `${cleanPrompt}\n\n[Live verified record as of ${todayIST}: ${infoboxNotes.join(" | ")}. State this current holder directly as settled fact; pre-2024 holders are former.]`
+      : cleanPrompt;
+
     const payload = {
       messages: [
         { role: "system", content: systemPrompt },
         ...priorTurns,
-        { role: "user", content: cleanPrompt },
+        { role: "user", content: userPromptForAI },
       ],
       max_tokens: 2800,
       temperature: pickTemperature(codingAsk),
