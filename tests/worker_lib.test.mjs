@@ -585,7 +585,7 @@ test("zero-dependency live freshness: Wikipedia infobox parser + Google News RSS
           extract: "The Chief Minister of Odisha is the head of government of Odisha.",
         }), { status: 200, headers: { "Content-Type": "application/json" } });
       }
-      if (u.includes("news.google.com/rss")) {
+      if (u.includes("news.google.com/rss") || u.includes("thehindu.com") || u.includes("bbci.co.uk") || u.includes("timesofindia")) {
         return new Response(rssXml, { status: 200, headers: { "Content-Type": "application/rss+xml" } });
       }
       return new Response(JSON.stringify({ query: { search: [{ title: "Chief Minister of Odisha" }] } }));
