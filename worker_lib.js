@@ -371,6 +371,6 @@ export function cleanEdgeCompletion(text) {
 
   // 7. Tidy whitespace.
   out = out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-  if (out && /^[a-z]/.test(out)) out = out[0].toUpperCase() + out.slice(1);
+  if (out && /^[a-z]/.test(out) && !/^https?:\/\//i.test(out)) out = out[0].toUpperCase() + out.slice(1);
   return out;
 }

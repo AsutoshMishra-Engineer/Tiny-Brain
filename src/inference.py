@@ -56,6 +56,25 @@ from src.tokenizer import Tokenizer
 CODE_REQUEST = re.compile(r"\b(?:code|coding\s+in|program|programs|script|python|javascript|java|cpp|"
                           r"implement|sketch)\b|\bc\+\+", re.I)  # "c++" ends in "+", so \b cannot follow it
 
+_LINK_REQUEST_RE = re.compile(r"\b(?:website|web\s*site|portal|url|links?)\b", re.I)
+_ANSWER_URL_RE = re.compile(
+    r"https?://|\bwww\.[a-z0-9-]+|\b[a-z0-9-]{2,}\.(?:gov\.in|nic\.in|ac\.in|edu\.in|org\.in|res\.in|co\.in|com|org|edu|gov|net)\b",
+    re.I,
+)
+
+
+def _is_link_request(query: str) -> bool:
+    """True when the user is explicitly asking for a website/portal/URL link (excluding DSA linked lists)."""
+    q = (query or "").strip()
+    if re.search(r"\blinked[\s-]+lists?\b|\bhyperlink\b", q, re.I):
+        return False
+    return bool(_LINK_REQUEST_RE.search(q))
+
+
+def _answer_has_web_link(answer: str) -> bool:
+    """True when a curated answer contains a concrete website domain or URL."""
+    return bool(_ANSWER_URL_RE.search(answer or ""))
+
 STATUS_ANSWER = ("Tiny Brains is online and ready. Ask any question in coding, mathematics, physics, "
                  "chemistry, or system design.")
 
@@ -779,6 +798,10 @@ class Engine:
             match = None if skip_kb else self.knowledge.find(question)
             if match and not curated_answer_fits(follow, match.question, match.answer):
                 match = None  # e.g. "advantages of Docker?" must not get the plain "What is Docker?" answer
+            if match and _is_link_request(question) and not _answer_has_web_link(match.answer):
+                match = None  # e.g. "give me github website link" needs a clickable URL, not a plain definition
+            if match and _is_link_request(question) and "fake" in match.question.lower() and not re.search(r"\b(?:fake|phish\w*|scam|verify|safe|spot|check)\b", question, re.I):
+                match = None  # e.g. "give me ncert website link" must not hit "How can I tell if a website link is fake?"
             if match:
                 yield match.answer
                 lat = round((time.perf_counter() - t0) * 1000, 2)

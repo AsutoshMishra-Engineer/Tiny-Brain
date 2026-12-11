@@ -448,3 +448,36 @@ test("web/index.html bucket sidebar, collapsible toggle, and 5 free chats gate",
   assert.ok(css.includes("body .tb-drawer.tb-collapsed"));
   assert.ok(!css.includes("#history-btn, #history-close"));
 });
+
+test("web/index.html links .com/.net/docs/colon URLs without nesting <a> tags and preserves lowercase https://", () => {
+  const html = fs.readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+  const start = html.indexOf("function escapeHTML(");
+  const end = html.indexOf("// ---------- File artifacts");
+  const ctx = { URL, window: { location: { origin: "https://tiny-brain.working-ai.workers.dev" } } };
+  vm.runInNewContext(html.slice(start, end), ctx);
+
+  const renderFull = (raw) => {
+    const prose = TinyFormat.segment(raw).map((p) => {
+      if (p.type !== "code") return p.value || "";
+      const v = p.value || "";
+      const fence = v.includes("`") ? "``" : "`";
+      return `${fence}${v}${fence}`;
+    }).join("");
+    return ctx.renderMarkdownToHTML(prose);
+  };
+
+  // Bare .com, .org, colon-prefixed URL, and backticked .com domain all link cleanly
+  const out = renderFull(
+    "Visit github.com, `docs.python.org/3/`, Website:https://india.gov.in, and " +
+    "[Official https://uidai.gov.in Portal](https://uidai.gov.in/)."
+  );
+  assert.ok(out.includes('href="https://github.com/" target="_blank" rel="noopener noreferrer" class="tb-link">github.com</a>,'), out);
+  assert.ok(out.includes('href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer" class="tb-link">docs.python.org/3/</a>,'), out);
+  assert.ok(out.includes('Website:<a href="https://india.gov.in/" target="_blank" rel="noopener noreferrer" class="tb-link">https://india.gov.in</a>,'), out);
+  // Zero nested <a> tags inside [label](url) even when label itself contains a URL
+  assert.equal((out.match(/<a\b/g) || []).length, 4, out);
+  assert.equal((out.match(/<\/a>/g) || []).length, 4, out);
+
+  // cleanEdgeCompletion keeps leading https:// lowercase
+  assert.equal(cleanEdgeCompletion("https://docs.python.org/3/"), "https://docs.python.org/3/");
+});

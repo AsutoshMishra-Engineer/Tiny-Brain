@@ -496,3 +496,15 @@ def test_engine_wait_is_bounded(monkeypatch):
     with pytest.raises(HTTPException) as exc:
         app_module._get_engine()
     assert exc.value.status_code == 503
+
+
+def test_website_link_queries_need_real_url(client):
+    # Queries explicitly asking for a website/portal link must not return a plain text definition or fake-link article.
+    for prompt in ("give me github website link", "give me ncert website link"):
+        r = client.post("/generate", json={"prompt": prompt})
+        assert r.status_code == 200
+        assert r.json()["source"] == "fallback", (prompt, r.json())
+    # Phishing/fake-link education queries still resolve cleanly from the knowledge base.
+    r_fake = client.post("/generate", json={"prompt": "How can I tell if a website link is fake?"})
+    assert r_fake.status_code == 200
+    assert r_fake.json()["source"] == "knowledge"

@@ -340,7 +340,7 @@
     .tb-auth-msg.ok { color: var(--color-primary); background: var(--color-muted-surface); }
   </style>
   <!-- Master theme (docs/DESIGN.md). Bump ?v= when theme.css changes. -->
-  <link rel="stylesheet" href="/theme.css?v=9">
+  <link rel="stylesheet" href="/theme.css?v=10">
 </head>
 <body class="tb-app h-screen flex flex-col overflow-hidden selection:bg-[var(--color-tertiary)]/20 selection:text-[var(--color-primary)]">
   
@@ -582,7 +582,7 @@
   </div>
 
   <!-- Bump ?v= whenever format.js changes so browsers do not keep an old cached copy. -->
-  <script src="/format.js?v=4"></script>
+  <script src="/format.js?v=5"></script>
   <!-- File naming and PDF / Word / Excel export (window.TinyFiles). -->
   <script src="/files.js?v=1"></script>
   <script>
@@ -823,9 +823,10 @@
         quoteBuf = [];
       };
 
-      const formatInline = (raw) => {
+      const formatInline = (raw, allowBareLinks = true) => {
         const slots = [];
-        const BACKTICK_URL_RE = /^(?:https?:\/\/|www\.|[a-zA-Z0-9-]{2,}(?:\.[a-zA-Z0-9-]+)*\.(?:gov\.in|nic\.in|ac\.in|edu\.in|org\.in|res\.in|co\.in|gov|edu|org)(?:\/|$|\?|#))\S*$/i;
+        const WEB_HOST_RE = `(?:www\\.[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)+|[a-zA-Z0-9-]{2,}(?:\\.[a-zA-Z0-9-]+)*\\.(?:gov\\.in|nic\\.in|ac\\.in|edu\\.in|org\\.in|res\\.in|co\\.in|com|org|edu|gov|net|info|mil)|[a-zA-Z0-9-]+\\.(?:github\\.io|gitlab\\.io|pages\\.dev|workers\\.dev|onrender\\.com|vercel\\.app|netlify\\.app))`;
+        const BACKTICK_URL_RE = new RegExp(`^(?:https?:\\/\\/\\S+|${WEB_HOST_RE}(?:[\\/:?#]\\S*)?)$`, "i");
         const holdCode = (inner) => {
           const trimmed = String(inner || "").trim();
           const href = BACKTICK_URL_RE.test(trimmed) ? safeHref(trimmed) : null;
@@ -840,17 +841,25 @@
           .replace(/`([^`\n]+)`/g, (_, code) => holdCode(code));
         s = escapeHTML(s);
         // Safe Markdown links, angle-bracket autolinks, and bare URLs / official portals.
-        // Finished <a ...> and </a> tags live in slots so emphasis rules below cannot mangle URLs.
+        // Finished <a ...>...</a> links stay in slots so emphasis rules or bare-URL matching cannot nest/split them.
         const holdTag = (html) => {
           const id = `\x00TBC${slots.length}\x00`;
           slots.push(html);
           return id;
         };
+        const formatEmphasis = (text) => text
+          .replace(/(^|[^\w=])==(?=\S)([^=\n]+?)(?<=\S)==(?![\w=])/g, '$1<mark class="tb-mark">$2</mark>')
+          .replace(/\*\*(.+?)\*\*/g, '<strong class="tb-strong">$1</strong>')
+          .replace(/~~(.+?)~~/g, '<del class="opacity-75">$1</del>')
+          .replace(/(^|[^\w*])\*([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>');
         const makeLink = (rawUrl, labelHtml, protectLabel = false) => {
           const href = safeHref(String(rawUrl || "").replace(/&amp;/g, "&"));
           if (!href) return labelHtml;
-          const body = protectLabel ? holdTag(labelHtml) : labelHtml;
-          return holdTag(`<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer" class="tb-link">`) + body + holdTag("</a>");
+          if (protectLabel || /https?:\/\/|www\.|\x00TBC/i.test(labelHtml)) {
+            const cleanLabel = labelHtml.replace(/\x00TBC(\d+)\x00/g, (_, idx) => slots[Number(idx)] || "").replace(/<\/?a\b[^>]*>/gi, "");
+            return holdTag(`<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer" class="tb-link">${formatEmphasis(cleanLabel)}</a>`);
+          }
+          return holdTag(`<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer" class="tb-link">`) + labelHtml + holdTag("</a>");
         };
         const splitUrlTail = (rawUrl) => {
           let url = rawUrl;
@@ -883,21 +892,15 @@
         };
         s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (m, label, url) => makeLink(url, label));
         s = s.replace(/&lt;((?:https?:\/\/|mailto:)[^\s&<>]+(?:&amp;[^\s&<>]+)*)&gt;/gi, (m, url) => makeLink(url, url, true));
-        s = s.replace(
-          /(^|[\s(>\[|*]|&quot;|&#39;|&lt;)((?:https?:\/\/|www\.|[a-zA-Z0-9-]{2,}(?:\.[a-zA-Z0-9-]+)*\.(?:gov\.in|nic\.in|ac\.in|edu\.in|org\.in|res\.in|co\.in|gov|edu|org)(?=\b|[\/:?#]))(?:[^\s<>()\[\]]|\([^\s<>()]*\))*)/gi,
-          (m, lead, candidate) => {
+        if (allowBareLinks) {
+          const bareUrlRe = new RegExp(`(^|[\\s(>\\[|*:]|&quot;|&#39;|&lt;)((?:https?:\\/\\/|${WEB_HOST_RE}(?=\\b|[\\/:?#]))(?:[^\\s<>()\\[\\]]|\\([^\\s<>()]*\\))*)`, "gi");
+          s = s.replace(bareUrlRe, (m, lead, candidate) => {
             const [url, tail] = splitUrlTail(candidate);
             if (!url) return m;
             return lead + makeLink(url, url, true) + tail;
-          }
-        );
-        s = s
-          // ==key phrase== -> soft highlighter mark. The markers must not touch a space on the inside
-          // or a letter on the outside, so "a == b" and "x==y" are never turned into highlights.
-          .replace(/(^|[^\w=])==(?=\S)([^=\n]+?)(?<=\S)==(?![\w=])/g, '$1<mark class="tb-mark">$2</mark>')
-          .replace(/\*\*(.+?)\*\*/g, '<strong class="tb-strong">$1</strong>')
-          .replace(/~~(.+?)~~/g, '<del class="opacity-75">$1</del>')
-          .replace(/(^|[^\w*])\*([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>');
+          });
+        }
+        s = formatEmphasis(s);
         return s.replace(/\x00TBC(\d+)\x00/g, (_, idx) => slots[Number(idx)] || "");
       };
 

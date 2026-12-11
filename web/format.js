@@ -176,7 +176,7 @@
     /\[[^\]]+\]\((?:[^()\s]|\([^()\s]*\))+\)/g,
     /<(?:https?:\/\/|mailto:)[^\s<>]+>/gi,
     /https?:\/\/(?:[^\s<>()\[\]]|\([^\s<>()]*\))+/gi,
-    /(?:^|(?<=[\s(>\[|*]))(?:www\.[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+|[a-zA-Z0-9-]{2,}(?:\.[a-zA-Z0-9-]+)*\.(?:gov\.in|nic\.in|ac\.in|edu\.in|org\.in|res\.in|co\.in|gov|edu|org)(?=\b|[\/:?#]))(?:[^\s<>()\[\]]|\([^\s<>()]*\))*/gi,
+    /(?:^|(?<=[\s(>\[|*:]))(?:www\.[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+|[a-zA-Z0-9-]{2,}(?:\.[a-zA-Z0-9-]+)*\.(?:gov\.in|nic\.in|ac\.in|edu\.in|org\.in|res\.in|co\.in|com|org|edu|gov|net|info|mil)|[a-zA-Z0-9-]+\.(?:github\.io|gitlab\.io|pages\.dev|workers\.dev|onrender\.com|vercel\.app|netlify\.app))(?=\b|[\/:?#])(?:[^\s<>()\[\]]|\([^\s<>()]*\))*/gi,
   ];
 
   function findUrlRanges(text) {
