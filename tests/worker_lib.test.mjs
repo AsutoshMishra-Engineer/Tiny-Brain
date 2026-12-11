@@ -537,3 +537,77 @@ test("web/autocorrect.js protects Indian names/countries, fixes typos, and disab
   assert.ok(html.includes("Showing results for"));
   assert.ok(css.includes(".tb-autocorrect-hint") && css.includes(".tb-autocorrect-note"));
 });
+
+test("zero-dependency live freshness: Wikipedia infobox parser + Google News RSS parser + worker RAG", async () => {
+  const { isFreshnessQuery, parseWikiInfoboxFacts, parseRssItems, buildNewsSearchQuery } = await import("../worker_lib.js");
+
+  assert.equal(isFreshnessQuery("check the current cm of odisha"), true);
+  assert.equal(isFreshnessQuery("what is the latest news in india today"), true);
+  assert.equal(isFreshnessQuery("Explain binary search recursion"), false);
+
+  const infobox = [
+    "{{Infobox official post",
+    "| incumbent = [[Mohan Charan Majhi]]<ref>{{cite web|url=https://example.org}}</ref>",
+    "| incumbent_since = {{start date|2024|06|12|df=y}}",
+    "| term_length = Five years",
+    "}}",
+  ].join("\n");
+  const facts = parseWikiInfoboxFacts(infobox);
+  assert.ok(facts.includes("Incumbent: Mohan Charan Majhi (since 2024-06-12)"), facts);
+
+  const rssXml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>
+    <item><title><![CDATA[India Budget & Policy Update - The Hindu]]></title><link>https://news.google.com/rss/articles/abc1</link><pubDate>Fri, 11 Dec 2026 06:30:00 GMT</pubDate><source url="https://www.thehindu.com">The Hindu</source></item>
+    <item><title>Odisha Cabinet Clears New Scheme</title><link>https://news.google.com/rss/articles/abc2</link><pubDate>Fri, 11 Dec 2026 05:00:00 GMT</pubDate><source>PTI</source></item>
+  </channel></rss>`;
+  const items = parseRssItems(rssXml, 4);
+  assert.equal(items.length, 2);
+  assert.equal(items[0].title, "India Budget & Policy Update - The Hindu");
+  assert.equal(items[0].source, "The Hindu");
+  assert.equal(items[0].link, "https://news.google.com/rss/articles/abc1");
+  assert.equal(buildNewsSearchQuery("what is the latest news in india today"), "");
+  assert.equal(buildNewsSearchQuery("latest news about odisha cm"), "odisha Chief Minister");
+
+  // End-to-end worker.fetch with mocked MediaWiki infobox + Google News RSS
+  const { default: worker } = await import("../worker.js");
+  const prevFetch = globalThis.fetch;
+  let seenSys = "";
+  try {
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      if (u.includes("prop=revisions")) {
+        return new Response(JSON.stringify({
+          query: { pages: { "123": { revisions: [{ "*": "| incumbent = [[Mohan Charan Majhi]]\n| incumbent_since = 12 June 2024" }] } } },
+        }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (u.includes("api/rest_v1/page/summary/")) {
+        return new Response(JSON.stringify({
+          title: "Chief Minister of Odisha",
+          extract: "The Chief Minister of Odisha is the head of government of Odisha.",
+        }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (u.includes("news.google.com/rss")) {
+        return new Response(rssXml, { status: 200, headers: { "Content-Type": "application/rss+xml" } });
+      }
+      return new Response(JSON.stringify({ query: { search: [{ title: "Chief Minister of Odisha" }] } }));
+    };
+    const env = {
+      AI: {
+        run: async (_model, input) => {
+          seenSys = input.messages[0].content;
+          return { response: "Mohan Charan Majhi has served as CM of Odisha since 12 June 2024." };
+        },
+      },
+      ASSETS: { fetch: async () => new Response("asset") },
+    };
+    const res = await worker.fetch(new Request("https://tiny-brain.working-ai.workers.dev/ai-fallback", {
+      method: "POST",
+      headers: { Origin: "https://tiny-brain.working-ai.workers.dev", "CF-Connecting-IP": "10.9.9.91" },
+      body: JSON.stringify({ prompt: "check the current cm of odisha" }),
+    }), env);
+    assert.equal(res.status, 200);
+    assert.ok(seenSys.includes("INFOBOX FACTS: Incumbent: Mohan Charan Majhi (since 12 June 2024)"), seenSys);
+    assert.ok(seenSys.includes("LIVE NEWS HEADLINES") && seenSys.includes("Odisha Cabinet Clears New Scheme"), seenSys);
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
+});

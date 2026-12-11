@@ -528,3 +528,19 @@ def test_corrected_prompt_is_absent_for_math_and_names(client):
 def test_stream_done_event_carries_corrected_prompt(client):
     final = _sse_events(client.post("/stream", json={"prompt": "what is adhar"}).text)[-1]
     assert final["done"] is True and final["corrected_prompt"] == "what is aadhaar"
+
+
+def test_live_freshness_queries_bypass_static_kb(client):
+    for prompt in (
+        "check the current cm of odisha",
+        "who is the current pm of india",
+        "current president of india",
+        "what is the latest news in india today",
+    ):
+        r = client.post("/generate", json={"prompt": prompt})
+        assert r.status_code == 200
+        assert r.json()["source"] == "fallback", (prompt, r.json())
+    # Historical / static facts still resolve from the knowledge base cleanly.
+    r_hist = client.post("/generate", json={"prompt": "Who was the first Prime Minister of India?"})
+    assert r_hist.status_code == 200
+    assert r_hist.json()["source"] == "knowledge"

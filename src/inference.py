@@ -76,6 +76,18 @@ def _answer_has_web_link(answer: str) -> bool:
     """True when a curated answer contains a concrete website domain or URL."""
     return bool(_ANSWER_URL_RE.search(answer or ""))
 
+
+_FRESHNESS_REQUEST_RE = re.compile(
+    r"\b(?:latest\s+news|today'?s?\s+(?:news|headlines?)|breaking\s+news|current\s+(?:news|headlines?)|"
+    r"(?:current|present|incumbent)\s+(?:pm|cm|president|prime\s+minister|chief\s+minister|governor|cji|chief\s+justice|minister))\b",
+    re.I,
+)
+
+
+def _is_live_freshness_request(query: str) -> bool:
+    """True for explicit live news or current-officeholder queries so stale static facts are skipped."""
+    return bool(_FRESHNESS_REQUEST_RE.search(query or ""))
+
 STATUS_ANSWER = ("Tiny Brains is online and ready. Ask any question in coding, mathematics, physics, "
                  "chemistry, or system design.")
 
@@ -818,6 +830,8 @@ class Engine:
                 match = None  # e.g. "give me github website link" needs a clickable URL, not a plain definition
             if match and _is_link_request(question) and "fake" in match.question.lower() and not re.search(r"\b(?:fake|phish\w*|scam|verify|safe|spot|check)\b", question, re.I):
                 match = None  # e.g. "give me ncert website link" must not hit "How can I tell if a website link is fake?"
+            if match and _is_live_freshness_request(question):
+                match = None  # e.g. "current pm of india" or "latest news" routes to live Edge RAG
             if match:
                 yield match.answer
                 lat = round((time.perf_counter() - t0) * 1000, 2)

@@ -431,3 +431,131 @@ export function cleanEdgeCompletion(text) {
   if (out && /^[a-z]/.test(out) && !/^https?:\/\//i.test(out)) out = out[0].toUpperCase() + out.slice(1);
   return out;
 }
+
+// ---------------------------------------------------------------- live Infobox & News RSS (0 API keys)
+
+const FRESHNESS_RE = /\b(?:today(?:'s)?|latest|news|headlines?|current|currently|breaking|recent|recently|right\s+now|this\s+(?:week|month|year)|nowadays|202[5-9]|203\d|who\s+won|winner|election\s+results?|score|match|budget|price|pm|cm|chief\s+minister|prime\s+minister|president|governor|cji|chief\s+justice|ceo)\b/i;
+
+export function isFreshnessQuery(prompt) {
+  return FRESHNESS_RE.test(String(prompt || ""));
+}
+
+function cleanWikiMarkup(raw) {
+  let s = String(raw || "");
+  s = s.replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<ref\b[^>]*\/>/gi, " ")
+    .replace(/<ref\b[^>]*>[\s\S]*?<\/ref>/gi, " ")
+    .replace(/<br\s*\/?>/gi, ", ")
+    .replace(/<[^>]+>/g, " ");
+  // Unwrap date templates like {{start date|2024|06|12}} or {{birth date and age|1950|9|17}}
+  s = s.replace(/\{\{(?:start|end|birth)[^|{}]*\|(\d{4})\|(\d{1,2})\|(\d{1,2})(?:\|[^{}]*)?\}\}/gi,
+    (_, y, m, d) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`);
+  // Unwrap display wrappers {{nowrap|X}}, {{nobold|X}}, {{small|X}}, {{ubl|A|B}}
+  for (let i = 0; i < 3; i++) {
+    s = s.replace(/\{\{(?:nowrap|nobold|small|big|ubl|unbulleted list|plainlist|flatlist|hlist)\|([^{}]+)\}\}/gi,
+      (_, inner) => inner.replace(/\|/g, ", "));
+  }
+  s = s.replace(/\{\{[^{}]*\}\}/g, " ")
+    .replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, "$1")
+    .replace(/''+/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*,\s*,+/g, ", ")
+    .replace(/^[,\s]+|[,\s]+$/g, "")
+    .trim();
+  return s;
+}
+
+const INFOBOX_LABELS = [
+  ["incumbent", "Incumbent"],
+  ["officeholder", "Officeholder"],
+  ["leader_name", "Leader"],
+  ["leader_name1", "Leader"],
+  ["prime_minister", "Prime Minister"],
+  ["president", "President"],
+  ["chief_minister", "Chief Minister"],
+  ["governor", "Governor"],
+  ["ceo", "CEO"],
+  ["chairman", "Chairman"],
+  ["latest_release_version", "Latest release"],
+  ["capital", "Capital"],
+];
+
+/** Extracts high-signal current facts ("Incumbent: Mohan Charan Majhi (since 12 June 2024)") from Wikipedia section=0 wikitext. */
+export function parseWikiInfoboxFacts(wikitext) {
+  const src = String(wikitext || "");
+  if (!src) return "";
+  const map = new Map();
+  for (const line of src.split(/\r?\n/)) {
+    const m = line.match(/^\s*\|\s*([a-z0-9_]+)\s*=\s*(.+)$/i);
+    if (!m) continue;
+    const key = m[1].toLowerCase();
+    const val = cleanWikiMarkup(m[2]);
+    if (val) map.set(key, val);
+  }
+  const facts = [];
+  const since = map.get("incumbent_since") || map.get("term_start") || map.get("officeholder_since") || "";
+  for (const [key, label] of INFOBOX_LABELS) {
+    const val = map.get(key);
+    if (!val) continue;
+    if ((key === "incumbent" || key === "officeholder") && since) {
+      facts.push(`${label}: ${val} (since ${since})`);
+    } else {
+      facts.push(`${label}: ${val}`);
+    }
+  }
+  return facts.slice(0, 4).join("; ");
+}
+
+function decodeXmlEntities(str) {
+  return String(str || "")
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Parses standard RSS 2.0 <item> entries cleanly without any external XML package. */
+export function parseRssItems(xml, max = 6) {
+  const src = String(xml || "");
+  if (!src) return [];
+  const out = [];
+  for (const m of src.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)) {
+    if (out.length >= max) break;
+    const block = m[1];
+    const titleRaw = (block.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "";
+    const linkRaw = (block.match(/<link\b[^>]*>([\s\S]*?)<\/link>/i) || [])[1] || "";
+    const dateRaw = (block.match(/<pubDate\b[^>]*>([\s\S]*?)<\/pubDate>/i) || [])[1] || "";
+    const sourceRaw = (block.match(/<source\b[^>]*>([\s\S]*?)<\/source>/i) || [])[1] || "";
+    const title = decodeXmlEntities(titleRaw).slice(0, 180);
+    const link = decodeXmlEntities(linkRaw);
+    const pubDate = decodeXmlEntities(dateRaw).slice(0, 40);
+    const source = decodeXmlEntities(sourceRaw).slice(0, 60);
+    if (title) out.push({ title, link, pubDate, source });
+  }
+  return out;
+}
+
+/** Extracts a concise topic query for Google News RSS search, or "" for broad top headlines. */
+export function buildNewsSearchQuery(prompt) {
+  const cleaned = cleanWikiSearchTerm(prompt)
+    .replace(/\b(?:today(?:'s)?|latest|breaking|current|currently|recent|news|headlines?|updates?|right\s+now|please|in\s+india|of\s+india|the|a|an|about|on|for|of)\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!cleaned || cleaned.length < 3) return "";
+  return expandAcronymsForSearch(cleaned);
+}
+
+function expandAcronymsForSearch(text) {
+  return String(text || "")
+    .replace(/\bcm\b/gi, "Chief Minister")
+    .replace(/\bpm\b/gi, "Prime Minister")
+    .replace(/\bcji\b/gi, "Chief Justice of India")
+    .replace(/\s+/g, " ")
+    .trim();
+}
