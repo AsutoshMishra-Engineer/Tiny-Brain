@@ -5,8 +5,8 @@
 
 import {
   FACT_GUARDRAILS, FOREIGN_SCOPE_RULE, INDIA_FIRST_RULE, SummaryCache, cleanEdgeCompletion,
-  bucketRule, countryScope, extractEntities, isStandaloneQuery, needsFactGuardrails, pickTemperature,
-  selectPriorTurns, FILE_ALWAYS_RULE, fileRequestRule, simpleModeRule,
+  bucketRule, countryScope, extractEntities, isStandaloneQuery, needsFactGuardrails, normalizeEdgeTypos,
+  pickTemperature, selectPriorTurns, FILE_ALWAYS_RULE, fileRequestRule, simpleModeRule,
 } from "./worker_lib.js";
 
 const ALLOWED_ORIGINS = new Set([
@@ -282,7 +282,7 @@ async function handleAIFallback(request, env) {
 
     const rawClean = prompt.trim().slice(0, 800);
     // Treat ambiguous "this country" / "our country" explicitly as India unless another country is named
-    const cleanPrompt = rawClean.replace(/\b(?:this|our)\s+country\b/gi, "India");
+    const cleanPrompt = normalizeEdgeTypos(rawClean.replace(/\b(?:this|our)\s+country\b/gi, "India"));
     const cleanBucket = typeof bucket_name === "string" ? bucket_name.trim().slice(0, 40) : "";
     // Earlier turns of the bucket's research chain: a compact chain (first 2 anchor turns + last 6),
     // dropped only when the question explicitly shifts to an unrelated country/topic.

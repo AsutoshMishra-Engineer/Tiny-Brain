@@ -340,7 +340,7 @@
     .tb-auth-msg.ok { color: var(--color-primary); background: var(--color-muted-surface); }
   </style>
   <!-- Master theme (docs/DESIGN.md). Bump ?v= when theme.css changes. -->
-  <link rel="stylesheet" href="/theme.css?v=10">
+  <link rel="stylesheet" href="/theme.css?v=11">
 </head>
 <body class="tb-app h-screen flex flex-col overflow-hidden selection:bg-[var(--color-tertiary)]/20 selection:text-[var(--color-primary)]">
   
@@ -475,11 +475,16 @@
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg>
           <span>Simple mode</span>
         </button>
+        <button id="autocorrect-hint" type="button" class="tb-autocorrect-hint" hidden title="Apply suggested spelling fix"></button>
       </div>
       <form id="chat-form" class="tb-composer relative flex items-center bg-[var(--color-input-bg)] border border-[var(--color-border)] focus-within:border-[var(--color-primary)] rounded-[14px] p-2 transition shadow-[var(--color-card-shadow)]">
         <textarea 
           id="prompt-input" 
           rows="1"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="sentences"
           placeholder="Message Tiny Brains..."
           class="flex-1 bg-transparent px-3.5 py-2 font-serif text-[16px] text-[var(--color-primary)] placeholder-[var(--color-secondary)]/60 focus:outline-none resize-none max-h-32"
           required
@@ -535,11 +540,11 @@
       <form id="auth-form" class="mt-4 space-y-3.5" novalidate>
         <div id="auth-name-group" class="hidden">
           <label for="auth-name" class="tb-label">Your Name</label>
-          <input id="auth-name" type="text" autocomplete="name" class="tb-input" placeholder="e.g. Asutosh">
+          <input id="auth-name" type="text" autocomplete="name" spellcheck="false" class="tb-input" placeholder="e.g. Asutosh">
         </div>
         <div>
           <label for="auth-email" class="tb-label">Email</label>
-          <input id="auth-email" type="email" autocomplete="email" required class="tb-input" placeholder="you@example.in">
+          <input id="auth-email" type="email" autocomplete="email" spellcheck="false" required class="tb-input" placeholder="you@example.in">
         </div>
         <div>
           <label for="auth-password" class="tb-label">Password</label>
@@ -567,7 +572,7 @@
       <form id="bucket-form" class="space-y-3.5" novalidate>
         <div>
           <label for="bucket-name-input" class="tb-label">Bucket name</label>
-          <input id="bucket-name-input" type="text" class="tb-input" minlength="2" maxlength="24" required autocomplete="off" placeholder="e.g. Python &amp; DSA">
+          <input id="bucket-name-input" type="text" spellcheck="false" autocomplete="off" class="tb-input" minlength="2" maxlength="24" required placeholder="e.g. Python &amp; DSA">
         </div>
         <div class="tb-suggest-row" role="group" aria-label="Suggested bucket names">
           <button type="button" class="tb-suggest-pill">Python &amp; DSA</button>
@@ -583,6 +588,8 @@
 
   <!-- Bump ?v= whenever format.js changes so browsers do not keep an old cached copy. -->
   <script src="/format.js?v=5"></script>
+  <!-- India-first autocorrect (window.TinyAutocorrect). -->
+  <script src="/autocorrect.js?v=1"></script>
   <!-- File naming and PDF / Word / Excel export (window.TinyFiles). -->
   <script src="/files.js?v=1"></script>
   <script>
@@ -687,9 +694,42 @@
       micBtn.remove();
     }
 
+    let autocorrectTimer = null;
+    const autocorrectHint = document.getElementById("autocorrect-hint");
+    function hideAutocorrectHint() {
+      if (!autocorrectHint) return;
+      autocorrectHint.hidden = true;
+      autocorrectHint.dataset.corrected = "";
+    }
+    function refreshAutocorrectHint() {
+      if (!autocorrectHint || !window.TinyAutocorrect) return;
+      const raw = promptInput.value || "";
+      if (!raw.trim()) { hideAutocorrectHint(); return; }
+      const res = window.TinyAutocorrect.correctQuery(raw);
+      if (!res.changed || !res.edits.length) { hideAutocorrectHint(); return; }
+      autocorrectHint.dataset.corrected = res.corrected;
+      const preview = res.edits.slice(0, 2).map((ed) => `${ed.from} -> ${ed.to}`).join(", ");
+      autocorrectHint.innerHTML = '<span>Autocorrect:</span> <strong></strong>';
+      autocorrectHint.querySelector("strong").textContent = preview + (res.edits.length > 2 ? " ..." : "");
+      autocorrectHint.hidden = false;
+    }
+    if (autocorrectHint) {
+      autocorrectHint.addEventListener("click", () => {
+        const next = autocorrectHint.dataset.corrected;
+        if (!next) return;
+        promptInput.value = next;
+        promptInput.style.height = "auto";
+        promptInput.style.height = Math.min(promptInput.scrollHeight, 128) + "px";
+        hideAutocorrectHint();
+        promptInput.focus();
+      });
+    }
+
     promptInput.addEventListener("input", function() {
       this.style.height = "auto";
       this.style.height = Math.min(this.scrollHeight, 128) + "px";
+      clearTimeout(autocorrectTimer);
+      autocorrectTimer = setTimeout(refreshAutocorrectHint, 220);
     });
 
     promptInput.addEventListener("keydown", function(e) {
@@ -1475,12 +1515,23 @@
 
     let lastSentAt = 0;
 
-    async function sendMessage(prompt) {
+    async function sendMessage(prompt, opts) {
       prompt = (prompt || "").trim();
       if (!prompt || busy) return;
       if (prompt.length > 1000) {
         appendMessage("assistant", "Message is too long (maximum 1,000 characters). Please shorten your question and try again.");
         return;
+      }
+      hideAutocorrectHint();
+      const skipAutocorrect = Boolean(opts && opts.noAutocorrect);
+      let originalPrompt = prompt;
+      let correctedPrompt = null;
+      if (!skipAutocorrect && window.TinyAutocorrect && !parseOlderChatSwitch(prompt)) {
+        const ac = window.TinyAutocorrect.correctQuery(prompt);
+        if (ac.changed && ac.corrected.trim()) {
+          correctedPrompt = ac.corrected.trim();
+          prompt = correctedPrompt;
+        }
       }
       const inNamedBucket = buckets.some((b) => b.id === activeBucketId);
       if (!inNamedBucket) {
@@ -1553,12 +1604,17 @@
       appendMessage("user", prompt);
       promptInput.value = "";
       promptInput.style.height = "auto";
+      hideAutocorrectHint();
       if (!inNamedBucket) {
         setFreeChatsUsed(getFreeChatsUsed() + 1);
       }
 
       const aiMsgDiv = appendMessage("assistant", "");
       aiMsgDiv.dataset.userPrompt = prompt;
+      if (correctedPrompt && correctedPrompt !== originalPrompt) {
+        aiMsgDiv.dataset.originalPrompt = originalPrompt;
+        aiMsgDiv.dataset.correctedPrompt = correctedPrompt;
+      }
       const textContainer = aiMsgDiv.querySelector(".msg-text");
       const setThinking = (label) => {
         textContainer.innerHTML = `<span class="tb-thinking" aria-live="polite"><span class="tb-dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="tb-thinking-label"></span></span>`;
@@ -1637,6 +1693,14 @@
 
         const text = data.completion || "No output generated.";
         if (runToken !== activeChatToken) return;
+        const serverCorrected = typeof data.corrected_prompt === "string" && data.corrected_prompt.trim() && data.corrected_prompt.trim() !== originalPrompt
+          ? data.corrected_prompt.trim() : correctedPrompt;
+        if (!skipAutocorrect && serverCorrected && serverCorrected !== originalPrompt) {
+          data.original_prompt = originalPrompt;
+          data.corrected_prompt = serverCorrected;
+          aiMsgDiv.dataset.originalPrompt = originalPrompt;
+          aiMsgDiv.dataset.correctedPrompt = serverCorrected;
+        }
         saveTurn(prompt, text, data);
         if (data.source === "command") {
           // User dropped/ended the topic ("bye", "drop the chat", "new topic"):
@@ -2449,6 +2513,8 @@
         role: "assistant", text: text,
         data: { tool_used: data.tool_used || null, source: data.source || null,
                 matched_question: typeof data.matched_question === "string" ? data.matched_question : null,
+                original_prompt: typeof data.original_prompt === "string" ? data.original_prompt : null,
+                corrected_prompt: typeof data.corrected_prompt === "string" ? data.corrected_prompt : null,
                 suggestions: Array.isArray(data.suggestions) ? data.suggestions.slice(0, 5) : [] },
       });
       conv.messages = conv.messages.slice(-MAX_MESSAGES);
@@ -2536,6 +2602,21 @@
         }
       });
       flushProse();
+      const origQ = (data && data.original_prompt) || msgDiv.dataset.originalPrompt || "";
+      const corrQ = (data && data.corrected_prompt) || msgDiv.dataset.correctedPrompt || "";
+      if (origQ && corrQ && origQ.toLowerCase() !== corrQ.toLowerCase()) {
+        const note = document.createElement("div");
+        note.className = "tb-autocorrect-note";
+        const span = document.createElement("span");
+        span.textContent = `Showing results for "${corrQ}"`;
+        const undo = document.createElement("button");
+        undo.type = "button";
+        undo.className = "tb-autocorrect-undo";
+        undo.textContent = `Search instead for "${origQ}"`;
+        undo.addEventListener("click", () => { if (!busy) sendMessage(origQ, { noAutocorrect: true }); });
+        note.append(span, undo);
+        textContainer.prepend(note);
+      }
       enhanceTables(textContainer, askedPrompt);
       renderToolBadge(msgDiv, data && data.tool_used);
       renderCodePanel(extras, parts, askedPrompt);

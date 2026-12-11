@@ -481,3 +481,59 @@ test("web/index.html links .com/.net/docs/colon URLs without nesting <a> tags an
   // cleanEdgeCompletion keeps leading https:// lowercase
   assert.equal(cleanEdgeCompletion("https://docs.python.org/3/"), "https://docs.python.org/3/");
 });
+
+// ---------------------------------------------------------------- edge typo normalisation and "check" leads
+test("normalizeEdgeTypos fixes Indian-term typos and protects names, code and URLs", async () => {
+  const { normalizeEdgeTypos } = await import("../worker_lib.js");
+  assert.equal(normalizeEdgeTypos("what is adhar card"), "what is Aadhaar card");
+  assert.equal(normalizeEdgeTypos("capital of gujrat and maharastra"), "capital of Gujarat and Maharashtra");
+  assert.equal(normalizeEdgeTypos("best colleges in bengluru"), "best colleges in Bengaluru");
+  assert.equal(normalizeEdgeTypos("Banglore weather"), "Bengaluru weather");
+  assert.equal(normalizeEdgeTypos("tell me 10 thimgs about japan"), "tell me 10 things about japan");
+  for (const keep of ["Narendra Modi and Droupadi Murmu", "Naveen Patnaik", "India vs China", "Odisha and Orissa",
+                      "Mohan Charan Majhi", "virat kohli", "ISRO and DRDO", "capital of Niger and Chad", "Oman", ""]) {
+    assert.equal(normalizeEdgeTypos(keep), keep);
+  }
+  for (const span of ["see https://uidai.gov.in/adhar", "visit www.adhar.in", "run `adhar_check.py`",
+                      'search "adhar" exactly', "mail adhar@uidai.gov.in", "my_adhar and adhar.json and adhar2"]) {
+    assert.equal(normalizeEdgeTypos(span), span);
+  }
+  assert.equal(normalizeEdgeTypos(null), "");
+});
+
+test("extractEntities uses the normalised spelling and understands check leads", async () => {
+  const { extractEntities, isStandaloneQuery } = await import("../worker_lib.js");
+  assert.deepEqual(extractEntities("check the current cm of odisha"), ["Chief Minister of Odisha"]);
+  assert.deepEqual(extractEntities("check out the pm of india"), ["Prime Minister of India"]);
+  assert.deepEqual(extractEntities("cm of maharastra"), ["Chief Minister of Maharashtra"]);
+  assert.deepEqual(extractEntities("tell me about gujrat"), ["Gujarat"]);
+  assert.deepEqual(extractEntities("what is adhar"), ["Aadhaar"]);
+  assert.ok(isStandaloneQuery("check the current cm of odisha"));
+  // Existing behaviour is unchanged for correctly spelled names.
+  assert.deepEqual(extractEntities("states and cities of china and USA"), ["china", "United States"]);
+});
+
+test("web/autocorrect.js protects Indian names/countries, fixes typos, and disables red squiggles in UI", async () => {
+  const { default: TinyAutocorrect } = await import("../web/autocorrect.js");
+  const html = fs.readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+  const css = fs.readFileSync(new URL("../web/theme.css", import.meta.url), "utf8");
+
+  for (const okText of [
+    "Who is Narendra Modi in Odisha?",
+    "Tell me about Naveen Patnaik and Mohan Charan Majhi",
+    "Compare India, China, Singapore, France, and Japan",
+    "Explain Aadhaar, UIDAI, ISRO, DRDO, UPI, and NCERT",
+    "25 * 4 + 10",
+  ]) {
+    assert.equal(TinyAutocorrect.correctQuery(okText).changed, false, okText);
+  }
+  assert.equal(TinyAutocorrect.correctQuery("whst is pythn algorthm").corrected, "what is python algorithm");
+  assert.equal(TinyAutocorrect.correctQuery("give me adhar detials from https://uidai.gov.in").corrected, "give me aadhaar details from https://uidai.gov.in");
+
+  // Browser spellcheck red squiggles disabled on user inputs & autocorrect UI styles present
+  assert.ok(html.includes('id="prompt-input"') && html.includes('spellcheck="false"'));
+  assert.ok(html.includes('src="/autocorrect.js?v=1"'));
+  assert.ok(html.includes('id="autocorrect-hint"'));
+  assert.ok(html.includes("Showing results for"));
+  assert.ok(css.includes(".tb-autocorrect-hint") && css.includes(".tb-autocorrect-note"));
+});

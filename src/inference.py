@@ -14,6 +14,7 @@ from typing import Iterator, List, Optional, Tuple
 
 import torch
 
+from src.autocorrect import autocorrect_query, build_vocab
 from src.knowledge import KnowledgeBase, strip_role_prefixes
 from src.synthesizer import (
     synthesize_response,
@@ -431,6 +432,7 @@ class Answer:
     tool_used: Optional[str] = None
     latency_ms: float = 0.0
     resolved_prompt: Optional[str] = None
+    corrected_prompt: Optional[str] = None  # set only when autocorrect changed the question
 
 
 class Engine:
@@ -475,6 +477,10 @@ class Engine:
                      "block_size": self.info["block_size"], "vocab_size": self.info["vocab_size"]}
         self.knowledge = KnowledgeBase.from_directory(self.corpus_dir, facts=facts) if self.corpus_dir.exists() \
             else KnowledgeBase([], facts=facts)
+        # Every word of the curated questions and answers: words in it are never "corrected", and the
+        # frequent ones are the targets for fixing a misspelled word.
+        self.autocorrect_vocab = build_vocab([p.question for p in self.knowledge.pairs] +
+                                             [p.answer for p in self.knowledge.pairs])
 
     @property
     def model_loaded(self) -> bool:
@@ -514,10 +520,20 @@ class Engine:
         chunk is held back and replaced by the formatted text. The neural model streams many
         chunks; those are passed through live and its output is not reformatted.
         """
+        # Autocorrect runs first, so follow-up resolution, theory and code detection, the knowledge
+        # base and resolved_prompt all see the corrected question. Maths, calculator and unit
+        # questions keep their expression exactly as typed (see src/autocorrect.py).
+        corrected_prompt = None
+        question = _normalize_user_input(strip_role_prefixes(prompt))
+        fixed, changed = autocorrect_query(question, extra_vocab=getattr(self, "autocorrect_vocab", None))
+        if changed:
+            prompt = corrected_prompt = fixed
         held: List[str] = []
         streaming = False
         for item in self._run_raw(prompt, max_tokens, temperature, top_k, use_knowledge,
                                   allow_generated, history, user_name, simple_mode):
+            if isinstance(item, Answer):
+                item.corrected_prompt = corrected_prompt
             if not isinstance(item, Answer):
                 if streaming:
                     yield item

@@ -433,13 +433,16 @@ class GenerateResponse(BaseModel):
     tool_used: Optional[str] = None
     latency_ms: float = 0.0
     resolved_prompt: Optional[str] = None
+    corrected_prompt: Optional[str] = Field(default=None, description="The question after spelling correction; "
+                                                                       "set only when autocorrect changed it")
 
 
 def _response(req: GenerateRequest, a: Answer, eng: Engine) -> GenerateResponse:
     return GenerateResponse(prompt=req.prompt, completion=a.completion, source=a.source,
                             tokens_generated=a.tokens_generated, matched_question=a.matched_question,
                             suggestions=a.suggestions, parameters=eng.info.get("parameters", 0),
-                            tool_used=a.tool_used, latency_ms=a.latency_ms, resolved_prompt=a.resolved_prompt)
+                            tool_used=a.tool_used, latency_ms=a.latency_ms, resolved_prompt=a.resolved_prompt,
+                            corrected_prompt=getattr(a, "corrected_prompt", None))
 
 
 # ---------- routes ----------

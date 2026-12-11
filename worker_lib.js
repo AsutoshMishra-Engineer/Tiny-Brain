@@ -4,11 +4,68 @@
 
 // ---------------------------------------------------------------- Wikipedia entity extraction
 
-const LEAD_RE = /^(?:please\s+)?(?:can you\s+|could you\s+)?(?:tell(?:\s+me)?(?:\s+about)?|give(?:\s+me)?|list(?:\s+out)?|name|show(?:\s+me)?|explain|describe|summari[sz]e|what\s+(?:is|are|was|were)|who\s+(?:is|was|are)|write(?:\s+about)?)\s+/i;
+const LEAD_RE = /^(?:please\s+)?(?:can you\s+|could you\s+)?(?:tell(?:\s+me)?(?:\s+about)?|give(?:\s+me)?|list(?:\s+out)?|name|show(?:\s+me)?|check(?:\s+out)?|explain|describe|summari[sz]e|what\s+(?:is|are|was|were)|who\s+(?:is|was|are)|write(?:\s+about)?)\s+/i;
 const COUNT_LEAD_RE = /^(?:(?:all\s+)?(?:the\s+)?\d+\s+)?(?:things?|facts?|points?|lines?|details?|info(?:rmation)?)\s+(?:about|on|for|regarding)\s+/i;
 
+// ---------------------------------------------------------------- edge typo normalisation
+
+// Common misspellings of Indian names and terms, mapped to their proper spelling (with capitals, since
+// the result is used as a Wikipedia search term). Mirrors part of src/autocorrect.py COMMON_TYPOS.
+const EDGE_TYPOS = {
+  adhar: "Aadhaar", aadhar: "Aadhaar", adhaar: "Aadhaar", digilockr: "DigiLocker", digilocer: "DigiLocker",
+  uidia: "UIDAI", cpgram: "CPGRAMS", gujrat: "Gujarat", gujarath: "Gujarat", maharastra: "Maharashtra",
+  maharashtr: "Maharashtra", maharshtra: "Maharashtra", maharashra: "Maharashtra", bengluru: "Bengaluru",
+  banglore: "Bengaluru", bangaluru: "Bengaluru", bengalore: "Bengaluru", bengalru: "Bengaluru",
+  hydrabad: "Hyderabad", hyderbad: "Hyderabad", chenai: "Chennai", chinnai: "Chennai", kolkatta: "Kolkata",
+  mumbay: "Mumbai", delih: "Delhi", dehli: "Delhi", odissa: "Odisha", orrisa: "Odisha",
+  bhubneswar: "Bhubaneswar", bhubaneshwar: "Bhubaneswar", karnatka: "Karnataka", kerela: "Kerala",
+  rajastan: "Rajasthan", rajsthan: "Rajasthan", telengana: "Telangana", telanagana: "Telangana",
+  chattisgarh: "Chhattisgarh", chhatisgarh: "Chhattisgarh", jharkand: "Jharkhand", uttrakhand: "Uttarakhand",
+  utterakhand: "Uttarakhand", meghalya: "Meghalaya", mizorum: "Mizoram", ahemdabad: "Ahmedabad",
+  ahmdabad: "Ahmedabad", ambedker: "Ambedkar", ambedakar: "Ambedkar", rabindranth: "Rabindranath",
+  ramanjuan: "Ramanujan", vivekanad: "Vivekananda", chandrayan: "Chandrayaan", constituton: "Constitution",
+  consitution: "Constitution", goverment: "Government", govrnment: "Government",
+  parliment: "Parliament", parlament: "Parliament", presedent: "President", presidant: "President",
+  minster: "Minister", governer: "Governor", govenor: "Governor", supreem: "Supreme", supream: "Supreme",
+  artifical: "Artificial", intlligence: "Intelligence", intellegence: "Intelligence", inteligence: "Intelligence",
+  histroy: "History", geograpy: "Geography", thimgs: "things",
+};
+
+// Names that must never be changed, even if a future typo entry looked like them.
+const EDGE_PROTECTED = new Set(("india bharat china japan nepal bhutan pakistan bangladesh myanmar maldives oman " +
+  "iran iraq peru chad mali niger togo cuba fiji laos odisha orissa gujarat kerala bengaluru bangalore mumbai " +
+  "delhi kolkata chennai hyderabad gandhi nehru ambedkar bose tagore kalam raman ramanujan aryabhata modi murmu " +
+  "patnaik majhi kohli tendulkar aadhaar isro drdo rbi sebi upsc ncert cbse jee neet gate bns bnss upi bhim gst").split(" "));
+
+// Spans left exactly as typed: code, quoted text, URLs, web and e-mail addresses.
+const EDGE_SKIP_RE = /`[^`]*`|"[^"\n]*"|(?:https?|ftp):\/\/\S+|www\.\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\b[\w-]+(?:\.[\w-]+)*\.(?:gov|nic|com|org|net|edu|ac|co|io|ai|in)\b\S*/gi;
+
+/** Fixes common misspellings of Indian names and terms ("adhar" -> "Aadhaar", "gujrat" -> "Gujarat"),
+ *  leaving protected names, code, quoted text, URLs and identifiers (snake_case, file.py) untouched. */
+export function normalizeEdgeTypos(prompt) {
+  const text = String(prompt || "");
+  const fix = (segment) => segment.replace(/[A-Za-z]+/g, (word, offset, whole) => {
+    const before = whole[offset - 1] || "";
+    const after = whole[offset + word.length] || "";
+    const after2 = whole[offset + word.length + 1] || "";
+    if (/[\w@#$\/\\]/.test(before) || /[\w@#$\/\\]/.test(after)) return word;  // part of an identifier
+    if (/[.-]/.test(after) && /[A-Za-z0-9]/.test(after2)) return word;        // file.py, dotted.name
+    const low = word.toLowerCase();
+    if (EDGE_PROTECTED.has(low) || !Object.prototype.hasOwnProperty.call(EDGE_TYPOS, low)) return word;
+    const right = EDGE_TYPOS[low];
+    return /^[a-z]/.test(right) && /^[A-Z]/.test(word) ? right[0].toUpperCase() + right.slice(1) : right;
+  });
+  let out = "";
+  let last = 0;
+  for (const m of text.matchAll(EDGE_SKIP_RE)) {
+    out += fix(text.slice(last, m.index)) + m[0];
+    last = m.index + m[0].length;
+  }
+  return out + fix(text.slice(last));
+}
+
 export function cleanWikiSearchTerm(text) {
-  let q = String(text || "")
+  let q = normalizeEdgeTypos(String(text || ""))
     .replace(/\b(?:this|our)\s+country\b/gi, "India")
     .replace(/\bthimgs\b/gi, "things")
     .trim();
@@ -179,7 +236,7 @@ export function needsFactGuardrails(prompt) {
 // ---------------------------------------------------------------- prompt efficiency
 
 const REFERENCE_RE = /\b(?:it|its|this|that|these|those|them|they|their|previous|above|earlier|same|again|continue|more|also|another|else|last\s+(?:answer|one)|you\s+said|follow[\s-]?up)\b/i;
-const STANDALONE_RE = /^(?:what|who|where|when|which|how\s+(?:many|much|big|old|far|tall|long)|list|name|give|tell|show|explain|describe|define|write|summari[sz]e|compare|difference|states|cities|capital|population|history)\b/i;
+const STANDALONE_RE = /^(?:what|who|where|when|which|how\s+(?:many|much|big|old|far|tall|long)|list|name|give|tell|show|check|explain|describe|define|write|summari[sz]e|compare|difference|states|cities|capital|population|history)\b/i;
 
 /** True for a self-contained encyclopedic/list question: earlier turns would only add tokens and drift. */
 export function isStandaloneQuery(prompt) {

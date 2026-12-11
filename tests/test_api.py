@@ -508,3 +508,23 @@ def test_website_link_queries_need_real_url(client):
     r_fake = client.post("/generate", json={"prompt": "How can I tell if a website link is fake?"})
     assert r_fake.status_code == 200
     assert r_fake.json()["source"] == "knowledge"
+
+
+# ---------------------------------------------------------------- autocorrect
+
+def test_generate_reports_corrected_prompt(client):
+    body = client.post("/generate", json={"prompt": "Explian recurssion"}).json()
+    assert body["corrected_prompt"] == "Explain recursion"
+    plain = client.post("/generate", json={"prompt": "Explain recursion"}).json()
+    assert plain["corrected_prompt"] is None
+    assert body["completion"] == plain["completion"]
+
+
+def test_corrected_prompt_is_absent_for_math_and_names(client):
+    for prompt in ("12 * 7", "who is Naveen Patnaik", "capital of Gujarat"):
+        assert client.post("/generate", json={"prompt": prompt}).json()["corrected_prompt"] is None, prompt
+
+
+def test_stream_done_event_carries_corrected_prompt(client):
+    final = _sse_events(client.post("/stream", json={"prompt": "what is adhar"}).text)[-1]
+    assert final["done"] is True and final["corrected_prompt"] == "what is aadhaar"
