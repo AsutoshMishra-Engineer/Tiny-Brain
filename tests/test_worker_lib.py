@@ -19,7 +19,7 @@ def test_worker_js_syntax():
 
 @needs_node
 def test_worker_lib_node_suite():
-    r = subprocess.run(["node", "--test", "tests/worker_lib.test.mjs"], capture_output=True, text=True,
+    r = subprocess.run(["node", "--test", "tests/worker_lib.test.mjs", "tests/search_routers.test.mjs"], capture_output=True, text=True,
                        encoding="utf-8", errors="replace", cwd=ROOT, timeout=120)
     out = r.stdout + r.stderr
     assert r.returncode == 0, out

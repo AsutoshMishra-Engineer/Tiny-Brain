@@ -621,3 +621,225 @@ test("zero-dependency live freshness: Wikipedia infobox parser + Google News RSS
     globalThis.fetch = prevFetch;
   }
 });
+
+test("category RSS routing, professional completion cleanup, and open-data formatters", async () => {
+  const {
+    detectNewsCategory, CATEGORY_RSS_FEEDS, buildNewsSearchQuery,
+    wmoWeatherDescription, formatPackageReleaseSummary, parsePubMedSummary, formatWorldBankSummary,
+  } = await import("../worker_lib.js");
+
+  assert.equal(detectNewsCategory("latest tech news today", "india"), "tech");
+  assert.equal(detectNewsCategory("science and nasa space updates", "india"), "science");
+  assert.equal(detectNewsCategory("sensex business news", "india"), "business");
+  assert.equal(detectNewsCategory("cricket ipl sports news", "india"), "sports");
+  assert.equal(detectNewsCategory("world news headlines", "foreign"), "world");
+  assert.equal(detectNewsCategory("latest news in india today", "india"), "india");
+  assert.ok(Array.isArray(CATEGORY_RSS_FEEDS.tech) && CATEGORY_RSS_FEEDS.science.length === 2);
+  assert.equal(buildNewsSearchQuery("latest tech news today"), "");
+  assert.equal(buildNewsSearchQuery("latest news about ISRO mission"), "ISRO mission");
+
+  // Output formatter strips trailing Sources footer and cleans glued bullet colons while preserving code blocks
+  const noisy = "Odisha announced a new policy today for rural connectivity and school upgrades.\n- **Impact:**Covers 500 villages.\n\n## Sources\n- [Example](https://example.org)";
+  const cleaned = cleanEdgeCompletion(noisy);
+  assert.ok(cleaned.includes("- **Impact:** Covers 500 villages."), cleaned);
+  assert.ok(!cleaned.includes("## Sources"), cleaned);
+
+  const withCode = "```python\nSources:\nprint('1. test')\n```";
+  assert.equal(cleanEdgeCompletion(withCode), withCode);
+
+  assert.equal(wmoWeatherDescription(0), "Clear sky");
+  assert.equal(wmoWeatherDescription(95), "Thunderstorm");
+  assert.ok(formatPackageReleaseSummary({ ecosystem: "pypi", name: "fastapi", version: "0.115.0", publishedAt: "2026-01-10T00:00:00Z" }).includes("fastapi (pypi) latest version: 0.115.0"));
+  const pm = parsePubMedSummary({ result: { uids: ["12345"], "12345": { title: "Cardiac trial.", pubdate: "2026 Dec", fulljournalname: "Lancet" } } });
+  assert.deepEqual(pm, [{ title: "Cardiac trial.", pubDate: "2026 Dec", source: "Lancet", link: "https://pubmed.ncbi.nlm.nih.gov/12345/" }]);
+  assert.equal(formatWorldBankSummary([{}, [{ country: { value: "India" }, date: "2025", value: 1450000000 }]], "Population"), "India Population: 1450000000 (2025, World Bank)");
+
+  // Composer UX invariants in index.html & theme.css
+  const html = fs.readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+  const css = fs.readFileSync(new URL("../web/theme.css", import.meta.url), "utf8");
+  assert.ok(html.includes('Enter to send'));
+  assert.ok(html.includes('dataset.rawAnswer'));
+  assert.ok(html.includes('Checking live weather...'));
+  assert.ok(css.includes('font-variant-numeric: tabular-nums'));
+});
+
+test("reverse URL reader (SSRF-safe), working links unwrap, and conditional flowchart rules + UI renderer", async () => {
+  const { isFlowchartRequest, extractSafeUserUrl } = await import("../worker_lib.js");
+  const { isSafePublicUrl, extractReadablePageSnippet } = await import("../search_routers.js");
+
+  // Flowchart trigger detection: explicit requests only
+  assert.equal(isFlowchartRequest("draw a flowchart of HTTP request lifecycle"), true);
+  assert.equal(isFlowchartRequest("make a diagram for binary search"), true);
+  assert.equal(isFlowchartRequest("explain HTTP request lifecycle"), false);
+  assert.equal(isFlowchartRequest("what is the latest news in india today"), false);
+
+  // SSRF protection on user URLs
+  for (const bad of [
+    "http://localhost:8000/admin",
+    "http://127.0.0.1/secret",
+    "http://169.254.169.254/latest/meta-data/",
+    "http://10.0.0.5/internal",
+    "http://192.168.1.1/",
+    "http://172.16.0.1/",
+    "http://[::1]/",
+    "https://user:pass@example.com/",
+    "file:///etc/passwd",
+    "javascript:alert(1)",
+    "http://2130706433/",
+  ]) {
+    assert.equal(isSafePublicUrl(bad), null, bad);
+  }
+  assert.equal(isSafePublicUrl("https://docs.python.org/3/"), "https://docs.python.org/3/");
+  assert.equal(extractSafeUserUrl("please summarize https://docs.python.org/3/library/json.html."), "https://docs.python.org/3/library/json.html");
+  assert.equal(extractSafeUserUrl("check http://169.254.169.254/latest/meta-data/"), null);
+
+  // HTML sanitization extracts title/description/body while stripping scripts/styles
+  const snip = extractReadablePageSnippet(
+    '<html><head><title>UIDAI Docs</title><meta name="description" content="Official Aadhaar guide"><script>alert(1)</script></head>' +
+    '<body><style>.x{}</style><p>Download Aadhaar online safely.</p></body></html>'
+  );
+  assert.equal(snip.title, "UIDAI Docs");
+  assert.equal(snip.description, "Official Aadhaar guide");
+  assert.ok(snip.snippet.includes("Download Aadhaar online safely."));
+  assert.ok(!snip.snippet.includes("alert(1)") && !snip.snippet.includes(".x{}"));
+
+  // Clean edge completion unwraps backticked markdown links & trims inner link spaces
+  assert.equal(
+    cleanEdgeCompletion("Visit `[Official UIDAI]( https://uidai.gov.in/ )` for details."),
+    "Visit [Official UIDAI](https://uidai.gov.in/) for details."
+  );
+
+  // End-to-end worker.fetch tests: reading safe user URL, blocking internal redirect, & conditional flowchart rules
+  const { default: worker } = await import("../worker.js");
+  const prevFetch = globalThis.fetch;
+  let seenSys = "";
+  try {
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      if (u.startsWith("https://docs.python.org/")) {
+        return new Response("<html><head><title>JSON Encoder</title></head><body><p>Python JSON module guide.</p></body></html>", {
+          status: 200,
+          headers: { "Content-Type": "text/html; charset=utf-8" },
+        });
+      }
+      if (u.startsWith("https://redirect.example/")) {
+        return { ok: true, status: 200, url: "http://127.0.0.1/secret", headers: new Headers({ "Content-Type": "text/html" }), text: async () => "secret" };
+      }
+      return new Response("{}", { status: 404 });
+    };
+    const env = {
+      AI: {
+        run: async (_m, input) => {
+          seenSys = input.messages[0].content;
+          return { response: "Summary from [Page](https://docs.python.org/3/)." };
+        },
+      },
+      ASSETS: { fetch: async () => new Response("asset") },
+    };
+
+    const rUrl = await worker.fetch(new Request("https://tiny-brain.working-ai.workers.dev/ai-fallback", {
+      method: "POST",
+      headers: { Origin: "https://tiny-brain.working-ai.workers.dev", "CF-Connecting-IP": "10.9.8.1" },
+      body: JSON.stringify({ prompt: "summarize https://docs.python.org/3/library/json.html" }),
+    }), env);
+    assert.equal(rUrl.status, 200);
+    assert.ok(seenSys.includes("USER-PROVIDED WEBPAGE (https://docs.python.org/3/library/json.html"), seenSys);
+    assert.ok(seenSys.includes("Python JSON module guide."), seenSys);
+    assert.ok(seenSys.includes("FLOWCHART POLICY: Do NOT draw or output a Mermaid flowchart"), seenSys);
+
+    const rRedir = await worker.fetch(new Request("https://tiny-brain.working-ai.workers.dev/ai-fallback", {
+      method: "POST",
+      headers: { Origin: "https://tiny-brain.working-ai.workers.dev", "CF-Connecting-IP": "10.9.8.2" },
+      body: JSON.stringify({ prompt: "summarize https://redirect.example/go" }),
+    }), env);
+    assert.equal(rRedir.status, 200);
+    assert.ok(seenSys.includes("Blocked redirect to non-public host"), seenSys);
+
+    const rFlow = await worker.fetch(new Request("https://tiny-brain.working-ai.workers.dev/ai-fallback", {
+      method: "POST",
+      headers: { Origin: "https://tiny-brain.working-ai.workers.dev", "CF-Connecting-IP": "10.9.8.3" },
+      body: JSON.stringify({ prompt: "draw a flowchart for photosynthesis" }),
+    }), env);
+    assert.equal(rFlow.status, 200);
+    assert.ok(seenSys.includes("FLOWCHART MODE ON"), seenSys);
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
+
+  // Mermaid flowchart UI wiring present in web/index.html & web/theme.css
+  const html = fs.readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+  const css = fs.readFileSync(new URL("../web/theme.css", import.meta.url), "utf8");
+  assert.ok(html.includes("mermaid.min.js"));
+  assert.ok(html.includes("function makeDiagramBlock("));
+  assert.ok(html.includes('securityLevel: "strict"'));
+  assert.ok(css.includes(".tb-diagram-card"));
+});
+
+test("worker.js routes live weather, currency, PyPI releases, arXiv papers, and World Bank stats via search_routers.js", async () => {
+  const { default: worker } = await import("../worker.js");
+  const prevFetch = globalThis.fetch;
+  let seenSys = "";
+  let seenUser = "";
+  try {
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      if (u.includes("geocoding-api.open-meteo.com")) {
+        return new Response(JSON.stringify({ results: [{ name: "Cuttack", admin1: "Odisha", country: "India", latitude: 20.46, longitude: 85.88 }] }));
+      }
+      if (u.includes("api.open-meteo.com")) {
+        return new Response(JSON.stringify({
+          current: { time: "2026-12-12T12:00", temperature_2m: 29.4, apparent_temperature: 31.0, relative_humidity_2m: 58, wind_speed_10m: 9.2, weather_code: 1 },
+          daily: { temperature_2m_min: [18.5], temperature_2m_max: [30.1], precipitation_probability_max: [10] },
+        }));
+      }
+      if (u.includes("air-quality-api.open-meteo.com")) {
+        return new Response(JSON.stringify({ current: { us_aqi: 74, european_aqi: 35 } }));
+      }
+      if (u.includes("api.frankfurter.app")) {
+        return new Response(JSON.stringify({ amount: 100, base: "USD", date: "2026-12-11", rates: { INR: 8472.5 } }));
+      }
+      if (u.includes("pypi.org/pypi/numpy/json")) {
+        return new Response(JSON.stringify({ info: { name: "numpy", version: "2.2.1", summary: "Fundamental package for array computing" }, releases: { "2.2.1": [{ upload_time_iso_8601: "2026-12-01T10:00:00Z" }] } }));
+      }
+      if (u.includes("export.arxiv.org")) {
+        return new Response('<feed><entry><title>Tiny Transformer Reasoning</title><published>2026-12-10T00:00:00Z</published><link href="https://arxiv.org/abs/2612.00123" rel="alternate"/><author><name>A. Rao</name></author></entry></feed>');
+      }
+      if (u.includes("api.worldbank.org")) {
+        return new Response(JSON.stringify([{}, [{ country: { value: "India" }, date: "2025", value: 1451000000 }]]));
+      }
+      return new Response("{}", { status: 404 });
+    };
+    const env = {
+      AI: {
+        run: async (_m, input) => {
+          seenSys = input.messages[0].content;
+          seenUser = input.messages[input.messages.length - 1].content;
+          return { response: "OK" };
+        },
+      },
+      ASSETS: { fetch: async () => new Response("asset") },
+    };
+    const ask = (prompt, ipSuffix) => worker.fetch(new Request("https://tiny-brain.working-ai.workers.dev/ai-fallback", {
+      method: "POST",
+      headers: { Origin: "https://tiny-brain.working-ai.workers.dev", "CF-Connecting-IP": `10.10.0.${ipSuffix}` },
+      body: JSON.stringify({ prompt }),
+    }), env);
+
+    assert.equal((await ask("weather in Cuttack tomorrow", 1)).status, 200);
+    assert.ok(seenSys.includes("LIVE WEATHER") && seenSys.includes("29.4 C") && seenUser.includes("Open-Meteo"), seenSys);
+
+    assert.equal((await ask("100 usd to inr", 2)).status, 200);
+    assert.ok(seenSys.includes("LIVE CURRENCY") && seenSys.includes("8,472.5 INR"), seenSys);
+
+    assert.equal((await ask("latest version of numpy", 3)).status, 200);
+    assert.ok(seenSys.includes("LIVE SOFTWARE RELEASE") && seenSys.includes("numpy (PyPI) latest version: 2.2.1"), seenSys);
+
+    assert.equal((await ask("latest AI research papers on arxiv", 4)).status, 200);
+    assert.ok(seenSys.includes("LIVE RESEARCH PAPERS") && seenSys.includes("Tiny Transformer Reasoning"), seenSys);
+
+    assert.equal((await ask("population of India", 5)).status, 200);
+    assert.ok(seenSys.includes("LIVE WORLD BANK DATA") && seenSys.includes("1451000000"), seenSys);
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
+});

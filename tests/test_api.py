@@ -544,3 +544,65 @@ def test_live_freshness_queries_bypass_static_kb(client):
     r_hist = client.post("/generate", json={"prompt": "Who was the first Prime Minister of India?"})
     assert r_hist.status_code == 200
     assert r_hist.json()["source"] == "knowledge"
+
+
+# ---------------------------------------------------------------- live data goes to the Edge search
+
+@pytest.mark.parametrize("prompt", [
+    "weather in Delhi today",
+    "temperature in New York right now",
+    "will it rain in Mumbai tomorrow",
+    "aqi of delhi",
+    "usd to inr exchange rate",
+    "100 euro in rupees",
+    "dollar rate today",
+    "latest python version",
+    "latest react release",
+    "node lts version",
+    "latest AI research papers on arxiv",
+    "recent research on cancer immunotherapy",
+    "latest tech news",
+    "today's cricket score",
+    "sensex today",
+    "summarize https://www.python.org",
+    "https://www.python.org",
+])
+def test_live_data_queries_return_fallback(client, prompt):
+    r = client.post("/generate", json={"prompt": prompt})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["source"] == "fallback", (prompt, body["source"], body.get("matched_question"))
+    assert body["resolved_prompt"]
+
+
+@pytest.mark.parametrize("prompt", [
+    "difference between weather and climate",
+    "what is photosynthesis",
+    "Who was the first Prime Minister of India?",
+    "What is inflation?",
+    "What is Python?",
+])
+def test_concept_queries_still_use_the_knowledge_base(client, prompt):
+    r = client.post("/generate", json={"prompt": prompt})
+    assert r.status_code == 200
+    assert r.json()["source"] == "knowledge", (prompt, r.json()["source"])
+
+
+@pytest.mark.parametrize("prompt", [
+    "what causes rain", "what is an exchange rate", "how to install python",
+    "why does diode current increase with temperature", "calculate current through a 10 ohm resistor",
+    "how do I prepare current affairs for UPSC", "convert 5 pounds to kg",
+])
+def test_concept_queries_are_not_treated_as_live(prompt):
+    from src.inference import _is_live_freshness_request
+    assert not _is_live_freshness_request(prompt), prompt
+
+
+def test_code_requests_mentioning_live_data_keep_their_code_answer(client):
+    body = client.post("/generate", json={"prompt": "python web scraper for latest news headlines"}).json()
+    assert body["source"] != "fallback"
+
+
+def test_math_and_unit_tools_are_unaffected(client):
+    assert client.post("/generate", json={"prompt": "convert 5 km to miles"}).json()["tool_used"] == "convert"
+    assert client.post("/generate", json={"prompt": "12 * 7"}).json()["tool_used"] == "calc"

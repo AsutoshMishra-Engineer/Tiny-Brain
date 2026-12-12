@@ -77,15 +77,76 @@ def _answer_has_web_link(answer: str) -> bool:
     return bool(_ANSWER_URL_RE.search(answer or ""))
 
 
+# Questions whose answer changes over time. The static knowledge base is skipped for them, so the
+# web UI hands them to the live Edge search (Wikipedia, weather, currency, releases, research, news).
+# Every rule needs a clear "live" signal (a time word, a place, a currency pair, a URL ...), so
+# concept questions such as "what causes rain" or "what is an exchange rate" stay with the KB.
+# "current" and "latest" are not here: in physics "current" means electric current. They count only
+# directly before a weather word (rule below).
+_LIVE_TIME = (r"(?:today|tonight|tomorrow|now|right\s+now|currently|live|at\s+the\s+moment|"
+              r"this\s+(?:week|weekend|morning|afternoon|evening|month)|next\s+(?:\d+\s+)?(?:days?|week)|"
+              r"(?:this|next)\s+hour)")
+_WEATHER_WORD = (r"(?:weather|temperature|temp|forecast|rain|raining|rainfall|humidity|aqi|air\s+quality(?:\s+index)?|"
+                 r"pollution\s+level|heat\s*wave|snow(?:fall|ing)?|wind\s+speed)")
+_CUR = (r"(?:usd|inr|eur|gbp|jpy|aed|sgd|aud|cad|cny|chf|nzd|hkd|sar|qar|kwd|bdt|npr|lkr|pkr|thb|myr|krw|rub|zar|"
+        r"dollars?|rupees?|rs|euros?|pounds?(?=\s+(?:to|in|into|rate|sterling))|sterling|yen|yuan|dirhams?|"
+        r"riyals?|francs?|ringgit|baht|won|taka|bitcoin|btc)")
+_RELEASE_NOUN = r"(?:version|versions|release|releases|lts|update|build)"
+_NEWS_NOUN = (r"(?:news|headlines?|updates?|developments?|happenings|events|scores?|results?|match(?:es)?|"
+              r"standings|points\s+table|announcements?|launch(?:es)?)")
+_PRICE_WORD = (r"(?:sensex|nifty|stock\s+market|share\s+market|stock\s+price|share\s+price|gold\s+(?:price|rate)|"
+               r"silver\s+(?:price|rate)|petrol\s+(?:price|rate)|diesel\s+(?:price|rate)|bitcoin\s+price|crypto\s+prices?)")
+_URL_VERB = (r"(?:summari[sz]e|summary|read|check|open|visit|fetch|analy[sz]e|explain|review|scrape|look\s+at|"
+             r"go\s+to|browse|describe|what\s+(?:is|does)|tell\s+me\s+about|about|tl;?dr)")
+
 _FRESHNESS_REQUEST_RE = re.compile(
-    r"\b(?:latest\s+news|today'?s?\s+(?:news|headlines?)|breaking\s+news|current\s+(?:news|headlines?)|"
-    r"(?:current|present|incumbent)\s+(?:pm|cm|president|prime\s+minister|chief\s+minister|governor|cji|chief\s+justice|minister))\b",
+    "|".join([
+        # Existing rules: live news and current office holders.
+        r"\b(?:latest\s+news|today'?s?\s+(?:news|headlines?)|breaking\s+news|current\s+(?:news|headlines?))\b",
+        r"\b(?:current|present|incumbent)\s+(?:pm|cm|president|prime\s+minister|chief\s+minister|governor|cji|"
+        r"chief\s+justice|minister)\b",
+        # Weather, temperature, rain forecast and air quality, with a time word or a place.
+        rf"\b{_WEATHER_WORD}\b(?:\W+\w+){{0,6}}?\W+{_LIVE_TIME}\b",
+        rf"\b{_LIVE_TIME}\b(?:\W+\w+){{0,4}}?\W+{_WEATHER_WORD}\b",
+        r"\b(?:weather(?:\s+forecast|\s+report)?|aqi|air\s+quality(?:\s+index)?)\s+(?:in|at|of|for|near)\s+[a-z]",
+        r"\b(?:current|latest|live)\s+(?:weather|temperature|aqi|air\s+quality|rainfall|forecast|humidity)\b",
+        r"\b(?:will|is|does)\s+it\s+(?:rain|raining|snow|snowing)\b",
+        r"\bhow\s+(?:hot|cold|humid)\s+is\s+it\b",
+        # Currency conversion and exchange rates.
+        rf"\b(?:\d[\d,]*(?:\.\d+)?\s*)?{_CUR}\s+(?:to|in|into|=|vs|versus|against)\s+{_CUR}\b",
+        rf"\b{_CUR}\s+(?:to\s+)?{_CUR}\s+(?:exchange\s+)?(?:rate|price|conversion|value)\b",
+        rf"\b{_CUR}\s+(?:exchange\s+)?(?:rate|price|value)\s+(?:today|now|live|currently)\b",
+        rf"\b(?:exchange|forex|conversion|currency)\s+rates?\b(?:\W+\w+){{0,5}}?\W+(?:today|now|current|live|latest)\b",
+        r"\b(?:today'?s?|current|live|latest)\s+(?:\w+\s+){0,3}?(?:exchange|forex|currency)\s+rates?\b",
+        rf"\b(?:exchange|conversion)\s+rate\s+(?:of|for|between)\s+(?:the\s+)?{_CUR}\b",
+        # Latest software, package and framework releases.
+        rf"\b(?:latest|newest|current|recent)\s+(?:stable\s+|lts\s+)?{_RELEASE_NOUN}\s+of\s+[a-z]",
+        rf"\b(?:latest|newest|current|recent)\s+[\w.+#-]+(?:\s+[\w.+#-]+)?\s+(?:stable\s+)?{_RELEASE_NOUN}\b",
+        rf"\b[\w.+#-]+\s+(?:latest|newest|current)\s+(?:stable\s+)?{_RELEASE_NOUN}\b",
+        r"\b(?:node(?:\s*js)?|nodejs|ubuntu|java|python|android|ios)\s+lts\b",
+        r"\b(?:released|launched)\s+(?:this|last)\s+(?:week|month|year)\b",
+        # Recent research papers.
+        r"\barxiv\b",
+        r"\b(?:latest|recent|newest|current|this\s+(?:week|month|year)'?s?)\s+(?:\w+\s+){0,4}?"
+        r"(?:research(?:\s+papers?)?|papers?|preprints?|publications?|breakthroughs?|discoveries)\b",
+        # Recent news and updates in any field, and live market prices.
+        rf"\b(?:latest|recent|today'?s?|current|breaking|live)\s+(?:\w+\s+){{0,3}}?{_NEWS_NOUN}\b",
+        r"\b(?:news|headlines)\s+(?:today|now|this\s+week)\b",
+        r"\bwho\s+won\s+(?:\w+\s+){0,4}?(?:yesterday|today|last\s+night|this\s+week)\b",
+        rf"\b{_PRICE_WORD}\b(?:\W+\w+){{0,4}}?\W+(?:today|now|live|current|latest)\b",
+        rf"\b(?:today'?s?|current|live|latest)\s+(?:\w+\s+){{0,2}}?{_PRICE_WORD}\b",
+        # An explicit web address with a request to read, check or summarise it (or the URL alone).
+        rf"\b{_URL_VERB}\b.*\bhttps?://\S+",
+        rf"\bhttps?://\S+.*\b{_URL_VERB}\b",
+        r"^\s*<?https?://\S+>?\s*[?.!]*\s*$",
+    ]),
     re.I,
 )
 
 
 def _is_live_freshness_request(query: str) -> bool:
-    """True for explicit live news or current-officeholder queries so stale static facts are skipped."""
+    """True when the answer depends on live data: news, current office holders, weather, exchange
+    rates, latest software releases, recent research, market prices, or reading a given web page."""
     return bool(_FRESHNESS_REQUEST_RE.search(query or ""))
 
 STATUS_ANSWER = ("Tiny Brains is online and ready. Ask any question in coding, mathematics, physics, "
@@ -650,6 +711,17 @@ class Engine:
                 return
         # A follow-up must not just repeat the full answer about the topic it is following up on.
         repeat_key = ctx.key if (follow.is_follow_up and ctx and follow.intent not in ("about", "language", "meta")) else None
+
+        # 0b2c. Live data (weather, exchange rates, latest releases, recent research or news, a web page
+        # to read, current office holders): no static answer here can be current, so return the
+        # fallback and let the web UI pass the question to the live Edge search. Code requests that
+        # merely mention such data ("python web scraper for latest news") keep their code answer.
+        if (_is_live_freshness_request(raw_question) or _is_live_freshness_request(question)) \
+                and not detect_coding_topic(question):
+            yield FALLBACK_ANSWER
+            lat = round((time.perf_counter() - t0) * 1000, 2)
+            yield Answer(FALLBACK_ANSWER, "fallback", 0, None, [], None, latency_ms=lat, resolved_prompt=question)
+            return
 
         # 0b3. Theory explainer: detailed answers for electrical, electronics, IoT and logical reasoning.
         # Requests for code ("MQTT client in Python") are left to the code paths.

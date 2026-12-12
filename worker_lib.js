@@ -403,28 +403,41 @@ export function cleanEdgeCompletion(text) {
     .replace(/^(?:Certainly|Sure|Absolutely|Of course|Great question|Good question)\b[^\n.!:]{0,240}?[.!:]+\s*/i, "")
     .replace(/^(?:Here\s+(?:is|are|'s)|Below\s+(?:is|are))\b[^\n:]{0,240}:\s*/i, "");
 
-  // 2. A section title glued after a sentence and straight onto "1.": "...Uttarakhand.Major cities in China:1. Beijing"
-  out = out.replace(/([.!?)])[ \t]*([A-Z][^.!?:\n]{1,80}:)[ \t]*\n?[ \t]*(1\.\s*)/g, "$1\n\n$2\n$3");
-  // 3. "Title:1. First" or "Title: 1. First" -> title on its own line.
-  out = out.replace(/:[ \t]*(1\.[ \t]+|1\.(?=[A-Z*]))/g, ":\n$1");
+  // Clean prose chunks while leaving fenced code blocks untouched.
+  const chunks = out.split(/(```[\s\S]*?```)/g);
+  out = chunks.map((chunk, idx) => {
+    if (idx % 2 === 1) return chunk;
+    let p = chunk;
+    // 2. A section title glued after a sentence and straight onto "1.": "...Uttarakhand.Major cities in China:1. Beijing"
+    p = p.replace(/([.!?)])[ \t]*([A-Z][^.!?:\n]{1,80}:)[ \t]*\n?[ \t]*(1\.\s*)/g, "$1\n\n$2\n$3");
+    // 3. "Title:1. First" or "Title: 1. First" -> title on its own line.
+    p = p.replace(/:[ \t]*(1\.[ \t]+|1\.(?=[A-Z*]))/g, ":\n$1");
+    // 4. Crushed numbered items.
+    p = p.replace(/([.:!?)\]])[ \t]*(\d{1,3}\.)[ \t]+(?=[A-Z*\["'(])/g, "$1\n$2 ");
+    p = p.replace(/([A-Za-z\)])(\d{1,3})\.(?:[ \t]+|(?=[A-Z]))(?=[A-Z*\["'(])/g, (m, pre, num, offset, whole) => {
+      const n = parseInt(num, 10);
+      const before = whole.slice(0, offset);
+      return n >= 2 && new RegExp("(?:^|[^\\d.])" + (n - 1) + "\\.\\s").test(before) ? `${pre}\n${num}. ` : m;
+    });
+    // 4b. Glued bullet items and tightly packed bold lead-ins ("- **Label:**Detail").
+    p = p.replace(/([.!?)\]])[ \t]*-\s+(\*\*[A-Za-z0-9])/g, "$1\n- $2");
+    p = p.replace(/^([ \t]*[-*][ \t]+\*\*[^*\n:]{1,60}:\*\*)([A-Za-z0-9(\[])/gm, "$1 $2");
+    // 4c. Ensure Markdown links are never trapped inside inline backticks or split by spaces inside (...).
+    p = p.replace(/`\[([^\]`\n]+)\]\(\s*(https?:\/\/[^\s)`]+)\s*\)`/gi, "[$1]($2)");
+    p = p.replace(/\[([^\]\n]+)\]\(\s+(https?:\/\/[^\s)]+?)\s+\)/gi, "[$1]($2)");
+    // 5. Every list title that leads into "1." gets a blank line before it.
+    p = p.replace(/([^\n])\n([^\n]{1,100}:)\n(1\.\s)/g, "$1\n\n$2\n$3");
+    // 6. Glued Markdown headings get clean paragraph spacing before them.
+    p = p.replace(/([.!?)\]:])[ \t]*(#{1,4}[ \t]+[A-Za-z0-9*])/g, "$1\n\n$2");
+    return p;
+  }).join("");
 
-  // 4. Crushed numbered items.
-  //    After punctuation: "First.2. Second" / "First:2. Second".
-  out = out.replace(/([.:!?)\]])[ \t]*(\d{1,3}\.)[ \t]+(?=[A-Z*\["'(])/g, "$1\n$2 ");
-  //    Straight after a word: "Uttar Pradesh2. Bihar". A letter before the digits and a space or
-  //    capital after the dot keeps decimals, versions and dates ("3.10", "Python 3.12", "15.08") intact.
-  //    It only splits when item N-1 already appeared, so "COVID19. The" or "Windows10. Then" stay.
-  out = out.replace(/([A-Za-z\)])(\d{1,3})\.(?:[ \t]+|(?=[A-Z]))(?=[A-Z*\["'(])/g, (m, pre, num, offset, whole) => {
-    const n = parseInt(num, 10);
-    const before = whole.slice(0, offset);
-    return n >= 2 && new RegExp("(?:^|[^\\d.])" + (n - 1) + "\\.\\s").test(before) ? `${pre}\n${num}. ` : m;
-  });
-
-  // 5. Every list title that leads into "1." gets a blank line before it.
-  out = out.replace(/([^\n])\n([^\n]{1,100}:)\n(1\.\s)/g, "$1\n\n$2\n$3");
-
-  // 6. Glued Markdown headings get clean paragraph spacing before them.
-  out = out.replace(/([.!?)\]:])[ \t]*(#{1,4}[ \t]+[A-Za-z0-9*])/g, "$1\n\n$2");
+  // Strip accidental trailing Sources / References footer blocks when real content precedes them.
+  const withoutFooter = out.replace(
+    /\n{1,3}(?:#{1,4}[ \t]+|\*{1,2})?(?:Sources?|References?)(?:\s+for\s+[^\n:]{1,60})?\s*:?\*{0,2}[ \t]*\n[\s\S]*$/i,
+    ""
+  ).trim();
+  if (withoutFooter.length >= 40) out = withoutFooter;
 
   // 7. Tidy whitespace.
   out = out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
@@ -434,7 +447,7 @@ export function cleanEdgeCompletion(text) {
 
 // ---------------------------------------------------------------- live Infobox & News RSS (0 API keys)
 
-const FRESHNESS_RE = /\b(?:today(?:'s)?|latest|news|headlines?|current|currently|breaking|recent|recently|right\s+now|this\s+(?:week|month|year)|nowadays|202[5-9]|203\d|who\s+won|winner|election\s+results?|score|match|budget|price|pm|cm|chief\s+minister|prime\s+minister|president|governor|cji|chief\s+justice|ceo)\b/i;
+const FRESHNESS_RE = /\b(?:today(?:'s)?|latest|news|headlines?|current|currently|breaking|recent|recently|right\s+now|this\s+(?:week|month|year)|nowadays|202[5-9]|203\d|who\s+won|winner|election\s+results?|score|match|budget|price|pm|cm|chief\s+minister|prime\s+minister|president|governor|cji|chief\s+justice|ceo|weather|temperature|forecast|aqi|air\s+quality|exchange\s+rate|currency|usd|eur|gbp|jpy|aed|latest\s+version|release|arxiv|pubmed)\b/i;
 
 export function isFreshnessQuery(prompt) {
   return FRESHNESS_RE.test(String(prompt || ""));
@@ -509,11 +522,13 @@ export function parseWikiInfoboxFacts(wikitext) {
 function decodeXmlEntities(str) {
   return String(str || "")
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
@@ -541,15 +556,103 @@ export function parseRssItems(xml, max = 6) {
   return out;
 }
 
-/** Extracts a concise topic query for Google News RSS search, or "" for broad top headlines. */
+/** Extracts a concise topic query for RSS search, or "" for broad/category top headlines. */
 export function buildNewsSearchQuery(prompt) {
   const cleaned = cleanWikiSearchTerm(prompt)
-    .replace(/\b(?:today(?:'s)?|latest|breaking|current|currently|recent|news|headlines?|updates?|right\s+now|please|in\s+india|of\s+india|the|a|an|about|on|for|of)\b/gi, " ")
+    .replace(/\b(?:today(?:'s)?|latest|breaking|current|currently|recent|news|headlines?|updates?|right\s+now|please|in\s+india|of\s+india|world|global|international|tech|technology|science|business|sports?|the|a|an|about|on|for|of)\b/gi, " ")
     .replace(/\s+/g, " ")
     .trim();
   if (!cleaned || cleaned.length < 3) return "";
   return expandAcronymsForSearch(cleaned);
 }
+
+/** Public HTTP-200 zero-key RSS feeds grouped by global & India category. */
+export const CATEGORY_RSS_FEEDS = {
+  tech: [
+    ["https://feeds.bbci.co.uk/news/technology/rss.xml", "BBC Technology"],
+  ],
+  science: [
+    ["https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", "BBC Science"],
+    ["https://www.nasa.gov/rss/dyn/breaking_news.rss", "NASA"],
+  ],
+  business: [
+    ["https://feeds.bbci.co.uk/news/business/rss.xml", "BBC Business"],
+  ],
+  sports: [
+    ["https://feeds.bbci.co.uk/sport/rss.xml", "BBC Sport"],
+  ],
+  world: [
+    ["https://feeds.bbci.co.uk/news/world/rss.xml", "BBC World News"],
+  ],
+  india: [
+    ["https://feeds.bbci.co.uk/news/world/asia/india/rss.xml", "BBC News India"],
+    ["https://www.thehindu.com/news/national/feeder/default.rss", "The Hindu"],
+    ["https://timesofindia.indiatimes.com/rssfeedstopstories.cms", "Times of India"],
+  ],
+};
+
+/** Maps a news query to its curated RSS category feed key. */
+export function detectNewsCategory(prompt, scope = "india") {
+  const t = String(prompt || "");
+  if (/\b(?:tech|technology|ai|artificial\s+intelligence|software|cyber|startup|gadgets?|semiconductor)\b/i.test(t)) return "tech";
+  if (/\b(?:science|scientific|space|nasa|isro|astronomy|climate|research|medicine|medical)\b/i.test(t)) return "science";
+  if (/\b(?:business|economy|economic|market|markets|stocks?|sensex|nifty|rbi|inflation|finance|gdp|trade)\b/i.test(t)) return "business";
+  if (/\b(?:sports?|cricket|ipl|bcci|football|fifa|tennis|olympics?|f1|match|tournament|world\s+cup)\b/i.test(t)) return "sports";
+  if (scope === "foreign" || /\b(?:world|global|international|geopolitics|europe|asia|america|middle\s+east|un)\b/i.test(t)) return "world";
+  return "india";
+}
+
+const WMO_CODES = {
+  0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
+  45: "Fog", 48: "Depositing rime fog",
+  51: "Light drizzle", 53: "Moderate drizzle", 55: "Dense drizzle",
+  61: "Slight rain", 63: "Moderate rain", 65: "Heavy rain",
+  71: "Slight snow", 73: "Moderate snow", 75: "Heavy snow",
+  80: "Slight rain showers", 81: "Moderate rain showers", 82: "Violent rain showers",
+  95: "Thunderstorm", 96: "Thunderstorm with slight hail", 99: "Thunderstorm with heavy hail",
+};
+
+export function wmoWeatherDescription(code) {
+  return WMO_CODES[Number(code)] || "Variable conditions";
+}
+
+export function formatPackageReleaseSummary({ ecosystem, name, version, publishedAt, summary, url }) {
+  if (!name || !version) return "";
+  const parts = [`${name} (${ecosystem}) latest version: ${version}`];
+  if (publishedAt) parts.push(`released ${String(publishedAt).slice(0, 10)}`);
+  if (summary) parts.push(String(summary).replace(/\s+/g, " ").trim().slice(0, 140));
+  if (url) parts.push(`URL: ${url}`);
+  return parts.join(" | ");
+}
+
+export function parsePubMedSummary(json, max = 3) {
+  const res = json && json.result;
+  if (!res || !Array.isArray(res.uids)) return [];
+  const out = [];
+  for (const uid of res.uids) {
+    if (out.length >= max) break;
+    const item = res[uid];
+    if (!item || !item.title) continue;
+    out.push({
+      title: String(item.title).replace(/\s+/g, " ").trim().slice(0, 180),
+      pubDate: String(item.pubdate || "").slice(0, 32),
+      source: String(item.fulljournalname || item.source || "PubMed").slice(0, 80),
+      link: `https://pubmed.ncbi.nlm.nih.gov/${uid}/`,
+    });
+  }
+  return out;
+}
+
+export function formatWorldBankSummary(json, metricLabel) {
+  const rows = Array.isArray(json) && Array.isArray(json[1]) ? json[1] : [];
+  const row = rows.find((r) => r && r.value !== null && r.value !== undefined);
+  if (!row) return "";
+  const country = row.country && row.country.value ? row.country.value : "";
+  const year = row.date || "";
+  return `${country ? `${country} ` : ""}${metricLabel}: ${row.value} (${year}, World Bank)`;
+}
+
+import { isSafePublicUrl } from "./search_routers.js";
 
 function expandAcronymsForSearch(text) {
   return String(text || "")
@@ -558,4 +661,22 @@ function expandAcronymsForSearch(text) {
     .replace(/\bcji\b/gi, "Chief Justice of India")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+const FLOWCHART_ASK_RE = /\b(?:flow\s*chart|flowchart|mermaid|process\s+diagram|workflow\s+(?:diagram|chart)|sequence\s+diagram|state\s+diagram|architecture\s+diagram|mind\s*map|draw\s+(?:a\s+)?(?:flow|chart|diagram)|make\s+(?:a\s+)?(?:flow\s*chart|flowchart|diagram)|create\s+(?:a\s+)?(?:flow\s*chart|flowchart|diagram)|visuali[sz]e\s+(?:this|the\s+process|it)|diagram\s+(?:for|of)\b)\b/i;
+
+export function isFlowchartRequest(prompt) {
+  return FLOWCHART_ASK_RE.test(String(prompt || ""));
+}
+
+/** Extracts the first safe public http(s) URL mentioned by the user (if any), guarded via search_routers.js. */
+export function extractSafeUserUrl(prompt) {
+  const m = String(prompt || "").match(/https?:\/\/[^\s<>()]+(?:\([^\s<>()]*\)[^\s<>()]*)*/i);
+  if (!m) return null;
+  let cand = m[0];
+  while (cand.length && /[.,;:!?]/.test(cand.slice(-1))) cand = cand.slice(0, -1);
+  if (cand.endsWith(")") && (cand.match(/\)/g) || []).length > (cand.match(/\(/g) || []).length) {
+    cand = cand.slice(0, -1);
+  }
+  return isSafePublicUrl(cand);
 }
