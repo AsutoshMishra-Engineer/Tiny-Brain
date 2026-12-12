@@ -11,26 +11,37 @@ Tiny Brain separates factual precision, algorithmic code synthesis, mathematical
 ```text
 [ Web UI (web/) ]   or   [ Terminal CLI (src/generate.py) ]
          |
+         +--> [ Client Autocorrect & Buckets: web/autocorrect.js, web/index.html ]
+         |
          v  (POST /generate  |  POST /stream SSE)
 [ FastAPI Service: deploy/app.py ]
          |
          v
 [ Unified Inference Engine: src/inference.py ]
   |
-  +--> 1. Context Resolver (src/conversation.py)
-  |       Resolves multi-turn follow-ups, "why?" queries, and "simplify" intents
+  +--> 1. Autocorrect & Context Resolver (src/autocorrect.py, src/conversation.py)
+  |       Indian-context spelling protection, multi-turn follow-ups, "why?" & "simplify"
   |
   +--> 2. Deterministic Tools (src/math_solver.py)
   |       AST-sandboxed arithmetic, algebraic equation solving, unit conversion
   |
-  +--> 3. Curated Knowledge Base (src/knowledge.py)
+  +--> 3. Live Freshness Gate (_is_live_freshness_request -> Edge RAG)
+  |       Routes time-sensitive queries (news, incumbents, weather, FX, versions, papers, URLs)
+  |
+  +--> 4. Curated Knowledge Base (src/knowledge.py)
   |       21,429 verified Q&A pairs across 121 files (exact + inverted-index TF-IDF + fuzzy)
   |
-  +--> 4. Code & Theory Synthesizers (src/synthesizer.py, src/theory.py, src/reasoning.py)
+  +--> 5. Code & Theory Synthesizers (src/synthesizer.py, src/theory.py, src/reasoning.py)
   |       84 algorithmic implementations across 10 languages + 48 theory deep-dives
   |
-  +--> 5. Neural Fallback (src/model.py -> checkpoints/best_model.pt)
+  +--> 6. Neural Fallback (src/model.py -> checkpoints/best_model.pt)
           6.05M-parameter causal Transformer (off by default unless allow_generated=true)
+
+Edge Live Web Search & RAG Layer (worker.js + worker_lib.js + search_routers.js):
+  +--> Zero-API-Key 12-Domain Router (detectSearchDomains):
+       Open-Meteo (Weather/AQI) | Frankfurter ECB (Currency) | PyPI/npm/GitHub (Releases)
+       arXiv/PubMed (Research) | World Bank (Macro Stats) | Wikipedia + Infoboxes (Incumbents)
+       Category RSS (BBC, The Hindu, TOI, NASA, Google News) | SSRF-Safe User URL Reader
 ```
 
 ---
@@ -94,7 +105,32 @@ The knowledge base contains **`21,429` curated, simplified, and verified Q&A pai
 - **Math & Unit Solver (`src/math_solver.py`)**: Evaluates arithmetic, percentages, unit conversions, and linear/quadratic equations through a sandboxed AST evaluator (`safe_math_eval`, never raw `eval()`).
 - **Multi-Language Code Synthesizer (`src/synthesizer.py`, `src/backup_solutions.py`)**: **`84` algorithmic solution templates** spanning **`10` languages** (`python`, `javascript`, `typescript`, `java`, `cpp`, `c`, `go`, `rust`, `sql`, `bash`), formatted with intuition, time/space complexity, code, and walkthrough.
 - **Theory & Causal Explainers (`src/theory.py`, `src/reasoning.py`)**: **`48` core conceptual explainers**, **`30` causal "why" modules**, and **`18` step-by-step algorithm reasoning guides**, plus client/edge file-export formatting helpers (`web/files.js`, `worker_lib.js`).
-- **Response Formatting (`src/formatter.py`)**: Cleans output phrasing and structures Markdown headings, lists, code blocks, and comparison tables consistently.
+- **Context-Aware Autocorrect (`src/autocorrect.py`, `web/autocorrect.js`, `worker_lib.js`)**: Repairs everyday typos while protecting domain terms, code, URLs, and Indian proper nouns (states, leaders, countries, institutions), paired with `spellcheck="false"` composer inputs.
+- **Response Formatting & Executive Output (`src/formatter.py`, `worker_lib.js`, `web/index.html`)**: Strips robotic openers and trailing `Sources:` footers, protects fenced code blocks, enforces scannable Markdown tables (with CSV / `.xlsx` export), renders clickable inline links, and draws visual **Mermaid flowcharts** strictly on user request (`securityLevel: "strict"`).
+
+---
+
+## Zero-Key Global Web Search & Live RAG (`search_routers.js`, `worker.js`)
+
+Tiny Brains handles real-time global and India queries using **zero external paid API keys** and strict per-domain isolate caching (`SummaryCache`) + `1.8–2.4 s` `AbortController` timeouts:
+
+| Domain (`SEARCH_DOMAINS`) | Free Public Source(s) | Capabilities |
+|---|---|---|
+| `weather` | Open-Meteo (Geocoding, Forecast, Air Quality) | Live temperature, feels-like, humidity, wind, daily min/max, rain chance, US & European AQI tables |
+| `currency` | Frankfurter (European Central Bank rates) | Live FX conversions (supporting `lakhs`, `crores`, `k`, `M`, `B`, `$`, INR, EUR, GBP, etc.) |
+| `releases` | PyPI, npm Registry, GitHub Releases, Wikipedia | Latest stable versions and release dates across Python, JS/TS, GitHub repos, and OS/tool pages |
+| `research` | arXiv Atom API & PubMed E-utilities | Recent preprints and biomedical/clinical papers with titles, authors, dates, and clickable paper links |
+| `stats` | World Bank Open Data API v2 | Macro indicators (population, GDP, GDP growth, inflation, unemployment, literacy, life expectancy) |
+| `knowledge_graph` | Wikipedia REST + `rvsection=0` Infobox Wikitext | Extracts current `Incumbent` / `Prime Minister` / `Chief Minister` / `President` / `CEO` records directly |
+| `news_*` (`tech`, `science`, `business`, `sports`, `world`) | Google News RSS search + BBC / The Hindu / TOI / NASA RSS | Category-routed real-time headlines with direct clickable article URLs |
+| `url` | Direct SSRF-Safe Public Webpage Fetcher | Summarizes user-supplied `http(s)` URLs (HTML title, meta description, sanitized plain snippet) |
+
+---
+
+## Web UI & Conversation Experience (`web/`)
+
+- **Chats & Buckets Sidebar**: Collapsible topic buckets (`Free Chats` allows `5` introductory chats before guiding users into organized buckets), carrying research-chain continuity per topic while allowing clean topic resets.
+- **Professional Composer & Output Controls**: Multi-line bottom-aligned input bar (`Enter` to send, `Shift+Enter` for new line), domain-aware thinking states, `Simple mode` toggle, raw-Markdown `Copy`, `Speak`, `Regenerate`, `Download As` (`Markdown`, `PDF`, `Word`, `Excel`), and collapsible code/diagram artifact cards with `.svg` export for requested flowcharts.
 
 ---
 
@@ -108,8 +144,9 @@ The knowledge base contains **`21,429` curated, simplified, and verified Q&A pai
 - `GET /conversations` (admin-gated via `ADMIN_TOKEN`), `GET /conversations/{session_id}`, `DELETE /conversations/{session_id}`, `POST /conversations/{session_id}/clear`: Session conversation persistence validated against strict `^[A-Za-z0-9_-]{1,64}$` IDs.
 - Static Web UI served at `/` from `web/` when present.
 
-### Optional Edge Worker (`worker.js`, `wrangler.jsonc`)
-- Serves static assets from `web/`, provides rate-limited `/ai-fallback` with CORS allowlisting and Wikipedia reference fencing, exposes a tiny `< 64`-byte `/keepalive` probe endpoint, and supports periodic keep-alive scheduling via `scheduled()`.
+### Edge Worker (`worker.js`, `wrangler.jsonc`)
+- Serves static assets from `web/`, exposes a compact `< 64`-byte `/keepalive` probe endpoint plus periodic cron keep-alive (`scheduled()`), and handles `/ai-fallback` with CORS origin validation and per-IP rate limiting (`AI_LIMITER`: `15 requests / 60s`).
+- Executes parallel zero-key global search fetchers across `12` domains (`search_routers.js`, `worker_lib.js`), grounds model responses with live timestamps/records, enforces strict prompt-injection fencing, and applies output post-processing (`cleanEdgeCompletion`).
 
 ### Configuration Environment Variables
 
@@ -163,11 +200,11 @@ python -m src.train --max_steps 2500 --max_minutes 45
 
 ### 4. Test Suites
 ```bash
-# Run Python unit, corpus, synthesizer, theory, and API tests
+# Run Python unit, corpus, synthesizer, theory, autocorrect, and API tests
 python -m pytest -q
 
-# Run edge worker and helper unit tests (Node.js 18+)
-node --test tests/worker_lib.test.mjs
+# Run edge worker, global search router, and UI rendering tests (Node.js 18+)
+node --test tests/worker_lib.test.mjs tests/search_routers.test.mjs
 ```
 
 ---
@@ -190,12 +227,13 @@ node --test tests/worker_lib.test.mjs
 │   ├── ingest_wikipedia.py   # Wikipedia corpus ingestion helper
 │   └── validate_corpus.py    # Zero-error ASCII/sentence/uniqueness/retrieval validator
 ├── src/
+│   ├── autocorrect.py        # Domain-safe spelling & Indian-entity query autocorrect
 │   ├── backup_solutions.py   # Supplemental algorithmic templates
 │   ├── conversation.py       # Context resolution, follow-up tracking, intent rules
 │   ├── dataset.py            # Corpus loader and causal sequence batcher
 │   ├── formatter.py          # Clean Markdown & output post-processor
 │   ├── generate.py           # Interactive CLI REPL
-│   ├── inference.py          # Unified deterministic-first Engine dispatcher
+│   ├── inference.py          # Unified deterministic-first Engine dispatcher + freshness bypass
 │   ├── knowledge.py          # Pure Python TF-IDF + Damerau/rapidfuzz knowledge retriever
 │   ├── math_solver.py        # Sandboxed AST arithmetic/equation/unit solver
 │   ├── model.py              # Pure PyTorch Pre-LN causal decoder Transformer
@@ -204,23 +242,32 @@ node --test tests/worker_lib.test.mjs
 │   ├── theory.py             # Core CS/engineering conceptual & causal explainers
 │   ├── tokenizer.py          # ASCII normalization and character tokenizer
 │   └── train.py              # AdamW cosine-annealed training loop with atomic checkpoints
-├── tests/                    # Automated Python (pytest) and Edge Worker (node --test) suites
-├── web/                      # Static chat UI (HTML/CSS/JS, Markdown formatter, export utilities)
+├── tests/                    # Automated Python (pytest) and Edge (node --test) suites
+├── web/                      # Static chat UI (index.html, theme.css, autocorrect.js, files.js)
 ├── README.md                 # Architecture & engineering documentation
 ├── requirements.txt          # Development and training dependencies
 ├── SECURITY.md               # Security policy and secret-isolation boundaries
-├── worker.js                 # Edge static proxy, rate-limited AI fallback, and cron keep-alive
-├── worker_lib.js             # Edge prompt-scoping and sanitization helpers
-└── wrangler.jsonc            # Edge worker configuration and cron trigger definition
+├── search_routers.js         # Pure 12-domain live search routers, SSRF guard & XML/HTML parsers
+├── worker.js                 # Edge static proxy, global search RAG, rate-limited AI & cron
+├── worker_lib.js             # Edge prompt-scoping, category RSS catalog & formatting helpers
+└── wrangler.jsonc            # Edge worker configuration, AI/rate-limit bindings & cron triggers
 ```
 
 ---
 
-## Security Practices
+## Security & SSRF Practices
 
-- **No Secrets in Source**: Zero API tokens, database credentials, account IDs, or personal user data exist in code or configuration; `.gitignore` blocks `.env*`, `.dev.vars`, keys, and secret files.
-- **Boundary Enforcement**: Request payloads (`256 KB`), prompts (`1,000` chars), session IDs (`^[A-Za-z0-9_-]{1,64}$`), and admin session listing (`ADMIN_TOKEN`) are strictly validated, with defensive HTTP headers (`nosniff`, `DENY`, CSP `frame-ancestors 'none'`) applied across every response.
+- **No Secrets in Source**: Zero third-party search API keys, database passwords, account IDs, or personal user data exist in code or configuration; `.gitignore` blocks `.env*`, `.dev.vars`, keys, and secret files.
+- **SSRF & Content Boundaries**: User-supplied URLs pass strict validation in `search_routers.js` (normalizing `http` -> `https`, rejecting `localhost`, `.local`/`.internal` domains, credentials, non-standard ports, private/loopback/link-local/CGNAT/reserved IPv4, non-global IPv6, and non-public redirect targets). Fetched external pages are byte-capped and fenced strictly as untrusted data.
+- **Request & Render Isolation**: Payloads (`256 KB`), prompts (`1,000` chars), session IDs (`^[A-Za-z0-9_-]{1,64}$`), and admin session listing (`ADMIN_TOKEN`) are enforced alongside defensive headers (`nosniff`, `DENY`, CSP `frame-ancestors 'none'`). Mermaid diagrams execute strictly with `securityLevel: "strict"`.
 - See [SECURITY.md](SECURITY.md) for responsible disclosure guidelines.
+
+---
+
+## Scaling & Independence Roadmap
+
+- **Current Capacity Profile**: Static assets scale at Cloudflare Edge; the `512 MB` CPU FastAPI engine handles `~15–30` simultaneous KB/math/code requests at `< 10 ms` per query (`~352.7 MB` steady RAM); Edge AI fallback enforces `15 req / 60s` per IP via `AI_LIMITER`.
+- **Planned Next Upgrades**: Smart model tiering (routing simple live formatting to compact `8B`/`3B` models to preserve daily compute quota), deterministic zero-LLM Markdown fallback for fetched live feeds (Weather, FX, News RSS, Releases), edge response caching for popular deterministic queries, and a pluggable inference adapter for optional self-hosted GPU (`vLLM` / `Ollama`) independence.
 
 ---
 
